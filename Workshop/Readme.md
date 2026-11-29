@@ -154,7 +154,7 @@ By the end of this workshop, you will have created:
 
 **Software Requirements:**
 - **Python 3.8+** ([Download](https://www.python.org/downloads/))
-- **Microsoft Foundry Local** ([Installation Guide](#install-foundry-local))
+- **Microsoft Foundry Local** ([Installation Guide](#1-install-foundry-local))
 - **Git** ([Download](https://git-scm.com/downloads))
 - **Visual Studio Code** (recommended) ([Download](https://code.visualstudio.com/))
 

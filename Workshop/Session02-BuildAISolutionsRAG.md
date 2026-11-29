@@ -1004,8 +1004,8 @@ For disk persistence use `faiss.write_index(index, "kb.index")`.
 - [Ragas Evaluation Docs](https://docs.ragas.io)
 
 ### Sample Code
-- [Module08 Sample 04](./samples/04/README.md) - Chainlit RAG Application
-- [Advanced Multi-Agent System](./samples/09/README.md) - Agent coordination patterns
+- [Module08 Sample 04](../Module08/samples/04/README.md) - Chainlit RAG Application
+- [Advanced Multi-Agent System](../Module08/samples/09/README.md) - Agent coordination patterns
 
 ---
 
