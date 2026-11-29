@@ -130,7 +130,7 @@ For developers specifically targeting the Windows platform, we've created a comp
 ### Windows AI Foundry Platform
 The Windows AI Foundry platform provides a comprehensive suite of tools and APIs specifically designed for Edge AI development on Windows devices. This includes specialized support for NPU-accelerated hardware, Windows ML integration, and platform-specific optimization techniques.
 
-**Comprehensive Guide**: [Windows EdgeAI Development Guide](../windowdeveloper.md)
+**Comprehensive Guide**: [Windows EdgeAI Development Guide](./windowdeveloper.md)
 
 This guide covers:
 - Windows AI Foundry platform overview and components
