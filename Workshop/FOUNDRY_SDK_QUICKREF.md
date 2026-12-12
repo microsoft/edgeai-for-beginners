@@ -46,7 +46,7 @@ from openai import OpenAI
 alias = "qwen3-0.6b"
 config = Configuration(
     app_name="edgeai-for-beginners-workshop",
-    web={"urls": "http://127.0.0.1:0"},
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
 )
 FoundryLocalManager.initialize(config)
 manager = FoundryLocalManager.instance
@@ -117,8 +117,11 @@ os.environ['RETRY_ON_FAIL'] = '1'
 # Set retry delay
 os.environ['RETRY_BACKOFF'] = '2.0'
 
-# Custom endpoint
+# Connect to an existing local or remote service
 os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>'
+
+# Optional: bind the SDK-managed local service to a custom address
+os.environ['FOUNDRY_LOCAL_BIND_URL'] = 'http://127.0.0.1:<port>'
 ```
 
 ## Common Model Aliases
@@ -227,5 +230,5 @@ winget install Microsoft.FoundryLocal
 pip install foundry-local-sdk==2.5.0 openai>=2.24.0
 
 # Test in Python
-python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; from openai import OpenAI; FoundryLocalManager.initialize(Configuration(app_name='workshop', web={'urls':'http://127.0.0.1:0'})); m=FoundryLocalManager.instance; model=m.catalog.get_model('qwen3-0.6b'); model.download(); model.load(); m.start_web_service(); c=OpenAI(base_url=m.urls[0]+'/v1', api_key='none'); r=c.chat.completions.create(model=model.id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; from openai import OpenAI; web=Configuration.WebService(urls='http://127.0.0.1:0'); FoundryLocalManager.initialize(Configuration(app_name='workshop', web=web)); m=FoundryLocalManager.instance; model=m.catalog.get_model('qwen3-0.6b'); model.download(); model.load(); m.start_web_service(); c=OpenAI(base_url=m.urls[0]+'/v1', api_key='none'); r=c.chat.completions.create(model=model.id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
 ```

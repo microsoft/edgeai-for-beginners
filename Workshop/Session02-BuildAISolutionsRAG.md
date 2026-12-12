@@ -41,7 +41,7 @@ pip install foundry-local-sdk==2.5.0 openai>=2.24.0 sentence-transformers ragas 
 
 If Foundry Local macOS binaries are not yet available in your environment, run the service on a Windows VM or container and set:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:<port>/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
 ## Validation: Foundry Local Environment Check

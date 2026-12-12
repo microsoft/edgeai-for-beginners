@@ -25,7 +25,7 @@ Windows remains the primary target environment. For macOS developers awaiting na
 1. Run Foundry Local in a Windows 11 VM (Parallels / UTM) OR a remote Windows workstation.
 2. Expose the service only on a trusted network, use the URL shown by `foundry server status`, and set the endpoint on macOS:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:<port>/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 3. Use the same Python virtual environment steps as prior sessions.
 
@@ -120,7 +120,7 @@ DOCS = [
 FoundryLocalManager.initialize(
     Configuration(
         app_name="edgeai-workshop-session04",
-        web={"urls": "http://127.0.0.1:0"},
+        web=Configuration.WebService(urls="http://127.0.0.1:0"),
     )
 )
 manager = FoundryLocalManager.instance

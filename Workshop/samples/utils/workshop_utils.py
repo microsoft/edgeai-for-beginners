@@ -9,7 +9,8 @@ Centralizes:
 Environment Variables:
   SHOW_USAGE=1               -> Print token usage when available
   FOUNDRY_LOCAL_ALIAS=<name> -> Default single-model alias (used by some samples)
-  FOUNDRY_LOCAL_ENDPOINT=<url> -> Override service endpoint (optional)
+  FOUNDRY_LOCAL_ENDPOINT=<url> -> Use an existing OpenAI-compatible service (optional)
+  FOUNDRY_LOCAL_BIND_URL=<url>  -> Bind the local SDK web service to a custom URL
 
 SDK Reference:
   https://github.com/microsoft/Foundry-Local
@@ -19,7 +20,9 @@ NOTE: Workshop requires foundry-local-sdk 2.5.0 and openai.
 """
 from __future__ import annotations
 from typing import Dict, Tuple, List, Any, Optional
+import ipaddress
 import os, time, logging
+from urllib.parse import urlsplit
 from openai import OpenAI
 try:
     from foundry_local_sdk import Configuration, FoundryLocalManager
@@ -36,14 +39,14 @@ if not _LOGGER.handlers:
     _LOGGER.addHandler(_h)
 _LOGGER.setLevel(logging.INFO)
 
-# Simple in-memory cache: alias -> (manager, client, model_id)
-_CACHE: Dict[str, Tuple[FoundryLocalManager, OpenAI, str]] = {}
+# Simple in-memory cache: alias + endpoint -> (optional manager, client, model_id)
+_CACHE: Dict[str, Tuple[Optional[FoundryLocalManager], OpenAI, str]] = {}
 _MANAGER: Optional[FoundryLocalManager] = None
-_CONFIGURED_ENDPOINT: Optional[str] = None
+_CONFIGURED_BIND_URL: Optional[str] = None
 
 
 def _normalize_service_url(endpoint: Optional[str]) -> Optional[str]:
-    """Return a service root URL suitable for the SDK web-service configuration."""
+    """Return a service root URL without a trailing OpenAI API path."""
     if not endpoint:
         return None
     service_url = endpoint.rstrip("/")
@@ -52,13 +55,61 @@ def _normalize_service_url(endpoint: Optional[str]) -> Optional[str]:
     return service_url
 
 
-def _get_manager(endpoint: Optional[str]) -> FoundryLocalManager:
-    """Initialize the SDK singleton once, with its OpenAI-compatible web service."""
-    global _MANAGER, _CONFIGURED_ENDPOINT
+def _api_base_url(endpoint: str) -> str:
+    """Return an OpenAI-compatible API base URL with a /v1 suffix."""
+    base_url = endpoint.rstrip("/")
+    return base_url if base_url.endswith("/v1") else f"{base_url}/v1"
 
-    service_url = _normalize_service_url(endpoint)
+
+def _validate_remote_endpoint(endpoint: str) -> None:
+    """Require TLS for remote services while allowing local loopback HTTP."""
+    parsed = urlsplit(endpoint)
+    if parsed.scheme == "https" and parsed.hostname:
+        return
+
+    is_loopback = parsed.hostname == "localhost"
+    if parsed.hostname:
+        try:
+            is_loopback = ipaddress.ip_address(parsed.hostname).is_loopback
+        except ValueError:
+            pass
+
+    if parsed.scheme != "http" or not is_loopback:
+        raise ValueError(
+            "FOUNDRY_LOCAL_ENDPOINT must use HTTPS unless it targets localhost "
+            "or a loopback IP address."
+        )
+
+
+def _resolve_remote_model_id(client: OpenAI, alias: str) -> str:
+    """Resolve an alias only when the remote service exposes one unique variant."""
+    model_ids = [item.id for item in client.models.list().data]
+    if alias in model_ids:
+        return alias
+
+    variants = [model_id for model_id in model_ids if model_id.startswith(f"{alias}-")]
+    if len(variants) == 1:
+        return variants[0]
+    if not variants:
+        raise ValueError(
+            f"Remote service has no model matching {alias!r}; "
+            "set the model alias to an exact ID returned by /v1/models."
+        )
+    raise ValueError(
+        f"Remote service has multiple variants for {alias!r}; "
+        "set the model alias to an exact ID returned by /v1/models."
+    )
+
+
+def _get_manager(bind_url: Optional[str]) -> FoundryLocalManager:
+    """Initialize the SDK singleton once, with its OpenAI-compatible web service."""
+    global _MANAGER, _CONFIGURED_BIND_URL
+
+    service_url = _normalize_service_url(bind_url)
     if _MANAGER is None:
-        web_config = {"urls": service_url or "http://127.0.0.1:0"}
+        web_config = Configuration.WebService(
+            urls=service_url or "http://127.0.0.1:0"
+        )
         config = Configuration(
             app_name="edgeai-for-beginners-workshop",
             web=web_config,
@@ -66,54 +117,66 @@ def _get_manager(endpoint: Optional[str]) -> FoundryLocalManager:
         FoundryLocalManager.initialize(config)
         _MANAGER = FoundryLocalManager.instance
         _MANAGER.start_web_service()
-        _CONFIGURED_ENDPOINT = service_url
-    elif service_url and service_url != _CONFIGURED_ENDPOINT:
+        _CONFIGURED_BIND_URL = service_url
+    elif service_url and service_url != _CONFIGURED_BIND_URL:
         raise RuntimeError(
-            "Foundry Local SDK is already initialized with a different endpoint; "
-            "set FOUNDRY_LOCAL_ENDPOINT before the first model is initialized."
+            "Foundry Local SDK is already initialized with a different bind URL; "
+            "set FOUNDRY_LOCAL_BIND_URL before the first model is initialized."
         )
 
     return _MANAGER
 
-def get_client(alias: str, endpoint: Optional[str] = None) -> Tuple[FoundryLocalManager, OpenAI, str]:
-    """Return (manager, OpenAI client, model_id) with caching.
+def get_client(
+    alias: str, endpoint: Optional[str] = None
+) -> Tuple[Optional[FoundryLocalManager], OpenAI, str]:
+    """Return (optional manager, OpenAI client, resolved model ID) with caching.
     
-    This initializes the Foundry Local SDK singleton and its optional web service,
-    then downloads and loads the requested catalog model.
+    With no endpoint, this initializes Foundry Local in-process, starts its
+    optional web service, then downloads and loads the requested catalog model.
+    If endpoint is set, it connects to an existing OpenAI-compatible service and
+    resolves the model ID from that service's /v1/models response.
     
     Args:
         alias: Model alias to initialize (e.g., 'phi-4-mini', 'phi-3.5-mini')
-        endpoint: Optional endpoint override (from FOUNDRY_LOCAL_ENDPOINT)
+        endpoint: Existing OpenAI-compatible endpoint (from FOUNDRY_LOCAL_ENDPOINT)
     
     Returns:
-        Tuple of (FoundryLocalManager, OpenAI client, resolved model_id)
+        Tuple of (FoundryLocalManager or None, OpenAI client, resolved model_id)
     
     Raises:
         RuntimeError: If manager initialization or model loading fails
     
     Note:
         By using an alias, the most suitable model variant will be selected
-        for the user's hardware (CUDA, NPU, or CPU optimized).
+        for the user's hardware (CUDA, NPU, or CPU optimized). For an existing
+        remote service, an alias must resolve to one variant; otherwise pass the
+        exact model ID returned by that service's /v1/models endpoint.
     """
-    cache_key = f"{alias}:{_normalize_service_url(endpoint) or 'default'}"
+    bind_url = os.getenv("FOUNDRY_LOCAL_BIND_URL") if not endpoint else None
+    cache_endpoint = _normalize_service_url(endpoint or bind_url)
+    cache_key = f"{alias}:{cache_endpoint or 'default'}"
     if cache_key in _CACHE:
         return _CACHE[cache_key]
     
     try:
-        manager = _get_manager(endpoint)
-        model = manager.catalog.get_model(alias)
-        if model is None:
-            raise ValueError(f"Model alias '{alias}' was not found in the Foundry Local catalog")
-        model.download()
-        model.load()
-        model_id = model.id
-
-        # The configured web service exposes its bound URL after it starts.
-        service_endpoint = f"{manager.urls[0].rstrip('/')}/v1"
-        client = OpenAI(
-            base_url=service_endpoint,
-            api_key="none"
-        )
+        if endpoint:
+            _validate_remote_endpoint(endpoint)
+            service_endpoint = _api_base_url(endpoint)
+            client = OpenAI(base_url=service_endpoint, api_key="none")
+            model_id = _resolve_remote_model_id(client, alias)
+            manager = None
+        else:
+            manager = _get_manager(bind_url)
+            model = manager.catalog.get_model(alias)
+            if model is None:
+                raise ValueError(
+                    f"Model alias '{alias}' was not found in the Foundry Local catalog"
+                )
+            model.download()
+            model.load()
+            model_id = model.id
+            service_endpoint = _api_base_url(manager.urls[0])
+            client = OpenAI(base_url=service_endpoint, api_key="none")
 
         _CACHE[cache_key] = (manager, client, model_id)
         _LOGGER.info(f"✓ Initialized Foundry Local client: '{alias}' -> '{model_id}'")
@@ -147,7 +210,8 @@ def chat_once(alias: str, messages: List[dict], **kwargs) -> Tuple[str, Any]:
         RETRY_ON_FAIL: Enable retry logic (default: "1")
         RETRY_BACKOFF: Initial retry delay in seconds (default: "1.0")
         SHOW_USAGE: Print token usage statistics (default: "0")
-        FOUNDRY_LOCAL_ENDPOINT: Override default endpoint (optional)
+        FOUNDRY_LOCAL_ENDPOINT: Existing OpenAI-compatible service (optional)
+        FOUNDRY_LOCAL_BIND_URL: Local SDK service bind URL (optional)
     
     Example:
         >>> text, usage = chat_once(
@@ -170,7 +234,7 @@ def chat_once(alias: str, messages: List[dict], **kwargs) -> Tuple[str, Any]:
             _, client, model_id = get_client(alias, endpoint=endpoint)
             
             # Call OpenAI-compatible chat completion API
-            # The client is configured to use the local Foundry service endpoint
+            # The client may target the local SDK service or an existing endpoint.
             resp = client.chat.completions.create(model=model_id, messages=messages, **kwargs)
             
             if not resp.choices:

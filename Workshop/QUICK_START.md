@@ -222,7 +222,8 @@ foundry run phi-4-mini
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `FOUNDRY_LOCAL_ALIAS` | Varies | Model alias to use |
-| `FOUNDRY_LOCAL_ENDPOINT` | Auto | Override service endpoint |
+| `FOUNDRY_LOCAL_ENDPOINT` | (empty) | Connect to an existing OpenAI-compatible service |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | Optional local SDK service bind URL |
 | `SHOW_USAGE` | `0` | Show token usage stats |
 | `RETRY_ON_FAIL` | `1` | Enable retry logic |
 | `RETRY_BACKOFF` | `1.0` | Initial retry delay (seconds) |

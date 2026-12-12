@@ -359,7 +359,7 @@ pip install -r requirements.txt
 If running the Foundry Local service on a different (Windows) machine or VM from macOS, export the endpoint:
 
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:<port>/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
 | Session | Script(s) | Description |

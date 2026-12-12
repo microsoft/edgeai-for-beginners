@@ -41,11 +41,6 @@ def cleanup_foundry():
     if manager:
         for client in clients:
             client.close()
-        if web_service_started:
-            manager.stop_web_service()
-        for model in model_handles.values():
-            model.unload()
-        manager.close()
 
 
 atexit.register(cleanup_foundry)

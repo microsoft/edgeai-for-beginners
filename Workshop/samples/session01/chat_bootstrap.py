@@ -38,7 +38,7 @@ except Exception as e:
 prompt = " ".join(sys.argv[1:]) if len(sys.argv) > 1 else "List two benefits of local inference."
 
 print(f"[INFO] Using model alias: {alias} -> id: {model_id}")
-print(f"[INFO] Endpoint: {manager.urls[0].rstrip('/')}/v1")
+print(f"[INFO] Endpoint: {client.base_url}")
 
 standard, usage = chat_once(
     alias,

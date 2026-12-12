@@ -40,7 +40,7 @@ pip install foundry-local-sdk==2.5.0 openai>=2.24.0 numpy
 
 When benchmarking from macOS against a Windows host service, set:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:<port>/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
 ## Demo Flow (30 min)

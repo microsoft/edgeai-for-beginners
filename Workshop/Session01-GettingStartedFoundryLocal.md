@@ -180,7 +180,7 @@ def main():
         # Configure and initialize the SDK singleton with its optional web service.
         config = Configuration(
             app_name="edgeai-for-beginners-workshop",
-            web={"urls": "http://127.0.0.1:0"},
+            web=Configuration.WebService(urls="http://127.0.0.1:0"),
         )
         FoundryLocalManager.initialize(config)
         manager = FoundryLocalManager.instance

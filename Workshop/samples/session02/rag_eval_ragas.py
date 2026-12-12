@@ -106,7 +106,7 @@ for q, gt in zip(QUESTIONS, GROUND_TRUTH):
 try:
     ragas_llm = ChatOpenAI(
         model=model_id,
-        base_url=f"{manager.urls[0].rstrip('/')}/v1",
+        base_url=str(client.base_url),
         api_key="none",
         temperature=0.0,
         timeout=60,

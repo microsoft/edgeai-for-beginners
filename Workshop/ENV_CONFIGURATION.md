@@ -52,21 +52,21 @@ python -m session01.chat_bootstrap "Your question here"
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `FOUNDRY_LOCAL_ALIAS` | `qwen3-0.6b` | Default model for samples |
-| `FOUNDRY_LOCAL_ENDPOINT` | (empty) | Override service endpoint |
+| `FOUNDRY_LOCAL_ENDPOINT` | (empty) | Connect to an existing OpenAI-compatible service |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | Optional local SDK web-service bind URL |
 | `PYTHONPATH` | Workshop paths | Python module search path |
 
 **When to set FOUNDRY_LOCAL_ENDPOINT:**
 - Remote Foundry Local instance
-- Custom port configuration
-- Development/production separation
+- Use HTTPS for non-loopback hosts; HTTP is accepted only for localhost or a loopback IP.
 
 **Example:**
 ```bash
-# Local custom port
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
+# Local custom bind port
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Remote instance
-FOUNDRY_LOCAL_ENDPOINT=http://192.168.1.50:<port>/v1
+FOUNDRY_LOCAL_ENDPOINT=https://192.168.1.50:<port>/v1
 ```
 
 ### Session-Specific Variables
@@ -144,7 +144,7 @@ AGENT_MODEL_EDITOR=qwen2.5-7b         # Quality for editing
 
 ### Remote Development
 ```bash
-FOUNDRY_LOCAL_ENDPOINT=http://dev-server.local:<port>/v1
+FOUNDRY_LOCAL_ENDPOINT=https://dev-server.local:<port>/v1
 FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 ```
 
@@ -195,14 +195,17 @@ LLM_ALIAS=qwen2.5-14b
 ### Custom Endpoints
 
 ```bash
-# Development environment
+# Connect to an existing service
 FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 
-# Staging environment
-FOUNDRY_LOCAL_ENDPOINT=http://staging.internal:<port>/v1
+# Remote staging service
+FOUNDRY_LOCAL_ENDPOINT=https://staging.internal:<port>/v1
 
-# Production environment
-FOUNDRY_LOCAL_ENDPOINT=http://prod.internal:<port>/v1
+# Remote production service
+FOUNDRY_LOCAL_ENDPOINT=https://prod.internal:<port>/v1
+
+# To change the local SDK service's listening address instead:
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 ```
 
 ### Temperature & Sampling (Override in Code)
@@ -339,14 +342,14 @@ import os
 from foundry_local_sdk import Configuration, FoundryLocalManager
 
 alias = os.getenv('FOUNDRY_LOCAL_ALIAS', 'qwen3-0.6b')
-endpoint = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://127.0.0.1:0').rstrip('/')
+endpoint = os.getenv('FOUNDRY_LOCAL_BIND_URL', 'http://127.0.0.1:0').rstrip('/')
 if endpoint.endswith('/v1'):
     endpoint = endpoint[:-3]
 
 try:
     config = Configuration(
         app_name="edgeai-for-beginners-workshop",
-        web={"urls": endpoint},
+        web=Configuration.WebService(urls=endpoint),
     )
     FoundryLocalManager.initialize(config)
     manager = FoundryLocalManager.instance
@@ -391,8 +394,11 @@ except Exception as e:
 ### 4. Use Environment-Specific Config
 
 ```bash
-# Development
+# Connect to an existing development service
 FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
+
+# Or bind the local SDK web service to a custom port
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Production (use secrets management)
 FOUNDRY_LOCAL_ENDPOINT=${PROD_FOUNDRY_ENDPOINT}
