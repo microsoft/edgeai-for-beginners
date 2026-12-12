@@ -16,7 +16,7 @@ Design and orchestrate multi-role AI agents leveraging Foundry Local’s low-lat
 
 - Sessions 1–4 completed
 - Python with `foundry-local-sdk`, `openai`, optional `chainlit`
-- Local models running (at least `phi-4-mini`)
+- Local models running (at least `qwen3-0.6b`)
 
 ### Cross-Platform Environment Snippet
 
@@ -25,7 +25,7 @@ Windows:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 openai>=2.24.0
 ```
 
 macOS:
@@ -33,7 +33,7 @@ macOS:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 openai>=2.24.0
 ```
 
 If running agents from macOS against a remote Windows host service:
@@ -79,7 +79,7 @@ class Agent:
         msgs += [ {"role": m.role, "content": m.content} for m in recent ]
         return msgs
 
-    def act(self, user_input: str, model: str = "phi-4-mini", temperature: float=0.4):
+    def act(self, user_input: str, model: str = "qwen3-0.6b", temperature: float=0.4):
         self.remember("user", user_input)
         resp = client.chat.completions.create(
             model=model,
@@ -183,7 +183,7 @@ Add:
 ## Validation Checklist
 
 ```powershell
-foundry run phi-4-mini
+foundry run qwen3-0.6b
 python samples/05-agents/orchestrator.py
 ```
 
@@ -242,7 +242,7 @@ The compliance documentation team needs fast internal briefs sourced from local 
 ### Example Multi-Model Environment
 ```powershell
 cd Workshop/samples
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_MODEL_EDITOR=gpt-oss-20b
 python -m session05.agents_orchestrator
 ```
@@ -255,7 +255,7 @@ python -m session05.agents_orchestrator
     "latency_ms": 412.3,
     "tokens_in": 22,
     "tokens_out": 168,
-    "model": "phi-4-mini"
+    "model": "qwen3-0.6b"
 }
 ```
 

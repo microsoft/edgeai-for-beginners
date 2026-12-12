@@ -9,7 +9,7 @@
 ```bash
 # 1. Ensure Foundry Local is running
 foundry server status
-foundry run phi-4-mini
+foundry run qwen3-0.6b
 
 # 2. Install dependencies
 pip install -r Workshop/requirements.txt
@@ -41,7 +41,7 @@ python -m session01.chat_bootstrap "What is edge AI?"
 ### Essential
 ```bash
 # Choose model
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
 # Override endpoint (optional)
 set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
@@ -57,16 +57,16 @@ set RAG_QUESTION="What is local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 
 # Session 03: Benchmarking
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 set BENCH_STREAM=1
 
 # Session 04: Comparison
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 
 # Session 05: Agents
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_QUESTION="Why use edge AI?"
 
 # Session 06: Pipeline
@@ -102,7 +102,7 @@ foundry server status
 
 # Start if needed
 foundry server start
-foundry run phi-4-mini
+foundry run qwen3-0.6b
 ```
 
 ### Import Error
@@ -120,13 +120,13 @@ pip install -r Workshop/requirements.txt
 foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 ```
 
 ### Slow Performance
 ```bash
 # Use smaller model
-set FOUNDRY_LOCAL_ALIAS=qwen2.5-0.5b
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
 # Reduce benchmark rounds
 set BENCH_ROUNDS=1
@@ -189,8 +189,9 @@ for chunk in stream:
 |-------|------|----------|-------|
 | `qwen2.5-0.5b` | 0.5B | Fast classification | ⚡⚡⚡ |
 | `qwen2.5-coder-0.5b` | 0.5B | Quick code gen | ⚡⚡⚡ |
-| `gemma-2-2b` | 2B | Creative writing | ⚡⚡ |
+| `qwen3-1.7b` | 1.7B | Creative writing | ⚡⚡ |
 | `phi-3.5-mini` | 3.5B | Code, refactoring | ⚡⚡ |
+| `qwen3-0.6b` | 0.6B | General, summary | ⚡⚡⚡ |
 | `phi-4-mini` | 4B | General, summary | ⚡⚡ |
 | `qwen2.5-7b` | 7B | Complex reasoning | ⚡ |
 
@@ -206,7 +207,7 @@ for chunk in stream:
 ## 💡 Tips
 
 1. **Cache clients**: `workshop_utils` caches for you
-2. **Use smaller models**: Start with `qwen2.5-0.5b` for testing
+2. **Use smaller models**: Start with `qwen3-0.6b` for testing
 3. **Enable usage stats**: Set `SHOW_USAGE=1` to track tokens
 4. **Batch processing**: Process multiple prompts sequentially
 5. **Lower max_tokens**: Reduces latency for quick responses
@@ -224,7 +225,7 @@ python scripts/test_samples.py --quick
 ### Benchmark Models
 ```bash
 cd samples
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 python -m session03.benchmark_oss_models
 ```

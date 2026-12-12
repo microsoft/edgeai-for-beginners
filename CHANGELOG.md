@@ -14,6 +14,7 @@ All notable changes to EdgeAI for Beginners are documented here. This project us
 - Corrected Workshop validation-script import matching and a Python syntax error.
 - Updated the Workshop smoke runner to invoke samples as modules and use current Foundry Local status commands.
 - Corrected the Markdown CLI linter to allow supported `foundry model info`, `download`, and `unload` commands; restored their English examples and added regression tests.
+- Updated the Module08 chat sample's Chainlit dependency to a current patched release.
 
 ## 2025-10-30
 

@@ -110,9 +110,11 @@ foundry cache --help
 
 Run a model and discover the dynamic endpoint:
 ```cmd
-foundry run gpt-oss-20b
+foundry run qwen3-0.6b
 foundry server status
 ```
+
+For the Windows Foundry Local v2.5.0 example, `qwen3-0.6b` is the CLI alias. Model and variant availability can depend on the target device; see the [Foundry Local guide](./foundrylocal.md) for catalog details.
 
 Quick REST check to list models (replace PORT from status):
 ```cmd

@@ -29,9 +29,9 @@ CUDA failure 2: out of memory
 ```python
 # In your notebook, update the CATALOG to use CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
@@ -96,7 +96,7 @@ curl http://localhost:<port>/health
 #### Step 4: Load Required Models
 ```bash
 foundry run phi-4-mini
-foundry run qwen2.5-3b
+foundry run qwen2.5-1.5b
 foundry run phi-3.5-mini
 ```
 
@@ -109,7 +109,7 @@ After starting the service and loading models, restart the notebook kernel and r
 
 **Error Message:**
 ```
-ValueError: Model phi-3.5-mini-cpu not found in the catalog.
+ValueError: Model phi-3.5-mini not found in the catalog.
 [ERROR] Model 'phi-4-mini' not found in the catalog
 ```
 
@@ -124,12 +124,12 @@ foundry model list
 
 # Download the model if not present
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
 # Load the model into memory
 foundry run phi-4-mini
-foundry run qwen2.5-3b
+foundry run qwen2.5-1.5b
 foundry run phi-3.5-mini
 ```
 
@@ -171,7 +171,7 @@ foundry model download phi-3.5-mini
 #### Use Different Variant
 ```bash
 # Try CPU variant instead
-foundry run phi-3.5-mini-cpu
+foundry run phi-3.5-mini
 ```
 
 ---
@@ -180,7 +180,7 @@ foundry run phi-3.5-mini-cpu
 
 **Error Message:**
 ```
-ModuleNotFoundError: No module named 'foundry_local'
+ModuleNotFoundError: No module named 'foundry_local_sdk'
 ```
 
 **Root Cause:** foundry-local-sdk package not installed.
@@ -189,11 +189,11 @@ ModuleNotFoundError: No module named 'foundry_local'
 
 ```bash
 # Install SDK
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 
 # Verify installation
 pip show foundry-local-sdk
-python -c "from foundry_local import FoundryLocalManager; print('SDK OK')"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; print('SDK OK')"
 ```
 
 ---
@@ -210,12 +210,12 @@ python -c "from foundry_local import FoundryLocalManager; print('SDK OK')"
 ```bash
 # Download models you'll use before running notebooks
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
 # Load the models you need
 foundry run phi-4-mini
-foundry run qwen2.5-3b
+foundry run qwen2.5-1.5b
 ```
 
 #### Keep Service Running
@@ -252,14 +252,14 @@ ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:<port>/v1')
 
 ### Wrong Model Selection
 
-**Issue:** Notebook showing gpt-oss-20b or qwen2.5-7b instead of qwen2.5-3b
+**Issue:** Notebook showing gpt-oss-20b or qwen2.5-7b instead of qwen2.5-1.5b
 
 **Solution:**
 
 1. Restart notebook kernel (clears old variable state)
 2. Re-run Cell 10 (Set Model Aliases)
 3. Re-run Cell 12 (Display Configuration)
-4. **Verify:** Cell 12 should show `LLM Model: qwen2.5-3b`
+4. **Verify:** Cell 12 should show `LLM Model: qwen2.5-1.5b`
 
 ---
 
@@ -285,7 +285,7 @@ curl http://localhost:<port>/v1/models
 
 4. If curl fails:
    - Start service: `foundry server start`
-   - Load models: `foundry run phi-4-mini` and `foundry run qwen2.5-3b`
+   - Load models: `foundry run phi-4-mini` and `foundry run qwen2.5-1.5b`
 
 ---
 
@@ -298,13 +298,13 @@ curl http://localhost:<port>/v1/models
 1. Check models are loaded:
 ```bash
 foundry model list
-# Should show phi-4-mini and qwen2.5-3b
+# Should show phi-4-mini and qwen2.5-1.5b
 ```
 
 2. If models missing:
 ```bash
 foundry run phi-4-mini
-foundry run qwen2.5-3b
+foundry run qwen2.5-1.5b
 ```
 
 3. Re-run Cell 20 after models are loaded
@@ -362,9 +362,9 @@ Restart kernel if models are incorrect.
 ```python
 # Cell should show CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
@@ -421,8 +421,8 @@ foundry device info
 **Recommended Models:**
 ```python
 CATALOG = {
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','general'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','general'],'priority':2},
 }
 ```
 
@@ -457,7 +457,7 @@ curl http://localhost:<port>/health
 ```python
 # Check SDK import
 try:
-    from foundry_local import FoundryLocalManager
+    from foundry_local_sdk import Configuration, FoundryLocalManager
     print('✓ SDK imported')
 except ImportError as e:
     print(f'✗ SDK import failed: {e}')
@@ -512,10 +512,10 @@ When things go wrong, try these in order:
 - [ ] Verify model exists: `foundry model list | grep phi-4-mini`
 - [ ] Load required models: `foundry run phi-4-mini`
 - [ ] Check GPU memory: `nvidia-smi` (if NVIDIA)
-- [ ] Try CPU variant: Use `phi-4-mini-cpu` instead of `phi-4-mini`
+- [ ] Use a CPU-capable base alias such as `qwen3-0.6b`; let the catalog select the variant
 - [ ] Restart notebook kernel
 - [ ] Clear notebook outputs and re-run all cells
-- [ ] Reinstall SDK: `pip install --upgrade --force-reinstall foundry-local-sdk`
+- [ ] Reinstall SDK: `pip install --upgrade --force-reinstall foundry-local-sdk==2.5.0`
 - [ ] Reboot system (last resort)
 
 ---
@@ -532,15 +532,15 @@ When things go wrong, try these in order:
 2. **Use CPU variants by default:**
    ```python
    CATALOG = {
-       'phi-4-mini-cpu': {...},
-       'qwen2.5-0.5b-cpu': {...},
+       'qwen3-0.6b': {...},
+       'qwen2.5-0.5b': {...},
    }
    ```
 
 3. **Pre-load models before running notebooks:**
    ```bash
    foundry run phi-4-mini
-   foundry run qwen2.5-3b
+   foundry run qwen2.5-1.5b
    ```
 
 4. **Keep service running:**
@@ -555,7 +555,7 @@ When things go wrong, try these in order:
 6. **Update regularly:**
    ```bash
    winget upgrade Microsoft.FoundryLocal
-   pip install --upgrade foundry-local-sdk
+   pip install --upgrade foundry-local-sdk==2.5.0
    ```
 
 ---

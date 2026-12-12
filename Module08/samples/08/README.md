@@ -69,9 +69,12 @@ This sample demonstrates how to create a production-ready chat application that 
 - **GPU**: Optional but recommended for faster inference
 
 ### Software Dependencies
-- **Node.js**: v18.0.0 or later
+- **Node.js**: v20.0.0 or later (required by the Foundry Local JavaScript SDK 2.0.0)
 - **Foundry Local**: Latest version from Microsoft
+- **Foundry Local JavaScript SDK**: 2.0.0 (installed with `npm install`)
 - **Git**: For cloning and development
+
+The JavaScript SDK package version is separate from the Foundry Local runtime version. This sample uses JavaScript SDK 2.0.0 with a Foundry Local 2.5.0 runtime.
 
 ## Installation
 
@@ -101,8 +104,10 @@ npm install -g electron
 # Optional: Set cloud model credentials for hybrid mode
 $env:AZURE_OPENAI_KEY="your-api-key"
 $env:AZURE_OPENAI_ENDPOINT="your-endpoint"
-$env:AZURE_OPENAI_MODEL="gpt-4"
+$env:AZURE_OPENAI_MODEL="your-deployment-name"
 ```
+
+For cloud deployments, choose an exact Foundry model/offer with a published retirement date on or after 2027-08-12, and verify the live retirement schedule.
 
 ### 4. Run the Application
 ```bash
@@ -168,23 +173,40 @@ npm run dist
 
 **Local Models**
 ```javascript
-// Automatic model discovery and loading
-const models = await foundryManager.discoverModels();
-await foundryManager.loadModel('phi-4-mini');
+import { FoundryLocalManager } from 'foundry-local-sdk';
+import OpenAI from 'openai';
 
-// Model health monitoring
-const health = await foundryManager.checkHealth();
-console.log(`Model Status: ${health.status}`);
-console.log(`Memory Usage: ${health.memoryUsage}MB`);
+const manager = await FoundryLocalManager.createAsync({
+    appName: 'EdgeAIForBeginners'
+});
+const model = await manager.catalog.getModel('qwen3-0.6b');
+if (!model.isCached) {
+    await model.download();
+}
+await model.load();
+await manager.startWebService();
+
+const client = new OpenAI({
+    baseURL: `${manager.urls[0]}/v1`,
+    apiKey: 'none'
+});
+const response = await client.chat.completions.create({
+    model: model.id,
+    messages: [{ role: 'user', content: 'Hello from Foundry Local.' }]
+});
+console.log(response.choices[0].message.content);
+
+await model.unload();
+manager.dispose();
 ```
 
 **Hybrid Cloud/Local Support**
 ```javascript
 // Seamless switching between local and cloud models
 if (useCloudModel) {
-    await chatManager.switchToCloud('gpt-4');
+    await chatManager.switchToCloud('your-deployment-name');
 } else {
-    await chatManager.switchToLocal('phi-4-mini');
+    await chatManager.switchToLocal('qwen3-0.6b');
 }
 ```
 
@@ -214,43 +236,39 @@ if (useCloudModel) {
 
 ### Basic Chat Integration
 ```javascript
-// Initialize the chat system
-const chat = new ChatManager({
-    foundryEndpoint: 'http://localhost:<port>',
-    defaultModel: 'phi-4-mini',
-    streaming: true
+const response = await client.chat.completions.create({
+    model: model.id,
+    messages: [
+        { role: 'system', content: 'You are a helpful physics teacher.' },
+        { role: 'user', content: 'Explain quantum computing.' }
+    ]
 });
-
-// Send a message
-const response = await chat.sendMessage({
-    content: 'Explain quantum computing',
-    model: 'phi-4-mini',
-    systemPrompt: 'You are a helpful physics teacher.'
-});
+console.log(response.choices[0].message.content);
 
 // Handle streaming responses
-chat.on('chunk', (chunk) => {
-    appendMessageChunk(chunk.content);
+const stream = await client.chat.completions.create({
+    model: model.id,
+    messages: [{ role: 'user', content: 'Explain quantum computing.' }],
+    stream: true
 });
+for await (const chunk of stream) {
+    process.stdout.write(chunk.choices[0]?.delta?.content || '');
+}
 ```
 
 ### Model Management
 ```javascript
-// Load a new model
-await modelManager.loadModel('qwen2.5-coder-0.5b', {
-    showProgress: true,
-    autoStart: true
+const modelManager = await FoundryLocalManager.createAsync({
+    appName: 'EdgeAIForBeginners'
 });
-
-// Monitor model performance
-modelManager.on('performance', (metrics) => {
-    updatePerformanceUI(metrics);
-});
-
-// Switch models mid-conversation
-await chat.switchModel('phi-4-mini', {
-    preserveContext: true
-});
+const nextModel = await modelManager.catalog.getModel('qwen2.5-0.5b');
+if (!nextModel.isCached) {
+    await nextModel.download(progress => console.log(`${progress}% downloaded`));
+}
+await nextModel.load();
+console.log(`Loaded ${nextModel.alias} (${nextModel.id})`);
+await nextModel.unload();
+modelManager.dispose();
 ```
 
 ### Settings and Customization
@@ -258,7 +276,7 @@ await chat.switchModel('phi-4-mini', {
 // Configure chat behavior
 const settings = {
     theme: 'system', // auto, light, dark
-    model: 'phi-4-mini',
+    model: 'qwen3-0.6b',
     streaming: true,
     maxTokens: 1000,
     temperature: 0.7,
@@ -371,13 +389,10 @@ npm run test:e2e
 **Foundry Local Not Starting**
 ```powershell
 # Check service status
-foundry status
+foundry server status
 
-# Restart service
-foundry restart
-
-# Check logs
-foundry logs
+# Start a model and its service
+foundry run qwen3-0.6b
 ```
 
 **Model Loading Failures**

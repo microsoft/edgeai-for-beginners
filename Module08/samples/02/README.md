@@ -13,8 +13,8 @@ This sample showcases:
 
 ## Prerequisites
 
-- **Foundry Local**: Installed and running (for local inference)
-- **Python**: 3.8 or later with OpenAI SDK
+- **Foundry Local**: Installed (the SDK loads the selected model and can start the optional HTTP service)
+- **Python**: 3.11–3.13 with the shared Module08 requirements and OpenAI SDK
 - **Azure OpenAI**: Valid endpoint and API key (for cloud inference)
 
 ## Installation
@@ -31,10 +31,7 @@ This sample showcases:
    pip install -r requirements.txt
    ```
 
-3. **Start Foundry Local (for local mode):**
-   ```cmd
-   foundry run phi-4-mini
-   ```
+3. **Choose a local model (optional):** set `MODEL` to a catalog alias; the default is `qwen3-0.6b`.
 
 ## Usage Scenarios
 
@@ -43,16 +40,7 @@ This sample showcases:
 **Option 1: Using FoundryLocalManager (Recommended)**
 ```cmd
 # Automatic service discovery and model management
-set MODEL=phi-4-mini
-python samples\02\sdk_quickstart.py
-```
-
-**Option 2: Manual Configuration**
-```cmd
-# Manual endpoint configuration
-set BASE_URL=http://localhost:<port>
-set MODEL=phi-4-mini
-set API_KEY=
+set MODEL=qwen3-0.6b
 python samples\02\sdk_quickstart.py
 ```
 
@@ -75,13 +63,18 @@ The sample uses a factory pattern to create appropriate clients:
 
 ```python
 def create_foundry_client():
-    """Create Foundry Local client with SDK management."""
-    manager = FoundryLocalManager(alias)
-    client = OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
-    )
-    return client, manager.get_model_info(alias).id
+    """Load a local model and create its OpenAI-compatible client."""
+    alias = os.environ.get("MODEL", "qwen3-0.6b")
+    FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-02"))
+    manager = FoundryLocalManager.instance
+    model = manager.catalog.get_model(alias)
+    model.download()
+    model.load()
+    manager.start_web_service()
+    client = OpenAI(base_url=f"{manager.urls[0]}/v1", api_key="none")
+    return client, model.id, manager, model
+
+# After local use: client.close(); manager.stop_web_service(); model.unload(); manager.close()
 
 def create_azure_client():
     """Create Azure OpenAI client."""
@@ -115,9 +108,7 @@ for chunk in stream:
 
 | Variable | Description | Default | Required |
 |----------|-------------|---------|----------|
-| `MODEL` | Model alias to use | `phi-4-mini` | No |
-| `BASE_URL` | Foundry Local endpoint | `http://localhost:<port>` | No |
-| `API_KEY` | API key (optional for local) | `""` | No |
+| `MODEL` | Foundry Local alias or Azure deployment name | `qwen3-0.6b` | No |
 
 ### Azure OpenAI Configuration
 
@@ -135,12 +126,11 @@ for chunk in stream:
 The sample automatically detects the appropriate service based on environment variables:
 
 1. **Azure Mode**: If `AZURE_OPENAI_ENDPOINT` and `AZURE_OPENAI_API_KEY` are set
-2. **Foundry SDK Mode**: If Foundry Local SDK is available
-3. **Manual Mode**: Fallback to manual configuration
+2. **Foundry Local**: Used by default when Azure credentials are not configured
 
 ### Error Handling
 
-- Graceful fallback from SDK to manual configuration
+- Clear error messages for troubleshooting
 - Clear error messages for troubleshooting
 - Proper exception handling for network issues
 - Validation of required environment variables
@@ -165,7 +155,7 @@ The sample automatically detects the appropriate service based on environment va
 
 ### Common Issues
 
-1. **"Could not use Foundry SDK" warning:**
+1. **SDK import error:**
    ```cmd
    pip install foundry-local-sdk
    ```
@@ -179,10 +169,6 @@ The sample automatically detects the appropriate service based on environment va
 
 3. **Model not available:**
    ```cmd
-   # For Foundry Local
-   foundry model list
-   foundry run your-model-name
-   
    # For Azure OpenAI
    # Check your deployment name in Azure Portal
    ```
@@ -190,9 +176,7 @@ The sample automatically detects the appropriate service based on environment va
 ### Health Checks
 
 ```cmd
-# Foundry Local
-foundry server status
-curl http://localhost:<port>/v1/models
+# Foundry Local starts its optional HTTP service through the Python SDK.
 
 # Azure OpenAI
 curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/deployments?api-version=2024-08-01-preview"

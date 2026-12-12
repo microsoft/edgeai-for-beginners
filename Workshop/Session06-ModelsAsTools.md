@@ -15,7 +15,7 @@ Treat models as composable tools inside a local AI operating layer. This session
 ## Prerequisites
 
 - Sessions 1–5 completed
-- Multiple local models cached (e.g., `phi-4-mini`, `deepseek-coder-1.3b`, `qwen2.5-0.5b`)
+- Multiple local models cached (e.g., `phi-4-mini`, `qwen2.5-coder-0.5b`, `qwen2.5-0.5b`)
 
 ### Cross-Platform Environment Snippet
 
@@ -24,7 +24,7 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 openai>=2.24.0
 ```
 
 macOS / Linux:
@@ -32,7 +32,7 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 openai>=2.24.0
 ```
 
 Remote/VM service access from macOS:
@@ -52,7 +52,7 @@ CATALOG = {
     "capabilities": ["general", "reasoning", "summarize"],
     "priority": 2
   },
-  "deepseek-coder-1.3b": {
+  "qwen2.5-coder-0.5b": {
     "capabilities": ["code", "refactor", "explain_code"],
     "priority": 1
   },
@@ -185,7 +185,7 @@ Enhancements:
 
 ```powershell
 foundry run phi-4-mini
-foundry run deepseek-coder-1.3b
+foundry run qwen2.5-coder-0.5b
 python samples/06-tools/router.py
 python samples/06-tools/pipeline.py
 ```
@@ -225,7 +225,7 @@ An engineering productivity tool receives heterogeneous tasks: refactor code, su
 ```python
 CATALOG = {
     "phi-4-mini": {"capabilities": ["general", "summarize"], "priority": 2},
-    "deepseek-coder-1.3b": {"capabilities": ["code", "refactor"], "priority": 1},
+    "qwen2.5-coder-0.5b": {"capabilities": ["code", "refactor"], "priority": 1},
     "qwen2.5-0.5b": {"capabilities": ["classification", "fast"], "priority": 3}
 }
 ```

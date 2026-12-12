@@ -6,14 +6,10 @@ This sample demonstrates a coordinator + specialists pattern using Foundry Local
 ```cmd
 cd Module08
 .\.venv\Scripts\activate
-foundry run phi-4-mini
 python -m samples.05.agents.coordinator
 ```
 
-## Validate
-```cmd
-curl http://localhost:<port>/v1/models
-```
+The SDK downloads and loads the default `qwen3-0.6b` model, then starts its optional HTTP service.
 
 ## Troubleshooting
 - If VS Code flags `import specialists` unresolved in `coordinator.py`, ensure you run as a module and the interpreter points to `Module08/.venv`:

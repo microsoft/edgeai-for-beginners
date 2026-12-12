@@ -32,13 +32,13 @@ foundry server start
 
 ```cmd
 # List available models
-foundry model list
+foundry model ls
 
 # Load your preferred model
-foundry run phi-4-mini
+foundry run qwen3-0.6b
 
 # Verify model is running
-foundry status
+foundry model ls
 ```
 
 ## Quick Setup (Recommended)
@@ -78,7 +78,7 @@ docker run -d `
 
 ### Step 3: Test the Connection
 
-1. Select your model from the dropdown (e.g., "phi-4-mini")
+1. Select your model from the dropdown (e.g., "qwen3-0.6b")
 2. Type a test message: "Hello! Can you introduce yourself?"
 3. You should see a streaming response from your local model
 
@@ -132,7 +132,7 @@ docker run -d \
 ```cmd
 # 1. Verify Foundry Local is running
 foundry server status
-foundry status
+foundry model ls
 
 # 2. Test API endpoint directly
 curl http://localhost:<port>/v1/models
@@ -151,7 +151,7 @@ docker restart open-webui
 **Debugging Steps**:
 ```cmd
 # Check if model is loaded in Foundry Local
-foundry model list
+foundry model ls
 
 # Test API response
 curl -X GET http://localhost:<port>/v1/models \
@@ -165,7 +165,7 @@ curl -X GET http://localhost:<port>/v1/models \
 # Restart the local server and load the model again
 foundry server stop
 foundry server start
-foundry run phi-4-mini
+foundry run qwen3-0.6b
 
 # Wait for model to fully load, then refresh Open WebUI
 ```
@@ -196,7 +196,7 @@ ipconfig | findstr IPv4
 ### Performance Issues
 
 **Slow Responses**:
-1. Check model is using GPU acceleration: `foundry status`
+1. Check model is using GPU acceleration: `foundry model ls`
 2. Verify sufficient system resources (RAM/GPU memory)
 3. Consider using a smaller model for testing
 
@@ -246,7 +246,7 @@ docker restart open-webui
 **Development Workflow**:
 ```cmd
 # Terminal 1: Start Foundry Local with development model
-foundry run phi-4-mini
+foundry run qwen3-0.6b
 
 # Terminal 2: Start Open WebUI for testing
 docker run --rm -p 3000:8080 \
@@ -257,7 +257,7 @@ docker run --rm -p 3000:8080 \
 # Terminal 3: Test API directly for debugging
 curl -X POST http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -d '{"model":"phi-4-mini","messages":[{"role":"user","content":"test"}]}'
+  -d '{"model":"qwen3-0.6b","messages":[{"role":"user","content":"test"}]}'
 ```
 
 ## Production Deployment

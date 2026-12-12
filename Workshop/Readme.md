@@ -153,7 +153,7 @@ By the end of this workshop, you will have created:
 - **GPU** (optional): CUDA-compatible or Qualcomm NPU for acceleration
 
 **Software Requirements:**
-- **Python 3.8+** ([Download](https://www.python.org/downloads/))
+- **Python 3.11+** ([Download](https://www.python.org/downloads/))
 - **Microsoft Foundry Local** ([Installation Guide](#install-foundry-local))
 - **Git** ([Download](https://git-scm.com/downloads))
 - **Visual Studio Code** (recommended) ([Download](https://code.visualstudio.com/))
@@ -377,15 +377,15 @@ export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:<port>/v1
 
 | Variable | Purpose | Example |
 |----------|---------|---------|
-| `FOUNDRY_LOCAL_ALIAS` | Default single model alias for basic samples | `phi-4-mini` |
-| `SLM_ALIAS` / `LLM_ALIAS` | Explicit SLM vs larger model for comparison | `phi-4-mini` / `gpt-oss-20b` |
-| `BENCH_MODELS` | Comma list of aliases to benchmark | `qwen2.5-0.5b,mistral-7b` |
+| `FOUNDRY_LOCAL_ALIAS` | Default single model alias for basic samples | `qwen3-0.6b` |
+| `SLM_ALIAS` / `LLM_ALIAS` | Explicit SLM vs larger model for comparison | `qwen3-0.6b` / `qwen2.5-7b` |
+| `BENCH_MODELS` | Comma list of aliases to benchmark | `qwen2.5-0.5b,mistral-7b-v0.2` |
 | `BENCH_ROUNDS` | Benchmark repetitions per model | `3` |
 | `BENCH_PROMPT` | Prompt used in benchmarking | `Explain retrieval augmented generation briefly.` |
 | `EMBED_MODEL` | Sentence-transformers embedding model | `sentence-transformers/all-MiniLM-L6-v2` |
 | `RAG_QUESTION` | Override test query for RAG pipeline | `Why use RAG with local inference?` |
 | `AGENT_QUESTION` | Override agents pipeline query | `Explain why edge AI matters for compliance.` |
-| `AGENT_MODEL_PRIMARY` | Model alias for research agent | `phi-4-mini` |
+| `AGENT_MODEL_PRIMARY` | Model alias for research agent | `qwen3-0.6b` |
 | `AGENT_MODEL_EDITOR` | Model alias for editor agent (can differ) | `gpt-oss-20b` |
 | `SHOW_USAGE` | When `1`, prints token usage per completion | `1` |
 | `RETRY_ON_FAIL` | When `1`, retry once on transient chat errors | `1` |
@@ -421,7 +421,7 @@ This reduces duplication and highlights best practices for efficient local model
 ### Deterministic Quick Start
 
 ```powershell
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 python Workshop\tests\smoke.py
 ```
@@ -522,11 +522,11 @@ chmod +x .git/hooks/pre-commit
 
 | Task | CLI One-Liner | SDK (Python) Equivalent | Notes |
 |------|---------------|-------------------------|-------|
-| Run a model once (prompt) | `foundry complete phi-4-mini "Hello"` | `manager=FoundryLocalManager("phi-4-mini"); client=OpenAI(base_url=manager.endpoint, api_key=manager.api_key or "not-needed"); client.chat.completions.create(model=manager.get_model_info("phi-4-mini").id, messages=[{"role":"user","content":"Hello"}])` | SDK bootstraps service & caching automatically |
-| Download (cache) model | `foundry model download qwen2.5-0.5b` | `FoundryLocalManager("qwen2.5-0.5b")  # triggers download/load` | Manager picks best variant if alias maps to multiple builds |
+| Run a model once (prompt) | `foundry complete qwen3-0.6b "Hello"` | Initialize `FoundryLocalManager` with `Configuration`, use `manager.catalog.get_model("qwen3-0.6b")`, download/load it, call `manager.start_web_service()`, then use `manager.urls[0] + "/v1"` | SDK 2.5.0 singleton and optional web service pattern |
+| Download (cache) model | `foundry model download qwen2.5-0.5b` | `model = manager.catalog.get_model("qwen2.5-0.5b"); model.download()` | Resolve the model from the SDK catalog |
 | List catalog | `foundry model list` | `# use manager for each alias or maintain known list` | CLI aggregates; SDK currently per-alias instantiation |
-| List cached models | `foundry cache list` | `manager.list_cached_models()` | After manager init (any alias) |
-| Get endpoint URL | (implicit) | `manager.endpoint` | Used to create OpenAI-compatible client |
+| List cached models | `foundry cache list` | Use the Foundry Local CLI to inspect downloaded models | SDK 2.5.0 manages models through the catalog |
+| Get endpoint URL | (implicit) | `manager.urls[0] + "/v1"` | Requires configuring the optional web service |
 | Warm a model | `foundry run <alias>` then first prompt | `chat_once(alias, messages=[...])` (utility) | Utilities handle initial cold latency warmup |
 | Measure latency | `python -m session03.benchmark_oss_models` | `import benchmark_oss_models` (or new exporter script) | Prefer script for consistent metrics |
 | Stop / unload model | `foundry model unload <alias>` | (Not exposed – restart service / process) | Typically not required for workshop flow |
@@ -539,7 +539,7 @@ Use the script `Workshop/scripts/export_benchmark_markdown.py` to run a fresh be
 ### Example
 
 ```powershell
-python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b,mistral-7b" --prompt "Explain retrieval augmented generation briefly." --rounds 3 --output benchmark_report.md
+python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b,mistral-7b-v0.2" --prompt "Explain retrieval augmented generation briefly." --rounds 3 --output benchmark_report.md
 ```
 
 Generated files:

@@ -27,7 +27,7 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 openai>=2.24.0 numpy
 ```
 
 macOS / Linux:
@@ -35,7 +35,7 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 openai>=2.24.0 numpy
 ```
 
 When benchmarking from macOS against a Windows host service, set:
@@ -52,8 +52,8 @@ export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:<port>/v1
 foundry model list
 
 # Download a set of comparison targets
-foundry model download mistral-7b
-foundry model download gemma-2-2b
+foundry model download mistral-7b-v0.2
+foundry model download qwen3-1.7b
 foundry model download qwen2.5-0.5b
 
 # Verify cache
@@ -66,8 +66,8 @@ foundry cache list
 foundry run qwen2.5-0.5b
 foundry complete qwen2.5-0.5b "List three benefits of local inference."
 
-foundry run mistral-7b
-foundry complete mistral-7b "Explain retrieval augmented generation in one paragraph."
+foundry run mistral-7b-v0.2
+foundry complete mistral-7b-v0.2 "Explain retrieval augmented generation in one paragraph."
 ```
 
 ### 3. Benchmark Script (8 min)
@@ -86,8 +86,8 @@ from openai import OpenAI
 
 MODELS = [
     "qwen2.5-0.5b",
-    "gemma-2-2b",
-    "mistral-7b",
+    "qwen3-1.7b",
+    "mistral-7b-v0.2",
 ]
 
 PROMPT = "Explain the principle of retrieval augmented generation in 2 sentences."
@@ -220,7 +220,7 @@ https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
 | Issue | Cause | Fix |
 |-------|-------|-----|
-| OOM on mistral-7b | Insufficient RAM/GPU | Stop other models; try smaller variant |
+| OOM on mistral-7b-v0.2 | Insufficient RAM/GPU | Stop other models; try smaller variant |
 | Slow first response | Cold load | Keep warm with a periodic lightweight prompt |
 | Download stalls | Network instability | Retry; prefetch during off-peak |
 

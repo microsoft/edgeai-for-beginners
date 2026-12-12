@@ -16,7 +16,7 @@ foundry --version
 foundry server status
 
 # Load a model
-foundry run phi-4-mini
+foundry run qwen3-0.6b
 ```
 
 ### 2. Configure Environment
@@ -51,7 +51,7 @@ python -m session01.chat_bootstrap "Your question here"
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `FOUNDRY_LOCAL_ALIAS` | `phi-4-mini` | Default model for samples |
+| `FOUNDRY_LOCAL_ALIAS` | `qwen3-0.6b` | Default model for samples |
 | `FOUNDRY_LOCAL_ENDPOINT` | (empty) | Override service endpoint |
 | `PYTHONPATH` | Workshop paths | Python module search path |
 
@@ -80,7 +80,7 @@ FOUNDRY_LOCAL_ENDPOINT=http://192.168.1.50:<port>/v1
 #### Session 03: Benchmarking
 | Variable | Default | Purpose |
 |----------|---------|---------|
-| `BENCH_MODELS` | `phi-4-mini,qwen2.5-0.5b` | Models to benchmark |
+| `BENCH_MODELS` | `qwen3-0.6b,qwen2.5-0.5b` | Models to benchmark |
 | `BENCH_ROUNDS` | `3` | Iterations per model |
 | `BENCH_PROMPT` | Pre-configured | Test prompt |
 | `BENCH_STREAM` | `0` | Measure first-token latency |
@@ -88,7 +88,7 @@ FOUNDRY_LOCAL_ENDPOINT=http://192.168.1.50:<port>/v1
 #### Session 04: Model Comparison
 | Variable | Default | Purpose |
 |----------|---------|---------|
-| `SLM_ALIAS` | `phi-4-mini` | Small language model |
+| `SLM_ALIAS` | `qwen3-0.6b` | Small language model |
 | `LLM_ALIAS` | `qwen2.5-7b` | Large language model |
 | `COMPARE_PROMPT` | Pre-configured | Comparison prompt |
 | `COMPARE_RETRIES` | `2` | Retry attempts |
@@ -96,8 +96,8 @@ FOUNDRY_LOCAL_ENDPOINT=http://192.168.1.50:<port>/v1
 #### Session 05: Multi-Agent Orchestration
 | Variable | Default | Purpose |
 |----------|---------|---------|
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | Researcher agent model |
-| `AGENT_MODEL_EDITOR` | `phi-4-mini` | Editor agent model |
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | Researcher agent model |
+| `AGENT_MODEL_EDITOR` | `qwen3-0.6b` | Editor agent model |
 | `AGENT_QUESTION` | Pre-configured | Test question |
 
 ### Reliability Configuration
@@ -112,17 +112,17 @@ FOUNDRY_LOCAL_ENDPOINT=http://192.168.1.50:<port>/v1
 
 ### Development Setup (Fast Iteration)
 ```bash
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-SLM_ALIAS=phi-4-mini
-LLM_ALIAS=phi-4-mini
-BENCH_MODELS=phi-4-mini
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+SLM_ALIAS=qwen3-0.6b
+LLM_ALIAS=qwen3-0.6b
+BENCH_MODELS=qwen3-0.6b
 SHOW_USAGE=1
 ```
 
 ### Production Setup (Quality Focus)
 ```bash
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-SLM_ALIAS=phi-4-mini
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+SLM_ALIAS=qwen3-0.6b
 LLM_ALIAS=qwen2.5-7b
 AGENT_MODEL_PRIMARY=phi-4-mini
 AGENT_MODEL_EDITOR=qwen2.5-7b
@@ -131,21 +131,21 @@ SHOW_USAGE=0
 
 ### Benchmarking Setup
 ```bash
-BENCH_MODELS=phi-4-mini,qwen2.5-0.5b,qwen2.5-7b
+BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b,qwen2.5-7b
 BENCH_ROUNDS=5
 BENCH_STREAM=1
 ```
 
 ### Multi-Agent Specialization
 ```bash
-AGENT_MODEL_PRIMARY=phi-4-mini        # Fast for research
+AGENT_MODEL_PRIMARY=qwen3-0.6b        # Small default model
 AGENT_MODEL_EDITOR=qwen2.5-7b         # Quality for editing
 ```
 
 ### Remote Development
 ```bash
 FOUNDRY_LOCAL_ENDPOINT=http://dev-server.local:<port>/v1
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 ```
 
 ## Recommended Models
@@ -164,7 +164,7 @@ FOUNDRY_LOCAL_ALIAS=phi-4-mini
 - `phi-4-mini` - Good quality, lower resources
 
 **Code Generation:**
-- `deepseek-coder-1.3b` - Specialized for code
+- `qwen2.5-coder-0.5b` - Specialized for code
 - `phi-4-mini` - General purpose coding
 
 ### By Resource Availability
@@ -336,20 +336,28 @@ print(f"  AGENT_MODEL_EDITOR: {os.getenv('AGENT_MODEL_EDITOR')}")
 ```python
 # test_connection.py
 import os
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 
-alias = os.getenv('FOUNDRY_LOCAL_ALIAS', 'phi-4-mini')
-endpoint = os.getenv('FOUNDRY_LOCAL_ENDPOINT')
+alias = os.getenv('FOUNDRY_LOCAL_ALIAS', 'qwen3-0.6b')
+endpoint = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://127.0.0.1:0').rstrip('/')
+if endpoint.endswith('/v1'):
+    endpoint = endpoint[:-3]
 
 try:
-    if endpoint:
-        manager = FoundryLocalManager(alias, endpoint=endpoint)
-    else:
-        manager = FoundryLocalManager(alias)
-    
-    print(f"✓ Connected to {manager.endpoint}")
-    print(f"✓ Model: {manager.get_model_info(alias).id}")
-    print(f"✓ Available models: {len(manager.list_models())}")
+    config = Configuration(
+        app_name="edgeai-for-beginners-workshop",
+        web={"urls": endpoint},
+    )
+    FoundryLocalManager.initialize(config)
+    manager = FoundryLocalManager.instance
+    model = manager.catalog.get_model(alias)
+    if model is None:
+        raise ValueError(f"Model {alias!r} was not found in the catalog")
+    model.download()
+    model.load()
+    manager.start_web_service()
+    print(f"✓ Connected to {manager.urls[0]}/v1")
+    print(f"✓ Model: {model.id}")
 except Exception as e:
     print(f"✗ Connection failed: {e}")
 ```
@@ -393,7 +401,7 @@ FOUNDRY_LOCAL_ENDPOINT=${PROD_FOUNDRY_ENDPOINT}
 ## SDK Documentation
 
 - **Main Repository**: https://github.com/microsoft/Foundry-Local
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
+- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 - **API Documentation**: Check SDK repository for latest
 
 ## Additional Resources
@@ -405,4 +413,4 @@ FOUNDRY_LOCAL_ENDPOINT=${PROD_FOUNDRY_ENDPOINT}
 
 **Last Updated**: 2025-01-08  
 **Version**: 2.0  
-**SDK**: Foundry Local Python SDK (latest)
+**SDK**: Foundry Local Python SDK 2.5.0

@@ -3,8 +3,8 @@
 ## Installation
 
 ```bash
-# Install SDK
-pip install foundry-local-sdk openai
+# Install the pinned Python SDK
+pip install foundry-local-sdk==2.5.0 openai>=2.24.0
 
 # Install Foundry Local service
 # Windows
@@ -31,30 +31,37 @@ foundry server stop
 foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 
 # Get model info
-foundry model info phi-4-mini
+foundry model info qwen3-0.6b
 ```
 
 ## Basic Usage Pattern
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
-# Initialize manager (starts service if needed)
-alias = "phi-4-mini"
-manager = FoundryLocalManager(alias)
-
-# Create OpenAI-compatible client
-client = OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+alias = "qwen3-0.6b"
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web={"urls": "http://127.0.0.1:0"},
 )
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
 
-# Get model ID
-model_id = manager.get_model_info(alias).id
+# Download and load the catalog model.
+model = manager.catalog.get_model(alias)
+if model is None:
+    raise ValueError(f"Model {alias!r} was not found in the catalog")
+model.download()
+model.load()
+model_id = model.id
+
+# Start the optional service before reading its bound endpoint.
+manager.start_web_service()
+client = OpenAI(base_url=f"{manager.urls[0].rstrip('/')}/v1", api_key="none")
 
 # Chat completion
 response = client.chat.completions.create(
@@ -118,11 +125,12 @@ os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>'
 
 | Alias | Size | Best For |
 |-------|------|----------|
+| `qwen3-0.6b` | 0.6B | Small CPU-capable chat |
 | `phi-4-mini` | ~4B | General, summarization |
 | `phi-3.5-mini` | ~3.5B | Code, refactoring |
 | `qwen2.5-0.5b` | ~0.5B | Fast classification |
 | `qwen2.5-coder-0.5b` | ~0.5B | Code generation |
-| `gemma-2b` | ~2B | Creative writing |
+| `qwen3-1.7b` | 1.7B | Creative writing |
 
 ## Error Handling
 
@@ -130,7 +138,7 @@ os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>'
 from openai import OpenAIError
 
 try:
-    text, usage = chat_once('phi-4-mini', messages=[...])
+    text, usage = chat_once('qwen3-0.6b', messages=[...])
 except RuntimeError as e:
     print(f"Manager initialization failed: {e}")
     print("Check: foundry server status")
@@ -162,14 +170,14 @@ curl http://localhost:<port>/v1/models
 foundry model list
 
 # Download if needed
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 ```
 
 ### Import Error
 ```bash
 # Reinstall SDK
 pip uninstall foundry-local-sdk
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 ```
 
 ## Advanced: Multiple Models
@@ -216,11 +224,8 @@ for alias, (client, model_id) in clients.items():
 ```bash
 # Install everything
 winget install Microsoft.FoundryLocal
-pip install foundry-local-sdk openai
-
-# Start service
-foundry server start
+pip install foundry-local-sdk==2.5.0 openai>=2.24.0
 
 # Test in Python
-python -c "from foundry_local import FoundryLocalManager; from openai import OpenAI; m = FoundryLocalManager('phi-4-mini'); c = OpenAI(base_url=m.endpoint, api_key=m.api_key); r = c.chat.completions.create(model=m.get_model_info('phi-4-mini').id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; from openai import OpenAI; FoundryLocalManager.initialize(Configuration(app_name='workshop', web={'urls':'http://127.0.0.1:0'})); m=FoundryLocalManager.instance; model=m.catalog.get_model('qwen3-0.6b'); model.download(); model.load(); m.start_web_service(); c=OpenAI(base_url=m.urls[0]+'/v1', api_key='none'); r=c.chat.completions.create(model=model.id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
 ```

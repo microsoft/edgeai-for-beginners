@@ -74,8 +74,9 @@ Opens at: `http://localhost:3000`
 ## Prerequisites
 
 - **Foundry Local**: Installed and running ([Download](https://aka.ms/foundry-local-installer))
-- **Python**: 3.10+ with virtual environment
-- **Model**: At least one loaded (`foundry run phi-4-mini`)
+- **Python**: 3.11 to 3.13 with virtual environment
+- **Chainlit**: 2.12.0, installed from `Module08/requirements.txt`
+- **Model**: A compatible local model, such as `qwen3-0.6b`
 - **Browser**: Chrome/Edge with WebGPU support for demos
 - **Docker**: For Open WebUI (optional)
 

@@ -39,7 +39,7 @@ Open a terminal and run the following command:
 ```cmd
 foundry model --help
 foundry model list
-foundry run gpt-oss-20b
+foundry run qwen3-0.6b
 ```
 - Service:
 ```cmd
@@ -56,6 +56,8 @@ foundry cache list
 Notes:
 - The service exposes an OpenAI-compatible REST API. The endpoint port is dynamically allocated; use `foundry server status` to discover it.
 - Use the SDKs for convenience; they handle endpoint discovery automatically where supported.
+- For Windows Foundry Local v2.5.0, the small-chat alias `qwen3-0.6b` resolves to `qwen3-0.6b-generic-cpu:4`. Use the alias with the CLI and the resolved variant ID in OpenAI-compatible requests. Catalog entries and usable variants depend on the device, hardware, and catalog availability; check `foundry model list` on the target machine.
+- See the [Foundry Local v2.5.0 release notes](https://github.com/microsoft/Foundry-Local/releases/tag/v2.5.0), [v2.5.0 SDK quickstarts](https://github.com/microsoft/foundry-local/blob/releases/rel-2.5.0/README.md), and [current SDK reference](https://learn.microsoft.com/en-us/azure/foundry-local/reference/reference-sdk-current).
 
 ## 3) Discover the Local Endpoint (Dynamic Port)
 
@@ -73,7 +75,7 @@ python - <<PY
 from openai import OpenAI
 client = OpenAI(base_url="%BASE_URL%/v1", api_key="")
 resp = client.chat.completions.create(
-    model="gpt-oss-20b",
+    model="qwen3-0.6b-generic-cpu:4",
     messages=[{"role":"user","content":"Say hello from Foundry Local."}],
     max_tokens=64,
 )
@@ -91,7 +93,7 @@ High-level flow (see docs for steps):
 ```cmd
 foundry cache cd models
 foundry cache list
-foundry run llama-3.2 --verbose
+foundry run qwen3-0.6b
 ```
 Docs:
 - BYOM compile: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
