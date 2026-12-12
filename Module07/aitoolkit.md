@@ -233,7 +233,7 @@ openai = project.get_openai_client()
 
 For applications using the OpenAI SDK directly, set `model` to the deployment name. Set `AZURE_INFERENCE_CREDENTIAL` to the Foundry API key, or use a Microsoft Entra token provider instead.
 
-**Deployment review policy:** This review requires at least eight months of runway from December 12, 2026. Deploy only a Microsoft Foundry model whose published retirement date is August 12, 2027, or later. Before deployment, re-check the live [Microsoft Foundry model retirement schedule](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) for the exact model/version and applicable deployment offer. If the schedule doesn't publish an eligible date, don't assume the model meets this policy. The deployment name below is a placeholder; don't hard-code a model ID from this guide.
+**Deployment review policy:** This review requires at least eight months of runway from December 12, 2026. Deploy only an exact GA Microsoft Foundry model/version/offer/region when official lifecycle evidence shows it won't be deprecated before August 12, 2027. Check the live [Microsoft Foundry model retirement schedule](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) and [region availability](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability). A retirement date after the cutoff doesn't establish a later deprecation date. If the sources don't prove the required runway, leave the deployment as a placeholder and don't claim compliance.
 
 ```python
 import os

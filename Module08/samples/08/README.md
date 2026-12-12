@@ -107,7 +107,7 @@ $env:AZURE_OPENAI_ENDPOINT="your-endpoint"
 $env:AZURE_OPENAI_MODEL="your-deployment-name"
 ```
 
-For cloud deployments, choose an exact Foundry model/offer with a published retirement date on or after 2027-08-12, and verify the live retirement schedule.
+For cloud deployments, use an exact GA Foundry model/version/offer/region only when official lifecycle evidence shows it won't be deprecated before 2027-08-12. A retirement date after the cutoff doesn't prove the model remains non-deprecated through that date. Keep the deployment name as a placeholder if the lifecycle sources don't establish the required runway.
 
 ### 4. Run the Application
 ```bash
