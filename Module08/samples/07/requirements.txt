@@ -1,4 +1,4 @@
-foundry-local-sdk==1.0.0
+foundry-local-sdk==2.5.0
 requests>=2.31.0
 aiohttp>=3.9.0
 asyncio-throttle>=1.0.0
