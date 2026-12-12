@@ -2,6 +2,18 @@
 
 All notable changes to EdgeAI for Beginners are documented here. This project uses date-based entries and the Keep a Changelog style (Added, Changed, Fixed, Removed, Docs, Moved).
 
+## 2026-12-12
+
+### Changed
+- Updated Foundry Local CLI examples to use current `foundry run`, `foundry server`, and model/cache commands.
+- Clarified that Foundry Local assigns a dynamic port and that samples should use the endpoint shown by `foundry server status`.
+- Removed unsupported aggregate course-duration and Phi Silica performance claims.
+- Updated Gemma and Qwen guidance to distinguish available model weights from license terms and to reference current model cards.
+
+### Fixed
+- Corrected Workshop validation-script import matching and a Python syntax error.
+- Updated the Workshop smoke runner to invoke samples as modules and use current Foundry Local status commands.
+
 ## 2025-10-30
 
 ### Added - Module06 AI Agents Comprehensive Enhancement

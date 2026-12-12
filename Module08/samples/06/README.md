@@ -10,9 +10,9 @@ This sample implements a minimal router + tool registry that selects a model bas
 cd Module08
 .\.venv\Scripts\activate
 REM Start whatever models you plan to route to
-foundry model run phi-4-mini
-foundry model run qwen2.5-7b
-foundry model run deepseek-r1-7b
+foundry run phi-4-mini
+foundry run qwen2.5-7b
+foundry run deepseek-r1-7b
 
 python samples\06\router.py "Explain how local-first AI improves privacy in two sentences."
 ```
@@ -21,7 +21,7 @@ python samples\06\router.py "Explain how local-first AI improves privacy in two 
 - The router uses simple keyword heuristics to pick between `general`, `reasoning`, and `code` tools and prints `/v1/models` on start.
 - Configure via environment variables:
 ```cmd
-set BASE_URL=http://localhost:8000
+set BASE_URL=http://localhost:<port>
 set API_KEY=
 REM Override models per tool
 set GENERAL_MODEL=phi-4-mini

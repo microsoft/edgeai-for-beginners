@@ -157,13 +157,13 @@ Foundry Local is required to run the samples. Download and install from the offi
 **Quick Start:**
 ```bash
 # Run your first model (auto-downloads if needed)
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # List available models
-foundry model ls
+foundry model list
 
 # Check service status
-foundry service status
+foundry server status
 ```
 
 **Note**: Foundry Local automatically selects the best model variant for your hardware (CUDA GPU, Qualcomm NPU, or CPU).
@@ -412,18 +412,18 @@ pip install foundry-local-sdk openai
 ### Starting Foundry Local
 ```bash
 # Start service and run a model (auto-downloads if needed)
-foundry model run phi-3.5-mini
+foundry run phi-3.5-mini
 
 # Or use model aliases for automatic hardware optimization
-foundry model run phi-4-mini
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-coder-0.5b
+foundry run phi-4-mini
+foundry run qwen2.5-0.5b
+foundry run qwen2.5-coder-0.5b
 
 # Check service status
-foundry service status
+foundry server status
 
 # List available models
-foundry model ls
+foundry model list
 ```
 
 ### SDK Usage (Python)
@@ -453,12 +453,12 @@ response = client.chat.completions.create(
 ### Verifying Foundry Local
 ```bash
 # Service status and endpoint
-foundry service status
+foundry server status
 
 # List loaded models (REST API)
 curl http://localhost:<port>/v1/models
 
-# Note: Port is displayed when running 'foundry service status'
+# Note: Port is displayed when running 'foundry server status'
 ```
 
 ### Environment Variables for Samples
@@ -471,7 +471,7 @@ set MODEL=phi-4-mini  # or phi-3.5-mini, qwen2.5-0.5b, qwen2.5-coder-0.5b
 set API_KEY=            # Not required for local usage
 
 # Manual endpoint (if not using SDK)
-# Port is shown via 'foundry service status'
+# Port is shown via 'foundry server status'
 set BASE_URL=http://localhost:<port>
 
 # For Azure OpenAI fallback (optional)
@@ -522,18 +522,18 @@ No build process - samples are run directly with Python interpreter.
 **Solution:**
 ```bash
 # Check if service is running
-foundry service status
+foundry server status
 
 # Start service with a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Or explicitly start service
-foundry service start
+foundry server start
 
 # List loaded models
-foundry model ls
+foundry model list
 
-# Verify via REST API (port shown in 'foundry service status')
+# Verify via REST API (port shown in 'foundry server status')
 curl http://localhost:<port>/v1/models
 ```
 
@@ -583,8 +583,8 @@ npm install
 ```bash
 # Check internet connectivity
 # Clear model cache and retry
-foundry model remove <model-alias>
-foundry model run <model-alias>
+foundry cache remove <model-alias>
+foundry run <model-alias>
 
 # Check available disk space (models can be 2-16GB)
 # Verify firewall settings allow downloads

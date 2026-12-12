@@ -414,7 +414,7 @@ foundry_service = OpenAIChatCompletion(
     service_id="foundry_chat",
     ai_model_id="phi-4-mini",
     api_key="not-needed",
-    base_url="http://localhost:5273/v1"
+    base_url="http://localhost:<port>/v1"
 )
 kernel.add_service(foundry_service)
 

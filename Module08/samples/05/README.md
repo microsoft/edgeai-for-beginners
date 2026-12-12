@@ -6,13 +6,13 @@ This sample demonstrates a coordinator + specialists pattern using Foundry Local
 ```cmd
 cd Module08
 .\.venv\Scripts\activate
-foundry model run phi-4-mini
+foundry run phi-4-mini
 python -m samples.05.agents.coordinator
 ```
 
 ## Validate
 ```cmd
-curl http://localhost:8000/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
 ## Troubleshooting

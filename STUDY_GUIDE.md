@@ -1,81 +1,25 @@
 # EdgeAI for Beginners: Learning Paths and Study Schedule
 
-### Concentrated Learning Path (1 week)
+The course includes an introduction and Modules 01–08. Use the paths below to
+choose a sequence that fits your goals, then select the related exercises and
+samples.
 
-| Day | Focus | Estimated Hours |
-|------|-------|------------------|
-| Day 0 | Module 0: Introduction to EdgeAI | 1-2 hours |
-| Day 1 | Module 1: EdgeAI Fundamentals | 3 hours |
-| Day 2 | Module 2: SLM Foundations | 3 hours |
-| Day 3 | Module 3: SLM Deployment | 2 hours |
-| Day 4-5 | Module 4: Model Optimization (6 frameworks) | 4 hours |
-| Day 6 | Module 5: SLMOps | 3 hours |
-| Day 7 | Module 6-7: AI Agents & Development Tools | 4 hours |
-| Day 8 | Module 8: Foundry Local Toolkit (Modern Implementation) | 1 hour |
-
-### Concentrated Learning Path (2 weeks)
-
-| Day | Focus | Estimated Hours |
-|------|-------|------------------|
-| Day 1-2 | Module 1: EdgeAI Fundamentals | 3 hours |
-| Day 3-4 | Module 2: SLM Foundations | 3 hours |
-| Day 5-6 | Module 3: SLM Deployment | 2 hours |
-| Day 7-8 | Module 4: Model Optimization | 4 hours |
-| Day 9-10 | Module 5: SLMOps | 3 hours |
-| Day 11-12 | Module 6: AI Agents | 2 hours |
-| Day 13-14 | Module 7: Development Tools | 3 hours |
-
-### Part-time Study (4 weeks)
-
-| Week | Focus | Estimated Hours |
-|------|-------|------------------|
-| Week 1 | Module 1-2: Fundamentals & SLM Foundations | 6 hours |
-| Week 2 | Module 3-4: Deployment & Optimization | 6 hours |
-| Week 3 | Module 5-6: SLMOps & AI Agents | 5 hours |
-| Week 4 | Module 7: Development Tools & Integration | 3 hours |
-
-| Day | Focus | Estimated Hours |
-|------|-------|------------------|
-| Day 0 | Module 0: Introduction to EdgeAI | 1-2 hours |
-| Day 1-2 | Module 1: EdgeAI Fundamentals | 3 hours |
-| Day 3-4 | Module 2: SLM Foundations | 3 hours |
-| Day 5-6 | Module 3: SLM Deployment | 2 hours |
-| Day 7-8 | Module 4: Model Optimization | 4 hours |
-| Day 9-10 | Module 5: SLMOps | 3 hours |
-| Day 11-12 | Module 6: SLM Agentic Systems | 2 hours |
-| Day 13-14 | Module 7: EdgeAI Implementation Samples | 2 hours |
-
-| Module | Completion Date | Hours Spent | Key Takeaways |
-|--------|----------------|-------------|--------------|
-| Module 0: Introduction to EdgeAI | | | |
-| Module 1: EdgeAI Fundamentals | | | |
-| Module 2: SLM Foundations | | | |
-| Module 3: SLM Deployment | | | |
-| Module 4: Model Optimization (6 frameworks) | | | |
-| Module 5: SLMOps | | | |
-| Module 6: SLM Agentic Systems | | | |
-| Module 7: EdgeAI Implementation Samples | | | |
-| Hands-on Exercises | | | |
-| Mini-Project | | | |
-
-### Part-time Study (4 weeks)
-
-| Week | Focus | Estimated Hours |
-|------|-------|------------------|
-| Week 1 | Module 1-2: Fundamentals & SLM Foundations | 6 hours |
-| Week 2 | Module 3-4: Deployment & Optimization | 6 hours |
-| Week 3 | Module 5-6: SLMOps & AI Agents | 5 hours |
-| Week 4 | Module 7: Development Tools & Integration | 3 hours |
+The repository does not establish one validated total duration. Module08 lists
+section estimates, but some sections reuse the same samples. Treat those
+estimates as guidance for each section, not as the time required for a unique
+end-to-end course.
 
 ## Introduction
 
 Welcome to the EdgeAI for Beginners study guide! This document is designed to help you navigate the course materials effectively and maximize your learning experience. It provides structured learning paths, suggested study schedules, key concept summaries, and supplementary resources to deepen your understanding of Edge AI technologies.
 
-This is a concise 20-hour course that delivers essential knowledge about EdgeAI in a time-efficient format, making it perfect for busy professionals and students who want to quickly gain practical skills in this emerging field.
+Use this guide to plan your study rather than as a fixed-duration course. The
+time required depends on which modules, optional samples, and exercises you
+complete.
 
 ## Course Overview
 
-This course is organized into eight comprehensive modules:
+The course has an introduction followed by eight modules:
 
 0. **Introduction to EdgeAI** - Foundation and context setting with industry applications and learning objectives
 1. **EdgeAI Fundamentals and Transformation** - Understanding the core concepts and technology shift
@@ -96,23 +40,20 @@ This course is organized into eight comprehensive modules:
 
 ## Study Schedule Recommendations
 
-### Concentrated Learning Path (1 week)
+### Concentrated Learning Path
 
-| Day | Focus | Estimated Hours |
-|------|-------|------------------|
-| Day 0 | Module 0: Introduction to EdgeAI | 1-2 hours |
-| Day 1-2 | Module 1: EdgeAI Fundamentals | 6 hours |
-| Day 3-4 | Module 2: SLM Foundations | 8 hours |
-| Day 5 | Module 3: SLM Deployment | 3 hours |
-| Day 6 | Module 8: Foundry Local Toolkit | 3 hours |
+Work through the introduction and Modules 01–08 in sequence. Focus on each
+module's learning objectives, then choose the exercises that match your
+experience and available setup.
 
-### Part-time Study (3 weeks)
+### Part-time Learning Path
 
-| Week | Focus | Estimated Hours |
-|------|-------|------------------|
-| Week 1 | Module 0: Introduction + Module 1: EdgeAI Fundamentals | 7-9 hours |
-| Week 2 | Module 2: SLM Foundations | 7-8 hours |
-| Week 3 | Module 3: SLM Deployment (3h) + Module 8: Foundry Local Toolkit (2-3h) | 5-6 hours |
+| Study block | Focus |
+|-------------|-------|
+| 1 | Modules 01–02: Edge AI fundamentals and SLM model families |
+| 2 | Modules 03–04: Local and cloud deployment and model optimization |
+| 3 | Modules 05–07: SLMOps, AI agents, and platform implementation |
+| 4 | Module 08: Foundry Local samples and optional advanced topics |
 
 ## Module 0: Introduction to EdgeAI
 
@@ -570,8 +511,8 @@ This course is organized into eight comprehensive modules:
 - Day 4: Hands-on exercises and validation - 2 hours
 
 **Part-time Study (2 weeks)**:
-- Week 1: Sessions 01-03 (6 hours total)
-- Week 2: Sessions 04-06 + exercises (5 hours total)
+- Week 1: Sessions 01–03
+- Week 2: Sessions 04–06 and selected exercises
 
 ## Module 7: EdgeAI Implementation Samples
 
@@ -684,33 +625,29 @@ This course is organized into eight comprehensive modules:
 
 ## Time Allocation Guide
 
-To help you make the most of the extended 30-hour course timeline (including Workshop), here's a suggested breakdown of how to allocate your time:
+Plan time around the topics and hands-on work you select. The repository does
+not provide a validated total for the course and Workshop together.
 
-| Activity | Time Allocation | Description |
-|----------|----------------|-------------|
-| Reading Core Materials | 12 hours | Focusing on the essential concepts in each module |
-| Hands-on Exercises | 10 hours | Practical implementation of key techniques (including Workshop) |
-| Self-Assessment | 3 hours | Testing your understanding through questions and reflection |
-| Mini-Project | 5 hours | Applying knowledge to a small practical implementation |
+| Activity | Suggested focus |
+|----------|-----------------|
+| Core materials | Read the modules that match your learning goals. |
+| Hands-on exercises | Choose exercises for the runtimes and hardware available to you. |
+| Self-assessment | Use the questions after each section to check your understanding. |
+| Mini-project | Apply one or more course concepts to a small practical project. |
 
-### Key Focus Areas by Time Constraint
+### Choose a Learning Scope
 
-**If you only have 10 hours:**
-- Complete Module 0 (Introduction) and Modules 1, 2, and 3 (core EdgeAI concepts)
-- Do at least one hands-on exercise per module
-- Focus on understanding the core concepts rather than implementation details
+**For a short introduction:**
+- Read the introduction and select the core concepts from Modules 01–03.
+- Complete one exercise that runs in your available environment.
 
-**If you can dedicate the full 20 hours:**
-- Complete all eight modules (including Introduction)
-- Perform key hands-on exercises from each module
-- Complete one mini-project from Module 7
-- Explore at least 2-3 supplementary resources
+**For a course overview:**
+- Work through the learning objectives in Modules 01–08.
+- Select hands-on exercises and a mini-project based on your interests.
 
-**If you have more than 20 hours:**
-- Complete all modules (including Introduction) with detailed exercises
-- Build multiple mini-projects
-- Explore advanced optimization techniques in Module 4
-- Implement production deployment from Module 5
+**For deeper practice:**
+- Complete optional samples and notebooks in addition to the module lessons.
+- Include the Workshop or WorkshopForAgentic materials where relevant.
 
 ## Essential Resources
 
@@ -719,7 +656,7 @@ These carefully selected resources provide the most value for your limited study
 ### Must-Read Documentation
 - [ONNX Runtime Getting Started](https://onnxruntime.ai/docs/get-started/with-python.html) - The most efficient model optimization tool
 - [Ollama Quick Start](https://github.com/ollama/ollama#get-started) - Fastest way to deploy SLMs locally
-- [Microsoft Phi Model Card](https://huggingface.co/microsoft/phi-2) - Reference for a leading edge-optimized model
+- [Microsoft Phi models](https://ai.azure.com/explore/models?q=phi) - Browse the current Phi model catalog
 - [OpenVINO Documentation](https://docs.openvino.ai/2025/index.html) - Intel's comprehensive optimization toolkit
 - [AI Toolkit for VS Code](https://code.visualstudio.com/docs/intelligentapps/overview) - Integrated EdgeAI development environment
 - [Windows AI Foundry](https://docs.microsoft.com/en-us/windows/ai/) - Windows-specific EdgeAI development platform
@@ -734,7 +671,7 @@ These carefully selected resources provide the most value for your limited study
 
 ## Progress Tracking Template
 
-Use this simplified template to track your learning progress through the 20-hour course:
+Use this template to track your learning progress:
 
 | Module | Completion Date | Hours Spent | Key Takeaways |
 |--------|----------------|-------------|---------------|
@@ -809,7 +746,7 @@ Join the discussion and connect with fellow learners:
 
 ## Conclusion
 
-EdgeAI represents the frontier of artificial intelligence implementation, bringing powerful capabilities directly to devices while addressing critical concerns about privacy, latency, and connectivity. This 20-hour course provides you with the essential knowledge and practical skills to begin working with EdgeAI technologies immediately.
+EdgeAI brings AI capabilities closer to the devices and services that use them. This guide helps you build a foundation, practise with selected samples, and explore advanced topics at your own pace.
 
 The course is deliberately concise and focused on the most important concepts, allowing you to quickly gain valuable expertise without an overwhelming time commitment. Remember that hands-on practice, even with simple examples, is the key to reinforcing what you've learned.
 

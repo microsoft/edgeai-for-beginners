@@ -8,8 +8,8 @@
 
 ```bash
 # 1. Ensure Foundry Local is running
-foundry service status
-foundry model run phi-4-mini
+foundry server status
+foundry run phi-4-mini
 
 # 2. Install dependencies
 pip install -r Workshop/requirements.txt
@@ -44,7 +44,7 @@ python -m session01.chat_bootstrap "What is edge AI?"
 set FOUNDRY_LOCAL_ALIAS=phi-4-mini
 
 # Override endpoint (optional)
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 
 # Show token usage
 set SHOW_USAGE=1
@@ -98,11 +98,11 @@ python scripts/test_samples.py --verbose
 ### Connection Error
 ```bash
 # Check Foundry Local
-foundry service status
+foundry server status
 
 # Start if needed
-foundry service start
-foundry model run phi-4-mini
+foundry server start
+foundry run phi-4-mini
 ```
 
 ### Import Error
@@ -117,10 +117,10 @@ pip install -r Workshop/requirements.txt
 ### Model Not Found
 ```bash
 # List available models
-foundry model ls
+foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry run phi-4-mini
 ```
 
 ### Slow Performance
@@ -164,7 +164,7 @@ try:
     manager, client, model_id = get_client(alias)
 except Exception as e:
     print(f"[ERROR] Failed: {e}")
-    print("[INFO] Check: foundry service status")
+    print("[INFO] Check: foundry server status")
     sys.exit(1)
 ```
 

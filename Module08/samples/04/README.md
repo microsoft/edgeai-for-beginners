@@ -18,7 +18,7 @@ A comprehensive sample demonstrating multiple approaches to building production-
 cd Module08
 
 # Start your model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Run Chainlit app (using port 8080 to avoid conflicts)
 chainlit run samples\04\app.py -w --port 8080
@@ -43,7 +43,7 @@ Opens at: `http://localhost:5173`
 ```cmd
 # Run Open WebUI with Docker
 docker run -d --name open-webui -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
@@ -75,7 +75,7 @@ Opens at: `http://localhost:3000`
 
 - **Foundry Local**: Installed and running ([Download](https://aka.ms/foundry-local-installer))
 - **Python**: 3.10+ with virtual environment
-- **Model**: At least one loaded (`foundry model run phi-4-mini`)
+- **Model**: At least one loaded (`foundry run phi-4-mini`)
 - **Browser**: Chrome/Edge with WebGPU support for demos
 - **Docker**: For Open WebUI (optional)
 
@@ -102,13 +102,13 @@ pip install -r requirements.txt
 foundry --version
 
 # Start the service
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Verify model is running
-foundry service ps
+foundry status
 ```
 
 ## Sample Applications
@@ -132,7 +132,7 @@ set MODEL=qwen2.5-7b
 chainlit run samples\04\app.py -w --port 8080
 
 # Manual endpoint configuration
-set BASE_URL=http://localhost:51211
+set BASE_URL=http://localhost:<port>
 set API_KEY=your-api-key
 chainlit run samples\04\app.py -w --port 8080
 ```
@@ -165,7 +165,7 @@ python -m http.server 5173
 **Quick Setup:**
 ```cmd
 docker run -d --name open-webui -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
@@ -177,7 +177,7 @@ docker run -d --name open-webui -p 3000:8080 \
 | Variable | Description | Default | Example |
 |----------|-------------|---------|----------|
 | `MODEL` | Model alias to use | `phi-4-mini` | `qwen2.5-7b` |
-| `BASE_URL` | Foundry Local endpoint | Auto-detected | `http://localhost:51211` |
+| `BASE_URL` | Foundry Local endpoint | Auto-detected | `http://localhost:<port>` |
 | `API_KEY` | API key (optional for local) | `""` | `your-api-key` |
 
 ## Troubleshooting
@@ -189,11 +189,11 @@ docker run -d --name open-webui -p 3000:8080 \
 1. **Service not available:**
    ```cmd
    # Check Foundry Local status
-   foundry service status
-   foundry service ps
+   foundry server status
+   foundry status
    
-   # Validate API endpoint (note: port 51211)
-   curl http://localhost:51211/v1/models
+   # Validate API endpoint; replace <port> with the value from `foundry server status`.
+   curl http://localhost:<port>/v1/models
    ```
 
 2. **Port conflicts:**
@@ -245,7 +245,7 @@ docker run -d --name open-webui -p 3000:8080 \
 2. **Models not appearing:**
    ```cmd
    # Verify Foundry Local endpoint
-   curl http://localhost:51211/v1/models
+   curl http://localhost:<port>/v1/models
    
    # Restart Open WebUI
    docker restart open-webui
@@ -256,9 +256,9 @@ docker run -d --name open-webui -p 3000:8080 \
 ```cmd
 # ✅ 1. Foundry Local Setup
 foundry --version                    # Should show version
-foundry service status               # Should show "running"
+foundry server status               # Should show "running"
 foundry model list                   # Should show loaded models
-curl http://localhost:51211/v1/models  # Should return JSON
+curl http://localhost:<port>/v1/models  # Should return JSON
 
 # ✅ 2. Python Environment  
 python --version                     # Should be 3.10+

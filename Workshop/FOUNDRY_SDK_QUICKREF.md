@@ -19,22 +19,22 @@ brew install foundrylocal
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # List models
-foundry model ls
+foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry run phi-4-mini
 
 # Get model info
-foundry model info phi-4-mini
+foundry model list phi-4-mini
 ```
 
 ## Basic Usage Pattern
@@ -111,7 +111,7 @@ os.environ['RETRY_ON_FAIL'] = '1'
 os.environ['RETRY_BACKOFF'] = '2.0'
 
 # Custom endpoint
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:8000'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>'
 ```
 
 ## Common Model Aliases
@@ -133,10 +133,10 @@ try:
     text, usage = chat_once('phi-4-mini', messages=[...])
 except RuntimeError as e:
     print(f"Manager initialization failed: {e}")
-    print("Check: foundry service status")
+    print("Check: foundry server status")
 except OpenAIError as e:
     print(f"API call failed: {e}")
-    print("Check: foundry model ls")
+    print("Check: foundry model list")
 except Exception as e:
     print(f"Unexpected error: {e}")
 ```
@@ -146,23 +146,23 @@ except Exception as e:
 ### Connection Error
 ```bash
 # Check service
-foundry service status
+foundry server status
 
 # Restart
-foundry service stop
-foundry service start
+foundry server stop
+foundry server start
 
 # Test endpoint
-curl http://localhost:55769/health
+curl http://localhost:<port>/v1/models
 ```
 
 ### Model Not Found
 ```bash
 # List available
-foundry model ls
+foundry model list
 
 # Download if needed
-foundry model download phi-4-mini
+foundry run phi-4-mini
 ```
 
 ### Import Error
@@ -219,7 +219,7 @@ winget install Microsoft.FoundryLocal
 pip install foundry-local-sdk openai
 
 # Start service
-foundry service start
+foundry server start
 
 # Test in Python
 python -c "from foundry_local import FoundryLocalManager; from openai import OpenAI; m = FoundryLocalManager('phi-4-mini'); c = OpenAI(base_url=m.endpoint, api_key=m.api_key); r = c.chat.completions.create(model=m.get_model_info('phi-4-mini').id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"

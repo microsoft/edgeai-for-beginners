@@ -30,7 +30,7 @@ Running AI on-premises requires new skills:
 
 **This Workshop Delivers Those Skills**
 
-In 6 focused sessions (~3 hours total), you'll progress from "Hello World" to deploying production-ready multi-agent systems - all running locally on your machine.
+Across six focused sessions, you'll progress from a basic local chat sample to model comparison, retrieval, and multi-agent patterns. Choose optional exercises based on your setup and available time.
 
 ---
 
@@ -176,23 +176,23 @@ brew install foundrylocal
 **Verify Installation:**
 ```bash
 foundry --version
-foundry service status
+foundry server status
 ```
 
-**Ensure Azure AI Foundry Local is running with a fixed port**
+**Start Foundry Local for this example with an explicit port**
 
 ```bash
-# Set FoundryLocal to use port 58123 (default)
-foundry service set --port 58123 --show
+# Choose a port for this example; Foundry Local may otherwise use a dynamic port.
+foundry server start --port 58123
 
 # Or use a different port
-foundry service set --port 58000 --show
+foundry server start --port 58000
 ```
 
 **Verify it's working:**
 ```bash
 # Check service status
-foundry service status
+foundry server status
 
 # Test the endpoint
 curl http://127.0.0.1:58123/v1/models
@@ -239,7 +239,7 @@ pip install -r requirements.txt
 
 ```bash
 # Start Foundry Local and load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Run the chat bootstrap sample
 cd samples
@@ -359,7 +359,7 @@ pip install -r requirements.txt
 If running the Foundry Local service on a different (Windows) machine or VM from macOS, export the endpoint:
 
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:<port>/v1
 ```
 
 | Session | Script(s) | Description |
@@ -448,12 +448,13 @@ The workshop deliberately uses only currently documented / stable Foundry Local 
 | Category | Command | Purpose |
 |----------|---------|---------|
 | Core | `foundry --version` | Show installed version |
-| Service | `foundry service start` | Start local service (if not auto) |
-| Service | `foundry service status` | Show service status |
+| Service | `foundry server start` | Start local service (if not auto) |
+| Service | `foundry server status` | Show service status |
 | Models | `foundry model list` | List catalog / available models |
-| Models | `foundry model download <alias>` | Download model weights into cache |
-| Models | `foundry model run <alias>` | Launch (load) a model locally; combine with `--prompt` for one‑shot |
-| Models | `foundry model unload <alias>` / `foundry model stop <alias>` | Unload a model from memory (if supported) |
+| Models | `foundry run <alias>` | Run a model; the CLI downloads it if needed |
+| Models | `foundry complete <model> "<prompt>"` | Send a one-shot prompt |
+| Service | `foundry server stop` | Stop the Foundry Local server |
+| Cache | `foundry cache remove <alias>` | Remove a cached model |
 | Cache | `foundry cache list` | List cached (downloaded) models |
 
 ### One‑Shot Prompt Pattern
@@ -461,7 +462,7 @@ The workshop deliberately uses only currently documented / stable Foundry Local 
 Instead of a deprecated `model chat` subcommand, use:
 
 ```powershell
-foundry model run <alias> --prompt "Your question here"
+foundry complete <alias> "Your question here"
 ```
 
 This executes a single prompt/response cycle then exits.
@@ -470,9 +471,9 @@ This executes a single prompt/response cycle then exits.
 
 | Deprecated / Undocumented | Replacement / Guidance |
 |---------------------------|------------------------|
-| `foundry model chat <model> "..."` | `foundry model run <model> --prompt "..."` |
-| `foundry model list --running` | Use plain `foundry model list` + recent activity / logs |
-| `foundry model list --cached` | `foundry cache list` |
+| `foundry model chat <model> "..."` | `foundry complete <model> "..."` |
+| `foundry model list --running` | Use plain `foundry model list` |
+| `foundry model list --cached` | Use `foundry cache list` |
 | `foundry model stats <model>` | Use benchmark Python script + OS tools (Task Manager / `nvidia-smi`) |
 | `foundry model benchmark ...` | `samples/session03/benchmark_oss_models.py` |
 
@@ -495,7 +496,7 @@ Deprecated patterns are blocked inside code fences.
 Recommended replacements:
 | Deprecated | Replacement |
 |------------|-------------|
-| `foundry model chat <a> "..."` | `foundry model run <a> --prompt "..."` |
+| `foundry model chat <a> "..."` | `foundry complete <a> "..."` |
 | `model list --running` | `model list` |
 | `model list --cached` | `cache list` |
 | `model stats` | Benchmark script + system tools |
@@ -519,14 +520,14 @@ chmod +x .git/hooks/pre-commit
 
 | Task | CLI One-Liner | SDK (Python) Equivalent | Notes |
 |------|---------------|-------------------------|-------|
-| Run a model once (prompt) | `foundry model run phi-4-mini --prompt "Hello"` | `manager=FoundryLocalManager("phi-4-mini"); client=OpenAI(base_url=manager.endpoint, api_key=manager.api_key or "not-needed"); client.chat.completions.create(model=manager.get_model_info("phi-4-mini").id, messages=[{"role":"user","content":"Hello"}])` | SDK bootstraps service & caching automatically |
-| Download (cache) model | `foundry model download qwen2.5-0.5b` | `FoundryLocalManager("qwen2.5-0.5b")  # triggers download/load` | Manager picks best variant if alias maps to multiple builds |
+| Run a model once (prompt) | `foundry complete phi-4-mini "Hello"` | `manager=FoundryLocalManager("phi-4-mini"); client=OpenAI(base_url=manager.endpoint, api_key=manager.api_key or "not-needed"); client.chat.completions.create(model=manager.get_model_info("phi-4-mini").id, messages=[{"role":"user","content":"Hello"}])` | SDK bootstraps service & caching automatically |
+| Download (cache) model | `foundry run qwen2.5-0.5b` | `FoundryLocalManager("qwen2.5-0.5b")  # triggers download/load` | Manager picks best variant if alias maps to multiple builds |
 | List catalog | `foundry model list` | `# use manager for each alias or maintain known list` | CLI aggregates; SDK currently per-alias instantiation |
 | List cached models | `foundry cache list` | `manager.list_cached_models()` | After manager init (any alias) |
 | Get endpoint URL | (implicit) | `manager.endpoint` | Used to create OpenAI-compatible client |
-| Warm a model | `foundry model run <alias>` then first prompt | `chat_once(alias, messages=[...])` (utility) | Utilities handle initial cold latency warmup |
+| Warm a model | `foundry run <alias>` then first prompt | `chat_once(alias, messages=[...])` (utility) | Utilities handle initial cold latency warmup |
 | Measure latency | `python -m session03.benchmark_oss_models` | `import benchmark_oss_models` (or new exporter script) | Prefer script for consistent metrics |
-| Stop / unload model | `foundry model unload <alias>` | (Not exposed – restart service / process) | Typically not required for workshop flow |
+| Stop / unload model | `foundry server stop` | (Not exposed – restart service / process) | Typically not required for workshop flow |
 | Retrieve token usage | (view output) | `resp.usage.total_tokens` | Provided if backend returns usage object |
 
 ## Benchmark Markdown Export

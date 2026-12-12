@@ -41,7 +41,7 @@ pip install foundry-local-sdk openai sentence-transformers ragas datasets scikit
 
 If Foundry Local macOS binaries are not yet available in your environment, run the service on a Windows VM or container and set:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:<port>/v1
 ```
 
 ## Validation: Foundry Local Environment Check
@@ -51,11 +51,11 @@ Before starting the demos, validate your local environment:
 ```powershell
 foundry --version              # Ensure CLI is installed
 foundry status                 # Service status
-foundry model run phi-4-mini   # Start baseline SLM
-curl http://localhost:5273/v1/models  # Validate API (should list running model)
+foundry run phi-4-mini   # Start baseline SLM
+curl http://localhost:<port>/v1/models  # Validate API (should list running model)
 ```
 
-If the last command fails, start (or restart) the service: `foundry service start`.
+If the last command fails, start (or restart) the service: `foundry server start`.
 
 ## Demo Flow (30 minutes)
 
@@ -80,7 +80,7 @@ from typing import List, Dict, Any
 class PromptEngineer:
     """Advanced prompt engineering utilities for Foundry Local"""
     
-    def __init__(self, base_url: str = "http://localhost:5273/v1"):
+    def __init__(self, base_url: str = "http://localhost:<port>/v1"):
         self.client = OpenAI(
             base_url=base_url,
             api_key="not-needed"
@@ -200,7 +200,7 @@ if __name__ == "__main__":
 
 ```powershell
 # Ensure phi-4-mini is running
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Run the prompt engineering demo
 python samples/02-rag-solutions/prompt_engineering.py
@@ -230,7 +230,7 @@ import io
 class CSVQASystem:
     """CSV Question-Answering system using Foundry Local"""
     
-    def __init__(self, base_url: str = "http://localhost:5273/v1"):
+    def __init__(self, base_url: str = "http://localhost:<port>/v1"):
         self.client = OpenAI(
             base_url=base_url,
             api_key="not-needed"
@@ -456,7 +456,7 @@ import json
 class SimpleRAGSystem:
     """Simple RAG system using TF-IDF for demonstration"""
     
-    def __init__(self, base_url: str = "http://localhost:5273/v1"):
+    def __init__(self, base_url: str = "http://localhost:<port>/v1"):
         self.client = OpenAI(
             base_url=base_url,
             api_key="not-needed"
@@ -681,7 +681,7 @@ class UnifiedAIClient:
         if environment == "local":
             # Foundry Local configuration
             self.client = OpenAI(
-                base_url="http://localhost:5273/v1",
+                base_url="http://localhost:<port>/v1",
                 api_key="not-needed"
             )
             self.default_model = "phi-4-mini"
@@ -842,7 +842,7 @@ def demo_migration_patterns():
     print("""
     # .env file for development
     AI_ENVIRONMENT=local
-    FOUNDRY_LOCAL_URL=http://localhost:5273/v1
+    FOUNDRY_LOCAL_URL=http://localhost:<port>/v1
     DEFAULT_MODEL=phi-4-mini
     
     # .env file for production
@@ -1004,8 +1004,8 @@ For disk persistence use `faiss.write_index(index, "kb.index")`.
 - [Ragas Evaluation Docs](https://docs.ragas.io)
 
 ### Sample Code
-- [Module08 Sample 04](./samples/04/README.md) - Chainlit RAG Application
-- [Advanced Multi-Agent System](./samples/09/README.md) - Agent coordination patterns
+- [Module08 Sample 04](../Module08/samples/04/README.md) - Chainlit RAG Application
+- [Advanced Multi-Agent System](../Module08/samples/09/README.md) - Agent coordination patterns
 
 ---
 

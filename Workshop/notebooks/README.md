@@ -384,10 +384,10 @@ pip install -r requirements.txt
 
 ```bash
 # Load a model (auto-downloads if needed)
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
 #### 4. Launch Jupyter
@@ -471,9 +471,9 @@ print(response.choices[0].message.content)
 - ❌ Not saving your modified notebooks
 
 **Debugging Tips**:
-1. **Service Not Running**: Check `foundry service status`
+1. **Service Not Running**: Check `foundry server status`
 2. **Import Errors**: Verify virtual environment is activated
-3. **Model Not Found**: Run `foundry model ls` to list loaded models
+3. **Model Not Found**: Run `foundry model list` to list loaded models
 4. **Slow Performance**: Check RAM usage, close other applications
 5. **Unexpected Results**: Restart kernel and run all cells from top
 

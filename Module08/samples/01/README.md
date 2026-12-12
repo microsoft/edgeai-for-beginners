@@ -32,7 +32,7 @@ This sample shows how to:
 
 3. **Start Foundry Local service and load a model:**
    ```cmd
-   foundry model run phi-4-mini
+   foundry run phi-4-mini
    ```
 
 ## Usage
@@ -44,7 +44,7 @@ This sample shows how to:
 python samples\01\chat_quickstart.py "Explain what Foundry Local is"
 
 # Using manual configuration
-set BASE_URL=http://localhost:8000
+set BASE_URL=http://localhost:<port>
 set MODEL=phi-4-mini
 set API_KEY=
 python samples\01\chat_quickstart.py "Write a welcome message"
@@ -93,7 +93,7 @@ Robust error handling with fallback to manual configuration:
 | Variable | Description | Default | Required |
 |----------|-------------|---------|----------|
 | `MODEL` | Model alias or name | `phi-4-mini` | No |
-| `BASE_URL` | Foundry Local base URL | `http://localhost:8000` | No |
+| `BASE_URL` | Foundry Local base URL | `http://localhost:<port>` | No |
 | `API_KEY` | API key (usually not needed for local) | `""` | No |
 | `AZURE_OPENAI_ENDPOINT` | Azure OpenAI endpoint | - | For Azure |
 | `AZURE_OPENAI_API_KEY` | Azure OpenAI API key | - | For Azure |
@@ -108,24 +108,24 @@ Robust error handling with fallback to manual configuration:
    - Or set environment variables for manual configuration
 
 2. **Connection refused:**
-   - Ensure Foundry Local is running: `foundry service status`
-   - Check if a model is loaded: `foundry service ps`
+   - Ensure Foundry Local is running: `foundry server status`
+   - Check if a model is loaded: `foundry status`
 
 3. **Model not found:**
    - List available models: `foundry model list`
-   - Load a model: `foundry model run phi-4-mini`
+   - Load a model: `foundry run phi-4-mini`
 
 ### Verification
 
 ```cmd
 # Check Foundry Local status
-foundry service status
+foundry server status
 
 # List loaded models
-foundry service ps
+foundry status
 
 # Test API endpoint
-curl http://localhost:8000/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
 ## References

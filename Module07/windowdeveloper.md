@@ -304,7 +304,7 @@ npm start
 **JavaScript/Python/Rust Samples:**
 ```powershell
 # Download model (example with phi-3.5-mini)
-foundry model run phi-3.5-mini
+foundry run phi-3.5-mini
 
 # Run respective sample
 node src/app.js          # JavaScript

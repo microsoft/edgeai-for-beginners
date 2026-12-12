@@ -9,13 +9,13 @@ https://github.com/microsoft/Foundry-Local
 
 ```bash
 # Start Foundry Local service
-foundry service start
+foundry server start
 
 # Load a model (phi-4-mini recommended for workshop)
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
 ### 2. Install Python Dependencies
@@ -176,13 +176,13 @@ python -m tests.smoke
 
 ```bash
 # Check status
-foundry service status
+foundry server status
 
 # Start if not running
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
 ### Module Import Errors
@@ -200,10 +200,10 @@ pip install -r requirements.txt
 
 ```bash
 # Check endpoint
-foundry service status
+foundry server status
 
 # Set explicit endpoint if needed
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ```
 
 ### Model Not Found
@@ -213,7 +213,7 @@ set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
 foundry model list
 
 # Download and run a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
 ## Environment Variable Reference
@@ -261,7 +261,7 @@ foundry model run phi-4-mini
 
 ## Getting Help
 
-1. Check service status: `foundry service status`
+1. Check service status: `foundry server status`
 2. View logs: Check Foundry Local service logs
 3. Check SDK docs: https://github.com/microsoft/Foundry-Local
 4. Review sample code: All samples have detailed docstrings

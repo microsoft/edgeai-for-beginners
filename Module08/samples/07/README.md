@@ -179,12 +179,12 @@ foundry start
 # List available models
 foundry model list
 
-# Download specific model
-foundry model download phi-4-mini
+# Run the model; Foundry Local downloads it if needed
+foundry run phi-4-mini
 ```
 
 **Connection Errors**
-- Verify Foundry Local is running on correct port
+- Check the endpoint reported by `foundry server status`
 - Check firewall settings
 - Ensure proper authentication headers
 

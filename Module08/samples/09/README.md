@@ -78,10 +78,10 @@ pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# Download recommended models for agents
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# Run recommended models for agents; Foundry Local downloads them if needed
+foundry run phi-4-mini
+foundry run qwen2.5-coder-0.5b
+foundry run phi-3.5-mini
 ```
 
 ## Quick Start

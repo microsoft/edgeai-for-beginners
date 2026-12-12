@@ -50,8 +50,8 @@ CATALOG = {
 nvidia-smi
 
 # Restart Foundry Local service
-foundry service stop
-foundry service start
+foundry server stop
+foundry server start
 ```
 
 #### Option 4: Increase GPU Memory (if possible)
@@ -75,29 +75,29 @@ APIConnectionError: Connection error
 
 #### Step 1: Check Service Status
 ```bash
-foundry service status
+foundry server status
 ```
 
 #### Step 2: Start Service if Stopped
 ```bash
-foundry service start
+foundry server start
 ```
 
 #### Step 3: Verify Endpoint
 ```bash
 # Check what port the service is using
-foundry service status
+foundry server status
 
 # Test with curl (adjust port if different)
-curl http://localhost:59959/health
-curl http://localhost:55769/health
+curl http://localhost:<port>/health
+curl http://localhost:<port>/health
 ```
 
 #### Step 4: Load Required Models
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-3b
+foundry run phi-3.5-mini
 ```
 
 #### Step 5: Restart Notebook Kernel
@@ -120,17 +120,17 @@ ValueError: Model phi-3.5-mini-cpu not found in the catalog.
 #### Option 1: Download and Load Models
 ```bash
 # List available models
-foundry model ls
+foundry model list
 
 # Download the model if not present
-foundry model download phi-4-mini
-foundry model download qwen2.5-3b
-foundry model download phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-3b
+foundry run phi-3.5-mini
 
 # Load the model into memory
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-3b
+foundry run phi-3.5-mini
 ```
 
 #### Option 2: Use Auto-Selection Mode
@@ -162,16 +162,16 @@ HttpResponseError: 500 - Failed loading model
 #### Redownload Model
 ```bash
 # Remove corrupted model
-foundry model remove phi-3.5-mini
+foundry cache remove phi-3.5-mini
 
 # Download fresh copy
-foundry model download phi-3.5-mini
+foundry run phi-3.5-mini
 ```
 
 #### Use Different Variant
 ```bash
 # Try CPU variant instead
-foundry model download phi-3.5-mini-cpu
+foundry run phi-3.5-mini-cpu
 ```
 
 ---
@@ -209,18 +209,18 @@ python -c "from foundry_local import FoundryLocalManager; print('SDK OK')"
 #### Pre-load Models
 ```bash
 # Download and load all models you'll use before running notebooks
-foundry model download phi-4-mini
-foundry model download qwen2.5-3b
-foundry model download phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-3b
+foundry run phi-3.5-mini
 
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-3b
 ```
 
 #### Keep Service Running
 ```bash
 # Start service manually and leave it running
-foundry service start
+foundry server start
 ```
 
 ---
@@ -229,20 +229,20 @@ foundry service start
 
 ### Wrong Port Configuration
 
-**Issue:** Notebook connecting to wrong port (55769 vs 59959 vs 57127)
+**Issue:** The notebook is using an outdated or incorrect endpoint.
 
 **Solution:**
 
-1. Check which port Foundry Local is using:
+1. Check which endpoint Foundry Local is using:
 ```bash
-foundry service status
-# Note the port number displayed
+foundry server status
+# Use the URL shown in the status output.
 ```
 
 2. Update Cell 10 in the notebook:
 ```python
-ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:59959/v1')
-# Replace 59959 with your actual port
+ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:<port>/v1')
+# Replace <port> with your actual port
 ```
 
 3. Restart kernel and re-run cells 6, 8, 10, 12, 16, 20, 22
@@ -270,12 +270,12 @@ ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:59959/v1')
 
 1. Verify service is running:
 ```bash
-foundry service status
+foundry server status
 ```
 
 2. Test endpoint manually:
 ```bash
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
 3. If curl works but notebook doesn't:
@@ -283,8 +283,8 @@ curl http://localhost:59959/v1/models
    - Re-run cells in order: 6, 8, 10, 12, 14, 16
 
 4. If curl fails:
-   - Start service: `foundry service start`
-   - Load models: `foundry model run phi-4-mini` and `foundry model run qwen2.5-3b`
+   - Start service: `foundry server start`
+   - Load models: `foundry run phi-4-mini` and `foundry run qwen2.5-3b`
 
 ---
 
@@ -296,14 +296,14 @@ curl http://localhost:59959/v1/models
 
 1. Check models are loaded:
 ```bash
-foundry model ls
+foundry model list
 # Should show phi-4-mini and qwen2.5-3b
 ```
 
 2. If models missing:
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-3b
 ```
 
 3. Re-run Cell 20 after models are loaded
@@ -318,7 +318,7 @@ foundry model run qwen2.5-3b
 
 1. Check that pre-flight passed first (Cell 20)
 2. Re-run Cell 22 - models may need to warm up on first request
-3. Verify both models are loaded: `foundry model ls`
+3. Verify both models are loaded: `foundry model list`
 
 ---
 
@@ -437,10 +437,10 @@ CATALOG = {
 ### Check Everything
 ```bash
 # Service status
-foundry service status
+foundry server status
 
 # List models
-foundry model ls
+foundry model list
 
 # Device info
 foundry device info
@@ -449,7 +449,7 @@ foundry device info
 foundry --version
 
 # Health check
-curl http://localhost:55769/health
+curl http://localhost:<port>/health
 ```
 
 ### In Python
@@ -465,7 +465,7 @@ except ImportError as e:
 from openai import OpenAI
 
 try:
-    client = OpenAI(base_url='http://localhost:59959/v1', api_key='test')
+    client = OpenAI(base_url='http://localhost:<port>/v1', api_key='test')
     models = client.models.list()
     print(f'✓ Service reachable, {len(list(models.data))} models available')
 except Exception as e:
@@ -479,7 +479,7 @@ except Exception as e:
 ### 1. Check Logs
 ```bash
 # Windows
-foundry service logs
+foundry server logs
 
 # Or check Windows Event Viewer
 # Application Logs -> Microsoft-FoundryLocal
@@ -489,7 +489,7 @@ foundry service logs
 - Search existing issues: https://github.com/microsoft/Foundry-Local/issues
 - Create new issue with:
   - Error message (full text)
-  - Output of `foundry service status`
+  - Output of `foundry server status`
   - Output of `foundry --version`
   - GPU/NPU info (nvidia-smi, etc.)
   - Steps to reproduce
@@ -506,10 +506,10 @@ foundry service logs
 
 When things go wrong, try these in order:
 
-- [ ] Check service is running: `foundry service status`
-- [ ] Restart service: `foundry service stop && foundry service start`
-- [ ] Verify model exists: `foundry model ls | grep phi-4-mini`
-- [ ] Load required models: `foundry model run phi-4-mini`
+- [ ] Check service is running: `foundry server status`
+- [ ] Restart service: `foundry server stop && foundry server start`
+- [ ] Verify model exists: `foundry model list | grep phi-4-mini`
+- [ ] Load required models: `foundry run phi-4-mini`
 - [ ] Check GPU memory: `nvidia-smi` (if NVIDIA)
 - [ ] Try CPU variant: Use `phi-4-mini-cpu` instead of `phi-4-mini`
 - [ ] Restart notebook kernel
@@ -525,7 +525,7 @@ When things go wrong, try these in order:
 
 1. **Always check service first:**
    ```bash
-   foundry service status
+   foundry server status
    ```
 
 2. **Use CPU variants by default:**
@@ -538,8 +538,8 @@ When things go wrong, try these in order:
 
 3. **Pre-load models before running notebooks:**
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-3b
+   foundry run phi-4-mini
+   foundry run qwen2.5-3b
    ```
 
 4. **Keep service running:**

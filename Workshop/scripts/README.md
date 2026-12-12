@@ -20,12 +20,12 @@ The linter blocks deprecated CLI patterns. Use modern alternatives instead.
 ### Required Replacements
 | Deprecated | Use Instead |
 |------------|-------------|
-| `foundry model chat <a> "..."` | `foundry model run <a> --prompt "..."` |
-| `foundry model list --running` | `foundry model list` |
-| `foundry model list --cached` | `foundry cache list` |
+| `foundry model chat <a> "..."` | `foundry complete <a> "..."` |
+| `foundry model list` | `foundry model list` |
+| `foundry cache list` | `foundry cache list` |
 | `foundry model stats` | Benchmark script + system tools (`Task Manager`, `nvidia-smi`) |
 | `foundry model benchmark` | `samples/session03/benchmark_oss_models.py` |
-| `foundry model list --available` | `foundry model list` |
+| `foundry model list` | `foundry model list` |
 
 ### Exit Codes
 | Code | Meaning |
@@ -141,8 +141,8 @@ python scripts/test_samples.py --verbose
 ```
 
 ### Prerequisites
-- Foundry Local service running: `foundry service start`
-- Models loaded: `foundry model run phi-4-mini`
+- Foundry Local service running: `foundry server start`
+- Models loaded: `foundry run phi-4-mini`
 - Dependencies installed: `pip install -r requirements.txt`
 
 ### What it tests

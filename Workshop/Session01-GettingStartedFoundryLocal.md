@@ -119,10 +119,10 @@ Now let's run our first AI model locally!
 
 ```powershell
 # Download and start phi-4-mini (lightweight, fast)
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Test the model with a simple prompt
-foundry model run phi-4-mini --prompt "Hello, introduce yourself in one sentence"
+foundry complete phi-4-mini "Hello, introduce yourself in one sentence"
 ```
 
 > [!TIP]
@@ -135,7 +135,7 @@ foundry model run phi-4-mini --prompt "Hello, introduce yourself in one sentence
 foundry model list
 
 # Check service status
-foundry service status
+foundry server status
 
 # See what models are cached locally
 foundry cache list
@@ -147,10 +147,10 @@ Once phi-4-mini is working, experiment with other models:
 
 ```powershell
 # Larger model with better capabilities
-foundry model run gpt-oss-20b --prompt "Explain edge AI in simple terms"
+foundry complete gpt-oss-20b "Explain edge AI in simple terms"
 
 # Fast, efficient model
-foundry model run qwen2.5-0.5b --prompt "What are the benefits of local AI inference?"
+foundry complete qwen2.5-0.5b "What are the benefits of local AI inference?"
 ```
 
 ### Step 5: Build Your First Chat Application (10 minutes)
@@ -228,7 +228,7 @@ def main():
             
         except Exception as e:
             print(f"❌ Error: {e}")
-            print("💡 Check service status: foundry service status\n")
+            print("💡 Check service status: foundry server status\n")
 
 if __name__ == "__main__":
     main()
@@ -286,7 +286,7 @@ Congratulations! You've successfully:
 
 ### Model Management
 
-- `foundry model run` downloads and starts models
+- `foundry run` downloads and starts models
 - **FoundryLocalManager SDK** automatically handles service startup and model loading
 - Models are cached locally for future use
 - Multiple models can be downloaded but typically one runs at a time
@@ -294,7 +294,7 @@ Congratulations! You've successfully:
 
 ### SDK vs CLI Approaches
 
-- **CLI Approach**: Manual model management with `foundry model run <model>`
+- **CLI Approach**: Manual model management with `foundry run <model>`
 - **SDK Approach**: Automatic service + model management with `FoundryLocalManager(alias)`
 - **Recommendation**: Use SDK for applications, CLI for testing and exploration
 
@@ -309,14 +309,14 @@ foundry --help                 # View all commands
 
 # Model Management
 foundry model list             # List available models
-foundry model run <model>      # Download and start a model
-foundry model run <model> --prompt "text"  # One-shot prompt
+foundry run <model>      # Download and start a model
+foundry complete <model> "text"  # One-shot prompt
 foundry cache list             # Show downloaded models
 
 # Service Management
-foundry service status         # Check if service is running
-foundry service start          # Start the service manually
-foundry service stop           # Stop the service
+foundry server status         # Check if service is running
+foundry server start          # Start the service manually
+foundry server stop           # Stop the service
 ```
 
 ### Model Recommendations
@@ -344,10 +344,10 @@ $env:PATH += ";C:\Program Files\Microsoft\FoundryLocal"
 
 ```powershell
 # Check available system memory
-foundry service status
+foundry server status
 
 # Try a smaller model first
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Check disk space for model downloads
 # Models are stored in: %USERPROFILE%\.foundry\models (Windows)
@@ -359,13 +359,12 @@ foundry model run phi-4-mini
 
 ```powershell
 # Check if service is running
-foundry service status
+foundry server status
 
 # Start service if needed
-foundry service start
+foundry server start
 
-# Verify the port (default is 5273)
-# Check for port conflicts with: netstat -an | findstr 5273
+# Use the URL and port shown by `foundry server status`.
 ```
 
 ## Next Steps
@@ -391,13 +390,15 @@ For more advanced usage, you can set these environment variables:
 | Variable | Purpose | Example |
 |----------|---------|---------|
 | `FOUNDRY_LOCAL_ALIAS` | Default model to use | `phi-4-mini` |
-| `FOUNDRY_LOCAL_ENDPOINT` | Override endpoint URL | `http://localhost:5273/v1` |
+| `FOUNDRY_LOCAL_ENDPOINT` | Override endpoint URL | `http://localhost:<port>/v1` |
 
 Create a `.env` file in your project directory:
 ```
 FOUNDRY_LOCAL_ALIAS=phi-4-mini
-FOUNDRY_LOCAL_ENDPOINT=auto
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 ```
+
+Replace `<port>` with the port shown by `foundry server status`.
 
 ## Additional Resources
 

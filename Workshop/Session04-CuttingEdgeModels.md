@@ -17,15 +17,15 @@ Compare Large Language Models (LLMs) and Small Language Models (SLMs) for local 
 - Sessions 1–3 completed
 - `chainlit` installed (already in `requirements.txt` for Module08)
 - WebGPU-capable browser (Edge / Chrome latest on Windows 11)
-- Foundry Local running (`foundry service status`)
+- Foundry Local running (`foundry server status`)
 
 ### Cross-Platform Notes
 
 Windows remains the primary target environment. For macOS developers awaiting native binaries:
 1. Run Foundry Local in a Windows 11 VM (Parallels / UTM) OR a remote Windows workstation.
-2. Expose the service (default port 5273) and set on macOS:
+2. Expose the service only on a trusted network, use the URL shown by `foundry server status`, and set the endpoint on macOS:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:<port>/v1
 ```
 3. Use the same Python virtual environment steps as prior sessions.
 
@@ -39,16 +39,16 @@ pip install chainlit
 ### 1. Compare Phi (SLM) vs GPT-OSS-20B (LLM) (6 min)
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run gpt-oss-20b
+foundry run phi-4-mini
+foundry run gpt-oss-20b
 
 # Quick capability probes (one-shot non-interactive)
-foundry model run phi-4-mini   --prompt "Summarize retrieval augmented generation in 2 sentences."
-foundry model run gpt-oss-20b --prompt "Summarize retrieval augmented generation in 2 sentences."
+foundry complete phi-4-mini "Summarize retrieval augmented generation in 2 sentences."
+foundry complete gpt-oss-20b "Summarize retrieval augmented generation in 2 sentences."
 
 # Basic token / latency test (repeat a few times for intuition)
-foundry model run phi-4-mini   --prompt "List 5 creative IoT edge AI ideas."
-foundry model run gpt-oss-20b --prompt "List 5 creative IoT edge AI ideas."
+foundry complete phi-4-mini "List 5 creative IoT edge AI ideas."
+foundry complete gpt-oss-20b "List 5 creative IoT edge AI ideas."
 ```
 
 Track: response depth, factual accuracy, stylistic richness, latency.
@@ -79,7 +79,7 @@ Adapt starter `04-webgpu-inference` (create `samples/04-cutting-edge/webgpu_demo
       if(!p) return;
       document.getElementById('out').textContent = 'Running (simulated)...';
       // Placeholder: in a real implementation you'd call into a WASM/WebGPU pipeline or local gateway endpoint.
-      const resp = await fetch('http://localhost:5273/v1/chat/completions', {
+      const resp = await fetch('http://localhost:<port>/v1/chat/completions', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           model: 'phi-4-mini',
@@ -116,7 +116,7 @@ DOCS = [
   "SLMs provide efficiency advantages on constrained hardware."  
 ]
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def build_context(query: str):
     # Naive lexical scoring

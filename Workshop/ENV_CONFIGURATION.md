@@ -13,10 +13,10 @@ The Workshop samples use environment variables for configuration, centralized in
 foundry --version
 
 # Check service is running
-foundry service status
+foundry server status
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
 ### 2. Configure Environment
@@ -63,10 +63,10 @@ python -m session01.chat_bootstrap "Your question here"
 **Example:**
 ```bash
 # Local custom port
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 
 # Remote instance
-FOUNDRY_LOCAL_ENDPOINT=http://192.168.1.50:5273/v1
+FOUNDRY_LOCAL_ENDPOINT=http://192.168.1.50:<port>/v1
 ```
 
 ### Session-Specific Variables
@@ -144,7 +144,7 @@ AGENT_MODEL_EDITOR=qwen2.5-7b         # Quality for editing
 
 ### Remote Development
 ```bash
-FOUNDRY_LOCAL_ENDPOINT=http://dev-server.local:5273/v1
+FOUNDRY_LOCAL_ENDPOINT=http://dev-server.local:<port>/v1
 FOUNDRY_LOCAL_ALIAS=phi-4-mini
 ```
 
@@ -196,13 +196,13 @@ LLM_ALIAS=qwen2.5-14b
 
 ```bash
 # Development environment
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 
 # Staging environment
-FOUNDRY_LOCAL_ENDPOINT=http://staging.internal:5273/v1
+FOUNDRY_LOCAL_ENDPOINT=http://staging.internal:<port>/v1
 
 # Production environment
-FOUNDRY_LOCAL_ENDPOINT=http://prod.internal:5273/v1
+FOUNDRY_LOCAL_ENDPOINT=http://prod.internal:<port>/v1
 ```
 
 ### Temperature & Sampling (Override in Code)
@@ -260,14 +260,14 @@ pwd  # Should be in Workshop or repository root
 **Solutions:**
 ```bash
 # 1. Check service status
-foundry service status
+foundry server status
 
 # 2. Start if not running
-foundry service start
+foundry server start
 
 # 3. Verify endpoint
 # Check port in status output
-foundry service status | grep "Port"
+foundry server status | grep "Port"
 
 # 4. Update .env if needed
 FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
@@ -285,7 +285,7 @@ FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 foundry model list
 
 # 2. Load required model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # 3. Update .env with available model
 FOUNDRY_LOCAL_ALIAS=<available-model>
@@ -384,7 +384,7 @@ except Exception as e:
 
 ```bash
 # Development
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:5273/v1
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 
 # Production (use secrets management)
 FOUNDRY_LOCAL_ENDPOINT=${PROD_FOUNDRY_ENDPOINT}

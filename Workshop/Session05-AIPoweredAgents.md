@@ -38,7 +38,7 @@ pip install foundry-local-sdk openai
 
 If running agents from macOS against a remote Windows host service:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:<port>/v1
 ```
 
 ## Demo Flow (30 min)
@@ -55,7 +55,7 @@ from dataclasses import dataclass, field
 from typing import List, Dict, Any, Callable
 import time, json
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 @dataclass
 class AgentMessage:
@@ -149,7 +149,7 @@ from agents_core import researcher, writer, Agent
 from tools import TOOLS
 from openai import OpenAI
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def inject_tools(agent: Agent, user_input: str) -> str:
     if user_input.startswith('#tool:'):
@@ -183,7 +183,7 @@ Add:
 ## Validation Checklist
 
 ```powershell
-foundry model run phi-4-mini
+foundry run phi-4-mini
 python samples/05-agents/orchestrator.py
 ```
 

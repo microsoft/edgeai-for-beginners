@@ -216,7 +216,7 @@ if (useCloudModel) {
 ```javascript
 // Initialize the chat system
 const chat = new ChatManager({
-    foundryEndpoint: 'http://localhost:5273',
+    foundryEndpoint: 'http://localhost:<port>',
     defaultModel: 'phi-4-mini',
     streaming: true
 });

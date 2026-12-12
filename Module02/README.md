@@ -9,25 +9,25 @@ The opening section introduces Microsoft's groundbreaking Phi model family, demo
 
 - **Design Philosophy Evolution**: Comprehensive exploration of Microsoft's Phi family development from Phi-1 through Phi-4, emphasizing the revolutionary "textbook quality" training methodology and inference-time scaling
 - **Efficiency-First Architecture**: Detailed analysis of parameter efficiency optimization, multi-modal integration capabilities, and hardware-specific optimizations across CPU, GPU, and edge devices
-- **Specialized Capabilities**: In-depth coverage of domain-specific variants including Phi-4-mini-reasoning for mathematical tasks, Phi-4-multimodal for vision-language processing, and Phi-3-Silica for Windows 11 built-in deployment
+- **Specialized Capabilities**: In-depth coverage of Phi model variants, plus a separate introduction to Phi Silica and its supported Windows API
 
 This section establishes the fundamental principle that model efficiency and capability can coexist through innovative training methodologies and architectural optimization.
 
 ### **[Section 2: Qwen Family Fundamentals](./02.QwenFamily.md)**
-The second section transitions to Alibaba's comprehensive open-source approach, demonstrating how transparent, accessible models can achieve competitive performance while maintaining deployment flexibility. Key focus areas include:
+The second section introduces Alibaba's Qwen model family and its range of available weights. Check the license for the specific model variant before using or redistributing it. Key focus areas include:
 
-- **Open Source Excellence**: Comprehensive exploration of the Qwen evolution from Qwen 1.0 through Qwen3, emphasizing massive-scale training (36 trillion tokens) and multilingual capabilities across 119 languages
+- **Model Family Overview**: An introduction to selected Qwen generations and their documented capabilities
 - **Advanced Reasoning Architecture**: Detailed coverage of Qwen3's innovative "thinking mode" capabilities, mixture-of-experts implementations, and specialized variants for coding (Qwen-Coder) and mathematics (Qwen-Math)
 - **Scalable Deployment Options**: In-depth analysis of parameter ranges from 0.5B to 235B parameters, enabling deployment scenarios from mobile devices to enterprise clusters
 
-This section emphasizes the democratization of AI technology through open-source accessibility while maintaining competitive performance characteristics.
+This section emphasizes model selection, deployment options, and the importance of checking each variant's model card and license.
 
 ### **[Section 3: Gemma Family Fundamentals](./03.GemmaFamily.md)**
-The third section explores Google's comprehensive approach to open-source multimodal AI, showcasing how research-driven development can deliver accessible yet powerful AI capabilities. This section covers:
+The third section introduces Google's Gemma open-weight models, which are available under Google's Gemma Terms. This section covers:
 
 - **Research-Driven Innovation**: Comprehensive coverage of Gemma 3 and Gemma 3n architectures, featuring breakthrough Per-Layer Embeddings (PLE) technology and mobile-first optimization strategies
 - **Multimodal Excellence**: Detailed exploration of vision-language integration, audio processing capabilities, and function calling features that enable comprehensive AI experiences
-- **Mobile-First Architecture**: In-depth analysis of Gemma 3n's revolutionary efficiency achievements, delivering effective 2B-4B parameter performance with memory footprints as low as 2-3GB
+- **Mobile-Oriented Models**: An overview of Gemma 3n variants and a reminder to check runtime-specific memory requirements
 
 This section demonstrates how cutting-edge research can be translated into practical, accessible AI solutions that enable new categories of applications.
 
@@ -47,16 +47,16 @@ The fifth section explores Microsoft's groundbreaking Mu model, designed specifi
 - **System Integration**: Detailed analysis of deep Windows 11 integration, showcasing how AI can enhance system functionality through native implementation
 - **Privacy-Preserving Design**: In-depth coverage of offline operation, local processing, and privacy-first architecture that keeps user data on-device
 
-This section demonstrates how specialized models can enhance Windows 11 operating system functionality while maintaining privacy and performance.
+This section introduces Phi Silica for Windows development. Availability and acceleration depend on the supported Windows version and device; consult the official documentation before choosing a deployment target.
 
 ### **[Section 6: Phi-Silica Fundamentals](./06.phisilica.md)**
-The concluding section examines Microsoft's Phi-Silica, an ultra-efficient language model built into Windows 11 for Copilot+ PCs with NPU hardware. This advanced section covers:
+The concluding section introduces Microsoft's Phi Silica, an on-device model available through Windows AI APIs on supported devices. This section covers:
 
-- **Exceptional Efficiency Metrics**: Comprehensive analysis of Phi-Silica's remarkable performance capabilities, delivering 650 tokens per second with only 1.5 watts of power consumption
-- **NPU Optimization**: Detailed exploration of specialized architecture designed for Neural Processing Units in Windows 11 Copilot+ PCs
-- **Developer Integration**: In-depth coverage of Windows App SDK integration, prompt engineering techniques, and best practices for implementing Phi-Silica in Windows 11 applications
+- **Device Support**: How to check current Windows and hardware requirements
+- **Performance**: Why measurements depend on device, workload, and whether inference uses an NPU or GPU
+- **Developer Integration**: Links to the supported Windows AI API and its current examples
 
-This section establishes the cutting edge of hardware-optimized on-device language models, showcasing how specialized model architectures combined with dedicated neural hardware can deliver exceptional AI performance on Windows 11 consumer devices.
+This section points to the current Windows documentation rather than assuming a fixed speed, power figure, or API surface.
 
 ## Comprehensive Learning Outcomes
 
@@ -64,7 +64,7 @@ Upon completing this foundational chapter, readers will achieve mastery in:
 
 1. **Architectural Understanding**: Deep comprehension of different SLM design philosophies and their implications for deployment scenarios
 2. **Performance-Efficiency Balance**: Strategic decision-making capabilities for selecting appropriate model architectures based on computational constraints and performance requirements
-3. **Deployment Flexibility**: Understanding the trade-offs between proprietary optimization (Phi), open-source accessibility (Qwen), research-driven innovation (Gemma), and revolutionary efficiency (BitNET)
+3. **Deployment Flexibility**: Compare model capabilities, hardware requirements, and license terms across the Phi, Qwen, Gemma, BitNet, and μModel families
 4. **Future-Ready Perspective**: Insights into emerging trends in efficient AI architecture and their implications for next-generation deployment strategies
 
 ## Practical Implementation Focus

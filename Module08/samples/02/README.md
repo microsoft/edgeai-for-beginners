@@ -33,7 +33,7 @@ This sample showcases:
 
 3. **Start Foundry Local (for local mode):**
    ```cmd
-   foundry model run phi-4-mini
+   foundry run phi-4-mini
    ```
 
 ## Usage Scenarios
@@ -50,7 +50,7 @@ python samples\02\sdk_quickstart.py
 **Option 2: Manual Configuration**
 ```cmd
 # Manual endpoint configuration
-set BASE_URL=http://localhost:8000
+set BASE_URL=http://localhost:<port>
 set MODEL=phi-4-mini
 set API_KEY=
 python samples\02\sdk_quickstart.py
@@ -116,7 +116,7 @@ for chunk in stream:
 | Variable | Description | Default | Required |
 |----------|-------------|---------|----------|
 | `MODEL` | Model alias to use | `phi-4-mini` | No |
-| `BASE_URL` | Foundry Local endpoint | `http://localhost:8000` | No |
+| `BASE_URL` | Foundry Local endpoint | `http://localhost:<port>` | No |
 | `API_KEY` | API key (optional for local) | `""` | No |
 
 ### Azure OpenAI Configuration
@@ -181,7 +181,7 @@ The sample automatically detects the appropriate service based on environment va
    ```cmd
    # For Foundry Local
    foundry model list
-   foundry model run your-model-name
+   foundry run your-model-name
    
    # For Azure OpenAI
    # Check your deployment name in Azure Portal
@@ -191,8 +191,8 @@ The sample automatically detects the appropriate service based on environment va
 
 ```cmd
 # Foundry Local
-foundry service status
-curl http://localhost:8000/v1/models
+foundry server status
+curl http://localhost:<port>/v1/models
 
 # Azure OpenAI
 curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/deployments?api-version=2024-08-01-preview"

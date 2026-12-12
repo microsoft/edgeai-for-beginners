@@ -54,16 +54,16 @@ pip install foundry-local-sdk openai numpy requests
 
 ```bash
 # Start the service
-foundry service start
+foundry server start
 
 # Verify it's running
-foundry service status
+foundry server status
 ```
 
 Expected output:
 ```
 ✅ Service started successfully
-Endpoint: http://localhost:59959
+Endpoint: http://localhost:<port>
 ```
 
 ### Download and Load Models
@@ -72,25 +72,25 @@ The notebooks use these models by default:
 
 ```bash
 # Download models (first time only - may take several minutes)
-foundry model download phi-4-mini
-foundry model download qwen2.5-3b
-foundry model download phi-3.5-mini
-foundry model download qwen2.5-0.5b
+foundry run phi-4-mini
+foundry run qwen2.5-3b
+foundry run phi-3.5-mini
+foundry run qwen2.5-0.5b
 
 # Load models into memory
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-3b
+foundry run phi-3.5-mini
 ```
 
 ### Verify Setup
 
 ```bash
 # List loaded models
-foundry model ls
+foundry model list
 
 # Check service health
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
 ---
@@ -104,11 +104,11 @@ Compare performance between Small Language Models (SLM) and Large Language Model
 
 ```bash
 # Start service (if not already running)
-foundry service start
+foundry server start
 
 # Load required models
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-3b
 ```
 
 ### Running the Notebook
@@ -128,7 +128,7 @@ foundry model run qwen2.5-3b
 import os
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
 os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 ```
 
 ### Expected Output
@@ -162,7 +162,7 @@ os.environ['COMPARE_PROMPT'] = 'Explain quantum computing in simple terms'
 ### Validation Checklist
 
 - [ ] Cell 12 shows correct models (phi-4-mini, qwen2.5-3b)
-- [ ] Cell 12 shows correct endpoint (port 59959)
+- [ ] Cell 12 shows correct endpoint (port <port>)
 - [ ] Cell 16 diagnostic passes (✅ Service is running)
 - [ ] Cell 20 pre-flight check passes (both models ok)
 - [ ] Cell 22 comparison completes with latency values
@@ -183,11 +183,11 @@ Demonstrate multi-agent collaboration using Foundry Local SDK - agents work toge
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load models
-foundry model run phi-4-mini  # Primary model
-foundry model run qwen2.5-7b  # Optional: higher quality editor
+foundry run phi-4-mini  # Primary model
+foundry run qwen2.5-7b  # Optional: higher quality editor
 ```
 
 ### Running the Notebook
@@ -285,12 +285,12 @@ Intelligently route prompts to specialized models based on detected intent.
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load all routing models (CPU variants recommended)
-foundry model run phi-4-mini-cpu
-foundry model run qwen2.5-0.5b-cpu
-foundry model run phi-3.5-mini-cpu
+foundry run phi-4-mini-cpu
+foundry run qwen2.5-0.5b-cpu
+foundry run phi-3.5-mini-cpu
 ```
 
 **Note:** Session 06 defaults to CPU models for maximum compatibility.
@@ -382,9 +382,9 @@ If you have 8GB+ VRAM:
 2. Uncomment GPU catalog
 3. Load GPU models:
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-0.5b
-   foundry model run phi-3.5-mini
+   foundry run phi-4-mini
+   foundry run qwen2.5-0.5b
+   foundry run phi-3.5-mini
    ```
 4. Restart kernel and re-run notebook
 
@@ -402,21 +402,21 @@ Set before starting Jupyter/VS Code:
 
 **Windows (Command Prompt):**
 ```cmd
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 set SHOW_USAGE=1
 set RETRY_ON_FAIL=1
 ```
 
 **Windows (PowerShell):**
 ```powershell
-$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:59959/v1"
+$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:<port>/v1"
 $env:SHOW_USAGE="1"
 $env:RETRY_ON_FAIL="1"
 ```
 
 **macOS/Linux:**
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+export FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 export SHOW_USAGE=1
 export RETRY_ON_FAIL=1
 ```
@@ -429,7 +429,7 @@ Set at the start of any notebook:
 import os
 
 # Foundry Local configuration
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 
 # Model selection
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
@@ -453,54 +453,54 @@ os.environ['RETRY_BACKOFF'] = '2.0'  # Retry delay
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # View logs
-foundry service logs
+foundry server logs
 ```
 
 ### Model Management
 
 ```bash
 # List all available models in catalog
-foundry model catalog
+foundry model list
 
 # List loaded models
-foundry model ls
+foundry model list
 
 # Download a model
-foundry model download phi-4-mini
+foundry run phi-4-mini
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Unload a model
-foundry model unload phi-4-mini
+foundry server stop
 
 # Remove a model
-foundry model remove phi-4-mini
+foundry cache remove phi-4-mini
 
 # Get model info
-foundry model info phi-4-mini
+foundry model list phi-4-mini
 ```
 
 ### Testing Endpoints
 
 ```bash
 # Check service health
-curl http://localhost:59959/health
+curl http://localhost:<port>/health
 
 # List available models via API
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 
 # Test model completion
-curl http://localhost:59959/v1/chat/completions \
+curl http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
     "model": "phi-4-mini",
@@ -514,8 +514,8 @@ curl http://localhost:59959/v1/chat/completions \
 ```bash
 # Check everything
 foundry --version
-foundry service status
-foundry model ls
+foundry server status
+foundry model list
 foundry device info
 
 # GPU status (NVIDIA)
@@ -533,12 +533,12 @@ foundry device info
 
 1. **Check service is running:**
    ```bash
-   foundry service status
+   foundry server status
    ```
 
 2. **Verify models are loaded:**
    ```bash
-   foundry model ls
+   foundry model list
    ```
 
 3. **Restart notebook kernel** if re-running
@@ -590,8 +590,8 @@ foundry device info
 
 You're ready when you see:
 
-✅ `foundry service status` shows "running"
-✅ `foundry model ls` shows your required models
+✅ `foundry server status` shows "running"
+✅ `foundry model list` shows your required models
 ✅ Service accessible at the correct endpoint
 ✅ Health check returns 200 OK
 ✅ Notebook diagnostic cells pass

@@ -37,7 +37,7 @@ pip install foundry-local-sdk openai
 
 Remote/VM service access from macOS:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:<port>/v1
 ```
 
 ## Demo Flow (30 min)
@@ -74,7 +74,7 @@ from openai import OpenAI
 from models_catalog import CATALOG
 import re
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 INTENT_RULES = [
   (re.compile(r"code|function|refactor|bug|optimi", re.I), "code"),
@@ -131,7 +131,7 @@ Create `samples/06-tools/pipeline.py`:
 from openai import OpenAI
 from router import detect_intent, select_model
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def chat(model, content, temp=0.4):
     r = client.chat.completions.create(
@@ -184,8 +184,8 @@ Enhancements:
 ## Validation Checklist
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run deepseek-coder-1.3b
+foundry run phi-4-mini
+foundry run deepseek-coder-1.3b
 python samples/06-tools/router.py
 python samples/06-tools/pipeline.py
 ```
@@ -197,7 +197,7 @@ Expect intent-based model selection and final refined output.
 | Problem | Cause | Fix |
 |---------|-------|-----|
 | All tasks routed to same model | Weak rules | Enrich INTENT_RULES regex set |
-| Pipeline fails mid-step | Missing model loaded | Run `foundry model run <model>` |
+| Pipeline fails mid-step | Missing model loaded | Run `foundry run <model>` |
 | Low output cohesion | No refine phase | Add summarization/validation pass |
 
 ## References

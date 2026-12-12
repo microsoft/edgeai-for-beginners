@@ -4,6 +4,10 @@
 
 This comprehensive collection demonstrates both **Foundry Local SDK** and **Shell Command** approaches for building production-ready AI applications. Each sample showcases different aspects of edge AI development, from basic REST integration to advanced multi-agent systems.
 
+Foundry Local assigns a dynamic port by default. In sample commands, replace
+`<port>` with the port shown by `foundry server status`; configure `BASE_URL`
+when a sample asks for it.
+
 ## Development Approach: SDK vs Shell Commands
 
 ### Use Foundry Local SDK When:
