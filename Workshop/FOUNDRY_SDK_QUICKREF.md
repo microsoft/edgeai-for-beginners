@@ -31,10 +31,10 @@ foundry server stop
 foundry model list
 
 # Download model
-foundry run phi-4-mini
+foundry model download phi-4-mini
 
 # Get model info
-foundry model list phi-4-mini
+foundry model info phi-4-mini
 ```
 
 ## Basic Usage Pattern
@@ -162,7 +162,7 @@ curl http://localhost:<port>/v1/models
 foundry model list
 
 # Download if needed
-foundry run phi-4-mini
+foundry model download phi-4-mini
 ```
 
 ### Import Error

@@ -297,7 +297,7 @@ samples/03/list_and_bench.cmd
 
 # Or run individual components
 foundry model list
-foundry run qwen2.5-0.5b
+foundry model download qwen2.5-0.5b
 python Workshop/samples/session03/benchmark_oss_models.py
 ```
 
@@ -429,11 +429,11 @@ curl http://localhost:<port>/v1/models
 foundry cache list
 
 # Download missing models
-foundry run phi-4-mini
-foundry run qwen2.5-0.5b
+foundry model download phi-4-mini
+foundry model download qwen2.5-0.5b
 
 # Force reload if needed
-foundry server stop
+foundry model unload phi-4-mini
 foundry run phi-4-mini
 ```
 

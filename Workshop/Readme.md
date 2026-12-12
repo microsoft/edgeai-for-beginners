@@ -451,7 +451,9 @@ The workshop deliberately uses only currently documented / stable Foundry Local 
 | Service | `foundry server start` | Start local service (if not auto) |
 | Service | `foundry server status` | Show service status |
 | Models | `foundry model list` | List catalog / available models |
+| Models | `foundry model download <alias>` | Download model weights into cache |
 | Models | `foundry run <alias>` | Run a model; the CLI downloads it if needed |
+| Models | `foundry model unload <alias>` | Unload a model from memory |
 | Models | `foundry complete <model> "<prompt>"` | Send a one-shot prompt |
 | Service | `foundry server stop` | Stop the Foundry Local server |
 | Cache | `foundry cache remove <alias>` | Remove a cached model |
@@ -521,13 +523,13 @@ chmod +x .git/hooks/pre-commit
 | Task | CLI One-Liner | SDK (Python) Equivalent | Notes |
 |------|---------------|-------------------------|-------|
 | Run a model once (prompt) | `foundry complete phi-4-mini "Hello"` | `manager=FoundryLocalManager("phi-4-mini"); client=OpenAI(base_url=manager.endpoint, api_key=manager.api_key or "not-needed"); client.chat.completions.create(model=manager.get_model_info("phi-4-mini").id, messages=[{"role":"user","content":"Hello"}])` | SDK bootstraps service & caching automatically |
-| Download (cache) model | `foundry run qwen2.5-0.5b` | `FoundryLocalManager("qwen2.5-0.5b")  # triggers download/load` | Manager picks best variant if alias maps to multiple builds |
+| Download (cache) model | `foundry model download qwen2.5-0.5b` | `FoundryLocalManager("qwen2.5-0.5b")  # triggers download/load` | Manager picks best variant if alias maps to multiple builds |
 | List catalog | `foundry model list` | `# use manager for each alias or maintain known list` | CLI aggregates; SDK currently per-alias instantiation |
 | List cached models | `foundry cache list` | `manager.list_cached_models()` | After manager init (any alias) |
 | Get endpoint URL | (implicit) | `manager.endpoint` | Used to create OpenAI-compatible client |
 | Warm a model | `foundry run <alias>` then first prompt | `chat_once(alias, messages=[...])` (utility) | Utilities handle initial cold latency warmup |
 | Measure latency | `python -m session03.benchmark_oss_models` | `import benchmark_oss_models` (or new exporter script) | Prefer script for consistent metrics |
-| Stop / unload model | `foundry server stop` | (Not exposed – restart service / process) | Typically not required for workshop flow |
+| Stop / unload model | `foundry model unload <alias>` | (Not exposed – restart service / process) | Typically not required for workshop flow |
 | Retrieve token usage | (view output) | `resp.usage.total_tokens` | Provided if backend returns usage object |
 
 ## Benchmark Markdown Export

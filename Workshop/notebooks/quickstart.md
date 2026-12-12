@@ -72,10 +72,10 @@ The notebooks use these models by default:
 
 ```bash
 # Download models (first time only - may take several minutes)
-foundry run phi-4-mini
-foundry run qwen2.5-3b
-foundry run phi-3.5-mini
-foundry run qwen2.5-0.5b
+foundry model download phi-4-mini
+foundry model download qwen2.5-3b
+foundry model download phi-3.5-mini
+foundry model download qwen2.5-0.5b
 
 # Load models into memory
 foundry run phi-4-mini
@@ -475,19 +475,19 @@ foundry model list
 foundry model list
 
 # Download a model
-foundry run phi-4-mini
+foundry model download phi-4-mini
 
 # Load a model
 foundry run phi-4-mini
 
 # Unload a model
-foundry server stop
+foundry model unload phi-4-mini
 
 # Remove a model
 foundry cache remove phi-4-mini
 
 # Get model info
-foundry model list phi-4-mini
+foundry model info phi-4-mini
 ```
 
 ### Testing Endpoints

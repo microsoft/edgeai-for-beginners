@@ -123,9 +123,9 @@ ValueError: Model phi-3.5-mini-cpu not found in the catalog.
 foundry model list
 
 # Download the model if not present
-foundry run phi-4-mini
-foundry run qwen2.5-3b
-foundry run phi-3.5-mini
+foundry model download phi-4-mini
+foundry model download qwen2.5-3b
+foundry model download phi-3.5-mini
 
 # Load the model into memory
 foundry run phi-4-mini
@@ -165,7 +165,7 @@ HttpResponseError: 500 - Failed loading model
 foundry cache remove phi-3.5-mini
 
 # Download fresh copy
-foundry run phi-3.5-mini
+foundry model download phi-3.5-mini
 ```
 
 #### Use Different Variant
@@ -208,11 +208,12 @@ python -c "from foundry_local import FoundryLocalManager; print('SDK OK')"
 
 #### Pre-load Models
 ```bash
-# Download and load all models you'll use before running notebooks
-foundry run phi-4-mini
-foundry run qwen2.5-3b
-foundry run phi-3.5-mini
+# Download models you'll use before running notebooks
+foundry model download phi-4-mini
+foundry model download qwen2.5-3b
+foundry model download phi-3.5-mini
 
+# Load the models you need
 foundry run phi-4-mini
 foundry run qwen2.5-3b
 ```

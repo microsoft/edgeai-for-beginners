@@ -52,9 +52,9 @@ export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:<port>/v1
 foundry model list
 
 # Download a set of comparison targets
-foundry run mistral-7b
-foundry run gemma-2-2b
-foundry run qwen2.5-0.5b
+foundry model download mistral-7b
+foundry model download gemma-2-2b
+foundry model download qwen2.5-0.5b
 
 # Verify cache
 foundry cache list

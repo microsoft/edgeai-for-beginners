@@ -120,7 +120,7 @@ pip install -r Workshop/requirements.txt
 foundry model list
 
 # Download model
-foundry run phi-4-mini
+foundry model download phi-4-mini
 ```
 
 ### Slow Performance

@@ -14,7 +14,6 @@ Checked Scope:
 Deprecated Patterns & Replacements:
   foundry model chat <model>            => foundry complete <model> "..."
   foundry model run <model>             => foundry run <model>
-  foundry model download <alias>        => foundry run <alias>
   foundry model remove <alias>          => foundry cache remove <alias>
   foundry run <model> --prompt "..."    => foundry complete <model> "..."
   foundry model list --running          => foundry model list
@@ -23,6 +22,8 @@ Deprecated Patterns & Replacements:
   foundry model stats                   => (benchmark script + system tools)
   foundry model benchmark               => (benchmark script samples/session03/benchmark_oss_models.py)
   foundry service ...                   => foundry server ...
+
+Current CLI commands `foundry model info`, `download`, and `unload` are allowed.
 
 Exit Codes:
   0 = success (no deprecated patterns in code fences)
@@ -37,7 +38,7 @@ Add to a pre-commit hook (optional):
   chmod +x .git/hooks/pre-commit
 
 SDK Reference:
-  https://github.com/microsoft/Foundry-Local (official CLI and SDK documentation)
+  https://learn.microsoft.com/en-us/azure/foundry-local/reference/reference-cli
 
 Author: Automated assistant
 """
@@ -51,9 +52,8 @@ from typing import List, Pattern
 DEPRECATED: List[tuple[str, str]] = [
     (r"\bfoundry\s+model\s+chat\b", "Use 'foundry complete <model> \"<prompt>\"'"),
     (r"\bfoundry\s+model\s+run\b", "Use 'foundry run <alias>'"),
-    (r"\bfoundry\s+model\s+download\b", "Use 'foundry run <alias>' to download and load"),
     (r"\bfoundry\s+model\s+remove\b", "Use 'foundry cache remove <alias>'"),
-    (r"\bfoundry\s+model\s+(?:stop|unload|info|catalog)\b", "Use current 'foundry server' / 'foundry model list' commands"),
+    (r"\bfoundry\s+model\s+(?:stop|catalog)\b", "Use current 'foundry server' / 'foundry model list' commands"),
     (r"\bfoundry\s+run\b[^\n]*\s--prompt\b", "Use 'foundry complete <model> \"<prompt>\"'"),
     (r"\bfoundry\s+service\s+(?:start|status|stop|restart|ps|set)\b", "Use 'foundry server'"),
     (r"\bfoundry\s+model\s+list\s+--running\b", "Use plain 'foundry model list'"),

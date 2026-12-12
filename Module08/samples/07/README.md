@@ -179,8 +179,8 @@ foundry start
 # List available models
 foundry model list
 
-# Run the model; Foundry Local downloads it if needed
-foundry run phi-4-mini
+# Download specific model to the local cache
+foundry model download phi-4-mini
 ```
 
 **Connection Errors**
