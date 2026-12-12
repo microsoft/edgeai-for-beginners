@@ -1,9 +1,11 @@
 # EdgeAI for Beginners validation report
 
-**Review date:** 2026-12-12  
-**Repository:** `microsoft/edgeai-for-beginners`  
-**Base:** `main` at `712511ebec6d13090b7fb80a4d097a1d13512af0`  
-**Branch:** `content-validation/2026-12-12`  
+| Review detail | Value |
+|---|---|
+| Review date | 2026-12-12 |
+| Repository | `microsoft/edgeai-for-beginners` |
+| Base | `main` at `712511ebec6d13090b7fb80a4d097a1d13512af0` |
+| Branch | `content-validation/2026-12-12` |
 **Scope:** English source only; root `translations/` and `translated_images/` are excluded.
 
 ## Executive summary
