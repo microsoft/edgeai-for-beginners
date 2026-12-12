@@ -141,7 +141,7 @@ come from `llama-bench`.
 
 ```bash
 ./llama-build/bin/llama-cli -m "$model" -t 4 -n 64 \
-  --conversation --single-turn \
+  --single-turn \
   -p "Explain in two sentences why smaller language models are useful on edge devices."
 ```
 
@@ -212,13 +212,14 @@ The package revision and encrypted model checksum from the
 recorded runs are unknown. A fresh installation was not verified for this lab.
 [NXP installation guide](https://github.com/nxp-appcodehub/dm-eiq-genai-flow-demonstrator/blob/4440c4a979b251742e97b27543af5b09cbab96c9/eiq_genai_flow/README.md#installation-of-the-demonstrator-package)
 
-From the installed demonstrator directory, activate the vendor virtual
-environment and check the runtime before running the benchmark. These are
-preflight examples.
+Run the preflight checks from the installed demonstrator directory. If you
+installed with `./install.sh --venv`, first run `source ./venv/bin/activate`.
+For the default system-wide installation, run the checks directly. If you
+selected a Python version with `--python`, use that interpreter for the
+ONNX Runtime check.
 
 ```bash
-source ./venv/bin/activate
-python -c 'import onnxruntime as ort; print(ort.__version__, ort.__file__, ort.get_available_providers())'
+python3 -c 'import onnxruntime as ort; print(ort.__version__, ort.__file__, ort.get_available_providers())'
 eiq_genai_flow --help
 ```
 
