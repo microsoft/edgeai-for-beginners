@@ -14,49 +14,50 @@
 - Python compilation, Workshop validation, notebook JSON parsing, and static notebook code-cell syntax checks passed. Workshop validation passed 8/8 samples.
 - End-to-end Foundry Local, Ollama, Agent Framework, cloud, Windows, GPU/NPU, and notebook execution could not be completed in this environment. The Electron app also cannot be clean-installed because its lockfile is missing.
 - Static review identified additional high-impact SDK/API and dependency mismatches that remain unresolved; the report records them rather than claiming the course is fully runnable.
-- A redacted Gitleaks scan of the working tree and available shallow history flagged a sensitive result. Full-history coverage was unavailable because the checkout contains only the baseline commit; details are withheld from this public report, and private reporting endpoints returned HTTP 403.
+- A redacted secret scan found potential sensitive-data matches in accessible history; validity is unconfirmed and details are withheld. The all-ref scan was incomplete because the partial clone lacks Git objects, so this report makes no full-history coverage claim.
 
 ## Repository inventory
 
-This checkout is shallow and contains only the baseline commit from `origin/main`; path-specific last-commit dates cannot be verified from the available history. The inventory marks those dates as unverified rather than treating the baseline date as the last change for every path. `N/A` means not applicable. “No tests found” is a structural observation, not a claim that code was run.
+Dates below are the latest commit dates returned by path-scoped `git log` queries against fetched `origin/main` (656 reachable commits; checkout is non-shallow). Each date applies to the path or grouped paths in that row, not to the repository baseline. The checkout uses a blob-filtered partial clone; missing objects make the secret scan incomplete, but did not prevent these path-date queries. `N/A` means not applicable. “No tests found” is a structural observation, not a claim that code was run.
 
 | Path | Type | Language or runtime | Dependencies file | Has tests? | Last commit date |
 |---|---|---|---|---|---|
-| `README.md`, `introduction.md`, `STUDY_GUIDE.md`, `CHANGELOG.md`, `AGENTS.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `SUPPORT.md` | doc | Markdown | None identified | No associated tests found | Unverified (shallow history) |
-| `.env`, `.gitignore` | config | Environment variables, Git | N/A | N/A | Unverified (shallow history) |
-| `.github/dependabot.yml` | config | YAML / Dependabot | N/A | N/A | Unverified (shallow history) |
-| `.github/workflows/markdown-cli-lint.yml` | CI | YAML / GitHub Actions | None identified | Markdown CLI lint job | Unverified (shallow history) |
-| `.github/ISSUE_TEMPLATE/ISSUE_TEMPLATE.md`, `bug_report.md`, `feature_request.md`, `PULL_REQUEST_TEMPLATE.md` | config | Markdown / GitHub templates | N/A | N/A | Unverified (shallow history) |
-| `Module01/README.md`, `01.EdgeAIFundamentals.md`, `02.RealWorldCaseStudies.md`, `03.PracticalImplementationGuide.md`, `04.EdgeDeployment.md` | doc | Markdown; examples span multiple runtimes | None identified | No associated tests found | Unverified (shallow history) |
-| `Module02/README.md`, `01.PhiFamily.md`, `02.QwenFamily.md`, `03.GemmaFamily.md`, `04.BitNETFamily.md`, `05.mumodel.md`, `06.phisilica.md` | doc | Markdown; model-family examples span multiple runtimes | None identified | No associated tests found | Unverified (shallow history) |
-| `Module03/README.md`, `01.SLMAdvancedLearning.md`, `02.DeployingSLMinLocalEnv.md`, `03.DeployingSLMinCloud.md` | doc | Markdown; local and cloud examples | None identified | No associated tests found | Unverified (shallow history) |
-| `Module04/README.md`, `01.Introduce.md`, `02.Llamacpp.md`, `03.MicrosoftOlive.md`, `04.openvino.md`, `05.AppleMLX.md`, `06.workflow-synthesis.md`, `07.QualcommQNN.md` | doc | Markdown; llama.cpp, Olive, OpenVINO, MLX, QNN | None identified | No associated tests found | Unverified (shallow history) |
-| `Module05/README.md`, `01.IntroduceSLMOps.md`, `02.SLMOps-Distillation.md`, `03.SLMOps-Finetuing.md`, `04.SLMOps.Deployment.md` | doc | Markdown; SLMOps examples | None identified | No associated tests found | Unverified (shallow history) |
-| `Module06/README.md`, `01.IntroduceAgent.md`, `02.FunctionCalling.md`, `03.IntroduceMCP.md` | doc | Markdown; agent and MCP examples | None identified | No associated tests found | Unverified (shallow history) |
-| `Module07/README.md`, `aitoolkit.md`, `foundrylocal.md`, `windowdeveloper.md` | doc | Markdown; AI Toolkit, Foundry Local, Windows | None identified | No associated tests found | Unverified (shallow history) |
-| `Module08/samples/01/` (`README.md`, `chat_quickstart.py`, `chat_quickstart.ipynb`) | sample / notebook | Python, Jupyter | `Module08/requirements.txt` shared | No sample-specific tests found | Unverified (shallow history) |
-| `Module08/samples/02/` (`README.md`, `sdk_quickstart.py`, `sdk_quickstart.ipynb`) | sample / notebook | Python, Jupyter | `Module08/requirements.txt` shared | No sample-specific tests found | Unverified (shallow history) |
-| `Module08/samples/03/` (`README.md`, `list_and_bench.cmd`, `list_and_bench.sh`) | sample | Windows command file, shell | None identified | No | Unverified (shallow history) |
-| `Module08/samples/04/` (`README.md`, `app.py`, `chainlit.md`, `.chainlit/config.toml`, `chainlit_app.ipynb`, `open-webui-guide.md`, `webgpu-demo/`) | sample / notebook / config / doc | Python, Chainlit, HTML, JavaScript | `Module08/requirements.txt` shared; WebGPU dependency manifest unclear | No sample-specific tests found | Unverified (shallow history) |
-| `Module08/samples/05/` (`README.md`, `agents/`, `multi_agent_orchestration.ipynb`) | sample / notebook | Python, Jupyter | `Module08/requirements.txt` shared | No sample-specific tests found | Unverified (shallow history) |
-| `Module08/samples/06/` (`README.md`, `router.py`, `model_router.ipynb`) | sample / notebook | Python, Jupyter | `Module08/requirements.txt` shared | No sample-specific tests found | Unverified (shallow history) |
-| `Module08/samples/07/` (`README.md`, `api_client.py`, `examples/basic_usage.py`, `examples/streaming.py`) | sample | Python | `Module08/samples/07/requirements.txt` | No sample-specific tests found | Unverified (shallow history) |
-| `Module08/samples/08/` (`README.md`, `electron.js`, `package.json`, `__tests__/external-links.test.js`) | sample / config | JavaScript, Node.js, Electron | `Module08/samples/08/package.json` | Yes; external-links test | Unverified (shallow history) |
-| `Module08/samples/09/` (`README.md`, `agentic_system/`) | sample | Python | `Module08/samples/09/requirements.txt` | No sample-specific tests found | Unverified (shallow history) |
-| `Module08/samples/10/` (`README.md`, `examples/basic_tools.py`) | sample | Python | `Module08/samples/10/requirements.txt` | No sample-specific tests found | Unverified (shallow history) |
-| `Workshop/samples/session01/` (`chat_bootstrap.py`) | sample | Python | `Workshop/requirements.txt` shared | Shared validation/smoke scripts; no per-session test file | Unverified (shallow history) |
-| `Workshop/samples/session02/` (`rag_eval_ragas.py`, `rag_pipeline.py`) | sample | Python | `Workshop/requirements.txt` shared | Shared validation/smoke scripts; no per-session test file | Unverified (shallow history) |
-| `Workshop/samples/session03/` (`benchmark_oss_models.py`) | sample | Python | `Workshop/requirements.txt` shared | Shared validation/smoke scripts; no per-session test file | Unverified (shallow history) |
-| `Workshop/samples/session04/` (`model_compare.py`) | sample | Python | `Workshop/requirements.txt` shared | Shared validation/smoke scripts; no per-session test file | Unverified (shallow history) |
-| `Workshop/samples/session05/` (`agents_orchestrator.py`) | sample | Python | `Workshop/requirements.txt` shared | Shared validation/smoke scripts; no per-session test file | Unverified (shallow history) |
-| `Workshop/samples/session06/` (`models_pipeline.py`, `models_router.py`) | sample | Python | `Workshop/requirements.txt` shared | Shared validation/smoke scripts; no per-session test file | Unverified (shallow history) |
-| `Workshop/notebooks/session01_chat_bootstrap.ipynb`, `session02_rag_pipeline.ipynb`, `session02_rag_eval_ragas.ipynb`, `session03_benchmark_oss_models.ipynb`, `session04_model_compare.ipynb`, `session05_agents_orchestrator.ipynb`, `session06_models_router.ipynb`, `session06_models_pipeline.ipynb` | notebook | Jupyter / Python | `Workshop/requirements.txt` shared | Shared scripts; no notebook-specific test suite found | Unverified (shallow history) |
-| `Workshop/` guides/config (`Readme.md`, Session01–Session06 guides, quickstarts, troubleshooting, `.env.example`, `ENV_CONFIGURATION.md`, quick references) | doc / config | Markdown, environment configuration | `Workshop/requirements.txt` | N/A | Unverified (shallow history) |
-| `Workshop/scripts/` (`lint_markdown_cli.py`, `validate_samples.py`, `test_samples.py`, `export_benchmark_markdown.py`) and `Workshop/tests/smoke.py` | sample / validation scripts | Python | `Workshop/requirements.txt` | Yes; validation, test, and smoke scripts exist | Unverified (shallow history) |
-| `WorkshopForAgentic/README.md`, `md/01.BuildAIAgentWithSLM.md`, `md/02.AIAgentOrchestrationAndWorkflows.md`, `md/03.Multi-SpeakerPodcastGenerationWithVibeVoice.md` | doc | Markdown | Shared `code/Installations/requirements.txt` for code | No documentation tests found | Unverified (shallow history) |
-| `WorkshopForAgentic/code/01.BasicAgent/00.BasicAgent-agent.ipynb`, `01.BasicAgent-tools.ipynb`, `02.BasicAgent-reasoning.ipynb`, `03.BasicAgent-websearch.ipynb` | notebook | Jupyter / Python | `WorkshopForAgentic/code/Installations/requirements.txt` shared | No tests found | Unverified (shallow history) |
-| `WorkshopForAgentic/code/02.Workflow-MultiAgent/` (`01.AgentDevUI`, `02.WorkflowDevUI`, `03.Application` agent/workflow modules and READMEs) | sample / config / doc | Python; UI runtime not established by inventory | `WorkshopForAgentic/code/Installations/requirements.txt` shared; `.env` configuration files exist | No tests found | Unverified (shallow history) |
-| `WorkshopForAgentic/code/03.GenerationAudio/` (`run_vibe_voice.sh`, `demo.wav`) and `code/Installations/requirements.txt` | sample / config | Shell and audio artifact; runtime not established | `WorkshopForAgentic/code/Installations/requirements.txt` | No tests found | Unverified (shallow history) |
+| `README.md`, `introduction.md`, `STUDY_GUIDE.md`, `CHANGELOG.md`, `AGENTS.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `SUPPORT.md` | doc | Markdown | None identified | No associated tests found | 2026-09-16 |
+| `.env`, `.gitignore` | config | Environment variables, Git | N/A | N/A | 2025-10-28 |
+| `.github/dependabot.yml` | config | YAML / Dependabot | N/A | N/A | 2026-08-21 |
+| `.github/workflows/` | CI | YAML / GitHub Actions | Workflow-specific | GitHub Actions checks; includes Markdown CLI lint | 2026-11-02 |
+| `.github/ISSUE_TEMPLATE/ISSUE_TEMPLATE.md`, `bug_report.md`, `feature_request.md`, `PULL_REQUEST_TEMPLATE.md` | config | Markdown / GitHub templates | N/A | N/A | 2025-09-18 |
+| `Module01/README.md`, `01.EdgeAIFundamentals.md`, `02.RealWorldCaseStudies.md`, `03.PracticalImplementationGuide.md`, `04.EdgeDeployment.md` | doc | Markdown; examples span multiple runtimes | None identified | No associated tests found | 2025-10-18 |
+| `Module02/README.md`, `01.PhiFamily.md`, `02.QwenFamily.md`, `03.GemmaFamily.md`, `04.BitNETFamily.md`, `05.mumodel.md`, `06.phisilica.md` | doc | Markdown; model-family examples span multiple runtimes | None identified | No associated tests found | 2025-10-01 |
+| `Module03/README.md`, `01.SLMAdvancedLearning.md`, `02.DeployingSLMinLocalEnv.md`, `03.DeployingSLMinCloud.md` | doc | Markdown; local and cloud examples | None identified | No associated tests found | 2025-10-24 |
+| `Module04/README.md`, `01.Introduce.md`, `02.Llamacpp.md`, `03.MicrosoftOlive.md`, `04.openvino.md`, `05.AppleMLX.md`, `06.workflow-synthesis.md`, `07.QualcommQNN.md` | doc | Markdown; llama.cpp, Olive, OpenVINO, MLX, QNN | None identified | No associated tests found | 2025-10-30 |
+| `Module05/README.md`, `01.IntroduceSLMOps.md`, `02.SLMOps-Distillation.md`, `03.SLMOps-Finetuing.md`, `04.SLMOps.Deployment.md` | doc | Markdown; SLMOps examples | None identified | No associated tests found | 2025-07-21 |
+| `Module06/README.md`, `01.IntroduceAgent.md`, `02.FunctionCalling.md`, `03.IntroduceMCP.md` | doc | Markdown; agent and MCP examples | None identified | No associated tests found | 2025-10-30 |
+| `Module07/README.md`, `aitoolkit.md`, `foundrylocal.md`, `windowdeveloper.md` | doc | Markdown; AI Toolkit, Foundry Local, Windows | None identified | No associated tests found | 2025-10-21 |
+| `Module08/README.md`, `Module08/requirements.txt` | doc / config | Markdown, Python dependencies | `Module08/requirements.txt` | No associated tests found | 2026-03-26 |
+| `Module08/samples/01/` (`README.md`, `chat_quickstart.py`, `chat_quickstart.ipynb`) | sample / notebook | Python, Jupyter | `Module08/requirements.txt` shared | No sample-specific tests found | 2025-09-23 |
+| `Module08/samples/02/` (`README.md`, `sdk_quickstart.py`, `sdk_quickstart.ipynb`) | sample / notebook | Python, Jupyter | `Module08/requirements.txt` shared | No sample-specific tests found | 2025-09-23 |
+| `Module08/samples/03/` (`README.md`, `list_and_bench.cmd`, `list_and_bench.sh`) | sample | Windows command file, shell | None identified | No | 2025-10-01 |
+| `Module08/samples/04/` (`README.md`, `app.py`, `chainlit.md`, `.chainlit/config.toml`, `chainlit_app.ipynb`, `open-webui-guide.md`, `webgpu-demo/`) | sample / notebook / config / doc | Python, Chainlit, HTML, JavaScript | `Module08/requirements.txt` shared; WebGPU dependency manifest unclear | No sample-specific tests found | 2025-10-01 |
+| `Module08/samples/05/` (`README.md`, `agents/`, `multi_agent_orchestration.ipynb`) | sample / notebook | Python, Jupyter | `Module08/requirements.txt` shared | No sample-specific tests found | 2025-09-24 |
+| `Module08/samples/06/` (`README.md`, `router.py`, `model_router.ipynb`) | sample / notebook | Python, Jupyter | `Module08/requirements.txt` shared | No sample-specific tests found | 2025-10-01 |
+| `Module08/samples/07/` (`README.md`, `api_client.py`, `examples/basic_usage.py`, `examples/streaming.py`) | sample | Python | `Module08/samples/07/requirements.txt` | No sample-specific tests found | 2025-09-23 |
+| `Module08/samples/08/` (`README.md`, `electron.js`, `package.json`, `__tests__/external-links.test.js`) | sample / config | JavaScript, Node.js, Electron | `Module08/samples/08/package.json` | Yes; external-links test | 2026-12-12 |
+| `Module08/samples/09/` (`README.md`, `agentic_system/`) | sample | Python | `Module08/samples/09/requirements.txt` | No sample-specific tests found | 2025-09-23 |
+| `Module08/samples/10/` (`README.md`, `examples/basic_tools.py`) | sample | Python | `Module08/samples/10/requirements.txt` | No sample-specific tests found | 2025-09-23 |
+| `Workshop/samples/session01/` (`chat_bootstrap.py`) | sample | Python | `Workshop/requirements.txt` shared | Shared validation/smoke scripts; no per-session test file | 2025-10-28 |
+| `Workshop/samples/session02/` (`rag_eval_ragas.py`, `rag_pipeline.py`) | sample | Python | `Workshop/requirements.txt` shared | Shared validation/smoke scripts; no per-session test file | 2025-10-28 |
+| `Workshop/samples/session03/` (`benchmark_oss_models.py`) | sample | Python | `Workshop/requirements.txt` shared | Shared validation/smoke scripts; no per-session test file | 2025-10-28 |
+| `Workshop/samples/session04/` (`model_compare.py`) | sample | Python | `Workshop/requirements.txt` shared | Shared validation/smoke scripts; no per-session test file | 2025-10-28 |
+| `Workshop/samples/session05/` (`agents_orchestrator.py`) | sample | Python | `Workshop/requirements.txt` shared | Shared validation/smoke scripts; no per-session test file | 2025-10-28 |
+| `Workshop/samples/session06/` (`models_pipeline.py`, `models_router.py`) | sample | Python | `Workshop/requirements.txt` shared | Shared validation/smoke scripts; no per-session test file | 2025-10-28 |
+| `Workshop/notebooks/session01_chat_bootstrap.ipynb`, `session02_rag_pipeline.ipynb`, `session02_rag_eval_ragas.ipynb`, `session03_benchmark_oss_models.ipynb`, `session04_model_compare.ipynb`, `session05_agents_orchestrator.ipynb`, `session06_models_router.ipynb`, `session06_models_pipeline.ipynb` | notebook | Jupyter / Python | `Workshop/requirements.txt` shared | Shared scripts; no notebook-specific test suite found | 2025-11-18 |
+| `Workshop/` guides/config (`Readme.md`, Session01–Session06 guides, quickstarts, troubleshooting, `.env.example`, `ENV_CONFIGURATION.md`, quick references) | doc / config | Markdown, environment configuration | `Workshop/requirements.txt` | N/A | 2026-10-10 |
+| `Workshop/scripts/` (`lint_markdown_cli.py`, `validate_samples.py`, `test_samples.py`, `export_benchmark_markdown.py`) and `Workshop/tests/smoke.py` | sample / validation scripts | Python | `Workshop/requirements.txt` | Yes; validation, test, and smoke scripts exist | 2025-10-28 |
+| `WorkshopForAgentic/README.md`, `md/01.BuildAIAgentWithSLM.md`, `md/02.AIAgentOrchestrationAndWorkflows.md`, `md/03.Multi-SpeakerPodcastGenerationWithVibeVoice.md` | doc | Markdown | Shared `code/Installations/requirements.txt` for code | No documentation tests found | 2026-01-04 |
+| `WorkshopForAgentic/code/01.BasicAgent/00.BasicAgent-agent.ipynb`, `01.BasicAgent-tools.ipynb`, `02.BasicAgent-reasoning.ipynb`, `03.BasicAgent-websearch.ipynb` | notebook | Jupyter / Python | `WorkshopForAgentic/code/Installations/requirements.txt` shared | No tests found | 2026-01-18 |
+| `WorkshopForAgentic/code/02.Workflow-MultiAgent/` (`01.AgentDevUI`, `02.WorkflowDevUI`, `03.Application` agent/workflow modules and READMEs) | sample / config / doc | Python; UI runtime not established by inventory | `WorkshopForAgentic/code/Installations/requirements.txt` shared; `.env` configuration files exist | No tests found | 2026-01-18 |
+| `WorkshopForAgentic/code/03.GenerationAudio/` (`run_vibe_voice.sh`, `demo.wav`) and `code/Installations/requirements.txt` | sample / config | Shell and audio artifact; runtime not established | `WorkshopForAgentic/code/Installations/requirements.txt` | No tests found | 2026-01-04 |
 
 No separate lesson-template folder, dedicated quiz application, or repository-local triage/writing skill was found. Translation policy is automated through Co-op Translator; generated root translation trees were not edited.
 
@@ -86,7 +87,7 @@ No PR was merged. No additional issue/PR closure is proposed by this report.
 
 ### Changes made
 
-- Updated English-source Foundry Local CLI examples toward `foundry run`, `foundry server`, `foundry status`, and `foundry model list`; replaced fixed-port guidance with the endpoint reported by `foundry server status`.
+- Updated English-source Foundry Local CLI examples and the linter. The linter no longer rejects the documented `foundry model info`, `download`, and `unload` commands; valid examples are restored. Endpoint guidance uses the endpoint reported by `foundry server status`.
 - Removed fixed-port fallbacks from selected Module08 and Workshop examples. Where a manual endpoint is required, the sample now asks the learner to configure it rather than silently assuming a port.
 - Corrected or qualified Gemma, Qwen, Phi-family, and Phi Silica names, sizes, licensing, context, performance, and API claims in Module02.
 - Removed unsupported or unsourced performance and business-impact figures from the introduction and aligned course-duration guidance. Module08's session estimates total 28–38 hours and overlap in sample work.
@@ -129,16 +130,20 @@ Statuses distinguish static validation from an actual runtime test. `🔒` means
 | Module08 sample 09 | ❌ Broken by static import review | The orchestrator imports modules not present in the sample tree; Python compilation alone does not establish importability or runtime behavior. |
 | Module08 sample 10 | 🔒 Needs Foundry Local | Python compilation passed; Foundry tools integration was not run. |
 | Workshop Python sessions 01–06 (8 scripts) | 🔒 Needs Foundry Local | `python -m compileall -q Module08 Workshop/samples Workshop/scripts Workshop/tests WorkshopForAgentic/code` passed. `python Workshop/scripts/validate_samples.py` passed **8/8**. The endpoint-override unit tests passed **2/2**. The sample smoke runner reported **6 failures** after its Foundry service check failed; no runtime validation occurred. |
-| Workshop notebooks (8) | 🔒 Not executed | JSON and code-cell syntax checks passed. `jupyter`/`nbconvert` is unavailable; Foundry-backed cells were not run. |
-| WorkshopForAgentic Act 1 notebooks (4) | 🔒 Not executed | Static syntax checks passed; notebook execution, Ollama model download, and current Agent Framework behavior were not verified. |
+| Workshop notebooks (8) | 🔒 Not executed | JSON and code-cell syntax checks passed. `jupyter`/`nbconvert` is unavailable; Windows predecessor checks launched first code cells in isolated processes, but no notebook kernel or full execution occurred. |
+| WorkshopForAgentic Act 1 notebooks (4) | 🔒 Not executed | Static syntax checks passed; Windows predecessor checks launched first code cells, which stopped on missing dependencies. Ollama model download and current Agent Framework behavior were not verified. |
 | WorkshopForAgentic Acts 2–3 | 🔒 Needs Ollama / Agent Framework / audio runtime | Python compilation passed; workflows, DevUI, speech generation, and human approval gates were not run. Static review found incompatible API usage. |
 | Modules 03–06 inline code | 🔒 Not executed | Markdown snippets were reviewed statically only. No dedicated executable test harness was found. |
+
+### Windows evidence from predecessor PR revision
+
+The Windows checks were performed on predecessor PR head `f166b3b64beaa85dedb65a3b9a3702e1fd00e16c`, not the current PR head. Foundry Local CLI `0.14.0` help output confirmed `model info`, `model download`, and `model unload`; this was a help-only check, not command execution. On that revision, **2/2 mocked unit tests** and the **8/8 static validator** passed. Ten Python entry points and 17 notebook first code cells were launched in isolated processes and stopped on missing dependencies; this is an environment blocker, not demonstrated code failure. No notebook kernel, inference, Foundry daemon, Node/npm, Ollama, or Windows project build ran. These checks do not upgrade any sample status above.
 
 Additional verification:
 
 - Static JSON/code-cell syntax check: 17 notebooks, zero invalid JSON files or code-cell syntax errors.
 - `node --check Module08/samples/08/electron.js`: passed; this does not replace dependency installation or Electron tests.
-- `python Workshop/scripts/lint_markdown_cli.py`: passed.
+- `python Workshop/scripts/lint_markdown_cli.py --verbose`: passed over 97 Markdown files. The focused CLI-linter and Workshop utility regression tests passed **4/4**.
 - Workshop requirements installation failed due to insufficient disk space. A focused environment also exposed an incompatible current Foundry SDK/OpenAI dependency pairing. `pip-audit` is unavailable; `npm audit --omit=dev` could not run because the Electron lockfile is missing; no .NET project files were found for `dotnet list package --vulnerable`.
 - `foundry`, `ollama`, and `jupyter`/`nbconvert` were unavailable. No .NET project files were found. Azure CLI was not installed, so cloud authentication was not verified and no cloud test was run. Windows, GPU, and NPU validation were unavailable.
 
@@ -146,10 +151,10 @@ Additional verification:
 
 | ID | Area | Finding | Severity | CVE or CWE | Fix | Disclosure route |
 |---|---|---|---|---|---|---|
-| S1 | Restricted security follow-up | A sensitive scan finding in the available shallow history requires maintainer verification; details are intentionally withheld from this public artifact. | High (pending verification) | Withheld | Added `.env*`, credential-file, and local model-cache ignore patterns. | Private follow-up required; GitHub advisory/report endpoints returned HTTP 403. Full-history coverage unavailable. |
+| S1 | Restricted security follow-up | A redacted scan found potential sensitive-data matches in accessible history. Validity and impact are unconfirmed; exact details are withheld. | Unassigned pending private verification | Withheld | Existing ignore rules cover `.env*`, credential files, and local model caches. | Private maintainer verification required; no report was submitted. |
 | S2 | Local server exposure | Several local examples previously bound to all interfaces. | Low | CWE-668 | Changed local defaults to loopback; cloud-container examples retain container binding and now require authenticated, access-controlled ingress. | Public documentation fix |
 
-The security-review agent found no other actionable vulnerability in the reviewed changes. This is not a claim that every dependency or sample is secure: `pip-audit`, `npm audit`, and .NET vulnerability checks were not completed. GitHub Dependabot/secret-scanning settings and alerts could not be fully inspected because the API returned 403; a CodeQL workflow was not found in the checked workflow set, although the PR's CodeQL status check passed. No credential values are reproduced here.
+The redacted scan attempted all six local refs and the sparse working tree. It covered seven branch-only commits, but stopped before completing the full history because 2,785 Git objects were missing; sparse-excluded and ignored worktree files were not scanned. The checkout is non-shallow with 656 commits reachable from `origin/main`, but this is not complete secret-scan coverage. This finding requires private verification; the private advisory/report endpoint was unavailable, so no report was submitted. This is not a claim that every dependency or sample is secure: `pip-audit`, `npm audit`, and .NET vulnerability checks were not completed. GitHub Dependabot/secret-scanning settings and alerts could not be fully inspected because the API returned 403; a CodeQL workflow was not found in the checked workflow set, although the PR's CodeQL status check passed. No credential values or locations are reproduced here.
 
 ## Phase 6: new-finding triage
 
@@ -165,7 +170,7 @@ The security-review agent found no other actionable vulnerability in the reviewe
 | T6b | Module04 | Optimization framework commands, flags, and package extras need verification and correction | Content error / `documentation` | High | Filed approved issue [#222](https://github.com/microsoft/edgeai-for-beginners/issues/222); verify each framework walkthrough and update unsupported steps. | #210 is a separate hardware-guide enhancement |
 | T6c | Module05 | Distillation and fine-tuning examples include unsupported Azure ML/Olive entry points or unverified configuration | Content error / `documentation` | Medium–High | Filed approved issue [#220](https://github.com/microsoft/edgeai-for-beginners/issues/220); validate commands and label conceptual examples. | None identified |
 | T6d | Module06 | Agent Framework, function-calling, and MCP examples need API/version verification | Content error / `documentation` | High | Filed approved issue [#221](https://github.com/microsoft/edgeai-for-beginners/issues/221); update examples and transport terminology against current official references. | #214 is related to a translation report; #211 proposes a separate MCP resource |
-| T7 | Restricted security finding | A sensitive scan finding requires private verification; details are withheld | Security / private | High (pending verification) | Private advisory attempted; endpoint was unavailable. Requires private maintainer follow-up. | No public issue/PR |
+| T7 | Restricted security finding | Potential sensitive-data match requires private verification; details are withheld | Security / private | Unassigned pending verification | Private reporting required; no report was submitted because the endpoint was unavailable. | No public issue/PR |
 
 The seven public issues above were filed after the user approved the dry-run plan. Each uses the existing bug-report template and an existing `bug` or `documentation` label. The restricted security finding was not filed publicly.
 
@@ -175,7 +180,7 @@ The edits focused on confirmed, high-confidence corrections rather than rewritin
 
 ## Phase 8: delivery blockers and recommended next steps
 
-- Resolve the restricted security finding through a private maintainer channel. GitHub private advisory reporting is disabled or inaccessible to this integration (HTTP 403); public artifacts contain no details. Rotate any confirmed live credential and decide whether history remediation is needed.
+- Privately verify the restricted scan match; if it is a live credential, rotate it and assess history remediation. No private report was submitted, and the scan's full-history coverage is incomplete because required Git objects were unavailable.
 - Fix the current Foundry Local SDK mismatch before claiming Module08 or Workshop end-to-end compatibility.
 - Repair the Electron sample's dependency manifest/lockfile and missing referenced files, then run its unit and build checks.
 - Port WorkshopForAgentic to current Agent Framework/Ollama APIs and run Acts 1–3, including approval gates.
