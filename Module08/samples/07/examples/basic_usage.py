@@ -26,7 +26,7 @@ async def basic_completion_example():
     try:
         response = await quick_complete(
             prompt="Explain what machine learning is in simple terms.",
-            model="phi-4-mini"
+            model="qwen3-0.6b"
         )
         print(f"Response: {response}")
     except Exception as e:
@@ -34,12 +34,12 @@ async def basic_completion_example():
     
     # Method 2: Using the full API client
     print("\n📝 Method 2: Full API Client")
-    async with FoundryAPIClient(model_alias="phi-4-mini") as client:
+    async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
         try:
             # Create a completion request
             request = CompletionRequest(
                 prompt="What are the benefits of edge AI computing?",
-                model="phi-4-mini",
+                model="qwen3-0.6b",
                 max_tokens=300,
                 temperature=0.7,
                 system_prompt="You are a helpful AI assistant that explains technical concepts clearly."
@@ -72,13 +72,13 @@ async def multiple_completions_example():
         "Explain the difference between CPU and GPU for AI workloads."
     ]
     
-    async with FoundryAPIClient(model_alias="phi-4-mini") as client:
+    async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
         for i, question in enumerate(questions, 1):
             print(f"\n📝 Question {i}: {question}")
             
             request = CompletionRequest(
                 prompt=question,
-                model="phi-4-mini",
+                model="qwen3-0.6b",
                 max_tokens=150,
                 temperature=0.5
             )
@@ -121,14 +121,14 @@ async def system_prompt_example():
         }
     ]
     
-    async with FoundryAPIClient(model_alias="phi-4-mini") as client:
+    async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
         for scenario in scenarios:
             print(f"\n🎯 Role: {scenario['role']}")
             print(f"❓ Question: {scenario['question']}")
             
             request = CompletionRequest(
                 prompt=scenario['question'],
-                model="phi-4-mini",
+                model="qwen3-0.6b",
                 max_tokens=200,
                 temperature=0.7,
                 system_prompt=scenario['system_prompt']
@@ -147,7 +147,7 @@ async def health_and_models_example():
     print("\n🏥 Health Check and Model Management Example")
     print("=" * 50)
     
-    async with FoundryAPIClient(model_alias="phi-4-mini") as client:
+    async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
         # Check service health
         print("\n🔍 Checking service health...")
         health = await client.health_check()
@@ -170,7 +170,7 @@ async def error_handling_example():
     print("\n🚨 Error Handling Example")
     print("=" * 50)
     
-    async with FoundryAPIClient(model_alias="phi-4-mini") as client:
+    async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
         # Test with invalid model
         print("\n🧪 Testing with invalid model...")
         request = CompletionRequest(
@@ -189,7 +189,7 @@ async def error_handling_example():
         
         request = CompletionRequest(
             prompt=long_prompt,
-            model="phi-4-mini",
+            model="qwen3-0.6b",
             max_tokens=100
         )
         

@@ -22,7 +22,7 @@ Environment Variables:
   FOUNDRY_LOCAL_ENDPOINT=<url>      # Override service endpoint
 
 SDK Reference:
-  https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
+  https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
 Dependencies: foundry-local-sdk, openai, (optional) numpy
 """

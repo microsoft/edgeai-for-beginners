@@ -3,58 +3,45 @@
 # Licensed under the MIT License.
 
 import os
+import atexit
 import chainlit as cl
 from openai import OpenAI
-
-try:
-    from foundry_local import FoundryLocalManager
-    FOUNDRY_SDK_AVAILABLE = True
-except ImportError:
-    FOUNDRY_SDK_AVAILABLE = False
+from foundry_local_sdk import Configuration, FoundryLocalManager
 
 # Global variables for client and model
 client = None
 model_name = None
+manager = None
+local_model = None
+
+
+def cleanup_foundry():
+    """Release the OpenAI client, optional HTTP service, and loaded model."""
+    if client:
+        client.close()
+    if manager:
+        manager.stop_web_service()
+        local_model.unload()
+        manager.close()
 
 
 async def initialize_client():
     """Initialize OpenAI client with Foundry Local or fallback configuration."""
-    global client, model_name
+    global client, model_name, manager, local_model
     
     # replace this with model name not alias
-    alias = os.environ.get("MODEL", "phi-4-mini")
+    alias = os.environ.get("MODEL", "qwen3-0.6b")
     
-    if FOUNDRY_SDK_AVAILABLE:
-        try:
-            # Use FoundryLocalManager for proper service management
-            manager = FoundryLocalManager(alias)
-            model_info = manager.get_model_info(alias)
-            
-            # Configure OpenAI client to use local Foundry service
-            client = OpenAI(
-                base_url=manager.endpoint,
-                api_key=manager.api_key or "not-required"  # Ensure API key is not None
-            )
-            model_name = model_info.id if model_info else alias
-            print(f"Initialized Foundry Local with model: {model_name}")
-            return True
-        except Exception as e:
-            print(f"Warning: Could not use Foundry SDK ({e}), falling back to manual configuration")
-    
-    # Fallback to manual configuration
-    base_url = os.environ.get("BASE_URL")
-    if not base_url:
-        raise RuntimeError(
-            "Set BASE_URL to the endpoint reported by `foundry server status`."
-        )
-    api_key = os.environ.get("API_KEY", "not-required")
-    model_name = alias
-    
-    client = OpenAI(
-        base_url=f"{base_url}/v1",
-        api_key=api_key
-    )
-    print(f"Initialized manual configuration with model: {model_name}")
+    FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-04"))
+    manager = FoundryLocalManager.instance
+    local_model = manager.catalog.get_model(alias)
+    local_model.download()
+    local_model.load()
+    manager.start_web_service()
+    client = OpenAI(base_url=f"{manager.urls[0]}/v1", api_key="none")
+    model_name = local_model.id
+    atexit.register(cleanup_foundry)
+    print(f"Initialized Foundry Local with model: {model_name}")
     return True
 
 
@@ -125,7 +112,7 @@ async def main(message: cl.Message):
         await msg.update()
         
     except Exception as e:
-        error_msg = f"❌ **Error generating response:**\n\n{str(e)}\n\n💡 **Troubleshooting:**\n1. Ensure Foundry Local is running: `foundry server status`\n2. Check if model is loaded: `foundry status`\n3. Set `BASE_URL` to the endpoint reported by `foundry server status`."
+        error_msg = f"❌ **Error generating response:**\n\n{str(e)}\n\n💡 **Troubleshooting:**\n1. Check that the selected model is available in the Foundry Local catalog.\n2. Confirm the model was downloaded and loaded by the SDK."
         await cl.Message(content=error_msg).send()
 
 

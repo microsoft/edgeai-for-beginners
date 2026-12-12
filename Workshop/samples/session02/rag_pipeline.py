@@ -14,13 +14,13 @@ Usage:
         python -m session02.rag_pipeline
 
 Environment Variables:
-  FOUNDRY_LOCAL_ALIAS=phi-4-mini           # Model for generation
+  FOUNDRY_LOCAL_ALIAS=qwen3-0.6b           # Model for generation
   EMBED_MODEL=sentence-transformers/...    # Embedding model
   RAG_QUESTION="Your question"             # Test question
   FOUNDRY_LOCAL_ENDPOINT=<url>             # Override endpoint
 
 SDK Reference:
-  https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
+  https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 """
 from __future__ import annotations
 import os
@@ -42,7 +42,7 @@ DOCS = [
     "Vector similarity search retrieves semantically relevant documents for a query.",
 ]
 
-alias = os.getenv("FOUNDRY_LOCAL_ALIAS", "phi-4-mini")
+alias = os.getenv("FOUNDRY_LOCAL_ALIAS", "qwen3-0.6b")
 endpoint = os.getenv("FOUNDRY_LOCAL_ENDPOINT")
 
 try:

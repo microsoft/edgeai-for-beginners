@@ -8,7 +8,7 @@ Environment Variables:
   FOUNDRY_LOCAL_ENDPOINT=<url>       # Override endpoint
 
 SDK Reference:
-  https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
+  https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 """
 from __future__ import annotations
 import os
@@ -22,8 +22,9 @@ ENDPOINT = os.getenv("FOUNDRY_LOCAL_ENDPOINT")
 print("[INFO] Initializing intent-based model router")
 
 CATALOG = {
+    "qwen3-0.6b": {"capabilities": ["general", "summarize"], "priority": 1},
     "phi-4-mini": {"capabilities": ["general", "summarize"], "priority": 2},
-    "deepseek-coder-1.3b": {"capabilities": ["code", "refactor"], "priority": 1},
+    "qwen2.5-coder-0.5b": {"capabilities": ["code", "refactor"], "priority": 1},
     "qwen2.5-0.5b": {"capabilities": ["classification", "fast"], "priority": 3},
 }
 
@@ -109,6 +110,7 @@ if __name__ == "__main__":
     print(f"\n[INFO] Testing router with {len(tests)} prompts\n")
     
     results = []
+    failures = []
     for i, t in enumerate(tests, 1):
         try:
             result = route(t)
@@ -121,7 +123,11 @@ if __name__ == "__main__":
             print(f"Tokens: {result['tokens']}\n")
         except Exception as e:
             print(f"\n[ERROR] Test {i} failed: {e}\n")
+            failures.append(e)
     
-    if not results:
-        print("[ERROR] All routing tests failed")
+    if failures:
+        print(f"[ERROR] {len(failures)} of {len(tests)} routing tests failed")
+        sys.exit(1)
+    if len(results) != len(tests):
+        print("[ERROR] Not all routing tests produced a result")
         sys.exit(1)

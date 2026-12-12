@@ -5,7 +5,7 @@
 import os
 import sys
 from openai import OpenAI
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 
 
 def main():
@@ -13,51 +13,32 @@ def main():
     # Get user prompt from command line or use default
     prompt = " ".join(sys.argv[1:]) or "Say hello from Foundry Local."
     
-    # Check if using Azure OpenAI or Foundry Local
     azure_endpoint = os.environ.get("AZURE_OPENAI_ENDPOINT")
     azure_api_key = os.environ.get("AZURE_OPENAI_API_KEY")
-    azure_api_version = os.environ.get("AZURE_OPENAI_API_VERSION", "2024-08-01-preview")
-    
+    manager = local_model = None
+
     if azure_endpoint and azure_api_key:
-        # Azure OpenAI path
         model = os.environ.get("MODEL", "your-deployment-name")
         client = OpenAI(
             base_url=f"{azure_endpoint}/openai",
             api_key=azure_api_key,
-            default_query={"api-version": azure_api_version},
+            default_query={
+                "api-version": os.environ.get(
+                    "AZURE_OPENAI_API_VERSION", "2024-08-01-preview"
+                )
+            },
         )
-        print(f"Using Azure OpenAI with model: {model}")
     else:
-        # Foundry Local path with SDK management
-        alias = os.environ.get("MODEL", "phi-4-mini")
-        try:
-            # Use FoundryLocalManager for proper service management
-            manager = FoundryLocalManager(alias)
-            model_info = manager.get_model_info(alias)
-            
-            # Configure OpenAI client to use local Foundry service
-            client = OpenAI(
-                base_url=manager.endpoint,
-                api_key=manager.api_key  # API key is not required for local usage
-            )
-            model = model_info.id
-            print(f"Using Foundry Local with model: {model}")
-        except Exception as e:
-            # Fallback to manual configuration if SDK not available
-            base_url = os.environ.get("BASE_URL")
-            if not base_url:
-                raise RuntimeError(
-                    "Set BASE_URL to the endpoint reported by `foundry server status`."
-                ) from e
-            api_key = os.environ.get("API_KEY", "")
-            model = os.environ.get("MODEL", "phi-4-mini")
-            
-            client = OpenAI(
-                base_url=f"{base_url}/v1",
-                api_key=api_key
-            )
-            print(f"Using manual configuration with model: {model}")
-    
+        alias = os.environ.get("MODEL", "qwen3-0.6b")
+        FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-01"))
+        manager = FoundryLocalManager.instance
+        local_model = manager.catalog.get_model(alias)
+        local_model.download()
+        local_model.load()
+        manager.start_web_service()
+        client = OpenAI(base_url=f"{manager.urls[0]}/v1", api_key="none")
+        model = local_model.id
+
     try:
         # Create chat completion
         response = client.chat.completions.create(
@@ -69,10 +50,15 @@ def main():
         # Print the response
         print("\nResponse:")
         print(response.choices[0].message.content)
-        
     except Exception as e:
         print(f"Error: {e}")
         sys.exit(1)
+    finally:
+        client.close()
+        if manager:
+            manager.stop_web_service()
+            local_model.unload()
+            manager.close()
 
 
 if __name__ == "__main__":

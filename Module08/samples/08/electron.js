@@ -3,7 +3,6 @@ const { autoUpdater } = require('electron-updater');
 const windowStateKeeper = require('electron-window-state');
 const Store = require('electron-store');
 const path = require('path');
-const { FoundryLocalManager } = require('foundry-local-sdk');
 const OpenAI = require('openai');
 const { v4: uuidv4 } = require('uuid');
 
@@ -16,7 +15,7 @@ if (process.env.NODE_ENV === 'development') {
 const store = new Store({
   defaults: {
     theme: 'system',
-    model: 'phi-4-mini',
+    model: 'qwen3-0.6b',
     streaming: true,
     maxTokens: 1000,
     temperature: 0.7,
@@ -36,62 +35,73 @@ let foundryManager;
 let openaiClient;
 let currentModel = null;
 let isFoundryServiceRunning = false;
+let isQuitting = false;
+
+function getCurrentModelSnapshot() {
+  if (!currentModel) return null;
+  return {
+    alias: currentModel.alias,
+    id: currentModel.id,
+    info: currentModel.info,
+    endpoint: currentModel.endpoint
+  };
+}
 
 // Foundry Local Manager Setup
 async function initializeFoundryLocal() {
-  try {
-    console.log('Initializing Foundry Local...');
-    foundryManager = new FoundryLocalManager();
-    
-    // Check if service is running
-    if (!foundryManager.isServiceRunning()) {
-      console.log('Starting Foundry Local service...');
-      await foundryManager.startService();
-    }
-    
-    isFoundryServiceRunning = true;
-    
-    // Load default model
-    const defaultModel = store.get('model', 'phi-4-mini');
-    if (store.get('settings.modelAutoLoad', true)) {
-      await loadModel(defaultModel);
-    }
-    
-    console.log('Foundry Local initialized successfully');
-    return true;
-    
-  } catch (error) {
-    console.error('Failed to initialize Foundry Local:', error);
-    isFoundryServiceRunning = false;
-    return false;
+  console.log('Initializing Foundry Local...');
+  const { FoundryLocalManager } = await import('foundry-local-sdk');
+  foundryManager = await FoundryLocalManager.createAsync({
+    appName: 'EdgeAIForBeginnersElectron'
+  });
+
+  const defaultModel = store.get('model', 'qwen3-0.6b');
+  if (store.get('settings.modelAutoLoad', true)) {
+    await loadModel(defaultModel);
   }
+
+  console.log('Foundry Local initialized successfully');
+  return true;
 }
 
 async function loadModel(modelAlias) {
   try {
     console.log(`Loading model: ${modelAlias}`);
-    const modelInfo = await foundryManager.init(modelAlias);
-    
-    // Initialize OpenAI client with Foundry Local endpoint
+    const model = await foundryManager.catalog.getModel(modelAlias);
+    if (!model.isCached) {
+      await model.download();
+    }
+    await model.load();
+
+    if (foundryManager.urls.length === 0) {
+      await foundryManager.startWebService();
+    }
+    const endpoint = foundryManager.urls[0];
     openaiClient = new OpenAI({
-      baseURL: foundryManager.endpoint,
-      apiKey: foundryManager.apiKey
+      baseURL: `${endpoint}/v1`,
+      apiKey: 'none'
     });
-    
+
+    const previousModel = currentModel?.handle;
     currentModel = {
       alias: modelAlias,
-      info: modelInfo,
-      endpoint: foundryManager.endpoint
+      id: model.id,
+      info: { ...model.info },
+      endpoint,
+      handle: model
     };
-    
-    console.log(`Model loaded successfully: ${modelInfo.id}`);
-    
+    if (previousModel && previousModel.id !== model.id) {
+      await previousModel.unload();
+    }
+    isFoundryServiceRunning = true;
+
+    console.log(`Model loaded successfully: ${model.id}`);
     // Notify renderer
     if (mainWindow) {
-      mainWindow.webContents.send('model-loaded', currentModel);
+      mainWindow.webContents.send('model-loaded', getCurrentModelSnapshot());
     }
-    
-    return modelInfo;
+
+    return getCurrentModelSnapshot();
     
   } catch (error) {
     console.error(`Failed to load model ${modelAlias}:`, error);
@@ -212,7 +222,7 @@ function setupIpcHandlers() {
       version: app.getVersion(),
       platform: process.platform,
       foundryStatus: isFoundryServiceRunning,
-      currentModel: currentModel,
+      currentModel: getCurrentModelSnapshot(),
       theme: nativeTheme.themeSource
     };
   });
@@ -252,15 +262,15 @@ function setupIpcHandlers() {
         return { success: false, error: 'Foundry Local not initialized' };
       }
       
-      const models = await foundryManager.listCatalogModels();
+      const models = await foundryManager.catalog.getModels();
       return { 
         success: true, 
         models: models.map(model => ({
           id: model.id,
-          name: model.name || model.id,
+          name: model.info.name || model.alias || model.id,
           alias: model.alias,
-          size: model.fileSizeMb || 0,
-          provider: model.providerType || 'unknown'
+          size: model.info.fileSizeMb || 0,
+          provider: model.info.providerType || 'unknown'
         }))
       };
     } catch (error) {
@@ -274,8 +284,15 @@ function setupIpcHandlers() {
         return { success: false, error: 'Foundry Local not initialized' };
       }
       
-      const models = await foundryManager.listCachedModels();
-      return { success: true, models };
+      const models = await foundryManager.catalog.getCachedModels();
+      return {
+        success: true,
+        models: models.map(model => ({
+          id: model.id,
+          alias: model.alias,
+          name: model.info.name || model.alias || model.id
+        }))
+      };
     } catch (error) {
       return { success: false, error: error.message };
     }
@@ -295,7 +312,7 @@ function setupIpcHandlers() {
       const conversation = getOrCreateConversation(conversationId);
       
       const requestOptions = {
-        model: currentModel.info.id,
+        model: currentModel.id,
         messages: messages,
         max_tokens: options.maxTokens || store.get('maxTokens', 1000),
         temperature: options.temperature || store.get('temperature', 0.7),
@@ -344,7 +361,7 @@ function setupIpcHandlers() {
       conversation.messages.push(...messages);
       
       const requestOptions = {
-        model: currentModel.info.id,
+        model: currentModel.id,
         messages: messages,
         max_tokens: options.maxTokens || store.get('maxTokens', 1000),
         temperature: options.temperature || store.get('temperature', 0.7),
@@ -422,14 +439,14 @@ function setupIpcHandlers() {
         };
       }
       
-      const isRunning = foundryManager.isServiceRunning();
-      const cachedModels = await foundryManager.listCachedModels();
+      const isRunning = foundryManager.urls.length > 0;
+      const cachedModels = await foundryManager.catalog.getCachedModels();
       
       return {
         success: true,
         status: isRunning ? 'running' : 'stopped',
-        endpoint: foundryManager.endpoint,
-        currentModel: currentModel,
+        endpoint: foundryManager.urls[0] || null,
+        currentModel: getCurrentModelSnapshot(),
         cachedModels: cachedModels.length,
         memoryUsage: process.memoryUsage()
       };
@@ -560,6 +577,9 @@ app.whenReady().then(async () => {
   if (process.env.NODE_ENV === 'production') {
     autoUpdater.checkForUpdatesAndNotify();
   }
+}).catch(error => {
+  console.error('Failed to start the application:', error);
+  app.quit();
 });
 
 app.on('window-all-closed', () => {
@@ -574,16 +594,25 @@ app.on('activate', () => {
   }
 });
 
-app.on('before-quit', async () => {
-  // Cleanup
-  if (foundryManager) {
+app.on('before-quit', event => {
+  if (!foundryManager || isQuitting) return;
+
+  event.preventDefault();
+  isQuitting = true;
+  console.log('Cleaning up Foundry Local resources...');
+  (async () => {
     try {
-      // Optionally stop service or unload models
-      console.log('Cleaning up Foundry Local resources...');
-    } catch (error) {
-      console.error('Error during cleanup:', error);
+      if (currentModel?.handle) await currentModel.handle.unload();
+    } finally {
+      foundryManager.dispose();
+      foundryManager = null;
+      openaiClient = null;
+      currentModel = null;
+      isFoundryServiceRunning = false;
     }
-  }
+  })().catch(error => {
+    console.error('Error during cleanup:', error);
+  }).finally(() => app.quit());
 });
 
 // Auto-updater events

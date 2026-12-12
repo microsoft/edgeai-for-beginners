@@ -6,11 +6,7 @@ import os
 import sys
 from openai import OpenAI
 
-try:
-    from foundry_local import FoundryLocalManager
-    FOUNDRY_SDK_AVAILABLE = True
-except ImportError:
-    FOUNDRY_SDK_AVAILABLE = False
+from foundry_local_sdk import Configuration, FoundryLocalManager
 
 
 def create_azure_client():
@@ -34,39 +30,15 @@ def create_azure_client():
 
 def create_foundry_client():
     """Create Foundry Local client with SDK management."""
-    alias = os.environ.get("MODEL", "phi-4-mini")
-    
-    if FOUNDRY_SDK_AVAILABLE:
-        try:
-            # Use FoundryLocalManager for proper service management
-            manager = FoundryLocalManager(alias)
-            model_info = manager.get_model_info(alias)
-            
-            # Configure OpenAI client to use local Foundry service
-            client = OpenAI(
-                base_url=manager.endpoint,
-                api_key=manager.api_key  # API key is not required for local usage
-            )
-            
-            return client, model_info.id
-        except Exception as e:
-            print(f"Warning: Could not use Foundry SDK ({e}), falling back to manual configuration")
-    
-    # Fallback to manual configuration
-    base_url = os.environ.get("BASE_URL")
-    if not base_url:
-        raise RuntimeError(
-            "Set BASE_URL to the endpoint reported by `foundry server status`."
-        )
-    api_key = os.environ.get("API_KEY", "")
-    model = os.environ.get("MODEL", "phi-4-mini")
-    
-    client = OpenAI(
-        base_url=f"{base_url}/v1",
-        api_key=api_key
-    )
-    
-    return client, model
+    alias = os.environ.get("MODEL", "qwen3-0.6b")
+    FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-02"))
+    manager = FoundryLocalManager.instance
+    local_model = manager.catalog.get_model(alias)
+    local_model.download()
+    local_model.load()
+    manager.start_web_service()
+    client = OpenAI(base_url=f"{manager.urls[0]}/v1", api_key="none")
+    return client, local_model.id, manager, local_model
 
 
 def main():
@@ -79,12 +51,13 @@ def main():
     azure_api_key = os.environ.get("AZURE_OPENAI_API_KEY")
     
     try:
+        manager = local_model = None
         if azure_endpoint and azure_api_key:
             print("Using Azure OpenAI...")
             client, model = create_azure_client()
         else:
             print("Using Foundry Local...")
-            client, model = create_foundry_client()
+            client, model, manager, local_model = create_foundry_client()
         
         print(f"Model: {model}")
         
@@ -106,6 +79,12 @@ def main():
     except Exception as e:
         print(f"Error: {e}")
         sys.exit(1)
+    finally:
+        if manager is not None:
+            client.close()
+            manager.stop_web_service()
+            local_model.unload()
+            manager.close()
 
 
 if __name__ == "__main__":

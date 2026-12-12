@@ -40,7 +40,7 @@ async def basic_streaming_example():
     
     response_text = ""
     try:
-        async for chunk in quick_stream(prompt, model="phi-4-mini"):
+        async for chunk in quick_stream(prompt, model="qwen3-0.6b"):
             response_text += chunk
             console.print(chunk, end="", style="white")
         console.print()  # New line after completion
@@ -50,10 +50,10 @@ async def basic_streaming_example():
     # Method 2: Using the full API client
     console.print(f"\n📝 Method 2: Full API Client Streaming", style="bold")
     
-    async with FoundryAPIClient(model_alias="phi-4-mini") as client:
+    async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
         request = CompletionRequest(
             prompt="Explain the benefits of edge computing in 3 paragraphs.",
-            model="phi-4-mini",
+            model="qwen3-0.6b",
             max_tokens=400,
             temperature=0.7,
             system_prompt="You are a technical writer who explains complex topics clearly."
@@ -89,7 +89,7 @@ async def interactive_chat_example():
     console.print("=" * 50)
     console.print("Type your questions (or 'quit' to exit)", style="yellow")
     
-    async with FoundryAPIClient(model_alias="phi-4-mini") as client:
+    async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
         chat_history = []
         
         while True:
@@ -108,7 +108,7 @@ async def interactive_chat_example():
                 context = "\n".join(chat_history[-6:])  # Keep last 6 exchanges
                 request = CompletionRequest(
                     prompt=user_input,
-                    model="phi-4-mini",
+                    model="qwen3-0.6b",
                     max_tokens=300,
                     temperature=0.8,
                     system_prompt=f"You are a helpful assistant. Previous conversation context:\n{context}"
@@ -143,10 +143,10 @@ async def live_updating_display():
     console.print("\n📺 Live Updating Display Example", style="bold blue")
     console.print("=" * 50)
     
-    async with FoundryAPIClient(model_alias="phi-4-mini") as client:
+    async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
         request = CompletionRequest(
             prompt="Write a detailed explanation of how neural networks learn, including the role of backpropagation.",
-            model="phi-4-mini",
+            model="qwen3-0.6b",
             max_tokens=600,
             temperature=0.7
         )
@@ -207,7 +207,7 @@ async def multiple_concurrent_streams():
         """Stream a single prompt and collect the full response."""
         request = CompletionRequest(
             prompt=prompt,
-            model="phi-4-mini",
+            model="qwen3-0.6b",
             max_tokens=200,
             temperature=0.7
         )
@@ -233,7 +233,7 @@ async def multiple_concurrent_streams():
             console.print(f"❌ Stream {stream_id} exception: {e}", style="red")
             return ""
     
-    async with FoundryAPIClient(model_alias="phi-4-mini") as client:
+    async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
         # Start all streams concurrently
         start_time = time.time()
         
@@ -264,10 +264,10 @@ async def token_by_token_analysis():
     console.print("\n🔍 Token-by-Token Analysis Example", style="bold blue")
     console.print("=" * 50)
     
-    async with FoundryAPIClient(model_alias="phi-4-mini") as client:
+    async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
         request = CompletionRequest(
             prompt="List the top 5 programming languages for AI development and explain why each is useful.",
-            model="phi-4-mini",
+            model="qwen3-0.6b",
             max_tokens=400,
             temperature=0.5
         )

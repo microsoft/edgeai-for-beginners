@@ -15,7 +15,7 @@ from enum import Enum
 
 import aiohttp
 import requests
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from tenacity import retry, stop_after_attempt, wait_exponential
 from pydantic import BaseModel, Field
 
@@ -52,7 +52,7 @@ class HealthStatus:
 class CompletionRequest(BaseModel):
     """Request model for completions."""
     prompt: str = Field(..., description="The prompt to complete")
-    model: str = Field(default="phi-4-mini", description="Model to use")
+    model: str = Field(default="qwen3-0.6b", description="Model to use")
     max_tokens: int = Field(default=500, description="Maximum tokens to generate")
     temperature: float = Field(default=0.7, description="Sampling temperature")
     stream: bool = Field(default=False, description="Enable streaming responses")
@@ -69,7 +69,7 @@ class FoundryAPIClient:
     
     def __init__(
         self,
-        model_alias: str = "phi-4-mini",
+        model_alias: str = "qwen3-0.6b",
         timeout: int = 30,
         max_retries: int = 3,
         log_level: str = "INFO"
@@ -91,10 +91,9 @@ class FoundryAPIClient:
         logging.basicConfig(level=getattr(logging, log_level.upper()))
         self.logger = logging.getLogger(__name__)
         
-        # Initialize Foundry Local Manager
-        self.manager = FoundryLocalManager()
+        self.manager = None
+        self.models = {}
         self.endpoint = None
-        self.api_key = None
         self._session = None
         
         # Performance tracking
@@ -111,37 +110,39 @@ class FoundryAPIClient:
         await self.close()
         
     async def initialize(self):
-        """Initialize the API client and start Foundry Local service."""
-        try:
-            self.logger.info("Initializing Foundry Local API client...")
-            
-            # Initialize the manager with model
-            model_info = await asyncio.to_thread(self.manager.init, self.model_alias)
-            self.endpoint = self.manager.endpoint
-            self.api_key = self.manager.api_key
-            
-            # Create HTTP session
-            self._session = aiohttp.ClientSession(
-                timeout=aiohttp.ClientTimeout(total=self.timeout),
-                headers={
-                    "Content-Type": "application/json",
-                    "Authorization": f"Bearer {self.api_key}"
-                }
-            )
-            
-            self.logger.info(f"Client initialized with model: {model_info.id}")
-            self.logger.info(f"Endpoint: {self.endpoint}")
-            
-        except Exception as e:
-            self.logger.error(f"Failed to initialize client: {e}")
-            raise
-    
+        """Initialize the SDK, load the default model, and start its optional web service."""
+        self.logger.info("Initializing Foundry Local API client...")
+        FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-07"))
+        self.manager = FoundryLocalManager.instance
+        model = self.manager.catalog.get_model(self.model_alias)
+        await asyncio.to_thread(model.download)
+        await asyncio.to_thread(model.load)
+        self.models[self.model_alias] = model
+        await asyncio.to_thread(self.manager.start_web_service)
+        self.endpoint = self.manager.urls[0]
+
+        self._session = aiohttp.ClientSession(
+            timeout=aiohttp.ClientTimeout(total=self.timeout),
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": "Bearer none"
+            }
+        )
+        self.logger.info(f"Client initialized with model: {model.id}")
+        self.logger.info(f"Endpoint: {self.endpoint}")
+
     async def close(self):
-        """Close the HTTP session."""
+        """Close the HTTP session and release SDK resources."""
         if self._session:
             await self._session.close()
             self._session = None
-    
+        if self.manager:
+            await asyncio.to_thread(self.manager.stop_web_service)
+            for model in self.models.values():
+                await asyncio.to_thread(model.unload)
+            self.manager.close()
+            self.manager = None
+
     @retry(
         stop=stop_after_attempt(3),
         wait=wait_exponential(multiplier=1, min=4, max=10)
@@ -302,33 +303,20 @@ class FoundryAPIClient:
             )
     
     async def health_check(self) -> HealthStatus:
-        """
-        Check the health status of the Foundry Local service.
-        
-        Returns:
-            HealthStatus with service information
-        """
+        """Check the OpenAI-compatible model-list endpoint and report loaded models."""
         try:
-            # Get service status
-            async with self._session.get(f"{self.endpoint}/health") as response:
+            async with self._session.get(f"{self.endpoint}/v1/models") as response:
+                status = "healthy" if response.status == 200 else "error"
                 if response.status == 200:
-                    health_data = await response.json()
-                else:
-                    # Fallback to basic status check
-                    health_data = {"status": "running"}
-            
-            # Get loaded models
-            loaded_models = await asyncio.to_thread(self.manager.list_cached_models)
-            model_names = [model.name for model in loaded_models] if loaded_models else []
-            
+                    await response.json()
+            loaded = self.manager.catalog.get_loaded_models()
             return HealthStatus(
-                status=health_data.get("status", "unknown"),
-                loaded_models=model_names,
-                memory_usage=health_data.get("memory_usage", 0.0),
-                uptime=health_data.get("uptime", 0.0),
-                version=health_data.get("version", "unknown")
+                status=status,
+                loaded_models=[model.id for model in loaded],
+                memory_usage=0.0,
+                uptime=0.0,
+                version="unknown"
             )
-            
         except Exception as e:
             self.logger.error(f"Health check failed: {e}")
             return HealthStatus(
@@ -338,59 +326,38 @@ class FoundryAPIClient:
                 uptime=0.0,
                 version="unknown"
             )
-    
+
     async def list_available_models(self) -> List[Dict[str, Any]]:
-        """
-        List all available models in the Foundry Local catalog.
-        
-        Returns:
-            List of model information dictionaries
-        """
+        """List models available in the SDK catalog."""
         try:
-            models = await asyncio.to_thread(self.manager.list_catalog_models)
-            return [
-                {
-                    "id": model.id,
-                    "name": model.name,
-                    "size_mb": getattr(model, 'file_size_mb', 0),
-                    "provider": getattr(model, 'provider', 'unknown'),
-                    "task": getattr(model, 'task', 'text-generation')
-                }
-                for model in models
-            ]
+            models = await asyncio.to_thread(self.manager.catalog.list_models)
+            return [{"id": model.id, "name": model.alias} for model in models]
         except Exception as e:
             self.logger.error(f"Failed to list models: {e}")
             return []
-    
-    async def load_model(self, model_alias: str, force_download: bool = False) -> bool:
-        """
-        Load a model into the Foundry Local service.
-        
-        Args:
-            model_alias: Model alias or ID to load
-            force_download: Whether to force download if not cached
-            
-        Returns:
-            True if successful, False otherwise
-        """
+
+    async def load_model(self, model_alias: str) -> bool:
+        """Download and load a catalog model for OpenAI-compatible requests."""
         try:
-            self.logger.info(f"Loading model: {model_alias}")
-            model_info = await asyncio.to_thread(self.manager.init, model_alias)
-            self.logger.info(f"Model loaded successfully: {model_info.id}")
+            model = self.manager.catalog.get_model(model_alias)
+            await asyncio.to_thread(model.download)
+            await asyncio.to_thread(model.load)
+            self.models[model_alias] = model
+            self.logger.info(f"Model loaded successfully: {model.id}")
             return True
-            
         except Exception as e:
             self.logger.error(f"Failed to load model {model_alias}: {e}")
             return False
-    
+
     async def _get_model_id(self, model_alias: str) -> str:
-        """Get the actual model ID from alias."""
-        try:
-            model_info = await asyncio.to_thread(self.manager.get_model_info, model_alias)
-            return model_info.id if model_info else model_alias
-        except:
-            return model_alias
-    
+        """Get a loaded model's identifier, loading it when necessary."""
+        model = self.models.get(model_alias)
+        if model is None:
+            if not await self.load_model(model_alias):
+                raise RuntimeError(f"Unable to load Foundry Local model: {model_alias}")
+            model = self.models[model_alias]
+        return model.id
+
     def _update_stats(self, response_time: float):
         """Update performance statistics."""
         self.request_count += 1
@@ -415,7 +382,7 @@ class FoundryAPIClient:
 
 
 # Convenience functions for quick usage
-async def quick_complete(prompt: str, model: str = "phi-4-mini") -> str:
+async def quick_complete(prompt: str, model: str = "qwen3-0.6b") -> str:
     """
     Quick completion function for simple use cases.
     
@@ -432,7 +399,7 @@ async def quick_complete(prompt: str, model: str = "phi-4-mini") -> str:
         return response.content
 
 
-async def quick_stream(prompt: str, model: str = "phi-4-mini"):
+async def quick_stream(prompt: str, model: str = "qwen3-0.6b"):
     """
     Quick streaming completion for simple use cases.
     

@@ -6,12 +6,12 @@ Usage:
     python -m session01.chat_bootstrap "Your question here"
 
 Environment Variables (optional):
-  FOUNDRY_LOCAL_ALIAS=phi-4-mini      # Model alias to use
+  FOUNDRY_LOCAL_ALIAS=qwen3-0.6b      # Model alias to use
   FOUNDRY_LOCAL_ENDPOINT=<url>        # Override service endpoint
   SHOW_USAGE=1                        # Show token usage statistics
 
 SDK Reference:
-  https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
+  https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
 This script demonstrates:
   * FoundryLocalManager for automatic service management
@@ -25,7 +25,7 @@ import os
 import sys
 from utils.workshop_utils import get_client, chat_once
 
-alias = os.getenv("FOUNDRY_LOCAL_ALIAS", "phi-4-mini")
+alias = os.getenv("FOUNDRY_LOCAL_ALIAS", "qwen3-0.6b")
 endpoint = os.getenv("FOUNDRY_LOCAL_ENDPOINT")
 
 try:
@@ -38,7 +38,7 @@ except Exception as e:
 prompt = " ".join(sys.argv[1:]) if len(sys.argv) > 1 else "List two benefits of local inference."
 
 print(f"[INFO] Using model alias: {alias} -> id: {model_id}")
-print(f"[INFO] Endpoint: {manager.endpoint}")
+print(f"[INFO] Endpoint: {manager.urls[0].rstrip('/')}/v1")
 
 standard, usage = chat_once(
     alias,

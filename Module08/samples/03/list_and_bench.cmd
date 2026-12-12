@@ -1,5 +1,4 @@
 @echo off
 REM List available and cached models, then run a quick test
-foundry model list
-foundry cache list
-foundry run phi-4-mini
+foundry model ls
+foundry run qwen3-0.6b

@@ -4,17 +4,25 @@
 
 import os
 import sys
-import re
+import atexit
 import json
-import subprocess
 from typing import Dict, Any, Optional
 from openai import OpenAI
+from foundry_local_sdk import Configuration, FoundryLocalManager
 
-try:
-    from foundry_local import FoundryLocalManager
-    FOUNDRY_SDK_AVAILABLE = True
-except ImportError:
-    FOUNDRY_SDK_AVAILABLE = False
+manager = None
+loaded_models = []
+router_client = None
+
+
+def cleanup_foundry():
+    if manager:
+        if router_client:
+            router_client.close()
+        manager.stop_web_service()
+        for model in loaded_models:
+            model.unload()
+        manager.close()
 
 
 class ModelRouter:
@@ -23,6 +31,7 @@ class ModelRouter:
     def __init__(self):
         self.client = None
         self.base_url = None
+        self.model_ids = {}
         self.tools = self._load_tool_registry()
         self._initialize_client()
     
@@ -30,22 +39,22 @@ class ModelRouter:
         """Load tool registry from environment or use defaults."""
         default_tools = {
             "general": {
-                "model": os.environ.get("GENERAL_MODEL", "phi-4-mini"),
+                "model": os.environ.get("GENERAL_MODEL", "qwen3-0.6b"),
                 "notes": "Fast general-purpose chat and Q&A",
                 "temperature": 0.7
             },
             "reasoning": {
-                "model": os.environ.get("REASONING_MODEL", "deepseek-r1-7b"),
+                "model": os.environ.get("REASONING_MODEL", "phi-3.5-mini"),
                 "notes": "Step-by-step analysis and logical reasoning",
                 "temperature": 0.3
             },
             "code": {
-                "model": os.environ.get("CODE_MODEL", "qwen2.5-7b"),
+                "model": os.environ.get("CODE_MODEL", "qwen2.5-0.5b"),
                 "notes": "Code generation, debugging, and technical tasks",
                 "temperature": 0.2
             },
             "creative": {
-                "model": os.environ.get("CREATIVE_MODEL", "phi-4-mini"),
+                "model": os.environ.get("CREATIVE_MODEL", "qwen3-0.6b"),
                 "notes": "Creative writing and storytelling",
                 "temperature": 0.9
             }
@@ -62,57 +71,26 @@ class ModelRouter:
         
         return default_tools
     
-    def _discover_base_url(self) -> str:
-        """Find the Foundry Local endpoint from the CLI or environment."""
-        env_url = os.environ.get("BASE_URL")
-        if env_url:
-            return env_url
-        
-        try:
-            # Try to get URL from Foundry CLI
-            result = subprocess.run(
-                ["foundry", "server", "status"],
-                capture_output=True, text=True, timeout=3
-            )
-            if result.returncode == 0:
-                match = re.search(r"https?://[\w\.-]+(?::\d+)?", result.stdout)
-                if match:
-                    return match.group(0)
-        except (subprocess.TimeoutExpired, subprocess.CalledProcessError, FileNotFoundError):
-            pass
-        
-        raise RuntimeError(
-            "Could not discover the Foundry Local endpoint. Set BASE_URL or run "
-            "`foundry server status` and check that the server is running."
-        )
-    
     def _initialize_client(self):
-        """Initialize OpenAI client with Foundry Local or fallback configuration."""
-        if FOUNDRY_SDK_AVAILABLE:
-            try:
-                # Try to use any available model for client initialization
-                first_model = next(iter(self.tools.values()))["model"]
-                manager = FoundryLocalManager(first_model)
-                
-                self.client = OpenAI(
-                    base_url=manager.endpoint,
-                    api_key=manager.api_key
-                )
-                self.base_url = manager.endpoint
-                print(f"Initialized Foundry Local SDK")
-                return
-            except Exception as e:
-                print(f"Warning: Could not use Foundry SDK ({e}), falling back to manual configuration")
-        
-        # Fallback to manual configuration
-        self.base_url = self._discover_base_url()
-        api_key = os.environ.get("API_KEY", "")
-        
-        self.client = OpenAI(
-            base_url=f"{self.base_url}/v1",
-            api_key=api_key
-        )
-        print(f"Initialized manual configuration at {self.base_url}")
+        """Load configured models and initialize the OpenAI-compatible client."""
+        global manager, loaded_models
+        FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-06"))
+        manager = FoundryLocalManager.instance
+
+        for alias in dict.fromkeys(tool["model"] for tool in self.tools.values()):
+            model = manager.catalog.get_model(alias)
+            model.download()
+            model.load()
+            self.model_ids[alias] = model.id
+            loaded_models.append(model)
+
+        manager.start_web_service()
+        self.base_url = manager.urls[0]
+        self.client = OpenAI(base_url=f"{self.base_url}/v1", api_key="none")
+        global router_client
+        router_client = self.client
+        atexit.register(cleanup_foundry)
+        print(f"Initialized Foundry Local SDK at {self.base_url}")
     
     def check_service_health(self) -> Dict[str, Any]:
         """Check Foundry Local service health and available models."""
@@ -161,20 +139,17 @@ class ModelRouter:
     
     def chat(self, model: str, content: str, max_tokens: int = 300, temperature: Optional[float] = None) -> str:
         """Send chat completion request to the specified model."""
-        try:
-            params = {
-                "model": model,
-                "messages": [{"role": "user", "content": content}],
-                "max_tokens": max_tokens
-            }
-            
-            if temperature is not None:
-                params["temperature"] = temperature
-            
-            response = self.client.chat.completions.create(**params)
-            return response.choices[0].message.content
-        except Exception as e:
-            return f"Error generating response with model {model}: {str(e)}"
+        params = {
+            "model": self.model_ids[model],
+            "messages": [{"role": "user", "content": content}],
+            "max_tokens": max_tokens
+        }
+
+        if temperature is not None:
+            params["temperature"] = temperature
+
+        response = self.client.chat.completions.create(**params)
+        return response.choices[0].message.content
     
     def route_and_run(self, prompt: str) -> Dict[str, Any]:
         """Route the prompt to the appropriate model and generate response."""

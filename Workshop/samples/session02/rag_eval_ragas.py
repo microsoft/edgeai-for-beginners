@@ -12,12 +12,12 @@ Usage:
     python -m session02.rag_eval_ragas
 
 Environment Variables:
-  FOUNDRY_LOCAL_ALIAS=phi-4-mini     # Model for generation
+  FOUNDRY_LOCAL_ALIAS=qwen3-0.6b     # Model for generation
   EMBED_MODEL=sentence-transformers/... # Embedding model
   FOUNDRY_LOCAL_ENDPOINT=<url>       # Override endpoint
 
 SDK Reference:
-  https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
+  https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 """
 from __future__ import annotations
 import os
@@ -51,7 +51,7 @@ GROUND_TRUTH = [
     "RAG adds retrieved context snippets to improve factual grounding.",
 ]
 
-alias = os.getenv("FOUNDRY_LOCAL_ALIAS", "phi-4-mini")
+alias = os.getenv("FOUNDRY_LOCAL_ALIAS", "qwen3-0.6b")
 endpoint = os.getenv("FOUNDRY_LOCAL_ENDPOINT")
 
 try:
@@ -104,7 +104,13 @@ for q, gt in zip(QUESTIONS, GROUND_TRUTH):
     })
 
 try:
-    ragas_llm = ChatOpenAI(model=model_id, base_url=manager.endpoint, api_key=manager.api_key or 'not-needed', temperature=0.0, timeout=60)
+    ragas_llm = ChatOpenAI(
+        model=model_id,
+        base_url=f"{manager.urls[0].rstrip('/')}/v1",
+        api_key="none",
+        temperature=0.0,
+        timeout=60,
+    )
     ds = Dataset.from_list(records)
     print("[INFO] Running RAGAS evaluation...")
     results = evaluate(ds, metrics=[answer_relevancy, faithfulness, context_precision], llm=ragas_llm, embeddings=LocalEmbeddings())
