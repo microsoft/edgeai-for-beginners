@@ -158,7 +158,23 @@ function createMainWindow() {
   
   // Handle external links
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
-    shell.openExternal(url);
+    try {
+      const parsedUrl = new URL(url);
+      const allowedHosts = ['learn.microsoft.com', 'github.com', 'microsoft.github.io'];
+      if (
+        parsedUrl.protocol === 'https:' &&
+        allowedHosts.includes(parsedUrl.hostname) &&
+        !parsedUrl.port &&
+        !parsedUrl.username &&
+        !parsedUrl.password
+      ) {
+        shell.openExternal(parsedUrl.href).catch(() => {
+          console.error('Failed to open external link');
+        });
+      }
+    } catch {
+      console.warn('Blocked invalid external link');
+    }
     return { action: 'deny' };
   });
   
