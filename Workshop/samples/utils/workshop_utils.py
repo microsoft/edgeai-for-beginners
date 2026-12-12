@@ -67,15 +67,17 @@ def get_client(alias: str, endpoint: Optional[str] = None) -> Tuple[FoundryLocal
     try:
         # Initialize FoundryLocalManager - this starts the Foundry Local service
         # if it is not already running and loads the specified model
+        manager = FoundryLocalManager(alias)
+        service_endpoint = manager.endpoint
         if endpoint:
-            manager = FoundryLocalManager(alias, endpoint=endpoint)
-        else:
-            manager = FoundryLocalManager(alias)
+            service_endpoint = endpoint.rstrip("/")
+            if not service_endpoint.endswith("/v1"):
+                service_endpoint = f"{service_endpoint}/v1"
         
         # Configure the OpenAI client to use the local Foundry service
         # This provides OpenAI-compatible API access to local models
         client = OpenAI(
-            base_url=manager.endpoint,
+            base_url=service_endpoint,
             api_key=manager.api_key  # API key is not required for local usage
         )
         
@@ -86,12 +88,12 @@ def get_client(alias: str, endpoint: Optional[str] = None) -> Tuple[FoundryLocal
         
         _CACHE[cache_key] = (manager, client, model_id)
         _LOGGER.info(f"✓ Initialized Foundry Local client: '{alias}' -> '{model_id}'")
-        _LOGGER.info(f"  Endpoint: {manager.endpoint}")
+        _LOGGER.info(f"  Endpoint: {service_endpoint}")
         return manager, client, model_id
         
     except Exception as e:
         _LOGGER.error(f"✗ Failed to initialize client for alias '{alias}': {e}")
-        _LOGGER.error("✗ Ensure Foundry Local service is running: foundry service start")
+        _LOGGER.error("✗ Ensure Foundry Local service is running: foundry server start")
         raise RuntimeError(f"Client initialization failed for '{alias}': {e}") from e
 
 def chat_once(alias: str, messages: List[dict], **kwargs) -> Tuple[str, Any]:
@@ -157,7 +159,7 @@ def chat_once(alias: str, messages: List[dict], **kwargs) -> Tuple[str, Any]:
             last_exception = e
             if attempt > retries:
                 _LOGGER.error(f"✗ chat_once failed after {attempt} attempts: {e}")
-                _LOGGER.error(f"  Check if model '{alias}' is available: foundry model ls")
+                _LOGGER.error(f"  Check if model '{alias}' is available: foundry model list")
                 raise
             _LOGGER.warning("⚠ chat_once attempt %d failed (%s); retrying in %.1fs", attempt, e, delay)
             time.sleep(delay)

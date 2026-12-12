@@ -144,14 +144,19 @@ def check_imports(filepath: Path, required: List[str], optional: List[str]) -> L
         for node in ast.walk(tree):
             if isinstance(node, ast.Import):
                 for alias in node.names:
+                    imports.add(alias.name)
                     imports.add(alias.name.split('.')[0])
             elif isinstance(node, ast.ImportFrom):
                 if node.module:
+                    imports.add(node.module)
                     imports.add(node.module.split('.')[0])
         
         missing = []
         for req in required:
-            if req not in imports and req not in optional:
+            found = req in imports or any(
+                module.endswith(f".{req}") for module in imports
+            )
+            if not found and req not in optional:
                 missing.append(req)
         
         return missing

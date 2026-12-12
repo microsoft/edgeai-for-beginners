@@ -62,8 +62,8 @@ class ModelRouter:
         
         return default_tools
     
-    def _discover_base_url(self, default: str = "http://localhost:8000") -> str:
-        """Discover Foundry Local service URL."""
+    def _discover_base_url(self) -> str:
+        """Find the Foundry Local endpoint from the CLI or environment."""
         env_url = os.environ.get("BASE_URL")
         if env_url:
             return env_url
@@ -71,7 +71,7 @@ class ModelRouter:
         try:
             # Try to get URL from Foundry CLI
             result = subprocess.run(
-                ["foundry", "service", "status"],
+                ["foundry", "server", "status"],
                 capture_output=True, text=True, timeout=3
             )
             if result.returncode == 0:
@@ -81,7 +81,10 @@ class ModelRouter:
         except (subprocess.TimeoutExpired, subprocess.CalledProcessError, FileNotFoundError):
             pass
         
-        return default
+        raise RuntimeError(
+            "Could not discover the Foundry Local endpoint. Set BASE_URL or run "
+            "`foundry server status` and check that the server is running."
+        )
     
     def _initialize_client(self):
         """Initialize OpenAI client with Foundry Local or fallback configuration."""

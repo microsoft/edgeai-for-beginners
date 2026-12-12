@@ -43,7 +43,11 @@ class FoundryClient:
                 print(f"Warning: Could not use Foundry SDK ({e}), falling back to manual configuration")
         
         # Fallback to manual configuration
-        base_url = os.environ.get("BASE_URL", "http://localhost:8000")
+        base_url = os.environ.get("BASE_URL")
+        if not base_url:
+            raise RuntimeError(
+                "Set BASE_URL to the endpoint reported by `foundry server status`."
+            )
         api_key = os.environ.get("API_KEY", "")
         self.model_name = alias
         

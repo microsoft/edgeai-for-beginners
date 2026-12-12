@@ -44,7 +44,11 @@ def main():
             print(f"Using Foundry Local with model: {model}")
         except Exception as e:
             # Fallback to manual configuration if SDK not available
-            base_url = os.environ.get("BASE_URL", "http://localhost:8000")
+            base_url = os.environ.get("BASE_URL")
+            if not base_url:
+                raise RuntimeError(
+                    "Set BASE_URL to the endpoint reported by `foundry server status`."
+                ) from e
             api_key = os.environ.get("API_KEY", "")
             model = os.environ.get("MODEL", "phi-4-mini")
             

@@ -131,7 +131,7 @@ def run_sample_test(
         timeout = min(timeout, 15)
     
     # Prepare command
-    cmd = [sys.executable, str(sample_path)]
+    cmd = [sys.executable, "-m", f"{session}.{Path(sample).stem}"]
     cmd.extend(config.get("args", []))
     
     try:
@@ -140,7 +140,7 @@ def run_sample_test(
         # Run sample
         proc = subprocess.run(
             cmd,
-            cwd=sample_path.parent,
+            cwd=WORKSHOP_ROOT / "samples",
             env=env,
             capture_output=True,
             text=True,
@@ -150,14 +150,6 @@ def run_sample_test(
         result.duration = time.time() - start
         result.output = proc.stdout + proc.stderr
         
-        # Check for required output patterns
-        required = config.get("required_output", [])
-        for pattern in required:
-            if pattern not in result.output:
-                result.error = f"Missing expected output: {pattern}"
-                return result
-        
-        # Check exit code
         if proc.returncode != 0:
             # Use specific exit codes for known error conditions.
             # Convention (documented in sample scripts):
@@ -170,6 +162,13 @@ def run_sample_test(
             else:
                 result.error = f"Non-zero exit code: {proc.returncode}"
             return result
+
+        # Check required output only after confirming the sample ran successfully.
+        required = config.get("required_output", [])
+        for pattern in required:
+            if pattern not in result.output:
+                result.error = f"Missing expected output: {pattern}"
+                return result
         
         result.success = True
         
@@ -198,7 +197,7 @@ def main():
     print("[INFO] Checking Foundry Local status...")
     try:
         result = subprocess.run(
-            ["foundry", "service", "status"],
+            ["foundry", "server", "status"],
             capture_output=True,
             timeout=5
         )
@@ -206,7 +205,7 @@ def main():
             print("[INFO] ✓ Foundry Local is available")
         else:
             print("[WARN] ⚠ Foundry Local may not be running")
-            print("[INFO] Some tests may fail - run: foundry service start")
+            print("[INFO] Some tests may fail - run: foundry server start")
     except Exception:
         print("[WARN] ⚠ Could not check Foundry Local status")
     

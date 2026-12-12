@@ -32,7 +32,7 @@ try:
     manager, client, model_id = get_client(alias, endpoint=endpoint)
 except Exception as e:
     print(f"[ERROR] Failed to initialize Foundry Local client: {e}")
-    print("[INFO] Ensure Foundry Local is running: foundry service status")
+    print("[INFO] Ensure Foundry Local is running: foundry server status")
     sys.exit(1)
 
 prompt = " ".join(sys.argv[1:]) if len(sys.argv) > 1 else "List two benefits of local inference."

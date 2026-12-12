@@ -42,7 +42,11 @@ async def initialize_client():
             print(f"Warning: Could not use Foundry SDK ({e}), falling back to manual configuration")
     
     # Fallback to manual configuration
-    base_url = os.environ.get("BASE_URL", "http://localhost:51211")
+    base_url = os.environ.get("BASE_URL")
+    if not base_url:
+        raise RuntimeError(
+            "Set BASE_URL to the endpoint reported by `foundry server status`."
+        )
     api_key = os.environ.get("API_KEY", "not-required")
     model_name = alias
     
@@ -121,7 +125,7 @@ async def main(message: cl.Message):
         await msg.update()
         
     except Exception as e:
-        error_msg = f"❌ **Error generating response:**\n\n{str(e)}\n\n💡 **Troubleshooting:**\n1. Ensure Foundry Local is running: `foundry service status`\n2. Check if model is loaded: `foundry service ps`\n3. Verify endpoint: `curl http://localhost:51211/v1/models`"
+        error_msg = f"❌ **Error generating response:**\n\n{str(e)}\n\n💡 **Troubleshooting:**\n1. Ensure Foundry Local is running: `foundry server status`\n2. Check if model is loaded: `foundry status`\n3. Set `BASE_URL` to the endpoint reported by `foundry server status`."
         await cl.Message(content=error_msg).send()
 
 
