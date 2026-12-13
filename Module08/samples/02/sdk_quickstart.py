@@ -71,10 +71,33 @@ def main():
         )
         
         print("\nResponse:")
+        streamed_text = ""
+        finish_reason = None
         for chunk in stream:
-            if chunk.choices[0].delta.content is not None:
-                print(chunk.choices[0].delta.content, end="", flush=True)
+            if chunk.choices:
+                choice = chunk.choices[0]
+                finish_reason = getattr(choice, "finish_reason", None) or finish_reason
+                content = getattr(choice.delta, "content", None)
+                if content:
+                    print(content, end="", flush=True)
+                    streamed_text += content
         print("\n")
+        if finish_reason == "length":
+            if streamed_text.strip():
+                print(
+                    "[WARN] The model reached its output limit, so this answer may "
+                    "be incomplete. Try a shorter prompt or increase max_tokens."
+                )
+            else:
+                print(
+                    "[WARN] The model reached its output limit before returning "
+                    "visible text. Try a shorter prompt or increase max_tokens."
+                )
+        elif not streamed_text.strip():
+            print(
+                "[WARN] The model returned no visible answer. Try a shorter prompt "
+                "or ask again."
+            )
         
     except Exception as e:
         print(f"Error: {e}")

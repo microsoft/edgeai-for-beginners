@@ -23,7 +23,12 @@ This script demonstrates:
 from __future__ import annotations
 import os
 import sys
-from utils.workshop_utils import get_client, chat_once
+from utils.workshop_utils import (
+    chat_once,
+    get_client,
+    qwen3_no_think_messages,
+    warn_if_incomplete_response,
+)
 
 alias = os.getenv("FOUNDRY_LOCAL_ALIAS", "qwen3-0.6b")
 endpoint = os.getenv("FOUNDRY_LOCAL_ENDPOINT")
@@ -43,6 +48,7 @@ print(f"[INFO] Endpoint: {client.base_url}")
 standard, usage = chat_once(
     alias,
     messages=[{"role": "user", "content": prompt}],
+    disable_qwen3_thinking=True,
     max_tokens=120,
     temperature=0.5
 )
@@ -52,17 +58,25 @@ print("[STREAMING RESPONSE]")
 try:
     stream = client.chat.completions.create(
         model=model_id,
-        messages=[{"role": "user", "content": prompt}],
+        messages=qwen3_no_think_messages(
+            alias, [{"role": "user", "content": prompt}]
+        ),
         stream=True,
         max_tokens=120,
         temperature=0.5
     )
+    streamed_text = ""
+    finish_reason = None
     for chunk in stream:
-        if chunk.choices and chunk.choices[0].delta:
-            delta = chunk.choices[0].delta
+        if chunk.choices:
+            choice = chunk.choices[0]
+            finish_reason = getattr(choice, "finish_reason", None) or finish_reason
+            delta = choice.delta
             if getattr(delta, "content", None):
                 print(delta.content, end="", flush=True)
+                streamed_text += delta.content
     print("\n")
+    warn_if_incomplete_response(streamed_text, finish_reason)
 except Exception as e:
     print(f"\n[ERROR] Streaming failed: {e}")
     sys.exit(1)

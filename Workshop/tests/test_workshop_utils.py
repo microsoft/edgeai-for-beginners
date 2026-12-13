@@ -1,7 +1,9 @@
 import importlib.util
+import io
 import sys
 import types
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
@@ -109,6 +111,95 @@ class WorkshopUtilsTests(unittest.TestCase):
             FakeManager.initialized_with.kwargs["web"].urls,
             "http://127.0.0.1:0",
         )
+
+    def test_qwen3_no_think_is_opt_in_and_does_not_mutate_messages(self):
+        openai_module = types.ModuleType("openai")
+        openai_module.OpenAI = lambda **kwargs: None
+        foundry_module = types.ModuleType("foundry_local_sdk")
+        foundry_module.FoundryLocalManager = FakeManager
+        foundry_module.Configuration = FakeConfiguration
+
+        spec = importlib.util.spec_from_file_location("workshop_utils_test", MODULE_PATH)
+        module = importlib.util.module_from_spec(spec)
+        with patch.dict(
+            sys.modules,
+            {"openai": openai_module, "foundry_local_sdk": foundry_module},
+        ):
+            spec.loader.exec_module(module)
+            messages = [{"role": "user", "content": "hello"}]
+            updated = module.qwen3_no_think_messages("qwen3-0.6b", messages)
+            unchanged = module.qwen3_no_think_messages("phi-4-mini", messages)
+
+        self.assertEqual(updated[0]["content"], "hello\n/no_think")
+        self.assertEqual(unchanged[0]["content"], "hello")
+        self.assertEqual(messages[0]["content"], "hello")
+
+    def test_incomplete_response_warnings_cover_empty_and_truncated_text(self):
+        openai_module = types.ModuleType("openai")
+        openai_module.OpenAI = lambda **kwargs: None
+        foundry_module = types.ModuleType("foundry_local_sdk")
+        foundry_module.FoundryLocalManager = FakeManager
+        foundry_module.Configuration = FakeConfiguration
+
+        spec = importlib.util.spec_from_file_location("workshop_utils_test", MODULE_PATH)
+        module = importlib.util.module_from_spec(spec)
+        with patch.dict(
+            sys.modules,
+            {"openai": openai_module, "foundry_local_sdk": foundry_module},
+        ):
+            spec.loader.exec_module(module)
+            output = io.StringIO()
+            with redirect_stdout(output):
+                module.warn_if_incomplete_response("", "stop")
+                module.warn_if_incomplete_response("partial answer", "length")
+
+        self.assertIn("returned no visible answer", output.getvalue())
+        self.assertIn("answer may be incomplete", output.getvalue())
+
+    def test_chat_once_warns_when_qwen3_answer_is_cut_off(self):
+        request_args = {}
+
+        def fake_create(**kwargs):
+            request_args.update(kwargs)
+            return types.SimpleNamespace(
+                choices=[
+                    types.SimpleNamespace(
+                        message=types.SimpleNamespace(content=""),
+                        finish_reason="length",
+                    )
+                ],
+                usage=None,
+            )
+
+        fake_client = types.SimpleNamespace(
+            chat=types.SimpleNamespace(
+                completions=types.SimpleNamespace(create=fake_create)
+            )
+        )
+        openai_module = types.ModuleType("openai")
+        openai_module.OpenAI = lambda **kwargs: fake_client
+        foundry_module = types.ModuleType("foundry_local_sdk")
+        foundry_module.FoundryLocalManager = FakeManager
+        foundry_module.Configuration = FakeConfiguration
+
+        spec = importlib.util.spec_from_file_location("workshop_utils_test", MODULE_PATH)
+        module = importlib.util.module_from_spec(spec)
+        with patch.dict(
+            sys.modules,
+            {"openai": openai_module, "foundry_local_sdk": foundry_module},
+        ), patch.dict("os.environ", {"RETRY_ON_FAIL": "0"}):
+            spec.loader.exec_module(module)
+            output = io.StringIO()
+            with redirect_stdout(output):
+                text, _ = module.chat_once(
+                    "qwen3-0.6b",
+                    messages=[{"role": "user", "content": "hello"}],
+                    disable_qwen3_thinking=True,
+                )
+
+        self.assertEqual(text, "")
+        self.assertEqual(request_args["messages"][0]["content"], "hello\n/no_think")
+        self.assertIn("output limit before returning visible text", output.getvalue())
 
     def test_external_endpoint_resolves_variant_without_starting_local_service(self):
         client_args = {}

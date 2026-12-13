@@ -188,7 +188,49 @@ def get_client(
         _LOGGER.error("✗ Ensure Foundry Local is installed and the model alias is available")
         raise RuntimeError(f"Client initialization failed for '{alias}': {e}") from e
 
-def chat_once(alias: str, messages: List[dict], **kwargs) -> Tuple[str, Any]:
+def qwen3_no_think_messages(alias: str, messages: List[dict]) -> List[dict]:
+    """Return copied messages with Qwen3's /no_think switch on the latest user turn."""
+    prepared = [dict(message) for message in messages]
+    if "qwen3" not in alias.casefold():
+        return prepared
+
+    for message in reversed(prepared):
+        if message.get("role") == "user" and isinstance(message.get("content"), str):
+            content = message["content"].rstrip()
+            if not content.endswith("/no_think"):
+                message["content"] = f"{content}\n/no_think"
+            break
+    return prepared
+
+
+def warn_if_incomplete_response(text: Optional[str], finish_reason: Optional[str]) -> None:
+    """Print a visible warning when a completion is empty or reaches its token limit."""
+    has_text = bool(text and text.strip())
+    if finish_reason == "length":
+        if has_text:
+            print(
+                "[WARN] The model reached its output limit, so this answer may be "
+                "incomplete. Try a shorter prompt or increase max_tokens."
+            )
+        else:
+            print(
+                "[WARN] The model reached its output limit before returning visible "
+                "text. Try a shorter prompt or increase max_tokens."
+            )
+    elif not has_text:
+        print(
+            "[WARN] The model returned no visible answer. Try a shorter prompt or "
+            "ask again."
+        )
+
+
+def chat_once(
+    alias: str,
+    messages: List[dict],
+    *,
+    disable_qwen3_thinking: bool = False,
+    **kwargs,
+) -> Tuple[str, Any]:
     """Execute a single chat completion using Foundry Local, returning (text, usage).
 
     This follows the official OpenAI SDK pattern with Foundry Local:
@@ -200,6 +242,8 @@ def chat_once(alias: str, messages: List[dict], **kwargs) -> Tuple[str, Any]:
     Args:
         alias: Model alias to use (e.g., 'phi-4-mini', 'qwen2.5-0.5b')
         messages: Chat messages in OpenAI format [{'role': 'user', 'content': '...'}]
+        disable_qwen3_thinking: Add Qwen3's documented /no_think soft switch to the
+            latest user message. This is opt-in because reasoning behavior is model-specific.
         **kwargs: Additional parameters for chat.completions.create
                  (max_tokens, temperature, stream, etc.)
     
@@ -235,13 +279,22 @@ def chat_once(alias: str, messages: List[dict], **kwargs) -> Tuple[str, Any]:
             
             # Call OpenAI-compatible chat completion API
             # The client may target the local SDK service or an existing endpoint.
-            resp = client.chat.completions.create(model=model_id, messages=messages, **kwargs)
+            request_messages = (
+                qwen3_no_think_messages(alias, messages)
+                if disable_qwen3_thinking
+                else messages
+            )
+            resp = client.chat.completions.create(
+                model=model_id, messages=request_messages, **kwargs
+            )
             
             if not resp.choices:
                 raise RuntimeError("No completion choices returned from model")
             
-            text = resp.choices[0].message.content
+            choice = resp.choices[0]
+            text = choice.message.content or ""
             usage = getattr(resp, "usage", None)
+            warn_if_incomplete_response(text, getattr(choice, "finish_reason", None))
             
             if os.getenv("SHOW_USAGE") == "1" and usage:
                 print_usage(usage)
@@ -268,4 +321,10 @@ def print_usage(usage: Any) -> None:
     except Exception:  # pragma: no cover - defensive
         print(f"[USAGE] raw={usage}")
 
-__all__ = ["get_client", "chat_once", "print_usage"]
+__all__ = [
+    "get_client",
+    "chat_once",
+    "print_usage",
+    "qwen3_no_think_messages",
+    "warn_if_incomplete_response",
+]

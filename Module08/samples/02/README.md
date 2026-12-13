@@ -33,6 +33,9 @@ This sample showcases:
 
 3. **Choose a local model (optional):** set `MODEL` to a catalog alias; the default is `qwen3-0.6b`.
 
+The streaming example warns when the model returns no visible text or reaches its
+output limit. An HTTP success response does not always mean the answer is complete.
+
 ## Usage Scenarios
 
 ### Foundry Local (Default)
