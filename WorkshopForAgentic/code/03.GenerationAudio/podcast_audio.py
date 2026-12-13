@@ -91,33 +91,36 @@ def load_model(model_path, device):
     return processor, model
 
 
-def is_official_voice(path):
-    """True when path is byte-for-byte one of the pinned official voice presets."""
-    path = Path(path)
-    expected = OFFICIAL_VOICE_SHA256.get(path.stem)
-    return expected is not None and hashlib.sha256(path.read_bytes()).hexdigest() == expected
+def is_official_voice(name, data):
+    """True when data is byte-for-byte the pinned official voice preset called name."""
+    expected = OFFICIAL_VOICE_SHA256.get(name)
+    return expected is not None and hashlib.sha256(data).hexdigest() == expected
 
 
 def load_voice_prompt(path, device):
+    import io
     import pickle
 
     import torch
     from transformers.cache_utils import DynamicCache
     from transformers.modeling_outputs import BaseModelOutputWithPast
 
+    path = Path(path)
+    # Read once so the bytes that are hashed are the bytes that are deserialized.
+    data = path.read_bytes()
     try:
         with torch.serialization.safe_globals([BaseModelOutputWithPast, DynamicCache]):
-            return torch.load(path, map_location=device, weights_only=True)
+            return torch.load(io.BytesIO(data), map_location=device, weights_only=True)
     except pickle.UnpicklingError:
         # Recent PyTorch can't load the bundled presets with weights_only=True
-        # (microsoft/VibeVoice#392). Microsoft's interim guidance is weights_only=False
-        # only for trusted bundled presets, so the file must match a pinned hash.
-        if not is_official_voice(path):
+        # (microsoft/VibeVoice#392). Microsoft's temporary guidance is weights_only=False
+        # only for trusted bundled presets, so the bytes must match a pinned hash.
+        if not is_official_voice(path.stem, data):
             raise RuntimeError(
                 f"{path} can't be loaded safely and isn't a verified official voice preset. "
                 "Use one of the official English voices from the pinned microsoft/VibeVoice checkout."
             ) from None
-        return torch.load(path, map_location=device, weights_only=False)
+        return torch.load(io.BytesIO(data), map_location=device, weights_only=False)
 
 
 def synthesize(turns, voice_paths, model_path, device, cfg_scale, pause_seconds):

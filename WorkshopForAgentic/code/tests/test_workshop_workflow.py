@@ -1,8 +1,12 @@
 import asyncio
 import ast
+import contextlib
+import hashlib
 import importlib
 import json
+import pickle
 import sys
+import types
 from pathlib import Path
 from unittest.mock import patch
 
@@ -42,11 +46,60 @@ def test_podcast_audio_requires_official_voice_presets(monkeypatch, tmp_path):
     (tmp_path / "en-Emma_woman.pt").write_bytes(b"")
     voices = audio.resolve_voices({"Speaker 1"}, tmp_path, audio.DEFAULT_VOICES)
     assert voices == {"Speaker 1": tmp_path / "en-Emma_woman.pt"}
-    assert not audio.is_official_voice(tmp_path / "en-Emma_woman.pt")
+    assert not audio.is_official_voice("en-Emma_woman", b"")
     with pytest.raises(FileNotFoundError, match="en-Carter_man.*Available voices: en-Emma_woman"):
         audio.resolve_voices({"Speaker 2"}, tmp_path, audio.DEFAULT_VOICES)
     with pytest.raises(ValueError, match="No voice assigned to Speaker 3"):
         audio.resolve_voices({"Speaker 3"}, tmp_path, audio.DEFAULT_VOICES)
+
+
+def fake_voice_loader(monkeypatch, on_safe_load=None):
+    """Replace torch/transformers with fakes that record the bytes each load receives."""
+    calls = []
+
+    def load(file, map_location=None, weights_only=True):
+        calls.append((file.read(), weights_only))
+        if weights_only:
+            if on_safe_load:
+                on_safe_load()
+            raise pickle.UnpicklingError("Can only SETITEMS for dict")
+        return "prompt"
+
+    torch = types.ModuleType("torch")
+    torch.load = load
+    torch.serialization = types.SimpleNamespace(safe_globals=contextlib.nullcontext)
+    cache_utils = types.ModuleType("transformers.cache_utils")
+    cache_utils.DynamicCache = object
+    modeling_outputs = types.ModuleType("transformers.modeling_outputs")
+    modeling_outputs.BaseModelOutputWithPast = object
+    for name, module in {
+        "torch": torch,
+        "transformers": types.ModuleType("transformers"),
+        "transformers.cache_utils": cache_utils,
+        "transformers.modeling_outputs": modeling_outputs,
+    }.items():
+        monkeypatch.setitem(sys.modules, name, module)
+    return calls
+
+
+def test_unapproved_voice_bytes_never_reach_unsafe_loader(monkeypatch, tmp_path):
+    audio = load_podcast_audio(monkeypatch)
+    calls = fake_voice_loader(monkeypatch)
+    preset = tmp_path / "en-Emma_woman.pt"
+    preset.write_bytes(b"tampered")
+    with pytest.raises(RuntimeError, match="isn't a verified official voice preset"):
+        audio.load_voice_prompt(preset, "cpu")
+    assert calls == [(b"tampered", True)]
+
+
+def test_voice_preset_change_after_read_cannot_change_loaded_bytes(monkeypatch, tmp_path):
+    audio = load_podcast_audio(monkeypatch)
+    preset = tmp_path / "en-Emma_woman.pt"
+    preset.write_bytes(b"approved")
+    monkeypatch.setitem(audio.OFFICIAL_VOICE_SHA256, "en-Emma_woman", hashlib.sha256(b"approved").hexdigest())
+    calls = fake_voice_loader(monkeypatch, on_safe_load=lambda: preset.write_bytes(b"swapped"))
+    assert audio.load_voice_prompt(preset, "cpu") == "prompt"
+    assert calls == [(b"approved", True), (b"approved", False)]
 
 
 @pytest.mark.parametrize("notebook", sorted(NOTEBOOKS.glob("*.ipynb")), ids=lambda path: path.name)
