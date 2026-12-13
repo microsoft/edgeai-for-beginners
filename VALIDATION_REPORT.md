@@ -27,11 +27,11 @@
 
 ## Current PR readiness (2026-12-13)
 
-PR #225 is open as a draft at code revision `8a1c7141e387d72739bcbd66eac807229780a9d8`. All six current GitHub checks pass at this head: Analyze (actions), Analyze (javascript-typescript), Analyze (python), CodeQL, license/cla, and lint-markdown-cli.
+The reviewed code revision before this report-only update was `8a1c7141e387d72739bcbd66eac807229780a9d8`; all six GitHub checks passed at that revision: Analyze (actions), Analyze (javascript-typescript), Analyze (python), CodeQL, license/cla, and lint-markdown-cli. The report-only commit moved the PR head to `124a8368b75ba70df2530b2725d10c6ad82966e8`. At the latest check after that commit, license/cla passed, Analyze (actions), Analyze (javascript-typescript), Analyze (python), and lint-markdown-cli were pending, and CodeQL had not reported a result.
 
 Historical exact-SHA evidence, not retested at the current head: on `8c8920e222565fbb460c7a77aeffbb75e7e34f65`, the Windows retest exercised the two original default paths, one request each. Module08 sample02 streaming returned 565 visible content characters and Workshop session06 router summary returned 785. Both requests used `max_tokens=512`, the source-added `/no_think` switch, `finish_reason=stop`, no warning, and exited 0. No harness prompt or option overrides were used. These results apply to `8c8920e` only; they do not establish that either default path was retested at `8a1c714` or that full sample/notebook execution passed.
 
-**Recommendation:** Keep PR #225 in draft. Current CI checks pass, but the two default-path runtime measurements above are historical and do not establish behavior at the current head. Full sample/notebook completion and the cause of earlier truncation remain unverified. Other lifecycle, platform, dependency, and security follow-ups remain as documented below; no merge is recommended before maintainer review.
+**Recommendation:** Keep PR #225 in draft. The six passing checks apply to reviewed code revision `8a1c714`, not the later report-only commit. The two default-path runtime measurements above are historical and do not establish behavior at the current head. Full sample/notebook completion and the cause of earlier truncation remain unverified. Other lifecycle, platform, dependency, and security follow-ups remain as documented below; no merge is recommended before maintainer review.
 
 ## Repository inventory
 
