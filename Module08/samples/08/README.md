@@ -39,8 +39,11 @@ npm start
 
 `npm ci` installs the exact dependency versions in `package-lock.json`. The
 manifest also records the reviewed Foundry Local native-install script approval
-for recent npm releases. The unused Squirrel installer script is disabled; this
-sample builds NSIS installers and portable executables instead.
+for recent npm releases. This sample builds NSIS installers and portable
+executables, so it does not need electron-builder's Squirrel installer packages.
+The sample's `.npmrc` sets `legacy-peer-deps=true`, which stops npm installing
+those unused peer packages automatically. Run npm commands from this directory
+so npm uses that setting.
 
 The first launch downloads and loads `qwen3-0.6b` before opening the window.
 This can take several minutes. Catalogue availability depends on your hardware
@@ -81,6 +84,7 @@ communication (IPC) methods so the page can request model loading and chat.
 ```text
 08/
 |-- README.md
+|-- .npmrc                      Skips unused Squirrel peer packages
 |-- package.json
 |-- package-lock.json           Exact dependency versions and integrity hashes
 |-- electron.js                 Main process, SDK manager, chat and local storage
@@ -146,15 +150,39 @@ production-ready application.
 
 On Windows 11 x64, clean installation, all 10 unit/API tests, the Electron smoke
 test, the native HTTP `/v1/models` endpoint, the unpacked build, and both NSIS
-and portable packaging passed. Model download and chat inference, installing
-the generated executable, and ARM64 operation have not been validated.
+and portable packaging passed. After the build-tool dependency update described
+below, clean installation, the unit/API tests, the smoke test, the unpacked
+build and both NSIS and portable packaging passed again. The unpacked build
+contained the same files as before the update. Model download and chat
+inference, installing the generated executable, and ARM64 operation have not
+been validated.
+
+### Build-tool dependency overrides
+
+electron-builder 26.18.1, the latest stable release, depends on versions of
+`tar`, `glob` and `minimatch` with known advisories. These packages are only
+used by the build tools, not by the running application. The `overrides` field
+in `package.json` moves the builder to the newer versions that electron-builder's
+next major version already uses:
+
+| Override | Effect |
+| --- | --- |
+| `@electron/asar` `^4.3.4` | Replaces `glob` 7 with `glob` 14.0.6 or later |
+| `@electron/universal` `^3.0.6` | Uses ASAR 4; only needed for macOS universal builds |
+| `minimatch` `^11.0.8` for `app-builder-lib` | Replaces the builder's `minimatch` 10 |
+| `tar` `^8.0.2` for `app-builder-lib` | The builder extracts downloaded build tools with `tar` |
+
+The `node-gyp` entry keeps `node-gyp` on `tar` 7. node-gyp 12.4.0, which
+`@electron/rebuild` 4.2.1 uses, can't download Node.js headers with `tar` 8.
+node-gyp 13.2.0 adds `tar` 8 support. Once that version is available, add a
+`node-gyp` `^13.2.0` override, remove the `tar` 7 entry, and raise the
+`engines.node` range to match node-gyp 13 (`^22.22.2 || ^24.15.0 || >=26.0.0`).
+This sample uses prebuilt native libraries, so packaging doesn't run node-gyp.
 
 Run `npm audit` to check dependency advisories. On 13 December 2026, the full
-audit reported **12 findings: 11 moderate and 1 high**, all in development
-dependencies used by the build tools. `npm audit --omit=dev` reported **zero**.
-The remaining findings include `tar`, `glob` and `minimatch` in the latest GA
-builder's dependency tree. Do not run `npm audit fix --force` blindly: its
-suggested builder downgrade would change the tested toolchain.
+audit reported **1 high** finding: `tar` 7.5.24, used only by `node-gyp`
+through `@electron/rebuild`. `npm audit --omit=dev` reported **zero**. Do not
+run `npm audit fix --force` blindly: it can change the tested toolchain.
 
 ## Troubleshooting and data storage
 
