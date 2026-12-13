@@ -20,13 +20,8 @@ def main():
     if azure_endpoint and azure_api_key:
         model = os.environ.get("MODEL", "your-deployment-name")
         client = OpenAI(
-            base_url=f"{azure_endpoint}/openai",
+            base_url=f"{azure_endpoint.rstrip('/')}/openai/v1/",
             api_key=azure_api_key,
-            default_query={
-                "api-version": os.environ.get(
-                    "AZURE_OPENAI_API_VERSION", "2024-08-01-preview"
-                )
-            },
         )
     else:
         alias = os.environ.get("MODEL", "qwen3-0.6b")

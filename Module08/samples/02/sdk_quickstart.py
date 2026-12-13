@@ -13,16 +13,14 @@ def create_azure_client():
     """Create Azure OpenAI client."""
     azure_endpoint = os.environ.get("AZURE_OPENAI_ENDPOINT")
     azure_api_key = os.environ.get("AZURE_OPENAI_API_KEY")
-    azure_api_version = os.environ.get("AZURE_OPENAI_API_VERSION", "2024-08-01-preview")
     
     if not azure_endpoint or not azure_api_key:
         raise ValueError("Azure OpenAI endpoint and API key are required")
     
     model = os.environ.get("MODEL", "your-deployment-name")
     client = OpenAI(
-        base_url=f"{azure_endpoint}/openai",
+        base_url=f"{azure_endpoint.rstrip('/')}/openai/v1/",
         api_key=azure_api_key,
-        default_query={"api-version": azure_api_version},
     )
     
     return client, model

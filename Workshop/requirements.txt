@@ -1,5 +1,5 @@
 foundry-local-sdk==2.5.0
-openai>=2.24.0
+openai>=3.68.0
 ragas==0.4.4
 datasets==5.0.1
 sentence-transformers

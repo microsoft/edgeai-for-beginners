@@ -1,5 +1,5 @@
 foundry-local-sdk==2.5.0
-openai>=2.24.0
+openai>=3.68.0
 fastapi>=0.104.0
 uvicorn>=0.24.0
 langchain>=0.1.0
