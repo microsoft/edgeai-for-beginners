@@ -111,7 +111,7 @@ foundry run qwen3-0.6b
 ### Import Error
 ```bash
 # Install missing dependencies
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 
 # Or install all
 pip install -r Workshop/requirements.txt

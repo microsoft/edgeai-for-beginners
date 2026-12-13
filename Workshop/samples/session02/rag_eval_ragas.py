@@ -32,7 +32,7 @@ try:
     from langchain_openai import ChatOpenAI
 except ImportError as e:
     print(f"[ERROR] Missing required package: {e}")
-    print("[INFO] Install with: pip install sentence-transformers ragas datasets numpy")
+    print("[INFO] Install with: pip install sentence-transformers ragas==0.4.4 datasets numpy")
     sys.exit(1)
 
 DOCS = [

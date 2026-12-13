@@ -28,7 +28,7 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk==2.5.0 openai>=2.24.0 sentence-transformers ragas datasets scikit-learn
+pip install foundry-local-sdk==2.5.0 openai>=2.24.0 sentence-transformers ragas==0.4.4 datasets scikit-learn
 ```
 
 macOS / Linux:
@@ -36,7 +36,7 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk==2.5.0 openai>=2.24.0 sentence-transformers ragas datasets scikit-learn
+pip install foundry-local-sdk==2.5.0 openai>=2.24.0 sentence-transformers ragas==0.4.4 datasets scikit-learn
 ```
 
 If Foundry Local macOS binaries are not yet available in your environment, run the service on a Windows VM or container and set:

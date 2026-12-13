@@ -158,7 +158,7 @@ python scripts/test_samples.py --verbose
 ### Expected Failures
 Some tests may fail if optional dependencies are not installed (e.g., `ragas`, `sentence-transformers`). Install with:
 ```bash
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 ```
 
 ### Exit Codes
