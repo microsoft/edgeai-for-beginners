@@ -47,10 +47,12 @@ python samples\01\chat_quickstart.py "Write a welcome message"
 
 ### Azure OpenAI
 
+The cloud path uses the generally available Microsoft Foundry Models v1 API at
+`<AZURE_OPENAI_ENDPOINT>/openai/v1/`; a dated API-version setting isn't needed.
+
 ```cmd
 set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
 set MODEL=your-deployment-name
 python samples\01\chat_quickstart.py "Hello from Azure OpenAI"
 ```
@@ -85,9 +87,8 @@ The sample reports model loading and request errors. Azure OpenAI remains availa
 | Variable | Description | Default | Required |
 |----------|-------------|---------|----------|
 | `MODEL` | Foundry Local alias or Azure deployment name | `qwen3-0.6b` | No |
-| `AZURE_OPENAI_ENDPOINT` | Azure OpenAI endpoint | - | For Azure |
+| `AZURE_OPENAI_ENDPOINT` | Azure OpenAI resource endpoint, without `/openai/v1/` | - | For Azure |
 | `AZURE_OPENAI_API_KEY` | Azure OpenAI API key | - | For Azure |
-| `AZURE_OPENAI_API_VERSION` | Azure API version | `2024-08-01-preview` | No |
 
 ## Troubleshooting
 

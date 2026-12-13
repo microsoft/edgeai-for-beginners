@@ -21,6 +21,10 @@ By the end of this session, you will:
 - Python programming experience
 - Familiarity with document processing concepts
 
+The Azure cloud integration uses the generally available Microsoft Foundry
+Models v1 API. Its OpenAI-compatible base URL ends in `/openai/v1/`; a dated
+`api-version` setting isn't required.
+
 ### Cross-Platform Environment Quick Start (Windows & macOS)
 
 Windows PowerShell:
@@ -28,7 +32,7 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk==2.5.0 openai>=2.24.0 sentence-transformers ragas==0.4.4 datasets scikit-learn
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" sentence-transformers ragas==0.4.4 datasets scikit-learn
 ```
 
 macOS / Linux:
@@ -36,7 +40,7 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk==2.5.0 openai>=2.24.0 sentence-transformers ragas==0.4.4 datasets scikit-learn
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" sentence-transformers ragas==0.4.4 datasets scikit-learn
 ```
 
 If Foundry Local macOS binaries are not yet available in your environment, run the service on a Windows VM or container and set:
@@ -647,8 +651,7 @@ class UnifiedAIClient:
     def __init__(self,
                  environment: str = "local",
                  azure_endpoint: Optional[str] = None,
-                 azure_api_key: Optional[str] = None,
-                 azure_api_version: str = "2024-08-01-preview"):
+                 azure_api_key: Optional[str] = None):
 
         self.environment = environment
 
@@ -661,9 +664,8 @@ class UnifiedAIClient:
                 raise ValueError("Azure endpoint and API key required for Azure environment")
 
             self.client = OpenAI(
-                base_url=f"{azure_endpoint}/openai/deployments",
-                api_key=azure_api_key,
-                default_headers={"api-version": azure_api_version}
+                base_url=f"{azure_endpoint.rstrip('/')}/openai/v1/",
+                api_key=azure_api_key
             )
             self.default_model = "gpt-4"  # Or your Azure deployment name
 
@@ -745,8 +747,7 @@ def demo_migration_patterns():
     azure_client = UnifiedAIClient(
         environment="azure",
         azure_endpoint="https://your-resource.openai.azure.com",
-        azure_api_key="your-api-key",
-        azure_api_version="2024-08-01-preview"
+        azure_api_key="your-api-key"
     )
 
     # Same API calls work in both environments!
@@ -786,7 +787,6 @@ def demo_migration_patterns():
     AI_ENVIRONMENT=azure
     AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
     AZURE_OPENAI_API_KEY=your-api-key
-    AZURE_OPENAI_API_VERSION=2024-08-01-preview
     DEFAULT_MODEL=gpt-4
     """)
 

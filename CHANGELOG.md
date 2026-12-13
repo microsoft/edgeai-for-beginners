@@ -2,6 +2,13 @@
 
 All notable changes to EdgeAI for Beginners are documented here. This project uses date-based entries and the Keep a Changelog style (Added, Changed, Fixed, Removed, Docs, Moved).
 
+## 2026-12-13
+
+### Changed
+- Migrated Azure cloud examples from the dated `2024-08-01-preview` endpoint to the generally available Microsoft Foundry Models v1 API at `/openai/v1/`.
+- Updated the Python OpenAI SDK minimum to 3.68.0 across course requirements and install examples.
+- Documented that Foundry Local is a GA product while its current Python SDK package remains Alpha on PyPI and its CLI remains Preview; the course keeps the latest Python package pin because no GA Python SDK release is verified.
+
 ## 2026-12-12
 
 ### Changed

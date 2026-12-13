@@ -76,7 +76,7 @@ This sample demonstrates how to expose Foundry Local models as reusable tools th
 
 ### Core Dependencies
 ```bash
-pip install foundry-local-sdk openai langchain semantic-kernel fastapi uvicorn typer rich
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" langchain semantic-kernel fastapi uvicorn typer rich
 ```
 
 ### Framework-Specific Dependencies

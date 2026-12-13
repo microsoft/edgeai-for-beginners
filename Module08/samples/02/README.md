@@ -11,6 +11,10 @@ This sample showcases:
 - Robust error handling and fallback mechanisms
 - Production-ready code patterns
 
+The Azure cloud path uses the GA Microsoft Foundry Models v1 API. Set the
+resource endpoint without a path; the sample appends `/openai/v1/` and doesn't
+require an `api-version` setting.
+
 ## Prerequisites
 
 - **Foundry Local**: Installed (the SDK loads the selected model and can start the optional HTTP service)
@@ -56,7 +60,6 @@ python samples\02\sdk_quickstart.py
 # Azure OpenAI configuration
 set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
 set MODEL=your-deployment-name
 python samples\02\sdk_quickstart.py
 ```
@@ -85,9 +88,8 @@ def create_foundry_client():
 def create_azure_client():
     """Create Azure OpenAI client."""
     client = OpenAI(
-        base_url=f"{endpoint}/openai",
-        api_key=api_key,
-        default_query={"api-version": api_version}
+        base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+        api_key=api_key
     )
     return client, model
 ```
@@ -122,7 +124,6 @@ for chunk in stream:
 |----------|-------------|---------|----------|
 | `AZURE_OPENAI_ENDPOINT` | Azure OpenAI resource endpoint | - | Yes |
 | `AZURE_OPENAI_API_KEY` | Azure OpenAI API key | - | Yes |
-| `AZURE_OPENAI_API_VERSION` | API version | `2024-08-01-preview` | No |
 | `MODEL` | Azure deployment name | `your-deployment-name` | Yes |
 
 ## Advanced Features
@@ -185,7 +186,7 @@ The sample automatically detects the appropriate service based on environment va
 # Foundry Local starts its optional HTTP service through the Python SDK.
 
 # Azure OpenAI
-curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/deployments?api-version=2024-08-01-preview"
+curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/v1/models"
 ```
 
 ## Next Steps
@@ -198,6 +199,7 @@ curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/deploy
 ## References
 
 - [Azure OpenAI Documentation](https://learn.microsoft.com/azure/ai-services/openai/)
+- [Microsoft Foundry Models v1 API lifecycle](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
 - [Foundry Local SDK Reference](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
 - [OpenAI Python SDK Documentation](https://github.com/openai/openai-python)
 - [Streaming Completions Guide](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/integrate-with-inference-sdks)

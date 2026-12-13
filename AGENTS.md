@@ -29,7 +29,7 @@
 EdgeAI for Beginners is a comprehensive educational repository teaching Edge AI development with Small Language Models (SLMs). The course covers EdgeAI fundamentals, model deployment, optimization techniques, and production-ready implementations using Microsoft Foundry Local and various AI frameworks.
 
 **Key Technologies:**
-- Python 3.8+ for general samples; Python 3.11+ for Foundry Local SDK 2.5.0 samples
+- Python 3.8+ for general samples; Python 3.11+ for Foundry Local SDK samples
 - .NET C# (AI/ML Samples)
 - JavaScript/Node.js with Electron (for desktop applications)
 - Microsoft Foundry Local SDK
@@ -118,7 +118,7 @@ python -m venv .venv
 source .venv/bin/activate
 
 # Install Foundry Local SDK and dependencies
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install additional dependencies for Module08 samples
 cd Module08
@@ -167,6 +167,21 @@ foundry server status
 ```
 
 **Note**: Foundry Local automatically selects the best model variant for your hardware (CUDA GPU, Qualcomm NPU, or CPU).
+
+### GA Status and API Guidance
+
+- Microsoft announced Foundry Local as generally available, but don't assume each SDK or tool has the same lifecycle. As of 2026-12-13, the latest Python package, `foundry-local-sdk` 2.5.0, is classified as Alpha on PyPI; the earlier 1.2.4 package is also classified as Alpha. Use the pinned 2.5.0 package for these samples, but describe its Python API as Alpha until official package metadata identifies a GA release.
+- The Foundry Local CLI is Preview in Microsoft Learn. The latest CLI release is `cli-preview-0.14.0`; describe CLI instructions as Preview, not GA.
+- The course's Azure cloud examples use the generally available Microsoft Foundry Models v1 OpenAI-compatible API. Set the base URL to `<resource-endpoint>/openai/v1/`; don't add a dated `api-version` parameter. The course doesn't currently use `azure-ai-projects`, so don't add it as an unused dependency.
+- The Python OpenAI client minimum in course environments is `3.68.0`. Keep that minimum aligned across requirements files and notebook install cells.
+
+Official status references:
+
+- [Foundry Local GA announcement](https://devblogs.microsoft.com/foundry/foundry-local-ga/)
+- [Foundry Local Python SDK on PyPI](https://pypi.org/project/foundry-local-sdk/)
+- [Foundry Local CLI reference](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+- [Microsoft Foundry Models v1 API lifecycle](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
+- [OpenAI Python SDK on PyPI](https://pypi.org/project/openai/)
 
 ## Development Workflow
 
@@ -406,7 +421,7 @@ brew install foundrylocal
 
 **Install Python SDK:**
 ```bash
-pip install foundry-local-sdk==2.5.0 openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 ### Starting Foundry Local
@@ -484,7 +499,7 @@ set FOUNDRY_PROJECT_ENDPOINT=https://your-resource.services.ai.azure.com/api/pro
 set AZURE_INFERENCE_CREDENTIAL=your-key-or-token
 ```
 
-**Note**: Foundry Local SDK 2.5.0 runs inference in-process by default. Samples that use OpenAI-compatible HTTP must explicitly start the optional web service and use its reported URL. Catalog aliases and available variants depend on hardware and can change over time.
+**Note**: Foundry Local SDK 2.5.0 runs inference in-process by default. Samples that use OpenAI-compatible HTTP must explicitly start the optional web service and use its reported URL. Catalog aliases and available variants depend on hardware and can change over time. The Python package is Alpha-classified; the CLI is Preview.
 
 ## Build and Deployment
 

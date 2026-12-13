@@ -41,7 +41,7 @@ pip install -r requirements.txt
 
 Or install individually:
 ```bash
-pip install foundry-local-sdk==2.5.0 openai>=2.24.0 numpy requests
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy requests
 ```
 
 ---

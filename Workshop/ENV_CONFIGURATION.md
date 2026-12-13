@@ -225,8 +225,11 @@ FOUNDRY_LOCAL_ALIAS=phi-4-mini
 # Configure Azure for production fallback
 AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 AZURE_OPENAI_API_KEY=your-key-here
-AZURE_OPENAI_API_VERSION=2024-08-01-preview
 ```
+
+The Azure cloud samples use the generally available Foundry Models v1 API at
+`<AZURE_OPENAI_ENDPOINT>/openai/v1/`; no dated `api-version` setting is needed.
+See the [v1 API lifecycle](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle).
 
 ## Troubleshooting
 

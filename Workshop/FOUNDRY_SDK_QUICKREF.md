@@ -1,10 +1,13 @@
 # Foundry Local SDK - Quick Reference
 
+The examples target Foundry Local Python SDK 2.5.0. The product is GA, but PyPI
+classifies this Python package as Alpha; the Foundry Local CLI is Preview.
+
 ## Installation
 
 ```bash
 # Install the pinned Python SDK
-pip install foundry-local-sdk==2.5.0 openai>=2.24.0
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install Foundry Local service
 # Windows
@@ -227,7 +230,7 @@ for alias, (client, model_id) in clients.items():
 ```bash
 # Install everything
 winget install Microsoft.FoundryLocal
-pip install foundry-local-sdk==2.5.0 openai>=2.24.0
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Test in Python
 python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; from openai import OpenAI; web=Configuration.WebService(urls='http://127.0.0.1:0'); FoundryLocalManager.initialize(Configuration(app_name='workshop', web=web)); m=FoundryLocalManager.instance; model=m.catalog.get_model('qwen3-0.6b'); model.download(); model.load(); m.start_web_service(); c=OpenAI(base_url=m.urls[0]+'/v1', api_key='none'); r=c.chat.completions.create(model=model.id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"

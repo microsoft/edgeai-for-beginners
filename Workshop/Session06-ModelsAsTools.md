@@ -24,7 +24,7 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk==2.5.0 openai>=2.24.0
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 macOS / Linux:
@@ -32,7 +32,7 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk==2.5.0 openai>=2.24.0
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 Remote/VM service access from macOS:

@@ -69,7 +69,7 @@ This sample showcases how to build sophisticated AI agent systems using Foundry 
 
 ### Dependencies
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
 ### Foundry Local Setup

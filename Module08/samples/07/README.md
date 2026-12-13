@@ -21,7 +21,7 @@ Based on Microsoft's official Foundry Local patterns, this sample provides:
 
 2. **Python Dependencies**
    ```bash
-   pip install foundry-local-sdk requests asyncio aiohttp
+   pip install foundry-local-sdk==2.5.0 requests aiohttp
    ```
    Use Python 3.11–3.13 with the shared Module08 requirements.
 

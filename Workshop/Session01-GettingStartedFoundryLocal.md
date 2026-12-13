@@ -4,6 +4,12 @@
 
 Learn to install, configure, and run your first AI models using Microsoft Foundry Local. This hands-on session provides a step-by-step introduction to local inference, from installation through building your first chat application using models like Phi-4, Qwen, and DeepSeek.
 
+**Release status:** Foundry Local is a GA product, but the current Python SDK
+package is classified as Alpha on PyPI and the CLI is Preview. This workshop
+uses the current SDK package for its samples; check the [package status](https://pypi.org/project/foundry-local-sdk/)
+and [CLI lifecycle](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+before using those interfaces in production.
+
 ## Learning Objectives
 
 By the end of this session, you will:
@@ -95,7 +101,7 @@ py -m venv .venv
 
 # Upgrade pip and install dependencies
 python -m pip install --upgrade pip
-pip install foundry-local-sdk==2.5.0 openai>=2.24.0
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 **macOS/Linux:**
@@ -108,7 +114,7 @@ source .venv/bin/activate
 
 # Upgrade pip and install dependencies
 python -m pip install --upgrade pip
-pip install foundry-local-sdk==2.5.0 openai>=2.24.0
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 ### Step 4: Run Your First Model (7 minutes)

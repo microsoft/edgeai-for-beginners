@@ -25,7 +25,7 @@ Windows:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk==2.5.0 openai>=2.24.0
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 macOS:
@@ -33,7 +33,7 @@ macOS:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk==2.5.0 openai>=2.24.0
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 If running agents from macOS against a remote Windows host service:
