@@ -15,10 +15,9 @@ python podcast_app.py
 3. **Search Agent** - Searches for relevant information
 4. **Generate Script Agent** - Creates a podcast script
 5. **Review** - User reviews and approves/rejects the script
-6. **Save** - Approved script is saved to `podcast.md`
+6. **Save** - Approved script is saved to `podcast.txt`
 
 ## Requirements
 
-- Python 3.12+
-- agent_framework
-- All dependencies from 02.WorkflowDevUI
+- Python 3.11+ and the packages in `code/Installations/requirements.txt`
+- The Ollama model and environment configuration described in the workshop README

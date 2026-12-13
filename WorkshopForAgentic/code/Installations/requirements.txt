@@ -1,6 +1,7 @@
-agent-framework-core @ git+https://github.com/microsoft/agent-framework.git@main#subdirectory=python/packages/core
-agent-framework-azure-ai @ git+https://github.com/microsoft/agent-framework.git@main#subdirectory=python/packages/azure-ai
-agent-framework-devui @ git+https://github.com/microsoft/agent-framework.git@main#subdirectory=python/packages/devui 
-agent-framework-ollama @ git+https://github.com/microsoft/agent-framework.git@main#subdirectory=python/packages/ollama
-
-ollama
+agent-framework-core==1.27.0
+agent-framework-devui==1.0.0b261208
+agent-framework-ollama==1.0.0b261112
+ollama==0.6.5
+python-dotenv>=1,<2
+requests>=2,<3
+ipykernel>=6,<8

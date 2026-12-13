@@ -5,8 +5,7 @@ from agent_framework import (
     Executor,
     AgentExecutorResponse,
     AgentExecutorRequest,
-    ChatMessage,
-    Role,
+    Message,
     handler,
     response_handler,
     AgentExecutor,
@@ -57,13 +56,13 @@ class ReviewExecutor(Executor):
         # Check if user approved
         if user_input in ["Yes", "yes"]:
             # User approved - end the workflow
-            await ctx.yield_output(f"Script approved! Final script:\n{original_request.generated_script}")
+            await ctx.yield_output(original_request.generated_script)
         else:
             # User did not approve - send message back to genscriptagent to regenerate
             # Create feedback message and send as AgentExecutorRequest
-            feedback_message = ChatMessage(
-                role=Role.USER,
-                text=f"The previous script was not accepted. User feedback: {user_input}. Please regenerate the script based on this feedback."
+            feedback_message = Message(
+                "user",
+                contents=[f"The previous script was not accepted. User feedback: {user_input}. Please regenerate the script based on this feedback."]
             )
             await ctx.send_message(
                 AgentExecutorRequest(messages=[feedback_message], should_respond=True),
@@ -83,8 +82,7 @@ review_executor = ReviewExecutor(id="review_executor", genscript_agent_id="gen_s
 # search_executor -> gen_script_executor -> review_executor
 # If not approved, review_executor -> gen_script_executor (loop back)
 workflow = (
-    WorkflowBuilder()
-    .set_start_executor(search_executor)
+    WorkflowBuilder(start_executor=search_executor)
     .add_edge(search_executor, gen_script_executor)
     .add_edge(gen_script_executor, review_executor)
     .add_edge(review_executor, gen_script_executor)  # Loop back for regeneration
