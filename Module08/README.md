@@ -134,6 +134,10 @@ By completing this module, you will:
 
 ## Prerequisites
 
+Foundry Local assigns a dynamic port by default. Python samples that use the v2
+SDK start the optional HTTP service and read its URL from `manager.urls`; external
+clients may need the port shown by `foundry server status`.
+
 ### System Requirements
 - **Operating System**: Windows 11 (22H2 or later)
 - **Memory**: 16GB RAM (32GB recommended for larger models)
@@ -143,7 +147,7 @@ By completing this module, you will:
 
 ### Development Environment
 - Visual Studio Code with AI Toolkit extension
-- Python 3.10+ and pip
+- Python 3.11–3.13 and pip (compatible with the shared Module08 requirements)
 - Git for version control
 - PowerShell or Command Prompt
 - Azure CLI (optional for cloud integration)
@@ -157,7 +161,7 @@ By completing this module, you will:
 
 ## Module Timeline
 
-**Total Estimated Time**: 30-38 hours
+**Section estimate total**: 28-38 hours when adding all ten section estimates. Several sections reuse the same samples, so this sum does not represent the time needed to complete each unique sample once.
 
 | Session | Focus Area | Samples | Time | Complexity |
 |---------|------------|---------|------|------------|
@@ -261,27 +265,21 @@ pip install -r requirements.txt
 # 4. Install Foundry Local (if not already installed)
 winget install Microsoft.FoundryLocal
 
-# 5. Verify Foundry Local installation
+# 5. Verify Foundry Local and its catalog
 foundry --version
-foundry model list
+foundry model ls
 ```
 
 ### Core Foundation Samples (01-06)
 
 **Sample 01: REST Chat Quickstart**
 ```powershell
-# Start Foundry Local service
-foundry model run phi-4-mini
-
-# Run REST chat demo
+# The SDK downloads/loads its catalog model and starts the optional HTTP service.
 python samples/01/chat_quickstart.py
 ```
 
 **Sample 02: OpenAI SDK Integration**
 ```powershell
-# Ensure model is running
-foundry status
-
 # Run SDK demo
 python samples/02/sdk_quickstart.py
 ```
@@ -292,19 +290,16 @@ python samples/02/sdk_quickstart.py
 samples/03/list_and_bench.cmd
 
 # Or run individual components
-foundry model list --available
-foundry model download qwen2.5-0.5b
-foundry model benchmark phi-4-mini
+foundry model ls
+foundry run qwen2.5-0.5b
+python Workshop/samples/session03/benchmark_oss_models.py
 ```
 
 **Sample 04: Chainlit RAG Application**
 ```powershell
-# Install Chainlit dependencies
-pip install chainlit langchain chromadb
-
 # Start RAG chat application
 chainlit run samples/04/app.py -w
-# Opens browser at http://localhost:8000
+# Opens browser at http://localhost:<port>
 ```
 
 **Sample 05: Multi-Agent Orchestration**
@@ -318,10 +313,9 @@ python samples/05/examples/specialists_demo.py
 
 **Sample 06: Models-as-Tools Router**
 ```powershell
-# Configure environment
-set BASE_URL=http://localhost:8000
-set GENERAL_MODEL=phi-4-mini
-set CODE_MODEL=qwen2.5-7b
+# Optional catalog alias overrides
+set GENERAL_MODEL=qwen3-0.6b
+set CODE_MODEL=qwen2.5-0.5b
 
 # Run intelligent router
 python samples/06/router.py "Analyze this Python code for performance issues"
@@ -410,27 +404,19 @@ python examples/langchain_demo.py
 **Foundry Local Connection Errors**
 ```powershell
 # Check service status
-foundry status
+foundry model ls
 
 # Restart if needed
 foundry restart
 
 # Verify endpoint accessibility
-curl http://localhost:5273/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
 **Model Loading Issues**
 ```powershell
-# Check available models
-foundry model list --cached
-
-# Download missing models
-foundry model download phi-4-mini
-foundry model download qwen2.5-0.5b
-
-# Force reload if needed
-foundry model unload --all
-foundry model run phi-4-mini
+# Inspect catalog aliases with `foundry model ls`; Python SDK samples download
+# and load their selected models through their catalog model handles.
 ```
 
 **Dependency Issues**

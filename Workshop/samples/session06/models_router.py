@@ -8,7 +8,7 @@ Environment Variables:
   FOUNDRY_LOCAL_ENDPOINT=<url>       # Override endpoint
 
 SDK Reference:
-  https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
+  https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 """
 from __future__ import annotations
 import os
@@ -22,8 +22,9 @@ ENDPOINT = os.getenv("FOUNDRY_LOCAL_ENDPOINT")
 print("[INFO] Initializing intent-based model router")
 
 CATALOG = {
+    "qwen3-0.6b": {"capabilities": ["general", "summarize"], "priority": 1},
     "phi-4-mini": {"capabilities": ["general", "summarize"], "priority": 2},
-    "deepseek-coder-1.3b": {"capabilities": ["code", "refactor"], "priority": 1},
+    "qwen2.5-coder-0.5b": {"capabilities": ["code", "refactor"], "priority": 1},
     "qwen2.5-0.5b": {"capabilities": ["classification", "fast"], "priority": 3},
 }
 
@@ -84,10 +85,16 @@ def route(prompt: str) -> Dict[str, Any]:
     print(f"[INFO] Routing: '{prompt[:50]}...' -> intent='{intent}', model='{alias}'")
     
     try:
+        response_limit = 200
+        if "qwen3" in alias.casefold():
+            # Ask Qwen3 for a direct answer and leave room for visible text.
+            response_limit = max(response_limit, 512)
+
         text, usage = chat_once(
             alias,
             messages=[{"role": "user", "content": prompt}],
-            max_tokens=200,
+            disable_qwen3_thinking=True,
+            max_tokens=response_limit,
             temperature=0.5
         )
         return {
@@ -109,6 +116,7 @@ if __name__ == "__main__":
     print(f"\n[INFO] Testing router with {len(tests)} prompts\n")
     
     results = []
+    failures = []
     for i, t in enumerate(tests, 1):
         try:
             result = route(t)
@@ -121,7 +129,11 @@ if __name__ == "__main__":
             print(f"Tokens: {result['tokens']}\n")
         except Exception as e:
             print(f"\n[ERROR] Test {i} failed: {e}\n")
+            failures.append(e)
     
-    if not results:
-        print("[ERROR] All routing tests failed")
+    if failures:
+        print(f"[ERROR] {len(failures)} of {len(tests)} routing tests failed")
+        sys.exit(1)
+    if len(results) != len(tests):
+        print("[ERROR] Not all routing tests produced a result")
         sys.exit(1)

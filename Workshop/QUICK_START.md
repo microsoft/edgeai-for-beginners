@@ -9,13 +9,13 @@ https://github.com/microsoft/Foundry-Local
 
 ```bash
 # Start Foundry Local service
-foundry service start
+foundry server start
 
-# Load a model (phi-4-mini recommended for workshop)
-foundry model run phi-4-mini
+# Load a small CPU-capable model
+foundry run qwen3-0.6b
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
 ### 2. Install Python Dependencies
@@ -47,7 +47,7 @@ python -m session01.chat_bootstrap "What are the benefits of local AI?"
 
 **Environment Variables:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 ```
 
@@ -60,7 +60,7 @@ python -m session02.rag_pipeline
 
 **Environment Variables:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set RAG_QUESTION="Why use RAG with local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 ```
@@ -83,7 +83,7 @@ python -m session03.benchmark_oss_models
 
 **Environment Variables:**
 ```bash
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=5
 set BENCH_PROMPT="Explain RAG briefly"
 set BENCH_STREAM=1
@@ -100,7 +100,7 @@ python -m session04.model_compare
 
 **Environment Variables:**
 ```bash
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 set COMPARE_PROMPT="List 5 benefits of local AI inference"
 ```
@@ -114,8 +114,8 @@ python -m session05.agents_orchestrator
 
 **Environment Variables:**
 ```bash
-set AGENT_MODEL_PRIMARY=phi-4-mini
-set AGENT_MODEL_EDITOR=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
+set AGENT_MODEL_EDITOR=qwen3-0.6b
 set AGENT_QUESTION="Explain why edge AI matters for compliance"
 ```
 
@@ -143,7 +143,7 @@ python -m session06.models_pipeline
 ```bash
 cd Workshop/scripts
 python export_benchmark_markdown.py \
-    --models "phi-4-mini,qwen2.5-0.5b" \
+    --models "qwen3-0.6b,qwen2.5-0.5b" \
     --prompt "Explain RAG briefly" \
     --rounds 3 \
     --output benchmark_report.md
@@ -176,13 +176,13 @@ python -m tests.smoke
 
 ```bash
 # Check status
-foundry service status
+foundry server status
 
 # Start if not running
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
 ### Module Import Errors
@@ -200,10 +200,10 @@ pip install -r requirements.txt
 
 ```bash
 # Check endpoint
-foundry service status
+foundry server status
 
 # Set explicit endpoint if needed
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ```
 
 ### Model Not Found
@@ -213,7 +213,7 @@ set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
 foundry model list
 
 # Download and run a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
 ## Environment Variable Reference
@@ -222,7 +222,8 @@ foundry model run phi-4-mini
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `FOUNDRY_LOCAL_ALIAS` | Varies | Model alias to use |
-| `FOUNDRY_LOCAL_ENDPOINT` | Auto | Override service endpoint |
+| `FOUNDRY_LOCAL_ENDPOINT` | (empty) | Connect to an existing OpenAI-compatible service |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | Optional local SDK service bind URL |
 | `SHOW_USAGE` | `0` | Show token usage stats |
 | `RETRY_ON_FAIL` | `1` | Enable retry logic |
 | `RETRY_BACKOFF` | `1.0` | Initial retry delay (seconds) |
@@ -236,32 +237,33 @@ foundry model run phi-4-mini
 | `BENCH_ROUNDS` | `3` | Benchmark iterations |
 | `BENCH_PROMPT` | See sample | Benchmark prompt |
 | `BENCH_STREAM` | `0` | Measure first-token latency |
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | Primary agent model |
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | Primary agent model |
 | `AGENT_MODEL_EDITOR` | Primary | Editor agent model |
-| `SLM_ALIAS` | `phi-4-mini` | Small language model |
+| `SLM_ALIAS` | `qwen3-0.6b` | Small language model |
 | `LLM_ALIAS` | `qwen2.5-7b` | Large language model |
 | `COMPARE_PROMPT` | See sample | Comparison prompt |
 
 ## Recommended Models
 
 ### Development & Testing
+- **qwen3-0.6b** - Small CPU-capable starting point
 - **phi-4-mini** - Balanced quality and speed
 - **qwen2.5-0.5b** - Very fast for classification
-- **gemma-2-2b** - Good quality, moderate speed
+- **qwen3-1.7b** - Larger Qwen 3 option
 
 ### Production Scenarios
 - **phi-4-mini** - General purpose
-- **deepseek-coder-1.3b** - Code generation
+- **qwen2.5-coder-0.5b** - Code generation
 - **qwen2.5-7b** - High quality responses
 
 ## SDK Documentation
 
 - **Foundry Local**: https://github.com/microsoft/Foundry-Local
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
+- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
 ## Getting Help
 
-1. Check service status: `foundry service status`
+1. Check service status: `foundry server status`
 2. View logs: Check Foundry Local service logs
 3. Check SDK docs: https://github.com/microsoft/Foundry-Local
 4. Review sample code: All samples have detailed docstrings
@@ -276,4 +278,4 @@ foundry model run phi-4-mini
 
 **Last Updated**: 2025-01-08  
 **Workshop Version**: Latest  
-**SDK**: Foundry Local Python SDK
+**SDK**: Foundry Local Python SDK 2.5.0

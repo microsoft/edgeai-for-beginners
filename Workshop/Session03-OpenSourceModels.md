@@ -27,7 +27,7 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 macOS / Linux:
@@ -35,12 +35,12 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 When benchmarking from macOS against a Windows host service, set:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
 ## Demo Flow (30 min)
@@ -52,8 +52,8 @@ export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
 foundry model list
 
 # Download a set of comparison targets
-foundry model download mistral-7b
-foundry model download gemma-2-2b
+foundry model download mistral-7b-v0.2
+foundry model download qwen3-1.7b
 foundry model download qwen2.5-0.5b
 
 # Verify cache
@@ -63,11 +63,11 @@ foundry cache list
 ### 2. Run & Quick Probe (5 min)
 
 ```powershell
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-0.5b --prompt "List three benefits of local inference."
+foundry run qwen2.5-0.5b
+foundry complete qwen2.5-0.5b "List three benefits of local inference."
 
-foundry model run mistral-7b
-foundry model run mistral-7b --prompt "Explain retrieval augmented generation in one paragraph."
+foundry run mistral-7b-v0.2
+foundry complete mistral-7b-v0.2 "Explain retrieval augmented generation in one paragraph."
 ```
 
 ### 3. Benchmark Script (8 min)
@@ -86,14 +86,14 @@ from openai import OpenAI
 
 MODELS = [
     "qwen2.5-0.5b",
-    "gemma-2-2b",
-    "mistral-7b",
+    "qwen3-1.7b",
+    "mistral-7b-v0.2",
 ]
 
 PROMPT = "Explain the principle of retrieval augmented generation in 2 sentences."
 ROUNDS = 3
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def run_round(model: str):
     start = time.time()
@@ -162,8 +162,8 @@ Enhance the existing sample by:
 
 ```powershell
 foundry cache list
-foundry model run qwen2.5-0.5b
-curl http://localhost:5273/v1/models
+foundry run qwen2.5-0.5b
+curl http://localhost:<port>/v1/models
 ```
 
 All target models should appear and respond to a probe chat request.
@@ -220,7 +220,7 @@ https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
 | Issue | Cause | Fix |
 |-------|-------|-----|
-| OOM on mistral-7b | Insufficient RAM/GPU | Stop other models; try smaller variant |
+| OOM on mistral-7b-v0.2 | Insufficient RAM/GPU | Stop other models; try smaller variant |
 | Slow first response | Cold load | Keep warm with a periodic lightweight prompt |
 | Download stalls | Network instability | Retry; prefetch during off-peak |
 

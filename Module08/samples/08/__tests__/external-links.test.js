@@ -21,7 +21,10 @@ function createHandler(openExternal = () => Promise.resolve()) {
       switch (name) {
         case 'electron':
           return {
-            app: { whenReady: () => ({ then() {} }), on() {} },
+            app: {
+              whenReady: () => ({ then: () => ({ catch() {} }) }),
+              on() {}
+            },
             BrowserWindow: class {
               constructor() {
                 this.webContents = {
@@ -46,8 +49,6 @@ function createHandler(openExternal = () => Promise.resolve()) {
           return () => ({ width: 1200, height: 800, manage() {} });
         case 'electron-store':
           return class {};
-        case 'foundry-local-sdk':
-          return { FoundryLocalManager: class {} };
         case 'openai':
           return class {};
         case 'uuid':

@@ -3,6 +3,7 @@
 # Licensed under the MIT License.
 
 import json
+import sys
 from typing import Dict, Any
 from .specialists import RetrievalAgent, ReasoningAgent, ExecutionAgent
 
@@ -94,7 +95,7 @@ def main():
     print("=" * 50)
     
     # Ensure Foundry Local is running with a model
-    print("📋 **Prerequisites:** Ensure 'foundry model run phi-4-mini' is running\n")
+    print("📋 **Prerequisites:** Ensure 'foundry run qwen3-0.6b' is running\n")
     
     # Create coordinator
     coord = Coordinator()
@@ -134,8 +135,9 @@ def main():
         print(f"❌ **Error:** {e}")
         print("\nPlease ensure:")
         print("1. Foundry Local service is running")
-        print("2. A model is loaded (e.g., 'foundry model run phi-4-mini')")
+        print("2. A model is loaded (e.g., 'foundry run qwen3-0.6b')")
         print("3. The required dependencies are installed")
+        sys.exit(1)
 
 
 if __name__ == "__main__":

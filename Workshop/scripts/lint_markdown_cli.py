@@ -7,17 +7,23 @@ Purpose:
   disallowed command appears inside a fenced code block.
 
 Checked Scope:
-  - All .md files under the repo (default root is two levels up from this script)
+  - All English-source .md files under the repo root
   - Only lines within fenced code blocks (``` ... ```). This allows explanatory
     prose mentioning removed commands for historical context.
 
 Deprecated Patterns & Replacements:
-  foundry model chat <model>            => foundry model run <model> --prompt "..."
+  foundry model chat <model>            => foundry complete <model> "..."
+  foundry model run <model>             => foundry run <model>
+  foundry model remove <alias>          => foundry cache remove <alias>
+  foundry run <model> --prompt "..."    => foundry complete <model> "..."
   foundry model list --running          => foundry model list
   foundry model list --cached           => foundry cache list
+  foundry model list --available        => foundry model list
   foundry model stats                   => (benchmark script + system tools)
   foundry model benchmark               => (benchmark script samples/session03/benchmark_oss_models.py)
-  foundry model list --available        => foundry model list
+  foundry service ...                   => foundry server ...
+
+Current CLI commands `foundry model info`, `download`, and `unload` are allowed.
 
 Exit Codes:
   0 = success (no deprecated patterns in code fences)
@@ -32,7 +38,7 @@ Add to a pre-commit hook (optional):
   chmod +x .git/hooks/pre-commit
 
 SDK Reference:
-  https://github.com/microsoft/Foundry-Local (official CLI and SDK documentation)
+  https://learn.microsoft.com/en-us/azure/foundry-local/reference/reference-cli
 
 Author: Automated assistant
 """
@@ -44,7 +50,12 @@ from pathlib import Path
 from typing import List, Pattern
 
 DEPRECATED: List[tuple[str, str]] = [
-    (r"\bfoundry\s+model\s+chat\b", "Use 'foundry model run <alias> --prompt'"),
+    (r"\bfoundry\s+model\s+chat\b", "Use 'foundry complete <model> \"<prompt>\"'"),
+    (r"\bfoundry\s+model\s+run\b", "Use 'foundry run <alias>'"),
+    (r"\bfoundry\s+model\s+remove\b", "Use 'foundry cache remove <alias>'"),
+    (r"\bfoundry\s+model\s+(?:stop|catalog)\b", "Use current 'foundry server' / 'foundry model list' commands"),
+    (r"\bfoundry\s+run\b[^\n]*\s--prompt\b", "Use 'foundry complete <model> \"<prompt>\"'"),
+    (r"\bfoundry\s+service\s+(?:start|status|stop|restart|ps|set)\b", "Use 'foundry server'"),
     (r"\bfoundry\s+model\s+list\s+--running\b", "Use plain 'foundry model list'"),
     (r"\bfoundry\s+model\s+list\s+--cached\b", "Use 'foundry cache list'"),
     (r"\bfoundry\s+model\s+stats\b", "Use benchmark script + system tools"),
@@ -91,14 +102,14 @@ def main(argv: List[str]) -> int:
     verbose = '--verbose' in argv
     # Determine repo root: assume script is at Workshop/scripts/...
     script_path = Path(__file__).resolve()
-    repo_root = script_path.parents[1] if (len(script_path.parents) >= 2) else Path.cwd()
+    repo_root = script_path.parents[2] if (len(script_path.parents) >= 3) else Path.cwd()
     md_files = sorted(repo_root.rglob("*.md"))
     if verbose:
         print(f"Scanning {len(md_files)} markdown files from root: {repo_root}")
     all_violations: List[str] = []
     for md in md_files:
-        # Skip translation directories to avoid noise
-        if 'translations' in md.parts:
+        # Skip generated translations and repository metadata.
+        if {'.git', 'translations', 'translated_images'} & set(md.parts):
             continue
         all_violations.extend(scan_markdown(md))
 

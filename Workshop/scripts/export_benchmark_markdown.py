@@ -22,7 +22,7 @@ Environment Variables:
   FOUNDRY_LOCAL_ENDPOINT=<url>      # Override service endpoint
 
 SDK Reference:
-  https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
+  https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
 Dependencies: foundry-local-sdk, openai, (optional) numpy
 """
@@ -137,9 +137,9 @@ def format_markdown(summary: List[Dict[str, Any]]) -> str:
                 alias=row["alias"],
                 avg=row["latency_avg"],
                 p95=row["latency_p95"],
-                tps=(f"{row['tokens_per_sec_avg']:.1f}" if row.get("tokens_per_sec_avg") else "-")
+                tps=(f"{row['tokens_per_sec_avg']:.1f}" if row.get("tokens_per_sec_avg") else "-"),
                 rounds=row["rounds"],
-                ft=(f"{row['first_token_latency_avg']:.2f}" if row.get("first_token_latency_avg") else "-")
+                ft=(f"{row['first_token_latency_avg']:.2f}" if row.get("first_token_latency_avg") else "-"),
             )
         )
     hints = (

@@ -4,6 +4,11 @@
 
 This comprehensive collection demonstrates both **Foundry Local SDK** and **Shell Command** approaches for building production-ready AI applications. Each sample showcases different aspects of edge AI development, from basic REST integration to advanced multi-agent systems.
 
+Python examples use Foundry Local Python SDK 2.5.0. They initialize
+`FoundryLocalManager`, explicitly download/load a catalog model, start the
+optional HTTP service, and use `manager.urls[0]` for OpenAI-compatible requests.
+External clients can use the endpoint reported by `foundry server status`.
+
 ## Development Approach: SDK vs Shell Commands
 
 ### Use Foundry Local SDK When:

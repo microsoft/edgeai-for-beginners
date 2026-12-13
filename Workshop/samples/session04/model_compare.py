@@ -12,7 +12,7 @@ Environment Variables:
   FOUNDRY_LOCAL_ENDPOINT=<url>      # Override endpoint
 
 SDK Reference:
-  https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
+  https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 """
 from __future__ import annotations
 import os
@@ -22,7 +22,7 @@ import json
 from typing import Tuple, Optional
 from utils.workshop_utils import get_client, chat_once
 
-SLM = os.getenv("SLM_ALIAS", "phi-4-mini")
+SLM = os.getenv("SLM_ALIAS", "qwen3-0.6b")
 LLM = os.getenv("LLM_ALIAS", "qwen2.5-7b")
 PROMPT = os.getenv("COMPARE_PROMPT", "List 5 benefits of local AI inference.")
 ENDPOINT = os.getenv("FOUNDRY_LOCAL_ENDPOINT")
@@ -59,6 +59,7 @@ def run(alias: str) -> Tuple[float, str, Optional[int]]:
     return latency, text, tokens
 
 results = []
+failures = []
 for alias in (SLM, LLM):
     try:
         # Ensure cache is populated
@@ -72,13 +73,10 @@ for alias in (SLM, LLM):
         })
     except Exception as e:
         print(f"[ERROR] Failed to run {alias}: {e}")
-        results.append({
-            "alias": alias,
-            "error": str(e)
-        })
+        failures.append((alias, e))
 
-if not any('sample' in r for r in results):
-    print("[ERROR] All model comparisons failed")
+if failures:
+    print(f"[ERROR] Comparison failed for model(s): {', '.join(a for a, _ in failures)}")
     sys.exit(1)
 
 print("\n[COMPARISON RESULTS]")

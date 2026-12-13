@@ -1,4 +1,4 @@
-requests==2.33.0
-chainlit==2.9.4
-openai>=1.30.0
-foundry-local-sdk
+requests==2.34.2
+chainlit==2.12.0
+openai>=3.68.0
+foundry-local-sdk==2.5.0

@@ -8,9 +8,7 @@
 [![GitHub pull-requests](https://img.shields.io/github/issues-pr/microsoft/edgeai-for-beginners.svg)](https://GitHub.com/microsoft/edgeai-for-beginners/pulls)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 
-[![GitHub watchers](https://img.shields.io/github/watchers/microsoft/edgeai-for-beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/edgeai-for-beginners/watchers)
 [![GitHub forks](https://img.shields.io/github/forks/microsoft/edgeai-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/edgeai-for-beginners/fork)
-[![GitHub stars](https://img.shields.io/github/stars/microsoft/edgeai-for-beginners?style=social&label=Star)](https://GitHub.com/microsoft/edgeai-for-beginners/stargazers)
 
 
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
@@ -108,7 +106,7 @@ They unlock powerful NLP capabilities while meeting the constraints of:
 | [🔧 05](./Module05/) | [SLMOps Production](./Module05/README.md) | Production operations | SLMOps Introduction • Model Distillation • Fine-tuning • Production Deployment | Advanced | 5-6 hrs |
 | [🤖 06](./Module06/) | [AI Agents & Function Calling](./Module06/README.md) | Agent frameworks & MCP | Agent Introduction • Function Calling • Model Context Protocol | Advanced | 4-5 hrs |
 | [💻 07](./Module07/) | [Platform Implementation](./Module07/README.md) | Cross-platform samples | AI Toolkit • Foundry Local • Windows Development | Advanced | 3-4 hrs |
-| [🏭 08](./Module08/) | [Foundry Local Toolkit](./Module08/README.md) | Production-ready samples | Sample applications (see details below) | Expert | 8-10 hrs |
+| [🏭 08](./Module08/) | [Foundry Local Toolkit](./Module08/README.md) | Production-ready samples | Sample applications (see details below) | Expert | Varies; see section estimates |
 
 ### 🏭 **Module 08: Sample Applications**
 
@@ -183,17 +181,16 @@ Build an AI-powered podcast production pipeline from scratch! This immersive wor
 **Start Building**: [🎙️ The AI Podcast Studio Workshop →](./WorkshopForAgentic/README.md)
 
 ### 📊 **Learning Path Summary**
-- **Total Duration**: 36-45 hours
-- **Beginner Path**: Modules 01-02 (7-9 hours)  
-- **Intermediate Path**: Modules 03-04 (9-11 hours)
-- **Advanced Path**: Modules 05-07 (12-15 hours)
-- **Expert Path**: Module 08 (8-10 hours)
+- **Beginner Path**: Modules 01-02, covering Edge AI fundamentals and SLM model families
+- **Intermediate Path**: Modules 03-04, covering local and cloud deployment and model optimization
+- **Advanced Path**: Modules 05-07, covering SLMOps, AI agents, and platform implementation
+- **Expert Path**: Module 08, with ten Foundry Local samples
 
 ## What You'll Build
 
 ### 🎯 Core Competencies
 - **Edge AI Architecture**: Design local-first AI systems with cloud integration
-- **Model Optimization**: Quantize and compress models for edge deployment (85% speed boost, 75% size reduction)
+- **Model Optimisation**: Quantise and compress models for edge deployment, then measure quality and performance on the target device
 - **Multi-Platform Deployment**: Windows, mobile, embedded, and cloud-edge hybrid systems
 - **Production Operations**: Monitoring, scaling, and maintaining edge AI in production
 
@@ -210,7 +207,7 @@ Build an AI-powered podcast production pipeline from scratch! This immersive wor
 
 ## Quick Start
 
-**Recommended Learning Path** (20-30 hours total):
+**Recommended Learning Path** (time depends on the modules, samples, and exercises you choose):
 
 0. **📖 Introduction** ([Introduction.md](./introduction.md)): EdgeAI foundation + industry context + learning framework
 1. **📚 Foundation** (Modules 01-02): EdgeAI concepts + SLM model families
@@ -239,7 +236,7 @@ edgeai-for-beginners/
 ├── 🏭 Module08/        # Foundry Local Toolkit + 10 Comprehensive Samples
 │   ├── samples/01-06/  # Foundation: REST, SDK, RAG, Agents, Routing
 │   └── samples/07-10/  # Advanced: API Client, Windows App, Enterprise Agents, Tools
-├── 🌐 translations/    # Multi-language support (8+ languages)
+├── 🌐 translations/    # Multi-language support (50+ languages)
 └── 📋 STUDY_GUIDE.md   # Structured learning paths & time allocation
 ```
 
@@ -247,12 +244,12 @@ edgeai-for-beginners/
 
 ✅ **Progressive Learning**: Theory → Practice → Production deployment  
 ✅ **Real Case Studies**: Microsoft, Japan Airlines, enterprise implementations  
-✅ **Hands-on Samples**: 50+ examples, 10 comprehensive Foundry Local demos  
-✅ **Performance Focus**: 85% speed improvements, 75% size reductions  
+✅ **Hands-on Samples**: 10 Foundry Local samples, 6 Workshop Python sessions, and 8 notebooks
+✅ **Performance Focus**: Measure model quality, latency, and resource use on your target device
 ✅ **Multi-Platform**: Windows, mobile, embedded, cloud-edge hybrid  
 ✅ **Production Ready**: Monitoring, scaling, security, compliance frameworks
 
-📖 **[Study Guide Available](STUDY_GUIDE.md)**: Structured 20-hour learning path with time allocation guidance and self-assessment tools.
+📖 **[Study Guide Available](STUDY_GUIDE.md)**: Structured learning paths and self-assessment tools; choose activities to fit your available time.
 
 ---
 

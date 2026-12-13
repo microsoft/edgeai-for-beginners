@@ -13,7 +13,6 @@ from dataclasses import dataclass, field
 from enum import Enum
 import json
 
-from foundry_local import FoundryLocalManager
 import openai
 from pydantic import BaseModel, Field
 

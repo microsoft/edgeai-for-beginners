@@ -4,7 +4,7 @@
 > 
 > This document provides comprehensive information for developers, AI agents, and contributors working with this repository. It covers setup, development workflows, testing, and best practices.
 > 
-> **Last Updated**: October 30, 2025 | **Document Version**: 3.0
+> **Last Updated**: December 12, 2026 | **Document Version**: 3.1
 
 ## Table of Contents
 
@@ -29,7 +29,7 @@
 EdgeAI for Beginners is a comprehensive educational repository teaching Edge AI development with Small Language Models (SLMs). The course covers EdgeAI fundamentals, model deployment, optimization techniques, and production-ready implementations using Microsoft Foundry Local and various AI frameworks.
 
 **Key Technologies:**
-- Python 3.8+ (primary language for AI/ML samples)
+- Python 3.8+ for general samples; Python 3.11+ for Foundry Local SDK samples
 - .NET C# (AI/ML Samples)
 - JavaScript/Node.js with Electron (for desktop applications)
 - Microsoft Foundry Local SDK
@@ -70,7 +70,7 @@ edgeai-for-beginners/
 
 ### Required Tools
 
-- **Python 3.8+** - For AI/ML samples and notebooks
+- **Python 3.11+** - For Foundry Local SDK 2.5.0 samples; other examples may have their own requirements
 - **Node.js 16+** - For Electron sample application
 - **Git** - For version control
 - **Microsoft Foundry Local** - For running AI models locally
@@ -118,7 +118,7 @@ python -m venv .venv
 source .venv/bin/activate
 
 # Install Foundry Local SDK and dependencies
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install additional dependencies for Module08 samples
 cd Module08
@@ -156,17 +156,32 @@ Foundry Local is required to run the samples. Download and install from the offi
 
 **Quick Start:**
 ```bash
-# Run your first model (auto-downloads if needed)
-foundry model run phi-4-mini
+# Run a small model in the current Foundry Local catalog
+foundry run qwen3-0.6b
 
 # List available models
-foundry model ls
+foundry model list
 
 # Check service status
-foundry service status
+foundry server status
 ```
 
 **Note**: Foundry Local automatically selects the best model variant for your hardware (CUDA GPU, Qualcomm NPU, or CPU).
+
+### GA Status and API Guidance
+
+- Microsoft announced Foundry Local as generally available, but don't assume each SDK or tool has the same lifecycle. As of 2026-12-13, the latest Python package, `foundry-local-sdk` 2.5.0, is classified as Alpha on PyPI; the earlier 1.2.4 package is also classified as Alpha. Use the pinned 2.5.0 package for these samples, but describe its Python API as Alpha until official package metadata identifies a GA release.
+- The Foundry Local CLI is Preview in Microsoft Learn. The latest CLI release is `cli-preview-0.14.0`; describe CLI instructions as Preview, not GA.
+- The course's Azure cloud examples use the generally available Microsoft Foundry Models v1 OpenAI-compatible API. Set the base URL to `<resource-endpoint>/openai/v1/`; don't add a dated `api-version` parameter. The course doesn't currently use `azure-ai-projects`, so don't add it as an unused dependency.
+- The Python OpenAI client minimum in course environments is `3.68.0`. Keep that minimum aligned across requirements files and notebook install cells.
+
+Official status references:
+
+- [Foundry Local GA announcement](https://devblogs.microsoft.com/foundry/foundry-local-ga/)
+- [Foundry Local Python SDK on PyPI](https://pypi.org/project/foundry-local-sdk/)
+- [Foundry Local CLI reference](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+- [Microsoft Foundry Models v1 API lifecycle](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
+- [OpenAI Python SDK on PyPI](https://pypi.org/project/openai/)
 
 ## Development Workflow
 
@@ -406,59 +421,60 @@ brew install foundrylocal
 
 **Install Python SDK:**
 ```bash
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 ### Starting Foundry Local
 ```bash
-# Start service and run a model (auto-downloads if needed)
-foundry model run phi-3.5-mini
-
-# Or use model aliases for automatic hardware optimization
-foundry model run phi-4-mini
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-coder-0.5b
+# Start the runtime and run a small model from the current catalog
+foundry run qwen3-0.6b
 
 # Check service status
-foundry service status
+foundry server status
 
 # List available models
-foundry model ls
+foundry model list
 ```
 
 ### SDK Usage (Python)
 ```python
-from foundry_local import FoundryLocalManager
-import openai
-
-# Use model alias for automatic hardware optimization
-alias = "phi-4-mini"
-
-# Create manager (auto-starts service and loads model)
-manager = FoundryLocalManager(alias)
-
-# Configure OpenAI client for local Foundry service
-client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+from foundry_local_sdk import (
+    ChatSession,
+    Configuration,
+    FoundryLocalManager,
+    MessageItem,
+    Request,
+    TextItem,
 )
 
-# Use the model
-response = client.chat.completions.create(
-    model=manager.get_model_info(alias).id,
-    messages=[{"role": "user", "content": "Hello!"}]
-)
+FoundryLocalManager.initialize(Configuration(app_name="EdgeAIForBeginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise RuntimeError("The qwen3-0.6b alias is not available in this catalog.")
+model.download()
+model.load()
+
+with ChatSession(model) as session:
+    with Request().add_item(MessageItem.user("Hello!")) as request:
+        with session.process_request(request) as response:
+            for item in response:
+                if isinstance(item, TextItem):
+                    print(item.text)
+
+model.unload()
+manager.close()
 ```
 
 ### Verifying Foundry Local
 ```bash
 # Service status and endpoint
-foundry service status
+foundry server status
 
-# List loaded models (REST API)
-curl http://localhost:<port>/v1/models
+# List loaded models (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 
-# Note: Port is displayed when running 'foundry service status'
+# Note: Port is displayed when running 'foundry server status'
 ```
 
 ### Environment Variables for Samples
@@ -466,21 +482,24 @@ curl http://localhost:<port>/v1/models
 Most samples use these environment variables:
 ```bash
 # Foundry Local configuration
-# Note: The SDK (FoundryLocalManager) automatically detects endpoint
-set MODEL=phi-4-mini  # or phi-3.5-mini, qwen2.5-0.5b, qwen2.5-coder-0.5b
-set API_KEY=            # Not required for local usage
+# Model alias used by the local samples
+set MODEL=qwen3-0.6b
+# The in-process SDK does not require an API key. HTTP samples may use a
+# placeholder key when they explicitly start the optional local web service.
+set API_KEY=none
 
-# Manual endpoint (if not using SDK)
-# Port is shown via 'foundry service status'
-set BASE_URL=http://localhost:<port>
+# Optional HTTP endpoint (only for samples using the web service).
+# Replace PORT with the port reported by the running service.
+set BASE_URL=http://localhost:PORT
 
-# For Azure OpenAI fallback (optional)
-set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
-set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
+# Microsoft Foundry project clients use this endpoint with Microsoft Entra ID.
+set FOUNDRY_PROJECT_ENDPOINT=https://your-resource.services.ai.azure.com/api/projects/your-project
+
+# OpenAI-compatible Microsoft Foundry endpoints accept a key or bearer token.
+set AZURE_INFERENCE_CREDENTIAL=your-key-or-token
 ```
 
-**Note**: When using `FoundryLocalManager`, the SDK automatically handles service discovery and model loading. Model aliases (like `phi-3.5-mini`) ensure the best variant is selected for your hardware.
+**Note**: Foundry Local SDK 2.5.0 runs inference in-process by default. Samples that use OpenAI-compatible HTTP must explicitly start the optional web service and use its reported URL. Catalog aliases and available variants depend on hardware and can change over time. The Python package is Alpha-classified; the CLI is Preview.
 
 ## Build and Deployment
 
@@ -522,19 +541,19 @@ No build process - samples are run directly with Python interpreter.
 **Solution:**
 ```bash
 # Check if service is running
-foundry service status
+foundry server status
 
 # Start service with a model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Or explicitly start service
-foundry service start
+foundry server start
 
 # List loaded models
-foundry model ls
+foundry model list
 
-# Verify via REST API (port shown in 'foundry service status')
-curl http://localhost:<port>/v1/models
+# Verify via REST API (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 ```
 
 ### Common Issues (Moderate)
@@ -583,8 +602,8 @@ npm install
 ```bash
 # Check internet connectivity
 # Clear model cache and retry
-foundry model remove <model-alias>
-foundry model run <model-alias>
+foundry cache remove <model-alias>
+foundry run <model-alias>
 
 # Check available disk space (models can be 2-16GB)
 # Verify firewall settings allow downloads
@@ -612,7 +631,7 @@ foundry model run <model-alias>
 ### External Dependencies
 - [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - Local AI model runtime with OpenAI-compatible API
   - [Documentation](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-  - [Python SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/python)
+  - [Python SDK 2.5.0](https://github.com/microsoft/Foundry-Local/blob/releases/rel-2.5.0/sdk_v2/python/README.md)
   - [JavaScript SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/javascript)
 - [Llama.cpp](https://github.com/ggml-org/llama.cpp) - Optimization framework
 - [Microsoft Olive](https://microsoft.github.io/Olive/) - Model optimization toolkit

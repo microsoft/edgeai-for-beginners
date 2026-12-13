@@ -421,3 +421,17 @@ env/
 env.bak/
 venv/
 venv.bak/
+
+# Local environment, credentials, and model caches
+.env*
+!.env.example*
+**/.env*
+!**/.env.example*
+*.key
+*.pem
+*.p12
+credentials.json
+credentials/
+**/.cache/huggingface/
+**/.ollama/
+**/model_cache/

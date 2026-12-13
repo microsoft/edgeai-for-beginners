@@ -8,13 +8,13 @@ Usage:
         python -m session05.agents_orchestrator
 
 Environment Variables:
-  AGENT_MODEL_PRIMARY=phi-4-mini     # Primary agent model
-  AGENT_MODEL_EDITOR=phi-4-mini      # Editor agent model
+  AGENT_MODEL_PRIMARY=qwen3-0.6b     # Primary agent model
+  AGENT_MODEL_EDITOR=qwen3-0.6b      # Editor agent model
   AGENT_QUESTION="Your question"     # Test question
   FOUNDRY_LOCAL_ENDPOINT=<url>       # Override endpoint
 
 SDK Reference:
-  https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
+  https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 """
 from __future__ import annotations
 from dataclasses import dataclass, field
@@ -23,7 +23,7 @@ import os
 import sys
 from utils.workshop_utils import get_client, chat_once
 
-PRIMARY_ALIAS = os.getenv("AGENT_MODEL_PRIMARY", os.getenv("FOUNDRY_LOCAL_ALIAS", "phi-4-mini"))
+PRIMARY_ALIAS = os.getenv("AGENT_MODEL_PRIMARY", os.getenv("FOUNDRY_LOCAL_ALIAS", "qwen3-0.6b"))
 EDITOR_ALIAS = os.getenv("AGENT_MODEL_EDITOR", PRIMARY_ALIAS)
 ENDPOINT = os.getenv("FOUNDRY_LOCAL_ENDPOINT")
 

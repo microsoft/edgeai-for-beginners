@@ -37,7 +37,7 @@
     "postinstall": "electron-builder install-app-deps"
   },
   "dependencies": {
-    "foundry-local-sdk": "^1.0.0",
+    "foundry-local-sdk": "2.0.0",
     "openai": "^4.20.0",
     "electron-store": "^8.1.0",
     "electron-updater": "^6.1.4",
@@ -122,7 +122,7 @@
     ]
   },
   "engines": {
-    "node": ">=18.0.0",
+    "node": ">=20.0.0",
     "npm": ">=9.0.0"
   }
 }

@@ -2,6 +2,35 @@
 
 All notable changes to EdgeAI for Beginners are documented here. This project uses date-based entries and the Keep a Changelog style (Added, Changed, Fixed, Removed, Docs, Moved).
 
+## 2026-12-13
+
+### Changed
+- Migrated Azure cloud examples from the dated `2024-08-01-preview` endpoint to the generally available Microsoft Foundry Models v1 API at `/openai/v1/`.
+- Updated the Python OpenAI SDK minimum to 3.68.0 across course requirements and install examples.
+- Documented that Foundry Local is a GA product while its current Python SDK package remains Alpha on PyPI and its CLI remains Preview; the course keeps the latest Python package pin because no GA Python SDK release is verified.
+- Updated Workshop dependency pins to the newest releases that support the course's Python 3.11 minimum: datasets 5.2.0, NumPy 2.4.6, pandas 3.1.2, scikit-learn 1.9.1, and Rich 15.0.0. NumPy 2.5 and scikit-learn 1.10 require Python 3.12.
+- Updated the Module08 `requests` pin to 2.34.2.
+- Migrated the Workshop Session 2 RAGAS sample and notebook from the deprecated `ragas.metrics` instances and `evaluate()` call to `ragas.metrics.collections` with `llm_factory`.
+- Updated Module08 sample 10's LangChain and Semantic Kernel examples to LangChain 1.x `create_agent` and Semantic Kernel's `async_client` and keyword `kernel.invoke` arguments, and raised the matching requirement minimums.
+
+### Removed
+- Removed the deprecated `asyncio` PyPI backport from Module08 samples 09 and 10; `asyncio` ships with Python.
+- Removed the unused `langchain-community` dependency from Module08 sample 10.
+
+## 2026-12-12
+
+### Changed
+- Updated Foundry Local CLI examples to use current `foundry run`, `foundry server`, and model/cache commands.
+- Clarified that Foundry Local assigns a dynamic port and that samples should use the endpoint shown by `foundry server status`.
+- Removed unsupported aggregate course-duration and Phi Silica performance claims.
+- Updated Gemma and Qwen guidance to distinguish available model weights from license terms and to reference current model cards.
+
+### Fixed
+- Corrected Workshop validation-script import matching and a Python syntax error.
+- Updated the Workshop smoke runner to invoke samples as modules and use current Foundry Local status commands.
+- Corrected the Markdown CLI linter to allow supported `foundry model info`, `download`, and `unload` commands; restored their English examples and added regression tests.
+- Updated the Module08 chat sample's Chainlit dependency to a current patched release.
+
 ## 2025-10-30
 
 ### Added - Module06 AI Agents Comprehensive Enhancement

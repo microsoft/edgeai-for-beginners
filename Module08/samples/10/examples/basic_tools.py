@@ -9,12 +9,13 @@ powered by Microsoft Foundry Local.
 import asyncio
 import sys
 import os
+import atexit
 from typing import Dict, Any, List
 
 # Add parent directory for imports
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 import openai
 from rich.console import Console
 from rich.table import Table
@@ -22,12 +23,33 @@ from rich.panel import Panel
 
 # Initialize rich console
 console = Console()
+manager = None
+model_handles = {}
+clients = []
+web_service_started = False
+
+
+def get_manager():
+    global manager
+    if manager is None:
+        FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-10"))
+        manager = FoundryLocalManager.instance
+    return manager
+
+
+def cleanup_foundry():
+    if manager:
+        for client in clients:
+            client.close()
+
+
+atexit.register(cleanup_foundry)
 
 
 class SimpleFoundryTool:
     """A simple wrapper for creating Foundry Local tools."""
     
-    def __init__(self, name: str, description: str, model: str = "phi-4-mini"):
+    def __init__(self, name: str, description: str, model: str = "qwen3-0.6b"):
         """
         Initialize a Foundry tool.
         
@@ -44,16 +66,27 @@ class SimpleFoundryTool:
         
     async def initialize(self):
         """Initialize the Foundry Local connection."""
+        global web_service_started
         try:
-            self.manager = FoundryLocalManager()
-            model_info = await asyncio.to_thread(self.manager.init, self.model)
+            self.manager = get_manager()
+            model = model_handles.get(self.model)
+            if model is None:
+                model = self.manager.catalog.get_model(self.model)
+                await asyncio.to_thread(model.download)
+                await asyncio.to_thread(model.load)
+                model_handles[self.model] = model
+
+            if not web_service_started:
+                await asyncio.to_thread(self.manager.start_web_service)
+                web_service_started = True
             
             self.client = openai.OpenAI(
-                base_url=self.manager.endpoint,
-                api_key=self.manager.api_key
+                base_url=f"{self.manager.urls[0]}/v1",
+                api_key="none"
             )
+            clients.append(self.client)
             
-            console.print(f"✅ Tool '{self.name}' initialized with model: {model_info.id}")
+            console.print(f"✅ Tool '{self.name}' initialized with model: {model.id}")
             return True
             
         except Exception as e:
@@ -76,7 +109,7 @@ class SimpleFoundryTool:
                 await self.initialize()
             
             # Get model ID
-            model_id = await asyncio.to_thread(self.manager.get_model_info, self.model)
+            model_id = model_handles[self.model].id
             
             # Create request
             messages = [
@@ -87,7 +120,7 @@ class SimpleFoundryTool:
             # Call Foundry Local
             response = await asyncio.to_thread(
                 self.client.chat.completions.create,
-                model=model_id.id,
+                model=model_id,
                 messages=messages,
                 max_tokens=kwargs.get('max_tokens', 500),
                 temperature=kwargs.get('temperature', 0.7)
@@ -119,22 +152,22 @@ async def create_example_tools() -> List[SimpleFoundryTool]:
         SimpleFoundryTool(
             name="code_reviewer",
             description="a code review expert that analyzes code quality and suggests improvements",
-            model="phi-4-mini"
+            model="qwen3-0.6b"
         ),
         SimpleFoundryTool(
             name="content_summarizer", 
             description="a content summarization specialist that creates concise summaries",
-            model="qwen2.5-0.5b"
+            model="qwen3-0.6b"
         ),
         SimpleFoundryTool(
             name="technical_writer",
             description="a technical documentation expert that creates clear technical content",
-            model="phi-3.5-mini"
+            model="qwen3-0.6b"
         ),
         SimpleFoundryTool(
             name="problem_solver",
             description="a problem-solving assistant that breaks down complex problems",
-            model="phi-4-mini"
+            model="qwen3-0.6b"
         )
     ]
     
@@ -466,7 +499,7 @@ async def demonstrate_tool_error_handling():
     valid_tool = SimpleFoundryTool(
         name="recovery_tool",
         description="a tool that demonstrates recovery",
-        model="phi-4-mini"
+        model="qwen3-0.6b"
     )
     
     # Try to use tool and handle initialization

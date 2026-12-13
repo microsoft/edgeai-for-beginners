@@ -336,7 +336,7 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 - **Hardware**: CPU with AVX2; GPU (CUDA, Qualcomm NPU) optional
 
 **Software Requirements**:
-- **Python 3.8+** with pip
+- **Python 3.11+** with pip
 - **Jupyter Notebook** or **VS Code** with Jupyter extension
 - **Microsoft Foundry Local** installed and configured
 - **Git** (for cloning repository)
@@ -384,10 +384,10 @@ pip install -r requirements.txt
 
 ```bash
 # Load a model (auto-downloads if needed)
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
 #### 4. Launch Jupyter
@@ -405,21 +405,34 @@ code notebooks/
 Run this in a Python cell to verify setup:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 import openai
 
-# Initialize manager (auto-discovers service)
-manager = FoundryLocalManager("phi-4-mini")
+# Initialize SDK and the optional OpenAI-compatible web service.
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
+)
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
+
+# Resolve and load the catalog model.
+model = manager.catalog.get_model("phi-4-mini")
+if model is None:
+    raise ValueError("Model 'phi-4-mini' was not found in the catalog")
+model.download()
+model.load()
+manager.start_web_service()
 
 # Configure OpenAI client
 client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+    base_url=f"{manager.urls[0].rstrip('/')}/v1",
+    api_key="none"
 )
 
 # Test chat completion
 response = client.chat.completions.create(
-    model=manager.get_model_info("phi-4-mini").id,
+    model=model.id,
     messages=[{"role": "user", "content": "Hello!"}]
 )
 
@@ -471,9 +484,9 @@ print(response.choices[0].message.content)
 - ❌ Not saving your modified notebooks
 
 **Debugging Tips**:
-1. **Service Not Running**: Check `foundry service status`
+1. **Service Not Running**: Check `foundry server status`
 2. **Import Errors**: Verify virtual environment is activated
-3. **Model Not Found**: Run `foundry model ls` to list loaded models
+3. **Model Not Found**: Run `foundry model list` to list loaded models
 4. **Slow Performance**: Check RAM usage, close other applications
 5. **Unexpected Results**: Restart kernel and run all cells from top
 

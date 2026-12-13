@@ -104,15 +104,17 @@ foundry --version
 Explore CLI categories:
 ```cmd
 foundry model --help
-foundry service --help
+foundry server --help
 foundry cache --help
 ```
 
 Run a model and discover the dynamic endpoint:
 ```cmd
-foundry model run gpt-oss-20b
-foundry service status
+foundry run qwen3-0.6b
+foundry server status
 ```
+
+For the Windows Foundry Local v2.5.0 example, `qwen3-0.6b` is the CLI alias. Model and variant availability can depend on the target device; see the [Foundry Local guide](./foundrylocal.md) for catalog details.
 
 Quick REST check to list models (replace PORT from status):
 ```cmd
@@ -130,7 +132,7 @@ For developers specifically targeting the Windows platform, we've created a comp
 ### Windows AI Foundry Platform
 The Windows AI Foundry platform provides a comprehensive suite of tools and APIs specifically designed for Edge AI development on Windows devices. This includes specialized support for NPU-accelerated hardware, Windows ML integration, and platform-specific optimization techniques.
 
-**Comprehensive Guide**: [Windows EdgeAI Development Guide](../windowdeveloper.md)
+**Comprehensive Guide**: [Windows EdgeAI Development Guide](./windowdeveloper.md)
 
 This guide covers:
 - Windows AI Foundry platform overview and components

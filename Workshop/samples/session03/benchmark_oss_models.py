@@ -16,7 +16,7 @@ Environment Variables:
   FOUNDRY_LOCAL_ENDPOINT=<url>       # Override endpoint
 
 SDK Reference:
-  https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
+  https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
 Outputs JSON with latency_avg, latency_p95, tokens_per_sec_avg per model.
 """
@@ -34,7 +34,7 @@ except ImportError:  # pragma: no cover
 
 from utils.workshop_utils import get_client, chat_once
 
-MODELS = os.getenv("BENCH_MODELS", "phi-4-mini,qwen2.5-0.5b").split(",")
+MODELS = os.getenv("BENCH_MODELS", "qwen3-0.6b,qwen2.5-0.5b").split(",")
 ROUNDS = int(os.getenv("BENCH_ROUNDS", "3"))
 PROMPT = os.getenv("BENCH_PROMPT", "Explain retrieval augmented generation briefly.")
 MEASURE_STREAM = os.getenv("BENCH_STREAM", "0") == "1"
@@ -96,6 +96,7 @@ print(f"[INFO] Prompt: {PROMPT[:50]}..." if len(PROMPT) > 50 else f"[INFO] Promp
 print(f"[INFO] Stream measurement: {'enabled' if MEASURE_STREAM else 'disabled'}\n")
 
 summary = []
+failures = []
 for alias in [a.strip() for a in MODELS if a.strip()]:
     try:
         print(f"[INFO] Benchmarking {alias}...")
@@ -129,10 +130,14 @@ for alias in [a.strip() for a in MODELS if a.strip()]:
         print(f"[INFO] Completed {alias}\n")
     except Exception as e:
         print(f"[ERROR] Benchmark failed for {alias}: {e}")
-        print(f"[INFO] Skipping {alias} and continuing...\n")
+        failures.append((alias, e))
 
 if not summary:
     print("[ERROR] All benchmarks failed")
+    sys.exit(1)
+if failures:
+    failed_aliases = ", ".join(alias for alias, _ in failures)
+    print(f"[ERROR] Benchmark failed for model(s): {failed_aliases}")
     sys.exit(1)
 
 print("\n[BENCHMARK RESULTS]")

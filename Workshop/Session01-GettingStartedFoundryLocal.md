@@ -4,6 +4,12 @@
 
 Learn to install, configure, and run your first AI models using Microsoft Foundry Local. This hands-on session provides a step-by-step introduction to local inference, from installation through building your first chat application using models like Phi-4, Qwen, and DeepSeek.
 
+**Release status:** Foundry Local is a GA product, but the current Python SDK
+package is classified as Alpha on PyPI and the CLI is Preview. This workshop
+uses the current SDK package for its samples; check the [package status](https://pypi.org/project/foundry-local-sdk/)
+and [CLI lifecycle](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+before using those interfaces in production.
+
 ## Learning Objectives
 
 By the end of this session, you will:
@@ -21,7 +27,7 @@ By the end of this session, you will:
 - **Windows**: Windows 11 (22H2 or later) OR **macOS**: macOS 11+ (limited support)
 - **RAM**: 8GB minimum, 16GB+ recommended
 - **Storage**: 10GB+ free space for models
-- **Python**: 3.10 or later installed
+- **Python**: 3.11 or later installed
 - **Admin Access**: Administrator privileges for installation
 
 ### Development Environment
@@ -47,7 +53,7 @@ Alternative: Download directly from [Microsoft Learn](https://learn.microsoft.co
 
 #### macOS Installation (Limited Support)
 
-> [!NOTE] 
+> [!NOTE]
 > macOS support is currently in preview. Check official documentation for the latest availability.
 
 If available, install using Homebrew:
@@ -95,7 +101,7 @@ py -m venv .venv
 
 # Upgrade pip and install dependencies
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 **macOS/Linux:**
@@ -108,7 +114,7 @@ source .venv/bin/activate
 
 # Upgrade pip and install dependencies
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 ### Step 4: Run Your First Model (7 minutes)
@@ -118,11 +124,11 @@ Now let's run our first AI model locally!
 #### Start with Phi-4 Mini (Recommended First Model)
 
 ```powershell
-# Download and start phi-4-mini (lightweight, fast)
-foundry model run phi-4-mini
+# Download and start qwen3-0.6b (small CPU model)
+foundry run qwen3-0.6b
 
 # Test the model with a simple prompt
-foundry model run phi-4-mini --prompt "Hello, introduce yourself in one sentence"
+foundry complete qwen3-0.6b "Hello, introduce yourself in one sentence"
 ```
 
 > [!TIP]
@@ -135,7 +141,7 @@ foundry model run phi-4-mini --prompt "Hello, introduce yourself in one sentence
 foundry model list
 
 # Check service status
-foundry service status
+foundry server status
 
 # See what models are cached locally
 foundry cache list
@@ -147,10 +153,10 @@ Once phi-4-mini is working, experiment with other models:
 
 ```powershell
 # Larger model with better capabilities
-foundry model run gpt-oss-20b --prompt "Explain edge AI in simple terms"
+foundry complete gpt-oss-20b "Explain edge AI in simple terms"
 
 # Fast, efficient model
-foundry model run qwen2.5-0.5b --prompt "What are the benefits of local AI inference?"
+foundry complete qwen2.5-0.5b "What are the benefits of local AI inference?"
 ```
 
 ### Step 5: Build Your First Chat Application (10 minutes)
@@ -165,51 +171,60 @@ Create a new file called `my_first_chat.py` (or use the provided sample):
 #!/usr/bin/env python3
 """
 My First Foundry Local Chat Application
-Using FoundryLocalManager for automatic service management
+Using the Foundry Local SDK 2.5.0 Python API
 """
 
 import os
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
 def main():
     # Get model alias from environment or use default
-    alias = os.getenv("FOUNDRY_LOCAL_ALIAS", "phi-4-mini")
-    
+    alias = os.getenv("FOUNDRY_LOCAL_ALIAS", "qwen3-0.6b")
+
     try:
-        # Initialize Foundry Local Manager (auto-starts service, downloads model)
-        manager = FoundryLocalManager(alias)
-        
-        # Create OpenAI client pointing to local endpoint
-        client = OpenAI(
-            base_url=manager.endpoint,
-            api_key=manager.api_key or "not-needed"
+        # Configure and initialize the SDK singleton with its optional web service.
+        config = Configuration(
+            app_name="edgeai-for-beginners-workshop",
+            web=Configuration.WebService(urls="http://127.0.0.1:0"),
         )
-        
-        # Get the actual model ID for this alias
-        model_id = manager.get_model_info(alias).id
-        
+        FoundryLocalManager.initialize(config)
+        manager = FoundryLocalManager.instance
+
+        # Resolve, download, and load the requested catalog model.
+        model = manager.catalog.get_model(alias)
+        if model is None:
+            raise ValueError(f"Model {alias!r} was not found in the catalog")
+        model.download()
+        model.load()
+        model_id = model.id
+
+        # Start the optional service before reading its bound endpoint.
+        manager.start_web_service()
+        endpoint = f"{manager.urls[0].rstrip('/')}/v1"
+        client = OpenAI(base_url=endpoint, api_key="none")
+
         print("🤖 Welcome to your first local AI chat!")
-        print(f"� Using model: {alias} -> {model_id}")
-        print(f"🌐 Endpoint: {manager.endpoint}")
+        print(f"🤖 Using model: {alias} -> {model_id}")
+        print(f"🌐 Endpoint: {endpoint}")
         print("�💡 Type 'quit' to exit\n")
-        
+
     except Exception as e:
         print(f"❌ Failed to initialize Foundry Local: {e}")
         print("💡 Make sure Foundry Local is installed: foundry --version")
         return
-    
+
     while True:
         # Get user input
         user_message = input("You: ").strip()
-        
+
         if user_message.lower() in ['quit', 'exit', 'bye']:
             print("👋 Goodbye!")
             break
-            
+
         if not user_message:
             continue
-            
+
         try:
             # Send message to local AI model
             response = client.chat.completions.create(
@@ -221,14 +236,14 @@ def main():
                 max_tokens=200,
                 temperature=0.7
             )
-            
+
             # Display the response
             ai_response = response.choices[0].message.content
             print(f"🤖 AI: {ai_response}\n")
-            
+
         except Exception as e:
             print(f"❌ Error: {e}")
-            print("💡 Check service status: foundry service status\n")
+            print("💡 Check service status: foundry server status\n")
 
 if __name__ == "__main__":
     main()
@@ -243,7 +258,7 @@ if __name__ == "__main__":
 #### Test Your Chat Application
 
 ```powershell
-# No need to manually start models - FoundryLocalManager handles this!
+# The SDK initializes Foundry Local and loads the catalog model.
 # Just run your chat application
 python my_first_chat.py
 ```
@@ -270,7 +285,7 @@ Try these example conversations:
 Congratulations! You've successfully:
 
 1. ✅ **Installed Foundry Local** and verified it's working
-2. ✅ **Started your first AI model** (phi-4-mini) locally
+2. ✅ **Started your first AI model** (qwen3-0.6b) locally
 3. ✅ **Tested different models** via command line
 4. ✅ **Built a chat application** that connects to your local AI
 5. ✅ **Experienced local AI inference** without cloud dependencies
@@ -286,16 +301,16 @@ Congratulations! You've successfully:
 
 ### Model Management
 
-- `foundry model run` downloads and starts models
-- **FoundryLocalManager SDK** automatically handles service startup and model loading
+- `foundry run` downloads and starts models
+- **Foundry Local SDK 2.5.0** initializes the manager, optional web service, and catalog model
 - Models are cached locally for future use
 - Multiple models can be downloaded but typically one runs at a time
 - The service automatically manages model lifecycle
 
 ### SDK vs CLI Approaches
 
-- **CLI Approach**: Manual model management with `foundry model run <model>`
-- **SDK Approach**: Automatic service + model management with `FoundryLocalManager(alias)`
+- **CLI Approach**: Manual model management with `foundry run <model>`
+- **SDK Approach**: Initialize `FoundryLocalManager` with `Configuration`, then download/load a catalog model
 - **Recommendation**: Use SDK for applications, CLI for testing and exploration
 
 ## Common Commands Reference
@@ -309,22 +324,23 @@ foundry --help                 # View all commands
 
 # Model Management
 foundry model list             # List available models
-foundry model run <model>      # Download and start a model
-foundry model run <model> --prompt "text"  # One-shot prompt
+foundry run <model>      # Download and start a model
+foundry complete <model> "text"  # One-shot prompt
 foundry cache list             # Show downloaded models
 
 # Service Management
-foundry service status         # Check if service is running
-foundry service start          # Start the service manually
-foundry service stop           # Stop the service
+foundry server status         # Check if service is running
+foundry server start          # Start the service manually
+foundry server stop           # Stop the service
 ```
 
 ### Model Recommendations
 
-- **phi-4-mini**: Best starter model - fast, lightweight, good quality
+- **qwen3-0.6b**: Small CPU-capable starter model
+- **phi-4-mini**: Larger general-purpose model
 - **qwen2.5-0.5b**: Fastest inference, minimal memory usage
 - **gpt-oss-20b**: Higher quality responses, needs more resources
-- **deepseek-coder-1.3b**: Optimized for programming and code tasks
+- **qwen2.5-coder-0.5b**: Optimized for programming and code tasks
 
 ## Troubleshooting
 
@@ -344,10 +360,10 @@ $env:PATH += ";C:\Program Files\Microsoft\FoundryLocal"
 
 ```powershell
 # Check available system memory
-foundry service status
+foundry server status
 
 # Try a smaller model first
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Check disk space for model downloads
 # Models are stored in: %USERPROFILE%\.foundry\models (Windows)
@@ -359,13 +375,12 @@ foundry model run phi-4-mini
 
 ```powershell
 # Check if service is running
-foundry service status
+foundry server status
 
 # Start service if needed
-foundry service start
+foundry server start
 
-# Verify the port (default is 5273)
-# Check for port conflicts with: netstat -an | findstr 5273
+# Use the URL and port shown by `foundry server status`.
 ```
 
 ## Next Steps
@@ -390,14 +405,16 @@ For more advanced usage, you can set these environment variables:
 
 | Variable | Purpose | Example |
 |----------|---------|---------|
-| `FOUNDRY_LOCAL_ALIAS` | Default model to use | `phi-4-mini` |
-| `FOUNDRY_LOCAL_ENDPOINT` | Override endpoint URL | `http://localhost:5273/v1` |
+| `FOUNDRY_LOCAL_ALIAS` | Default model to use | `qwen3-0.6b` |
+| `FOUNDRY_LOCAL_ENDPOINT` | Override endpoint URL | `http://localhost:<port>/v1` |
 
 Create a `.env` file in your project directory:
 ```
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-FOUNDRY_LOCAL_ENDPOINT=auto
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 ```
+
+Replace `<port>` with the port shown by `foundry server status`.
 
 ## Additional Resources
 
@@ -410,7 +427,7 @@ FOUNDRY_LOCAL_ENDPOINT=auto
 ### Sample Code
 
 - **Session01 Python Sample**: `Workshop/samples/session01/chat_bootstrap.py` - Complete chat app with streaming
-- **Session01 Notebook**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - Interactive tutorial  
+- **Session01 Notebook**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - Interactive tutorial
 - [Module08 Sample 01](../Module08/samples/01/README.md) - REST Chat Quickstart
 - [Module08 Sample 02](../Module08/samples/02/README.md) - OpenAI SDK Integration
 - [Module08 Sample 03](../Module08/samples/03/README.md) - Model Discovery & Benchmarking
@@ -422,9 +439,9 @@ FOUNDRY_LOCAL_ENDPOINT=auto
 
 ---
 
-**Session Duration**: 30 minutes hands-on + 15 minutes Q&A  
-**Difficulty Level**: Beginner  
-**Prerequisites**: Windows 11/macOS 11+, Python 3.10+, Admin access
+**Session Duration**: 30 minutes hands-on + 15 minutes Q&A
+**Difficulty Level**: Beginner
+**Prerequisites**: Windows 11/macOS 11+, Python 3.11+, Admin access
 
 ## Workshop Example Scenario
 

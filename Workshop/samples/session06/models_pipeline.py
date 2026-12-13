@@ -15,7 +15,7 @@ Environment Variables:
   PIPELINE_TASK="Your task"          # Task to process
 
 SDK Reference:
-  https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
+  https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 """
 from __future__ import annotations
 import sys

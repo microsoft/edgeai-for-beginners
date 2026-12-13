@@ -12,7 +12,7 @@ Environment Variables:
   FOUNDRY_LOCAL_ENDPOINT=<url>       # Override service endpoint
 
 SDK Reference:
-  https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
+  https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
 Requirements:
   - Foundry Local service must be running
