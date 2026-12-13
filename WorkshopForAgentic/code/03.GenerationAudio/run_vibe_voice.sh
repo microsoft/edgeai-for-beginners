@@ -19,7 +19,7 @@ uv pip install -e .
 echo "Step 3: Generating audio from podcast text..."
 python demo/inference_from_file.py \
     --model_path vibevoice/VibeVoice-7B \
-    --txt_path ../03.Application/podcast.txt \
+    --txt_path ../../02.Workflow-MultiAgent/03.Application/podcast.txt \
     --speaker_names Xinran Anchen
 
 echo "Audio generation complete!"

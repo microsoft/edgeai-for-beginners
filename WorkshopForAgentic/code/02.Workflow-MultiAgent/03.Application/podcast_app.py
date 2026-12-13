@@ -5,14 +5,7 @@ Creates podcast scripts based on user topics using a workflow with search and sc
 
 import asyncio
 import sys
-import time
-from agent_framework import (
-    WorkflowOutputEvent,
-    RequestInfoEvent,
-    AgentRunUpdateEvent,
-    WorkflowStatusEvent,
-    WorkflowRunState,
-)
+from agent_framework import AgentResponseUpdate
 from workflow import workflow, ScriptApprovalRequest
 
 
@@ -54,29 +47,19 @@ async def main():
     print(f"\nStarting workflow for topic: {topic}")
     print("-" * 60)
     
-    # Track current agent and final script
+    # Track current agent and pending review responses
     current_agent = None
-    final_script = None
-    pending_requests = {}
     loading_shown = False
-    
-    # Start workflow
-    workflow_complete = False
-    pending_responses = None
-    
-    while not workflow_complete:
-        # Run or continue workflow
-        if pending_responses:
-            stream = workflow.send_responses_streaming(pending_responses)
-        else:
-            stream = workflow.run_stream(topic)
-        
-        pending_responses = None
+    stream = workflow.run(topic, stream=True)
+
+    while True:
+        pending_requests = {}
+        final_output = None
         
         # Process events
         async for event in stream:
             # Agent response updates
-            if isinstance(event, AgentRunUpdateEvent):
+            if event.type == "output" and isinstance(event.data, AgentResponseUpdate):
                 # Get agent name from executor_id
                 agent_name = event.executor_id
                 
@@ -105,7 +88,7 @@ async def main():
                     print(f"{Colors.GREEN}{event.data.text}{Colors.RESET}", end="", flush=True)
             
             # Human approval request
-            elif isinstance(event, RequestInfoEvent):
+            elif event.type == "request_info":
                 if isinstance(event.data, ScriptApprovalRequest):
                     # Clear loading if shown
                     if loading_shown:
@@ -120,21 +103,10 @@ async def main():
                     print("-" * 60)
                     print(f"{Colors.YELLOW}{event.data.prompt}{Colors.RESET}")
                     
-                    # Get user input
-                    user_response = input(f"{Colors.CYAN}Your response: {Colors.RESET}").strip()
-                    pending_responses = {event.request_id: user_response}
-                    
-                    # If approved, save the script for later
-                    if user_response in ["Yes", "yes"]:
-                        final_script = event.data.generated_script
-                    
-                    print(f"\n{Colors.YELLOW}Continuing workflow...{Colors.RESET}")
-                    # Show loading for next step
-                    show_loading("Processing")
-                    loading_shown = True
+                    pending_requests[event.request_id] = event.data
             
             # Workflow output (final)
-            elif isinstance(event, WorkflowOutputEvent):
+            elif event.type == "output":
                 # Clear loading if shown
                 if loading_shown:
                     clear_loading()
@@ -145,21 +117,23 @@ async def main():
                 print(f"{Colors.BOLD}{Colors.GREEN}WORKFLOW COMPLETE{Colors.RESET}")
                 print("=" * 60)
                 
-                # Save to file
-                if final_script:
-                    output_file = "podcast.txt"
-                    with open(output_file, "w", encoding="utf-8") as f:
-                        f.write(final_script)
-                    print(f"\n{Colors.GREEN}✓ Script saved to {output_file}{Colors.RESET}")
-                    print(f"\n{Colors.GREEN}{event.data}{Colors.RESET}")
-                
-                workflow_complete = True
-            
-            # Workflow status changes
-            elif isinstance(event, WorkflowStatusEvent):
-                if event.state == WorkflowRunState.IDLE:
-                    if not any(isinstance(e, WorkflowOutputEvent) for e in [event]):
-                        workflow_complete = True
+                final_output = event.data
+
+        if pending_requests:
+            responses = {}
+            for request_id in pending_requests:
+                responses[request_id] = input(f"{Colors.CYAN}Your response: {Colors.RESET}").strip()
+            print(f"\n{Colors.YELLOW}Continuing workflow...{Colors.RESET}")
+            show_loading("Processing")
+            loading_shown = True
+            stream = workflow.run(stream=True, responses=responses)
+        elif final_output is not None:
+            with open("podcast.txt", "w", encoding="utf-8") as f:
+                f.write(final_output)
+            print(f"\n{Colors.GREEN}Script saved to podcast.txt{Colors.RESET}")
+            break
+        else:
+            raise RuntimeError("Workflow ended without an approval request or final output.")
     
     print("\nThank you for using Podcast Application!")
 
