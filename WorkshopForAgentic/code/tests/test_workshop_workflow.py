@@ -12,6 +12,41 @@ from ollama import AsyncClient, ChatResponse, Message
 
 WORKFLOWS = Path(__file__).resolve().parents[1] / "02.Workflow-MultiAgent"
 NOTEBOOKS = Path(__file__).resolve().parents[1] / "01.BasicAgent"
+AUDIO = Path(__file__).resolve().parents[1] / "03.GenerationAudio"
+
+
+def load_podcast_audio(monkeypatch):
+    monkeypatch.syspath_prepend(str(AUDIO))
+    monkeypatch.delitem(sys.modules, "podcast_audio", raising=False)
+    return importlib.import_module("podcast_audio")
+
+
+def test_podcast_audio_splits_script_into_speaker_turns(monkeypatch):
+    audio = load_podcast_audio(monkeypatch)
+    script = (
+        "Here is your script:\n"
+        "Speaker 1: Welcome to the show, Ken.\n"
+        "Speaker 2： Thanks, Lucy. It’s great to be here.\n"
+        "We have a lot to cover today.\n"
+        "Speaker 2: Let's start with small models.\n"
+        "speaker 1:\n"
+    )
+    assert audio.parse_turns(script) == [
+        ("Speaker 1", "Welcome to the show, Ken."),
+        ("Speaker 2", "Thanks, Lucy. It's great to be here. We have a lot to cover today. Let's start with small models."),
+    ]
+
+
+def test_podcast_audio_requires_official_voice_presets(monkeypatch, tmp_path):
+    audio = load_podcast_audio(monkeypatch)
+    (tmp_path / "en-Emma_woman.pt").write_bytes(b"")
+    voices = audio.resolve_voices({"Speaker 1"}, tmp_path, audio.DEFAULT_VOICES)
+    assert voices == {"Speaker 1": tmp_path / "en-Emma_woman.pt"}
+    assert not audio.is_official_voice(tmp_path / "en-Emma_woman.pt")
+    with pytest.raises(FileNotFoundError, match="en-Carter_man.*Available voices: en-Emma_woman"):
+        audio.resolve_voices({"Speaker 2"}, tmp_path, audio.DEFAULT_VOICES)
+    with pytest.raises(ValueError, match="No voice assigned to Speaker 3"):
+        audio.resolve_voices({"Speaker 3"}, tmp_path, audio.DEFAULT_VOICES)
 
 
 @pytest.mark.parametrize("notebook", sorted(NOTEBOOKS.glob("*.ipynb")), ids=lambda path: path.name)
