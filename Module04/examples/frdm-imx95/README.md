@@ -324,12 +324,4 @@ sha256sum qwen-local-q4_k_m.gguf
 
 Use the new file's own checksum and measurements if you try it on your board.
 
-## Further reading: Custom ONNX research
-
-The companion repository documents an inspected INT4 recipe for Qwen3-1.7B,
-an investigation into Neutron weight prepacking, and a separate Qwen3-4B trace
-of operator assignments during session setup. These are research references.
-End-to-end Qwen3-4B inference on Neutron remains unverified.
-[eIQ Olive recipe](https://github.com/seldatrgt35/imx95-neutron-llm-inference/blob/a08b92a2e373ecc0271560e3b67f0dea65225e84/docs/10-eiq-olive-model-optimization.md) · [Weight prepacking](https://github.com/seldatrgt35/imx95-neutron-llm-inference/blob/a08b92a2e373ecc0271560e3b67f0dea65225e84/docs/06-neutron-prepacking.md) · [Qwen3-4B session trace](https://github.com/seldatrgt35/imx95-neutron-llm-inference/blob/a08b92a2e373ecc0271560e3b67f0dea65225e84/docs/08-qwen4b-session-initialization.md)
-
 [Back to Module 04](../../README.md)
