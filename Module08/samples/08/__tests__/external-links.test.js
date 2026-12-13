@@ -16,7 +16,7 @@ function createHandler(openExternal = () => Promise.resolve()) {
       warn() {},
       error(message) { errors.push(message); }
     },
-    process: { env: {}, platform: 'win32' },
+    process: { env: {}, argv: [], platform: 'win32' },
     require(name) {
       switch (name) {
         case 'electron':

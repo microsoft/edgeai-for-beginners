@@ -6,10 +6,7 @@ const path = require('path');
 const OpenAI = require('openai');
 const { v4: uuidv4 } = require('uuid');
 
-// Enable live reload for development
-if (process.env.NODE_ENV === 'development') {
-  require('electron-debug')();
-}
+const isDevelopment = process.argv.includes('--dev') || process.env.NODE_ENV === 'development';
 
 // Initialize persistent store
 const store = new Store({
@@ -126,12 +123,6 @@ function createMainWindow() {
     minWidth: 800,
     minHeight: 600,
     show: false,
-    titleBarStyle: 'hidden',
-    titleBarOverlay: {
-      color: '#00000000',
-      symbolColor: '#74b1be',
-      height: 32
-    },
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,
@@ -140,17 +131,16 @@ function createMainWindow() {
       webSecurity: true,
       allowRunningInsecureContent: false
     },
-    frame: false,
+    frame: true,
     transparent: false,
-    backgroundColor: nativeTheme.shouldUseDarkColors ? '#1e1e1e' : '#f5f5f5',
-    icon: path.join(__dirname, 'build/icon.ico')
+    backgroundColor: nativeTheme.shouldUseDarkColors ? '#1e1e1e' : '#f5f5f5'
   });
   
   // Let windowStateKeeper manage the window
   mainWindowState.manage(mainWindow);
   
   // Load the app
-  mainWindow.loadFile('src/index.html');
+  mainWindow.loadFile(path.join(__dirname, 'src', 'index.html'));
   
   // Window event handlers
   mainWindow.once('ready-to-show', () => {
@@ -189,7 +179,7 @@ function createMainWindow() {
   });
   
   // Development tools
-  if (process.env.NODE_ENV === 'development') {
+  if (isDevelopment) {
     mainWindow.webContents.openDevTools();
   }
   
@@ -326,7 +316,7 @@ function setupIpcHandlers() {
         const assistantMessage = response.choices[0].message.content;
         
         // Store response in conversation
-        conversation.messages.push(...messages);
+        conversation.messages = [...messages];
         conversation.messages.push({
           role: 'assistant',
           content: assistantMessage,
@@ -358,7 +348,7 @@ function setupIpcHandlers() {
       const conversationId = options.conversationId || uuidv4();
       
       const conversation = getOrCreateConversation(conversationId);
-      conversation.messages.push(...messages);
+      conversation.messages = [...messages];
       
       const requestOptions = {
         model: currentModel.id,
@@ -579,6 +569,7 @@ app.whenReady().then(async () => {
   }
 }).catch(error => {
   console.error('Failed to start the application:', error);
+  dialog.showErrorBox('Foundry Local Chat could not start', error.message);
   app.quit();
 });
 

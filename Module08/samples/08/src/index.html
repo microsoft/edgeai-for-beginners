@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <title>Foundry Local Chat</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Foundry Local Chat</h1>
+        <p>Explore a language model running on your own computer.</p>
+      </header>
+      <form id="model-form">
+        <label for="model">Local model</label>
+        <div class="controls">
+          <select id="model" disabled></select>
+          <button id="load" disabled>Load model</button>
+        </div>
+      </form>
+      <p id="status" role="status">Reading the model catalog...</p>
+      <section id="messages" role="log" aria-label="Conversation" aria-live="polite">
+        <p id="empty">Send a question to begin. Replies can be inaccurate; check important information.</p>
+      </section>
+      <form id="chat-form">
+        <label for="prompt">Your message</label>
+        <textarea id="prompt" rows="3" maxlength="16000" required disabled></textarea>
+        <div class="controls actions">
+          <button type="button" id="new-chat" disabled>New conversation</button>
+          <button id="send" disabled>Send message</button>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>
