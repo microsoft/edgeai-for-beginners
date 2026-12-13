@@ -16,7 +16,7 @@ function createHandler(openExternal = () => Promise.resolve()) {
       warn() {},
       error(message) { errors.push(message); }
     },
-    process: { env: {}, platform: 'win32' },
+    process: { env: {}, argv: [], platform: 'win32' },
     require(name) {
       switch (name) {
         case 'electron':
@@ -43,16 +43,14 @@ function createHandler(openExternal = () => Promise.resolve()) {
             },
             nativeTheme: { shouldUseDarkColors: false }
           };
-        case 'electron-updater':
-          return { autoUpdater: { on() {} } };
         case 'electron-window-state':
           return () => ({ width: 1200, height: 800, manage() {} });
         case 'electron-store':
-          return class {};
+          return { default: class {} };
         case 'openai':
           return class {};
-        case 'uuid':
-          return { v4() {} };
+        case 'node:crypto':
+          return { randomUUID() {} };
         case 'path':
           return path;
         default:

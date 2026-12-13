@@ -1,15 +1,11 @@
 const { app, BrowserWindow, Menu, ipcMain, shell, dialog, nativeTheme } = require('electron');
-const { autoUpdater } = require('electron-updater');
 const windowStateKeeper = require('electron-window-state');
-const Store = require('electron-store');
+const Store = require('electron-store').default;
 const path = require('path');
 const OpenAI = require('openai');
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID } = require('node:crypto');
 
-// Enable live reload for development
-if (process.env.NODE_ENV === 'development') {
-  require('electron-debug')();
-}
+const isDevelopment = process.argv.includes('--dev') || process.env.NODE_ENV === 'development';
 
 // Initialize persistent store
 const store = new Store({
@@ -126,31 +122,23 @@ function createMainWindow() {
     minWidth: 800,
     minHeight: 600,
     show: false,
-    titleBarStyle: 'hidden',
-    titleBarOverlay: {
-      color: '#00000000',
-      symbolColor: '#74b1be',
-      height: 32
-    },
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,
-      enableRemoteModule: false,
       preload: path.join(__dirname, 'preload.js'),
       webSecurity: true,
       allowRunningInsecureContent: false
     },
-    frame: false,
+    frame: true,
     transparent: false,
-    backgroundColor: nativeTheme.shouldUseDarkColors ? '#1e1e1e' : '#f5f5f5',
-    icon: path.join(__dirname, 'build/icon.ico')
+    backgroundColor: nativeTheme.shouldUseDarkColors ? '#1e1e1e' : '#f5f5f5'
   });
   
   // Let windowStateKeeper manage the window
   mainWindowState.manage(mainWindow);
   
   // Load the app
-  mainWindow.loadFile('src/index.html');
+  mainWindow.loadFile(path.join(__dirname, 'src', 'index.html'));
   
   // Window event handlers
   mainWindow.once('ready-to-show', () => {
@@ -189,7 +177,7 @@ function createMainWindow() {
   });
   
   // Development tools
-  if (process.env.NODE_ENV === 'development') {
+  if (isDevelopment) {
     mainWindow.webContents.openDevTools();
   }
   
@@ -306,7 +294,7 @@ function setupIpcHandlers() {
       }
       
       const { messages, options = {} } = messageData;
-      const conversationId = options.conversationId || uuidv4();
+      const conversationId = options.conversationId || randomUUID();
       
       // Store message in conversation history
       const conversation = getOrCreateConversation(conversationId);
@@ -314,8 +302,8 @@ function setupIpcHandlers() {
       const requestOptions = {
         model: currentModel.id,
         messages: messages,
-        max_tokens: options.maxTokens || store.get('maxTokens', 1000),
-        temperature: options.temperature || store.get('temperature', 0.7),
+        max_tokens: options.maxTokens ?? store.get('maxTokens', 1000),
+        temperature: options.temperature ?? store.get('temperature', 0.7),
         stream: options.stream !== false && store.get('streaming', true)
       };
       
@@ -326,7 +314,7 @@ function setupIpcHandlers() {
         const assistantMessage = response.choices[0].message.content;
         
         // Store response in conversation
-        conversation.messages.push(...messages);
+        conversation.messages = [...messages];
         conversation.messages.push({
           role: 'assistant',
           content: assistantMessage,
@@ -355,16 +343,16 @@ function setupIpcHandlers() {
       }
       
       const { messages, options = {} } = messageData;
-      const conversationId = options.conversationId || uuidv4();
+      const conversationId = options.conversationId || randomUUID();
       
       const conversation = getOrCreateConversation(conversationId);
-      conversation.messages.push(...messages);
+      conversation.messages = [...messages];
       
       const requestOptions = {
         model: currentModel.id,
         messages: messages,
-        max_tokens: options.maxTokens || store.get('maxTokens', 1000),
-        temperature: options.temperature || store.get('temperature', 0.7),
+        max_tokens: options.maxTokens ?? store.get('maxTokens', 1000),
+        temperature: options.temperature ?? store.get('temperature', 0.7),
         stream: true
       };
       
@@ -572,13 +560,9 @@ app.whenReady().then(async () => {
   } else {
     Menu.setApplicationMenu(null);
   }
-  
-  // Check for updates
-  if (process.env.NODE_ENV === 'production') {
-    autoUpdater.checkForUpdatesAndNotify();
-  }
 }).catch(error => {
   console.error('Failed to start the application:', error);
+  dialog.showErrorBox('Foundry Local Chat could not start', error.message);
   app.quit();
 });
 
@@ -613,35 +597,6 @@ app.on('before-quit', event => {
   })().catch(error => {
     console.error('Error during cleanup:', error);
   }).finally(() => app.quit());
-});
-
-// Auto-updater events
-autoUpdater.on('checking-for-update', () => {
-  console.log('Checking for update...');
-});
-
-autoUpdater.on('update-available', (info) => {
-  console.log('Update available.');
-});
-
-autoUpdater.on('update-not-available', (info) => {
-  console.log('Update not available.');
-});
-
-autoUpdater.on('error', (err) => {
-  console.log('Error in auto-updater. ' + err);
-});
-
-autoUpdater.on('download-progress', (progressObj) => {
-  let log_message = "Download speed: " + progressObj.bytesPerSecond;
-  log_message = log_message + ' - Downloaded ' + progressObj.percent + '%';
-  log_message = log_message + ' (' + progressObj.transferred + "/" + progressObj.total + ')';
-  console.log(log_message);
-});
-
-autoUpdater.on('update-downloaded', (info) => {
-  console.log('Update downloaded');
-  autoUpdater.quitAndInstall();
 });
 
 // Handle certificate errors
