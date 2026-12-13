@@ -74,6 +74,13 @@ source archive has SHA-256
 recreated with a different Git or compression version can have a different file
 hash. [Pinned llama.cpp source](https://github.com/ggml-org/llama.cpp/tree/4ed88da2ea2a51edc158efe0ee2a1e452d75644d)
 
+The newer [llama.cpp v1.1.1 release](https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1)
+documents the lab's `llama-cli` flags (`-m`, `-t`, `-n`, `--single-turn`,
+`-p`) and `llama-bench` flags (`-m`, `-p`, `-n`, `-t`, `-r`, `-o json`) in its
+[CLI](https://github.com/ggml-org/llama.cpp/blob/v1.1.1/tools/cli/README.md)
+and [benchmark](https://github.com/ggml-org/llama.cpp/blob/v1.1.1/tools/llama-bench/README.md)
+references, but it was not tested on the board and its results may differ.
+
 A small instruction-tuned model keeps disk and RAM requirements modest for
 the CPU exercise. Q4_K_M uses 4-bit quantization for many weights and higher
 precision for selected tensors. The GGUF is 491,400,032 bytes. The benchmark
