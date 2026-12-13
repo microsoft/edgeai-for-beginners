@@ -907,9 +907,9 @@ record = {"retrieval_ms": retrieval_ms, "gen_ms": gen_ms, "tokens": getattr(usag
 
 #### Scaling Evaluation With ragas
 
-1. Assemble a JSONL with fields: `question`, `answer`, `contexts`, `ground_truths` (list)
-2. Convert to `Dataset.from_list(list_of_dicts)`
-3. Run `evaluate(dataset, metrics=[...])`
+1. Assemble a JSONL with fields: `user_input`, `response`, `retrieved_contexts` (list), `reference`
+2. Create metrics from `ragas.metrics.collections` with an LLM from `ragas.llms.llm_factory`
+3. Score each record with `metric.score(...)` (or `metric.batch_score(...)`) and aggregate the values
 4. Store metrics (CSV/JSON) for trend analysis.
 
 #### Vector Store Quick Start (FAISS)

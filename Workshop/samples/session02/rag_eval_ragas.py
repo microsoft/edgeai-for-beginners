@@ -26,13 +26,12 @@ from utils.workshop_utils import get_client, chat_once
 
 try:
     from sentence_transformers import SentenceTransformer
-    from ragas import evaluate
-    from ragas.metrics import answer_relevancy, faithfulness, context_precision
-    from datasets import Dataset
-    from langchain_openai import ChatOpenAI
+    from ragas.embeddings import BaseRagasEmbedding
+    from ragas.llms import llm_factory
+    from ragas.metrics.collections import AnswerRelevancy, ContextPrecision, Faithfulness
 except ImportError as e:
     print(f"[ERROR] Missing required package: {e}")
-    print("[INFO] Install with: pip install sentence-transformers ragas==0.4.4 datasets numpy")
+    print("[INFO] Install with: pip install sentence-transformers ragas==0.4.4 numpy")
     sys.exit(1)
 
 DOCS = [
@@ -70,11 +69,14 @@ except Exception as e:
     print(f"[ERROR] Failed to initialize embedding model: {e}")
     sys.exit(1)
 
-class LocalEmbeddings:
-    def embed_documents(self, texts):
-        return embedder.encode(texts, convert_to_numpy=True, normalize_embeddings=True).tolist()
-    def embed_query(self, text):
+class LocalEmbeddings(BaseRagasEmbedding):
+    """Reuse the retrieval embedder through the RAGAS embeddings interface."""
+
+    def embed_text(self, text: str, **kwargs) -> list[float]:
         return embedder.encode([text], convert_to_numpy=True, normalize_embeddings=True)[0].tolist()
+
+    async def aembed_text(self, text: str, **kwargs) -> list[float]:
+        return self.embed_text(text)
 
 def retrieve(query: str, k: int = 2):
     q_emb = embedder.encode([query], convert_to_numpy=True, normalize_embeddings=True)[0]
@@ -96,26 +98,39 @@ for q, gt in zip(QUESTIONS, GROUND_TRUTH):
     ctxs = retrieve(q)
     ans = generate(q, ctxs)
     records.append({
-        "question": q,
-        "answer": ans,
-        "contexts": ctxs,
-        "ground_truths": [gt],
-        "reference": gt
+        "user_input": q,
+        "response": ans,
+        "retrieved_contexts": ctxs,
+        "reference": gt,
     })
 
 try:
-    ragas_llm = ChatOpenAI(
-        model=model_id,
-        base_url=str(client.base_url),
-        api_key="none",
-        temperature=0.0,
-        timeout=60,
-    )
-    ds = Dataset.from_list(records)
+    ragas_llm = llm_factory(model_id, provider="openai", client=client.with_options(timeout=60))
+    answer_relevancy = AnswerRelevancy(llm=ragas_llm, embeddings=LocalEmbeddings())
+    faithfulness = Faithfulness(llm=ragas_llm)
+    context_precision = ContextPrecision(llm=ragas_llm)
+
     print("[INFO] Running RAGAS evaluation...")
-    results = evaluate(ds, metrics=[answer_relevancy, faithfulness, context_precision], llm=ragas_llm, embeddings=LocalEmbeddings())
+    scores = {"answer_relevancy": [], "faithfulness": [], "context_precision": []}
+    for record in records:
+        scores["answer_relevancy"].append(answer_relevancy.score(
+            user_input=record["user_input"],
+            response=record["response"],
+        ).value)
+        scores["faithfulness"].append(faithfulness.score(
+            user_input=record["user_input"],
+            response=record["response"],
+            retrieved_contexts=record["retrieved_contexts"],
+        ).value)
+        scores["context_precision"].append(context_precision.score(
+            user_input=record["user_input"],
+            reference=record["reference"],
+            retrieved_contexts=record["retrieved_contexts"],
+        ).value)
+
     print("\n[RAGAS EVALUATION RESULTS]")
-    print(results)
+    for name, values in scores.items():
+        print(f"{name}: {sum(values) / len(values):.3f}")
 except Exception as e:
     print(f"[ERROR] Evaluation failed: {e}")
     sys.exit(1)
