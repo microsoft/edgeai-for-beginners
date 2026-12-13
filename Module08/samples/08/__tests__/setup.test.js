@@ -3,6 +3,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const { test } = require('node:test');
+const { createServer } = require('node:http');
+const OpenAI = require('openai');
 
 const root = path.join(__dirname, '..');
 
@@ -82,17 +84,15 @@ test('saving another chat turn replaces the full transcript instead of duplicati
             ipcMain: { handle: (name, handler) => handlers.set(name, handler) }
           };
         case 'electron-store':
-          return class {
+          return { default: class {
             get(key, fallback) { return data[key] ?? fallback; }
             set(key, value) { data[key] = value; }
-          };
-        case 'electron-updater':
-          return { autoUpdater: { on() {} } };
+          } };
         case 'electron-window-state':
         case 'openai':
           return class {};
-        case 'uuid':
-          return { v4: () => 'conversation' };
+        case 'node:crypto':
+          return { randomUUID: () => 'conversation' };
         case 'path':
           return path;
         default:
@@ -106,12 +106,13 @@ test('saving another chat turn replaces the full transcript instead of duplicati
     currentModel = { id: 'resolved-model-id' };
     openaiClient = { chat: { completions: { create: async request => {
       if (request.model !== currentModel.id) throw new Error('Expected resolved model ID');
+      if (request.temperature !== 0) throw new Error('Expected the requested zero temperature');
       return { choices: [{ message: { content: 'Reply' } }] };
     } } } };
   `, context);
   const send = handlers.get('send-message');
   const messages = [{ role: 'user', content: 'First question' }];
-  const first = await send({}, { messages, options: { stream: false } });
+  const first = await send({}, { messages, options: { stream: false, temperature: 0 } });
   assert.equal(first.success, true);
   messages.push(
     { role: 'assistant', content: first.response },
@@ -119,9 +120,46 @@ test('saving another chat turn replaces the full transcript instead of duplicati
   );
   const second = await send({}, {
     messages,
-    options: { stream: false, conversationId: first.conversationId }
+    options: { stream: false, temperature: 0, conversationId: first.conversationId }
   });
   assert.equal(second.success, true);
   assert.equal(data.conversations.length, 1);
   assert.equal(data.conversations[0].messages.length, 4);
+});
+
+test('OpenAI SDK sends the Foundry-compatible chat request to the local endpoint', async t => {
+  let received;
+  const server = createServer(async (request, response) => {
+    let body = '';
+    for await (const chunk of request) body += chunk;
+    received = { method: request.method, url: request.url, body: JSON.parse(body) };
+    response.writeHead(200, { 'Content-Type': 'application/json' });
+    response.end(JSON.stringify({
+      id: 'local-chat',
+      object: 'chat.completion',
+      created: 1,
+      model: 'resolved-model-id',
+      choices: [{ index: 0, message: { role: 'assistant', content: 'Local reply' }, finish_reason: 'stop' }]
+    }));
+  });
+  await new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', resolve);
+  });
+  t.after(() => new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve())));
+  const client = new OpenAI({
+    baseURL: `http://127.0.0.1:${server.address().port}/v1`,
+    apiKey: 'none',
+    maxRetries: 0
+  });
+  const request = {
+    model: 'resolved-model-id',
+    messages: [{ role: 'user', content: 'Hello' }],
+    max_tokens: 1000,
+    temperature: 0,
+    stream: false
+  };
+  const response = await client.chat.completions.create(request);
+  assert.deepEqual(received, { method: 'POST', url: '/v1/chat/completions', body: request });
+  assert.equal(response.choices[0].message.content, 'Local reply');
 });

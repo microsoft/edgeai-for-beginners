@@ -7,7 +7,7 @@ between the interface and the main application process.
 
 The sample uses Foundry Local JavaScript SDK **2.5.0**. It starts the SDK's optional
 local HTTP service and sends OpenAI-compatible requests using the **resolved model
-ID**, not the catalog alias. It does not use a cloud model or require a cloud key.
+ID**, not the catalogue alias. It does not use a cloud model or require a cloud key.
 
 ## Prerequisites
 
@@ -15,13 +15,14 @@ Use Windows 11 on x64 or ARM64 hardware, with at least 8 GB RAM and 10 GB free
 storage. Larger models need more memory. Internet access is needed to install
 dependencies and download a model; replies are generated locally.
 
-Install a supported Node.js LTS release (Node.js 22.12 or newer) with npm 10 or newer,
-and Git. The SDK requires Node.js 20 or newer; use a supported LTS release rather
-than an end-of-life release. Electron is a project dependency, so you do not need
-a global Electron installation.
+Install [Node.js 26 LTS](https://nodejs.org/en/download) with npm **11.21.3 or newer**,
+and Git. Node.js 26.15.0 and npm 11.21.3 were used for the checks below. The package
+supports Node.js 22.12 or newer, but use a supported LTS release rather than an
+end-of-life release. Electron is a project dependency, so you do not need a global
+Electron installation.
 
-For optional command-line catalog checks, install Foundry Local **2.5.0**
-(CLI **0.14.0**) using the instructions at [Foundry Local](https://foundrylocal.ai).
+For optional command-line catalogue checks, install Foundry Local **2.5.0**
+using the instructions at [Foundry Local](https://foundrylocal.ai).
 The application uses its own SDK manager; starting a separate CLI server does
 not configure the application's endpoint.
 
@@ -31,13 +32,18 @@ Open PowerShell in your cloned repository, then move to the sample directory.
 Keep subsequent commands in this directory so they use the sample's manifest.
 
 ```powershell
-cd Module08/samples/08
-npm install
+cd Module08\samples\08
+npm ci
 npm start
 ```
 
+`npm ci` installs the exact dependency versions in `package-lock.json`. The
+manifest also records the reviewed Foundry Local native-install script approval
+for recent npm releases. The unused Squirrel installer script is disabled; this
+sample builds NSIS installers and portable executables instead.
+
 The first launch downloads and loads `qwen3-0.6b` before opening the window.
-This can take several minutes. Catalog availability depends on your hardware
+This can take several minutes. Catalogue availability depends on your hardware
 and may change; a listed local model is not a guarantee of any cloud lifecycle
 or deprecation policy.
 
@@ -46,27 +52,25 @@ choose **Send message**. Replies appear when generation completes (this interfac
 does not stream tokens). **New conversation** clears the current chat context.
 Changing models also starts a fresh conversation.
 
-### Lockfile status
+### Dependency versions
 
-There is currently no committed `package-lock.json`. The direct dependencies are
-pinned to published versions, but transitive dependencies are not locked.
-**Do not use `npm ci` yet:** it requires a generated lockfile. No lockfile was
-fabricated by hand, and npm installation and application launch were not performed
-as part of this repair.
+The lockfile records the tested versions below (checked on 13 December 2026).
+Electron and OpenAI use caret ranges in the manifest, allowing updates within
+the same major version when you deliberately update the lockfile. `npm ci`
+continues to use the tested versions.
 
-A maintainer with npm available should generate and review the lockfile, then
-commit it in this directory:
+| Package | Tested version | Latest GA release checked |
+| --- | --- | --- |
+| [Electron](https://github.com/electron/electron/releases) | 45.6.1 | 45.7.0 |
+| [OpenAI JavaScript SDK](https://github.com/openai/openai-node/releases) | 7.71.0 | 7.74.0 |
+| [Foundry Local SDK](https://github.com/microsoft/Foundry-Local/releases/tag/v2.5.0) | 2.5.0 | 2.5.0 |
+| [electron-store](https://www.npmjs.com/package/electron-store) | 12.0.0 | 12.0.0 |
+| [electron-window-state](https://www.npmjs.com/package/electron-window-state) | 5.0.3 | 5.0.3 |
+| [electron-builder](https://github.com/electron-userland/electron-builder/releases) | 26.18.1 | 26.18.1 |
 
-```powershell
-npm install --package-lock-only
-npm ci
-npm test
-npm start
-```
-
-Review the generated lockfile to ensure it uses only the public npm registry,
-not a private mirror. After that lockfile is committed, new learners can use
-`npm ci` instead of `npm install` for a reproducible installation.
+The latest GA Electron 45.7.0 and OpenAI 7.74.0 releases have not yet been
+validated with this sample. No preview packages are required. The app uses
+Node.js's built-in `crypto.randomUUID()` rather than a separate UUID dependency.
 
 ## How the sample fits together
 
@@ -78,21 +82,29 @@ communication (IPC) methods so the page can request model loading and chat.
 08/
 |-- README.md
 |-- package.json
+|-- package-lock.json           Exact dependency versions and integrity hashes
 |-- electron.js                 Main process, SDK manager, chat and local storage
 |-- preload.js                  Restricted IPC bridge
 |-- src/
 |   |-- index.html              Chat form and model selector
 |   |-- styles.css              System-font light/dark styling
 |   `-- app.js                  Renderer events and conversation context
+|-- scripts/
+|   `-- smoke.cjs               Isolated Electron and native SDK startup check
 `-- __tests__/
     |-- external-links.test.js  External-link policy regression tests
     `-- setup.test.js           Setup and preload contract checks
 ```
 
-The SDK resolves the catalog alias, downloads and loads the selected model, and
+The SDK resolves the catalogue alias, downloads and loads the selected model, and
 starts its embedded web service. The main process passes `model.id` to the OpenAI
-client. Model handles remain in the main process; only serializable model
+client. Model handles remain in the main process; only serialisable model
 information crosses the IPC bridge.
+
+The OpenAI SDK still supports `chat.completions.create()`, which matches Foundry
+Local's `/v1/chat/completions` endpoint. Updating the client does not require
+switching this sample to a cloud API. `electron-store` now exposes an ES module
+default export, accessed as `.default` from the CommonJS main process.
 
 ## Development and packaging
 
@@ -102,7 +114,15 @@ built-in test runner and do not require a separate test framework.
 ```powershell
 npm run dev
 npm test
+npm run test:smoke
 ```
+
+The smoke test opens the real application with a temporary settings profile,
+loads the native SDK, checks the catalogue and preload bridge, and exits. It
+does not download a model or generate a reply, and it leaves your saved chats
+unchanged. The unit tests also send a real OpenAI SDK request to a local test
+server; that check is not a model-inference test. There is no configured
+JavaScript lint command.
 
 Build on Windows for the Windows targets, using the same architecture as the
 machine where you installed dependencies (x64 on x64, ARM64 on ARM64). The SDK's
@@ -120,16 +140,27 @@ npm run pack
 npm run dist
 ```
 
-Installer output is unsigned and this educational sample has no configured
-update publishing service. Installation, native SDK loading, packaging, and
-model inference still need verification on a Windows machine. This is not a
+Installer output is unsigned and this educational sample has no update
+publishing service or automatic updater dependency. This is not a
 production-ready application.
+
+On Windows 11 x64, clean installation, all 10 unit/API tests, the Electron smoke
+test, the native HTTP `/v1/models` endpoint, the unpacked build, and both NSIS
+and portable packaging passed. Model download and chat inference, installing
+the generated executable, and ARM64 operation have not been validated.
+
+Run `npm audit` to check dependency advisories. On 13 December 2026, the full
+audit reported **12 findings: 11 moderate and 1 high**, all in development
+dependencies used by the build tools. `npm audit --omit=dev` reported **zero**.
+The remaining findings include `tar`, `glob` and `minimatch` in the latest GA
+builder's dependency tree. Do not run `npm audit fix --force` blindly: its
+suggested builder downgrade would change the tested toolchain.
 
 ## Troubleshooting and data storage
 
 If startup fails, the application shows an error dialog. Check the message,
 available disk space, network access for the initial download, and the model
-catalog. You can inspect available aliases with `foundry model list` if the
+catalogue. You can inspect available aliases with `foundry model list` if the
 optional CLI is installed. If the default alias is unavailable, update the
 `model` default in `electron.js` before the first launch.
 
@@ -153,4 +184,4 @@ are made only by the main process.
 
 Explore [sample 09](../09/README.md) for multi-agent orchestration, or
 [sample 10](../10/README.md) for tool integration. For SDK APIs, see the
-[Foundry Local JavaScript SDK documentation](https://github.com/microsoft/Foundry-Local/tree/main/sdk/js).
+[Foundry Local JavaScript SDK v2 documentation](https://github.com/microsoft/Foundry-Local/tree/v2.5.0/sdk_v2/js).

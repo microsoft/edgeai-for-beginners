@@ -25,22 +25,21 @@
   "scripts": {
     "start": "electron .",
     "dev": "electron . --dev",
-    "build": "electron-builder --win",
+    "build": "electron-builder --win --publish=never",
     "dist": "electron-builder --win --publish=never",
     "pack": "electron-builder --dir",
-    "test": "node --test"
+    "test": "node --test __tests__/*.test.js",
+    "test:smoke": "node scripts/smoke.cjs"
   },
   "dependencies": {
-    "foundry-local-sdk": "2.5.0",
-    "openai": "4.104.0",
-    "electron-store": "8.2.0",
-    "electron-updater": "6.8.11",
+    "electron-store": "12.0.0",
     "electron-window-state": "5.0.3",
-    "uuid": "11.1.1"
+    "foundry-local-sdk": "2.5.0",
+    "openai": "^7.71.0"
   },
   "devDependencies": {
-    "electron": "42.11.16",
-    "electron-builder": "26.18.0"
+    "electron": "^45.6.1",
+    "electron-builder": "26.18.1"
   },
   "build": {
     "appId": "com.microsoft.foundry-local-chat",
@@ -57,10 +56,11 @@
     ],
     "asar": false,
     "win": {
-      "target": ["nsis", "portable"],
-      "requestedExecutionLevel": "asInvoker",
-      "publisherName": "Microsoft Corporation",
-      "verifyUpdateCodeSignature": false
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "requestedExecutionLevel": "asInvoker"
     },
     "nsis": {
       "oneClick": false,
@@ -76,6 +76,10 @@
   },
   "engines": {
     "node": ">=22.12.0",
-    "npm": ">=10.0.0"
+    "npm": ">=11.21.3"
+  },
+  "allowScripts": {
+    "electron-winstaller": false,
+    "foundry-local-sdk": true
   }
 }
