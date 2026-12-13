@@ -35,6 +35,9 @@ This sample showcases:
 
 The streaming example warns when the model returns no visible text or reaches its
 output limit. An HTTP success response does not always mean the answer is complete.
+With the default Foundry Local Qwen3 model, the quickstart adds the documented
+`/no_think` switch and uses at least 512 output tokens so the short demo has room
+for visible text. Other providers and model aliases keep their existing settings.
 
 ## Usage Scenarios
 

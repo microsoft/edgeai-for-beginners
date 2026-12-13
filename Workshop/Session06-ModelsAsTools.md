@@ -102,13 +102,26 @@ def select_model(intent: str) -> str:
 def run(prompt: str):
     intent = detect_intent(prompt)
     model = select_model(intent)
+    messages = [{"role": "user", "content": prompt}]
+    max_tokens = 400
+    if "qwen3" in model.casefold():
+        # Ask Qwen3 for a direct answer and leave room for visible text.
+        messages[0]["content"] += "\n/no_think"
+        max_tokens = max(max_tokens, 512)
+
     resp = client.chat.completions.create(
         model=model,
-        messages=[{"role": "user", "content": prompt}],
-        max_tokens=400,
+        messages=messages,
+        max_tokens=max_tokens,
         temperature=0.5
     )
-    return {"intent": intent, "model": model, "output": resp.choices[0].message.content}
+    choice = resp.choices[0]
+    output = choice.message.content or ""
+    if choice.finish_reason == "length":
+        print("[WARN] The response may be incomplete because it reached its output limit.")
+    elif not output.strip():
+        print("[WARN] The model returned no visible answer.")
+    return {"intent": intent, "model": model, "output": output}
 
 if __name__ == "__main__":
     tests = [

@@ -85,10 +85,16 @@ def route(prompt: str) -> Dict[str, Any]:
     print(f"[INFO] Routing: '{prompt[:50]}...' -> intent='{intent}', model='{alias}'")
     
     try:
+        response_limit = 200
+        if "qwen3" in alias.casefold():
+            # Ask Qwen3 for a direct answer and leave room for visible text.
+            response_limit = max(response_limit, 512)
+
         text, usage = chat_once(
             alias,
             messages=[{"role": "user", "content": prompt}],
-            max_tokens=200,
+            disable_qwen3_thinking=True,
+            max_tokens=response_limit,
             temperature=0.5
         )
         return {

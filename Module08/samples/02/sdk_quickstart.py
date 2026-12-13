@@ -52,21 +52,35 @@ def main():
     
     try:
         manager = local_model = None
+        model_alias = None
         if azure_endpoint and azure_api_key:
             print("Using Azure OpenAI...")
             client, model = create_azure_client()
         else:
             print("Using Foundry Local...")
+            model_alias = os.environ.get("MODEL", "qwen3-0.6b")
             client, model, manager, local_model = create_foundry_client()
         
         print(f"Model: {model}")
         
         # Create chat completion with streaming
         print("\nGenerating response...")
+        messages = [
+            {
+                "role": "user",
+                "content": "Say hello from the SDK quickstart and explain what Foundry Local is.",
+            }
+        ]
+        max_tokens = 200
+        if model_alias and "qwen3" in model_alias.casefold():
+            # Ask Qwen3 for a direct answer and leave room for visible text.
+            messages[0]["content"] += "\n/no_think"
+            max_tokens = max(max_tokens, 512)
+
         stream = client.chat.completions.create(
             model=model,
-            messages=[{"role": "user", "content": "Say hello from the SDK quickstart and explain what Foundry Local is."}],
-            max_tokens=200,
+            messages=messages,
+            max_tokens=max_tokens,
             stream=True
         )
         
