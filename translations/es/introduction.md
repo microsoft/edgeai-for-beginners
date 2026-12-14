@@ -1,210 +1,211 @@
-# Introducción a la IA en el Edge para Principiantes
+# Introducción a la IA en el edge para principiantes
 
-![Introducción a la IA en el Edge](../../translated_images/es/cover.eb18d1b9605d754b.webp)
+![Introducción a la IA en el edge](../../translated_images/es/cover.eb18d1b9605d754b.webp)
 
-Bienvenido a tu viaje hacia la **Inteligencia Artificial en el Edge** – un enfoque revolucionario que lleva el poder de la IA directamente al lugar donde se genera la información y se toman las decisiones. Esta introducción establecerá las bases para entender por qué la IA en el Edge representa el futuro de la computación inteligente y cómo puedes dominar su implementación.
+Te damos la bienvenida a tu recorrido por la **inteligencia artificial en el edge** : un enfoque revolucionario que lleva la potencia de la IA directamente al lugar donde se crean los datos y deben tomarse las decisiones. Esta introducción sentará las bases para comprender por qué la IA en el edge representa el futuro de la computación inteligente y cómo puedes dominar su implementación.
 
-## ¿Qué es la IA en el Edge?
+## ¿Qué es la IA en el edge?
 
-La IA en el Edge representa un cambio fundamental respecto al procesamiento tradicional basado en la nube hacia la **inteligencia local, en el dispositivo**. En lugar de enviar datos a servidores remotos, la IA en el Edge procesa la información directamente en dispositivos periféricos – smartphones, sensores IoT, equipos industriales, vehículos autónomos y sistemas embebidos.
+La IA en el edge representa un cambio fundamental respecto al procesamiento de IA tradicional basado en la nube hacia la **inteligencia local en el dispositivo**. En lugar de enviar datos a servidores remotos, la IA en el edge procesa la información directamente en dispositivos edge: teléfonos inteligentes, sensores IoT, equipos industriales, vehículos autónomos y sistemas integrados.
 
-### El Paradigma de la IA en el Edge
+### El paradigma de la IA en el edge
 
 ```
 Traditional AI:     Device → Cloud → Processing → Response → Device
 Edge AI:           Device → Local Processing → Immediate Response
 ```
 
-Este cambio de paradigma elimina el viaje de ida y vuelta a la nube, permitiendo:
-- **Respuestas instantáneas** (latencia de submilisegundos)
-- **Mayor privacidad** (los datos nunca abandonan el dispositivo)
-- **Operación confiable** (funciona sin conexión a internet)
-- **Reducción de costos** (mínimo uso de ancho de banda y computación en la nube)
+Cuando una aplicación realiza inferencias localmente en lugar de llamar a un servicio en la nube, puede evitar ese viaje de ida y vuelta por la red:
+- **Menor latencia** cuando el modelo y los datos necesarios están disponibles localmente; el tiempo de respuesta real depende del dispositivo y la carga de trabajo
+- **Mayor control sobre los datos** porque una aplicación puede procesarlos localmente en lugar de enviarlos a un servicio en la nube
+- **Funcionamiento sin conexión** cuando la aplicación, el modelo y sus dependencias no requieren conexión de red
+- **Menor transferencia de datos** y potencialmente menos uso de computación en la nube, compensado por los costes de hardware local, energía y mantenimiento
 
-## Por qué la IA en el Edge es importante ahora
+## Por qué la IA en el edge importa ahora
 
-### La Tormenta Perfecta de Innovación
+### La convergencia perfecta de la innovación
 
-Tres tendencias tecnológicas han convergido para hacer que la IA en el Edge no solo sea posible, sino esencial:
+Tres tendencias tecnológicas han convergido para hacer que la IA en el edge no solo sea posible, sino esencial:
 
-1. **Revolución del Hardware**: Los chipsets modernos (Apple Silicon, Qualcomm Snapdragon, NVIDIA Jetson) ahora integran aceleración de IA en paquetes compactos y eficientes en energía.
-2. **Optimización de Modelos**: Modelos de Lenguaje Pequeños (SLMs) como Phi-4, Gemma y Mistral ofrecen el 80-90% del rendimiento de modelos grandes en un tamaño del 10-20%.
-3. **Demanda del Mundo Real**: Las industrias requieren IA instantánea, privada y confiable que las soluciones en la nube no pueden proporcionar.
+1. **Revolución del hardware**: Los chipsets modernos (Apple Silicon, Qualcomm Snapdragon, NVIDIA Jetson) ahora integran aceleración de IA en formatos compactos y eficientes en consumo energético
+2. **Optimización de modelos**: Los modelos de lenguaje pequeños (SLM) pueden reducir los requisitos de implementación, pero la calidad y el uso de recursos dependen del modelo, la tarea, el hardware y el método de optimización
+3. **Demanda del mundo real**: Las industrias necesitan una IA instantánea, privada y fiable que las soluciones en la nube no pueden ofrecer
 
-### Impulsores Críticos para los Negocios
+### Factores empresariales clave
 
-**Privacidad y Cumplimiento**
-- Salud: Los datos de los pacientes deben permanecer en las instalaciones (cumplimiento con HIPAA).
-- Finanzas: El procesamiento de transacciones requiere soberanía de datos.
-- Manufactura: Los procesos propietarios necesitan protección contra la exposición.
+**Privacidad y cumplimiento normativo**
+- Sanidad: proteger la información de los pacientes y cumplir los requisitos aplicables a la organización y la implementación
+- Finanzas: aplicar requisitos de gobernanza y residencia de datos al procesamiento de transacciones
+- Fabricación: proteger los datos operativos y de propiedad exclusiva frente al acceso no autorizado
 
-**Requisitos de Rendimiento**
-- Vehículos autónomos: Decisiones críticas para la vida en milisegundos.
-- Automatización industrial: Control de calidad y monitoreo de seguridad en tiempo real.
-- Juegos y AR/VR: Experiencias inmersivas requieren latencia imperceptible.
+**Requisitos de rendimiento**
+- Vehículos autónomos: decisiones críticas para la vida en milisegundos
+- Automatización industrial: control de calidad y supervisión de seguridad en tiempo real
+- Videojuegos y RA/RV: las experiencias inmersivas exigen una latencia imperceptible
 
-**Eficiencia Económica**
-- Telecomunicaciones: Procesamiento local de millones de lecturas de sensores IoT.
-- Retail: Análisis en tienda sin costos masivos de ancho de banda.
-- Ciudades inteligentes: Inteligencia distribuida en miles de dispositivos.
+**Eficiencia económica**
+- Telecomunicaciones: procesamiento local de millones de lecturas de sensores IoT
+- Comercio minorista: análisis en tienda sin enormes costes de ancho de banda
+- Ciudades inteligentes: inteligencia distribuida entre miles de dispositivos
 
-## Industrias Transformadas por la IA en el Edge
+## Industrias transformadas por la IA en el edge
 
-### 🏭 **Manufactura e Industria 4.0**
-- **Mantenimiento Predictivo**: Modelos de IA en equipos industriales predicen fallos antes de que ocurran.
-- **Control de Calidad**: Detección de defectos en tiempo real en líneas de producción.
-- **Monitoreo de Seguridad**: Detección inmediata de peligros y respuesta.
-- **Cadena de Suministro**: Gestión inteligente de inventarios en cada nodo.
+### 🏭 **Fabricación e Industria 4.0**
+- **Mantenimiento predictivo**: Los modelos de IA en equipos industriales predicen fallos antes de que ocurran
+- **Control de calidad**: Detección de defectos en tiempo real en las líneas de producción
+- **Supervisión de seguridad**: Detección y respuesta inmediatas ante peligros
+- **Cadena de suministro**: Gestión inteligente del inventario en cada nodo
 
-**Impacto Real**: Siemens utiliza IA en el Edge para mantenimiento predictivo, reduciendo el tiempo de inactividad en un 30-50% y los costos de mantenimiento en un 25%.
+**Ejemplo de caso de uso**: Un modelo local puede analizar los datos de los sensores del equipo y ayudar a señalar condiciones que el equipo de mantenimiento debe investigar.
 
-### 🏥 **Salud y Dispositivos Médicos**
-- **Imágenes Diagnósticas**: Análisis de rayos X y resonancias magnéticas con IA en el punto de atención.
-- **Monitoreo de Pacientes**: Evaluación continua de la salud mediante dispositivos portátiles.
-- **Asistencia Quirúrgica**: Guía en tiempo real durante procedimientos.
-- **Descubrimiento de Medicamentos**: Procesamiento local de simulaciones moleculares.
+### 🏥 **Sanidad y dispositivos médicos**
+- **Diagnóstico por imágenes**: Análisis de radiografías y resonancias magnéticas con IA en el punto de atención
+- **Monitorización de pacientes**: Evaluación continua de la salud mediante dispositivos ponibles
+- **Asistencia quirúrgica**: Orientación en tiempo real durante los procedimientos
+- **Descubrimiento de fármacos**: Procesamiento local de simulaciones moleculares
 
-**Impacto Real**: Las soluciones de IA en el Edge de Philips permiten a los radiólogos diagnosticar condiciones un 40% más rápido manteniendo un 99% de precisión.
+**Ejemplo de caso de uso**: Un flujo de trabajo de diagnóstico por imágenes puede ejecutar un modelo cerca del dispositivo para ayudar a priorizar imágenes para la revisión clínica. Todo uso clínico requiere validación y supervisión adecuadas.
 
-### 🚗 **Sistemas Autónomos y Transporte**
-- **Vehículos Autónomos**: Toma de decisiones en fracciones de segundo para navegación y seguridad.
-- **Gestión del Tráfico**: Control inteligente de intersecciones y optimización del flujo.
-- **Operaciones de Flotas**: Optimización de rutas en tiempo real y monitoreo de la salud de los vehículos.
-- **Logística**: Robots autónomos en almacenes y sistemas de entrega.
+### 🚗 **Sistemas autónomos y transporte**
+- **Vehículos autónomos**: Toma de decisiones en fracciones de segundo para la navegación y la seguridad
+- **Gestión del tráfico**: Control inteligente de intersecciones y optimización del flujo
+- **Operaciones de flotas**: Optimización de rutas en tiempo real y supervisión del estado de los vehículos
+- **Logística**: Robots autónomos de almacén y sistemas de reparto
 
-**Impacto Real**: El sistema Full Self-Driving de Tesla procesa datos de sensores localmente, tomando más de 40 decisiones por segundo para una navegación autónoma segura.
+**Ejemplo de caso de uso**: Un vehículo puede procesar datos de sensores localmente para respaldar funciones de navegación y asistencia al conductor. Los sistemas críticos para la seguridad requieren una validación rigurosa.
 
-### 🏙️ **Ciudades Inteligentes e Infraestructura**
-- **Seguridad Pública**: Detección de amenazas en tiempo real y respuesta a emergencias.
-- **Gestión Energética**: Optimización de redes inteligentes e integración de energía renovable.
-- **Monitoreo Ambiental**: Seguimiento de calidad del aire, contaminación acústica y clima.
-- **Planeación Urbana**: Análisis del flujo de tráfico y optimización de infraestructura.
+### 🏙️ **Ciudades e infraestructuras inteligentes**
+- **Seguridad pública**: Detección de amenazas y respuesta ante emergencias en tiempo real
+- **Gestión energética**: Optimización de redes eléctricas inteligentes e integración de energías renovables
+- **Monitorización medioambiental**: Seguimiento de la calidad del aire, la contaminación acústica y el clima
+- **Planificación urbana**: Análisis del flujo del tráfico y optimización de infraestructuras
 
-**Impacto Real**: La iniciativa de ciudad inteligente de Singapur utiliza más de 100,000 sensores de IA en el Edge para la gestión del tráfico, reduciendo los tiempos de traslado en un 25%.
+**Ejemplo de caso de uso**: Un sistema de tráfico puede procesar localmente los datos de cámaras o sensores y compartir solo la información necesaria para la gestión del tráfico.
 
-### 📱 **Tecnología de Consumo y Móvil**
-- **IA en Smartphones**: Fotografía mejorada, asistentes de voz y personalización.
-- **Hogares Inteligentes**: Automatización inteligente y sistemas de seguridad.
-- **Dispositivos Portátiles**: Monitoreo de salud y optimización de fitness.
-- **Juegos**: Mejora de gráficos en tiempo real y optimización de la jugabilidad.
+### 📱 **Tecnología de consumo y dispositivos móviles**
+- **IA en teléfonos inteligentes**: Fotografía mejorada, asistentes de voz y personalización
+- **Hogares inteligentes**: Automatización inteligente y sistemas de seguridad
+- **Dispositivos ponibles**: Monitorización de la salud y optimización de la actividad física
+- **Videojuegos**: Mejora de gráficos en tiempo real y optimización del juego
 
-**Impacto Real**: El Neural Engine de Apple procesa 15.8 billones de operaciones por segundo localmente, habilitando funciones como traducción de idiomas en tiempo real y fotografía computacional.
+**Ejemplo de caso de uso**: Los teléfonos y PC pueden ejecutar modelos de imágenes y lenguaje localmente para ofrecer funciones como la mejora de imágenes o la traducción.
 
-## Modelos de Lenguaje Pequeños: El Motor de la IA en el Edge
+## Modelos de lenguaje pequeños: el motor de la IA en el edge
 
-### ¿Qué son los Modelos de Lenguaje Pequeños (SLMs)?
+### ¿Qué son los modelos de lenguaje pequeños (SLM)?
 
-Los SLMs son **versiones comprimidas y optimizadas** de modelos de lenguaje grandes, diseñados específicamente para despliegues en el Edge:
+Los modelos de lenguaje pequeños (SLM) son modelos de lenguaje diseñados o adaptados para utilizar menos recursos que muchos modelos de lenguaje grandes. Su tamaño y capacidades varían según el modelo:
 
-- **Phi-4**: 14B parámetros, optimizado para razonamiento y generación de código.
-- **Gemma 2B/7B**: Modelos eficientes de Google para diversas tareas de NLP.
-- **Mistral-7B**: Modelo de alto rendimiento con licencia amigable para uso comercial.
-- **Serie Qwen**: Modelos multilingües de Alibaba optimizados para despliegue móvil.
+- **Phi-4**: Un miembro de la familia de modelos con 14B parámetros, diseñado para tareas de razonamiento y lenguaje
+- **Gemma 3**: La familia de modelos de Google, con distintos tamaños y capacidades según la variante
+- **Mistral**: Una familia de modelos de lenguaje; comprueba la licencia y los requisitos de implementación del modelo seleccionado
+- **Qwen**: Una familia de modelos multilingües cuyas capacidades y licencias varían según la versión
 
-### La Ventaja de los SLMs
+### Las ventajas de los SLM
 
-| Capacidad | Modelos de Lenguaje Grandes | Modelos de Lenguaje Pequeños |
-|-----------|-----------------------------|-----------------------------|
-| **Tamaño** | 70B-405B parámetros | 1B-14B parámetros |
-| **Memoria** | 40-200GB RAM | 2-16GB RAM |
-| **Velocidad de Inferencia** | 2-10 segundos | 50-500ms |
-| **Despliegue** | Servidores de alta gama | Smartphones, dispositivos embebidos |
-| **Costo** | $1000s/mes | Costo único de hardware |
-| **Privacidad** | Datos enviados a la nube | Procesamiento local |
+| Característica | Modelos de lenguaje grandes | Modelos de lenguaje pequeños |
+|------------|----------------------|----------------------|
+| **Tamaño** | A menudo grande, pero varía según el modelo | A menudo más pequeño, pero varía según el modelo |
+| **Memoria** | Depende del modelo, el contexto y la configuración de servicio | Depende del modelo, la cuantización, el contexto y el entorno de ejecución |
+| **Velocidad de inferencia** | Mídela para el modelo y la carga de trabajo | Mídela en el dispositivo de destino y con la carga de trabajo prevista |
+| **Implementación** | Normalmente se alojan en servidores | Pueden ejecutarse en PC, teléfonos o dispositivos integrados que cumplan sus requisitos |
+| **Coste** | Puede incluir costes continuos de alojamiento y uso | Evita algunos costes de inferencia en la nube, pero sigue utilizando hardware y energía locales |
+| **Privacidad** | El tratamiento de datos depende del servicio y su configuración | El procesamiento local puede mantener los datos en el dispositivo si la aplicación está configurada para ello |
 
-### Realidad del Rendimiento
+### Una comprobación realista del rendimiento
 
-Los SLMs modernos logran capacidades notables:
-- **90% del rendimiento de GPT-3.5** en muchas tareas.
-- **Conversación en tiempo real**.
-- **Generación y depuración de código**.
-- **Traducción multilingüe**.
-- **Análisis y resumen de documentos**.
+Los SLM pueden realizar tareas útiles en hardware limitado, pero no existe una única cifra de rendimiento aplicable a todos los modelos y tareas. Compara las opciones con indicaciones representativas y mide la latencia, la calidad y el uso de recursos en el hardware donde tengas previsto implementarlas.
 
-## Objetivos de Aprendizaje
+Según el modelo y el entorno de ejecución, las aplicaciones con SLM pueden permitir conversaciones, asistencia para programar, traducción y resumen de documentos.
 
-Al completar este curso de EdgeAI para Principiantes, podrás:
+## Objetivos de aprendizaje
 
-### 🎯 **Conocimientos Fundamentales**
-- Comprender los impulsores técnicos y comerciales detrás de la adopción de IA en el Edge.
-- Comparar arquitecturas de IA en el Edge y en la nube y sus casos de uso apropiados.
-- Identificar las características y capacidades de diferentes familias de SLMs.
-- Analizar los requisitos de hardware para el despliegue de IA en el Edge.
+Al completar este curso de EdgeAI para principiantes, podrás:
 
-### 🛠️ **Habilidades Técnicas**
-- Desplegar SLMs en diversas plataformas (Windows, móvil, embebido, híbrido nube-edge).
-- Optimizar modelos para restricciones del Edge utilizando cuantización, poda y compresión.
-- Implementar aplicaciones de IA en el Edge listas para producción con monitoreo y escalabilidad.
-- Construir sistemas multiagente y marcos de llamadas de funciones para flujos de trabajo complejos.
+### 🎯 **Conocimientos básicos**
+- Comprender los factores técnicos y empresariales que impulsan la adopción de la IA en el edge
+- Comparar las arquitecturas de IA en el edge y en la nube, y sus casos de uso adecuados
+- Identificar las características y capacidades de distintas familias de SLM
+- Analizar los requisitos de hardware para implementar IA en el edge
 
-### 🏗️ **Implementación Práctica**
-- Crear aplicaciones de chat con cambio de modelo local y gestión de conversaciones.
-- Desarrollar sistemas RAG (Generación Aumentada por Recuperación) con procesamiento local de documentos.
-- Construir enrutadores de modelos que seleccionen inteligentemente entre modelos de IA especializados.
-- Diseñar marcos de API con transmisión, monitoreo de salud y manejo de errores.
+### 🛠️ **Habilidades técnicas**
+- Implementar SLM en diversas plataformas (Windows, dispositivos móviles, sistemas integrados e híbridos de nube y edge)
+- Optimizar modelos para las limitaciones del edge mediante cuantización, poda y compresión
+- Implementar aplicaciones de IA en el edge listas para producción, con supervisión y escalado
+- Crear sistemas multiagente y marcos de llamada a funciones para flujos de trabajo complejos
 
-### 🚀 **Despliegue en Producción**
-- Establecer pipelines de SLMOps para versionado, pruebas y despliegue de modelos.
-- Implementar mejores prácticas de seguridad para aplicaciones de IA en el Edge.
-- Diseñar arquitecturas escalables que equilibren el procesamiento en el Edge y en la nube.
-- Crear estrategias de monitoreo y mantenimiento para sistemas de IA en el Edge en producción.
+### 🏗️ **Implementación práctica**
+- Crear aplicaciones de chat con cambio local de modelos y gestión de conversaciones
+- Desarrollar RAG (Generación aumentada por recuperación) con procesamiento local de documentos
+- Crear enrutadores de modelos que seleccionen de forma inteligente entre modelos de IA especializados
+- Diseñar marcos de API con transmisión en flujo, supervisión del estado y gestión de errores
 
-## Resultados de Aprendizaje
+### 🚀 **Implementación en producción**
+- Establecer canalizaciones de SLMOps para el control de versiones, las pruebas y la implementación de modelos
+- Implementar prácticas recomendadas de seguridad para aplicaciones de IA en el edge
+- Diseñar arquitecturas escalables que equilibren el procesamiento en el edge y en la nube
+- Crear estrategias de supervisión y mantenimiento para sistemas de IA en el edge en producción
 
-Al finalizar el curso, estarás preparado para:
+## Resultados del aprendizaje
 
-### **Dominio Técnico**
-✅ **Desplegar soluciones de IA en el Edge listas para producción** en Windows, móvil y plataformas embebidas.  
-✅ **Optimizar modelos de IA para restricciones del Edge**, logrando una reducción del tamaño del 75% con una retención del rendimiento del 85%.  
-✅ **Construir sistemas de agentes inteligentes** con llamadas de funciones y orquestación multi-modelo.  
-✅ **Crear arquitecturas híbridas Edge-Nube escalables** para aplicaciones empresariales.
+Al finalizar el curso, podrás:
 
-### **Aplicaciones Industriales**
-✅ **Diseñar soluciones para manufactura** con mantenimiento predictivo y control de calidad.  
-✅ **Desarrollar aplicaciones de salud** con procesamiento de datos de pacientes que cumplan con la privacidad.  
-✅ **Construir sistemas automotrices** para toma de decisiones en tiempo real y seguridad.  
-✅ **Crear infraestructura para ciudades inteligentes** con monitoreo de tráfico, seguridad y medio ambiente.
+### **Dominio técnico**
+✅ **Implementar soluciones de IA en el edge listas para producción** en plataformas Windows, móviles e integradas  
+✅ **Evaluar la optimización de modelos para las limitaciones del edge**, incluidos sus efectos en el tamaño, la latencia y la calidad de las tareas
+✅ **Crear sistemas de agentes inteligentes** con llamadas a funciones y orquestación de varios modelos  
+✅ **Crear arquitecturas híbridas escalables de edge y nube** para aplicaciones empresariales
 
-### **Avance Profesional**
-✅ **Arquitecto de Soluciones EdgeAI**: Diseñar estrategias completas de IA en el Edge.  
-✅ **Ingeniero de ML (Especialización en Edge)**: Optimizar y desplegar modelos para entornos en el Edge.  
-✅ **Desarrollador de IoT con IA**: Crear sistemas IoT inteligentes con procesamiento local.  
-✅ **Desarrollador de IA Móvil**: Construir aplicaciones móviles con inferencia local.
+### **Aplicaciones industriales**
+✅ **Diseñar soluciones de fabricación** para el mantenimiento predictivo y el control de calidad  
+✅ **Desarrollar aplicaciones sanitarias** con procesamiento de datos de pacientes que cumpla los requisitos de privacidad  
+✅ **Crear sistemas automotrices** para la toma de decisiones en tiempo real y la seguridad  
+✅ **Crear infraestructura para ciudades inteligentes** para la supervisión del tráfico, la seguridad y el medioambiente
 
-## Arquitectura del Curso
+### **Progreso profesional**
+✅ **Arquitecto de soluciones de IA en el edge**: Diseñar estrategias integrales de IA en el edge  
+✅ **Ingeniero de ML (Especialización en edge)**: Optimizar e implementar modelos en entornos edge  
+✅ **Desarrollador de IA para IoT**: Crear sistemas IoT inteligentes con procesamiento local  
+✅ **Desarrollador de IA móvil**: Crear aplicaciones móviles basadas en IA con inferencia local
 
-Este curso sigue un enfoque de **maestría progresiva**:
+## Estructura del curso
+
+Este curso sigue un **enfoque de dominio progresivo**:
 
 ### **Fase 1: Fundamentos** (Módulos 01-02)
-Construir comprensión conceptual y explorar familias de modelos.
+Desarrolla una comprensión conceptual y explora las familias de modelos
 
 ### **Fase 2: Implementación** (Módulos 03-04) 
-Dominar técnicas de despliegue y optimización.
+Domina las técnicas de implementación y optimización
 
 ### **Fase 3: Producción** (Módulos 05-06)
-Aprender SLMOps y marcos avanzados de agentes.
+Aprende SLMOps y marcos avanzados de agentes
 
 ### **Fase 4: Especialización** (Módulos 07-08)
-Implementación específica por plataforma y ejemplos completos.
+Implementación específica para cada plataforma y ejemplos completos
 
-## Métricas de Éxito
+## Indicadores de éxito
 
-Sigue tu progreso con estos resultados concretos:
+Haz un seguimiento de tu progreso con estos resultados concretos:
 
-- **Proyectos de Portafolio**: Más de 10 aplicaciones listas para producción en múltiples industrias.
-- **Benchmarks de Rendimiento**: Modelos funcionando con tiempos de inferencia <500ms en dispositivos Edge.
-- **Objetivos de Despliegue**: Aplicaciones funcionando en Windows, móvil y plataformas embebidas.
-- **Preparación Empresarial**: Soluciones con marcos de monitoreo, escalabilidad y seguridad.
+- **Proyectos de portafolio**: Completa y documenta una o más aplicaciones de ejemplo
+- **Pruebas de rendimiento**: Mide la latencia del modelo y el uso de recursos en el dispositivo edge que elijas
+- **Plataformas de destino**: Aplicaciones en ejecución en plataformas Windows, móviles e integradas
+- **Preparación empresarial**: Soluciones con marcos de supervisión, escalado y seguridad
 
-## Comenzando
+## Cómo empezar
 
-¿Listo para transformar tu comprensión del despliegue de IA? Tu viaje comienza con **[Módulo 01: Fundamentos de EdgeAI](./Module01/README.md)**, donde explorarás las bases técnicas que hacen posible la IA en el Edge y examinarás estudios de caso reales de líderes de la industria.
+¿Listo para transformar tu comprensión de la implementación de IA? Tu recorrido comienza con el **[Módulo 01: Fundamentos de EdgeAI](./Module01/README.md)**, donde explorarás los fundamentos técnicos que hacen posible la IA en el edge y examinarás casos prácticos reales de líderes del sector.
 
-**Próximo Paso**: [📚 Módulo 01 - Fundamentos de EdgeAI →](./Module01/README.md)
-
----
-
-**El futuro de la IA es local, inmediato y privado. Domina la IA en el Edge para construir la próxima generación de aplicaciones inteligentes.**
+**Siguiente paso**: [📚 Módulo 01 - Fundamentos de EdgeAI →](./Module01/README.md)
 
 ---
 
+**El futuro de la IA es local, inmediato y privado. Domina la IA en el edge para crear la próxima generación de aplicaciones inteligentes.**
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,6 +1,6 @@
 # Foundry Local as API Sample
 
-This sample demonstrates how to use Microsoft Foundry Local as a REST API service without relying on the OpenAI SDK. It showcases direct HTTP integration patterns for maximum control and customization.
+This sample uses the Foundry Local v2 Python SDK to load catalog models and start its optional HTTP service, then demonstrates direct HTTP integration patterns.
 
 ## Overview
 
@@ -21,8 +21,9 @@ Based on Microsoft's official Foundry Local patterns, this sample provides:
 
 2. **Python Dependencies**
    ```bash
-   pip install foundry-local-sdk requests asyncio aiohttp
+   pip install foundry-local-sdk==2.5.0 requests aiohttp
    ```
+   Use Python 3.11–3.13 with the shared Module08 requirements.
 
 ## Architecture
 
@@ -62,28 +63,27 @@ Based on Microsoft's official Foundry Local patterns, this sample provides:
 
 ### Basic API Integration
 ```python
-from api_client import FoundryAPIClient
+from api_client import CompletionRequest, FoundryAPIClient, ResponseStatus
 
-# Initialize the API client
-client = FoundryAPIClient()
-
-# Simple completion
-response = await client.complete(
-    prompt="Explain quantum computing",
-    model="phi-4-mini",
-    max_tokens=500
-)
-print(response.content)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    response = await client.complete(
+        CompletionRequest(prompt="Explain quantum computing", max_tokens=500)
+    )
+    if response.status != ResponseStatus.SUCCESS:
+        raise RuntimeError(response.error_message)
+    print(response.content)
 ```
 
 ### Streaming Integration
 ```python
 # Stream responses for real-time applications
-async for chunk in client.stream_complete(
-    prompt="Write a story about AI",
-    model="phi-4-mini"
-):
-    print(chunk.content, end="", flush=True)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    async for chunk in client.stream_complete(
+        CompletionRequest(prompt="Write a story about AI", stream=True)
+    ):
+        if chunk.status != ResponseStatus.SUCCESS:
+            raise RuntimeError(chunk.error_message)
+        print(chunk.content, end="", flush=True)
 ```
 
 ### Health Monitoring
@@ -115,12 +115,12 @@ print(f"Memory Usage: {health.memory_usage}")
 
 ## Microsoft Foundry Local Integration
 
-This sample follows Microsoft's official patterns:
+This sample follows the Foundry Local v2.5.0 Python SDK pattern:
 
-1. **SDK Integration**: Uses `FoundryLocalManager` for service management
+1. **SDK Integration**: Initializes `Configuration` and uses the `FoundryLocalManager` singleton
 2. **REST Endpoints**: Direct calls to `/v1/chat/completions` and other endpoints
-3. **Authentication**: Proper API key handling for local services
-4. **Model Management**: Catalog listing, downloading, and loading patterns
+3. **Authentication**: Uses the local service API key value `none`
+4. **Model Management**: Catalog lookup, download, load, and unload through model handles
 5. **Error Handling**: Microsoft-recommended error codes and responses
 
 ## Getting Started
@@ -148,7 +148,7 @@ This sample follows Microsoft's official patterns:
 ## Configuration
 
 Environment variables for customization:
-- `FOUNDRY_MODEL`: Default model to use (default: "phi-4-mini")
+- `FOUNDRY_MODEL`: Default model to use (default: "qwen3-0.6b")
 - `FOUNDRY_TIMEOUT`: Request timeout in seconds (default: 30)
 - `FOUNDRY_RETRIES`: Number of retry attempts (default: 3)
 - `FOUNDRY_LOG_LEVEL`: Logging level (default: "INFO")
@@ -165,26 +165,18 @@ Environment variables for customization:
 
 ### Common Issues
 
-**Service Not Running**
+**Service Not Responding**
 ```bash
-# Check Foundry Local status
-foundry status
-
-# Start if needed
-foundry start
+# The sample starts the optional service and reads its URL from manager.urls.
 ```
 
 **Model Loading Issues**
 ```bash
-# List available models
-foundry model list
-
-# Download specific model
-foundry model download phi-4-mini
+# Inspect aliases with manager.catalog.list_models(); the sample downloads the selected alias.
 ```
 
 **Connection Errors**
-- Verify Foundry Local is running on correct port
+- Check that the selected model alias exists in the SDK catalog
 - Check firewall settings
 - Ensure proper authentication headers
 
@@ -212,3 +204,7 @@ After completing this sample, you will understand:
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

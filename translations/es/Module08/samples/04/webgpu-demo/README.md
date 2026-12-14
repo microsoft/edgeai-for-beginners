@@ -1,25 +1,25 @@
-# Demo de WebGPU + ONNX Runtime
+# Demostración de WebGPU + ONNX Runtime
 
-Este demo muestra cómo ejecutar modelos de IA directamente en el navegador utilizando WebGPU para aceleración de hardware y ONNX Runtime Web.
+Esta demostración muestra cómo ejecutar modelos de IA directamente en el navegador mediante WebGPU para la aceleración por hardware y ONNX Runtime Web.
 
-## Qué Demuestra Esto
+## Qué demuestra
 
-- **IA en el navegador**: Ejecuta modelos completamente en el navegador
-- **Aceleración con WebGPU**: Inferencia acelerada por hardware cuando está disponible
+- **IA en el navegador**: Ejecuta modelos íntegramente en el navegador
+- **Aceleración de WebGPU**: Inferencia acelerada por hardware cuando esté disponible
 - **Privacidad ante todo**: Ningún dato sale de tu dispositivo
 - **Sin instalación**: Funciona en cualquier navegador compatible
-- **Fallback sin problemas**: Cambia al CPU si WebGPU no está disponible
+- **Alternativa gradual**: Usa la CPU como alternativa si WebGPU no está disponible
 
 ## Requisitos
 
-**Compatibilidad del navegador:**
+**Compatibilidad con navegadores:**
 - Chrome/Edge 113+ con WebGPU habilitado
-- Verifica el estado de WebGPU: `chrome://gpu`
-- Habilita WebGPU: `chrome://flags/#enable-unsafe-webgpu`
+- Comprobar el estado de WebGPU: `chrome://gpu`
+- Habilitar WebGPU: `chrome://flags/#enable-unsafe-webgpu`
 
-## Ejecutar el Demo
+## Ejecutar la demostración
 
-### Opción 1: Servidor Local (Recomendado)
+### Opción 1: Servidor local (Recomendado)
 
 ```cmd
 # Navigate to the demo directory
@@ -31,83 +31,87 @@ python -m http.server 5173
 # Open browser to http://localhost:5173
 ```
 
-### Opción 2: Servidor en Vivo de VS Code
+### Opción 2: Live Server de VS Code
 
-1. Instala la extensión "Live Server" en VS Code
-2. Haz clic derecho en `index.html` → "Open with Live Server"
-3. El demo se abrirá automáticamente en el navegador
+1. Instala la extensión «Live Server» en VS Code
+2. Haz clic con el botón derecho `index.html` → «Abrir con Live Server»
+3. La demostración se abre automáticamente en el navegador
 
-## Qué Verás
+## Qué verás
 
-1. **Detección de WebGPU**: Verifica la compatibilidad del navegador
-2. **Carga del Modelo**: Descarga e inicializa el clasificador MNIST
-3. **Ejecución de Inferencia**: Realiza predicciones con datos de muestra
-4. **Métricas de Rendimiento**: Muestra el tiempo de carga y velocidad de inferencia
-5. **Visualización de Resultados**: Confianza de predicción y resultados en bruto
+1. **Detección de WebGPU**: Comprueba la compatibilidad del navegador
+2. **Carga del modelo**: Descarga e inicializa el clasificador MNIST
+3. **Ejecución de inferencia**: Realiza una predicción con datos de muestra
+4. **Métricas de rendimiento**: Muestra el tiempo de carga y la velocidad de inferencia
+5. **Visualización de resultados**: Confianza de la predicción y resultados sin procesar
 
-## Rendimiento Esperado
+## Rendimiento esperado
 
-| Proveedor de Ejecución | Carga del Modelo | Inferencia | Notas |
-|------------------------|------------------|------------|-------|
-| **WebGPU**             | ~2-5s           | ~10-50ms   | Acelerado por hardware |
-| **CPU (WASM)**         | ~2-5s           | ~50-200ms  | Fallback por software |
+| Proveedor de ejecución | Carga del modelo | Inferencia | Notas |
+|-------------------|------------|-----------|-------|
+| **WebGPU** | ~2-5 s | ~10-50 ms | Aceleración por hardware |
+| **CPU (WASM)** | ~2-5 s | ~50-200 ms | Alternativa por software |
 
-## Solución de Problemas
+## Solución de problemas
 
-**WebGPU No Disponible:**
+**WebGPU no está disponible:**
 - Actualiza a Chrome/Edge 113+
 - Habilita WebGPU en `chrome://flags`
-- Verifica que los controladores de GPU estén actualizados
-- El demo cambiará automáticamente al CPU
+- Comprueba que los controladores de la GPU estén actualizados
+- La demostración cambiará automáticamente a la CPU como alternativa
 
-**Errores de Carga:**
-- Asegúrate de estar sirviendo vía HTTP (no file://)
-- Verifica la conexión de red para la descarga del modelo
-- Confirma que CORS no esté bloqueando el modelo ONNX
+**Errores de carga:**
+- Asegúrate de servir el contenido mediante HTTP (no file://)
+- Comprueba la conexión de red para descargar el modelo
+- Verifica que CORS no esté bloqueando el modelo ONNX
 
-**Problemas de Rendimiento:**
-- WebGPU ofrece una mejora significativa en velocidad frente al CPU
+**Problemas de rendimiento:**
+- WebGPU ofrece una mejora significativa de velocidad frente a la CPU
 - La primera ejecución puede ser más lenta debido a la descarga del modelo
 - Las ejecuciones posteriores usan la caché del navegador
 
 ## Integración con Foundry Local
 
-Este demo de WebGPU complementa Foundry Local mostrando:
+Esta demostración de WebGPU complementa Foundry Local al mostrar:
 
-- **Inferencia en el cliente** para máxima privacidad
-- **Capacidades offline** cuando no hay internet disponible  
-- **Despliegue en el borde** para entornos con recursos limitados
+- **Inferencia en el cliente** para una privacidad máxima
+- **Capacidades sin conexión** cuando no haya Internet  
+- **Implementación en el borde** para entornos con recursos limitados
 - **Arquitecturas híbridas** que combinan inferencia local y en servidor
 
-Para aplicaciones en producción, considera:
-- Usar Foundry Local para inferencia en el servidor
-- Usar WebGPU para preprocesamiento/postprocesamiento en el cliente
-- Implementar enrutamiento inteligente entre inferencia local/remota
+Para aplicaciones de producción, considera lo siguiente:
+- Usar Foundry Local para la inferencia en el servidor
+- Usar WebGPU para el preprocesamiento en el cliente/posprocesamiento
+- Implementar un enrutamiento inteligente entre la inferencia local/y remota
 
-## Detalles Técnicos
+## Detalles técnicos
 
-**Modelo Utilizado:**
-- Clasificador de dígitos MNIST (formato ONNX)
-- Entrada: Imágenes en escala de grises de 28x28
-- Salida: Distribución de probabilidad de 10 clases
-- Tamaño: ~500KB (descarga rápida)
+**Modelo utilizado:**
+- Clasificador de dígitos MNIST (Formato ONNX)
+- Entrada: imágenes en escala de grises de 28x28
+- Salida: distribución de probabilidad de 10 clases
+- Tamaño: ~500 KB (descarga rápida)
 
 **ONNX Runtime Web:**
-- Proveedor de ejecución WebGPU para aceleración con GPU
-- Proveedor de ejecución WASM para fallback en CPU
-- Optimización automática y optimización de gráficos
+- Proveedor de ejecución WebGPU para aceleración por GPU
+- Proveedor de ejecución WASM como alternativa para la CPU
+- Optimización automática y optimización del grafo
 
-**APIs del Navegador:**
-- WebGPU para acceso al hardware
+**API del navegador:**
+- WebGPU para acceder al hardware
 - Web Workers para procesamiento en segundo plano (mejora futura)
-- WebAssembly para cálculos eficientes
+- WebAssembly para un cálculo eficiente
 
-## Próximos Pasos
+## Próximos pasos
 
-- Prueba con modelos ONNX personalizados
-- Implementa carga de imágenes reales y clasificación
-- Añade inferencia en streaming para modelos más grandes
-- Integra entrada de cámara/micrófono
+- Probar con modelos ONNX personalizados
+- Implementar la carga y clasificación de imágenes reales
+- Añadir inferencia en flujo continuo para modelos más grandes
+- Integrar con la cámara/entrada de micrófono
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

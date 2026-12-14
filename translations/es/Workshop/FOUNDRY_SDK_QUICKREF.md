@@ -1,10 +1,13 @@
-# SDK Local de Foundry - Referencia Rápida
+# SDK de Foundry Local: referencia rápida
+
+Los ejemplos están dirigidos al SDK de Foundry Local para Python 2.5.0. El producto ya está disponible de forma general, pero PyPI
+clasifica este paquete de Python como Alpha; la CLI de Foundry Local está en versión preliminar.
 
 ## Instalación
 
 ```bash
-# Install SDK
-pip install foundry-local-sdk openai
+# Install the pinned Python SDK
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install Foundry Local service
 # Windows
@@ -15,46 +18,53 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-## Gestión de Servicios
+## Administración del servicio
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # List models
-foundry model ls
+foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 
 # Get model info
-foundry model info phi-4-mini
+foundry model info qwen3-0.6b
 ```
 
-## Patrón Básico de Uso
+## Patrón de uso básico
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
-# Initialize manager (starts service if needed)
-alias = "phi-4-mini"
-manager = FoundryLocalManager(alias)
-
-# Create OpenAI-compatible client
-client = OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+alias = "qwen3-0.6b"
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
 )
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
 
-# Get model ID
-model_id = manager.get_model_info(alias).id
+# Download and load the catalog model.
+model = manager.catalog.get_model(alias)
+if model is None:
+    raise ValueError(f"Model {alias!r} was not found in the catalog")
+model.download()
+model.load()
+model_id = model.id
+
+# Start the optional service before reading its bound endpoint.
+manager.start_web_service()
+client = OpenAI(base_url=f"{manager.urls[0].rstrip('/')}/v1", api_key="none")
 
 # Chat completion
 response = client.chat.completions.create(
@@ -65,7 +75,7 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)
 ```
 
-## Respuesta en Streaming
+## Respuesta en streaming
 
 ```python
 stream = client.chat.completions.create(
@@ -79,7 +89,7 @@ for chunk in stream:
         print(chunk.choices[0].delta.content, end="", flush=True)
 ```
 
-## Utilidades de Taller (Simplificadas)
+## Utilidades del taller (Simplificadas)
 
 ```python
 from workshop_utils import chat_once
@@ -96,7 +106,7 @@ print(text)
 print(f"Tokens used: {usage.total_tokens}")
 ```
 
-## Variables de Entorno
+## Variables de entorno
 
 ```python
 import os
@@ -110,69 +120,73 @@ os.environ['RETRY_ON_FAIL'] = '1'
 # Set retry delay
 os.environ['RETRY_BACKOFF'] = '2.0'
 
-# Custom endpoint
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:8000'
+# Connect to an existing local or remote service
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>'
+
+# Optional: bind the SDK-managed local service to a custom address
+os.environ['FOUNDRY_LOCAL_BIND_URL'] = 'http://127.0.0.1:<port>'
 ```
 
-## Alias Comunes de Modelos
+## Alias de modelos comunes
 
-| Alias | Tamaño | Mejor Para |
-|-------|--------|------------|
-| `phi-4-mini` | ~4B | General, resumen |
+| Alias | Tamaño | Ideal para |
+|-------|------|----------|
+| `qwen3-0.6b` | 0.6B | Chat pequeño compatible con CPU |
+| `phi-4-mini` | ~4B | Uso general, resúmenes |
 | `phi-3.5-mini` | ~3.5B | Código, refactorización |
 | `qwen2.5-0.5b` | ~0.5B | Clasificación rápida |
 | `qwen2.5-coder-0.5b` | ~0.5B | Generación de código |
-| `gemma-2b` | ~2B | Escritura creativa |
+| `qwen3-1.7b` | 1.7B | Escritura creativa |
 
-## Manejo de Errores
+## Manejo de errores
 
 ```python
 from openai import OpenAIError
 
 try:
-    text, usage = chat_once('phi-4-mini', messages=[...])
+    text, usage = chat_once('qwen3-0.6b', messages=[...])
 except RuntimeError as e:
     print(f"Manager initialization failed: {e}")
-    print("Check: foundry service status")
+    print("Check: foundry server status")
 except OpenAIError as e:
     print(f"API call failed: {e}")
-    print("Check: foundry model ls")
+    print("Check: foundry model list")
 except Exception as e:
     print(f"Unexpected error: {e}")
 ```
 
-## Solución de Problemas
+## Solución de problemas
 
-### Error de Conexión
+### Error de conexión
 ```bash
 # Check service
-foundry service status
+foundry server status
 
 # Restart
-foundry service stop
-foundry service start
+foundry server stop
+foundry server start
 
 # Test endpoint
-curl http://localhost:55769/health
+curl http://localhost:<port>/v1/models
 ```
 
-### Modelo No Encontrado
+### No se encuentra el modelo
 ```bash
 # List available
-foundry model ls
+foundry model list
 
 # Download if needed
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 ```
 
-### Error de Importación
+### Error de importación
 ```bash
 # Reinstall SDK
 pip uninstall foundry-local-sdk
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 ```
 
-## Avanzado: Múltiples Modelos
+## Avanzado: varios modelos
 
 ```python
 from workshop_utils import get_client
@@ -195,13 +209,13 @@ for alias, (client, model_id) in clients.items():
     print(f"{alias}: {response.choices[0].message.content}")
 ```
 
-## Consejos de Rendimiento
+## Consejos de rendimiento
 
-1. **Cachear Clientes**: Reutiliza instancias de `FoundryLocalManager`
-2. **Solicitudes en Lote**: Procesa múltiples prompts de forma secuencial
-3. **Ajustar max_tokens**: Menor = respuestas más rápidas
-4. **Precargar Modelos**: Descarga antes de usar en producción
-5. **Monitorear Uso**: Rastrea tokens con `SHOW_USAGE=1`
+1. **Almacenar en caché los clientes**: Reutiliza `FoundryLocalManager` instancias
+2. **Solicitudes por lotes**: Procesa varias indicaciones secuencialmente
+3. **Ajusta max_tokens**: Un valor más bajo significa respuestas más rápidas
+4. **Precargar modelos**: Descárgalos antes de usarlos en producción
+5. **Supervisar el uso**: Registra los tokens con `SHOW_USAGE=1`
 
 ## Recursos
 
@@ -212,20 +226,19 @@ for alias, (client, model_id) in clients.items():
 
 ---
 
-**Inicio Rápido:**
+**Inicio rápido:**
 ```bash
 # Install everything
 winget install Microsoft.FoundryLocal
-pip install foundry-local-sdk openai
-
-# Start service
-foundry service start
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Test in Python
-python -c "from foundry_local import FoundryLocalManager; from openai import OpenAI; m = FoundryLocalManager('phi-4-mini'); c = OpenAI(base_url=m.endpoint, api_key=m.api_key); r = c.chat.completions.create(model=m.get_model_info('phi-4-mini').id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; from openai import OpenAI; web=Configuration.WebService(urls='http://127.0.0.1:0'); FoundryLocalManager.initialize(Configuration(app_name='workshop', web=web)); m=FoundryLocalManager.instance; model=m.catalog.get_model('qwen3-0.6b'); model.download(); model.load(); m.start_web_service(); c=OpenAI(base_url=m.urls[0]+'/v1', api_key='none'); r=c.chat.completions.create(model=model.id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
 ```
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

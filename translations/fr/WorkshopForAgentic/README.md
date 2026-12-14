@@ -43,11 +43,11 @@ Cet atelier supporte plusieurs environnements matériels :
 ## Ce Dont Vous Aurez Besoin
 
 ### Checklist Logiciels ✅
-- **Python 3.10+** (votre langage de programmation)
-- **Ollama** (exécute les modèles IA sur votre machine)
-- **VS Code** (votre éditeur de code)
-- **Extension Python** (rend VS Code plus intelligent)
-- **Git** (pour récupérer le code)
+- **Python 3.11+** (Votre langage de programmation)
+- **Ollama** (Exécute des modèles d’IA sur votre machine)
+- **VS Code** (Votre éditeur de code)
+- **Python Extension** (Rend VS Code plus intelligent)
+- **Git** (Pour récupérer du code)
 
 ### Vérification Matérielle 💻
 - **Puis-je lancer ça ?** : 8 Go de RAM, 10 Go d’espace libre (fonctionne, mais peut être lent)
@@ -58,11 +58,11 @@ Cet atelier supporte plusieurs environnements matériels :
 
 ### Étape 1 : Boost Python
 
-Assurez-vous d’avoir Python 3.10 ou plus récent :
+Assurez-vous d’avoir Python 3.11 ou une version ultérieure :
 
 ```bash
 python --version
-# Doit afficher Python 3.10.x ou une version supérieure
+# Should show Python 3.11.x or higher
 ```
 
 Pas de Python ? Téléchargez-le depuis [python.org](https://python.org) — c’est gratuit !
@@ -107,10 +107,19 @@ Sérieusement, vous êtes prêt à démarrer. Construisons un peu de magie IA !
 Installez toutes les dépendances nécessaires à l’atelier :
 
 ```bash
-pip install -r ./Installations/requirements.txt -U
+python -m pip install -r WorkshopForAgentic/code/Installations/requirements.txt
 ```
 
 *Cela installera Microsoft Agent Framework et tous les packages requis. Prenez un café — la première installation peut prendre quelques minutes ! ☕*
+
+Exécutez cette commande depuis la racine du dépôt. Les exigences fixent des versions compatibles d’Agent Framework
+et d’Ollama Python ; DevUI et l’intégration Ollama sont des packages en préversion.
+Copiez `WorkshopForAgentic/code/.env.example` dans `WorkshopForAgentic/code/.env`
+et définissez `OLLAMA_CHAT_MODEL_ID` à `qwen3:8b`, qui figure dans la
+[Bibliothèque de modèles Ollama](https://ollama.com/library/qwen3). Les exemples de recherche
+nécessitent également une clé API Ollama dans `OLLAMA_API_KEY`: la recherche sur le Web est un service hébergé
+qui envoie des requêtes de recherche à Ollama, même si le chat s’exécute localement.
+Ne validez jamais votre clé dans le dépôt. Démarrez le serveur Ollama avant d’exécuter les exemples.
 
 ## Instructions de l’Atelier
 
@@ -144,6 +153,6 @@ Vous avez trouvé un bug ? Une idée ? Ouvrez une Issue ou un PR ! On adore la c
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Avertissement** :  
-Ce document a été traduit à l’aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous fassions de notre mieux pour garantir l’exactitude, veuillez noter que les traductions automatiques peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d’origine doit être considéré comme la source faisant foi. Pour des informations critiques, une traduction humaine professionnelle est recommandée. Nous déclinons toute responsabilité pour tout malentendu ou mauvaise interprétation résultant de l’utilisation de cette traduction.
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

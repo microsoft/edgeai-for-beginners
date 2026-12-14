@@ -43,11 +43,11 @@ Este taller soporta varios entornos de hardware:
 ## Lo que Necesitarás
 
 ### Lista de Software ✅
-- **Python 3.10+** (Tu lenguaje de programación)
-- **Ollama** (Ejecuta modelos de IA en tu máquina)
+- **Python 3.11+** (Tu lenguaje de programación)
+- **Ollama** (Ejecuta modelos de IA en tu equipo)
 - **VS Code** (Tu editor de código)
-- **Extensión de Python** (Para que VS Code sea más inteligente)
-- **Git** (Para obtener el código)
+- **Extensión de Python** (Hace que VS Code sea más inteligente)
+- **Git** (Para obtener código)
 
 ### Revisión de Hardware 💻
 - **¿Puedo correr esto?**: 8GB RAM, 10GB de espacio libre (funciona, pero puede ser lento)
@@ -58,11 +58,11 @@ Este taller soporta varios entornos de hardware:
 
 ### Paso 1: Potencia Python
 
-Asegúrate de tener Python 3.10 o superior:
+Asegúrate de tener Python 3.11 o una versión posterior:
 
 ```bash
 python --version
-# Debe mostrar Python 3.10.x o superior
+# Should show Python 3.11.x or higher
 ```
 
 ¿No tienes Python? Descárgalo en [python.org](https://python.org) — ¡es gratis!
@@ -107,10 +107,19 @@ En serio, ya estás listo para empezar. ¡Vamos a crear algo de magia con IA!
 Instala todas las dependencias necesarias para el taller:
 
 ```bash
-pip install -r ./Installations/requirements.txt -U
+python -m pip install -r WorkshopForAgentic/code/Installations/requirements.txt
 ```
 
 *Esto instalará Microsoft Agent Framework y todos los paquetes necesarios. Toma un café — ¡la primera configuración puede tomar algunos minutos! ☕*
+
+Ejecuta este comando desde la raíz del repositorio. Los requisitos fijan versiones compatibles de Agent Framework
+y Ollama Python; DevUI y la integración de Ollama son paquetes en vista previa.
+Copia `WorkshopForAgentic/code/.env.example` a `WorkshopForAgentic/code/.env`
+y establece `OLLAMA_CHAT_MODEL_ID` a `qwen3:8b`, que aparece en la
+[biblioteca de modelos de Ollama](https://ollama.com/library/qwen3). Los ejemplos de búsqueda
+también necesitan una clave de API de Ollama en `OLLAMA_API_KEY`: la búsqueda web es un
+servicio alojado y envía consultas de búsqueda a Ollama, aunque el chat se ejecuta localmente.
+No incluyas nunca tu clave en el repositorio. Inicia el servidor de Ollama antes de ejecutar los ejemplos.
 
 ## Instrucciones del Taller
 
@@ -144,6 +153,6 @@ Licencia MIT — ¡Crea cosas geniales, compártelas, mejora el mundo! 🌍
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Aviso Legal**:
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda la traducción profesional realizada por humanos. No nos hacemos responsables de ningún malentendido o interpretación errónea derivada del uso de esta traducción.
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

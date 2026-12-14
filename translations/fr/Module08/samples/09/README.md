@@ -1,10 +1,10 @@
-# Système d'Orchestration Multi-Agent - Foundry Local
+# Système d’orchestration multi-agents - Foundry Local
 
-Un système multi-agent avancé propulsé par Microsoft Foundry Local, démontrant la coordination intelligente des agents, la délégation de tâches spécialisées et des modèles de résolution collaborative de problèmes.
+Un système multi-agents avancé, optimisé par Microsoft Foundry Local, qui présente la coordination intelligente d’agents, la délégation de tâches spécialisées et des modèles collaboratifs de résolution de problèmes.
 
-## Aperçu
+## Vue d’ensemble
 
-Cet exemple illustre comment construire des systèmes d'agents IA sophistiqués en utilisant Foundry Local, en mettant en œuvre les modèles officiels de Microsoft pour les appels de fonctions, l'orchestration des agents et les flux de travail collaboratifs en IA.
+Cet exemple montre comment créer des systèmes d’agents IA sophistiqués avec Foundry Local, en mettant en œuvre les modèles officiels de Microsoft pour l’appel de fonctions, l’orchestration d’agents et les flux de travail collaboratifs d’IA.
 
 ## Architecture
 
@@ -31,45 +31,45 @@ Cet exemple illustre comment construire des systèmes d'agents IA sophistiqués 
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-## Fonctionnalités Clés
+## Fonctionnalités clés
 
-### 🤖 **Coordination Intelligente des Agents**
+### 🤖 **Coordination intelligente des agents**
 - Analyse dynamique des tâches et sélection des agents
 - Répartition automatique de la charge de travail
 - Agrégation et synthèse des résultats
-- Protocoles de communication inter-agents
+- Protocoles de communication interagents
 
-### 🔧 **Types d'Agents Spécialisés**
-- **Expert en Code** : Programmation, débogage, revue de code
-- **Analyste de Données** : Traitement des données, visualisation, insights
-- **Assistant de Recherche** : Collecte d'informations, synthèse
-- **Spécialiste en Rédaction** : Création de contenu, édition, documentation
-- **Résolveur de Problèmes** : Raisonnement complexe, prise de décision
+### 🔧 **Types d’agents spécialisés**
+- **Expert en code**: Programmation, débogage, révision de code
+- **Analyste de données**: Traitement des données, visualisation, informations clés
+- **Assistant de recherche**: Collecte d’informations, synthèse
+- **Spécialiste de la rédaction**: Création de contenu, révision, documentation
+- **Résolveur de problèmes**: Raisonnement complexe, prise de décision
 
-### ⚡ **Appels de Fonctions Avancés**
-- Modèles d'appels de fonctions Foundry Local de Microsoft
-- Définitions d'outils sécurisées par type
+### ⚡ **Appel de fonctions avancé**
+- Modèles d’appel de fonctions de Microsoft Foundry Local
+- Définitions d’outils à typage sécurisé
 - Validation automatique des paramètres
-- Gestion des erreurs et reprise
-- Chaînage et composition des outils
+- Gestion des erreurs et récupération
+- Chaînage et composition d’outils
 
-### 🎯 **Routage Intelligent des Tâches**
-- Classification et analyse des intentions
-- Correspondance des capacités des agents
+### 🎯 **Routage intelligent des tâches**
+- Classification et analyse de l’intention
+- Correspondance avec les capacités des agents
 - Équilibrage de charge et optimisation
-- Gestion des solutions de secours et redondance
+- Gestion des solutions de repli et de la redondance
 
 ## Prérequis
 
-### Configuration Système
-- **Python** : 3.9+ avec support asyncio
-- **Mémoire** : 16 Go+ recommandé pour plusieurs agents
-- **Stockage** : 15 Go+ pour plusieurs modèles
-- **CPU/GPU** : Processeur multi-cœur, GPU recommandé
+### Configuration système requise
+- **Python**: 3.11–3.13 avec prise en charge d’asyncio
+- **Mémoire**: 16 Go ou plus recommandés pour plusieurs agents
+- **Stockage**: 15 Go ou plus pour plusieurs modèles
+- **CPU/GPU**: Processeur multicœur, GPU recommandé
 
 ### Dépendances
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
 ### Configuration de Foundry Local
@@ -78,15 +78,12 @@ pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# Download recommended models for agents
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# The SDK resolves, downloads, and loads each selected catalog alias when the sample starts.
 ```
 
-## Démarrage Rapide
+## Démarrage rapide
 
-### 1. Flux de Travail Multi-Agent de Base
+### 1. Flux de travail multi-agents de base
 ```python
 from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 
@@ -94,8 +91,8 @@ from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 orchestrator = AgentOrchestrator()
 
 # Add specialized agents
-await orchestrator.add_agent(CodeAgent("phi-4-mini"))
-await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
+await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
+await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
 
 # Execute a complex task
 result = await orchestrator.execute_task(
@@ -105,7 +102,7 @@ result = await orchestrator.execute_task(
 print(result.summary)
 ```
 
-### 2. Création d'Agents Personnalisés
+### 2. Création d’un agent personnalisé
 ```python
 from agentic_system import BaseAgent, tool
 
@@ -129,7 +126,7 @@ agent = DataAnalystAgent("qwen2.5-0.5b")
 result = await agent.analyze_dataset("sales_data.csv", "trend_analysis")
 ```
 
-### 3. Intégration des Appels de Fonctions
+### 3. Intégration de l’appel de fonctions
 ```python
 # Define tools following Microsoft patterns
 tools = [
@@ -155,7 +152,7 @@ tools = [
 orchestrator.register_tools(tools)
 ```
 
-## Structure du Projet
+## Structure du projet
 
 ```
 09/
@@ -208,9 +205,9 @@ orchestrator.register_tools(tools)
     └── test_integration.py    # Integration tests
 ```
 
-## Exploration des Types d'Agents
+## Présentation détaillée des types d’agents
 
-### 1. Agent Expert en Code
+### 1. Agent expert en code
 ```python
 class CodeAgent(BaseAgent):
     """Expert in programming, debugging, and code review."""
@@ -233,7 +230,7 @@ class CodeAgent(BaseAgent):
         """Perform comprehensive code review."""
 ```
 
-### 2. Agent Assistant de Recherche
+### 2. Agent assistant de recherche
 ```python
 class ResearchAgent(BaseAgent):
     """Specialized in information gathering and analysis."""
@@ -256,7 +253,7 @@ class ResearchAgent(BaseAgent):
         """Verify factual claims."""
 ```
 
-### 3. Agent d'Analyse de Données
+### 3. Agent d’analyse de données
 ```python
 class DataAgent(BaseAgent):
     """Expert in data processing and analysis."""
@@ -279,9 +276,9 @@ class DataAgent(BaseAgent):
         """Perform statistical tests."""
 ```
 
-## Modèles d'Orchestration
+## Modèles d’orchestration
 
-### 1. Flux de Travail Séquentiel
+### 1. Flux de travail séquentiel
 ```python
 # Define a sequential workflow
 workflow = orchestrator.create_workflow("sequential")
@@ -293,7 +290,7 @@ workflow.add_step("test", CodeAgent, "create_tests")
 result = await workflow.execute("Build a REST API for user management")
 ```
 
-### 2. Exécution Parallèle
+### 2. Exécution en parallèle
 ```python
 # Execute tasks in parallel
 parallel_tasks = [
@@ -306,7 +303,7 @@ results = await orchestrator.execute_parallel(parallel_tasks)
 synthesized = await orchestrator.synthesize_results(results)
 ```
 
-### 3. Sélection Dynamique des Agents
+### 3. Sélection dynamique des agents
 ```python
 # Automatic agent selection based on task analysis
 task = "Create a machine learning model to predict customer churn"
@@ -318,9 +315,9 @@ selected_agents = await orchestrator.analyze_task_requirements(task)
 result = await orchestrator.execute_with_agents(task, selected_agents)
 ```
 
-## Intégration des Appels de Fonctions
+## Intégration de l’appel de fonctions
 
-### Modèles Foundry Local de Microsoft
+### Modèles Microsoft Foundry Local
 ```python
 # Define tools following Microsoft's function calling schema
 def define_foundry_tools():
@@ -355,29 +352,41 @@ def define_foundry_tools():
     ]
 
 # Integration with Foundry Local
+from foundry_local_sdk import Configuration, FoundryLocalManager
+
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-09"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+
 async def setup_function_calling():
     tools = define_foundry_tools()
     
-    # Configure Foundry Local for function calling
-    client = openai.OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
+    # Use the resolved variant ID for OpenAI-compatible requests.
+    client = openai.AsyncOpenAI(
+        base_url=f"{manager.urls[0]}/v1",
+        api_key="none"
     )
     
     # Use tools in conversation
     response = await client.chat.completions.create(
-        model=manager.get_model_info("phi-4-mini").id,
+        model=model.id,
         messages=[
             {"role": "user", "content": "Analyze this Python code for quality issues"}
         ],
         tools=[{"type": "function", "function": tool} for tool in tools],
         tool_choice="auto"
     )
+    await client.close()
+
+# After all calls finish: manager.stop_web_service(); model.unload(); manager.close()
 ```
 
-## Fonctionnalités Avancées de Coordination
+## Fonctionnalités avancées de coordination
 
-### 1. Gestion du Contexte
+### 1. Gestion du contexte
 ```python
 class ContextManager:
     """Manages shared context across agents."""
@@ -392,7 +401,7 @@ class ContextManager:
         """Update global orchestrator state."""
 ```
 
-### 2. Synthèse des Résultats
+### 2. Synthèse des résultats
 ```python
 class ResultMerger:
     """Intelligently merge results from multiple agents."""
@@ -407,7 +416,7 @@ class ResultMerger:
         """Create comprehensive summary."""
 ```
 
-### 3. Assurance Qualité
+### 3. Assurance qualité
 ```python
 class QualityController:
     """Ensures output quality and consistency."""
@@ -422,22 +431,22 @@ class QualityController:
         """Ensure consistent outputs."""
 ```
 
-## Optimisation des Performances
+## Optimisation des performances
 
-### 1. Équilibrage de Charge des Modèles
+### 1. Équilibrage de charge des modèles
 ```python
 # Distribute models across agents for optimal resource usage
 model_allocation = {
-    "code_tasks": "phi-4-mini",
-    "research_tasks": "qwen2.5-coder-0.5b", 
+    "code_tasks": "qwen3-0.6b",
+    "research_tasks": "qwen2.5-0.5b",
     "analysis_tasks": "phi-3.5-mini",
-    "general_tasks": "phi-4-mini"
+    "general_tasks": "qwen3-0.6b"
 }
 
 orchestrator.configure_model_allocation(model_allocation)
 ```
 
-### 2. Mise en Cache et Mémoire
+### 2. Mise en cache et mémoire
 ```python
 # Implement intelligent caching
 cache_config = {
@@ -450,7 +459,7 @@ cache_config = {
 orchestrator.configure_caching(cache_config)
 ```
 
-### 3. Exécution Concurrente
+### 3. Exécution concurrente
 ```python
 # Optimize for parallel processing
 concurrency_config = {
@@ -463,17 +472,17 @@ concurrency_config = {
 orchestrator.configure_concurrency(concurrency_config)
 ```
 
-## Exemples d'Utilisation
+## Exemples d’utilisation
 
-### Exemple 1 : Flux de Travail en Développement Logiciel
+### Exemple 1 : flux de travail de développement logiciel
 ```python
 async def software_development_workflow():
     """Complete software development using multiple agents."""
     
     # Initialize orchestrator with specialized agents
     orchestrator = AgentOrchestrator()
-    await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
-    await orchestrator.add_agent(CodeAgent("phi-4-mini"))
+    await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
+    await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
     await orchestrator.add_agent(DataAgent("phi-3.5-mini"))
     
     # Define the development task
@@ -495,7 +504,7 @@ async def software_development_workflow():
     return result
 ```
 
-### Exemple 2 : Recherche et Analyse
+### Exemple 2 : recherche et analyse
 ```python
 async def comprehensive_research():
     """Multi-agent research coordination."""
@@ -522,7 +531,7 @@ async def comprehensive_research():
     return final_report
 ```
 
-### Exemple 3 : Session de Résolution de Problèmes
+### Exemple 3 : séance de résolution de problèmes
 ```python
 async def collaborative_problem_solving():
     """Multi-agent collaborative problem solving."""
@@ -555,20 +564,20 @@ async def collaborative_problem_solving():
     return action_plan
 ```
 
-## Configuration et Personnalisation
+## Configuration et personnalisation
 
-### Configuration des Agents
+### Configuration des agents
 ```python
 # Configure individual agents
 agent_configs = {
     "CodeAgent": {
-        "model": "phi-4-mini",
+        "model": "qwen3-0.6b",
         "temperature": 0.3,
         "max_tokens": 2000,
         "specialization_level": "expert"
     },
     "ResearchAgent": {
-        "model": "qwen2.5-coder-0.5b",
+        "model": "qwen2.5-0.5b",
         "temperature": 0.7,
         "max_tokens": 1500,
         "research_depth": "comprehensive"
@@ -578,7 +587,7 @@ agent_configs = {
 orchestrator.configure_agents(agent_configs)
 ```
 
-### Personnalisation des Flux de Travail
+### Personnalisation des flux de travail
 ```python
 # Custom workflow definitions
 custom_workflows = {
@@ -601,9 +610,9 @@ custom_workflows = {
 orchestrator.register_workflows(custom_workflows)
 ```
 
-## Suivi et Analyse
+## Surveillance et analytique
 
-### Suivi des Performances
+### Suivi des performances
 ```python
 # Monitor orchestrator performance
 metrics = await orchestrator.get_performance_metrics()
@@ -613,7 +622,7 @@ print(f"Success Rate: {metrics.success_rate}%")
 print(f"Agent Utilization: {metrics.agent_utilization}")
 ```
 
-### Indicateurs de Qualité
+### Indicateurs de qualité
 ```python
 # Track output quality
 quality_report = await orchestrator.generate_quality_report()
@@ -622,48 +631,52 @@ print(f"Factual Accuracy: {quality_report.accuracy_score}")
 print(f"Completeness: {quality_report.completeness_score}")
 ```
 
-## Résultats d'Apprentissage
+## Acquis d’apprentissage
 
-Après avoir complété cet exemple, vous comprendrez :
+À l’issue de cet exemple, vous comprendrez :
 
-1. **Architecture des Systèmes Multi-Agents**
+1. **Architecture des systèmes multi-agents**
    - Modèles de coordination des agents
-   - Stratégies de distribution des tâches
+   - Stratégies de répartition des tâches
    - Techniques de synthèse des résultats
    - Gestion du contexte entre les agents
 
 2. **Intégration de Microsoft Foundry Local**
-   - Mise en œuvre des appels de fonctions
-   - Modèles d'intégration des outils
+   - Mise en œuvre de l’appel de fonctions
+   - Modèles d’intégration des outils
    - Orchestration multi-modèles
    - Optimisation des performances
 
-3. **Orchestration Avancée en IA**
+3. **Orchestration avancée de l’IA**
    - Conception et exécution des flux de travail
-   - Mécanismes d'assurance qualité
-   - Gestion des erreurs et reprise
-   - Considérations sur l'évolutivité
+   - Mécanismes d’assurance qualité
+   - Gestion des erreurs et récupération
+   - Considérations relatives à l’évolutivité
 
-4. **Conception de Systèmes en Production**
-   - Suivi et analyse
+4. **Conception de systèmes de production**
+   - Surveillance et analytique
    - Gestion de la configuration
    - Bonnes pratiques de sécurité
-   - Ajustement des performances
+   - Optimisation des performances
 
-## Prochaines Étapes
+## Étapes suivantes
 
-- **Exemple 10** : Foundry Local comme Intégration d'Outils
-- **Sujets Avancés** : Développement d'agents personnalisés
-- **Mise à l'Échelle** : Systèmes d'agents distribués
-- **Intégration** : Intégration dans les flux de travail d'entreprise
+- **Exemple 10**: Intégration de Foundry Local en tant qu’outils
+- **Sujets avancés**: Développement d’agents personnalisés
+- **Mise à l’échelle**: Systèmes d’agents distribués
+- **Intégration**: Intégration aux flux de travail d’entreprise
 
-## Contribution
+## Contribuer
 
-Consultez les directives du dépôt principal pour les instructions de contribution.
+Consultez les consignes du dépôt principal pour connaître les modalités de contribution.
 
 ## Licence
 
-Cet exemple suit la même licence que le projet Microsoft Foundry Local.
+Cet exemple est soumis à la même licence que le projet Microsoft Foundry Local.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

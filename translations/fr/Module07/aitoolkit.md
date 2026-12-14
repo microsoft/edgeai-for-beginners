@@ -1,412 +1,458 @@
-# Guide de développement Edge AI avec AI Toolkit pour Visual Studio Code
+# Boîte à outils IA pour Visual Studio Code – Guide de développement de l’IA en périphérie
 
 ## Introduction
 
-Bienvenue dans le guide complet pour utiliser AI Toolkit pour Visual Studio Code dans le développement Edge AI. Alors que l'intelligence artificielle passe du cloud centralisé aux appareils distribués en périphérie, les développeurs ont besoin d'outils puissants et intégrés capables de relever les défis uniques du déploiement en périphérie - des contraintes de ressources aux exigences de fonctionnement hors ligne.
+Bienvenue dans ce guide complet consacré à l’utilisation de la boîte à outils IA pour Visual Studio Code dans le développement de l’IA en périphérie. À mesure que l’intelligence artificielle passe du cloud centralisé aux appareils distribués en périphérie, les développeurs ont besoin d’outils puissants et intégrés capables de relever les défis propres au déploiement en périphérie, des contraintes de ressources aux exigences de fonctionnement hors ligne.
 
-AI Toolkit pour Visual Studio Code comble cet écart en offrant un environnement de développement complet spécialement conçu pour créer, tester et optimiser des applications d'IA fonctionnant efficacement sur des appareils en périphérie. Que vous développiez pour des capteurs IoT, des appareils mobiles, des systèmes embarqués ou des serveurs en périphérie, cet outil simplifie l'ensemble de votre flux de travail de développement dans l'environnement familier de VS Code.
+La boîte à outils IA pour Visual Studio Code comble cet écart en fournissant un environnement de développement complet, spécialement conçu pour créer, tester et optimiser des applications d’IA qui s’exécutent efficacement sur les appareils en périphérie. Que vous développiez pour des capteurs IoT, des appareils mobiles, des systèmes embarqués ou des serveurs en périphérie, cette boîte à outils simplifie l’ensemble de votre flux de développement dans l’environnement familier de VS Code.
 
-Ce guide vous accompagnera à travers les concepts essentiels, les outils et les meilleures pratiques pour exploiter AI Toolkit dans vos projets Edge AI, depuis la sélection initiale des modèles jusqu'au déploiement en production.
+Ce guide vous présente les concepts essentiels, les outils et les bonnes pratiques pour tirer parti de la boîte à outils IA dans vos projets d’IA en périphérie, de la sélection initiale des modèles jusqu’au déploiement en production.
 
-## Vue d'ensemble
+## Présentation
 
-AI Toolkit pour Visual Studio Code est une extension puissante qui simplifie le développement d'agents et la création d'applications d'IA. Le toolkit offre des capacités complètes pour explorer, évaluer et déployer des modèles d'IA provenant d'une large gamme de fournisseurs—including Anthropic, OpenAI, GitHub, Google—tout en prenant en charge l'exécution locale des modèles avec ONNX et Ollama.
+La boîte à outils IA pour Visual Studio Code est une extension puissante qui simplifie le développement d’agents et la création d’applications d’IA. Elle fournit des fonctionnalités complètes pour explorer, évaluer et déployer des modèles d’IA proposés par des fournisseurs tels que Microsoft Foundry Models, Anthropic, OpenAI et Google, tout en prenant en charge l’exécution locale de modèles avec ONNX et Ollama.
 
-Ce qui distingue AI Toolkit, c'est son approche complète du cycle de vie du développement d'IA. Contrairement aux outils traditionnels qui se concentrent sur des aspects isolés, AI Toolkit fournit un environnement intégré couvrant la découverte de modèles, l'expérimentation, le développement d'agents, l'évaluation et le déploiement—tout cela dans l'environnement familier de VS Code.
+Ce qui distingue la boîte à outils IA, c’est son approche complète de l’ensemble du cycle de vie du développement de l’IA. Contrairement aux outils de développement d’IA traditionnels, qui se concentrent sur un seul aspect, la boîte à outils IA fournit un environnement intégré couvrant la découverte de modèles, l’expérimentation, le développement d’agents, l’évaluation et le déploiement, le tout dans l’environnement familier de VS Code.
 
-La plateforme est spécialement conçue pour le prototypage rapide et le déploiement en production, avec des fonctionnalités telles que la génération de prompts, des démarrages rapides, des intégrations fluides avec MCP (Model Context Protocol), et des capacités d'évaluation étendues. Pour le développement Edge AI, cela signifie que vous pouvez développer, tester et optimiser efficacement des applications d'IA pour des scénarios de déploiement en périphérie tout en conservant l'intégralité du flux de travail de développement dans VS Code.
+La plateforme est spécialement conçue pour le prototypage rapide et le déploiement en production, avec des fonctionnalités telles que la génération d’invites, les démarrages rapides, l’intégration fluide de MCP (Model Context Protocol) et de nombreux outils, ainsi que de vastes fonctionnalités d’évaluation. Pour le développement de l’IA en périphérie, cela signifie que vous pouvez développer, tester et optimiser efficacement des applications d’IA pour des scénarios de déploiement en périphérie, tout en conservant l’intégralité du flux de développement dans VS Code.
 
-## Objectifs d'apprentissage
+## Objectifs d’apprentissage
 
-À la fin de ce guide, vous serez capable de :
+À la fin de ce guide, vous serez en mesure de :
 
-### Compétences de base
-- **Installer et configurer** AI Toolkit pour Visual Studio Code pour les flux de travail de développement Edge AI
-- **Naviguer et utiliser** l'interface AI Toolkit, y compris le catalogue de modèles, le Playground et l'Agent Builder
-- **Sélectionner et évaluer** des modèles d'IA adaptés au déploiement en périphérie en fonction des performances et des contraintes de ressources
-- **Convertir et optimiser** des modèles au format ONNX et utiliser des techniques de quantification pour les appareils en périphérie
+### Compétences fondamentales
+- **Installer et configurer** la boîte à outils IA pour Visual Studio Code afin de prendre en charge les flux de travail de développement de l’IA en périphérie
+- **Naviguer dans** l’interface de la boîte à outils IA et l’utiliser, notamment le catalogue de modèles, l’aire de jeu et le générateur d’agents
+- **Sélectionner et évaluer** des modèles d’IA adaptés au déploiement en périphérie en fonction des performances et des contraintes de ressources
+- **Convertir et optimiser** des modèles au format ONNX et à l’aide de techniques de quantification pour les appareils en périphérie
 
-### Compétences en développement Edge AI
-- **Concevoir et implémenter** des applications Edge AI en utilisant l'environnement de développement intégré
-- **Tester les modèles** dans des conditions similaires à celles de la périphérie en utilisant l'inférence locale et la surveillance des ressources
-- **Créer et personnaliser** des agents d'IA optimisés pour les scénarios de déploiement en périphérie
-- **Évaluer les performances des modèles** en utilisant des métriques pertinentes pour l'informatique en périphérie (latence, utilisation de la mémoire, précision)
+### Compétences en développement de l’IA en périphérie
+- **Concevoir et implémenter** des applications d’IA en périphérie avec l’environnement de développement intégré
+- **Effectuer des tests de modèles** dans des conditions proches de la périphérie, en utilisant l’inférence locale et la surveillance des ressources
+- **Créer et personnaliser** des agents d’IA optimisés pour les scénarios de déploiement en périphérie
+- **Évaluer les performances des modèles** à l’aide de métriques pertinentes pour l’informatique en périphérie (latence, utilisation de la mémoire, précision)
 
 ### Optimisation et déploiement
-- **Appliquer des techniques de quantification et de pruning** pour réduire la taille des modèles tout en maintenant des performances acceptables
-- **Optimiser les modèles** pour des plateformes matérielles spécifiques en périphérie, y compris l'accélération CPU, GPU et NPU
-- **Mettre en œuvre les meilleures pratiques** pour le développement Edge AI, y compris la gestion des ressources et les stratégies de repli
-- **Préparer les modèles et les applications** pour le déploiement en production sur des appareils en périphérie
+- **Appliquer la quantification et l’élagage** pour réduire la taille des modèles tout en conservant des performances acceptables
+- **Optimiser les modèles** pour des plateformes matérielles en périphérie spécifiques, notamment avec l’accélération CPU, GPU et NPU
+- **Mettre en œuvre les bonnes pratiques** de développement de l’IA en périphérie, notamment la gestion des ressources et les stratégies de secours
+- **Préparer les modèles et les applications** en vue de leur déploiement en production sur des appareils en périphérie
 
-### Concepts avancés de Edge AI
-- **Intégrer avec des frameworks Edge AI** tels que ONNX Runtime, Windows ML et TensorFlow Lite
-- **Implémenter des architectures multi-modèles** et des scénarios d'apprentissage fédéré pour les environnements en périphérie
-- **Résoudre les problèmes courants de Edge AI** tels que les contraintes de mémoire, la vitesse d'inférence et la compatibilité matérielle
-- **Concevoir des stratégies de surveillance et de journalisation** pour les applications Edge AI en production
+### Concepts avancés de l’IA en périphérie
+- **Intégrer les infrastructures d’IA en périphérie** notamment ONNX Runtime, Windows ML et TensorFlow Lite
+- **Mettre en œuvre des architectures multimodèles** et des scénarios d’apprentissage fédéré dans des environnements en périphérie
+- **Résoudre les problèmes courants de l’IA en périphérie** notamment les contraintes de mémoire, la vitesse d’inférence et la compatibilité matérielle
+- **Concevoir des stratégies de surveillance et de journalisation** pour les applications d’IA en périphérie en production
 
-### Application pratique
-- **Construire des solutions Edge AI de bout en bout** depuis la sélection des modèles jusqu'au déploiement
-- **Démontrer une maîtrise** des flux de travail de développement spécifiques à la périphérie et des techniques d'optimisation
-- **Appliquer les concepts appris** à des cas d'utilisation Edge AI réels, y compris IoT, mobile et applications embarquées
-- **Évaluer et comparer** différentes stratégies de déploiement Edge AI et leurs compromis
+### Mise en pratique
+- **Créer des solutions d’IA en périphérie de bout en bout** de la sélection des modèles jusqu’au déploiement
+- **Démontrer sa maîtrise** des flux de développement et des techniques d’optimisation propres à la périphérie
+- **Appliquer les concepts appris** à des cas d’utilisation réels de l’IA en périphérie, notamment les applications IoT, mobiles et embarquées
+- **Évaluer et comparer** différentes stratégies de déploiement de l’IA en périphérie et leurs compromis
 
-## Fonctionnalités clés pour le développement Edge AI
+## Fonctionnalités clés pour le développement de l’IA en périphérie
 
-### 1. Catalogue de modèles et découverte
-- **Support multi-fournisseurs** : Parcourez et accédez à des modèles d'IA provenant d'Anthropic, OpenAI, GitHub, Google et autres
-- **Intégration de modèles locaux** : Découverte simplifiée des modèles ONNX et Ollama pour le déploiement en périphérie
-- **Modèles GitHub** : Intégration directe avec l'hébergement de modèles GitHub pour un accès simplifié
-- **Comparaison de modèles** : Comparez les modèles côte à côte pour trouver le meilleur équilibre pour les contraintes des appareils en périphérie
+### 1. Catalogue et découverte de modèles
+- **Prise en charge de plusieurs fournisseurs**: Parcourez et utilisez les modèles d’IA de Microsoft Foundry Models, Anthropic, OpenAI, Google et d’autres fournisseurs
+- **Intégration de modèles locaux**: Découverte simplifiée des modèles ONNX et Ollama pour le déploiement en périphérie
+- **Microsoft Foundry Models**: Connectez-vous aux modèles déployés à l’aide d’un point de terminaison de projet Foundry et d’une clé API, ou de l’authentification Microsoft Entra
+- **Comparaison de modèles**: Comparez les modèles côte à côte pour trouver le meilleur équilibre en fonction des contraintes des appareils en périphérie
 
-### 2. Playground interactif
-- **Environnement de test interactif** : Expérimentation rapide avec les capacités des modèles dans un environnement contrôlé
-- **Support multi-modal** : Testez avec des images, du texte et d'autres entrées typiques des scénarios en périphérie
-- **Expérimentation en temps réel** : Retour immédiat sur les réponses et les performances des modèles
-- **Optimisation des paramètres** : Affinez les paramètres des modèles pour les exigences de déploiement en périphérie
+### 2. Aire de jeu interactive
+- **Environnement de test interactif**: Expérimentez rapidement les capacités des modèles dans un environnement contrôlé
+- **Prise en charge multimodale**: Testez des images, du texte et d’autres entrées courantes dans les scénarios en périphérie
+- **Expérimentation en temps réel**: Obtenez un retour immédiat sur les réponses et les performances des modèles
+- **Optimisation des paramètres**: Ajustez les paramètres des modèles en fonction des exigences de déploiement en périphérie
 
-### 3. Constructeur de prompts (Agent Builder)
-- **Génération de langage naturel** : Créez des prompts de démarrage à partir de descriptions en langage naturel
-- **Affinement itératif** : Améliorez les prompts en fonction des réponses et des performances des modèles
-- **Décomposition des tâches** : Divisez les tâches complexes avec des chaînes de prompts et des sorties structurées
-- **Support des variables** : Utilisez des variables dans les prompts pour un comportement dynamique des agents
-- **Génération de code de production** : Produisez du code prêt pour la production pour un développement rapide d'applications
+### 3. Générateur (d’agents) d’invites
+- **Génération en langage naturel**: Générez des invites de départ à l’aide de descriptions en langage naturel
+- **Amélioration itérative**: Améliorez les invites en fonction des réponses et des performances des modèles
+- **Décomposition des tâches**: Décomposez les tâches complexes à l’aide de chaînes d’invites et de sorties structurées
+- **Prise en charge des variables**: Utilisez des variables dans les invites pour définir le comportement dynamique des agents
+- **Génération de code de production**: Générez du code prêt pour la production afin de développer rapidement des applications
 
-### 4. Exécution en masse et évaluation
-- **Test multi-modèles** : Exécutez plusieurs prompts sur des modèles sélectionnés simultanément
-- **Tests efficaces à grande échelle** : Testez divers entrées et configurations efficacement
-- **Cas de test personnalisés** : Exécutez des agents avec des cas de test pour valider leur fonctionnalité
-- **Comparaison des performances** : Comparez les résultats entre différents modèles et configurations
+### 4. Exécution par lots et évaluation
+- **Tests multimodèles**: Exécutez simultanément plusieurs invites sur les modèles sélectionnés
+- **Tests efficaces à grande échelle**: Testez efficacement diverses entrées et configurations
+- **Cas de test personnalisés**: Exécutez des agents avec des cas de test pour valider leur fonctionnement
+- **Comparaison des performances**: Comparez les résultats de différents modèles et configurations
 
-### 5. Évaluation des modèles avec des ensembles de données
-- **Métriques standard** : Testez les modèles d'IA avec des évaluateurs intégrés (score F1, pertinence, similarité, cohérence)
-- **Évaluateurs personnalisés** : Créez vos propres métriques d'évaluation pour des cas d'utilisation spécifiques
-- **Intégration des ensembles de données** : Testez les modèles avec des ensembles de données complets
-- **Mesure des performances** : Quantifiez les performances des modèles pour les décisions de déploiement en périphérie
+### 5. Évaluation des modèles avec des jeux de données
+- **Métriques standard**: Testez les modèles d’IA à l’aide des évaluateurs intégrés (score F1, pertinence, similarité, cohérence)
+- **Évaluateurs personnalisés**: Créez vos propres métriques d’évaluation pour des cas d’utilisation spécifiques
+- **Intégration de jeux de données**: Testez les modèles sur des jeux de données complets
+- **Mesure des performances**: Quantifiez les performances des modèles pour guider les décisions de déploiement en périphérie
 
-### 6. Capacités de fine-tuning
-- **Personnalisation des modèles** : Adaptez les modèles à des cas d'utilisation et des domaines spécifiques
-- **Adaptation spécialisée** : Ajustez les modèles aux exigences et domaines spécialisés
-- **Optimisation pour la périphérie** : Affinez les modèles spécifiquement pour les contraintes de déploiement en périphérie
-- **Entraînement spécifique au domaine** : Créez des modèles adaptés à des cas d'utilisation spécifiques en périphérie
+### 6. Fonctionnalités de réglage fin
+- **Personnalisation des modèles**: Personnalisez les modèles en fonction de cas d’utilisation et de domaines spécifiques
+- **Adaptation spécialisée**: Adaptez les modèles à des domaines et des exigences spécialisés
+- **Optimisation pour la périphérie**: Ajustez les modèles spécifiquement en fonction des contraintes de déploiement en périphérie
+- **Entraînement spécifique au domaine**: Créez des modèles adaptés à des cas d’utilisation spécifiques de l’IA en périphérie
 
 ### 7. Intégration des outils MCP
-- **Connectivité avec des outils externes** : Connectez les agents à des outils externes via des serveurs Model Context Protocol
-- **Actions réelles** : Permettez aux agents de requêter des bases de données, d'accéder à des API ou d'exécuter une logique personnalisée
-- **Serveurs MCP existants** : Utilisez des outils via des protocoles de commande (stdio) ou HTTP (événements envoyés par le serveur)
-- **Développement MCP personnalisé** : Construisez et testez de nouveaux serveurs MCP avec le Builder d'agents
+- **Connexion aux outils externes**: Connectez les agents à des outils externes via des serveurs Model Context Protocol
+- **Actions dans le monde réel**: Permettez aux agents d’interroger des bases de données, d’accéder à des API ou d’exécuter une logique personnalisée
+- **Serveurs MCP existants**: Utilisez des outils via les protocoles (stdio) ou HTTP (server-sent event) existants
+- **Développement MCP personnalisé**: Créez et échafaudez de nouveaux serveurs MCP, puis testez-les dans le générateur d’agents
 
-### 8. Développement et test d'agents
-- **Support des appels de fonctions** : Permettez aux agents d'invoquer dynamiquement des fonctions externes
-- **Tests d'intégration en temps réel** : Testez les intégrations avec des exécutions en temps réel et l'utilisation des outils
-- **Versionnement des agents** : Contrôle de version pour les agents avec capacités de comparaison des résultats d'évaluation
-- **Débogage et traçage** : Capacités de traçage et de débogage local pour le développement d'agents
+### 8. Développement et test d’agents
+- **Prise en charge des appels de fonction**: Permettez aux agents d’appeler dynamiquement des fonctions externes
+- **Tests d’intégration en temps réel**: Testez les intégrations avec des exécutions en temps réel et l’utilisation d’outils
+- **Gestion des versions des agents**: Gérez les versions des agents et comparez les résultats d’évaluation
+- **Débogage et traçage**: Fonctionnalités de traçage et de débogage local pour le développement d’agents
 
-## Flux de travail de développement Edge AI
+## Flux de développement de l’IA en périphérie
 
-### Phase 1 : Découverte et sélection de modèles
-1. **Explorer le catalogue de modèles** : Utilisez le catalogue pour trouver des modèles adaptés au déploiement en périphérie
-2. **Comparer les performances** : Évaluez les modèles en fonction de leur taille, précision et vitesse d'inférence
-3. **Tester localement** : Utilisez les modèles Ollama ou ONNX pour tester localement avant le déploiement en périphérie
-4. **Évaluer les besoins en ressources** : Déterminez les besoins en mémoire et en calcul pour les appareils en périphérie ciblés
+### Phase 1 : Découverte et sélection des modèles
+1. **Explorer le catalogue de modèles**: Utilisez le catalogue de modèles pour trouver ceux qui conviennent au déploiement en périphérie
+2. **Comparer les performances**: Évaluez les modèles en fonction de leur taille, de leur précision et de leur vitesse d’inférence
+3. **Tester localement**: Utilisez des modèles Ollama ou ONNX pour effectuer des tests locaux avant le déploiement en périphérie
+4. **Évaluer les besoins en ressources**: Déterminez les besoins en mémoire et en puissance de calcul des appareils en périphérie ciblés
 
 ### Phase 2 : Optimisation des modèles
-1. **Convertir en ONNX** : Convertissez les modèles sélectionnés au format ONNX pour la compatibilité en périphérie
-2. **Appliquer la quantification** : Réduisez la taille des modèles grâce à la quantification INT8 ou INT4
-3. **Optimisation matérielle** : Optimisez pour le matériel en périphérie ciblé (ARM, x86, accélérateurs spécialisés)
-4. **Validation des performances** : Validez que les modèles optimisés maintiennent une précision acceptable
+1. **Convertir au format ONNX**: Convertissez les modèles sélectionnés au format ONNX pour assurer leur compatibilité avec la périphérie
+2. **Appliquer la quantification**: Réduisez la taille des modèles grâce à la quantification INT8 ou INT4
+3. **Optimisation matérielle**: Optimisez les modèles pour le matériel en périphérie ciblé (ARM, x86, accélérateurs spécialisés)
+4. **Validation des performances**: Vérifiez que les modèles optimisés conservent une précision acceptable
 
-### Phase 3 : Développement d'applications
-1. **Conception d'agents** : Utilisez l'Agent Builder pour créer des agents d'IA optimisés pour la périphérie
-2. **Ingénierie des prompts** : Développez des prompts qui fonctionnent efficacement avec des modèles plus petits en périphérie
-3. **Tests d'intégration** : Testez les agents dans des conditions simulées similaires à celles de la périphérie
-4. **Génération de code** : Produisez du code de production optimisé pour le déploiement en périphérie
+### Phase 3 : Développement de l’application
+1. **Conception d’agents**: Utilisez le générateur d’agents pour créer des agents d’IA optimisés pour la périphérie
+2. **Ingénierie des invites**: Élaborez des invites qui fonctionnent efficacement avec des modèles plus petits exécutés en périphérie
+3. **Tests d’intégration**: Testez les agents dans des conditions simulées de périphérie
+4. **Génération de code**: Générez du code de production optimisé pour le déploiement en périphérie
 
-### Phase 4 : Évaluation et test
-1. **Évaluation en masse** : Testez plusieurs configurations pour trouver les paramètres optimaux en périphérie
-2. **Profilage des performances** : Analysez la vitesse d'inférence, l'utilisation de la mémoire et la précision
-3. **Simulation en périphérie** : Testez dans des conditions similaires à l'environnement de déploiement en périphérie ciblé
-4. **Tests de résistance** : Évaluez les performances sous diverses conditions de charge
+### Phase 4 : Évaluation et tests
+1. **Évaluation par lots**: Testez plusieurs configurations pour déterminer les paramètres optimaux pour la périphérie
+2. **Profilage des performances**: Analysez la vitesse d’inférence, l’utilisation de la mémoire et la précision
+3. **Simulation de périphérie**: Effectuez des tests dans des conditions similaires à l’environnement de déploiement en périphérie ciblé
+4. **Tests de résistance**: Évaluez les performances sous différentes charges
 
-### Phase 5 : Préparation au déploiement
-1. **Optimisation finale** : Appliquez les optimisations finales basées sur les résultats des tests
-2. **Packaging pour le déploiement** : Emballez les modèles et le code pour le déploiement en périphérie
-3. **Documentation** : Documentez les exigences et la configuration du déploiement
-4. **Configuration de la surveillance** : Préparez la surveillance et la journalisation pour le déploiement en périphérie
+### Phase 5 : Préparation du déploiement
+1. **Optimisation finale**: Appliquez les dernières optimisations en fonction des résultats des tests
+2. **Préparation du package de déploiement**: Empaquetez les modèles et le code pour le déploiement en périphérie
+3. **Documentation**: Documentez les exigences de déploiement et la configuration
+4. **Configuration de la surveillance**: Préparez la surveillance et la journalisation pour le déploiement en périphérie
 
-## Public cible pour le développement Edge AI
+## Public cible du développement de l’IA en périphérie
 
-### Développeurs Edge AI
-- Développeurs d'applications créant des appareils en périphérie et des solutions IoT alimentés par l'IA
-- Développeurs de systèmes embarqués intégrant des capacités d'IA dans des appareils à ressources limitées
-- Développeurs mobiles créant des applications d'IA sur appareil pour smartphones et tablettes
+### Développeurs de l’IA en périphérie
+- Développeurs d’applications créant des appareils en périphérie dotés d’IA et des solutions IoT
+- Développeurs de systèmes embarqués intégrant des fonctionnalités d’IA à des appareils aux ressources limitées
+- Développeurs mobiles créant des applications d’IA exécutées sur les appareils, pour smartphones et tablettes
 
-### Ingénieurs Edge AI
-- Ingénieurs en IA optimisant les modèles pour le déploiement en périphérie et gérant les pipelines d'inférence
-- Ingénieurs DevOps déployant et gérant des modèles d'IA sur une infrastructure en périphérie distribuée
-- Ingénieurs en performance optimisant les charges de travail d'IA pour les contraintes matérielles en périphérie
+### Ingénieurs en IA en périphérie
+- Ingénieurs en IA optimisant les modèles pour le déploiement en périphérie et gérant les pipelines d’inférence
+- Ingénieurs DevOps déployant et gérant des modèles d’IA sur une infrastructure distribuée en périphérie
+- Ingénieurs des performances optimisant les charges de travail d’IA en fonction des contraintes du matériel en périphérie
 
-### Chercheurs et éducateurs
-- Chercheurs en IA développant des modèles et algorithmes efficaces pour l'informatique en périphérie
-- Éducateurs enseignant les concepts de Edge AI et démontrant les techniques d'optimisation
-- Étudiants apprenant les défis et solutions du déploiement Edge AI
+### Chercheurs et enseignants
+- Chercheurs en IA développant des modèles et des algorithmes efficaces pour l’informatique en périphérie
+- Enseignants présentant les concepts de l’IA en périphérie et les techniques d’optimisation
+- Étudiants découvrant les défis et les solutions liés au déploiement de l’IA en périphérie
 
-## Cas d'utilisation Edge AI
+## Cas d’utilisation de l’IA en périphérie
 
 ### Appareils IoT intelligents
-- **Reconnaissance d'images en temps réel** : Déployez des modèles de vision par ordinateur sur des caméras et capteurs IoT
-- **Traitement vocal** : Implémentez la reconnaissance vocale et le traitement du langage naturel sur des enceintes intelligentes
-- **Maintenance prédictive** : Exécutez des modèles de détection d'anomalies sur des appareils industriels en périphérie
-- **Surveillance environnementale** : Déployez des modèles d'analyse de données de capteurs pour des applications environnementales
+- **Reconnaissance d’images en temps réel**: Déployez des modèles de vision par ordinateur sur des caméras et des capteurs IoT
+- **Traitement de la voix**: Mettez en œuvre la reconnaissance vocale et le traitement du langage naturel sur des enceintes connectées
+- **Maintenance prédictive**: Exécutez des modèles de détection des anomalies sur des appareils industriels en périphérie
+- **Surveillance environnementale**: Déployez des modèles d’analyse des données de capteurs pour des applications environnementales
 
 ### Applications mobiles et embarquées
-- **Traduction sur appareil** : Implémentez des modèles de traduction linguistique fonctionnant hors ligne
-- **Réalité augmentée** : Déployez la reconnaissance et le suivi d'objets en temps réel pour des applications AR
-- **Surveillance de la santé** : Exécutez des modèles d'analyse de santé sur des appareils portables et équipements médicaux
-- **Systèmes autonomes** : Implémentez des modèles de prise de décision pour drones, robots et véhicules
+- **Traduction sur l’appareil**: Mettez en œuvre des modèles de traduction linguistique fonctionnant hors ligne
+- **Réalité augmentée**: Déployez la reconnaissance et le suivi d’objets en temps réel pour les applications de réalité augmentée
+- **Surveillance de la santé**: Exécutez des modèles d’analyse de la santé sur des appareils portables et du matériel médical
+- **Systèmes autonomes**: Mettez en œuvre des modèles décisionnels pour les drones, les robots et les véhicules
 
 ### Infrastructure informatique en périphérie
-- **Centres de données en périphérie** : Déployez des modèles d'IA dans des centres de données en périphérie pour des applications à faible latence
-- **Intégration CDN** : Intégrez des capacités de traitement d'IA dans des réseaux de distribution de contenu
-- **Edge 5G** : Exploitez l'informatique en périphérie 5G pour des applications alimentées par l'IA
-- **Fog Computing** : Implémentez le traitement d'IA dans des environnements de fog computing
+- **Centres de données en périphérie**: Déployez des modèles d’IA dans des centres de données en périphérie pour les applications à faible latence
+- **Intégration CDN**: Intégrez des capacités de traitement de l’IA aux réseaux de diffusion de contenu
+- **Périphérie 5G**: Tirez parti de l’informatique en périphérie 5G pour les applications basées sur l’IA
+- **Informatique en brouillard**: Mettez en œuvre le traitement de l’IA dans des environnements d’informatique en brouillard
 
 ## Installation et configuration
 
-### Installation de l'extension
-Installez l'extension AI Toolkit directement depuis le Visual Studio Code Marketplace :
+### Installation de l’extension
+Installez directement l’extension AI Toolkit à partir du Visual Studio Code Marketplace :
 
-**ID de l'extension** : `ms-windows-ai-studio.windows-ai-studio`
+**ID de l’extension**: `ms-windows-ai-studio.windows-ai-studio`
 
-**Méthodes d'installation** :
-1. **Marketplace VS Code** : Recherchez "AI Toolkit" dans la vue Extensions
-2. **Ligne de commande** : `code --install-extension ms-windows-ai-studio.windows-ai-studio`
-3. **Installation directe** : Téléchargez depuis [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
+**Méthodes d’installation**:
+1. **Visual Studio Code Marketplace**: Recherchez « AI Toolkit » dans la vue Extensions
+2. **Ligne de commande**: `code --install-extension ms-windows-ai-studio.windows-ai-studio`
+3. **Installation directe**: Téléchargez depuis le [Visual Studio Code Marketplace](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
 
-### Prérequis pour le développement Edge AI
-- **Visual Studio Code** : Dernière version recommandée
-- **Environnement Python** : Python 3.8+ avec les bibliothèques d'IA requises
-- **ONNX Runtime** (Optionnel) : Pour l'inférence des modèles ONNX
-- **Ollama** (Optionnel) : Pour le service de modèles locaux
-- **Outils d'accélération matérielle** : CUDA, OpenVINO ou accélérateurs spécifiques à la plateforme
+### Prérequis au développement de l’IA en périphérie
+- **Visual Studio Code**: La dernière version est recommandée
+- **Environnement Python**: Python 3.8+ avec les bibliothèques d’IA requises
+- **ONNX Runtime** (Facultatif): pour l’inférence de modèles ONNX
+- **Ollama** (Facultatif): pour l’hébergement local de modèles
+- **Outils d’accélération matérielle**: CUDA, OpenVINO ou des accélérateurs propres à la plateforme
 
 ### Configuration initiale
-1. **Activation de l'extension** : Ouvrez VS Code et vérifiez que AI Toolkit apparaît dans la barre d'activité
-2. **Configuration des fournisseurs de modèles** : Configurez l'accès à GitHub, OpenAI, Anthropic ou autres fournisseurs de modèles
-3. **Environnement local** : Configurez l'environnement Python et installez les packages requis
-4. **Accélération matérielle** : Configurez l'accélération GPU/NPU si disponible
-5. **Intégration MCP** : Configurez les serveurs Model Context Protocol si nécessaire
+1. **Activation de l’extension**: Ouvrez VS Code et vérifiez que AI Toolkit apparaît dans la barre d’activité
+2. **Configuration des fournisseurs de modèles**: Configurez l’accès à Microsoft Foundry Models, OpenAI, Anthropic ou à d’autres fournisseurs de modèles
+3. **Environnement local**: Configurez l’environnement Python et installez les packages requis
+4. **Accélération matérielle**: Configurez l’accélération GPU/et NPU si disponible
+5. **Intégration MCP**: Configurez des serveurs Model Context Protocol si nécessaire
 
-### Liste de contrôle pour la première configuration
-- [ ] Extension AI Toolkit installée et activée
-- [ ] Catalogue de modèles accessible et modèles détectables
-- [ ] Playground fonctionnel pour les tests de modèles
-- [ ] Agent Builder accessible pour le développement de prompts
-- [ ] Environnement de développement local configuré
-- [ ] Accélération matérielle (si disponible) correctement configurée
+### Liste de contrôle de la première configuration
+- [ ] L’extension AI Toolkit est installée et activée
+- [ ] Le catalogue de modèles est accessible et permet de découvrir des modèles
+- [ ] L’aire de jeu fonctionne pour tester les modèles
+- [ ] Le générateur d’agents est accessible pour élaborer des invites
+- [ ] L’environnement de développement local est configuré
+- [ ] L’accélération matérielle (si disponible,) est correctement configurée
 
-## Premiers pas avec AI Toolkit
+## Prise en main d’AI Toolkit
 
 ### Guide de démarrage rapide
 
-Nous recommandons de commencer avec les modèles hébergés par GitHub pour une expérience simplifiée :
+Microsoft Foundry Models est le chemin recommandé pour utiliser des modèles cloud dans ce guide. GitHub Models a été retiré le 30 juillet 2026 ; son aire de jeu, son catalogue et son API d’inférence ne sont donc plus disponibles. Utilisez plutôt le point de terminaison du projet Foundry et une clé API ou l’authentification Microsoft Entra.
 
-1. **Installation** : Suivez le [guide d'installation](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) pour configurer AI Toolkit sur votre appareil
-2. **Découverte de modèles** : Depuis la vue de l'extension, sélectionnez **CATALOG > Models** pour explorer les modèles disponibles
-3. **Modèles GitHub** : Commencez avec les modèles hébergés par GitHub pour une intégration optimale
-4. **Test dans le Playground** : Depuis une fiche de modèle, sélectionnez **Try in Playground** pour commencer à expérimenter les capacités du modèle
+1. **Installation**: Suivez le [guide d’installation](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) pour configurer AI Toolkit sur votre appareil
+2. **Découverte des modèles**: Dans l’arborescence de l’extension, sélectionnez **CATALOG > Models** pour parcourir les modèles disponibles
+3. **Se connecter à Foundry**: Dans la vue Chat, sélectionnez **Manage Language Models**, choisissez **Add Models** > **Azure**, et saisissez le point de terminaison du projet Foundry et la clé API, comme indiqué dans le guide de migration.
+4. **Tester dans l’aire de jeu**: Sur une fiche de modèle, sélectionnez **Try in Playground** pour commencer à expérimenter avec les capacités du modèle
 
-### Développement Edge AI étape par étape
+Le point de terminaison du projet Foundry et le point de terminaison de ressource compatible avec OpenAI sont deux URL différentes. Un point de terminaison de projet a la forme suivante `https://<resource>.services.ai.azure.com/api/projects/<project>` et s’utilise avec le SDK de projet Foundry. Le SDK OpenAI se connecte plutôt à `https://<resource>.openai.azure.com/openai/v1/`.
+
+Par exemple, le SDK de projet Foundry peut utiliser l’authentification Microsoft Entra :
+
+```python
+import os
+from azure.ai.projects import AIProjectClient
+from azure.identity import DefaultAzureCredential
+
+project = AIProjectClient(
+    endpoint=os.environ["PROJECT_ENDPOINT"],
+    credential=DefaultAzureCredential(),
+)
+openai = project.get_openai_client()
+```
+
+Pour les applications qui utilisent directement le SDK OpenAI, définissez `model` sur le nom du déploiement. Définissez `AZURE_INFERENCE_CREDENTIAL` sur la clé API Foundry, ou utilisez plutôt un fournisseur de jetons Microsoft Entra.
+
+**Politique de vérification du déploiement:** Cette vérification exige une marge de trésorerie d’au moins huit mois à compter du 12 décembre 2026. Déployez uniquement une offre de modèle Microsoft Foundry en disponibilité générale exacte/version/offre/région si les informations officielles sur son cycle de vie indiquent qu’elle ne sera pas déconseillée avant le 12 août 2027. Consultez le [calendrier de retrait des modèles Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) et la [disponibilité régionale](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability). Une date de retrait postérieure à la date limite ne prouve pas que le modèle ne sera pas déconseillé avant cette date. Si les sources ne prouvent pas la marge requise, laissez le déploiement en tant qu’espace réservé et ne prétendez pas être conforme.
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://<resource>.openai.azure.com/openai/v1/",
+    api_key=os.environ["AZURE_INFERENCE_CREDENTIAL"],
+)
+
+response = client.chat.completions.create(
+    model="<deployment-name>",
+    messages=[{"role": "user", "content": "Hello!"}],
+)
+print(response.choices[0].message.content)
+```
+
+Cette approche conserve le flux de travail habituel du SDK OpenAI : le point de terminaison de la ressource identifie la ressource Foundry, la variable d’environnement fournit la clé et `model` indique le déploiement. Pour en savoir plus sur la migration, consultez [Migrer de GitHub Models vers Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models), [Premiers pas avec le SDK Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code)et [Migrer vers le SDK OpenAI](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration).
+
+### Développement de l’IA en périphérie, étape par étape
 
 #### Étape 1 : Exploration et sélection de modèles
-1. Ouvrez la vue AI Toolkit dans la barre d'activité de VS Code
-2. Parcourez le catalogue de modèles pour trouver ceux adaptés au déploiement en périphérie
-3. Filtrez par fournisseur (GitHub, ONNX, Ollama) en fonction de vos besoins en périphérie
-4. Utilisez **Try in Playground** pour tester immédiatement les capacités des modèles
+1. Ouvrez la vue AI Toolkit dans la barre d’activité de VS Code
+2. Parcourez le catalogue de modèles pour trouver ceux qui conviennent au déploiement en périphérie
+3. Filtrez par fournisseur (Microsoft Foundry Models, ONNX, Ollama) en fonction de vos exigences pour la périphérie
+4. Utilisez **Essayer dans le Playground** pour tester immédiatement les capacités des modèles
 
-#### Étape 2 : Développement d'agents
-1. Utilisez le **Prompt (Agent) Builder** pour créer des agents d'IA optimisés pour la périphérie
-2. Générer des invites de départ à l'aide de descriptions en langage naturel  
-3. Itérer et affiner les invites en fonction des réponses du modèle  
-4. Intégrer les outils MCP pour améliorer les capacités des agents  
+#### Étape 2 : Développement d’agents
+1. Utilisez le **Prompt (Agent) Builder** pour créer des agents d’IA optimisés pour la périphérie
+2. Générez des prompts de démarrage à l’aide de descriptions en langage naturel
+3. Faites évoluer et affinez les prompts en fonction des réponses des modèles
+4. Intégrez des outils MCP pour améliorer les capacités des agents
 
-#### Étape 3 : Test et évaluation  
-1. Utilisez **Bulk Run** pour tester plusieurs invites sur les modèles sélectionnés  
-2. Exécutez les agents avec des cas de test pour valider leur fonctionnalité  
-3. Évaluez la précision et les performances à l'aide de métriques intégrées ou personnalisées  
-4. Comparez différents modèles et configurations  
+#### Étape 3 : Tests et évaluation
+1. Utilisez **Exécution en bloc** pour tester plusieurs prompts sur les modèles sélectionnés
+2. Exécutez les agents avec des cas de test pour valider leur fonctionnement
+3. Évaluez la précision et les performances à l’aide de métriques intégrées ou personnalisées
+4. Comparez différents modèles et différentes configurations
 
-#### Étape 4 : Ajustement et optimisation  
-1. Personnalisez les modèles pour des cas d'utilisation spécifiques  
-2. Appliquez un ajustement spécifique au domaine  
-3. Optimisez en fonction des contraintes de déploiement en périphérie  
-4. Versionnez et comparez différentes configurations d'agents  
+#### Étape 4 : Ajustement fin et optimisation
+1. Personnalisez les modèles pour des cas d’utilisation spécifiques en périphérie
+2. Appliquez un ajustement fin spécifique au domaine
+3. Optimisez les modèles en fonction des contraintes du déploiement en périphérie
+4. Gérez les versions et comparez différentes configurations d’agents
 
-#### Étape 5 : Préparation au déploiement  
-1. Générez du code prêt pour la production avec l'Agent Builder  
-2. Configurez les connexions au serveur MCP pour une utilisation en production  
-3. Préparez les packages de déploiement pour les appareils en périphérie  
-4. Configurez les métriques de surveillance et d'évaluation  
+#### Étape 5 : Préparation du déploiement
+1. Générez du code prêt pour la production à l’aide de l’Agent Builder
+2. Configurez les connexions aux serveurs MCP pour une utilisation en production
+3. Préparez des packages de déploiement pour les appareils en périphérie
+4. Configurez les métriques de surveillance et d’évaluation
 
-## Exemples pour AI Toolkit  
+## Exemples pour AI Toolkit 
 
-Essayez nos exemples  
-Les [exemples AI Toolkit](https://github.com/Azure-Samples/AI_Toolkit_Samples) sont conçus pour aider les développeurs et chercheurs à explorer et implémenter des solutions d'IA efficacement.  
+Essayez nos exemples
+Les [exemples d’AI Toolkit](https://github.com/Azure-Samples/AI_Toolkit_Samples) sont conçus pour aider les développeurs et les chercheurs à explorer et à mettre en œuvre efficacement des solutions d’IA. 
 
-Nos exemples incluent :  
+Nos exemples comprennent :
 
-Code Exemple : Des exemples préconstruits pour démontrer les fonctionnalités de l'IA, comme l'entraînement, le déploiement ou l'intégration de modèles dans des applications.  
-Documentation : Des guides et tutoriels pour aider les utilisateurs à comprendre les fonctionnalités d'AI Toolkit et comment les utiliser.  
-Prérequis  
+Exemple de code : exemples prédéfinis illustrant des fonctionnalités d’IA, telles que l’entraînement, le déploiement ou l’intégration de modèles dans des applications.
+Documentation : guides et tutoriels permettant de comprendre les fonctionnalités d’AI Toolkit et d’apprendre à les utiliser.
+Prérequis
 
-- Visual Studio Code  
-- AI Toolkit pour Visual Studio Code  
-- Jeton d'accès personnel GitHub (PAT)  
-- Foundry Local  
+- Visual Studio Code
+- AI Toolkit pour Visual Studio Code
+- Point de terminaison du projet Microsoft Foundry
+- Clé API Foundry ou authentification Microsoft Entra
+- Foundry Local
 
-## Bonnes pratiques pour le développement d'IA en périphérie  
+## Bonnes pratiques pour le développement de l’IA en périphérie
 
-### Sélection de modèles  
-- **Contraintes de taille** : Choisissez des modèles adaptés aux limitations de mémoire des appareils cibles  
-- **Vitesse d'inférence** : Priorisez les modèles avec des temps d'inférence rapides pour les applications en temps réel  
-- **Compromis de précision** : Équilibrez la précision des modèles avec les contraintes de ressources  
-- **Compatibilité des formats** : Préférez les formats ONNX ou optimisés pour le matériel pour le déploiement en périphérie  
+### Sélection des modèles
+- **Contraintes de taille**: Choisissez des modèles qui respectent les limites de mémoire des appareils cibles
+- **Vitesse d’inférence**: Privilégiez les modèles dont l’inférence est rapide pour les applications en temps réel
+- **Compromis en matière de précision**: Trouvez un équilibre entre la précision du modèle et les contraintes de ressources
+- **Compatibilité des formats**: Privilégiez ONNX ou les formats optimisés pour le matériel lors du déploiement en périphérie
 
-### Techniques d'optimisation  
-- **Quantification** : Utilisez la quantification INT8 ou INT4 pour réduire la taille des modèles et améliorer la vitesse  
-- **Élagage** : Supprimez les paramètres inutiles des modèles pour réduire les besoins en calcul  
-- **Distillation des connaissances** : Créez des modèles plus petits qui conservent les performances des modèles plus grands  
-- **Accélération matérielle** : Exploitez les NPUs, GPUs ou accélérateurs spécialisés lorsque disponibles  
+### Techniques d’optimisation
+- **Quantification**: Utilisez une quantification INT8 ou INT4 pour réduire la taille du modèle et améliorer sa vitesse
+- **Élagage**: Supprimez les paramètres de modèle inutiles pour réduire les besoins en calcul
+- **Distillation des connaissances**: Créez des modèles plus petits qui conservent les performances des modèles plus grands
+- **Accélération matérielle**: Tirez parti des NPU, des GPU ou des accélérateurs spécialisés lorsqu’ils sont disponibles
 
-### Flux de travail de développement  
-- **Tests itératifs** : Testez fréquemment dans des conditions similaires à celles de la périphérie pendant le développement  
-- **Surveillance des performances** : Surveillez en continu l'utilisation des ressources et la vitesse d'inférence  
-- **Gestion des versions** : Suivez les versions des modèles et les paramètres d'optimisation  
-- **Documentation** : Documentez toutes les décisions d'optimisation et les compromis de performances  
+### Flux de travail de développement
+- **Tests itératifs**: Effectuez fréquemment des tests dans des conditions semblables à celles de la périphérie pendant le développement
+- **Surveillance des performances**: Surveillez en continu l’utilisation des ressources et la vitesse d’inférence
+- **Contrôle de version**: Suivez les versions des modèles et les paramètres d’optimisation
+- **Documentation**: Documentez toutes les décisions d’optimisation et les compromis en matière de performances
 
-### Considérations pour le déploiement  
-- **Surveillance des ressources** : Surveillez la mémoire, le CPU et la consommation d'énergie en production  
-- **Stratégies de secours** : Implémentez des mécanismes de secours en cas de défaillance des modèles  
-- **Mécanismes de mise à jour** : Planifiez les mises à jour des modèles et la gestion des versions  
-- **Sécurité** : Mettez en place des mesures de sécurité adaptées pour les applications d'IA en périphérie  
+### Considérations relatives au déploiement
+- **Surveillance des ressources**: Surveillez l’utilisation de la mémoire, du processeur et de l’énergie en production
+- **Stratégies de secours**: Mettez en œuvre des mécanismes de secours en cas de défaillance des modèles
+- **Mécanismes de mise à jour**: Planifiez les mises à jour des modèles et la gestion des versions
+- **Sécurité**: Mettez en œuvre des mesures de sécurité appropriées pour les applications d’IA en périphérie
 
-## Intégration avec les frameworks d'IA en périphérie  
+## Intégration aux infrastructures d’IA en périphérie
 
-### ONNX Runtime  
-- **Déploiement multiplateforme** : Déployez des modèles ONNX sur différentes plateformes en périphérie  
-- **Optimisation matérielle** : Exploitez les optimisations spécifiques au matériel d'ONNX Runtime  
-- **Support mobile** : Utilisez ONNX Runtime Mobile pour les applications sur smartphones et tablettes  
-- **Intégration IoT** : Déployez sur des appareils IoT avec les distributions légères d'ONNX Runtime  
+### ONNX Runtime
+- **Déploiement multiplateforme**: Déployez des modèles ONNX sur différentes plateformes de périphérie
+- **Optimisation matérielle**: Tirez parti des optimisations matérielles spécifiques d’ONNX Runtime
+- **Prise en charge des appareils mobiles**: Utilisez ONNX Runtime Mobile pour les applications sur smartphones et tablettes
+- **Intégration de l’IoT**: Déployez sur des appareils IoT à l’aide des distributions légères d’ONNX Runtime
 
-### Windows ML  
-- **Appareils Windows** : Optimisez pour les appareils en périphérie basés sur Windows et les PC  
-- **Accélération NPU** : Exploitez les unités de traitement neuronal sur les appareils Windows  
-- **DirectML** : Utilisez DirectML pour l'accélération GPU sur les plateformes Windows  
-- **Intégration UWP** : Intégrez avec les applications Universal Windows Platform  
+### Windows ML
+- **Appareils Windows**: Optimisez pour les appareils et les PC Windows en périphérie
+- **Accélération par NPU**: Tirez parti des unités de traitement neuronal sur les appareils Windows
+- **DirectML**: Utilisez DirectML pour l’accélération GPU sur les plateformes Windows
+- **Intégration UWP**: Intégrez aux applications de la plateforme Windows universelle
 
-### TensorFlow Lite  
-- **Optimisation mobile** : Déployez des modèles TensorFlow Lite sur des appareils mobiles et embarqués  
-- **Délégués matériels** : Utilisez des délégués matériels spécialisés pour l'accélération  
-- **Microcontrôleurs** : Déployez sur des microcontrôleurs avec TensorFlow Lite Micro  
-- **Support multiplateforme** : Déployez sur Android, iOS et systèmes Linux embarqués  
+### TensorFlow Lite
+- **Optimisation pour appareils mobiles**: Déployez des modèles TensorFlow Lite sur des appareils mobiles et embarqués
+- **Délégués matériels**: Utilisez des délégués matériels spécialisés pour accélérer les traitements
+- **Microcontrôleurs**: Déployez sur des microcontrôleurs à l’aide de TensorFlow Lite Micro
+- **Prise en charge multiplateforme**: Déployez sur Android, iOS et les systèmes Linux embarqués
 
-### Azure IoT Edge  
-- **Hybride cloud-périphérie** : Combinez l'entraînement dans le cloud avec l'inférence en périphérie  
-- **Déploiement de modules** : Déployez des modèles d'IA sous forme de modules IoT Edge  
-- **Gestion des appareils** : Gérez les appareils en périphérie et les mises à jour des modèles à distance  
-- **Télémétrie** : Collectez des données de performance et des métriques de modèles à partir des déploiements en périphérie  
+### Azure IoT Edge
+- **Approche hybride cloud-périphérie**: Combinez l’entraînement dans le cloud et l’inférence en périphérie
+- **Déploiement de modules**: Déployez des modèles d’IA sous forme de modules IoT Edge
+- **Gestion des appareils**: Gérez à distance les appareils en périphérie et les mises à jour des modèles
+- **Télémétrie**: Collectez les données de performance et les métriques des modèles déployés en périphérie
 
-## Scénarios avancés d'IA en périphérie  
+## Scénarios avancés d’IA en périphérie
 
-### Déploiement multi-modèles  
-- **Ensembles de modèles** : Déployez plusieurs modèles pour améliorer la précision ou la redondance  
-- **Tests A/B** : Testez différents modèles simultanément sur des appareils en périphérie  
-- **Sélection dynamique** : Choisissez les modèles en fonction des conditions actuelles de l'appareil  
-- **Partage des ressources** : Optimisez l'utilisation des ressources entre plusieurs modèles déployés  
+### Déploiement de plusieurs modèles
+- **Ensembles de modèles**: Déployez plusieurs modèles pour améliorer la précision ou assurer la redondance
+- **A/test B**: Testez différents modèles simultanément sur des appareils en périphérie
+- **Sélection dynamique**: Choisissez des modèles en fonction des conditions actuelles de l’appareil
+- **Partage des ressources**: Optimisez l’utilisation des ressources entre plusieurs modèles déployés
 
-### Apprentissage fédéré  
-- **Entraînement distribué** : Entraînez des modèles sur plusieurs appareils en périphérie  
-- **Préservation de la vie privée** : Gardez les données d'entraînement locales tout en partageant les améliorations des modèles  
-- **Apprentissage collaboratif** : Permettez aux appareils d'apprendre des expériences collectives  
-- **Coordination périphérie-cloud** : Coordonnez l'apprentissage entre les appareils en périphérie et l'infrastructure cloud  
+### Apprentissage fédéré
+- **Entraînement distribué**: Entraînez des modèles sur plusieurs appareils en périphérie
+- **Protection de la confidentialité**: Conservez les données d’entraînement localement tout en partageant les améliorations apportées aux modèles
+- **Apprentissage collaboratif**: Permettez aux appareils d’apprendre à partir des expériences collectives
+- **Coordination entre la périphérie et le cloud**: Coordonnez l’apprentissage entre les appareils en périphérie et l’infrastructure cloud
 
-### Traitement en temps réel  
-- **Traitement de flux** : Traitez des flux de données continus sur des appareils en périphérie  
-- **Inférence à faible latence** : Optimisez pour une latence minimale d'inférence  
-- **Traitement par lots** : Traitez efficacement des lots de données sur des appareils en périphérie  
-- **Traitement adaptatif** : Ajustez le traitement en fonction des capacités actuelles de l'appareil  
+### Traitement en temps réel
+- **Traitement de flux**: Traitez des flux de données continus sur des appareils en périphérie
+- **Inférence à faible latence**: Optimisez pour obtenir une latence d’inférence minimale
+- **Traitement par lots**: Traitez efficacement des lots de données sur des appareils en périphérie
+- **Traitement adaptatif**: Adaptez le traitement aux capacités actuelles de l’appareil
 
-## Résolution des problèmes de développement d'IA en périphérie  
+## Résolution des problèmes de développement de l’IA en périphérie
 
-### Problèmes courants  
-- **Contraintes de mémoire** : Modèle trop grand pour la mémoire de l'appareil cible  
-- **Vitesse d'inférence** : Inférence du modèle trop lente pour les exigences en temps réel  
-- **Dégradation de la précision** : L'optimisation réduit la précision du modèle de manière inacceptable  
-- **Compatibilité matérielle** : Modèle incompatible avec le matériel cible  
+### Problèmes courants
+- **Contraintes de mémoire**: Le modèle est trop volumineux pour la mémoire de l’appareil cible
+- **Vitesse d’inférence**: L’inférence du modèle est trop lente pour les exigences du temps réel
+- **Dégradation de la précision**: L’optimisation réduit la précision du modèle de manière inacceptable
+- **Compatibilité matérielle**: Le modèle n’est pas compatible avec le matériel cible
 
-### Stratégies de débogage  
-- **Profilage des performances** : Utilisez les fonctionnalités de traçage d'AI Toolkit pour identifier les goulots d'étranglement  
-- **Surveillance des ressources** : Surveillez l'utilisation de la mémoire et du CPU pendant le développement  
-- **Tests incrémentaux** : Testez les optimisations de manière incrémentale pour isoler les problèmes  
-- **Simulation matérielle** : Utilisez des outils de développement pour simuler le matériel cible  
+### Stratégies de débogage
+- **Profilage des performances**: Utilisez les fonctionnalités de traçage d’AI Toolkit pour repérer les goulots d’étranglement
+- **Surveillance des ressources**: Surveillez l’utilisation de la mémoire et du processeur pendant le développement
+- **Tests incrémentiels**: Testez les optimisations par étapes afin d’isoler les problèmes
+- **Simulation matérielle**: Utilisez des outils de développement pour simuler le matériel cible
 
-### Solutions d'optimisation  
-- **Quantification supplémentaire** : Appliquez des techniques de quantification plus agressives  
-- **Architecture de modèle** : Envisagez différentes architectures de modèles optimisées pour la périphérie  
-- **Optimisation du prétraitement** : Optimisez le prétraitement des données pour les contraintes de la périphérie  
-- **Optimisation de l'inférence** : Utilisez des optimisations spécifiques au matériel pour l'inférence  
+### Solutions d’optimisation
+- **Quantification plus poussée**: Appliquez des techniques de quantification plus agressives
+- **Architecture du modèle**: Envisagez différentes architectures de modèles optimisées pour la périphérie
+- **Optimisation du prétraitement**: Optimisez le prétraitement des données en fonction des contraintes de la périphérie
+- **Optimisation de l’inférence**: Utilisez des optimisations d’inférence spécifiques au matériel
 
-## Ressources et prochaines étapes  
+## Ressources et prochaines étapes
 
-### Documentation officielle  
-- [Documentation pour les développeurs AI Toolkit](https://aka.ms/AIToolkit/doc)  
-- [Guide d'installation et de configuration](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)  
-- [Documentation des applications intelligentes VS Code](https://code.visualstudio.com/docs/intelligentapps)  
-- [Documentation du Model Context Protocol (MCP)](https://modelcontextprotocol.io/)  
+### Documentation officielle
+- [Documentation destinée aux développeurs d’AI Toolkit](https://aka.ms/AIToolkit/doc)
+- [Guide d’installation et de configuration](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)
+- [Documentation des applications intelligentes de VS Code](https://code.visualstudio.com/docs/intelligentapps)
+- [Migrer de GitHub Models vers Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models)
+- [Points de terminaison de Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/endpoints)
+- [Calendrier de retrait des modèles Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule)
+- [Migrer du SDK Azure AI Inference vers le SDK OpenAI](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration)
+- [Premiers pas avec le SDK Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code)
+- [Protocole de contexte de modèle (MCP) Documentation](https://modelcontextprotocol.io/)
 
-### Communauté et support  
-- [Répertoire GitHub AI Toolkit](https://github.com/microsoft/vscode-ai-toolkit)  
-- [Problèmes et demandes de fonctionnalités sur GitHub](https://aka.ms/AIToolkit/feedback)  
-- [Communauté Discord Azure AI Foundry](https://aka.ms/azureaifoundry/discord)  
-- [Marketplace des extensions VS Code](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)  
+### Communauté et assistance
+- [Dépôt GitHub d’AI Toolkit](https://github.com/microsoft/vscode-ai-toolkit)
+- [Problèmes et demandes de fonctionnalités sur GitHub](https://aka.ms/AIToolkit/feedback)
+- [Communauté Discord Azure AI Foundry](https://aka.ms/azureaifoundry/discord)
+- [Place de marché des extensions VS Code](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
 
-### Ressources techniques  
-- [Documentation ONNX Runtime](https://onnxruntime.ai/)  
-- [Documentation Ollama](https://ollama.ai/)  
-- [Documentation Windows ML](https://docs.microsoft.com/en-us/windows/ai/)  
-- [Documentation Azure AI Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/)  
+### Ressources techniques
+- [Documentation d’ONNX Runtime](https://onnxruntime.ai/)
+- [Documentation d’Ollama](https://ollama.ai/)
+- [Documentation de Windows ML](https://docs.microsoft.com/en-us/windows/ai/)
+- [Documentation d’Azure AI Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/)
 
-### Parcours d'apprentissage  
-- [Cours sur les fondamentaux de l'IA en périphérie](../Module01/README.md)  
-- [Guide des petits modèles de langage](../Module02/README.md)  
-- [Stratégies de déploiement en périphérie](../Module03/README.md)  
-- [Développement d'IA en périphérie sous Windows](./windowdeveloper.md)  
+### Parcours d’apprentissage
+- [Cours sur les principes fondamentaux de l’IA en périphérie](../Module01/README.md)
+- [Guide des petits modèles de langage](../Module02/README.md)
+- [Stratégies de déploiement en périphérie](../Module03/README.md)
+- [Développement de l’IA en périphérie pour Windows](./windowdeveloper.md)
 
-### Ressources supplémentaires  
-- **Statistiques du répertoire** : Plus de 1,8k étoiles, 150+ forks, 18+ contributeurs  
-- **Licence** : Licence MIT  
-- **Sécurité** : Les politiques de sécurité de Microsoft s'appliquent  
-- **Télémétrie** : Respecte les paramètres de télémétrie de VS Code  
+### Ressources supplémentaires
+- **Statistiques du dépôt**: Plus de 1,8 k étoiles, plus de 150 forks, plus de 18 contributeurs
+- **Licence**: Licence MIT
+- **Sécurité**: Les politiques de sécurité de Microsoft s’appliquent
+- **Télémétrie**: Respecte les paramètres de télémétrie de VS Code
 
-## Conclusion  
+## Conclusion
 
-AI Toolkit pour Visual Studio Code représente une plateforme complète pour le développement moderne d'IA, offrant des capacités de développement d'agents particulièrement précieuses pour les applications d'IA en périphérie. Avec son vaste catalogue de modèles prenant en charge des fournisseurs tels qu'Anthropic, OpenAI, GitHub et Google, combiné à une exécution locale via ONNX et Ollama, le toolkit offre la flexibilité nécessaire pour divers scénarios de déploiement en périphérie.  
+AI Toolkit pour Visual Studio Code constitue une plateforme complète pour le développement moderne de l’IA. Il offre des fonctionnalités simplifiées de développement d’agents, particulièrement utiles pour les applications d’IA en périphérie. Grâce à son catalogue de modèles prenant en charge des fournisseurs tels que Microsoft Foundry Models, Anthropic, OpenAI et Google, ainsi qu’à l’exécution locale avec ONNX et Ollama, la boîte à outils offre la flexibilité nécessaire à divers scénarios de déploiement en périphérie.
 
-La force du toolkit réside dans son approche intégrée—de la découverte et de l'expérimentation des modèles dans le Playground au développement sophistiqué d'agents avec le Prompt Builder, des capacités d'évaluation complètes et une intégration transparente des outils MCP. Pour les développeurs d'IA en périphérie, cela signifie un prototypage rapide et des tests d'agents d'IA avant le déploiement en périphérie, avec la possibilité d'itérer rapidement et d'optimiser pour des environnements à ressources limitées.  
+La force de cette boîte à outils réside dans son approche intégrée : de la découverte et de l’expérimentation de modèles dans le Playground au développement avancé d’agents avec le Prompt Builder, en passant par des fonctionnalités complètes d’évaluation et une intégration transparente des outils MCP. Pour les développeurs d’IA en périphérie, cela permet de prototyper et de tester rapidement des agents d’IA avant leur déploiement en périphérie, tout en offrant la possibilité d’itérer rapidement et d’optimiser les solutions pour des environnements aux ressources limitées.
 
-Les principaux avantages pour le développement d'IA en périphérie incluent :  
-- **Expérimentation rapide** : Testez rapidement les modèles et agents avant de les déployer en périphérie  
-- **Flexibilité multi-fournisseurs** : Accédez à des modèles provenant de diverses sources pour trouver des solutions optimales en périphérie  
-- **Développement local** : Testez avec ONNX et Ollama pour un développement hors ligne et respectueux de la vie privée  
-- **Prêt pour la production** : Générez du code prêt pour la production et intégrez avec des outils externes via MCP  
-- **Évaluation complète** : Utilisez des métriques intégrées et personnalisées pour valider les performances de l'IA en périphérie  
+Les principaux avantages pour le développement de l’IA en périphérie sont les suivants :
+- **Expérimentation rapide**: Testez rapidement les modèles et les agents avant de vous engager dans un déploiement en périphérie
+- **Flexibilité multi-fournisseurs**: Accédez à des modèles de différentes sources pour trouver les solutions optimales en périphérie
+- **Développement local**: Effectuez des tests avec ONNX et Ollama pour développer hors ligne et préserver la confidentialité
+- **Prêt pour la production**: Générez du code prêt pour la production et intégrez des outils externes via MCP
+- **Évaluation complète**: Utilisez des métriques intégrées ou personnalisées pour valider les performances de l’IA en périphérie
 
-Alors que l'IA continue de se diriger vers des scénarios de déploiement en périphérie, AI Toolkit pour VS Code fournit l'environnement de développement et le flux de travail nécessaires pour construire, tester et optimiser des applications intelligentes pour des environnements à ressources limitées. Que vous développiez des solutions IoT, des applications d'IA mobile ou des systèmes d'intelligence embarquée, l'ensemble de fonctionnalités complet et le flux de travail intégré du toolkit soutiennent tout le cycle de vie du développement d'IA en périphérie.  
+À mesure que l’IA s’oriente vers des scénarios de déploiement en périphérie, AI Toolkit pour VS Code fournit l’environnement et le flux de travail nécessaires pour créer, tester et optimiser des applications intelligentes destinées à des environnements aux ressources limitées. Que vous développiez des solutions IoT, des applications d’IA mobiles ou des systèmes intelligents embarqués, les fonctionnalités complètes et le flux de travail intégré de la boîte à outils prennent en charge l’ensemble du cycle de développement de l’IA en périphérie.
 
-Avec un développement continu et une communauté active (plus de 1,8k étoiles sur GitHub), AI Toolkit reste à la pointe des outils de développement d'IA, évoluant constamment pour répondre aux besoins des développeurs modernes d'IA construisant pour des scénarios de déploiement en périphérie.  
+Grâce à son développement continu et à une communauté active (plus de 1,8 k étoiles sur GitHub), AI Toolkit reste à la pointe des outils de développement de l’IA et évolue constamment pour répondre aux besoins des développeurs qui conçoivent des solutions pour des scénarios de déploiement en périphérie.
 
-[Next Foundry Local](./foundrylocal.md)  
+[Prochaine étape : Foundry Local](./foundrylocal.md)
 
 ---
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction humaine professionnelle. Nous ne sommes pas responsables des malentendus ou des interprétations erronées résultant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

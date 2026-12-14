@@ -8,29 +8,29 @@
 
 ## 🎯 Introduction
 
-Welcome to the **EdgeAI for Beginners Workshop** - your practical, hands-on guide to building intelligent applications that run entirely on local hardware. This workshop turns theoretical Edge AI concepts into real-world skills through progressively challenging exercises using Microsoft Foundry Local and Small Language Models (SLMs).
+Welcome to the **EdgeAI for Beginners Workshop** - your practical, hands-on guide to building intelligent applications that run entirely on local hardware. This workshop transforms theoretical Edge AI concepts into real-world skills through progressively challenging exercises using Microsoft Foundry Local and Small Language Models (SLMs).
 
 ### Why This Workshop?
 
 **The Edge AI Revolution is Here**
 
-Organizations worldwide are transitioning from cloud-dependent AI to edge computing for three key reasons:
+Organizations worldwide are shifting from cloud-dependent AI to edge computing for three critical reasons:
 
-1. **Privacy & Compliance** - Process sensitive data locally without transmitting it to the cloud (HIPAA, GDPR, financial regulations).
-2. **Performance** - Eliminate network latency (50-500ms locally vs. 500-2000ms cloud round-trip).
-3. **Cost Control** - Avoid per-token API costs and scale without cloud expenses.
+1. **Privacy & Compliance** - Process sensitive data locally without cloud transmission (HIPAA, GDPR, financial regulations)
+2. **Performance** - Eliminate network latency (50-500ms local vs 500-2000ms cloud round-trip)
+3. **Cost Control** - Remove per-token API costs and scale without cloud expenses
 
 **But Edge AI is Different**
 
 Running AI on-premises requires new skills:
-- Selecting and optimizing models for resource constraints.
-- Managing local services and hardware acceleration.
-- Prompt engineering for smaller models.
-- Deploying production-ready solutions on edge devices.
+- Model selection and optimization for resource constraints
+- Local service management and hardware acceleration
+- Prompt engineering for smaller models
+- Production deployment patterns for edge devices
 
 **This Workshop Delivers Those Skills**
 
-In 6 focused sessions (~3 hours total), you'll progress from "Hello World" to deploying production-ready multi-agent systems - all running locally on your machine.
+Across six focused sessions, you'll progress from a basic local chat sample to model comparison, retrieval, and multi-agent patterns. Choose optional exercises based on your setup and available time.
 
 ---
 
@@ -40,40 +40,40 @@ By completing this workshop, you will be able to:
 
 ### Core Competencies
 1. **Deploy and Manage Local AI Services**
-   - Install and configure Microsoft Foundry Local.
-   - Select appropriate models for edge deployment.
-   - Manage model lifecycle (download, load, cache).
-   - Monitor resource usage and optimize performance.
+   - Install and configure Microsoft Foundry Local
+   - Select appropriate models for edge deployment
+   - Manage model lifecycle (download, load, cache)
+   - Monitor resource usage and optimize performance
 
 2. **Build AI-Powered Applications**
-   - Implement OpenAI-compatible chat completions locally.
-   - Design effective prompts for Small Language Models.
-   - Handle streaming responses for better user experience.
-   - Integrate local models into existing applications.
+   - Implement OpenAI-compatible chat completions locally
+   - Design effective prompts for Small Language Models
+   - Handle streaming responses for better UX
+   - Integrate local models into existing applications
 
 3. **Create RAG (Retrieval Augmented Generation) Systems**
-   - Build semantic search with embeddings.
-   - Ground LLM responses in domain-specific knowledge.
-   - Evaluate RAG quality with industry-standard metrics.
-   - Scale from prototype to production.
+   - Build semantic search with embeddings
+   - Ground LLM responses in domain-specific knowledge
+   - Evaluate RAG quality with industry-standard metrics
+   - Scale from prototype to production
 
 4. **Optimize Model Performance**
-   - Benchmark multiple models for your use case.
-   - Measure latency, throughput, and first-token time.
-   - Select optimal models based on speed/quality tradeoffs.
-   - Compare SLM vs. LLM trade-offs in real scenarios.
+   - Benchmark multiple models for your use case
+   - Measure latency, throughput, and first-token time
+   - Select optimal models based on speed/quality tradeoffs
+   - Compare SLM vs LLM trade-offs in real scenarios
 
 5. **Orchestrate Multi-Agent Systems**
-   - Design specialized agents for different tasks.
-   - Implement agent memory and context management.
-   - Coordinate agents in complex workflows.
-   - Route requests intelligently across multiple models.
+   - Design specialized agents for different tasks
+   - Implement agent memory and context management
+   - Coordinate agents in complex workflows
+   - Route requests intelligently across multiple models
 
 6. **Deploy Production-Ready Solutions**
-   - Implement error handling and retry logic.
-   - Monitor token usage and system resources.
-   - Build scalable architectures with model-as-tools patterns.
-   - Plan migration paths from edge to hybrid (edge + cloud).
+   - Implement error handling and retry logic
+   - Monitor token usage and system resources
+   - Build scalable architectures with model-as-tools patterns
+   - Plan migration paths from edge to hybrid (edge + cloud)
 
 ---
 
@@ -88,7 +88,7 @@ By the end of this workshop, you will have created:
 | **1** | Chat application with streaming | Service setup, basic completions, streaming UX |
 | **2** | RAG system with evaluation | Embeddings, semantic search, quality metrics |
 | **3** | Multi-model benchmark suite | Performance measurement, model comparison |
-| **4** | SLM vs. LLM comparator | Trade-off analysis, optimization strategies |
+| **4** | SLM vs LLM comparator | Trade-off analysis, optimization strategies |
 | **5** | Multi-agent orchestrator | Agent design, memory management, coordination |
 | **6** | Intelligent routing system | Intent detection, model selection, scalability |
 
@@ -105,24 +105,24 @@ By the end of this workshop, you will have created:
 **After this workshop, you'll be prepared to:**
 
 ✅ **Build Privacy-First Applications**
-- Healthcare apps handling PHI/PII locally.
-- Financial services with compliance requirements.
-- Government systems with data sovereignty needs.
+- Healthcare apps handling PHI/PII locally
+- Financial services with compliance requirements
+- Government systems with data sovereignty needs
 
 ✅ **Optimize for Edge Environments**
-- IoT devices with limited resources.
-- Offline-first mobile applications.
-- Low-latency real-time systems.
+- IoT devices with limited resources
+- Offline-first mobile applications
+- Low-latency real-time systems
 
 ✅ **Design Intelligent Architectures**
-- Multi-agent systems for complex workflows.
-- Hybrid edge-cloud deployments.
-- Cost-optimized AI infrastructure.
+- Multi-agent systems for complex workflows
+- Hybrid edge-cloud deployments
+- Cost-optimized AI infrastructure
 
 ✅ **Lead Edge AI Initiatives**
-- Evaluate Edge AI feasibility for projects.
-- Select appropriate models and frameworks.
-- Architect scalable local AI solutions.
+- Evaluate Edge AI feasibility for projects
+- Select appropriate models and frameworks
+- Architect scalable local AI solutions
 
 ---
 
@@ -135,7 +135,7 @@ By the end of this workshop, you will have created:
 | **1** | Getting Started with Foundry Local | Install, validate, first completions | 30 min |
 | **2** | Building AI Solutions with RAG | Prompt engineering, embeddings, evaluation | 30 min |
 | **3** | Open Source Models | Model discovery, benchmarking, selection | 30 min |
-| **4** | Cutting Edge Models | SLM vs. LLM, optimization, frameworks | 30 min |
+| **4** | Cutting Edge Models | SLM vs LLM, optimization, frameworks | 30 min |
 | **5** | AI-Powered Agents | Agent design, orchestration, memory | 30 min |
 | **6** | Models as Tools | Routing, chaining, scaling strategies | 30 min |
 
@@ -146,17 +146,17 @@ By the end of this workshop, you will have created:
 ### Prerequisites
 
 **System Requirements:**
-- **OS**: Windows 10/11, macOS 11+, or Linux (Ubuntu 20.04+).
-- **RAM**: 8GB minimum, 16GB+ recommended.
-- **Storage**: 10GB+ free space for models.
-- **CPU**: Modern processor with AVX2 support.
-- **GPU** (optional): CUDA-compatible or Qualcomm NPU for acceleration.
+- **OS**: Windows 10/11, macOS 11+, or Linux (Ubuntu 20.04+)
+- **RAM**: 8GB minimum, 16GB+ recommended
+- **Storage**: 10GB+ free space for models
+- **CPU**: Modern processor with AVX2 support
+- **GPU** (optional): CUDA-compatible or Qualcomm NPU for acceleration
 
 **Software Requirements:**
-- **Python 3.8+** ([Download](https://www.python.org/downloads/)).
-- **Microsoft Foundry Local** ([Installation Guide](../../../Workshop)).
-- **Git** ([Download](https://git-scm.com/downloads)).
-- **Visual Studio Code** (recommended) ([Download](https://code.visualstudio.com/)).
+- **Python 3.11+** ([Download](https://www.python.org/downloads/))
+- **Microsoft Foundry Local** ([Installation Guide](#1-install-foundry-local))
+- **Git** ([Download](https://git-scm.com/downloads))
+- **Visual Studio Code** (recommended) ([Download](https://code.visualstudio.com/))
 
 ### Setup in 3 Steps
 
@@ -176,23 +176,23 @@ brew install foundrylocal
 **Verify Installation:**
 ```bash
 foundry --version
-foundry service status
+foundry server status
 ```
 
-**Ensure Azure AI Foundry Local is running with a fixed port**
+**Start Foundry Local for this example with an explicit port**
 
 ```bash
-# Set FoundryLocal to use port 58123 (default)
-foundry service set --port 58123 --show
+# Choose a port for this example; Foundry Local may otherwise use a dynamic port.
+foundry server start --port 58123
 
 # Or use a different port
-foundry service set --port 58000 --show
+foundry server start --port 58000
 ```
 
 **Verify it's working:**
 ```bash
 # Check service status
-foundry service status
+foundry server status
 
 # Test the endpoint
 curl http://127.0.0.1:58123/v1/models
@@ -239,7 +239,7 @@ pip install -r requirements.txt
 
 ```bash
 # Start Foundry Local and load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Run the chat bootstrap sample
 cd samples
@@ -262,7 +262,7 @@ Progressive hands-on examples demonstrating each concept:
 | 2 | [`rag_pipeline.py`](../../../Workshop/samples/session02/rag_pipeline.py) | RAG with embeddings | ~45s |
 | 2 | [`rag_eval_ragas.py`](../../../Workshop/samples/session02/rag_eval_ragas.py) | RAG quality evaluation | ~60s |
 | 3 | [`benchmark_oss_models.py`](../../../Workshop/samples/session03/benchmark_oss_models.py) | Multi-model benchmarking | ~2-3m |
-| 4 | [`model_compare.py`](../../../Workshop/samples/session04/model_compare.py) | SLM vs. LLM comparison | ~45s |
+| 4 | [`model_compare.py`](../../../Workshop/samples/session04/model_compare.py) | SLM vs LLM comparison | ~45s |
 | 5 | [`agents_orchestrator.py`](../../../Workshop/samples/session05/agents_orchestrator.py) | Multi-agent system | ~60s |
 | 6 | [`models_router.py`](../../../Workshop/samples/session06/models_router.py) | Intent-based routing | ~45s |
 | 6 | [`models_pipeline.py`](../../../Workshop/samples/session06/models_pipeline.py) | Multi-step pipeline | ~60s |
@@ -299,25 +299,25 @@ Comprehensive guides and references:
 ## 🎓 Learning Path Recommendations
 
 ### For Beginners (3-4 hours)
-1. ✅ Session 1: Getting Started (focus on setup and basic chat).
-2. ✅ Session 2: RAG Basics (skip evaluation initially).
-3. ✅ Session 3: Simple Benchmarking (2 models only).
-4. ⏭️ Skip Sessions 4-6 for now.
-5. 🔄 Return to Sessions 4-6 after building your first application.
+1. ✅ Session 1: Getting Started (focus on setup and basic chat)
+2. ✅ Session 2: RAG Basics (skip evaluation initially)
+3. ✅ Session 3: Simple Benchmarking (2 models only)
+4. ⏭️ Skip Sessions 4-6 for now
+5. 🔄 Return to Sessions 4-6 after building first application
 
 ### For Intermediate Developers (3 hours)
-1. ⚡ Session 1: Quick setup validation.
-2. ✅ Session 2: Complete RAG pipeline with evaluation.
-3. ✅ Session 3: Full benchmarking suite.
-4. ✅ Session 4: Model optimization.
-5. ✅ Sessions 5-6: Focus on architecture patterns.
+1. ⚡ Session 1: Quick setup validation
+2. ✅ Session 2: Complete RAG pipeline with evaluation
+3. ✅ Session 3: Full benchmarking suite
+4. ✅ Session 4: Model optimization
+5. ✅ Sessions 5-6: Focus on architecture patterns
 
 ### For Advanced Practitioners (2-3 hours)
-1. ⚡ Sessions 1-3: Quick review and validation.
-2. ✅ Session 4: Optimization deep-dive.
-3. ✅ Session 5: Multi-agent architecture.
-4. ✅ Session 6: Production patterns and scaling.
-5. 🚀 Extend: Build custom routing logic and hybrid deployments.
+1. ⚡ Sessions 1-3: Quick review and validation
+2. ✅ Session 4: Optimization deep-dive
+3. ✅ Session 5: Multi-agent architecture
+4. ✅ Session 6: Production patterns and scaling
+5. 🚀 Extend: Build custom routing logic and hybrid deployments
 
 ---
 
@@ -330,7 +330,7 @@ If you're following the condensed 6-session workshop format, use these dedicated
 | 1 | [Session01-GettingStartedFoundryLocal](./Session01-GettingStartedFoundryLocal.md) | Install, validate, run phi & GPT-OSS-20B, acceleration |
 | 2 | [Session02-BuildAISolutionsRAG](./Session02-BuildAISolutionsRAG.md) | Prompt engineering, RAG patterns, CSV & document grounding, migration |
 | 3 | [Session03-OpenSourceModels](./Session03-OpenSourceModels.md) | Hugging Face integration, benchmarking, model selection |
-| 4 | [Session04-CuttingEdgeModels](./Session04-CuttingEdgeModels.md) | SLM vs. LLM, WebGPU, Chainlit RAG, ONNX acceleration |
+| 4 | [Session04-CuttingEdgeModels](./Session04-CuttingEdgeModels.md) | SLM vs LLM, WebGPU, Chainlit RAG, ONNX acceleration |
 | 5 | [Session05-AIPoweredAgents](./Session05-AIPoweredAgents.md) | Agent roles, memory, tools, orchestration |
 | 6 | [Session06-ModelsAsTools](./Session06-ModelsAsTools.md) | Routing, chaining, scaling path to Azure |
 
@@ -359,7 +359,7 @@ pip install -r requirements.txt
 If running the Foundry Local service on a different (Windows) machine or VM from macOS, export the endpoint:
 
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
 | Session | Script(s) | Description |
@@ -377,15 +377,15 @@ export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
 
 | Variable | Purpose | Example |
 |----------|---------|---------|
-| `FOUNDRY_LOCAL_ALIAS` | Default single model alias for basic samples | `phi-4-mini` |
-| `SLM_ALIAS` / `LLM_ALIAS` | Explicit SLM vs larger model for comparison | `phi-4-mini` / `gpt-oss-20b` |
-| `BENCH_MODELS` | Comma list of aliases to benchmark | `qwen2.5-0.5b,mistral-7b` |
+| `FOUNDRY_LOCAL_ALIAS` | Default single model alias for basic samples | `qwen3-0.6b` |
+| `SLM_ALIAS` / `LLM_ALIAS` | Explicit SLM vs larger model for comparison | `qwen3-0.6b` / `qwen2.5-7b` |
+| `BENCH_MODELS` | Comma list of aliases to benchmark | `qwen2.5-0.5b,mistral-7b-v0.2` |
 | `BENCH_ROUNDS` | Benchmark repetitions per model | `3` |
 | `BENCH_PROMPT` | Prompt used in benchmarking | `Explain retrieval augmented generation briefly.` |
 | `EMBED_MODEL` | Sentence-transformers embedding model | `sentence-transformers/all-MiniLM-L6-v2` |
 | `RAG_QUESTION` | Override test query for RAG pipeline | `Why use RAG with local inference?` |
 | `AGENT_QUESTION` | Override agents pipeline query | `Explain why edge AI matters for compliance.` |
-| `AGENT_MODEL_PRIMARY` | Model alias for research agent | `phi-4-mini` |
+| `AGENT_MODEL_PRIMARY` | Model alias for research agent | `qwen3-0.6b` |
 | `AGENT_MODEL_EDITOR` | Model alias for editor agent (can differ) | `gpt-oss-20b` |
 | `SHOW_USAGE` | When `1`, prints token usage per completion | `1` |
 | `RETRY_ON_FAIL` | When `1`, retry once on transient chat errors | `1` |
@@ -421,7 +421,7 @@ This reduces duplication and highlights best practices for efficient local model
 ### Deterministic Quick Start
 
 ```powershell
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 python Workshop\tests\smoke.py
 ```
@@ -448,12 +448,15 @@ The workshop deliberately uses only currently documented / stable Foundry Local 
 | Category | Command | Purpose |
 |----------|---------|---------|
 | Core | `foundry --version` | Show installed version |
-| Service | `foundry service start` | Start local service (if not auto) |
-| Service | `foundry service status` | Show service status |
+| Service | `foundry server start` | Start local service (if not auto) |
+| Service | `foundry server status` | Show service status |
 | Models | `foundry model list` | List catalog / available models |
 | Models | `foundry model download <alias>` | Download model weights into cache |
-| Models | `foundry model run <alias>` | Launch (load) a model locally; combine with `--prompt` for one‑shot |
-| Models | `foundry model unload <alias>` / `foundry model stop <alias>` | Unload a model from memory (if supported) |
+| Models | `foundry run <alias>` | Run a model; the CLI downloads it if needed |
+| Models | `foundry model unload <alias>` | Unload a model from memory |
+| Models | `foundry complete <model> "<prompt>"` | Send a one-shot prompt |
+| Service | `foundry server stop` | Stop the Foundry Local server |
+| Cache | `foundry cache remove <alias>` | Remove a cached model |
 | Cache | `foundry cache list` | List cached (downloaded) models |
 
 ### One‑Shot Prompt Pattern
@@ -461,7 +464,7 @@ The workshop deliberately uses only currently documented / stable Foundry Local 
 Instead of a deprecated `model chat` subcommand, use:
 
 ```powershell
-foundry model run <alias> --prompt "Your question here"
+foundry complete <alias> "Your question here"
 ```
 
 This executes a single prompt/response cycle then exits.
@@ -470,9 +473,9 @@ This executes a single prompt/response cycle then exits.
 
 | Deprecated / Undocumented | Replacement / Guidance |
 |---------------------------|------------------------|
-| `foundry model chat <model> "..."` | `foundry model run <model> --prompt "..."` |
-| `foundry model list --running` | Use plain `foundry model list` + recent activity / logs |
-| `foundry model list --cached` | `foundry cache list` |
+| `foundry model chat <model> "..."` | `foundry complete <model> "..."` |
+| `foundry model list --running` | Use plain `foundry model list` |
+| `foundry model list --cached` | Use `foundry cache list` |
 | `foundry model stats <model>` | Use benchmark Python script + OS tools (Task Manager / `nvidia-smi`) |
 | `foundry model benchmark ...` | `samples/session03/benchmark_oss_models.py` |
 
@@ -495,7 +498,7 @@ Deprecated patterns are blocked inside code fences.
 Recommended replacements:
 | Deprecated | Replacement |
 |------------|-------------|
-| `foundry model chat <a> "..."` | `foundry model run <a> --prompt "..."` |
+| `foundry model chat <a> "..."` | `foundry complete <a> "..."` |
 | `model list --running` | `model list` |
 | `model list --cached` | `cache list` |
 | `model stats` | Benchmark script + system tools |
@@ -519,12 +522,12 @@ chmod +x .git/hooks/pre-commit
 
 | Task | CLI One-Liner | SDK (Python) Equivalent | Notes |
 |------|---------------|-------------------------|-------|
-| Run a model once (prompt) | `foundry model run phi-4-mini --prompt "Hello"` | `manager=FoundryLocalManager("phi-4-mini"); client=OpenAI(base_url=manager.endpoint, api_key=manager.api_key or "not-needed"); client.chat.completions.create(model=manager.get_model_info("phi-4-mini").id, messages=[{"role":"user","content":"Hello"}])` | SDK bootstraps service & caching automatically |
-| Download (cache) model | `foundry model download qwen2.5-0.5b` | `FoundryLocalManager("qwen2.5-0.5b")  # triggers download/load` | Manager picks best variant if alias maps to multiple builds |
+| Run a model once (prompt) | `foundry complete qwen3-0.6b "Hello"` | Initialize `FoundryLocalManager` with `Configuration`, use `manager.catalog.get_model("qwen3-0.6b")`, download/load it, call `manager.start_web_service()`, then use `manager.urls[0] + "/v1"` | SDK 2.5.0 singleton and optional web service pattern |
+| Download (cache) model | `foundry model download qwen2.5-0.5b` | `model = manager.catalog.get_model("qwen2.5-0.5b"); model.download()` | Resolve the model from the SDK catalog |
 | List catalog | `foundry model list` | `# use manager for each alias or maintain known list` | CLI aggregates; SDK currently per-alias instantiation |
-| List cached models | `foundry cache list` | `manager.list_cached_models()` | After manager init (any alias) |
-| Get endpoint URL | (implicit) | `manager.endpoint` | Used to create OpenAI-compatible client |
-| Warm a model | `foundry model run <alias>` then first prompt | `chat_once(alias, messages=[...])` (utility) | Utilities handle initial cold latency warmup |
+| List cached models | `foundry cache list` | Use the Foundry Local CLI to inspect downloaded models | SDK 2.5.0 manages models through the catalog |
+| Get endpoint URL | (implicit) | `manager.urls[0] + "/v1"` | Requires configuring the optional web service |
+| Warm a model | `foundry run <alias>` then first prompt | `chat_once(alias, messages=[...])` (utility) | Utilities handle initial cold latency warmup |
 | Measure latency | `python -m session03.benchmark_oss_models` | `import benchmark_oss_models` (or new exporter script) | Prefer script for consistent metrics |
 | Stop / unload model | `foundry model unload <alias>` | (Not exposed – restart service / process) | Typically not required for workshop flow |
 | Retrieve token usage | (view output) | `resp.usage.total_tokens` | Provided if backend returns usage object |
@@ -536,7 +539,7 @@ Use the script `Workshop/scripts/export_benchmark_markdown.py` to run a fresh be
 ### Example
 
 ```powershell
-python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b,mistral-7b" --prompt "Explain retrieval augmented generation briefly." --rounds 3 --output benchmark_report.md
+python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b,mistral-7b-v0.2" --prompt "Explain retrieval augmented generation briefly." --rounds 3 --output benchmark_report.md
 ```
 
 Generated files:
@@ -550,6 +553,6 @@ Set `BENCH_STREAM=1` in the environment to include first-token latency if suppor
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

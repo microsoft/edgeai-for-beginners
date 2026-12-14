@@ -1,15 +1,15 @@
-# Exemple d'utilisation de Foundry Local comme API
+# Foundry Local comme API : exemple
 
-Cet exemple montre comment utiliser Microsoft Foundry Local comme service REST API sans dépendre du SDK OpenAI. Il illustre des modèles d'intégration HTTP directe pour un contrôle et une personnalisation maximaux.
+Cet exemple utilise le SDK Python Foundry Local v2 pour charger des modèles du catalogue et démarrer son service HTTP facultatif, puis présente des modèles d’intégration HTTP directe.
 
-## Vue d'ensemble
+## Vue d’ensemble
 
-Basé sur les modèles officiels de Microsoft Foundry Local, cet exemple propose :
-- Une intégration directe via REST API avec FoundryLocalManager
-- Une implémentation personnalisée du client HTTP
-- La gestion des modèles et la surveillance de leur état
-- La gestion des réponses en mode streaming et non-streaming
-- Une gestion des erreurs et une logique de reprise prêtes pour la production
+Fondé sur les modèles officiels de Microsoft pour Foundry Local, cet exemple propose :
+- Intégration directe de l’API REST avec FoundryLocalManager
+- Implémentation d’un client HTTP personnalisé
+- Gestion des modèles et surveillance de l’état de santé
+- Gestion des réponses en continu et sans flux continu
+- Gestion des erreurs et logique de nouvelle tentative prêtes pour la production
 
 ## Prérequis
 
@@ -21,8 +21,9 @@ Basé sur les modèles officiels de Microsoft Foundry Local, cet exemple propose
 
 2. **Dépendances Python**
    ```bash
-   pip install foundry-local-sdk requests asyncio aiohttp
+   pip install foundry-local-sdk==2.5.0 requests aiohttp
    ```
+   Utilisez Python 3.11 à 3.13 avec les exigences partagées de Module08.
 
 ## Architecture
 
@@ -39,54 +40,53 @@ Basé sur les modèles officiels de Microsoft Foundry Local, cet exemple propose
 ## Fonctionnalités clés
 
 ### 1. **Intégration HTTP directe**
-- Appels REST API purs sans dépendances au SDK
+- Appels REST purs, sans dépendances au SDK
 - Authentification et en-têtes personnalisés
-- Contrôle total sur la gestion des requêtes/réponses
+- Contrôle total du traitement des requêtes/réponses
 
 ### 2. **Gestion des modèles**
 - Chargement et déchargement dynamiques des modèles
-- Surveillance de l'état et vérifications de statut
-- Collecte de métriques de performance
+- Surveillance de l’état de santé et vérifications d’état
+- Collecte des indicateurs de performance
 
 ### 3. **Modèles de production**
-- Mécanismes de reprise avec backoff exponentiel
-- Circuit breaker pour la tolérance aux pannes
+- Mécanismes de nouvelle tentative avec temporisation exponentielle
+- Disjoncteur pour la tolérance aux pannes
 - Journalisation et surveillance complètes
 
 ### 4. **Gestion flexible des réponses**
-- Réponses en streaming pour les applications en temps réel
-- Traitement par lots pour des scénarios à haut débit
+- Réponses en continu pour les applications en temps réel
+- Traitement par lots pour les scénarios à haut débit
 - Analyse et validation personnalisées des réponses
 
-## Exemples d'utilisation
+## Exemples d’utilisation
 
 ### Intégration API de base
 ```python
-from api_client import FoundryAPIClient
+from api_client import CompletionRequest, FoundryAPIClient, ResponseStatus
 
-# Initialize the API client
-client = FoundryAPIClient()
-
-# Simple completion
-response = await client.complete(
-    prompt="Explain quantum computing",
-    model="phi-4-mini",
-    max_tokens=500
-)
-print(response.content)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    response = await client.complete(
+        CompletionRequest(prompt="Explain quantum computing", max_tokens=500)
+    )
+    if response.status != ResponseStatus.SUCCESS:
+        raise RuntimeError(response.error_message)
+    print(response.content)
 ```
 
-### Intégration en streaming
+### Intégration en continu
 ```python
 # Stream responses for real-time applications
-async for chunk in client.stream_complete(
-    prompt="Write a story about AI",
-    model="phi-4-mini"
-):
-    print(chunk.content, end="", flush=True)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    async for chunk in client.stream_complete(
+        CompletionRequest(prompt="Write a story about AI", stream=True)
+    ):
+        if chunk.status != ResponseStatus.SUCCESS:
+            raise RuntimeError(chunk.error_message)
+        print(chunk.content, end="", flush=True)
 ```
 
-### Surveillance de l'état
+### Surveillance de l’état de santé
 ```python
 # Check service health
 health = await client.health_check()
@@ -113,102 +113,98 @@ print(f"Memory Usage: {health.memory_usage}")
     └── test_integration.py   # Integration tests
 ```
 
-## Intégration de Microsoft Foundry Local
+## Intégration à Microsoft Foundry Local
 
-Cet exemple suit les modèles officiels de Microsoft :
+Cet exemple suit le modèle du SDK Python Foundry Local v2.5.0 :
 
-1. **Intégration SDK** : Utilise `FoundryLocalManager` pour la gestion des services
-2. **Points de terminaison REST** : Appels directs à `/v1/chat/completions` et autres
-3. **Authentification** : Gestion appropriée des clés API pour les services locaux
-4. **Gestion des modèles** : Listing des catalogues, téléchargement et chargement des modèles
-5. **Gestion des erreurs** : Codes d'erreur et réponses recommandés par Microsoft
+1. **Intégration au SDK**: Initialise `Configuration` et utilise le `FoundryLocalManager` singleton
+2. **Points de terminaison REST**: Appels directs à `/v1/chat/completions` et à d’autres points de terminaison
+3. **Authentification**: Utilise la valeur de la clé API du service local `none`
+4. **Gestion des modèles**: Recherche dans le catalogue, téléchargement, chargement et déchargement via des handles de modèle
+5. **Gestion des erreurs**: Codes d’erreur et réponses recommandés par Microsoft
 
-## Mise en route
+## Pour commencer
 
 1. **Installer les dépendances**
    ```bash
    pip install -r requirements.txt
    ```
 
-2. **Exécuter l'exemple de base**
+2. **Exécuter l’exemple de base**
    ```bash
    python examples/basic_usage.py
    ```
 
-3. **Tester le streaming**
+3. **Essayer le mode continu**
    ```bash
    python examples/streaming.py
    ```
 
-4. **Configuration pour la production**
+4. **Configuration de production**
    ```bash
    python examples/production.py
    ```
 
 ## Configuration
 
-Variables d'environnement pour la personnalisation :
-- `FOUNDRY_MODEL` : Modèle par défaut à utiliser (par défaut : "phi-4-mini")
-- `FOUNDRY_TIMEOUT` : Délai d'attente des requêtes en secondes (par défaut : 30)
-- `FOUNDRY_RETRIES` : Nombre de tentatives de reprise (par défaut : 3)
-- `FOUNDRY_LOG_LEVEL` : Niveau de journalisation (par défaut : "INFO")
+Variables d’environnement pour la personnalisation :
+- `FOUNDRY_MODEL`: Modèle par défaut à utiliser (par défaut : "qwen3-0.6b")
+- `FOUNDRY_TIMEOUT`: Délai d’expiration des requêtes en secondes (par défaut : 30)
+- `FOUNDRY_RETRIES`: Nombre de tentatives (par défaut : 3)
+- `FOUNDRY_LOG_LEVEL`: Niveau de journalisation (par défaut : "INFO")
 
 ## Bonnes pratiques
 
-1. **Gestion des connexions** : Réutiliser les connexions HTTP pour de meilleures performances
-2. **Gestion des erreurs** : Implémenter une logique de reprise appropriée avec backoff exponentiel
-3. **Surveillance des ressources** : Suivre l'utilisation mémoire et les performances des modèles
-4. **Sécurité** : Utiliser une authentification appropriée même pour les services locaux
-5. **Tests** : Inclure des tests unitaires et d'intégration
+1. **Gestion des connexions**: Réutilisez les connexions HTTP pour de meilleures performances
+2. **Gestion des erreurs**: Mettez en œuvre une logique de nouvelle tentative appropriée avec temporisation exponentielle
+3. **Surveillance des ressources**: Suivez l’utilisation de la mémoire par les modèles et leurs performances
+4. **Sécurité**: Utilisez une authentification appropriée, même pour les services locaux
+5. **Tests**: Incluez des tests unitaires et des tests d’intégration
 
 ## Dépannage
 
 ### Problèmes courants
 
-**Service non démarré**
+**Le service ne répond pas**
 ```bash
-# Check Foundry Local status
-foundry status
-
-# Start if needed
-foundry start
+# The sample starts the optional service and reads its URL from manager.urls.
 ```
 
-**Problèmes de chargement des modèles**
+**Problèmes de chargement du modèle**
 ```bash
-# List available models
-foundry model list
-
-# Download specific model
-foundry model download phi-4-mini
+# Inspect aliases with manager.catalog.list_models(); the sample downloads the selected alias.
 ```
 
 **Erreurs de connexion**
-- Vérifiez que Foundry Local fonctionne sur le bon port
+- Vérifiez que l’alias du modèle sélectionné existe dans le catalogue du SDK
 - Vérifiez les paramètres du pare-feu
-- Assurez-vous que les en-têtes d'authentification sont corrects
+- Vérifiez que les en-têtes d’authentification sont correctement configurés
 
 ## Optimisation des performances
 
-1. **Pooling des connexions** : Utiliser des objets session pour plusieurs requêtes
-2. **Opérations asynchrones** : Exploiter asyncio pour des requêtes concurrentes
-3. **Mise en cache** : Mettre en cache les réponses des modèles lorsque c'est approprié
-4. **Surveillance** : Suivre les temps de réponse et ajuster les délais d'attente
+1. **Regroupement des connexions**: Utilisez des objets de session pour plusieurs requêtes
+2. **Opérations asynchrones**: Utilisez asyncio pour les requêtes simultanées
+3. **Mise en cache**: Mettez en cache les réponses des modèles lorsque cela est approprié
+4. **Surveillance**: Suivez les temps de réponse et ajustez les délais d’expiration
 
-## Résultats d'apprentissage
+## Acquis d’apprentissage
 
-Après avoir complété cet exemple, vous comprendrez :
-- L'intégration directe via REST API avec Foundry Local
-- Les modèles d'implémentation de clients HTTP personnalisés
+À l’issue de cet exemple, vous comprendrez :
+- L’intégration directe de l’API REST avec Foundry Local
+- Les modèles d’implémentation de clients HTTP personnalisés
 - La gestion des erreurs et la surveillance prêtes pour la production
-- L'architecture des services Microsoft Foundry Local
-- Les techniques d'optimisation des performances pour les services IA locaux
+- L’architecture du service Microsoft Foundry Local
+- Les techniques d’optimisation des performances des services d’IA locaux
 
-## Prochaines étapes
+## Étapes suivantes
 
-- Explorer l'exemple 08 : Application de chat sous Windows 11
-- Tester l'exemple 09 : Orchestration multi-agents
-- Découvrir l'exemple 10 : Intégration de Foundry Local comme outils
+- Découvrez l’exemple 08 : application de chat Windows 11
+- Essayez l’exemple 09 : orchestration multi-agents
+- Découvrez l’exemple 10 : Foundry Local comme intégration d’outils
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

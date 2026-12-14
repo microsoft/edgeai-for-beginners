@@ -1,47 +1,47 @@
 # AGENTS.md
 
-> **Guide du développeur pour contribuer à EdgeAI pour les débutants**
+> **Guide du développeur pour contribuer à EdgeAI for Beginners**
 > 
-> Ce document fournit des informations complètes pour les développeurs, agents IA et contributeurs travaillant avec ce dépôt. Il couvre l'installation, les flux de travail de développement, les tests et les meilleures pratiques.
+> Ce document fournit des informations complètes aux développeurs, aux agents d’IA et aux contributeurs qui travaillent sur ce dépôt. Il couvre la configuration, les flux de travail de développement, les tests et les bonnes pratiques.
 > 
-> **Dernière mise à jour** : 30 octobre 2025 | **Version du document** : 3.0
+> **Dernière mise à jour**: 12 décembre 2026 | **Version du document**: 3.1
 
 ## Table des matières
 
-- [Aperçu du projet](../..)
-- [Structure du dépôt](../..)
-- [Prérequis](../..)
-- [Commandes d'installation](../..)
-- [Flux de travail de développement](../..)
-- [Instructions de test](../..)
-- [Directives de style de code](../..)
-- [Directives pour les pull requests](../..)
-- [Système de traduction](../..)
-- [Intégration locale de Foundry](../..)
-- [Construction et déploiement](../..)
-- [Problèmes courants et dépannage](../..)
-- [Ressources supplémentaires](../..)
-- [Notes spécifiques au projet](../..)
-- [Obtenir de l'aide](../..)
+- [Présentation du projet](#project-overview)
+- [Structure du dépôt](#repository-structure)
+- [Prérequis](#prerequisites)
+- [Commandes de configuration](#setup-commands)
+- [Flux de travail de développement](#development-workflow)
+- [Instructions de test](#testing-instructions)
+- [Conventions de style du code](#code-style-guidelines)
+- [Consignes relatives aux demandes de tirage](#pull-request-guidelines)
+- [Système de traduction](#translation-system)
+- [Intégration de Foundry Local](#foundry-local-integration)
+- [Génération et déploiement](#build-and-deployment)
+- [Problèmes fréquents et dépannage](#common-issues-and-troubleshooting)
+- [Ressources supplémentaires](#additional-resources)
+- [Notes propres au projet](#project-specific-notes)
+- [Obtenir de l’aide](#getting-help)
 
-## Aperçu du projet
+## Présentation du projet
 
-EdgeAI pour les débutants est un dépôt éducatif complet enseignant le développement d'Edge AI avec des modèles de langage réduits (SLMs). Le cours couvre les fondamentaux d'EdgeAI, le déploiement de modèles, les techniques d'optimisation et les implémentations prêtes pour la production en utilisant Microsoft Foundry Local et divers frameworks IA.
+EdgeAI for Beginners est un dépôt pédagogique complet consacré au développement de l’IA en périphérie avec des petits modèles de langage (SLM). Le cours présente les principes fondamentaux de l’IA en périphérie, le déploiement de modèles, les techniques d’optimisation et des implémentations prêtes pour la production avec Microsoft Foundry Local et divers frameworks d’IA.
 
-**Technologies clés :**
-- Python 3.8+ (langage principal pour les exemples AI/ML)
-- .NET C# (exemples AI/ML)
+**Technologies clés:**
+- Python 3.8+ pour les exemples généraux ; Python 3.11+ pour les exemples utilisant le SDK Foundry Local
+- .NET C# (AI/Exemples ML)
 - JavaScript/Node.js avec Electron (pour les applications de bureau)
 - SDK Microsoft Foundry Local
 - Microsoft Windows ML 
 - VSCode AI Toolkit
 - SDK OpenAI
-- Frameworks IA : LangChain, Semantic Kernel, Chainlit
-- Optimisation de modèles : Llama.cpp, Microsoft Olive, OpenVINO, Apple MLX
+- Frameworks d’IA : LangChain, Semantic Kernel, Chainlit
+- Optimisation des modèles : Llama.cpp, Microsoft Olive, OpenVINO, Apple MLX
 
-**Type de dépôt :** Dépôt de contenu éducatif avec 8 modules et 10 applications d'exemple complètes
+**Type de dépôt:** Dépôt de contenu pédagogique comprenant 8 modules et 10 exemples d’applications complets
 
-**Architecture :** Parcours d'apprentissage multi-modules avec des exemples pratiques démontrant les modèles de déploiement Edge AI
+**Architecture:** Parcours d’apprentissage en plusieurs modules avec des exemples pratiques illustrant les modèles de déploiement de l’IA en périphérie
 
 ## Structure du dépôt
 
@@ -70,34 +70,34 @@ edgeai-for-beginners/
 
 ### Outils requis
 
-- **Python 3.8+** - Pour les exemples AI/ML et les notebooks
-- **Node.js 16+** - Pour l'application d'exemple Electron
+- **Python 3.11+** - Pour les exemples utilisant Foundry Local SDK 2.5.0 ; les autres exemples peuvent avoir leurs propres exigences
+- **Node.js 16+** - Pour l’application exemple Electron
 - **Git** - Pour le contrôle de version
-- **Microsoft Foundry Local** - Pour exécuter les modèles IA localement
+- **Microsoft Foundry Local** - Pour exécuter des modèles d’IA localement
 
 ### Outils recommandés
 
 - **Visual Studio Code** - Avec les extensions Python, Jupyter et Pylance
-- **Windows Terminal** - Pour une meilleure expérience en ligne de commande (utilisateurs Windows)
-- **Docker** - Pour le développement en conteneur (optionnel)
+- **Windows Terminal** - Pour une meilleure expérience en ligne de commande (pour les utilisateurs de Windows)
+- **Docker** - Pour le développement conteneurisé (facultatif)
 
-### Configuration système
+### Configuration requise
 
-- **RAM** : 8 Go minimum, 16 Go+ recommandé pour les scénarios multi-modèles
-- **Stockage** : 10 Go+ d'espace libre pour les modèles et les dépendances
-- **OS** : Windows 10/11, macOS 11+, ou Linux (Ubuntu 20.04+)
-- **Matériel** : CPU avec support AVX2 ; GPU (CUDA, Qualcomm NPU) optionnel mais recommandé
+- **RAM**: 8 Go minimum, 16 Go ou plus recommandés pour les scénarios utilisant plusieurs modèles
+- **Stockage**: 10 Go ou plus d’espace libre pour les modèles et les dépendances
+- **Système d’exploitation**: Windows 10/11, macOS 11+ ou Linux (Ubuntu 20.04+)
+- **Matériel**: Processeur avec prise en charge d’AVX2 ; GPU (CUDA, NPU Qualcomm) facultatifs, mais recommandés
 
-### Connaissances requises
+### Connaissances préalables
 
-- Compréhension de base de la programmation Python
-- Familiarité avec les interfaces en ligne de commande
-- Compréhension des concepts AI/ML (pour le développement des exemples)
-- Flux de travail Git et processus de pull request
+- Connaissances de base en programmation Python
+- Familiarité avec les interfaces de ligne de commande
+- Compréhension des concepts d’IA/et de ML (pour le développement d’exemples)
+- Flux de travail Git et processus de demande de tirage
 
-## Commandes d'installation
+## Commandes de configuration
 
-### Installation du dépôt
+### Configuration du dépôt
 
 ```bash
 # Clone the repository
@@ -107,7 +107,7 @@ cd edgeai-for-beginners
 # No build step required - this is primarily an educational content repository
 ```
 
-### Installation des exemples Python (Module08 et exemples de workshop)
+### Configuration des exemples Python (Exemples Module08 et Workshop)
 
 ```bash
 # Create and activate virtual environment
@@ -118,7 +118,7 @@ python -m venv .venv
 source .venv/bin/activate
 
 # Install Foundry Local SDK and dependencies
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install additional dependencies for Module08 samples
 cd Module08
@@ -129,7 +129,7 @@ cd ../Workshop
 pip install -r requirements.txt
 ```
 
-### Installation des exemples Node.js (Exemple 08 - Application de chat Windows)
+### Configuration des exemples Node.js (Exemple 08 - Application de clavardage Windows)
 
 ```bash
 cd Module08/samples/08
@@ -145,63 +145,78 @@ npm run build
 npm run dist
 ```
 
-### Installation de Foundry Local
+### Configuration de Foundry Local
 
-Foundry Local est requis pour exécuter les exemples. Téléchargez et installez depuis le dépôt officiel :
+Foundry Local est nécessaire pour exécuter les exemples. Téléchargez-le et installez-le depuis le dépôt officiel :
 
-**Installation :**
-- **Windows** : `winget install Microsoft.FoundryLocal`
-- **macOS** : `brew tap microsoft/foundrylocal && brew install foundrylocal`
-- **Manuel** : Téléchargez depuis [la page des releases](https://github.com/microsoft/Foundry-Local/releases)
+**Installation:**
+- **Windows**: `winget install Microsoft.FoundryLocal`
+- **macOS**: `brew tap microsoft/foundrylocal && brew install foundrylocal`
+- **Manuel**: Télécharger depuis la [page des versions](https://github.com/microsoft/Foundry-Local/releases)
 
-**Démarrage rapide :**
+**Démarrage rapide:**
 ```bash
-# Run your first model (auto-downloads if needed)
-foundry model run phi-4-mini
+# Run a small model in the current Foundry Local catalog
+foundry run qwen3-0.6b
 
 # List available models
-foundry model ls
+foundry model list
 
 # Check service status
-foundry service status
+foundry server status
 ```
 
-**Remarque** : Foundry Local sélectionne automatiquement la meilleure variante de modèle pour votre matériel (GPU CUDA, NPU Qualcomm ou CPU).
+**Remarque**: Foundry Local sélectionne automatiquement la variante de modèle la mieux adaptée à votre matériel (GPU CUDA, NPU Qualcomm ou processeur).
+
+### État GA et recommandations relatives à l’API
+
+- Microsoft a annoncé la disponibilité générale de Foundry Local, mais ne supposez pas que tous les SDK ou outils ont le même cycle de vie. Au 13/12/2026, le dernier paquet Python, `foundry-local-sdk` 2.5.0, est classé Alpha sur PyPI ; le paquet précédent 1.2.4 est également classé Alpha. Utilisez le paquet 2.5.0 épinglé pour ces exemples, mais décrivez son API Python comme étant en version Alpha jusqu’à ce que les métadonnées officielles du paquet indiquent une version GA.
+- L’interface CLI de Foundry Local est en préversion dans Microsoft Learn. La dernière version de l’interface CLI est `cli-preview-0.14.0`; décrivez les instructions de l’interface CLI comme étant en préversion, et non en disponibilité générale.
+- Les exemples cloud Azure du cours utilisent l’API compatible OpenAI v1 de Microsoft Foundry Models, en disponibilité générale. Définissez l’URL de base sur `<resource-endpoint>/openai/v1/`; n’ajoutez pas de paramètre `api-version` daté. Le cours n’utilise pas actuellement `azure-ai-projects`; ne l’ajoutez donc pas comme dépendance inutilisée.
+- La version minimale du client OpenAI pour Python dans les environnements de cours est `3.68.0`. Veillez à ce que cette version minimale soit cohérente dans les fichiers requirements et les cellules d’installation des notebooks.
+
+Références officielles sur l’état :
+
+- [Annonce de disponibilité générale de Foundry Local](https://devblogs.microsoft.com/foundry/foundry-local-ga/)
+- [SDK Foundry Local pour Python sur PyPI](https://pypi.org/project/foundry-local-sdk/)
+- [Référence de l’interface CLI Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+- [Cycle de vie de l’API v1 de Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
+- [SDK OpenAI pour Python sur PyPI](https://pypi.org/project/openai/)
 
 ## Flux de travail de développement
 
-### Développement de contenu
+### Développement du contenu
 
-Ce dépôt contient principalement du **contenu éducatif en Markdown**. Lors de modifications :
+Ce dépôt contient principalement du contenu pédagogique en **Markdown**. Lors de modifications :
 
-1. Modifiez les fichiers `.md` dans les répertoires de modules appropriés
-2. Suivez les modèles de formatage existants
-3. Assurez-vous que les exemples de code sont précis et testés
-4. Mettez à jour le contenu traduit correspondant si nécessaire (ou laissez l'automatisation s'en charger)
+1. Modifiez les fichiers `.md` dans les répertoires de module appropriés
+2. Suivez les conventions de mise en forme existantes
+3. Vérifiez l’exactitude et le fonctionnement des exemples de code
+4. Mettez à jour le contenu traduit correspondant si nécessaire (ou laissez l’automatisation s’en charger)
 
-### Développement des applications d'exemple
+### Développement des applications exemples
 
-Pour les exemples Python du Module08 (exemples 01-07, 09-10) :
+Pour les exemples Python du Module08 (exemples 01-07, 09-10):
 ```bash
 cd Module08
 python samples/01/chat_quickstart.py "Test message"
 ```
 
-Pour les exemples Python du workshop :
+Pour les exemples Python du Workshop :
 ```bash
 cd Workshop/samples/session01
 python chat_bootstrap.py "Test message"
 ```
 
-Pour l'exemple Electron (exemple 08) :
+Pour l’exemple Electron (exemple 08):
 ```bash
 cd Module08/samples/08
 npm run dev  # Development with hot reload
 ```
 
-### Test des applications d'exemple
+### Tester les applications exemples
 
-Les exemples Python n'ont pas de tests automatisés mais peuvent être validés en les exécutant :
+Les exemples Python ne disposent pas de tests automatisés, mais vous pouvez les valider en les exécutant :
 ```bash
 # Test basic chat functionality
 python samples/01/chat_quickstart.py "Hello"
@@ -211,7 +226,7 @@ set MODEL=phi-4-mini
 python samples/02/openai_sdk_client.py
 ```
 
-L'exemple Electron dispose d'une infrastructure de test :
+L’exemple Electron dispose d’une infrastructure de test :
 ```bash
 cd Module08/samples/08
 npm test           # Run unit tests
@@ -223,17 +238,17 @@ npm run lint       # Check code style
 
 ### Validation du contenu
 
-Le dépôt utilise des flux de travail de traduction automatisés. Aucun test manuel requis pour les traductions.
+Le dépôt utilise des flux de traduction automatisés. Aucun test manuel n’est nécessaire pour les traductions.
 
-**Validation manuelle des modifications de contenu :**
-1. Vérifiez le rendu Markdown en prévisualisant les fichiers `.md`
+**Validation manuelle des modifications de contenu:**
+1. Vérifiez le rendu Markdown en prévisualisant les fichiers `.md` fichiers
 2. Vérifiez que tous les liens pointent vers des cibles valides
 3. Testez les extraits de code inclus dans la documentation
-4. Assurez-vous que les images se chargent correctement
+4. Vérifiez que les images s’affichent correctement
 
-### Test des applications d'exemple
+### Tests des applications exemples
 
-**Module08/exemples/08 (application Electron) dispose de tests complets :**
+**Les exemples du/Module08/08 (pour l’application Electron) font l’objet de tests complets:**
 ```bash
 cd Module08/samples/08
 
@@ -253,7 +268,7 @@ npm run test:e2e
 npm test -- --coverage
 ```
 
-**Les exemples Python doivent être testés manuellement :**
+**Les exemples Python doivent être testés manuellement:**
 ```bash
 # Module08 samples
 python samples/01/chat_quickstart.py "Test prompt"
@@ -270,25 +285,25 @@ python validate_samples.py  # Validate syntax and imports
 python test_samples.py      # Run smoke tests
 ```
 
-## Directives de style de code
+## Conventions de style du code
 
 ### Contenu Markdown
 
 - Utilisez une hiérarchie de titres cohérente (# pour le titre, ## pour les sections principales, ### pour les sous-sections)
-- Incluez des blocs de code avec des spécificateurs de langage : ```python, ```bash, ```javascript
-- Suivez le formatage existant pour les tableaux, listes et emphases
-- Gardez les lignes lisibles (visez ~80-100 caractères, mais pas strict)
+- Incluez des blocs de code avec les identifiants de langage : ```python, ```bash, ```javascript
+- Respectez la mise en forme existante des tableaux, listes et mises en évidence
+- Veillez à la lisibilité des lignes (visez ~80 à 100 caractères, sans que ce soit une règle stricte)
 - Utilisez des liens relatifs pour les références internes
 
-### Style de code Python
+### Conventions de style du code Python
 
-- Suivez les conventions PEP 8
-- Utilisez des annotations de type lorsque c'est approprié
-- Incluez des docstrings pour les fonctions et classes
-- Utilisez des noms de variables significatifs
-- Gardez les fonctions ciblées et concises
+- Respectez les conventions PEP 8
+- Utilisez des annotations de type lorsque c’est pertinent
+- Ajoutez des docstrings aux fonctions et aux classes
+- Utilisez des noms de variables explicites
+- Veillez à ce que les fonctions soient ciblées et concises
 
-### Style de code JavaScript/Node.js
+### JavaScript/Conventions de style du code Node.js
 
 ```bash
 # Electron sample follows ESLint configuration
@@ -298,33 +313,33 @@ npm run lint:fix    # Auto-fix style issues
 npm run format      # Format with Prettier
 ```
 
-**Conventions clés :**
-- Configuration ESLint fournie dans l'exemple 08
-- Prettier pour le formatage du code
+**Conventions principales:**
+- Configuration ESLint fournie dans l’exemple 08
+- Prettier pour la mise en forme du code
 - Utilisez la syntaxe moderne ES6+
-- Suivez les modèles existants dans le code
+- Respectez les conventions existantes dans la base de code
 
-## Directives pour les pull requests
+## Consignes relatives aux demandes de tirage
 
-### Flux de contribution
+### Processus de contribution
 
-1. **Forkez le dépôt** et créez une nouvelle branche à partir de `main`
-2. **Apportez vos modifications** en suivant les directives de style de code
-3. **Testez minutieusement** en utilisant les instructions de test ci-dessus
-4. **Commitez avec des messages clairs** suivant le format des commits conventionnels
-5. **Poussez sur votre fork** et créez une pull request
-6. **Répondez aux commentaires** des mainteneurs lors de la revue
+1. **Créez un fork du dépôt** et créez une branche à partir de `main`
+2. **Effectuez vos modifications** en respectant les conventions de style du code
+3. **Effectuez des tests approfondis** en suivant les instructions de test ci-dessus
+4. **Créez des commits avec des messages clairs** en respectant le format Conventional Commits
+5. **Poussez vos modifications vers votre fork** et créez une demande de tirage
+6. **Répondez aux commentaires** des responsables de la maintenance pendant la revue
 
 ### Convention de nommage des branches
 
-- `feature/<module>-<description>` - Pour les nouvelles fonctionnalités ou contenu
-- `fix/<module>-<description>` - Pour les corrections de bugs
-- `docs/<description>` - Pour les améliorations de documentation
-- `refactor/<description>` - Pour le refactoring de code
+- `feature/<module>-<description>` - Pour les nouvelles fonctionnalités ou le nouveau contenu
+- `fix/<module>-<description>` - Pour les corrections de bogues
+- `docs/<description>` - Pour les améliorations de la documentation
+- `refactor/<description>` - Pour la refactorisation du code
 
 ### Format des messages de commit
 
-Suivez [Conventional Commits](https://www.conventionalcommits.org/) :
+Respectez [Conventional Commits](https://www.conventionalcommits.org/):
 
 ```
 <type>(<scope>): <description>
@@ -334,14 +349,14 @@ Suivez [Conventional Commits](https://www.conventionalcommits.org/) :
 [optional footer]
 ```
 
-**Exemples :**
+**Exemples:**
 ```
 feat(Module08): add intent-based routing notebook
 docs(AGENTS): update Foundry Local setup instructions
 fix(samples/08): resolve Electron build issue
 ```
 
-### Format des titres
+### Format du titre
 ```
 [ModuleXX] Brief description of change
 ```
@@ -352,49 +367,49 @@ ou
 
 ### Code de conduite
 
-Tous les contributeurs doivent respecter le [Code de conduite Open Source de Microsoft](https://opensource.microsoft.com/codeofconduct/). Veuillez consulter [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) avant de contribuer.
+Tous les contributeurs doivent respecter le [Code de conduite de Microsoft Open Source](https://opensource.microsoft.com/codeofconduct/). Veuillez consulter le fichier [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) avant de contribuer.
 
 ### Avant de soumettre
 
-**Pour les modifications de contenu :**
+**Pour les modifications de contenu:**
 - Prévisualisez tous les fichiers Markdown modifiés
 - Vérifiez que les liens et les images fonctionnent
-- Vérifiez les fautes de frappe et les erreurs grammaticales
+- Vérifiez la présence de fautes de frappe et d’erreurs grammaticales
 
-**Pour les modifications de code des exemples (Module08/exemples/08) :**
+**Pour les modifications apportées aux exemples de code (Exemples du/Module08/08):**
 ```bash
 npm run lint
 npm test
 ```
 
-**Pour les modifications des exemples Python :**
-- Testez que l'exemple s'exécute correctement
+**Pour les modifications apportées aux exemples Python:**
+- Vérifiez que l’exemple s’exécute correctement
 - Vérifiez que la gestion des erreurs fonctionne
-- Assurez la compatibilité avec Foundry Local
+- Vérifiez la compatibilité avec Foundry Local
 
 ### Processus de revue
 
-- Les modifications de contenu éducatif sont examinées pour leur précision et leur clarté
-- Les exemples de code sont testés pour leur fonctionnalité
-- Les mises à jour de traduction sont gérées automatiquement par GitHub Actions
+- Les modifications du contenu pédagogique sont examinées pour en vérifier l’exactitude et la clarté
+- Le bon fonctionnement des exemples de code est testé
+- Les mises à jour des traductions sont traitées automatiquement par GitHub Actions
 
 ## Système de traduction
 
-**IMPORTANT :** Ce dépôt utilise une traduction automatisée via GitHub Actions.
+**IMPORTANT:** Ce dépôt utilise la traduction automatisée via GitHub Actions.
 
-- Les traductions se trouvent dans le répertoire `/translations/` (50+ langues)
-- Automatisées via le workflow `co-op-translator.yml`
-- **NE PAS modifier manuellement les fichiers de traduction** - ils seront écrasés
-- Modifiez uniquement les fichiers source en anglais dans les répertoires racine et de modules
-- Les traductions sont générées automatiquement lors du push vers la branche `main`
+- Les traductions se trouvent dans le `/translations/` répertoire (plus de 50 langues)
+- Automatisées via le flux de travail `co-op-translator.yml` workflow
+- **NE modifiez PAS manuellement les fichiers de traduction** - ils seront écrasés
+- Modifiez uniquement les fichiers source anglais à la racine et dans les répertoires de module
+- Les traductions sont générées automatiquement lors d’un push vers la branche `main` branche
 
-## Intégration locale de Foundry
+## Intégration de Foundry Local
 
-La plupart des exemples du Module08 nécessitent que Microsoft Foundry Local soit en cours d'exécution.
+La plupart des exemples du Module08 nécessitent que Microsoft Foundry Local soit en cours d’exécution.
 
 ### Installation et configuration
 
-**Installer Foundry Local :**
+**Installer Foundry Local:**
 ```bash
 # Windows
 winget install Microsoft.FoundryLocal
@@ -404,93 +419,97 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**Installer le SDK Python :**
+**Installer le SDK Python:**
 ```bash
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-### Démarrage de Foundry Local
+### Démarrer Foundry Local
 ```bash
-# Start service and run a model (auto-downloads if needed)
-foundry model run phi-3.5-mini
-
-# Or use model aliases for automatic hardware optimization
-foundry model run phi-4-mini
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-coder-0.5b
+# Start the runtime and run a small model from the current catalog
+foundry run qwen3-0.6b
 
 # Check service status
-foundry service status
+foundry server status
 
 # List available models
-foundry model ls
+foundry model list
 ```
 
 ### Utilisation du SDK (Python)
 ```python
-from foundry_local import FoundryLocalManager
-import openai
-
-# Use model alias for automatic hardware optimization
-alias = "phi-4-mini"
-
-# Create manager (auto-starts service and loads model)
-manager = FoundryLocalManager(alias)
-
-# Configure OpenAI client for local Foundry service
-client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+from foundry_local_sdk import (
+    ChatSession,
+    Configuration,
+    FoundryLocalManager,
+    MessageItem,
+    Request,
+    TextItem,
 )
 
-# Use the model
-response = client.chat.completions.create(
-    model=manager.get_model_info(alias).id,
-    messages=[{"role": "user", "content": "Hello!"}]
-)
+FoundryLocalManager.initialize(Configuration(app_name="EdgeAIForBeginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise RuntimeError("The qwen3-0.6b alias is not available in this catalog.")
+model.download()
+model.load()
+
+with ChatSession(model) as session:
+    with Request().add_item(MessageItem.user("Hello!")) as request:
+        with session.process_request(request) as response:
+            for item in response:
+                if isinstance(item, TextItem):
+                    print(item.text)
+
+model.unload()
+manager.close()
 ```
 
 ### Vérification de Foundry Local
 ```bash
 # Service status and endpoint
-foundry service status
+foundry server status
 
-# List loaded models (REST API)
-curl http://localhost:<port>/v1/models
+# List loaded models (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 
-# Note: Port is displayed when running 'foundry service status'
+# Note: Port is displayed when running 'foundry server status'
 ```
 
-### Variables d'environnement pour les exemples
+### Variables d’environnement pour les exemples
 
-La plupart des exemples utilisent ces variables d'environnement :
+La plupart des exemples utilisent ces variables d’environnement :
 ```bash
 # Foundry Local configuration
-# Note: The SDK (FoundryLocalManager) automatically detects endpoint
-set MODEL=phi-4-mini  # or phi-3.5-mini, qwen2.5-0.5b, qwen2.5-coder-0.5b
-set API_KEY=            # Not required for local usage
+# Model alias used by the local samples
+set MODEL=qwen3-0.6b
+# The in-process SDK does not require an API key. HTTP samples may use a
+# placeholder key when they explicitly start the optional local web service.
+set API_KEY=none
 
-# Manual endpoint (if not using SDK)
-# Port is shown via 'foundry service status'
-set BASE_URL=http://localhost:<port>
+# Optional HTTP endpoint (only for samples using the web service).
+# Replace PORT with the port reported by the running service.
+set BASE_URL=http://localhost:PORT
 
-# For Azure OpenAI fallback (optional)
-set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
-set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
+# Microsoft Foundry project clients use this endpoint with Microsoft Entra ID.
+set FOUNDRY_PROJECT_ENDPOINT=https://your-resource.services.ai.azure.com/api/projects/your-project
+
+# OpenAI-compatible Microsoft Foundry endpoints accept a key or bearer token.
+set AZURE_INFERENCE_CREDENTIAL=your-key-or-token
 ```
 
-**Remarque** : Lors de l'utilisation de `FoundryLocalManager`, le SDK gère automatiquement la découverte des services et le chargement des modèles. Les alias de modèles (comme `phi-3.5-mini`) garantissent que la meilleure variante est sélectionnée pour votre matériel.
+**Remarque**: Foundry Local SDK 2.5.0 effectue l’inférence dans le processus par défaut. Les exemples qui utilisent HTTP compatible OpenAI doivent démarrer explicitement le service web facultatif et utiliser l’URL indiquée par celui-ci. Les alias du catalogue et les variantes disponibles dépendent du matériel et peuvent évoluer au fil du temps. Le paquet Python est classé Alpha ; l’interface CLI est en préversion.
 
-## Construction et déploiement
+## Génération et déploiement
 
-### Déploiement de contenu
+### Déploiement du contenu
 
-Ce dépôt est principalement de la documentation - aucun processus de construction requis pour le contenu.
+Ce dépôt est principalement constitué de documentation : aucun processus de génération n’est nécessaire pour le contenu.
 
-### Construction des applications d'exemple
+### Génération des applications exemples
 
-**Application Electron (Module08/exemples/08) :**
+**Application Electron (Exemples du/Module08/08):**
 ```bash
 cd Module08/samples/08
 
@@ -507,42 +526,42 @@ npm run dist
 npm run pack
 ```
 
-**Exemples Python :**
-Pas de processus de construction - les exemples sont exécutés directement avec l'interpréteur Python.
+**Exemples Python:**
+Aucun processus de génération : les exemples s’exécutent directement avec l’interpréteur Python.
 
-## Problèmes courants et dépannage
+## Problèmes fréquents et dépannage
 
-> **Astuce** : Consultez [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues) pour les problèmes connus et leurs solutions.
+> **Conseil**: Consultez les [problèmes GitHub](https://github.com/microsoft/edgeai-for-beginners/issues) pour connaître les problèmes et solutions répertoriés.
 
-### Problèmes critiques (bloquants)
+### Problèmes critiques (Bloquant)
 
-#### Foundry Local ne fonctionne pas
-**Problème :** Les exemples échouent avec des erreurs de connexion
+#### Foundry Local n’est pas en cours d’exécution
+**Problème:** Les exemples échouent avec des erreurs de connexion
 
-**Solution :**
+**Solution:**
 ```bash
 # Check if service is running
-foundry service status
+foundry server status
 
 # Start service with a model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Or explicitly start service
-foundry service start
+foundry server start
 
 # List loaded models
-foundry model ls
+foundry model list
 
-# Verify via REST API (port shown in 'foundry service status')
-curl http://localhost:<port>/v1/models
+# Verify via REST API (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 ```
 
-### Problèmes courants (modérés)
+### Problèmes fréquents (Modéré)
 
-#### Problèmes avec l'environnement virtuel Python
-**Problème :** Erreurs d'importation de module
+#### Problèmes liés à l’environnement virtuel Python
+**Problème:** Erreurs d’importation de modules
 
-**Solution :**
+**Solution:**
 ```bash
 # Ensure virtual environment is activated
 # Windows
@@ -554,10 +573,10 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-#### Problèmes de construction Electron
-**Problème :** Échecs d'installation npm ou de construction
+#### Problèmes de génération Electron
+**Problème:** Échec de npm install ou de la génération
 
-**Solution :**
+**Solution:**
 ```bash
 cd Module08/samples/08
 # Clean install
@@ -566,25 +585,25 @@ rm -rf node_modules package-lock.json
 npm install
 ```
 
-### Problèmes de flux de travail (mineurs)
+### Problèmes de flux de travail (Mineur)
 
-#### Conflits dans le flux de travail de traduction
-**Problème :** Conflits de PR de traduction avec vos modifications
+#### Conflits liés au flux de traduction
+**Problème:** Une demande de tirage de traduction entre en conflit avec vos modifications
 
-**Solution :**
-- Modifiez uniquement les fichiers source en anglais
-- Laissez le flux de travail de traduction automatisé gérer les traductions
-- En cas de conflits, fusionnez `main` dans votre branche après la fusion des traductions
+**Solution:**
+- Modifiez uniquement les fichiers source anglais
+- Laissez le flux de traduction automatisé gérer les traductions
+- En cas de conflit, fusionnez `main` dans votre branche après la fusion des traductions
 
 #### Échecs de téléchargement de modèles
-**Problème :** Foundry Local échoue à télécharger les modèles
+**Problème:** Foundry Local ne parvient pas à télécharger les modèles
 
-**Solution :**
+**Solution:**
 ```bash
 # Check internet connectivity
 # Clear model cache and retry
-foundry model remove <model-alias>
-foundry model run <model-alias>
+foundry cache remove <model-alias>
+foundry run <model-alias>
 
 # Check available disk space (models can be 2-16GB)
 # Verify firewall settings allow downloads
@@ -592,108 +611,110 @@ foundry model run <model-alias>
 
 ## Ressources supplémentaires
 
-### Parcours d'apprentissage
-- **Parcours débutant :** Modules 01-02 (7-9 heures)
-- **Parcours intermédiaire :** Modules 03-04 (9-11 heures)
-- **Parcours avancé :** Modules 05-07 (12-15 heures)
-- **Parcours expert :** Module 08 (8-10 heures)
-- **Workshop pratique :** Matériaux de workshop (6-8 heures)
+### Parcours d’apprentissage
+- **Parcours débutant:** Modules 01-02 (7 à 9 heures)
+- **Parcours intermédiaire:** Modules 03-04 (9 à 11 heures)
+- **Parcours avancé:** Modules 05-07 (12 à 15 heures)
+- **Parcours expert:** Module 08 (8 à 10 heures)
+- **Atelier pratique:** Matériel de l’atelier (6 à 8 heures)
 
 ### Contenu clé des modules
-- **Module01 :** Fondamentaux d'EdgeAI et études de cas réels
-- **Module02 :** Familles et architectures des modèles de langage réduits (SLM)
-- **Module03 :** Stratégies de déploiement local et cloud
-- **Module04 :** Optimisation de modèles avec plusieurs frameworks (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
-- **Module05 :** SLMOps - opérations en production
-- **Module06 :** Agents IA et appels de fonctions
-- **Module07 :** Implémentations spécifiques à la plateforme
-- **Module08 :** Toolkit Foundry Local avec 10 exemples complets
+- **Module01:** Principes fondamentaux de l’IA en périphérie et études de cas réelles
+- **Module02:** Petits modèles de langage (SLM) familles et architectures
+- **Module03:** Stratégies de déploiement local et dans le cloud
+- **Module04:** Optimisation des modèles avec plusieurs frameworks (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
+- **Module05:** SLMOps - opérations de production
+- **Module06:** Agents IA et appels de fonctions
+- **Module07:** Implémentations spécifiques aux plateformes
+- **Module08:** Boîte à outils Foundry Local avec 10 exemples complets
 
 ### Dépendances externes
-- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - Runtime de modèle IA local avec API compatible OpenAI
+- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - Environnement d’exécution de modèles d’IA locaux avec une API compatible avec OpenAI
   - [Documentation](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-  - [SDK Python](https://github.com/microsoft/Foundry-Local/tree/main/sdk/python)
+  - [SDK Python 2.5.0](https://github.com/microsoft/Foundry-Local/blob/releases/rel-2.5.0/sdk_v2/python/README.md)
   - [SDK JavaScript](https://github.com/microsoft/Foundry-Local/tree/main/sdk/javascript)
-- [Llama.cpp](https://github.com/ggml-org/llama.cpp) - Framework d'optimisation
-- [Microsoft Olive](https://microsoft.github.io/Olive/) - Toolkit d'optimisation de modèles
-- [OpenVINO](https://docs.openvino.ai/) - Toolkit d'optimisation d'Intel
+- [Llama.cpp](https://github.com/ggml-org/llama.cpp) - Framework d’optimisation
+- [Microsoft Olive](https://microsoft.github.io/Olive/) - Boîte à outils d’optimisation de modèles
+- [OpenVINO](https://docs.openvino.ai/) - Boîte à outils d’optimisation d’Intel
 
-## Notes spécifiques au projet
+## Notes propres au projet
 
-### Applications d'exemple du Module08
+### Applications d’exemple du Module08
 
-Le dépôt inclut 10 applications d'exemple complètes :
+Le dépôt comprend 10 applications d’exemple complètes :
 
-1. **01-REST Chat Quickstart** - Intégration de base du SDK OpenAI
-2. **02-OpenAI SDK Integration** - Fonctionnalités avancées du SDK
-3. **03-Model Discovery & Benchmarking** - Outils de comparaison de modèles
-4. **04-Chainlit RAG Application** - Génération augmentée par récupération
-5. **05-Multi-Agent Orchestration** - Coordination basique des agents
-6. **06-Models-as-Tools Router** - Routage intelligent des modèles
-7. **07-Direct API Client** - Intégration API bas niveau
-8. **08-Windows 11 Chat App** - Application de bureau native Electron
-9. **09-Advanced Multi-Agent System** - Orchestration complexe des agents
-10. **10-Cadre d'outils Foundry** - Intégration LangChain/Semantic Kernel
+1. **01-Démarrage rapide du chat REST** - Intégration de base du SDK OpenAI
+2. **02-Intégration du SDK OpenAI** - Fonctionnalités avancées du SDK
+3. **03-Découverte et évaluation comparative des modèles** - Outils de comparaison de modèles
+4. **04-Application RAG Chainlit** - Génération augmentée par récupération
+5. **05-Orchestration multi-agents** - Coordination de base des agents
+6. **06-Routeur de modèles en tant qu’outils** - Routage intelligent des modèles
+7. **07-Client API direct** - Intégration de bas niveau de l’API
+8. **08-Application de chat pour Windows 11** - Application de bureau Electron native
+9. **09-Système multi-agents avancé** - Orchestration complexe des agents
+10. **10-Framework Foundry Tools** - LangChain/intégration de Semantic Kernel
 
-### Applications d'exemple du workshop
+### Applications d’exemple de l’atelier
 
-Le workshop comprend 6 sessions progressives avec des implémentations pratiques :
+L’atelier comprend 6 sessions progressives avec des implémentations pratiques :
 
-1. **Session 01** - Démarrage du chat avec l'intégration Foundry Local
+1. **Session 01** - Démarrage du chat avec intégration de Foundry Local
 2. **Session 02** - Pipeline RAG et évaluation avec RAGAS
-3. **Session 03** - Évaluation comparative des modèles open-source
+3. **Session 03** - Évaluation comparative de modèles open source
 4. **Session 04** - Comparaison et sélection de modèles
-5. **Session 05** - Systèmes d'orchestration multi-agents
-6. **Session 06** - Routage de modèles et gestion des pipelines
+5. **Session 05** - Systèmes d’orchestration multi-agents
+6. **Session 06** - Routage des modèles et gestion des pipelines
 
-Chaque exemple illustre différents aspects du développement d'IA de pointe avec Foundry Local.
+Chaque exemple présente différents aspects du développement de l’IA en périphérie avec Foundry Local.
 
-### Considérations sur les performances
+### Considérations relatives aux performances
 
-- Les SLMs sont optimisés pour un déploiement en périphérie (2-16GB RAM)
-- L'inférence locale offre des temps de réponse de 50 à 500ms
-- Les techniques de quantification permettent une réduction de taille de 75% avec une rétention de performance de 85%
-- Capacités de conversation en temps réel avec des modèles locaux
+- Les petits modèles de langage (SLM) sont optimisés pour le déploiement en périphérie (2 à 16 Go de RAM)
+- L’inférence locale offre des temps de réponse de 50 à 500 ms
+- Les techniques de quantification permettent de réduire la taille de 75 % tout en conservant 85 % des performances
+- Fonctionnalités de conversation en temps réel avec des modèles locaux
 
 ### Sécurité et confidentialité
 
-- Tout le traitement se fait localement - aucune donnée n'est envoyée au cloud
-- Adapté aux applications sensibles à la confidentialité (santé, finance)
+- Tout le traitement s’effectue localement : aucune donnée n’est envoyée vers le cloud
+- Convient aux applications sensibles en matière de confidentialité (santé, finance)
 - Répond aux exigences de souveraineté des données
 - Foundry Local fonctionne entièrement sur du matériel local
 
-## Obtenir de l'aide
+## Obtenir de l’aide
 
 ### Documentation
 
-- **README principal** : [README.md](README.md) - Aperçu du dépôt et parcours d'apprentissage
-- **Guide d'étude** : [STUDY_GUIDE.md](STUDY_GUIDE.md) - Ressources d'apprentissage et calendrier
-- **Support** : [SUPPORT.md](SUPPORT.md) - Comment obtenir de l'aide
-- **Sécurité** : [SECURITY.md](SECURITY.md) - Signalement des problèmes de sécurité
+- **README principal**: [README.md](README.md) - Présentation du dépôt et parcours d’apprentissage
+- **Guide d’étude**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - Ressources d’apprentissage et calendrier
+- **Assistance**: [SUPPORT.md](SUPPORT.md) - Comment obtenir de l’aide
+- **Sécurité**: [SECURITY.md](SECURITY.md) - Signaler des problèmes de sécurité
 
-### Support communautaire
+### Assistance de la communauté
 
-- **Problèmes GitHub** : [Signaler des bugs ou demander des fonctionnalités](https://github.com/microsoft/edgeai-for-beginners/issues)
-- **Discussions GitHub** : [Poser des questions et partager des idées](https://github.com/microsoft/edgeai-for-beginners/discussions)
-- **Problèmes Foundry Local** : [Problèmes techniques avec Foundry Local](https://github.com/microsoft/Foundry-Local/issues)
+- **Problèmes GitHub**: [Signaler des bogues ou demander des fonctionnalités](https://github.com/microsoft/edgeai-for-beginners/issues)
+- **Discussions GitHub**: [Poser des questions et partager des idées](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- **Problèmes Foundry Local**: [Problèmes techniques liés à Foundry Local](https://github.com/microsoft/Foundry-Local/issues)
 
 ### Contact
 
-- **Mainteneurs** : Voir [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
-- **Problèmes de sécurité** : Suivre la divulgation responsable dans [SECURITY.md](SECURITY.md)
-- **Support Microsoft** : Pour un support entreprise, contactez le service client Microsoft
+- **Responsables de maintenance**: Consultez [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
+- **Problèmes de sécurité**: Suivez la procédure de divulgation responsable décrite dans [SECURITY.md](SECURITY.md)
+- **Assistance Microsoft**: Pour obtenir de l’assistance aux entreprises, contactez le service clientèle de Microsoft
 
 ### Ressources supplémentaires
 
-- **Microsoft Learn** : [Parcours d'apprentissage en IA et apprentissage automatique](https://learn.microsoft.com/training/browse/?products=ai-services)
-- **Documentation Foundry Local** : [Documentation officielle](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-- **Exemples communautaires** : Consultez [Discussions GitHub](https://github.com/microsoft/edgeai-for-beginners/discussions) pour les contributions de la communauté
+- **Microsoft Learn**: [Parcours d’apprentissage sur l’IA et l’apprentissage automatique](https://learn.microsoft.com/training/browse/?products=ai-services)
+- **Documentation de Foundry Local**: [Documentation officielle](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
+- **Exemples de la communauté**: Consultez [Discussions GitHub](https://github.com/microsoft/edgeai-for-beginners/discussions) pour découvrir les contributions de la communauté
 
 ---
 
-**Il s'agit d'un dépôt éducatif axé sur l'enseignement du développement d'IA de périphérie. Le principal modèle de contribution consiste à améliorer le contenu éducatif et à ajouter/améliorer des applications d'exemple qui illustrent les concepts d'IA de périphérie.**
+**Ce dépôt pédagogique a pour objectif d’enseigner le développement de l’IA en périphérie. La principale façon de contribuer consiste à améliorer le contenu pédagogique et à ajouter/à améliorer les applications d’exemple qui illustrent les concepts de l’IA en périphérie.**
 
 ---
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction professionnelle humaine. Nous ne sommes pas responsables des malentendus ou des interprétations erronées résultant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

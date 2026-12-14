@@ -1,17 +1,17 @@
 # Open WebUI + Foundry Local Integration Guide
 
-This guide explains how to connect Open WebUI to Microsoft Foundry Local, enabling a professional ChatGPT-like interface powered by your local AI models.
+This guide shows how to connect Open WebUI to Microsoft Foundry Local for a professional ChatGPT-like interface powered by your local AI models.
 
 ## Overview
 
-Open WebUI offers a modern, user-friendly chat interface that integrates with any OpenAI-compatible API. By connecting it to Foundry Local, you gain:
+Open WebUI provides a modern, user-friendly chat interface that can connect to any OpenAI-compatible API. By connecting it to Foundry Local, you get:
 
-- **Professional UI**: A ChatGPT-style interface with a sleek design
+- **Professional UI**: ChatGPT-like interface with modern design
 - **Local Privacy**: All processing happens on your device
-- **Model Switching**: Easily switch between different local models
+- **Model Switching**: Easy switching between different local models
 - **Conversation History**: Persistent chat history and context
-- **File Uploads**: Analyze documents and process files
-- **Custom Personas**: Customize system prompts and roles
+- **File Uploads**: Document analysis and file processing capabilities
+- **Custom Personas**: System prompts and role customization
 
 ## Prerequisites
 
@@ -25,20 +25,20 @@ foundry --version
 docker --version
 
 # Start Foundry Local service
-foundry service start
+foundry server start
 ```
 
 ### Load a Model
 
 ```cmd
 # List available models
-foundry model list
+foundry model ls
 
 # Load your preferred model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Verify model is running
-foundry service ps
+foundry model ls
 ```
 
 ## Quick Setup (Recommended)
@@ -53,7 +53,7 @@ docker pull ghcr.io/open-webui/open-webui:main
 docker run -d \
   --name open-webui \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   -v open-webui-data:/app/backend/data \
   ghcr.io/open-webui/open-webui:main
@@ -64,7 +64,7 @@ docker run -d \
 docker run -d `
   --name open-webui `
   -p 3000:8080 `
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 `
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 `
   -e OPENAI_API_KEY=foundry-local-key `
   -v open-webui-data:/app/backend/data `
   ghcr.io/open-webui/open-webui:main
@@ -72,13 +72,13 @@ docker run -d `
 
 ### Step 2: Initial Setup
 
-1. **Open Browser**: Go to `http://localhost:3000`
-2. **Create Account**: Set up an admin user (the first user becomes admin)
-3. **Verify Connection**: Models should automatically appear in the dropdown menu
+1. **Open Browser**: Navigate to `http://localhost:3000`
+2. **Create Account**: Set up admin user (first user becomes admin)
+3. **Verify Connection**: Models should appear in the dropdown automatically
 
 ### Step 3: Test the Connection
 
-1. Select your model from the dropdown (e.g., "phi-4-mini")
+1. Select your model from the dropdown (e.g., "qwen3-0.6b")
 2. Type a test message: "Hello! Can you introduce yourself?"
 3. You should see a streaming response from your local model
 
@@ -88,7 +88,7 @@ docker run -d `
 
 | Variable | Purpose | Default | Example |
 |----------|---------|---------|----------|
-| `OPENAI_API_BASE_URL` | Foundry Local endpoint | - | `http://host.docker.internal:51211/v1` |
+| `OPENAI_API_BASE_URL` | Foundry Local endpoint | - | `http://host.docker.internal:<port>/v1` |
 | `OPENAI_API_KEY` | API key (required but not used locally) | - | `foundry-local-key` |
 | `WEBUI_SECRET_KEY` | Session encryption key | auto-generated | `your-secret-key` |
 | `ENABLE_SIGNUP` | Allow new user registration | `True` | `False` |
@@ -97,16 +97,16 @@ docker run -d `
 
 If environment variables don't work, configure manually:
 
-1. **Open Settings**: Click the Settings (gear icon)
+1. **Open Settings**: Click Settings (gear icon)
 2. **Navigate to Connections**: Settings → Connections → OpenAI
 3. **Set API Details**:
-   - API Base URL: `http://host.docker.internal:51211/v1`
+   - API Base URL: `http://host.docker.internal:<port>/v1`
    - API Key: `foundry-local-key` (any value works)
-4. **Save and Test**: Click "Save" and test with a model
+4. **Save and Test**: Click "Save" then test with a model
 
 ### Persistent Data Storage
 
-To save conversations and settings:
+To persist conversations and settings:
 
 ```cmd
 # Windows - Create data directory
@@ -117,7 +117,7 @@ docker run -d \
   --name open-webui \
   -p 3000:8080 \
   -v "%USERPROFILE%\openwebui-data:/app/backend/data" \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
@@ -131,11 +131,11 @@ docker run -d \
 **Solutions**:
 ```cmd
 # 1. Verify Foundry Local is running
-foundry service status
-foundry service ps
+foundry server status
+foundry model ls
 
 # 2. Test API endpoint directly
-curl http://localhost:51211/v1/models
+curl http://localhost:<port>/v1/models
 
 # 3. Check Docker container logs
 docker logs open-webui
@@ -146,33 +146,33 @@ docker restart open-webui
 
 ### Model Not Appearing
 
-**Problem**: Open WebUI does not show models in the dropdown
+**Problem**: Open WebUI shows no models in dropdown
 
 **Debugging Steps**:
 ```cmd
 # Check if model is loaded in Foundry Local
-foundry model list
+foundry model ls
 
 # Test API response
-curl -X GET http://localhost:51211/v1/models \
+curl -X GET http://localhost:<port>/v1/models \
   -H "Content-Type: application/json"
 
-# Verify correct port (should be 51211 for Foundry Local)
-netstat -ano | findstr :51211
+# Use the endpoint and port shown by `foundry server status`.
 ```
 
 **Fix**: Ensure the model is properly loaded:
 ```cmd
-# Stop and restart model
-foundry model stop phi-4-mini
-foundry model run phi-4-mini
+# Restart the local server and load the model again
+foundry server stop
+foundry server start
+foundry run qwen3-0.6b
 
 # Wait for model to fully load, then refresh Open WebUI
 ```
 
 ### Docker Network Issues
 
-**Problem**: `host.docker.internal` is not resolving
+**Problem**: `host.docker.internal` not resolving
 
 **Windows Solution**:
 ```cmd
@@ -181,7 +181,7 @@ docker run -d \
   --name open-webui \
   -p 3000:8080 \
   --add-host=host.docker.internal:host-gateway \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
@@ -190,14 +190,14 @@ docker run -d \
 ```cmd
 ipconfig | findstr IPv4
 # Use your actual IP instead of host.docker.internal
-# Example: http://192.168.1.100:51211/v1
+# Example: http://<host>:<port>/v1; use the endpoint shown by `foundry server status`.
 ```
 
 ### Performance Issues
 
 **Slow Responses**:
-1. Check if the model is using GPU acceleration: `foundry service ps`
-2. Verify that your system has sufficient resources (RAM/GPU memory)
+1. Check model is using GPU acceleration: `foundry model ls`
+2. Verify sufficient system resources (RAM/GPU memory)
 3. Consider using a smaller model for testing
 
 **Memory Issues**:
@@ -213,51 +213,51 @@ docker restart open-webui
 
 ### Basic Chat
 
-1. **Select Model**: Choose a model from the dropdown (shows Foundry Local models)
-2. **Type Message**: Enter text in the input field at the bottom
-3. **Send**: Press Enter or click the Send button
-4. **View Response**: Watch the streaming response in real-time
+1. **Select Model**: Choose from dropdown (shows Foundry Local models)
+2. **Type Message**: Use text input at bottom
+3. **Send**: Press Enter or click Send button
+4. **View Response**: See streaming response in real-time
 
 ### Advanced Features
 
 **File Upload**:
-1. Click the paperclip icon
-2. Upload a document (PDF, TXT, etc.)
+1. Click paperclip icon
+2. Upload document (PDF, TXT, etc.)
 3. Ask questions about the content
-4. The model will analyze and respond based on the document
+4. Model will analyze and respond based on document
 
 **Custom System Prompts**:
-1. Go to Settings → Personalization
-2. Set a custom system prompt
-3. This creates a consistent AI personality/behavior
+1. Settings → Personalization
+2. Set custom system prompt
+3. Creates consistent AI personality/behavior
 
 **Conversation Management**:
-- **New Chat**: Click "+" to start a new conversation
-- **Chat History**: Access previous conversations from the sidebar
+- **New Chat**: Click "+" to start fresh conversation
+- **Chat History**: Access previous conversations from sidebar
 - **Export**: Download chat history as text/JSON
 
 **Model Comparison**:
-1. Open multiple browser tabs with the same Open WebUI
+1. Open multiple browser tabs to same Open WebUI
 2. Select different models in each tab
-3. Compare responses to the same prompts
+3. Compare responses to same prompts
 
 ### Integration Patterns
 
 **Development Workflow**:
 ```cmd
 # Terminal 1: Start Foundry Local with development model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Terminal 2: Start Open WebUI for testing
 docker run --rm -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=dev-key \
   ghcr.io/open-webui/open-webui:main
 
 # Terminal 3: Test API directly for debugging
-curl -X POST http://localhost:51211/v1/chat/completions \
+curl -X POST http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -d '{"model":"phi-4-mini","messages":[{"role":"user","content":"test"}]}'
+  -d '{"model":"qwen3-0.6b","messages":[{"role":"user","content":"test"}]}'
 ```
 
 ## Production Deployment
@@ -272,7 +272,7 @@ openssl rand -base64 32
 docker run -d \
   --name open-webui-prod \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-prod \
   -e WEBUI_SECRET_KEY=your-secure-key-here \
   -e ENABLE_SIGNUP=False \
@@ -288,7 +288,7 @@ docker run -d \
 docker run -d \
   --name open-webui-team \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-team \
   -e ENABLE_SIGNUP=True \
   -e WEBUI_SECRET_KEY=team-secret-key \
@@ -330,16 +330,16 @@ docker rmi ghcr.io/open-webui/open-webui:main
 ### Enhancement Ideas
 
 1. **Custom Models**: Add your own fine-tuned models to Foundry Local
-2. **API Integration**: Connect to external APIs using Open WebUI functions
+2. **API Integration**: Connect to external APIs via Open WebUI functions
 3. **Document Processing**: Set up advanced RAG pipelines
 4. **Multi-Modal**: Configure vision models for image analysis
 
 ### Scaling Considerations
 
-- **Load Balancing**: Use multiple Foundry Local instances behind a reverse proxy
-- **Model Routing**: Assign different models for specific use cases
-- **Resource Management**: Optimize GPU memory for concurrent users
-- **Backup Strategy**: Regularly back up conversation data and configurations
+- **Load Balancing**: Multiple Foundry Local instances behind reverse proxy
+- **Model Routing**: Different models for different use cases
+- **Resource Management**: GPU memory optimization for concurrent users
+- **Backup Strategy**: Regular backup of conversation data and configurations
 
 ## References
 
@@ -350,3 +350,7 @@ docker rmi ghcr.io/open-webui/open-webui:main
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

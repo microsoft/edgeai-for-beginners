@@ -10,22 +10,21 @@ python podcast_app.py
 
 ## Flux de travail
 
-1. **Accueil** - L'application salue l'utilisateur  
-2. **Saisie du sujet** - L'utilisateur fournit un sujet pour le podcast  
-3. **Agent de recherche** - Recherche des informations pertinentes  
-4. **Agent de génération de script** - Crée un script de podcast  
-5. **Relecture** - L'utilisateur relit et approuve/rejette le script  
-6. **Sauvegarde** - Le script approuvé est enregistré dans `podcast.md`
+1. **Bienvenue** - L’application accueille l’utilisateur
+2. **Saisie du sujet** - L’utilisateur fournit un sujet pour le podcast
+3. **Agent de recherche** - Recherche des informations pertinentes
+4. **Agent de génération du script** - Crée un script de podcast
+5. **Révision** - L’utilisateur examine et approuve/rejette le script
+6. **Enregistrer** - Le script approuvé est enregistré dans `podcast.txt`
 
 ## Exigences
 
-- Python 3.12+  
-- agent_framework  
-- Toutes les dépendances de 02.WorkflowDevUI
+- Python 3.11+ et les paquets dans `code/Installations/requirements.txt`
+- Le modèle Ollama et la configuration de l’environnement décrits dans le fichier README de l’atelier
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Avertissement** :  
-Ce document a été traduit à l’aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçons d’assurer l’exactitude, veuillez noter que les traductions automatiques peuvent contenir des erreurs ou des imprécisions. Le document original dans sa langue d’origine doit être considéré comme la source faisant foi. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne sommes pas responsables des malentendus ou des mauvaises interprétations résultant de l’utilisation de cette traduction.
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,36 +1,38 @@
-# Capítulo 01: Transformando el Despliegue de IA para el Edge
+# Capítulo 01: Transformación de la implementación de IA en el edge
 
-EdgeAI representa un cambio de paradigma en el despliegue de inteligencia artificial, trasladando las capacidades de IA desde el procesamiento basado en la nube a dispositivos locales en el edge. Este capítulo explora los conceptos fundamentales, las tecnologías clave y las aplicaciones prácticas que definen este enfoque transformador de implementación de IA.
+EdgeAI representa un cambio de paradigma en la implementación de la inteligencia artificial, al trasladar las capacidades de IA del procesamiento basado en la nube a los dispositivos locales del edge. En este capítulo se exploran los conceptos fundamentales, las tecnologías clave y las aplicaciones prácticas que definen este enfoque transformador de la implementación de IA.
 
-## Estructura del Módulo
+## Estructura del módulo
 
 ### [Sección 1: Fundamentos de EdgeAI](./01.EdgeAIFundamentals.md)
-Esta sección establece las bases contrastando los modelos tradicionales de IA basada en la nube con los modelos de despliegue de IA en el edge. Examinamos tecnologías habilitadoras críticas, incluyendo la cuantización de modelos, la optimización de compresión y los Modelos de Lenguaje Pequeños (SLMs) que superan las limitaciones computacionales de los dispositivos en el edge. La discusión destaca cómo estas innovaciones ofrecen una mayor protección de la privacidad, una latencia ultra baja y capacidades robustas de procesamiento sin conexión.
+Esta sección sienta las bases al contrastar la IA tradicional basada en la nube con los modelos de implementación de IA en el edge. Examinamos tecnologías clave que lo hacen posible, como la cuantización de modelos, la optimización de la compresión y los modelos de lenguaje pequeños (SLM) que superan las limitaciones computacionales de los dispositivos del edge. El análisis destaca cómo estas innovaciones ofrecen una mayor protección de la privacidad, una latencia ultrabaja y sólidas capacidades de procesamiento sin conexión.
 
-### [Sección 2: Estudios de Caso del Mundo Real](./02.RealWorldCaseStudies.md)
-A través de ejemplos concretos como los ecosistemas de modelos Phi y Mu de Microsoft y el sistema de informes de IA de Japan Airlines, esta sección demuestra implementaciones exitosas de EdgeAI en diversas industrias. Estos estudios de caso validan el rendimiento excepcional de los SLMs en tareas especializadas y muestran los beneficios prácticos de las estrategias de despliegue en el edge.
+### [Sección 2: Estudios de casos reales](./02.RealWorldCaseStudies.md)
+Mediante ejemplos concretos, como los ecosistemas de modelos Phi y Mu de Microsoft y el sistema de informes de IA de Japan Airlines, esta sección muestra implementaciones exitosas de EdgeAI en diversos sectores. Estos estudios de casos validan el excepcional rendimiento de los SLM en tareas especializadas e ilustran las ventajas prácticas de las estrategias de implementación en el edge.
 
-### [Sección 3: Guía Práctica de Implementación](./03.PracticalImplementationGuide.md)
-Esta sección proporciona pautas completas para la preparación del entorno de aprendizaje práctico, cubriendo herramientas de desarrollo esenciales, requisitos de hardware, recursos de modelos principales y marcos de optimización. Establece la base técnica necesaria para que los aprendices construyan y desplieguen sus propias soluciones de EdgeAI.
+### [Sección 3: Guía práctica de implementación](./03.PracticalImplementationGuide.md)
+Esta sección ofrece pautas completas para preparar el entorno para el aprendizaje práctico, que abarcan herramientas de desarrollo esenciales, requisitos de hardware, recursos básicos de modelos y marcos de optimización. Establece los fundamentos técnicos necesarios para que los estudiantes creen e implementen sus propias soluciones de EdgeAI.
 
-### [Sección 4: Plataformas de Hardware para el Despliegue de Edge AI](./04.EdgeDeployment.md)
-Esta sección explora el ecosistema de hardware que permite el despliegue de IA en el edge, cubriendo plataformas de Intel, Qualcomm, NVIDIA y PCs con Windows AI. Ofrece comparaciones detalladas de las capacidades de hardware, técnicas de optimización específicas de cada plataforma y consideraciones prácticas de despliegue en diversos escenarios de computación en el edge.
+### [Sección 4: Plataformas de hardware para la implementación de IA en el edge](./04.EdgeDeployment.md)
+Esta sección explora el ecosistema de hardware que permite implementar IA en el edge, con plataformas de Intel, Qualcomm, NVIDIA y los PC con IA de Windows. Ofrece comparaciones detalladas de las capacidades del hardware, técnicas de optimización específicas de cada plataforma y aspectos prácticos de la implementación en distintos escenarios de computación en el edge.
 
-## Resultados Clave de Aprendizaje
+## Resultados clave del aprendizaje
 
-Al final de este capítulo, los lectores comprenderán:
+Al finalizar este capítulo, los lectores comprenderán:
 - Las diferencias fundamentales entre las arquitecturas de IA en la nube y en el edge
-- Técnicas principales de optimización para el despliegue en el edge
-- Aplicaciones reales y casos de éxito
+- Las principales técnicas de optimización para la implementación en el edge
+- Aplicaciones reales e historias de éxito
 - Habilidades prácticas para implementar soluciones de EdgeAI
-- Selección de plataformas de hardware y enfoques de optimización específicos de cada plataforma
-- Evaluación de rendimiento y mejores prácticas de despliegue
+- La selección de plataformas de hardware y los enfoques de optimización específicos de cada plataforma
+- La evaluación comparativa del rendimiento y las prácticas recomendadas de implementación
 
-## Implicaciones Futuras
+## Implicaciones futuras
 
-EdgeAI surge como una tendencia crítica que está moldeando el futuro del despliegue de IA, allanando el camino para sistemas de IA distribuidos, eficientes y que preservan la privacidad, capaces de operar independientemente de la conectividad en la nube mientras mantienen altos estándares de rendimiento.
+EdgeAI se perfila como una tendencia clave que está dando forma al futuro de la implementación de IA y allanando el camino para sistemas de IA distribuidos, eficientes y respetuosos con la privacidad, capaces de funcionar sin conexión a la nube y mantener altos niveles de rendimiento.
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Si bien nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

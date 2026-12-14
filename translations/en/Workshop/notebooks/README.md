@@ -2,33 +2,33 @@
 
 > **Interactive Jupyter Notebooks for Hands-On Edge AI Learning**
 >
-> Progressive, self-paced tutorials that range from basic chat completions to advanced multi-agent systems using Microsoft Foundry Local and Small Language Models.
+> Progressive, self-paced tutorials that build from basic chat completions to advanced multi-agent systems using Microsoft Foundry Local and Small Language Models.
 
 ---
 
 ## 📖 Introduction
 
-Welcome to the **EdgeAI for Beginners Workshop Notebooks** collection. These interactive Jupyter notebooks offer a hands-on learning experience where you can write, execute, and experiment with Edge AI code in real-time.
+Welcome to the **EdgeAI for Beginners Workshop Notebooks** collection. These interactive Jupyter notebooks provide a hands-on learning experience where you'll write, execute, and experiment with Edge AI code in real-time.
 
 ### Why Jupyter Notebooks?
 
-Unlike traditional tutorials, these notebooks provide:
+Unlike traditional tutorials, these notebooks offer:
 
 - **Interactive Learning**: Run code cells and see immediate results
 - **Experimentation**: Modify parameters and observe changes in real-time
-- **Documentation**: Inline explanations and markdown cells to guide you through concepts
+- **Documentation**: Inline explanations and markdown cells guide you through concepts
 - **Reproducibility**: Complete working examples you can reference and reuse
 - **Visualization**: View performance metrics, embeddings, and results inline
 
 ### What Makes These Notebooks Special?
 
-Each notebook is designed with **production-ready best practices** in mind:
+Each notebook is designed following **production-ready best practices**:
 
 ✅ **Comprehensive Error Handling** - Graceful degradation and informative error messages  
 ✅ **Type Hints & Documentation** - Clear function signatures and docstrings  
 ✅ **Performance Monitoring** - Token usage tracking and latency measurements  
 ✅ **Modular Design** - Reusable patterns you can adapt to your projects  
-✅ **Progressive Complexity** - Builds on previous sessions systematically  
+✅ **Progressive Complexity** - Builds on previous sessions systematically
 
 ---
 
@@ -331,15 +331,15 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 
 **System Requirements**:
 - **OS**: Windows 10/11, macOS 11+, or Linux (Ubuntu 20.04+)
-- **RAM**: Minimum 8GB, recommended 16GB+
-- **Storage**: At least 10GB free space for models
+- **RAM**: 8GB minimum, 16GB+ recommended
+- **Storage**: 10GB+ free space for models
 - **Hardware**: CPU with AVX2; GPU (CUDA, Qualcomm NPU) optional
 
 **Software Requirements**:
-- **Python 3.8+** with pip
+- **Python 3.11+** with pip
 - **Jupyter Notebook** or **VS Code** with Jupyter extension
 - **Microsoft Foundry Local** installed and configured
-- **Git** (for cloning the repository)
+- **Git** (for cloning repository)
 
 ### Installation Steps
 
@@ -384,10 +384,10 @@ pip install -r requirements.txt
 
 ```bash
 # Load a model (auto-downloads if needed)
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
 #### 4. Launch Jupyter
@@ -405,21 +405,34 @@ code notebooks/
 Run this in a Python cell to verify setup:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 import openai
 
-# Initialize manager (auto-discovers service)
-manager = FoundryLocalManager("phi-4-mini")
+# Initialize SDK and the optional OpenAI-compatible web service.
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
+)
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
+
+# Resolve and load the catalog model.
+model = manager.catalog.get_model("phi-4-mini")
+if model is None:
+    raise ValueError("Model 'phi-4-mini' was not found in the catalog")
+model.download()
+model.load()
+manager.start_web_service()
 
 # Configure OpenAI client
 client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+    base_url=f"{manager.urls[0].rstrip('/')}/v1",
+    api_key="none"
 )
 
 # Test chat completion
 response = client.chat.completions.create(
-    model=manager.get_model_info("phi-4-mini").id,
+    model=model.id,
     messages=[{"role": "user", "content": "Hello!"}]
 )
 
@@ -435,33 +448,33 @@ print(response.choices[0].message.content)
 ### For Instructors
 
 **Before the Workshop**:
-- ✅ Send installation instructions one week in advance
-- ✅ Test all notebooks on the target hardware
-- ✅ Prepare a troubleshooting guide for common issues
+- ✅ Send installation instructions 1 week in advance
+- ✅ Test all notebooks on target hardware
+- ✅ Prepare troubleshooting guide for common issues
 - ✅ Have backup models ready (phi-3.5-mini if phi-4-mini fails)
-- ✅ Set up a shared chat channel for questions
+- ✅ Set up shared chat channel for questions
 
 **During the Workshop**:
-- ✅ Start with a quick environment check (5 minutes)
+- ✅ Start with quick environment check (5 minutes)
 - ✅ Share troubleshooting resources immediately
 - ✅ Encourage experimentation and modifications
-- ✅ Use breaks strategically (after every two sessions)
-- ✅ Have TAs available for one-on-one help
+- ✅ Use breaks strategically (after every 2 sessions)
+- ✅ Have TAs available for 1-on-1 help
 
 **After the Workshop**:
 - ✅ Share complete working notebooks and solutions
 - ✅ Provide links to additional resources
-- ✅ Create a feedback survey for improvement
+- ✅ Create feedback survey for improvement
 - ✅ Offer office hours for follow-up questions
 
 ### For Learners
 
 **Maximize Your Learning**:
-- ✅ Complete setup before the workshop starts
-- ✅ Run every code cell yourself (don’t just read)
+- ✅ Complete setup before workshop starts
+- ✅ Run every code cell yourself (don't just read)
 - ✅ Experiment with parameters and prompts
-- ✅ Take notes on insights and challenges
-- ✅ Ask questions when stuck (others likely have the same question)
+- ✅ Take notes on insights and gotchas
+- ✅ Ask questions when stuck (others likely have same question)
 
 **Common Pitfalls to Avoid**:
 - ❌ Skipping cell execution order (run sequentially)
@@ -471,11 +484,11 @@ print(response.choices[0].message.content)
 - ❌ Not saving your modified notebooks
 
 **Debugging Tips**:
-1. **Service Not Running**: Check `foundry service status`
-2. **Import Errors**: Verify the virtual environment is activated
-3. **Model Not Found**: Run `foundry model ls` to list loaded models
+1. **Service Not Running**: Check `foundry server status`
+2. **Import Errors**: Verify virtual environment is activated
+3. **Model Not Found**: Run `foundry model list` to list loaded models
 4. **Slow Performance**: Check RAM usage, close other applications
-5. **Unexpected Results**: Restart the kernel and run all cells from the top
+5. **Unexpected Results**: Restart kernel and run all cells from top
 
 ---
 
@@ -591,5 +604,7 @@ This workshop is part of the [EdgeAI for Beginners](https://github.com/microsoft
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may contain errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is recommended. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
