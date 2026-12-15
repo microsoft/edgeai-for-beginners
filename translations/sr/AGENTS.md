@@ -1,35 +1,35 @@
 # AGENTS.md
 
-> **Водич за програмере: допринос EdgeAI за почетнике**
+> **Водич за програмере који доприносе пројекту EdgeAI for Beginners**
 > 
-> Овај документ пружа свеобухватне информације за програмере, AI агенте и сараднике који раде са овим репозиторијумом. Обухвата подешавање, радне токове развоја, тестирање и најбоље праксе.
+> Овај документ пружа свеобухватне информације за програмере, AI агенте и сараднике који раде на овом репозиторијуму. Обухвата подешавање, развојне токове рада, тестирање и најбоље праксе.
 > 
-> **Последње ажурирање**: 30. октобар 2025 | **Верзија документа**: 3.0
+> **Последње ажурирање**: 12. децембар 2026. | **Верзија документа**: 3.1
 
 ## Садржај
 
-- [Преглед пројекта](../..)
-- [Структура репозиторијума](../..)
-- [Предуслови](../..)
-- [Команде за подешавање](../..)
-- [Радни ток развоја](../..)
-- [Упутства за тестирање](../..)
-- [Смернице за стил кода](../..)
-- [Смернице за Pull Request](../..)
-- [Систем за превођење](../..)
-- [Интеграција Foundry Local](../..)
-- [Изградња и распоређивање](../..)
-- [Уобичајени проблеми и решавање](../..)
-- [Додатни ресурси](../..)
-- [Белешке специфичне за пројекат](../..)
-- [Добијање помоћи](../..)
+- [Преглед пројекта](#project-overview)
+- [Структура репозиторијума](#repository-structure)
+- [Предуслови](#prerequisites)
+- [Команде за подешавање](#setup-commands)
+- [Ток рада у развоју](#development-workflow)
+- [Упутства за тестирање](#testing-instructions)
+- [Смернице за стил кода](#code-style-guidelines)
+- [Смернице за захтеве за спајање](#pull-request-guidelines)
+- [Систем за превођење](#translation-system)
+- [Интеграција са Foundry Local-ом](#foundry-local-integration)
+- [Изградња и објављивање](#build-and-deployment)
+- [Чести проблеми и њихово решавање](#common-issues-and-troubleshooting)
+- [Додатни ресурси](#additional-resources)
+- [Напомене специфичне за пројекат](#project-specific-notes)
+- [Потражите помоћ](#getting-help)
 
 ## Преглед пројекта
 
-EdgeAI за почетнике је свеобухватан образовни репозиторијум који подучава развој Edge AI-а са малим језичким моделима (SLM). Курс обухвата основе EdgeAI-а, распоређивање модела, технике оптимизације и имплементације спремне за производњу користећи Microsoft Foundry Local и различите AI оквире.
+EdgeAI for Beginners је свеобухватан образовни репозиторијум који подучава развој Edge AI решења помоћу малих језичких модела (SLM-ови). Курс обухвата основе EdgeAI-ја, примену модела, технике оптимизације и имплементације спремне за продукционо окружење помоћу Microsoft Foundry Local-а и различитих AI оквира.
 
 **Кључне технологије:**
-- Python 3.8+ (примарни језик за AI/ML примере)
+- Python 3.8+ за опште примере; Python 3.11+ за примере са Foundry Local SDK-ом
 - .NET C# (AI/ML примери)
 - JavaScript/Node.js са Electron-ом (за десктоп апликације)
 - Microsoft Foundry Local SDK
@@ -41,7 +41,7 @@ EdgeAI за почетнике је свеобухватан образовни 
 
 **Тип репозиторијума:** Репозиторијум образовног садржаја са 8 модула и 10 свеобухватних примера апликација
 
-**Архитектура:** Вишемодулни пут учења са практичним примерима који демонстрирају обрасце распоређивања Edge AI-а
+**Архитектура:** Путања учења са више модула и практичним примерима који приказују обрасце примене Edge AI-ја
 
 ## Структура репозиторијума
 
@@ -70,30 +70,30 @@ edgeai-for-beginners/
 
 ### Потребни алати
 
-- **Python 3.8+** - За AI/ML примере и бележнице
-- **Node.js 16+** - За Electron пример апликације
+- **Python 3.11+** - За примере са Foundry Local SDK-ом 2.5.0; остали примери могу имати сопствене захтеве
+- **Node.js 16+** - За пример апликације Electron
 - **Git** - За контролу верзија
 - **Microsoft Foundry Local** - За локално покретање AI модела
 
 ### Препоручени алати
 
-- **Visual Studio Code** - Са Python, Jupyter и Pylance екстензијама
-- **Windows Terminal** - За боље искуство командне линије (корисници Windows-а)
+- **Visual Studio Code** - Са проширењима Python, Jupyter и Pylance
+- **Windows Terminal** - За бољи рад у командној линији (корисници оперативног система Windows)
 - **Docker** - За развој у контејнерима (опционо)
 
 ### Системски захтеви
 
-- **RAM**: Минимум 8GB, препоручено 16GB+ за сценарије са више модела
-- **Складиште**: 10GB+ слободног простора за моделе и зависности
-- **ОС**: Windows 10/11, macOS 11+, или Linux (Ubuntu 20.04+)
-- **Хардвер**: CPU са подршком за AVX2; GPU (CUDA, Qualcomm NPU) опционално, али препоручено
+- **RAM**: Најмање 8 GB; препоручује се 16 GB или више за сценарије са више модела
+- **Простор за складиштење**: 10 GB или више слободног простора за моделе и зависности
+- **ОС**: Windows 10/11, macOS 11+ или Linux (Ubuntu 20.04+)
+- **Хардвер**: CPU са подршком за AVX2; GPU (CUDA, Qualcomm NPU) опционо, али препоручено
 
 ### Предзнање
 
-- Основно разумевање Python програмирања
-- Познавање интерфејса командне линије
-- Разумевање AI/ML концепата (за развој примера)
-- Git радни токови и процеси Pull Request-а
+- Основно разумевање програмирања у Python-у
+- Познавање командних интерфејса
+- Разумевање појмова из области AI-ја/ML (за развој примера)
+- Токови рада са Git-ом и поступци за захтеве за спајање
 
 ## Команде за подешавање
 
@@ -107,7 +107,7 @@ cd edgeai-for-beginners
 # No build step required - this is primarily an educational content repository
 ```
 
-### Подешавање Python примера (Модул08 и радионички примери)
+### Подешавање Python примера (примери Module08 и Workshop)
 
 ```bash
 # Create and activate virtual environment
@@ -118,7 +118,7 @@ python -m venv .venv
 source .venv/bin/activate
 
 # Install Foundry Local SDK and dependencies
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install additional dependencies for Module08 samples
 cd Module08
@@ -129,7 +129,7 @@ cd ../Workshop
 pip install -r requirements.txt
 ```
 
-### Подешавање Node.js примера (Пример 08 - Windows Chat App)
+### Подешавање Node.js примера (Пример 08 — апликација за ћаскање за Windows)
 
 ```bash
 cd Module08/samples/08
@@ -147,61 +147,76 @@ npm run dist
 
 ### Подешавање Foundry Local-а
 
-Foundry Local је потребан за покретање примера. Преузмите и инсталирајте са званичног репозиторијума:
+За покретање примера потребан је Foundry Local. Преузмите га и инсталирајте из званичног репозиторијума:
 
 **Инсталација:**
 - **Windows**: `winget install Microsoft.FoundryLocal`
 - **macOS**: `brew tap microsoft/foundrylocal && brew install foundrylocal`
-- **Ручно**: Преузмите са [странице са издањима](https://github.com/microsoft/Foundry-Local/releases)
+- **Ручно**: Преузмите са странице [са издањима](https://github.com/microsoft/Foundry-Local/releases)
 
 **Брзи почетак:**
 ```bash
-# Run your first model (auto-downloads if needed)
-foundry model run phi-4-mini
+# Run a small model in the current Foundry Local catalog
+foundry run qwen3-0.6b
 
 # List available models
-foundry model ls
+foundry model list
 
 # Check service status
-foundry service status
+foundry server status
 ```
 
-**Напомена**: Foundry Local аутоматски бира најбољу варијанту модела за ваш хардвер (CUDA GPU, Qualcomm NPU, или CPU).
+**Напомена**: Foundry Local аутоматски бира најбољу варијанту модела за ваш хардвер (CUDA GPU, Qualcomm NPU или CPU).
 
-## Радни ток развоја
+### Статус опште доступности и смернице за API
+
+- Microsoft је објавио да је Foundry Local опште доступан, али немојте претпостављати да сви SDK-ови или алати имају исти статус животног циклуса. На дан 2026-12-13, најновији Python пакет `foundry-local-sdk` 2.5.0, на PyPI-ју је означен као Alpha; и ранији пакет 1.2.4 је такође означен као Alpha. За ове примере користите фиксирану верзију пакета 2.5.0, али његов Python API описујте као Alpha док званични метаподаци пакета не потврде издање опште доступности.
+- Foundry Local CLI је у статусу Preview у Microsoft Learn-у. Најновије издање CLI-ја је `cli-preview-0.14.0`; упутства за CLI описујте као Preview, а не као опште доступна.
+- Примери курса за Azure облак користе опште доступан API Microsoft Foundry Models v1, компатибилан са OpenAI API-јем. Подесите основни URL на `<resource-endpoint>/openai/v1/`; немојте додавати параметар `api-version` Курс тренутно не користи `azure-ai-projects`, зато га немојте додавати као непотребну зависност.
+- Минимална верзија OpenAI клијента за Python у окружењима курса је `3.68.0`. Одржавајте ту минималну верзију усклађеном у свим датотекама requirements и ћелијама за инсталацију у бележницама.
+
+Званични извори о статусу:
+
+- [Најава опште доступности Foundry Local-а](https://devblogs.microsoft.com/foundry/foundry-local-ga/)
+- [Foundry Local Python SDK на PyPI-ју](https://pypi.org/project/foundry-local-sdk/)
+- [Референца за Foundry Local CLI](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+- [Животни циклус API-ја Microsoft Foundry Models v1](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
+- [OpenAI Python SDK на PyPI-ју](https://pypi.org/project/openai/)
+
+## Ток рада у развоју
 
 ### Развој садржаја
 
-Овај репозиторијум садржи првенствено **Markdown образовни садржај**. Приликом измена:
+Овај репозиторијум се углавном састоји од **образовног садржаја у формату Markdown**. Приликом уношења измена:
 
-1. Уредите `.md` датотеке у одговарајућим директоријумима модула
+1. Уређујте датотеке `.md` у одговарајућим директоријумима модула
 2. Пратите постојеће обрасце форматирања
-3. Осигурајте да су примери кода тачни и тестирани
-4. Ажурирајте одговарајући преведени садржај ако је потребно (или дозволите аутоматизацији да то уради)
+3. Проверите тачност и тестирајте примере кода
+4. По потреби ажурирајте одговарајући преведени садржај (или препустите то аутоматизацији)
 
-### Развој пример апликација
+### Развој примера апликација
 
-За Python примере из Модула08 (примери 01-07, 09-10):
+За Python примере у Module08 (примери 01–07 и 09–10):
 ```bash
 cd Module08
 python samples/01/chat_quickstart.py "Test message"
 ```
 
-За радионичке Python примере:
+За Python примере у Workshop-у:
 ```bash
 cd Workshop/samples/session01
 python chat_bootstrap.py "Test message"
 ```
 
-За Electron пример (пример 08):
+За пример Electron-а (пример 08):
 ```bash
 cd Module08/samples/08
 npm run dev  # Development with hot reload
 ```
 
-### Тестирање пример апликација
+### Тестирање примера апликација
 
-Python примери немају аутоматизоване тестове, али се могу проверити покретањем:
+Python примери немају аутоматизоване тестове, али их можете проверити тако што ћете их покренути:
 ```bash
 # Test basic chat functionality
 python samples/01/chat_quickstart.py "Hello"
@@ -211,7 +226,7 @@ set MODEL=phi-4-mini
 python samples/02/openai_sdk_client.py
 ```
 
-Electron пример има инфраструктуру за тестирање:
+Пример Electron-а има инфраструктуру за тестирање:
 ```bash
 cd Module08/samples/08
 npm test           # Run unit tests
@@ -221,19 +236,19 @@ npm run lint       # Check code style
 
 ## Упутства за тестирање
 
-### Валидација садржаја
+### Провера садржаја
 
-Репозиторијум користи аутоматизоване радне токове за превођење. Није потребно ручно тестирање превода.
+Репозиторијум користи аутоматизоване токове рада за превођење. Ручно тестирање превода није потребно.
 
-**Ручна валидација за измене садржаја:**
-1. Прегледајте рендеровање Markdown-а прегледом `.md` датотека
-2. Проверите да ли све везе воде ка важећим циљевима
-3. Тестирајте све делове кода укључене у документацију
-4. Проверите да ли се слике правилно учитавају
+**Ручна провера измена садржаја:**
+1. Прегледајте приказ Markdown-а помоћу прегледа датотека `.md` датотека
+2. Проверите да ли све везе воде до важећих одредишта
+3. Тестирајте исечке кода у документацији
+4. Проверите да ли се слике исправно учитавају
 
-### Тестирање пример апликација
+### Тестирање примера апликација
 
-**Модул08/примери/08 (Electron апликација) има свеобухватно тестирање:**
+**Module08/примери/08 (Electron апликација) има свеобухватно тестирање:**
 ```bash
 cd Module08/samples/08
 
@@ -253,7 +268,7 @@ npm run test:e2e
 npm test -- --coverage
 ```
 
-**Python примери треба ручно тестирати:**
+**Python примере треба ручно тестирати:**
 ```bash
 # Module08 samples
 python samples/01/chat_quickstart.py "Test prompt"
@@ -274,21 +289,21 @@ python test_samples.py      # Run smoke tests
 
 ### Markdown садржај
 
-- Користите доследну хијерархију наслова (# за наслов, ## за главне секције, ### за подсекције)
-- Укључите блокове кода са спецификацијом језика: ```python, ```bash, ```javascript
-- Пратите постојеће форматирање за табеле, листе и наглашавање
-- Држите линије читљивим (циљајте ~80-100 карактера, али није строго)
-- Користите релативне везе за унутрашње референце
+- Користите доследну хијерархију наслова (# за наслов, ## за главне одељке, ### за пододељке)
+- У блоковима кода наведите спецификатор језика: ```python, ```bash, ```javascript
+- Пратите постојеће форматирање табела, листа и истицања
+- Нека редови буду читљиви (циљајте на ~80–100 знакова, али то није строго правило)
+- За интерне референце користите релативне везе
 
-### Python стил кода
+### Стил кода за Python
 
-- Пратите PEP 8 конвенције
-- Користите типске назнаке где је прикладно
-- Укључите docstring-ове за функције и класе
-- Користите смислена имена променљивих
-- Држите функције фокусираним и концизним
+- Пратите смернице PEP 8
+- Користите типске назнаке када је то прикладно
+- Додајте docstring описе функцијама и класама
+- Користите смислене називе променљивих
+- Нека функције буду усредсређене и сажете
 
-### JavaScript/Node.js стил кода
+### JavaScript/Стил кода за Node.js
 
 ```bash
 # Electron sample follows ESLint configuration
@@ -299,32 +314,32 @@ npm run format      # Format with Prettier
 ```
 
 **Кључне конвенције:**
-- ESLint конфигурација обезбеђена у примеру 08
-- Prettier за форматирање кода
-- Користите модеран ES6+ синтакс
+- Конфигурација ESLint-а налази се у примеру 08
+- За форматирање кода користите Prettier
+- Користите савремену синтаксу ES6+
 - Пратите постојеће обрасце у бази кода
 
-## Смернице за Pull Request
+## Смернице за захтеве за спајање
 
-### Радни ток доприноса
+### Ток рада за доприносе
 
-1. **Fork-ујте репозиторијум** и креирајте нову грану из `main`
-2. **Направите измене** пратећи смернице за стил кода
-3. **Тестирајте темељно** користећи упутства за тестирање изнад
-4. **Комитујте са јасним порукама** пратећи формат конвенционалних комита
-5. **Пошаљите на ваш fork** и креирајте Pull Request
-6. **Одговорите на повратне информације** од одржавалаца током прегледа
+1. **Направите форк репозиторијума** и креирајте нову грану на основу `main`
+2. **Унесите измене** у складу са смерницама за стил кода
+3. **Темељно тестирајте** пратећи горенаведена упутства за тестирање
+4. **Направите комит са јасном поруком** у складу са форматом Conventional Commits
+5. **Пошаљите измене у свој форк** и отворите захтев за спајање
+6. **Одговорите на повратне информације** одржавалаца током прегледа
 
-### Конвенција именовања грана
+### Конвенција за именовање грана
 
 - `feature/<module>-<description>` - За нове функције или садржај
 - `fix/<module>-<description>` - За исправке грешака
 - `docs/<description>` - За побољшања документације
 - `refactor/<description>` - За рефакторисање кода
 
-### Формат поруке комита
+### Формат порука комита
 
-Пратите [Conventional Commits](https://www.conventionalcommits.org/):
+Пратите конвенцију [Conventional Commits](https://www.conventionalcommits.org/):
 
 ```
 <type>(<scope>): <description>
@@ -352,49 +367,49 @@ fix(samples/08): resolve Electron build issue
 
 ### Кодекс понашања
 
-Сви сарадници морају пратити [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/). Молимо вас да прегледате [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) пре доприноса.
+Сви сарадници морају да поштују [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/). Пре доприношења прочитајте [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) .
 
 ### Пре слања
 
 **За измене садржаја:**
-- Прегледајте све модификоване Markdown датотеке
+- Прегледајте све измењене Markdown датотеке
 - Проверите да ли везе и слике раде
-- Проверите правописне и граматичке грешке
+- Проверите да ли има словних и граматичких грешака
 
-**За измене пример кода (Модул08/примери/08):**
+**За измене примера кода (Module08/примери/08):**
 ```bash
 npm run lint
 npm test
 ```
 
 **За измене Python примера:**
-- Тестирајте да пример успешно ради
+- Проверите да ли се пример успешно покреће
 - Проверите да ли обрада грешака функционише
 - Проверите компатибилност са Foundry Local-ом
 
 ### Процес прегледа
 
-- Измене образовног садржаја се прегледају ради тачности и јасноће
-- Примери кода се тестирају ради функционалности
-- Ажурирања превода се аутоматски обрађују преко GitHub Actions-а
+- Измене образовног садржаја прегледају се ради тачности и јасноће
+- Функционалност примера кода се тестира
+- Ажурирања превода аутоматски обрађује GitHub Actions
 
 ## Систем за превођење
 
-**ВАЖНО:** Овај репозиторијум користи аутоматизовано превођење преко GitHub Actions-а.
+**ВАЖНО:** Овај репозиторијум користи аутоматизовано превођење путем GitHub Actions-а.
 
-- Преводи се налазе у директоријуму `/translations/` (50+ језика)
-- Аутоматизовано преко `co-op-translator.yml` радног тока
-- **НЕ МОЈТЕ ручно уређивати датотеке превода** - биће преписане
-- Уређујте само изворне датотеке на енглеском у корену и директоријумима модула
-- Преводи се аутоматски генеришу при пушу на `main` грану
+- Преводи се налазе у директоријуму `/translations/` директоријуму (више од 50 језика)
+- Аутоматски се генеришу помоћу тока рада `co-op-translator.yml` тока рада
+- **НЕМОЈТЕ ручно уређивати датотеке превода** - биће замењене
+- Уређујте само изворне датотеке на енглеском језику у основном директоријуму и директоријумима модула
+- Преводи се аутоматски генеришу приликом слања измена у грану `main` грану
 
-## Интеграција Foundry Local-а
+## Интеграција са Foundry Local-ом
 
-Већина примера из Модула08 захтева да Microsoft Foundry Local буде покренут.
+За већину примера у Module08 потребно је да је Microsoft Foundry Local покренут.
 
 ### Инсталација и подешавање
 
-**Инсталирајте Foundry Local:**
+**Инсталирање Foundry Local-а:**
 ```bash
 # Windows
 winget install Microsoft.FoundryLocal
@@ -404,93 +419,97 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**Инсталирајте Python SDK:**
+**Инсталирање Python SDK-а:**
 ```bash
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 ### Покретање Foundry Local-а
 ```bash
-# Start service and run a model (auto-downloads if needed)
-foundry model run phi-3.5-mini
-
-# Or use model aliases for automatic hardware optimization
-foundry model run phi-4-mini
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-coder-0.5b
+# Start the runtime and run a small model from the current catalog
+foundry run qwen3-0.6b
 
 # Check service status
-foundry service status
+foundry server status
 
 # List available models
-foundry model ls
+foundry model list
 ```
 
 ### Коришћење SDK-а (Python)
 ```python
-from foundry_local import FoundryLocalManager
-import openai
-
-# Use model alias for automatic hardware optimization
-alias = "phi-4-mini"
-
-# Create manager (auto-starts service and loads model)
-manager = FoundryLocalManager(alias)
-
-# Configure OpenAI client for local Foundry service
-client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+from foundry_local_sdk import (
+    ChatSession,
+    Configuration,
+    FoundryLocalManager,
+    MessageItem,
+    Request,
+    TextItem,
 )
 
-# Use the model
-response = client.chat.completions.create(
-    model=manager.get_model_info(alias).id,
-    messages=[{"role": "user", "content": "Hello!"}]
-)
+FoundryLocalManager.initialize(Configuration(app_name="EdgeAIForBeginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise RuntimeError("The qwen3-0.6b alias is not available in this catalog.")
+model.download()
+model.load()
+
+with ChatSession(model) as session:
+    with Request().add_item(MessageItem.user("Hello!")) as request:
+        with session.process_request(request) as response:
+            for item in response:
+                if isinstance(item, TextItem):
+                    print(item.text)
+
+model.unload()
+manager.close()
 ```
 
-### Верификација Foundry Local-а
+### Провера рада Foundry Local-а
 ```bash
 # Service status and endpoint
-foundry service status
+foundry server status
 
-# List loaded models (REST API)
-curl http://localhost:<port>/v1/models
+# List loaded models (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 
-# Note: Port is displayed when running 'foundry service status'
+# Note: Port is displayed when running 'foundry server status'
 ```
 
-### Енвиронмент променљиве за примере
+### Променљиве окружења за примере
 
-Већина примера користи ове енвиронмент променљиве:
+Већина примера користи следеће променљиве окружења:
 ```bash
 # Foundry Local configuration
-# Note: The SDK (FoundryLocalManager) automatically detects endpoint
-set MODEL=phi-4-mini  # or phi-3.5-mini, qwen2.5-0.5b, qwen2.5-coder-0.5b
-set API_KEY=            # Not required for local usage
+# Model alias used by the local samples
+set MODEL=qwen3-0.6b
+# The in-process SDK does not require an API key. HTTP samples may use a
+# placeholder key when they explicitly start the optional local web service.
+set API_KEY=none
 
-# Manual endpoint (if not using SDK)
-# Port is shown via 'foundry service status'
-set BASE_URL=http://localhost:<port>
+# Optional HTTP endpoint (only for samples using the web service).
+# Replace PORT with the port reported by the running service.
+set BASE_URL=http://localhost:PORT
 
-# For Azure OpenAI fallback (optional)
-set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
-set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
+# Microsoft Foundry project clients use this endpoint with Microsoft Entra ID.
+set FOUNDRY_PROJECT_ENDPOINT=https://your-resource.services.ai.azure.com/api/projects/your-project
+
+# OpenAI-compatible Microsoft Foundry endpoints accept a key or bearer token.
+set AZURE_INFERENCE_CREDENTIAL=your-key-or-token
 ```
 
-**Напомена**: При коришћењу `FoundryLocalManager`, SDK аутоматски обрађује откривање сервиса и учитавање модела. Алијаси модела (као `phi-3.5-mini`) осигуравају да се најбоља варијанта изабере за ваш хардвер.
+**Напомена**: Foundry Local SDK 2.5.0 подразумевано извршава инференцу унутар процеса. Примери који користе HTTP компатибилан са OpenAI-јем морају изричито да покрену опциону веб-услугу и да користе URL који она пријави. Псеудоними каталога и доступне варијанте зависе од хардвера и могу се временом мењати. Python пакет је означен као Alpha; CLI је у статусу Preview.
 
-## Изградња и распоређивање
+## Изградња и објављивање
 
-### Распоређивање садржаја
+### Објављивање садржаја
 
-Овај репозиторијум је првенствено документација - није потребан процес изградње за садржај.
+Овај репозиторијум се углавном састоји од документације — за садржај није потребан процес изградње.
 
-### Изградња пример апликација
+### Изградња примера апликација
 
-**Electron апликација (Модул08/примери/08):**
+**Electron апликација (Module08/примери/08):**
 ```bash
 cd Module08/samples/08
 
@@ -508,38 +527,38 @@ npm run pack
 ```
 
 **Python примери:**
-Нема процеса изградње - примери се директно покрећу са Python интерпретатором.
+Није потребан процес изградње — примери се покрећу директно помоћу интерпретатора Python-а.
 
-## Уобичајени проблеми и решавање
+## Чести проблеми и њихово решавање
 
-> **Савет**: Проверите [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues) за познате проблеме и решења.
+> **Савет**: Погледајте [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues) за познате проблеме и решења.
 
-### Критични проблеми (блокирајући)
+### Критични проблеми (Блокирајући)
 
 #### Foundry Local није покренут
-**Проблем:** Примери не успевају са грешкама у вези
+**Проблем:** Примери не раде и јављају грешке у вези са повезивањем
 
 **Решење:**
 ```bash
 # Check if service is running
-foundry service status
+foundry server status
 
 # Start service with a model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Or explicitly start service
-foundry service start
+foundry server start
 
 # List loaded models
-foundry model ls
+foundry model list
 
-# Verify via REST API (port shown in 'foundry service status')
-curl http://localhost:<port>/v1/models
+# Verify via REST API (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 ```
 
-### Уобичајени проблеми (умерени)
+### Чести проблеми (Умерени)
 
-#### Проблеми са Python виртуелним окружењем
+#### Проблеми са виртуелним окружењем за Python
 **Проблем:** Грешке при увозу модула
 
 **Решење:**
@@ -554,8 +573,8 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-#### Проблеми са изградњом Electron-а
-**Проблем:** npm install или грешке при изградњи
+#### Проблеми при изградњи Electron-а
+**Проблем:** Грешке при npm install или изградњи
 
 **Решење:**
 ```bash
@@ -566,25 +585,25 @@ rm -rf node_modules package-lock.json
 npm install
 ```
 
-### Проблеми са радним током (мањи)
+### Проблеми са током рада (Мањи)
 
-#### Конфликти у радном току превођења
-**Проблем:** Преводни PR у конфликту са вашим изменама
+#### Сукоби у току рада за превођење
+**Проблем:** Захтев за спајање превода је у сукобу са вашим изменама
 
 **Решење:**
-- Уређујте само изворне датотеке на енглеском
-- Дозволите аутоматизованом радном току превођења да обради преводе
-- Ако дође до конфликта, спојите `main` у вашу грану након што се преводи споје
+- Уређујте само изворне датотеке на енглеском језику
+- Препустите аутоматизованом току рада за превођење да обрађује преводе
+- Ако дође до сукоба, спојите грану `main` у своју грану након спајања превода
 
-#### Неуспеси при преузимању модела
+#### Неуспешно преузимање модела
 **Проблем:** Foundry Local не успева да преузме моделе
 
 **Решење:**
 ```bash
 # Check internet connectivity
 # Clear model cache and retry
-foundry model remove <model-alias>
-foundry model run <model-alias>
+foundry cache remove <model-alias>
+foundry run <model-alias>
 
 # Check available disk space (models can be 2-16GB)
 # Verify firewall settings allow downloads
@@ -592,91 +611,110 @@ foundry model run <model-alias>
 
 ## Додатни ресурси
 
-### Путеви учења
-- **Почетнички пут:** Модули 01-02 (7-9 сати)
-- **Средњи пут:** Модули 03-04 (9-11 сати)
-- **Напредни пут:** Модули 05-07 (12-15 сати)
-- **Експертски пут:** Модул 08 (8-10 сати)
-- **Практична радионица:** Материјали радионице (6-8 сати)
+### Путање учења
+- **Почетничка путања:** Модули 01–02 (7–9 сати)
+- **Средњи ниво:** Модули 03–04 (9–11 сати)
+- **Напредни ниво:** Модули 05–07 (12–15 сати)
+- **Стручни ниво:** Модул 08 (8–10 сати)
+- **Практична радионица:** Материјали за радионицу (6–8 сати)
 
 ### Кључни садржај модула
-- **Модул01:** Основе EdgeAI-а и студије случаја из стварног света
-- **Модул02:** Породице и архитектуре малих језичких модела (SLM)
-- **Модул03:** Стратегије локалног и облачног распоређивања
-- **Модул04:** Оптимизација модела са више оквира (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
-- **Модул05:** SLMOps - операције у производњи
-- **Модул06:** AI агенти и позивање функција
-- **Модул07:** Имплементације специфичне за платформу
-- **Модул08:** Foundry Local алат са 10 свеобухватних примера
+- **Module01:** Основе EdgeAI-ја и примери из стварног света
+- **Module02:** Мали језички модел (SLM) породице и архитектуре
+- **Module03:** Стратегије локалне примене и примене у облаку
+- **Module04:** Оптимизација модела помоћу више оквира (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
+- **Module05:** SLMOps — продукционе операције
+- **Module06:** AI агенти и позивање функција
+- **Module07:** Имплементације специфичне за платформу
+- **Module08:** Алат Foundry Local са 10 свеобухватних примера
 
 ### Спољне зависности
-- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - Локално окружење за AI моделе са OpenAI-компатибилним API-јем
+- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - Локално окружење за извршавање AI модела са API-јем компатибилним са OpenAI API-јем
   - [Документација](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-  - [Python SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/python)
+  - [Python SDK 2.5.0](https://github.com/microsoft/Foundry-Local/blob/releases/rel-2.5.0/sdk_v2/python/README.md)
   - [JavaScript SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/javascript)
 - [Llama.cpp](https://github.com/ggml-org/llama.cpp) - Оквир за оптимизацију
-- [Microsoft Olive](https://microsoft.github.io/Olive/)
-10. **10-Алатке за Foundry Framework** - Интеграција LangChain/Semantic Kernel
+- [Microsoft Olive](https://microsoft.github.io/Olive/) - Комплет алата за оптимизацију модела
+- [OpenVINO](https://docs.openvino.ai/) - Intel-ов комплет алата за оптимизацију
 
-### Пример апликације за радионицу
+## Напомене специфичне за пројекат
 
-Радионица укључује 6 прогресивних сесија са практичним имплементацијама:
+### Примери апликација за Module08
 
-1. **Сесија 01** - Покретање чета са интеграцијом Foundry Local
-2. **Сесија 02** - RAG процес и евалуација са RAGAS
-3. **Сесија 03** - Бенчмаркинг модела отвореног кода
+Спремиште обухвата 10 свеобухватних примера апликација:
+
+1. **01-REST Chat Quickstart** - Основна интеграција са OpenAI SDK-ом
+2. **02-OpenAI SDK Integration** - Напредне функције SDK-а
+3. **03-Model Discovery & Benchmarking** - Алатке за поређење модела
+4. **04-Chainlit RAG Application** - Генерисање проширено проналажењем информација
+5. **05-Multi-Agent Orchestration** - Основна координација агената
+6. **06-Models-as-Tools Router** - Интелигентно усмеравање модела
+7. **07-Direct API Client** - Нисконивојска интеграција са API-јем
+8. **08-Windows 11 Chat App** - Нативна десктоп апликација Electron
+9. **09-Advanced Multi-Agent System** - Сложена оркестрација агената
+10. **10-Foundry Tools Framework** - Интеграција са LangChain-ом/и Semantic Kernel-ом
+
+### Примери апликација за радионицу
+
+Радионица обухвата 6 постепено напредујућих сесија са практичним имплементацијама:
+
+1. **Сесија 01** - Покретање ћаскања уз интеграцију са Foundry Local-ом
+2. **Сесија 02** - RAG процес и евалуација помоћу RAGAS-а
+3. **Сесија 03** - Бенчмарковање модела отвореног кода
 4. **Сесија 04** - Поређење и избор модела
 5. **Сесија 05** - Системи за оркестрацију више агената
-6. **Сесија 06** - Рутање модела и управљање процесима
+6. **Сесија 06** - Усмеравање модела и управљање процесима
 
-Сваки пример демонстрира различите аспекте развоја Edge AI-а са Foundry Local.
+Сваки пример приказује различите аспекте развоја рубног AI-ја уз Foundry Local.
 
-### Перформансе
+### Разматрања о перформансама
 
-- SLM-ови су оптимизовани за edge примену (2-16GB RAM-а)
-- Локално закључивање пружа време одговора од 50-500ms
-- Технике квантовања постижу смањење величине од 75% уз задржавање 85% перформанси
-- Могућности за разговор у реалном времену са локалним моделима
+- Мали језички модели (SLM) оптимизовани су за примену на рубним уређајима (2–16 GB RAM-а)
+- Локално закључивање обезбеђује време одзива од 50–500 ms
+- Технике квантизације омогућавају смањење величине за 75% уз задржавање 85% перформанси
+- Могућности разговора у реалном времену са локалним моделима
 
 ### Безбедност и приватност
 
-- Сва обрада се дешава локално - нема слања података у облак
+- Сва обрада се обавља локално — подаци се не шаљу у облак
 - Погодно за апликације осетљиве на приватност (здравство, финансије)
 - Испуњава захтеве за суверенитет података
-- Foundry Local ради искључиво на локалном хардверу
+- Foundry Local ради у потпуности на локалном хардверу
 
-## Помоћ
+## Потражите помоћ
 
 ### Документација
 
-- **Главни README**: [README.md](README.md) - Преглед репозиторијума и путеви учења
-- **Водич за учење**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - Ресурси за учење и временски оквир
-- **Подршка**: [SUPPORT.md](SUPPORT.md) - Како добити помоћ
+- **Главни README**: [README.md](README.md) - Преглед спремишта и путање за учење
+- **Водич за учење**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - Материјали за учење и временски оквир
+- **Подршка**: [SUPPORT.md](SUPPORT.md) - Како да потражите помоћ
 - **Безбедност**: [SECURITY.md](SECURITY.md) - Пријављивање безбедносних проблема
 
 ### Подршка заједнице
 
-- **GitHub Issues**: [Пријавите грешке или затражите функције](https://github.com/microsoft/edgeai-for-beginners/issues)
+- **GitHub Issues**: [Пријавите грешке или затражите нове функције](https://github.com/microsoft/edgeai-for-beginners/issues)
 - **GitHub Discussions**: [Поставите питања и поделите идеје](https://github.com/microsoft/edgeai-for-beginners/discussions)
-- **Foundry Local Issues**: [Технички проблеми са Foundry Local](https://github.com/microsoft/Foundry-Local/issues)
+- **Foundry Local Issues**: [Технички проблеми са Foundry Local-ом](https://github.com/microsoft/Foundry-Local/issues)
 
 ### Контакт
 
 - **Одржаваоци**: Погледајте [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
-- **Безбедносни проблеми**: Пратите одговорно пријављивање у [SECURITY.md](SECURITY.md)
-- **Microsoft подршка**: За подршку предузећима, контактирајте корисничку службу Microsoft-а
+- **Безбедносни проблеми**: Пратите поступак одговорног откривања наведен у датотеци [SECURITY.md](SECURITY.md)
+- **Microsoft подршка**: За подршку предузећима обратите се корисничкој служби компаније Microsoft
 
 ### Додатни ресурси
 
-- **Microsoft Learn**: [Путеви учења за AI и машинско учење](https://learn.microsoft.com/training/browse/?products=ai-services)
-- **Документација Foundry Local**: [Званична документација](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
+- **Microsoft Learn**: [Путање за учење о AI-ју и машинском учењу](https://learn.microsoft.com/training/browse/?products=ai-services)
+- **Документација за Foundry Local**: [Званична документација](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
 - **Примери заједнице**: Погледајте [GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions) за доприносе заједнице
 
 ---
 
-**Ово је едукативни репозиторијум фокусиран на подучавање развоја Edge AI-а. Примарни образац доприноса је побољшање едукативног садржаја и додавање/унапређење пример апликација које демонстрирају концепте Edge AI-а.**
+**Ово је образовно спремиште усмерено на подучавање развоја Edge AI решења. Примарни начин доприноса је унапређивање образовног садржаја и додавање/и побољшавање примера апликација који демонстрирају концепте Edge AI-ја.**
 
 ---
 
-**Одрицање од одговорности**:  
-Овај документ је преведен помоћу услуге за превођење вештачке интелигенције [Co-op Translator](https://github.com/Azure/co-op-translator). Иако настојимо да обезбедимо тачност, молимо вас да имате у виду да аутоматски преводи могу садржати грешке или нетачности. Оригинални документ на његовом изворном језику треба сматрати меродавним извором. За критичне информације препоручује се професионални превод од стране људи. Не преузимамо одговорност за било каква погрешна тумачења или неспоразуме који могу настати услед коришћења овог превода.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Изјава о одрицању одговорности**:
+Овај документ је преведен коришћењем услуге за аутоматски превод [Co-op Translator](https://github.com/Azure/co-op-translator). Иако тежимо тачности, имајте у виду да аутоматски преводи могу садржати грешке или нетачности. Оригинални документ на његовом изворном језику треба сматрати ауторитативним извором. За критичне информације препоручује се професионални људски превод. Нисмо одговорни за било каква неспоразума или погрешна тумачења која произилазе из коришћења овог превода.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

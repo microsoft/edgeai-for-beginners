@@ -43,11 +43,11 @@ Ova radionica podržava razne hardverske okoline:
 ## Što Će Ti Trebati
 
 ### Popis Softvera ✅
-- **Python 3.10+** (tvoj programski jezik)
-- **Ollama** (pokreće AI modele na tvom računalu)
-- **VS Code** (tvoj uređivač koda)
-- **Python ekstenzija** (za pametniji VS Code)
-- **Git** (za preuzimanje koda)
+- **Python 3.11+** (Vaš programski jezik)
+- **Ollama** (Pokreće AI modele na vašem računalu)
+- **VS Code** (Vaš uređivač koda)
+- **Python proširenje** (Čini VS Code pametnijim)
+- **Git** (Za dohvaćanje koda)
 
 ### Provjera Hardvera 💻
 - **Mogu li ovo pokrenuti?**: 8GB RAM-a, 10GB slobodnog prostora (radi, ali može biti sporo)
@@ -58,11 +58,11 @@ Ova radionica podržava razne hardverske okoline:
 
 ### Korak 1: Nabavi Python
 
-Provjeri imaš li Python 3.10 ili noviji:
+Provjerite imate li Python 3.11 ili noviji:
 
 ```bash
 python --version
-# Trebalo bi prikazati Python 3.10.x ili noviji
+# Should show Python 3.11.x or higher
 ```
 
 Nemaš Python? Uzmi ga s [python.org](https://python.org) — besplatan je!
@@ -107,10 +107,19 @@ Stvarno, spreman si za akciju. Idemo stvarati AI magiju!
 Instaliraj sve potrebne ovisnosti za radionicu:
 
 ```bash
-pip install -r ./Installations/requirements.txt -U
+python -m pip install -r WorkshopForAgentic/code/Installations/requirements.txt
 ```
 
 *Ovo će instalirati Microsoft Agent Framework i sve potrebne pakete. Uzmi kavu — prvi put instalacija može potrajati! ☕*
+
+Pokrenite ovu naredbu iz korijena repozitorija. Datoteka requirements određuje kompatibilna izdanja paketa Agent Framework
+i Ollama Python; DevUI i integracija Ollama paketi su u pretpregledu.
+Kopirajte `WorkshopForAgentic/code/.env.example` u `WorkshopForAgentic/code/.env`
+i postavite `OLLAMA_CHAT_MODEL_ID` na `qwen3:8b`, koji je naveden u
+[biblioteci modela Ollama](https://ollama.com/library/qwen3). Primjeri pretraživanja
+također trebaju ključ API-ja za Ollama u `OLLAMA_API_KEY`: pretraživanje weba je hostirana
+usluga i šalje upite za pretraživanje Ollami, iako se razgovor odvija lokalno.
+Nikad ne predajte svoj ključ u repozitorij. Pokrenite poslužitelj Ollama prije pokretanja primjera.
 
 ## Upute za Radionicu
 
@@ -144,6 +153,6 @@ Pronašao si grešku? Imaš ideju? Otvori Issue ili Pull Request! Volimo pozitiv
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Odricanje od odgovornosti**:
-Ovaj je dokument preveden pomoću AI prevodilačke usluge [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatizirani prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni ljudski prijevod. Ne snosimo odgovornost za bilo kakve nesporazume ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

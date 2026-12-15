@@ -1,171 +1,175 @@
-# Poglavlje 07: EdgeAI Primjeri
+# Poglavlje 07: Primjeri EdgeAI-ja
 
-Edge AI predstavlja spoj umjetne inteligencije i rubnog računalstva, omogućujući inteligentnu obradu izravno na uređajima bez oslanjanja na povezivost s oblakom. Ovo poglavlje istražuje pet različitih implementacija EdgeAI-a na različitim platformama i okvirima, prikazujući svestranost i snagu pokretanja AI modela na rubu.
+Edge AI predstavlja spoj umjetne inteligencije i rubnog računarstva, omogućujući inteligentnu obradu izravno na uređajima bez oslanjanja na povezivost s oblakom. Ovo poglavlje istražuje pet različitih implementacija EdgeAI-ja na različitim platformama i u različitim okvirima, prikazujući svestranost i snagu pokretanja modela umjetne inteligencije na rubu mreže.
 
 ## 1. EdgeAI na NVIDIA Jetson Orin Nano
 
-NVIDIA Jetson Orin Nano predstavlja revolucionarni korak u pristupačnom rubnom AI računalstvu, pružajući do 67 TOPS AI performansi u kompaktnom formatu veličine kreditne kartice. Ova moćna Edge AI platforma demokratizira razvoj generativne AI za hobiste, studente i profesionalne programere.
+NVIDIA Jetson Orin Nano predstavlja iskorak u dostupnom rubnom računarstvu s umjetnom inteligencijom, pružajući do 67 TOPS-a performansi umjetne inteligencije u kompaktnom kućištu veličine kreditne kartice. Ova moćna platforma za rubnu umjetnu inteligenciju čini razvoj generativne umjetne inteligencije dostupnim hobistima, studentima i profesionalnim programerima.
 
 ### Ključne značajke
-- Pruža do 67 TOPS AI performansi—1,7X poboljšanje u odnosu na prethodnika
-- 1024 CUDA jezgri i do 32 Tensor jezgre za AI obradu
-- 6-jezgreni Arm Cortex-A78AE v8.2 64-bitni CPU s maksimalnom frekvencijom od 1,5 GHz
-- Cijena od samo 249 USD, čineći platformu najpristupačnijom za programere, studente i kreatore
+- Pruža do 67 TOPS-a performansi umjetne inteligencije — 1,7 puta više od prethodnika
+- 1024 jezgre CUDA i do 32 jezgre Tensor za obradu umjetne inteligencije
+- 64-bitni procesor Arm Cortex-A78AE v8.2 sa 6 jezgri i maksimalnom frekvencijom od 1,5 GHz
+- Cijena je samo $$249, što programerima, studentima i entuzijastima pruža najpristupačniju platformu
 
 ### Primjene
-Jetson Orin Nano briljira u pokretanju modernih generativnih AI modela, uključujući vizijske transformatore, velike jezične modele i modele koji kombiniraju viziju i jezik. Posebno je dizajniran za GenAI slučajeve upotrebe, omogućujući pokretanje nekoliko LLM-ova na uređaju veličine dlana. Popularne primjene uključuju AI-pokretane robote, pametne dronove, inteligentne kamere i autonomne rubne uređaje.
+Jetson Orin Nano izvrstan je za pokretanje modernih generativnih modela umjetne inteligencije, uključujući vizijske transformatore, velike jezične modele i vizijsko-jezične modele. Posebno je osmišljen za slučajeve uporabe generativne umjetne inteligencije, a sada na uređaju koji stane na dlan možete pokretati nekoliko velikih jezičnih modela. Među popularnim slučajevima uporabe su robotika pogonjena umjetnom inteligencijom, pametni dronovi, inteligentne kamere i autonomni rubni uređaji.
 
-**Saznajte više**: [NVIDIA Jetson Orin Nano SuperComputer: Sljedeća velika stvar u EdgeAI-u](https://medium.com/data-science-in-your-pocket/nvidias-jetson-orin-nano-supercomputer-the-next-big-thing-in-edgeai-e9eff687ae62)
+**Saznajte više**: [NVIDIA-ino superračunalo Jetson Orin Nano: sljedeća velika stvar u EdgeAI-ju](https://medium.com/data-science-in-your-pocket/nvidias-jetson-orin-nano-supercomputer-the-next-big-thing-in-edgeai-e9eff687ae62)
 
-## 2. EdgeAI u mobilnim aplikacijama s .NET MAUI i ONNX Runtime GenAI
+## 2. EdgeAI u mobilnim aplikacijama uz .NET MAUI i ONNX Runtime GenAI
 
-Ovo rješenje pokazuje kako integrirati Generativnu AI i Velike Jezične Modele (LLM-ove) u mobilne aplikacije koje rade na više platformi koristeći .NET MAUI (Multi-platform App UI) i ONNX Runtime GenAI. Ovaj pristup omogućuje .NET programerima izradu sofisticiranih mobilnih aplikacija s AI podrškom koje rade nativno na Android i iOS uređajima.
+Ovo rješenje pokazuje kako integrirati generativnu umjetnu inteligenciju i velike jezične modele (LLM-ove) u mobilne aplikacije za više platformi pomoću .NET MAUI-ja (sučelja za aplikacije na više platformi) i ONNX Runtime GenAI-ja. Ovaj pristup razvojnim inženjerima za .NET omogućuje izradu naprednih mobilnih aplikacija pogonjenih umjetnom inteligencijom koje se izvorno pokreću na uređajima sa sustavima Android i iOS.
 
 ### Ključne značajke
-- Izgrađeno na .NET MAUI okviru, omogućujući jedinstvenu bazu koda za Android i iOS aplikacije
-- Integracija ONNX Runtime GenAI omogućuje pokretanje generativnih AI modela izravno na mobilnim uređajima
-- Podrška za različite hardverske akceleratore prilagođene mobilnim uređajima, uključujući CPU, GPU i specijalizirane mobilne AI procesore
-- Optimizacije specifične za platformu poput CoreML za iOS i NNAPI za Android putem ONNX Runtime-a
-- Implementira cijeli generativni AI proces uključujući predobradu i postobradu, inferenciju, obradu logita, pretraživanje i uzorkovanje te upravljanje KV cacheom
+- Temelji se na okviru .NET MAUI, koji omogućuje jedinstvenu bazu koda za aplikacije za Android i iOS
+- Integracija s ONNX Runtime GenAI omogućuje izravno pokretanje generativnih modela umjetne inteligencije na mobilnim uređajima
+- Podržava razne hardverske akceleratore prilagođene mobilnim uređajima, uključujući CPU, GPU i specijalizirane mobilne procesore za umjetnu inteligenciju
+- Optimizacije specifične za platformu, kao što su CoreML za iOS i NNAPI za Android, putem ONNX Runtimea
+- Implementira cjelokupan ciklus generativne umjetne inteligencije, uključujući predobradu i naknadnu obradu, izvođenje, obradu logita, pretraživanje i uzorkovanje te upravljanje predmemorijom KV
 
 ### Prednosti razvoja
-Pristup .NET MAUI omogućuje programerima korištenje postojećih C# i .NET vještina dok izrađuju AI aplikacije za više platformi. ONNX Runtime GenAI okvir podržava različite arhitekture modela, uključujući Llama, Mistral, Phi, Gemma i mnoge druge. Optimizirane ARM64 jezgre ubrzavaju INT4 kvantiziranu matricnu množenje, osiguravajući učinkovite performanse na mobilnom hardveru uz zadržavanje poznatog .NET iskustva razvoja.
+Pristup .NET MAUI omogućuje razvojnim inženjerima da iskoriste postojeće znanje jezika C# i .NET vještine pri izradi aplikacija umjetne inteligencije za više platformi. Okvir ONNX Runtime GenAI podržava više arhitektura modela, uključujući Llama, Mistral, Phi, Gemma i mnoge druge. Optimizirane jezgre ARM64 ubrzavaju množenje kvantiziranih matrica INT4, čime se osiguravaju učinkovite performanse na mobilnom hardveru uz zadržavanje poznatog razvojnog iskustva za .NET.
 
-### Slučajevi upotrebe
-Ovo rješenje idealno je za programere koji žele izraditi mobilne aplikacije s AI podrškom koristeći .NET tehnologije, uključujući inteligentne chatbotove, aplikacije za prepoznavanje slika, alate za prevođenje jezika i sustave za personalizirane preporuke koji rade potpuno na uređaju za poboljšanu privatnost i offline funkcionalnost.
+### Slučajevi uporabe
+Ovo je rješenje idealno za razvojne inženjere koji žele izrađivati mobilne aplikacije pogonjene umjetnom inteligencijom koristeći tehnologije .NET, uključujući inteligentne chatbotove, aplikacije za prepoznavanje slika, alate za prevođenje jezika i personalizirane sustave preporuka koji se u cijelosti pokreću na uređaju radi veće privatnosti i mogućnosti rada izvan mreže.
 
-**Saznajte više**: [.NET MAUI ONNX Runtime GenAI Primjer](https://github.com/microsoft/onnxruntime-genai/tree/jialli/genny-maui/examples/csharp/GennyMaui)
+**Saznajte više**: [Primjer .NET MAUI ONNX Runtime GenAI-ja](https://github.com/microsoft/onnxruntime-genai/tree/jialli/genny-maui/examples/csharp/GennyMaui)
 
-## 3. EdgeAI na Azureu s motorom za male jezične modele
+## 3. EdgeAI u Azureu s mehanizmom malih jezičnih modela
 
-Microsoftovo Azure EdgeAI rješenje fokusira se na učinkovitu implementaciju malih jezičnih modela (SLM-ova) u hibridnim okruženjima oblaka i ruba. Ovaj pristup povezuje AI usluge na razini oblaka s zahtjevima za implementaciju na rubu.
+Microsoftovo rješenje EdgeAI-ja temeljeno na Azureu usredotočeno je na učinkovitu implementaciju malih jezičnih modela (SLM-ova) u hibridnim okruženjima oblaka i rubnih uređaja. Ovim se pristupom premošćuje jaz između usluga umjetne inteligencije u oblaku i zahtjeva za implementaciju na rubu mreže.
 
 ### Prednosti arhitekture
-- Besprijekorna integracija s Azure AI uslugama
-- Pokretanje SLM-ova/LLM-ova i multimodalnih modela na uređaju i u oblaku putem ONNX Runtime-a
+- Besprijekorna integracija s uslugama Azure AI
+- Pokretanje SLM-ova/LLM-ova i multimodalnih modela na uređaju i u oblaku uz ONNX Runtime
 - Optimizirano za implementaciju na razini poduzeća
-- Podrška za kontinuirano ažuriranje i upravljanje modelima
+- Podrška za stalna ažuriranja i upravljanje modelima
 
-### Slučajevi upotrebe
-Azure EdgeAI implementacija briljira u scenarijima koji zahtijevaju AI implementaciju na razini poduzeća s mogućnostima upravljanja u oblaku. To uključuje inteligentnu obradu dokumenata, analitiku u stvarnom vremenu i hibridne AI tijekove rada koji koriste resurse oblaka i ruba.
+### Slučajevi uporabe
+Implementacija Azure EdgeAI-ja izvrsna je u scenarijima koji zahtijevaju implementaciju umjetne inteligencije na razini poduzeća s mogućnostima upravljanja iz oblaka. To uključuje inteligentnu obradu dokumenata, analitiku u stvarnom vremenu i hibridne tijekove rada umjetne inteligencije koji koriste resurse oblaka i rubnih uređaja.
 
 **Saznajte više**: [Azure EdgeAI SLM Engine](https://github.com/microsoft/onnxruntime-genai/tree/main/examples/slm_engine)
 
-## [4. EdgeAI s Windows ML](./windowdeveloper.md)
+## [4. EdgeAI uz Windows ML](./windowdeveloper.md)
 
-Windows ML predstavlja Microsoftov najmoderniji runtime optimiziran za učinkovitu inferenciju modela na uređaju i pojednostavljenu implementaciju, služeći kao temelj Windows AI Foundryja. Ova platforma omogućuje programerima izradu Windows aplikacija s AI podrškom koje koriste puni spektar PC hardvera.
+Windows ML Microsoftovo je najmodernije izvršno okruženje optimizirano za učinkovito izvođenje modela na uređaju i pojednostavljenu implementaciju, a služi kao temelj sustava Windows AI Foundry. Ova platforma razvojnim inženjerima omogućuje izradu aplikacija za Windows pogonjenih umjetnom inteligencijom koje koriste čitav raspon hardvera računala.
 
 ### Mogućnosti platforme
-- Radi na svim Windows 11 računalima s verzijom 24H2 (build 26100) ili novijom
-- Radi na svim x64 i ARM64 PC hardverima, čak i na računalima bez NPU-ova ili GPU-ova
-- Omogućuje programerima da koriste vlastite modele i učinkovito ih implementiraju u ekosustav silikonskih partnera, uključujući AMD, Intel, NVIDIA i Qualcomm, pokrivajući CPU, GPU, NPU
-- Zahvaljujući infrastrukturnim API-jevima, programeri više ne moraju stvarati više verzija svoje aplikacije za ciljanje različitih silikonskih platformi
+- Radi na svim računalima sa sustavom Windows 11 i verzijom 24H2 (verzija međuverzije 26100) ili novijom
+- Radi na svim računalima s hardverom x64 i ARM64, čak i na računalima bez NPU-ova ili GPU-ova
+- Razvojnim inženjerima omogućuje korištenje vlastitih modela i njihovu učinkovitu implementaciju u cijelom ekosustavu silicijskih partnera, uključujući AMD, Intel, NVIDIA i Qualcomm, za CPU, GPU i NPU
+- Zahvaljujući API-jima infrastrukture, razvojni inženjeri više ne moraju stvarati više međuverzija svoje aplikacije za različite silicijske platforme
 
-### Prednosti za programere
-Windows ML apstrahira hardver i pružatelje izvršenja, omogućujući vam fokusiranje na pisanje koda. Osim toga, Windows ML automatski se ažurira kako bi podržao najnovije NPU-ove, GPU-ove i CPU-ove čim budu dostupni. Platforma pruža jedinstveni okvir za AI razvoj na raznolikom Windows hardverskom ekosustavu.
+### Prednosti za razvojne inženjere
+Windows ML apstrahira hardver i pružatelje izvršavanja, pa se možete usredotočiti na pisanje koda. Osim toga, Windows ML automatski se ažurira kako bi podržao najnovije NPU-ove, GPU-ove i CPU-ove čim postanu dostupni. Platforma pruža jedinstveni okvir za razvoj umjetne inteligencije u raznolikom hardverskom ekosustavu sustava Windows.
 
 **Saznajte više**: 
-- [Pregled Windows ML-a](https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview)
-- [Vodič za razvoj Windows EdgeAI-a](./windowdeveloper.md) - Sveobuhvatan vodič za razvoj Windows Edge AI-a
+- [Pregled sustava Windows ML](https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview)
+- [Vodič za razvoj EdgeAI-ja u sustavu Windows](./windowdeveloper.md) - Sveobuhvatan vodič za razvoj Edge AI-ja u sustavu Windows
 
-## [5. EdgeAI s Foundry Local aplikacijama](./foundrylocal.md)
+## [5. EdgeAI s aplikacijama Foundry Local](./foundrylocal.md)
 
-Foundry Local omogućuje Windows i Mac programerima izradu aplikacija za Retrieval Augmented Generation (RAG) koristeći lokalne resurse u .NET-u, kombinirajući lokalne jezične modele sa semantičkim pretraživanjem. Ovaj pristup pruža AI rješenja usmjerena na privatnost koja rade potpuno na lokalnoj infrastrukturi.
+Foundry Local razvojnim inženjerima za Windows i Mac omogućuje izradu aplikacija za generiranje potpomognuto dohvaćanjem (RAG) koje koriste lokalne resurse u .NET-u, kombinirajući lokalne jezične modele s mogućnostima semantičkog pretraživanja. Ovaj pristup pruža rješenja umjetne inteligencije usmjerena na privatnost koja u cijelosti rade na lokalnoj infrastrukturi.
 
 ### Tehnička arhitektura
-- Kombinira Phi jezični model, lokalne ugrađene podatke i Semantic Kernel za stvaranje RAG scenarija
-- Koristi ugrađene podatke kao vektore (nizove) vrijednosti s pomičnim zarezom koji predstavljaju sadržaj i njegovo semantičko značenje
-- Semantic Kernel djeluje kao glavni orkestrator, integrirajući Phi i pametne komponente za stvaranje besprijekornog RAG procesa
+- Kombinira jezični model Phi, lokalne ugrađene prikaze i Semantic Kernel za izradu RAG scenarija
+- Koristi ugrađene prikaze kao vektore (nizove) vrijednosti s pomičnim zarezom koji predstavljaju sadržaj i njegovo semantičko značenje
+- Semantic Kernel služi kao glavni orkestrator koji integrira Phi i Smart Components radi stvaranja besprijekornog RAG tijeka rada
 - Podrška za lokalne vektorske baze podataka, uključujući SQLite i Qdrant
 
 ### Prednosti implementacije
-RAG, ili Retrieval Augmented Generation, jednostavno znači "pronađi neke podatke i uključi ih u upit". Ova lokalna implementacija osigurava privatnost podataka dok pruža inteligentne odgovore temeljene na prilagođenim bazama znanja. Pristup je posebno vrijedan za scenarije u poduzećima koji zahtijevaju suverenitet podataka i mogućnosti offline rada.
+RAG, odnosno generiranje potpomognuto dohvaćanjem, samo je stručniji način da se kaže „potražite neke informacije i umetnite ih u upit”. Ova lokalna implementacija osigurava privatnost podataka, a istodobno pruža inteligentne odgovore utemeljene na prilagođenim bazama znanja. Ovaj je pristup osobito koristan u poslovnim scenarijima koji zahtijevaju suverenitet podataka i mogućnost rada izvan mreže.
 
 **Saznajte više**: 
 - [Foundry Local](./foundrylocal.md)
-- [Primjeri Foundry Local RAG-a](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag)
+- [Primjeri RAG-a za Foundry Local](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag)
 
 ### Windows Foundry Local
 
-Microsoft Foundry Local pruža REST poslužitelj kompatibilan s OpenAI-jem, pokretan ONNX Runtime-om za pokretanje modela lokalno na Windowsu. Ispod je brzi, potvrđeni sažetak; pogledajte službenu dokumentaciju za sve detalje.
+Microsoft Foundry Local pruža REST poslužitelj kompatibilan s OpenAI-jem, pogonjen ONNX Runtimeom, za lokalno pokretanje modela u sustavu Windows. U nastavku je kratak, provjeren sažetak; za potpune pojedinosti pogledajte službenu dokumentaciju.
 
 - Početak rada: https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started
 - Arhitektura: https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture
-- CLI referenca: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
-- Potpuni Windows vodič u ovom repozitoriju: [foundrylocal.md](./foundrylocal.md)
+- Referenca CLI-ja: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
+- Cjeloviti vodič za Windows u ovom repozitoriju: [foundrylocal.md](./foundrylocal.md)
 
-Instalirajte ili nadogradite na Windowsu (cmd.exe):
+Instalacija ili nadogradnja u sustavu Windows (cmd.exe):
 ```cmd
 winget install Microsoft.FoundryLocal
 winget upgrade --id Microsoft.FoundryLocal
 foundry --version
 ```
 
-Istražite CLI kategorije:
+Pregled kategorija CLI-ja:
 ```cmd
 foundry model --help
-foundry service --help
+foundry server --help
 foundry cache --help
 ```
 
-Pokrenite model i otkrijte dinamičnu krajnju točku:
+Pokrenite model i pronađite dinamičku krajnju točku:
 ```cmd
-foundry model run gpt-oss-20b
-foundry service status
+foundry run qwen3-0.6b
+foundry server status
 ```
 
-Brza REST provjera za popis modela (zamijenite PORT iz statusa):
+U primjeru za Windows Foundry Local v2.5.0, `qwen3-0.6b` je CLI pseudonim. Dostupnost modela i varijanti može ovisiti o ciljnom uređaju; pojedinosti o katalogu potražite u [vodiču za Foundry Local](./foundrylocal.md) .
+
+Brza REST provjera za popis modela (zamijenite PORT vrijednošću iz statusa):
 ```cmd
 curl -s http://localhost:PORT/v1/models
 ```
 
 Savjeti:
-- SDK integracija: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
-- Donosite vlastiti model (kompajlirajte): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
+- Integracija SDK-a: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
+- Upotrijebite vlastiti model (kompiliranje): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
 
-## Resursi za razvoj Windows EdgeAI-a
+## Resursi za razvoj EdgeAI-ja u sustavu Windows
 
-Za programere koji ciljaju isključivo Windows platformu, kreirali smo sveobuhvatan vodič koji pokriva cijeli Windows EdgeAI ekosustav. Ovaj resurs pruža detaljne informacije o Windows AI Foundryju, uključujući API-je, alate i najbolje prakse za razvoj EdgeAI-a na Windowsu.
+Za razvojne inženjere koji ciljaju upravo platformu Windows izradili smo sveobuhvatan vodič koji obuhvaća cijeli ekosustav EdgeAI-ja za Windows. Taj resurs pruža detaljne informacije o sustavu Windows AI Foundry, uključujući API-je, alate i najbolje prakse za razvoj EdgeAI-ja u sustavu Windows.
 
-### Windows AI Foundry platforma
-Windows AI Foundry platforma pruža sveobuhvatan skup alata i API-ja posebno dizajniranih za razvoj Edge AI-a na Windows uređajima. To uključuje specijaliziranu podršku za hardver ubrzan NPU-om, integraciju Windows ML-a i tehnike optimizacije specifične za platformu.
+### Platforma Windows AI Foundry
+Platforma Windows AI Foundry pruža sveobuhvatan skup alata i API-ja posebno osmišljenih za razvoj rubne umjetne inteligencije na uređajima sa sustavom Windows. To uključuje specijaliziranu podršku za hardver s ubrzanjem NPU-om, integraciju sustava Windows ML i tehnike optimizacije specifične za platformu.
 
-**Sveobuhvatan vodič**: [Vodič za razvoj Windows EdgeAI-a](../windowdeveloper.md)
+**Sveobuhvatan vodič**: [Vodič za razvoj EdgeAI-ja u sustavu Windows](./windowdeveloper.md)
 
-Ovaj vodič pokriva:
-- Pregled i komponente Windows AI Foundry platforme
-- Phi Silica API za učinkovitu inferenciju na NPU hardveru
-- API-je za računalni vid za obradu slika i OCR
-- Integraciju i optimizaciju Windows ML runtime-a
-- Foundry Local CLI za lokalni razvoj i testiranje
-- Strategije optimizacije hardvera za Windows uređaje
-- Praktične primjere implementacije i najbolje prakse
+Ovaj vodič obuhvaća:
+- pregled platforme Windows AI Foundry i njezinih komponenti
+- API Phi Silica za učinkovito izvođenje na hardveru NPU-a
+- API-je računalnog vida za obradu slika i OCR
+- integraciju i optimizaciju izvršnog okruženja Windows ML
+- CLI Foundry Local za lokalni razvoj i testiranje
+- strategije optimizacije hardvera za uređaje sa sustavom Windows
+- praktične primjere implementacije i najbolje prakse
 
-### [AI Toolkit za razvoj Edge AI-a](./aitoolkit.md)
-Za programere koji koriste Visual Studio Code, AI Toolkit ekstenzija pruža sveobuhvatno razvojno okruženje posebno dizajnirano za izradu, testiranje i implementaciju Edge AI aplikacija. Ovaj alat pojednostavljuje cijeli tijek rada razvoja Edge AI-a unutar VS Code-a.
+### [AI Toolkit za razvoj rubne umjetne inteligencije](./aitoolkit.md)
+Za razvojne inženjere koji koriste Visual Studio Code, proširenje AI Toolkit pruža sveobuhvatno razvojno okruženje posebno namijenjeno izradi, testiranju i implementaciji aplikacija rubne umjetne inteligencije. Ovaj skup alata pojednostavnjuje cijeli tijek rada razvoja rubne umjetne inteligencije u okruženju VS Code.
 
-**Vodič za razvoj**: [AI Toolkit za razvoj Edge AI-a](./aitoolkit.md)
+**Vodič za razvoj**: [AI Toolkit za razvoj rubne umjetne inteligencije](./aitoolkit.md)
 
-Vodič za AI Toolkit pokriva:
-- Otkrivanje i odabir modela za implementaciju na rubu
-- Lokalni tijekovi testiranja i optimizacije
-- ONNX i Ollama integraciju za rubne modele
-- Tehnike konverzije i kvantizacije modela
-- Razvoj agenata za rubne scenarije
-- Procjenu performansi i praćenje
-- Pripremu za implementaciju i najbolje prakse
+Vodič za AI Toolkit obuhvaća:
+- otkrivanje i odabir modela za implementaciju na rubu mreže
+- tijekove rada za lokalno testiranje i optimizaciju
+- integraciju ONNX-a i Ollame za rubne modele
+- tehnike pretvorbe i kvantizacije modela
+- razvoj agenata za rubne scenarije
+- procjenu performansi i nadzor
+- pripremu implementacije i najbolje prakse
 
 ## Zaključak
 
-Ovih pet EdgeAI implementacija demonstriraju zrelost i raznolikost rubnih AI rješenja dostupnih danas. Od uređaja ubrzanih hardverom poput Jetson Orin Nano do softverskih okvira poput ONNX Runtime GenAI i Windows ML-a, programeri imaju neviđene opcije za implementaciju inteligentnih aplikacija na rubu.
+Ovih pet implementacija EdgeAI-ja pokazuje zrelost i raznolikost danas dostupnih rješenja rubne umjetne inteligencije. Od rubnih uređaja s hardverskim ubrzanjem, kao što je Jetson Orin Nano, do softverskih okvira poput ONNX Runtime GenAI i Windows ML-a, razvojni inženjeri imaju dosad neviđene mogućnosti za implementaciju inteligentnih aplikacija na rubu mreže. 
 
-Zajednička nit svih ovih platformi je demokratizacija AI mogućnosti, čineći sofisticirano strojno učenje dostupnim programerima različitih razina vještina i slučajeva upotrebe. Bilo da izrađujete mobilne aplikacije, desktop softver ili ugrađene sustave, ova EdgeAI rješenja pružaju temelj za sljedeću generaciju inteligentnih aplikacija koje rade učinkovito i privatno na rubu.
+Zajednička nit svih ovih platformi jest demokratizacija mogućnosti umjetne inteligencije, kojom se napredno strojno učenje čini dostupnim razvojnim inženjerima različitih razina vještina i za različite slučajeve uporabe. Bilo da izrađujete mobilne aplikacije, stolni softver ili ugrađene sustave, ova rješenja EdgeAI-ja pružaju temelj za sljedeću generaciju inteligentnih aplikacija koje učinkovito i privatno rade na rubu mreže.
 
-Svaka platforma nudi jedinstvene prednosti: Jetson Orin Nano za računalstvo ubrzano hardverom, ONNX Runtime GenAI za razvoj mobilnih aplikacija na više platformi, Azure EdgeAI za integraciju oblaka i ruba na razini poduzeća, Windows ML za nativne Windows aplikacije i Foundry Local za implementacije RAG-a usmjerene na privatnost. Zajedno, one predstavljaju sveobuhvatan ekosustav za razvoj EdgeAI-a.
+Svaka platforma nudi jedinstvene prednosti: Jetson Orin Nano za rubno računarstvo s hardverskim ubrzanjem, ONNX Runtime GenAI za razvoj mobilnih aplikacija za više platformi, Azure EdgeAI za poslovnu integraciju oblaka i rubnih uređaja, Windows ML za izvorne aplikacije za Windows i Foundry Local za implementacije RAG-a usmjerene na privatnost. Zajedno čine sveobuhvatan ekosustav za razvoj EdgeAI-ja.
 
-[Sljedeći AI Toolkit](aitoolkit.md)
+[Sljedeće: AI Toolkit](aitoolkit.md)
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

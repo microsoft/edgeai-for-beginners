@@ -1,31 +1,31 @@
-# Seja 5: Hitro ustvarjanje agentov, ki jih poganja AI, z Foundry Local
+# 5. seja: Hitro ustvarjanje agentov z umetno inteligenco s Foundry Local
 
 ## Povzetek
 
-Oblikujte in usklajujte večvlogovne AI agente z uporabo Foundry Local, ki omogoča nizko zakasnitev in ohranjanje zasebnosti. Določili boste vloge agentov, strategije pomnjenja, vzorce klicanja orodij in grafe izvajanja. Seja uvaja vzorce ogrodja, ki jih lahko razširite z Chainlit ali LangGraph. Začetni projekt razširi obstoječi vzorec arhitekture agenta z dodajanjem trajnega pomnjenja in kljukic za ocenjevanje.
+Načrtujte in orkestrirajte večvlogovne agente UI z uporabo okolja Foundry Local z nizko zakasnitvijo, ki varuje zasebnost. Določili boste vloge agentov, strategije pomnilnika, vzorce klicanja orodij in grafe izvajanja. Seja predstavi vzorce za vzpostavitev ogrodja, ki jih lahko razširite s Chainlitom ali LangGraphom. Začetni projekt razširi obstoječi vzorec arhitekture agentov z dodajanjem trajnega pomnilnika in kljuk za vrednotenje.
 
-## Cilji učenja
+## Učni cilji
 
-- **Določite vloge**: Sistemski pozivi in meje zmogljivosti
-- **Implementirajte pomnjenje**: Kratkoročno (pogovor), dolgoročno (vektor / datoteka), začasne beležke
-- **Zgradite delovne tokove**: Zaporedni, razvejani in vzporedni koraki agenta
-- **Integrirajte orodja**: Vzorec lahkega klicanja funkcijskega orodja
-- **Ocenite**: Osnovno sledenje + ocenjevanje rezultatov na podlagi rubrike
+- **Določanje vlog**: Sistemski pozivi in meje zmogljivosti
+- **Izvedba pomnilnika**: Kratkoročni (pogovorni), dolgoročni (vektorski / datotečni), začasni beležniški
+- **Vzpostavitev ogrodja potekov dela**: Zaporedni, razvejani in vzporedni koraki agentov
+- **Integracija orodij**: Vzorec lahkega klicanja funkcijskih orodij
+- **Vrednotenje**: Osnovno sledenje in ocenjevanje rezultatov na podlagi kriterijev
 
 ## Predpogoji
 
-- Zaključene seje 1–4
-- Python z `foundry-local-sdk`, `openai`, opcijsko `chainlit`
-- Lokalni modeli v teku (vsaj `phi-4-mini`)
+- Opravljene seje 1–4
+- Python z `foundry-local-sdk`, `openai`, po želji `chainlit`
+- Delujoči lokalni modeli (vsaj `qwen3-0.6b`)
 
-### Snippet za okolje na več platformah
+### Izsek okolja za več platform
 
 Windows:
 ```powershell
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 macOS:
@@ -33,18 +33,17 @@ macOS:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-Če izvajate agente iz macOS proti oddaljeni storitvi na Windows gostitelju:
+Če agente iz macOS-a izvajate prek storitve gostitelja Windows v oddaljenem okolju:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-
 
 ## Potek predstavitve (30 min)
 
-### 1. Določite vloge agentov in pomnjenje (7 min)
+### 1. Določitev vlog agentov in pomnilnika (7 min)
 
 Ustvarite `samples/05-agents/agents_core.py`:
 
@@ -56,7 +55,7 @@ from dataclasses import dataclass, field
 from typing import List, Dict, Any, Callable
 import time, json
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 @dataclass
 class AgentMessage:
@@ -80,7 +79,7 @@ class Agent:
         msgs += [ {"role": m.role, "content": m.content} for m in recent ]
         return msgs
 
-    def act(self, user_input: str, model: str = "phi-4-mini", temperature: float=0.4):
+    def act(self, user_input: str, model: str = "qwen3-0.6b", temperature: float=0.4):
         self.remember("user", user_input)
         resp = client.chat.completions.create(
             model=model,
@@ -112,15 +111,13 @@ if __name__ == "__main__":
     demo()
 ```
 
-
-### 2. Vzorec ogrodja CLI (3 min)
+### 2. Vzorec vzpostavitve ogrodja CLI (3 min)
 
 ```powershell
 python samples/05-agents/agents_core.py
 ```
 
-
-### 3. Dodajte klicanje orodij (7 min)
+### 3. Dodajanje klicanja orodij (7 min)
 
 Razširite z `samples/05-agents/tools.py`:
 
@@ -141,9 +138,9 @@ TOOLS = {
 }
 ```
 
-Spremenite `agents_core.py`, da omogočite preprosto sintakso orodja: uporabnik napiše `#tool:get_time`, agent pa razširi izhod orodja v kontekst pred generiranjem.
+Spremenite `agents_core.py` tako, da omogočite preprosto sintakso orodij: uporabnik napiše `#tool:get_time` agent pa razširi izhod orodja v kontekst pred ustvarjanjem.
 
-### 4. Usklajen delovni tok (6 min)
+### 4. Orkestriran potek dela (6 min)
 
 Ustvarite `samples/05-agents/orchestrator.py`:
 
@@ -152,7 +149,7 @@ from agents_core import researcher, writer, Agent
 from tools import TOOLS
 from openai import OpenAI
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def inject_tools(agent: Agent, user_input: str) -> str:
     if user_input.startswith('#tool:'):
@@ -175,34 +172,33 @@ if __name__ == '__main__':
         print(f"== {k.upper()} ==\n{v}\n")
 ```
 
-
-### 5. Začetni projekt: Razširite `05-agent-architecture` (7 min)
+### 5. Začetni projekt: razširitev `05-agent-architecture` (7 min)
 
 Dodajte:
-1. Plast trajnega pomnjenja (npr. dodajanje pogovorov v JSON linije)
-2. Preprosto ocenjevalno rubriko: dejanskost / jasnost / slog
-3. Opcijski Chainlit vmesnik (dva zavihka: pogovor in sledi)
-4. Opcijski LangGraph slog strojnega stanja (če dodate odvisnost) za razvejene odločitve
+1. Plast trajnega pomnilnika (npr. dodajanje pogovorov v JSON Lines)
+2. Preprosta ocenjevalna lestvica: točnost / jasnost / nadomestna mesta za slog
+3. Izbirni uporabniški vmesnik Chainlit (dva zavihka: pogovor in sledi)
+4. Izbirni avtomat stanj v slogu LangGraph (če dodate odvisnost) za odločitve o razvejanju
 
-## Kontrolni seznam za validacijo
+## Kontrolni seznam za preverjanje
 
 ```powershell
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 python samples/05-agents/orchestrator.py
 ```
 
-Pričakujte strukturiran izhod cevovoda z opombo o vbrizganju orodja.
+Pričakujte strukturiran izhod cevovoda z opombo o vstavljanju orodja.
 
-## Pregled strategij pomnjenja
+## Pregled strategij pomnilnika
 
 | Plast | Namen | Primer |
-|-------|-------|--------|
-| Kratkoročno | Kontinuiteta dialoga | Zadnjih N sporočil |
-| Epizodično | Spomin na sejo | JSON na sejo |
-| Semantično | Dolgoročni priklic | Vektorska shramba povzetkov |
-| Beležka | Koraki razmišljanja | Vgrajena veriga misli (zasebno) |
+|-------|---------|---------|
+| Kratkoročni | Neprekinjenost dialoga | Zadnjih N sporočil |
+| Epizodni | Priklic seje | JSON za vsako sejo |
+| Semantični | Dolgoročno pridobivanje | Vektorska zbirka povzetkov |
+| Beležka | Koraki sklepanja | Vmesna veriga misli (zasebno) |
 
-## Kljukice za ocenjevanje (konceptualno)
+## Kljuke za vrednotenje (Konceptualno)
 
 ```python
 evaluation = {
@@ -214,46 +210,44 @@ evaluation = {
 }
 ```
 
-
 ## Odpravljanje težav
 
 | Težava | Vzrok | Rešitev |
-|--------|-------|---------|
-| Ponavljajoči se odgovori | Preveliko/premajhno okno konteksta | Prilagodite parameter okna pomnjenja |
-| Orodje ni bilo uporabljeno | Napačna sintaksa | Uporabite format `#tool:tool_name` |
-| Počasna usklajenost | Več hladnih modelov | Predhodno zaženite pozive za ogrevanje |
+|-------|------|------------|
+| Ponavljajoči se odgovori | Preveliko kontekstno okno/majhno | Prilagodite parameter okna pomnilnika |
+| Orodje ni bilo poklicano | Napačna sintaksa | Uporabite `#tool:tool_name` obliko |
+| Počasna orkestracija | Več modelov s hladnim zagonom | Predhodno pošljite ogrevalne pozive |
 
-## Reference
+## Viri
 
 - Foundry Local SDK: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- LangGraph (opcijski koncept): https://github.com/langchain-ai/langgraph
+- LangGraph (neobvezen koncept): https://github.com/langchain-ai/langgraph
 - Chainlit: https://docs.chainlit.io
 
 ---
 
 **Trajanje seje**: 30 min  
-**Težavnost**: Napredno
+**Zahtevnost**: Napredno
 
-## Vzorec scenarija in preslikava delavnice
+## Vzorčni scenarij in razporeditev delavnice
 
-| Skripta delavnice | Scenarij | Cilj | Primer poziva |
-|-------------------|----------|------|---------------|
-| `samples/session05/agents_orchestrator.py` / `notebooks/session05_agents_orchestrator.ipynb` | Bot za raziskovanje znanja, ki ustvarja povzetke za vodstvo | Cevovod z dvema agentoma (raziskovanje → uredniško poliranje) z opcijskimi ločenimi modeli | Pojasnite, zakaj je sklepanje na robu pomembno za skladnost. |
-| (Razširjen) koncept `tools.py` | Dodajte orodja za čas in oceno žetonov | Prikaz vzorca lahkega klicanja orodij | #tool:get_time |
+| Scenarij delavnice | Scenarij | Cilj | Primer poziva |
+|-----------------|----------|-----------|----------------|
+| `samples/session05/agents_orchestrator.py` / `notebooks/session05_agents_orchestrator.ipynb` | Bot za raziskovanje znanja, ki pripravlja povzetke za vodstvo | Cevovod z dvema agentoma (raziskava → uredniška izpilitev) z možnostjo uporabe ločenih modelov | Pojasnite, zakaj je sklepanje na robu pomembno za skladnost. |
+| (Razširjeni) `tools.py` koncept | Dodajte orodja za ocenjevanje časa in števila žetonov | Prikažite vzorec lahkega klicanja orodij | #orodje:get_time |
 
-### Pripoved scenarija
-Ekipa za dokumentacijo skladnosti potrebuje hitre interne povzetke, pridobljene iz lokalnega znanja, brez pošiljanja osnutkov v oblačne storitve. Raziskovalni agent zbere jedrnate dejanske točke; uredniški agent jih preoblikuje za jasnost, primerno za vodstvo. Ločeni vzdevki modelov se lahko dodelijo za optimizacijo zakasnitve (hiter SLM) proti stilističnemu poliranju (večji model le, kadar je potrebno).
+### Opis scenarija
+Ekipa za dokumentacijo o skladnosti potrebuje hitre interne povzetke, pripravljene na podlagi lokalnega znanja, ne da bi osnutke pošiljala v storitve v oblaku. Raziskovalni agent zbere kratke, stvarne alineje; uredniški agent jih preoblikuje v jasen povzetek za vodstvo. Ločene vzdevke modelov je mogoče dodeliti za optimizacijo zakasnitve (hiter SLM) v primerjavi s slogovno izboljšavo (večji model samo po potrebi).
 
 ### Primer okolja z več modeli
 ```powershell
 cd Workshop/samples
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_MODEL_EDITOR=gpt-oss-20b
 python -m session05.agents_orchestrator
 ```
 
-
-### Struktura sledi (opcijsko)
+### Struktura sledi (Neobvezno)
 ```json
 {
     "step": 1,
@@ -261,26 +255,26 @@ python -m session05.agents_orchestrator
     "latency_ms": 412.3,
     "tokens_in": 22,
     "tokens_out": 168,
-    "model": "phi-4-mini"
+    "model": "qwen3-0.6b"
 }
 ```
 
-Vsak korak shranite v datoteko JSONL za kasnejše ocenjevanje z rubriko.
+Vsak korak shranite v datoteko JSONL za poznejše ocenjevanje po lestvici.
 
-### Opcijske izboljšave
+### Izbirne izboljšave
 
-| Tema | Izboljšava | Prednost | Osnutek implementacije |
-|------|------------|----------|-------------------------|
-| Vloge z več modeli | Ločeni modeli za vsakega agenta (`AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR`) | Specializacija in hitrost | Izberite vzdevke okolja, pokličite `chat_once` z vzdevkom za vsako vlogo |
-| Strukturirane sledi | JSON sled vsakega dejanja (orodje, vnos, zakasnitev, žetoni) | Odpravljanje napak in ocenjevanje | Dodajte slovar na seznam; na koncu zapišite `.jsonl` |
-| Trajno pomnjenje | Ponovno naložljiv kontekst dialoga | Kontinuiteta seje | Shranite `Agent.memory` v `sessions/<ts>.json` |
-| Register orodij | Dinamično odkrivanje orodij | Razširljivost | Vzdržujte slovar `TOOLS` in preverite imena/opise |
-| Ponovni poskus in odložitev | Zanesljive dolge verige | Zmanjšanje začasnih napak | Ovijte `act` z try/except + eksponentno odložitev |
-| Ocenjevanje z rubriko | Samodejne kvalitativne oznake | Sledenje izboljšavam | Sekundarni poziv modelu: "Oceni jasnost 1-5" |
-| Vektorsko pomnjenje | Semantični priklic | Bogat dolgoročni kontekst | Vdelajte povzetke, prikličite top-k v sistemsko sporočilo |
-| Pretakanje odgovorov | Hitrejši zaznani odziv | Izboljšanje uporabniške izkušnje | Uporabite pretakanje, ko je na voljo, in sproti posredujte delne žetone |
-| Deterministični testi | Nadzor regresije | Stabilen CI | Zaženite z `temperature=0`, fiksnimi semeni pozivov |
-| Vzporedno razvejanje | Hitrejše raziskovanje | Prepustnost | Uporabite `concurrent.futures` za neodvisne korake agenta |
+| Tema | Izboljšava | Prednost | Oris izvedbe |
+|-------|------------|---------|-----------------------|
+| Vloge z več modeli | Različni modeli za posamezne agente (`AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR`) | Specializacija in hitrost | Izberite vzdevke v spremenljivkah okolja, pokličite `chat_once` z vzdevkom za posamezno vlogo |
+| Strukturirane sledi | Sled JSON za vsako dejanje(orodje, vhod, zakasnitev, žetoni) | Odpravljanje napak in vrednotenje | Dodajte slovar v seznam; zapišite `.jsonl` na koncu |
+| Trajni pomnilnik | Kontekst dialoga, ki ga je mogoče znova naložiti | Neprekinjenost seje | Izpišite `Agent.memory` v `sessions/<ts>.json` |
+| Register orodij | Dinamično odkrivanje orodij | Razširljivost | Vzdržujte `TOOLS` slovar in preglejte imena/opis |
+| Ponovni poskusi in čakanje | Zanesljive dolge verige | Zmanjšanje začasnih napak | Ovijte `act` s try/except ter eksponentnim podaljševanjem čakanja |
+| Ocenjevanje po lestvici | Samodejne kvalitativne oznake | Spremljanje izboljšav | Sekundarni poziv modelu: »Ocenite jasnost od 1 do 5« |
+| Vektorski pomnilnik | Semantični priklic | Bogatejši dolgoročni kontekst | Vdelajte povzetke, pridobite najboljših k v sistemsko sporočilo |
+| Pretočni odgovori | Hitrejši zaznani odziv | Izboljšana uporabniška izkušnja | Ko bo na voljo, uporabite pretakanje in pošiljajte delne žetone sproti |
+| Deterministični testi | Nadzor regresij | Stabilen CI | Zaženite z `temperature=0`, fiksnimi semeni pozivov |
+| Vzporedno razvejanje | Hitrejše raziskovanje | Prepustnost | Uporabite `concurrent.futures` za neodvisne korake agentov |
 
 #### Primer zapisa sledi
 
@@ -294,17 +288,18 @@ trace.append({
 })
 ```
 
-
-#### Preprost ocenjevalni poziv
+#### Preprost poziv za vrednotenje
 
 ```python
 score_prompt = f"Rate clarity (1-5) ONLY as a number for this answer:\n{answer}"
 rating, _ = chat_once(PRIMARY_ALIAS, messages=[{"role":"user","content":score_prompt}], max_tokens=4, temperature=0)
 ```
 
-Shranjujte pare (`answer`, `rating`) za izdelavo zgodovinskega grafa kakovosti.
+Shranite (`answer`, `rating`) pare za izdelavo zgodovinskega grafa kakovosti.
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje AI [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitne nesporazume ali napačne razlage, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

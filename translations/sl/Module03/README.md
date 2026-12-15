@@ -1,74 +1,76 @@
-# Poglavje 03: Uvajanje malih jezikovnih modelov (SLM)
+# Poglavje 03: Uvajanje majhnih jezikovnih modelov (SLM)
 
-To poglobljeno poglavje raziskuje celoten življenjski cikel uvajanja malih jezikovnih modelov (SLM), vključno s teoretičnimi osnovami, praktičnimi strategijami implementacije in rešitvami za produkcijsko uporabo v obliki kontejnerjev. Poglavje je strukturirano v tri progresivne dele, ki bralce vodijo od osnovnih konceptov do naprednih scenarijev uvajanja.
+To obsežno poglavje obravnava celoten življenjski cikel majhnih jezikovnih modelov (SLM) — od uvajanja, teoretičnih temeljev in praktičnih strategij izvedbe do produkcijskih rešitev v vsebnikih. Poglavje je razdeljeno na tri zaporedne sklope, ki bralce vodijo od osnovnih konceptov do naprednih scenarijev uvajanja.
 
-## Struktura poglavja in učna pot
+## Zgradba poglavja in učna pot
 
-### **[Del 1: Napredno učenje SLM - Osnove in optimizacija](./01.SLMAdvancedLearning.md)**
-Uvodni del postavlja teoretične temelje za razumevanje malih jezikovnih modelov in njihove strateške pomembnosti pri uvajanju umetne inteligence na robu. Ta del obravnava:
+### **[1. sklop: Napredno učenje o SLM – temelji in optimizacija](./01.SLMAdvancedLearning.md)**
+Uvodni sklop postavlja teoretične temelje za razumevanje majhnih jezikovnih modelov in njihove strateške vloge pri uvajanju umetne inteligence na robnih napravah. Obravnava:
 
-- **Okvir za klasifikacijo parametrov**: Podroben pregled kategorij SLM, od mikro SLM-jev (100M-1,4B parametrov) do srednjih SLM-jev (14B-30B parametrov), s posebnim poudarkom na modelih, kot so Phi-4-mini-3.8B, serija Qwen3 in Google Gemma3, vključno z analizo strojne opreme in pomnilniških zahtev za posamezne nivoje modelov
-- **Napredne tehnike optimizacije**: Celovita obravnava metod kvantizacije z uporabo Llama.cpp, Microsoft Olive in Apple MLX okvirov, vključno z najsodobnejšo BitNET 1-bitno kvantizacijo s praktičnimi primeri kode, ki prikazujejo kvantizacijske procese in rezultate primerjalnih testov
-- **Strategije pridobivanja modelov**: Poglobljena analiza ekosistema Hugging Face in kataloga modelov Azure AI Foundry za uvajanje SLM-jev na ravni podjetij, s primeri kode za programatsko prenašanje, validacijo in pretvorbo formatov modelov
-- **API-ji za razvijalce**: Primeri kode v Pythonu, C++ in C#, ki prikazujejo nalaganje modelov, izvajanje sklepanja in integracijo s priljubljenimi okviri, kot so PyTorch, TensorFlow in ONNX Runtime
+- **Okvir za razvrščanje parametrov**: Podroben pregled kategorij SLM, od mikro SLM (s 100M–1.4B parametri) do srednje velikih SLM (s 14B–30B parametri), s posebnim poudarkom na modelih, kot so Phi-4-mini-3.8B, serija Qwen3 in Google Gemma3, vključno z analizo zahtev glede strojne opreme in pomnilniškega odtisa za vsako raven modelov
+- **Napredne tehnike optimizacije**: Celovit pregled metod kvantizacije z ogrodji Llama.cpp, Microsoft Olive in Apple MLX, vključno z najsodobnejšo 1-bitno kvantizacijo BitNET ter praktičnimi primeri kode, ki prikazujejo postopke kvantizacije in rezultate primerjalnih preizkusov
+- **Strategije pridobivanja modelov**: Poglobljena analiza ekosistema Hugging Face in kataloga modelov Azure AI Foundry za uvajanje SLM v podjetjih, s primeri kode za programsko prenašanje modelov, preverjanje njihove veljavnosti in pretvorbo formatov
+- **API-ji za razvijalce**: Primeri kode v Pythonu, C++ in C# prikazujejo, kako naložiti modele, izvajati sklepanje in jih povezati s priljubljenimi ogrodji, kot so PyTorch, TensorFlow in ONNX Runtime
 
-Ta osnovni del poudarja ravnovesje med operativno učinkovitostjo, prilagodljivostjo uvajanja in stroškovno učinkovitostjo, zaradi česar so SLM-ji idealni za scenarije računalništva na robu, s praktičnimi primeri kode, ki jih razvijalci lahko neposredno uporabijo v svojih projektih.
+Ta temeljni sklop poudarja ravnovesje med operativno učinkovitostjo, prilagodljivostjo uvajanja in stroškovno učinkovitostjo, zaradi katerega so SLM primerni za robno računalništvo. Vključuje tudi praktične primere kode, ki jih lahko razvijalci neposredno uporabijo v svojih projektih.
 
-### **[Del 2: Uvajanje v lokalnem okolju - Rešitve, ki dajejo prednost zasebnosti](./02.DeployingSLMinLocalEnv.md)**
-Drugi del prehaja od teorije k praktični implementaciji, osredotočajoč se na strategije lokalnega uvajanja, ki dajejo prednost suverenosti podatkov in operativni neodvisnosti. Ključna področja vključujejo:
+### **[2. sklop: Uvajanje v lokalnem okolju – rešitve s poudarkom na zasebnosti](./02.DeployingSLMinLocalEnv.md)**
+Drugi sklop prehaja od teorije k praktični izvedbi in se osredotoča na strategije lokalnega uvajanja, ki dajejo prednost suverenosti podatkov in operativni neodvisnosti. Ključna področja vključujejo:
 
-- **Ollama univerzalna platforma**: Celovita obravnava uvajanja na več platformah s poudarkom na delovnih procesih, prijaznih do razvijalcev, upravljanju življenjskega cikla modelov in prilagoditvi prek Modelfiles, vključno s popolnimi primeri integracije REST API-jev in skriptami za avtomatizacijo CLI
-- **Microsoft Foundry Local**: Rešitve za uvajanje na ravni podjetij z optimizacijo na osnovi ONNX, integracijo Windows ML in celovitimi varnostnimi funkcijami, s primeri kode v C# in Pythonu za integracijo v domače aplikacije
-- **Primerjalna analiza**: Podroben primerjalni pregled tehnične arhitekture, značilnosti zmogljivosti in smernic za optimizacijo uporabe, s kodo za primerjalne teste za ocenjevanje hitrosti sklepanja in porabe pomnilnika na različni strojni opremi
-- **Integracija API-jev**: Primeri aplikacij, ki prikazujejo, kako zgraditi spletne storitve, klepetalne aplikacije in podatkovne procesne tokove z uporabo lokalnih SLM-jev, s primeri kode v Node.js, Python Flask/FastAPI in ASP.NET Core
-- **Okviri za testiranje**: Pristopi avtomatiziranega testiranja za zagotavljanje kakovosti modelov, vključno s primeri enotnih in integracijskih testov za implementacije SLM-jev
+- **Univerzalna platforma Ollama**: Celovit pregled uvajanja na različnih platformah s poudarkom na razvijalcem prijaznih potekih dela, upravljanju življenjskega cikla modelov in prilagajanju z datotekami Modelfiles, vključno s popolnimi primeri integracije REST API in skriptami za avtomatizacijo CLI
+- **Microsoft Foundry Local**: Rešitve za uvajanje v podjetjih z optimizacijo na osnovi ONNX, integracijo Windows ML in celovitimi varnostnimi funkcijami, s primeri kode v C# in Pythonu za integracijo v izvorne aplikacije
+- **Primerjalna analiza**: Podrobna primerjava ogrodij, ki zajema tehnično arhitekturo, značilnosti zmogljivosti in smernice za optimizacijo glede na primere uporabe, ter kodo za primerjalno vrednotenje hitrosti sklepanja in porabe pomnilnika na različni strojni opremi
+- **Integracija API-jev**: Primeri aplikacij, ki prikazujejo, kako z lokalno uvedenimi SLM zgraditi spletne storitve, klepetalne aplikacije in cevovode za obdelavo podatkov, s primeri kode v Node.js, Python Flask/FastAPI in ASP.NET Core
+- **Ogrodja za testiranje**: Pristopi k avtomatiziranemu testiranju za zagotavljanje kakovosti modelov, vključno s primeri enotnih in integracijskih testov za izvedbe SLM
 
-Ta del ponuja praktične smernice za organizacije, ki želijo implementirati rešitve umetne inteligence, ki ohranjajo zasebnost, hkrati pa ohranjajo popoln nadzor nad svojim okoljem uvajanja, s pripravljenimi primeri kode, ki jih razvijalci lahko prilagodijo svojim specifičnim zahtevam.
+Ta sklop ponuja praktične smernice organizacijam, ki želijo uvesti rešitve umetne inteligence, ki varujejo zasebnost, hkrati pa ohraniti popoln nadzor nad okoljem za uvajanje. Vključuje tudi pripravljene primere kode, ki jih lahko razvijalci prilagodijo svojim potrebam.
 
-### **[Del 3: Uvajanje v oblaku s kontejnerji - Rešitve za produkcijsko uporabo](./03.DeployingSLMinCloud.md)**
-Zadnji del se osredotoča na napredne strategije uvajanja s kontejnerji, pri čemer je Microsoftov Phi-4-mini-instruct glavni študijski primer. Ta del obravnava:
+### **[3. sklop: Uvajanje v vsebnikih v oblaku – rešitve za produkcijo velikega obsega](./03.DeployingSLMinCloud.md)**
+Zadnji sklop sklene poglavje z naprednimi strategijami uvajanja v vsebnikih, pri čemer je glavni primer študije Microsoftov Phi-4-mini-instruct. Obravnava:
 
-- **vLLM uvajanje**: Optimizacija sklepanja z visokimi zmogljivostmi z OpenAI-kompatibilnimi API-ji, napredno GPU pospešitvijo in konfiguracijo za produkcijsko uporabo, vključno s popolnimi Dockerfile-i, Kubernetes manifesti in parametri za optimizacijo zmogljivosti
-- **Ollama orkestracija kontejnerjev**: Poenostavljeni delovni procesi uvajanja z Docker Compose, različicami optimizacije modelov in integracijo spletnega uporabniškega vmesnika, s primeri CI/CD procesov za avtomatizirano uvajanje in testiranje
-- **Implementacija ONNX Runtime**: Optimizirano uvajanje na robu z obsežno pretvorbo modelov, strategijami kvantizacije in združljivostjo med platformami, vključno s podrobnimi primeri kode za optimizacijo in uvajanje modelov
-- **Nadzor in opazovanje**: Implementacija nadzornih plošč Prometheus/Grafana s prilagojenimi metrikami za spremljanje zmogljivosti SLM-jev, vključno s konfiguracijami za opozarjanje in združevanje dnevnikov
-- **Uravnavanje obremenitve in skaliranje**: Praktični primeri strategij horizontalnega in vertikalnega skaliranja z avtomatskimi konfiguracijami skaliranja na podlagi uporabe CPU/GPU in vzorcev zahtev
-- **Krepitev varnosti**: Najboljše prakse za varnost kontejnerjev, vključno z zmanjšanjem privilegijev, omrežnimi politikami in upravljanjem skrivnosti za API ključe in dostopne poverilnice modelov
+- **Uvajanje z vLLM**: Optimizacija visokozmogljivega sklepanja z API-ji, združljivimi z OpenAI, naprednim pospeševanjem GPU in konfiguracijo za produkcijska okolja, vključno s celovitimi datotekami Dockerfiles, manifesti Kubernetes in parametri za prilagajanje zmogljivosti
+- **Orkestracija vsebnikov Ollama**: Poenostavljeni poteki dela za uvajanje z Docker Compose, različicami za optimizacijo modelov in integracijo spletnega uporabniškega vmesnika, s primeri cevovodov CI/CD za avtomatizirano uvajanje in testiranje
+- **Izvedba ONNX Runtime**: Uvajanje, optimizirano za robne naprave, s celovito pretvorbo modelov, strategijami kvantizacije in združljivostjo med platformami, vključno s podrobnimi primeri kode za optimizacijo in uvajanje modelov
+- **Spremljanje in opazljivost**: Izvedba Prometheus/nadzorne plošče Grafana s prilagojenimi metrikami za spremljanje zmogljivosti SLM, vključno z nastavitvami opozoril in združevanjem dnevnikov
+- **Izravnavanje obremenitve in prilagajanje obsega**: Praktični primeri strategij vodoravnega in navpičnega prilagajanja obsega s konfiguracijami samodejnega prilagajanja glede na CPE/obremenitev GPU in vzorce zahtevkov
+- **Krepitev varnosti**: Najboljše prakse za varnost vsebnikov, vključno z zmanjševanjem privilegijev, omrežnimi pravilniki in upravljanjem skrivnosti za ključe API ter poverilnice za dostop do modelov
 
-Vsak pristop k uvajanju je predstavljen s popolnimi primeri konfiguracij, postopki testiranja, kontrolnimi seznami za pripravljenost na produkcijo in predlogami infrastrukture kot kode, ki jih razvijalci lahko neposredno uporabijo v svojih delovnih procesih uvajanja.
+Vsak pristop k uvajanju je predstavljen s celovitimi primeri konfiguracije, postopki testiranja, kontrolnimi seznami za pripravljenost na produkcijo in predlogami infrastrukture kot kode, ki jih lahko razvijalci neposredno uporabijo v svojih potekih dela za uvajanje.
 
-## Ključni učni cilji
+## Ključni učni izidi
 
-Z zaključkom tega poglavja bodo bralci obvladali:
+Po zaključku tega poglavja bodo bralci obvladali:
 
-1. **Strateško izbiro modelov**: Razumevanje meja parametrov in izbira ustreznih SLM-jev glede na omejitve virov in zahteve zmogljivosti
-2. **Obvladovanje optimizacije**: Implementacija naprednih tehnik kvantizacije v različnih okvirih za doseganje optimalnega ravnovesja med zmogljivostjo in učinkovitostjo
-3. **Prilagodljivost uvajanja**: Izbira med lokalnimi rešitvami, osredotočenimi na zasebnost, in skalabilnimi uvajanji s kontejnerji glede na potrebe organizacije
-4. **Pripravljenost na produkcijo**: Konfiguracija sistemov za nadzor, varnost in skaliranje za uvajanje SLM-jev na ravni podjetij
+1. **Strateško izbiro modelov**: Razumevanje razponov števila parametrov in izbiro ustreznih SLM glede na omejitve virov in zahteve glede zmogljivosti
+2. **Obvladovanje optimizacije**: Izvajanje naprednih tehnik kvantizacije v različnih ogrodjih za doseganje optimalnega ravnovesja med zmogljivostjo in učinkovitostjo
+3. **Prilagodljivost uvajanja**: Izbiro med lokalnimi rešitvami, osredotočenimi na zasebnost, in razširljivimi uvedbami v vsebnikih glede na potrebe organizacije
+4. **Pripravljenost na produkcijo**: Konfiguriranje sistemov za spremljanje, varnost in prilagajanje obsega za uvajanje SLM v podjetjih
 
-## Praktična usmerjenost in aplikacije v resničnem svetu
+## Praktična usmerjenost in uporaba v resničnem svetu
 
-Poglavje ohranja močno praktično usmerjenost skozi celotno vsebino, vključno z:
+Poglavje ves čas ohranja izrazito praktično usmeritev in vključuje:
 
-- **Praktični primeri**: Popolne konfiguracijske datoteke, postopki testiranja API-jev in skripti za uvajanje
-- **Primerjalni testi zmogljivosti**: Podrobne primerjave hitrosti sklepanja, porabe pomnilnika in zahtev po virih
-- **Varnostni vidiki**: Prakse varnosti na ravni podjetij, okviri skladnosti in strategije zaščite podatkov
-- **Najboljše prakse**: Smernice, preizkušene v produkciji, za nadzor, skaliranje in vzdrževanje
+- **Praktični primeri**: Celovite konfiguracijske datoteke, postopke testiranja API-jev in skripte za uvajanje
+- **Primerjalno vrednotenje zmogljivosti**: Podrobne primerjave hitrosti sklepanja, porabe pomnilnika in zahtev glede virov
+- **Varnostni vidiki**: Varnostne prakse na ravni podjetij, ogrodja za zagotavljanje skladnosti in strategije za varstvo podatkov
+- **Najboljše prakse**: Smernice, preizkušene v produkciji, za spremljanje, prilagajanje obsega in vzdrževanje
 
-## Perspektiva prihodnosti
+## Pogled v prihodnost
 
-Poglavje se zaključi z vpogledi v nastajajoče trende, vključno z:
+Poglavje se zaključi s pogledom v prihodnost in vpogledom v nastajajoče trende, med drugim:
 
-- Napredne arhitekture modelov z izboljšanimi razmerji učinkovitosti
-- Globlja integracija strojne opreme s specializiranimi AI pospeševalniki
-- Evolucija ekosistema proti standardizaciji in interoperabilnosti
-- Vzorci sprejemanja na ravni podjetij, ki jih vodijo zahteve po zasebnosti in skladnosti
+- Napredne arhitekture modelov z boljšimi razmerji učinkovitosti
+- Tesnejša integracija strojne opreme s specializiranimi pospeševalniki umetne inteligence
+- Razvoj ekosistema v smeri standardizacije in interoperabilnosti
+- Vzorci uvajanja v podjetjih, ki jih spodbujajo zahteve glede zasebnosti in skladnosti
 
-Ta celovit pristop zagotavlja, da so bralci dobro opremljeni za navigacijo tako trenutnih izzivov uvajanja SLM-jev kot prihodnjih tehnoloških razvojnih smernic, sprejemanje informiranih odločitev, ki so skladne z njihovimi specifičnimi organizacijskimi zahtevami in omejitvami.
+Ta celovit pristop bralcem zagotavlja dobro podlago za obvladovanje trenutnih izzivov pri uvajanju SLM in prihodnjega tehnološkega razvoja ter za sprejemanje premišljenih odločitev, prilagojenih posebnim potrebam in omejitvam njihovih organizacij.
 
-Poglavje služi kot praktični vodnik za takojšnjo implementacijo in strateški vir za dolgoročno načrtovanje uvajanja umetne inteligence, pri čemer poudarja kritično ravnovesje med zmogljivostjo, učinkovitostjo in operativno odličnostjo, ki opredeljuje uspešno uvajanje SLM-jev.
+Poglavje je hkrati praktični vodnik za takojšnjo izvedbo in strateški vir za dolgoročno načrtovanje uvajanja umetne inteligence. Poudarja ključno ravnovesje med zmogljivostmi, učinkovitostjo in operativno odličnostjo, ki je značilno za uspešno uvajanje SLM.
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

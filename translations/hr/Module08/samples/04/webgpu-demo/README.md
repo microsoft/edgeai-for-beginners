@@ -1,25 +1,25 @@
-# WebGPU + ONNX Runtime Demo
+# WebGPU + ONNX Runtime: demonstracija
 
-Ovaj demo pokazuje kako pokrenuti AI modele direktno u pregledniku koristeći WebGPU za hardversku akceleraciju i ONNX Runtime Web.
+Ova demonstracija prikazuje kako pokretati modele umjetne inteligencije izravno u pregledniku koristeći WebGPU za hardversko ubrzanje i ONNX Runtime Web.
 
-## Što Ovo Demonstrira
+## Što ova demonstracija prikazuje
 
-- **AI u pregledniku**: Pokretanje modela u potpunosti u pregledniku
-- **WebGPU Akceleracija**: Hardverski ubrzana inferencija kad je dostupna
+- **Umjetna inteligencija u pregledniku**: Pokretanje modela u cijelosti u pregledniku
+- **Ubrzanje putem WebGPU-a**: Hardverski ubrzano zaključivanje kada je dostupno
 - **Privatnost na prvom mjestu**: Podaci ne napuštaju vaš uređaj
-- **Bez instalacije**: Radi u bilo kojem kompatibilnom pregledniku
-- **Prilagodljivo fallback rješenje**: Prebacuje se na CPU ako WebGPU nije dostupan
+- **Bez instalacije**: Radi u svakom kompatibilnom pregledniku
+- **Automatski rezervni način rada**: Prebacuje se na CPU ako WebGPU nije dostupan
 
-## Zahtjevi
+## Preduvjeti
 
 **Kompatibilnost preglednika:**
-- Chrome/Edge 113+ s omogućenim WebGPU
-- Provjerite status WebGPU: `chrome://gpu`
+- Chrome/Edge 113+ s omogućenim WebGPU-om
+- Provjerite status WebGPU-a: `chrome://gpu`
 - Omogućite WebGPU: `chrome://flags/#enable-unsafe-webgpu`
 
-## Pokretanje Dema
+## Pokretanje demonstracije
 
-### Opcija 1: Lokalni Server (Preporučeno)
+### 1. mogućnost: lokalni poslužitelj (Preporučeno)
 
 ```cmd
 # Navigate to the demo directory
@@ -31,83 +31,87 @@ python -m http.server 5173
 # Open browser to http://localhost:5173
 ```
 
-### Opcija 2: VS Code Live Server
+### 2. mogućnost: VS Code Live Server
 
-1. Instalirajte ekstenziju "Live Server" u VS Code
-2. Desni klik na `index.html` → "Open with Live Server"
-3. Demo se automatski otvara u pregledniku
+1. Instalirajte proširenje „Live Server” u VS Codeu
+2. Kliknite desnom tipkom miša `index.html` → „Otvori pomoću Live Servera”
+3. Demonstracija će se automatski otvoriti u pregledniku
 
-## Što Ćete Vidjeti
+## Što ćete vidjeti
 
-1. **Detekcija WebGPU**: Provjerava kompatibilnost preglednika
-2. **Učitavanje Modela**: Preuzima i inicijalizira MNIST klasifikator
-3. **Izvršavanje Inferencije**: Pokreće predikciju na uzorku podataka
-4. **Metričke Performanse**: Prikazuje vrijeme učitavanja i brzinu inferencije
-5. **Prikaz Rezultata**: Povjerenje u predikciju i sirovi izlazi
+1. **Detekcija WebGPU-a**: Provjerava kompatibilnost preglednika
+2. **Učitavanje modela**: Preuzima i inicijalizira MNIST klasifikator
+3. **Izvršavanje zaključivanja**: Pokreće predviđanje na oglednim podacima
+4. **Mjerne vrijednosti performansi**: Prikazuje vrijeme učitavanja i brzinu zaključivanja
+5. **Prikaz rezultata**: Pouzdanost predviđanja i neobrađeni rezultati
 
-## Očekivane Performanse
+## Očekivane performanse
 
-| Izvršni Pružatelj | Učitavanje Modela | Inferencija | Napomene |
-|-------------------|------------------|------------|----------|
-| **WebGPU** | ~2-5s | ~10-50ms | Hardverski ubrzano |
-| **CPU (WASM)** | ~2-5s | ~50-200ms | Softverski fallback |
+| Pružatelj izvršavanja | Učitavanje modela | Zaključivanje | Napomene |
+|-------------------|------------|-----------|-------|
+| **WebGPU** | ~2–5 s | ~10–50 ms | Hardversko ubrzanje |
+| **CPU (WASM)** | ~2–5 s | ~50–200 ms | Softverski rezervni način rada |
 
-## Rješavanje Problema
+## Rješavanje problema
 
-**WebGPU Nije Dostupan:**
-- Ažurirajte na Chrome/Edge 113+
-- Omogućite WebGPU u `chrome://flags`
-- Provjerite jesu li GPU upravljački programi ažurirani
-- Demo će se automatski prebaciti na CPU
+**WebGPU nije dostupan:**
+- Ažurirajte Chrome/Edge 113+
+- Omogućite WebGPU u pregledniku `chrome://flags`
+- Provjerite jesu li upravljački programi grafičke kartice ažurni
+- Demonstracija će se automatski prebaciti na CPU
 
-**Greške pri Učitavanju:**
-- Provjerite da koristite HTTP (ne file://)
+**Pogreške pri učitavanju:**
+- Provjerite poslužujete li sadržaj putem HTTP-a (a ne putem file://)
 - Provjerite mrežnu vezu za preuzimanje modela
-- Provjerite da CORS ne blokira ONNX model
+- Provjerite blokira li CORS ONNX model
 
-**Problemi s Performansama:**
-- WebGPU pruža značajno ubrzanje u odnosu na CPU
+**Problemi s performansama:**
+- WebGPU znatno ubrzava rad u usporedbi s CPU-om
 - Prvo pokretanje može biti sporije zbog preuzimanja modela
-- Naknadna pokretanja koriste predmemoriju preglednika
+- Pri sljedećim pokretanjima koristi se predmemorija preglednika
 
-## Integracija s Foundry Local
+## Integracija s Foundry Localom
 
-Ovaj WebGPU demo nadopunjuje Foundry Local prikazujući:
+Ova demonstracija WebGPU-a nadopunjuje Foundry Local prikazujući:
 
-- **Inferenciju na klijentskoj strani** za maksimalnu privatnost
-- **Offline mogućnosti** kad internet nije dostupan  
-- **Implementaciju na rubu** za okruženja s ograničenim resursima
-- **Hibridne arhitekture** koje kombiniraju lokalnu i poslužiteljsku inferenciju
+- **Zaključivanje na klijentskoj strani** za maksimalnu privatnost
+- **Mogućnosti rada izvan mreže** kada internet nije dostupan  
+- **Implementaciju na rubu mreže** za okruženja s ograničenim resursima
+- **Hibridne arhitekture** koje kombiniraju lokalno zaključivanje i zaključivanje na poslužitelju
 
-Za produkcijske aplikacije, razmotrite:
-- Koristite Foundry Local za inferenciju na poslužitelju
-- Koristite WebGPU za predobradu/postobradu na klijentskoj strani
-- Implementirajte inteligentno usmjeravanje između lokalne i udaljene inferencije
+Za aplikacije u produkciji razmotrite sljedeće:
+- Koristite Foundry Local za zaključivanje na poslužiteljskoj strani
+- Koristite WebGPU za predobradu na klijentskoj strani/naknadnu obradu
+- Implementirajte inteligentno usmjeravanje između lokalnog/i udaljenog zaključivanja
 
-## Tehnički Detalji
+## Tehnički detalji
 
-**Korišteni Model:**
+**Korišteni model:**
 - MNIST klasifikator znamenki (ONNX format)
-- Ulaz: 28x28 slike u sivim tonovima
-- Izlaz: Distribucija vjerojatnosti za 10 klasa
-- Veličina: ~500KB (brzo preuzimanje)
+- Ulaz: slike u sivim tonovima veličine 28x28
+- Izlaz: raspodjela vjerojatnosti za 10 klasa
+- Veličina: ~500 KB (brzo preuzimanje)
 
 **ONNX Runtime Web:**
-- WebGPU izvršni pružatelj za GPU akceleraciju
-- WASM izvršni pružatelj za CPU fallback
+- Pružatelj izvršavanja WebGPU za ubrzanje GPU-om
+- Pružatelj izvršavanja WASM za rezervni način rada na CPU-u
 - Automatska optimizacija i optimizacija grafa
 
-**API-ji Preglednika:**
+**API-ji preglednika:**
 - WebGPU za pristup hardveru
 - Web Workers za obradu u pozadini (buduće poboljšanje)
 - WebAssembly za učinkovito računanje
 
-## Sljedeći Koraci
+## Sljedeći koraci
 
-- Isprobajte s prilagođenim ONNX modelima
-- Implementirajte stvarni upload slika i klasifikaciju
-- Dodajte streaming inferenciju za veće modele
-- Integrirajte unos s kamerom/mikrofonom
+- Isprobajte prilagođene ONNX modele
+- Implementirajte učitavanje i klasifikaciju stvarnih slika
+- Dodajte zaključivanje strujanjem za veće modele
+- Integrirajte s kamerom/i unosom s mikrofona
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

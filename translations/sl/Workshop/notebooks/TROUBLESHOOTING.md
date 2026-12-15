@@ -1,41 +1,41 @@
-# Delovni zvezki - Vodnik za odpravljanje težav
+# Delovni zvezki delavnice – vodnik za odpravljanje težav
 
 ## Kazalo
 
-- [Pogoste težave in rešitve](../../../../Workshop/notebooks)
-- [Težave specifične za sejo 04](../../../../Workshop/notebooks)
-- [Težave specifične za sejo 05](../../../../Workshop/notebooks)
-- [Težave specifične za sejo 06](../../../../Workshop/notebooks)
-- [Težave specifične za strojno opremo](../../../../Workshop/notebooks)
-- [Diagnostični ukazi](../../../../Workshop/notebooks)
-- [Pomoč](../../../../Workshop/notebooks)
+- [Pogoste težave in rešitve](#common-issues-and-solutions)
+- [Posebne težave v seji 04](#session-04-specific-issues)
+- [Posebne težave v seji 05](#session-05-specific-issues)
+- [Posebne težave v seji 06](#session-06-specific-issues)
+- [Težave, povezane s strojno opremo](#hardware-specific-issues)
+- [Diagnostični ukazi](#diagnostic-commands)
+- [Pridobivanje pomoči](#getting-help)
 
 ---
 
 ## Pogoste težave in rešitve
 
-### 🔴 CUDA Out of Memory
+### 🔴 Premalo pomnilnika CUDA
 
 **Sporočilo o napaki:**
 ```
 CUDA failure 2: out of memory
 ```
 
-**Vzrok:** GPU nima dovolj VRAM-a za nalaganje modela.
+**Osnovni vzrok:** Na grafičnem procesorju ni dovolj pomnilnika VRAM za nalaganje modela.
 
 **Rešitve:**
 
-#### Možnost 1: Uporabite CPU različice (priporočeno)
+#### Možnost 1: Uporabite različice za CPE (Priporočeno)
 ```python
 # In your notebook, update the CATALOG to use CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
-#### Možnost 2: Uporabite manjše modele na GPU
+#### Možnost 2: Uporabite manjše modele na grafičnem procesorju
 ```python
 # Use only the smallest model
 CATALOG = {
@@ -43,25 +43,25 @@ CATALOG = {
 }
 ```
 
-#### Možnost 3: Počistite pomnilnik GPU
+#### Možnost 3: Sprostite pomnilnik grafičnega procesorja
 ```bash
 # Close other GPU-intensive applications
 # Check GPU memory usage
 nvidia-smi
 
 # Restart Foundry Local service
-foundry service stop
-foundry service start
+foundry server stop
+foundry server start
 ```
 
-#### Možnost 4: Povečajte pomnilnik GPU (če je mogoče)
-- Zaprite zavihke brskalnika, video urejevalnike ali druge aplikacije, ki uporabljajo GPU
-- Zmanjšajte vizualne učinke v Windows
-- Uporabite namenski GPU, če imate integriran + namenski GPU
+#### Možnost 4: Povečajte pomnilnik grafičnega procesorja (če je mogoče)
+- Zaprite zavihke brskalnika, urejevalnike videoposnetkov ali druge aplikacije, ki uporabljajo grafični procesor
+- Zmanjšajte vizualne učinke sistema Windows
+- Če imate vgrajeni in ločeni grafični procesor, uporabite ločenega
 
 ---
 
-### 🔴 APIConnectionError: Connection Error
+### 🔴 APIConnectionError: Napaka povezave
 
 **Sporočilo o napaki:**
 ```
@@ -69,72 +69,72 @@ APIConnectionError: Connection error
 [Retry 1/2] Setup failed for 'phi-4-mini': APIConnectionError: Connection error.
 ```
 
-**Vzrok:** Storitev Foundry Local ne deluje ali ni dostopna.
+**Osnovni vzrok:** Storitev Foundry Local se ne izvaja ali ni dostopna.
 
 **Rešitve:**
 
-#### Korak 1: Preverite stanje storitve
+#### 1. korak: Preverite stanje storitve
 ```bash
-foundry service status
+foundry server status
 ```
 
-#### Korak 2: Zaženite storitev, če je ustavljena
+#### 2. korak: Zaženite zaustavljeno storitev
 ```bash
-foundry service start
+foundry server start
 ```
 
-#### Korak 3: Preverite končno točko
+#### 3. korak: Preverite končno točko
 ```bash
 # Check what port the service is using
-foundry service status
+foundry server status
 
 # Test with curl (adjust port if different)
-curl http://localhost:59959/health
-curl http://localhost:55769/health
+curl http://localhost:<port>/health
+curl http://localhost:<port>/health
 ```
 
-#### Korak 4: Naložite potrebne modele
+#### 4. korak: Naložite zahtevane modele
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-#### Korak 5: Znova zaženite jedro zvezka
-Po zagonu storitve in nalaganju modelov znova zaženite jedro zvezka in ponovno zaženite vse celice.
+#### 5. korak: Znova zaženite jedro zvezka
+Ko zaženete storitev in naložite modele, znova zaženite jedro zvezka in ponovno zaženite vse celice.
 
 ---
 
-### 🔴 Model ni najden v katalogu
+### 🔴 Modela ni v katalogu
 
 **Sporočilo o napaki:**
 ```
-ValueError: Model phi-3.5-mini-cpu not found in the catalog.
+ValueError: Model phi-3.5-mini not found in the catalog.
 [ERROR] Model 'phi-4-mini' not found in the catalog
 ```
 
-**Vzrok:** Model ni prenesen ali naložen v Foundry Local.
+**Osnovni vzrok:** Model ni prenesen ali naložen v Foundry Local.
 
 **Rešitve:**
 
 #### Možnost 1: Prenesite in naložite modele
 ```bash
 # List available models
-foundry model ls
+foundry model list
 
 # Download the model if not present
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
 # Load the model into memory
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
 #### Možnost 2: Uporabite način samodejne izbire
-Posodobite svoj CATALOG, da uporabite osnovna imena modelov (brez pripone `-cpu`):
+Posodobite CATALOG, da bo uporabljal osnovna imena modelov (brez `-cpu` pripone):
 
 ```python
 CATALOG = {
@@ -144,25 +144,25 @@ CATALOG = {
 }
 ```
 
-Foundry Local SDK bo samodejno izbral najboljšo različico (CPU, GPU ali NPU) za vašo strojno opremo.
+SDK Foundry Local bo samodejno izbral najprimernejšo različico (CPE, grafični procesor ali NPU) za vašo strojno opremo.
 
 ---
 
-### 🔴 HttpResponseError: 500 - Napaka pri nalaganju modela
+### 🔴 HttpResponseError: 500 – Nalaganje modela ni uspelo
 
 **Sporočilo o napaki:**
 ```
 HttpResponseError: 500 - Failed loading model
 ```
 
-**Vzrok:** Datoteka modela je poškodovana ali ni združljiva s strojno opremo.
+**Osnovni vzrok:** Datoteka modela je poškodovana ali nezdružljiva s strojno opremo.
 
 **Rešitve:**
 
-#### Ponovno prenesite model
+#### Znova prenesite model
 ```bash
 # Remove corrupted model
-foundry model remove phi-3.5-mini
+foundry cache remove phi-3.5-mini
 
 # Download fresh copy
 foundry model download phi-3.5-mini
@@ -171,7 +171,7 @@ foundry model download phi-3.5-mini
 #### Uporabite drugo različico
 ```bash
 # Try CPU variant instead
-foundry model download phi-3.5-mini-cpu
+foundry run phi-3.5-mini
 ```
 
 ---
@@ -180,69 +180,70 @@ foundry model download phi-3.5-mini-cpu
 
 **Sporočilo o napaki:**
 ```
-ModuleNotFoundError: No module named 'foundry_local'
+ModuleNotFoundError: No module named 'foundry_local_sdk'
 ```
 
-**Vzrok:** Paket foundry-local-sdk ni nameščen.
+**Osnovni vzrok:** Paket foundry-local-sdk ni nameščen.
 
 **Rešitve:**
 
 ```bash
 # Install SDK
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 
 # Verify installation
 pip show foundry-local-sdk
-python -c "from foundry_local import FoundryLocalManager; print('SDK OK')"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; print('SDK OK')"
 ```
 
 ---
 
-### � Počasna prva zahteva
+### Počasna prva zahteva
 
-**Simptom:** Prva zahteva za dokončanje traja več kot 30 sekund, nadaljnje zahteve so hitre.
+**Simptom:** Prvo dokončanje traja več kot 30 sekund, nadaljnje zahteve pa so hitre.
 
-**Vzrok:** To je normalno vedenje - storitev ob prvi zahtevi nalaga model v pomnilnik.
+**Osnovni vzrok:** To je običajno – storitev ob prvi zahtevi naloži model v pomnilnik.
 
 **Rešitve:**
 
-#### Predhodno naložite modele
+#### Vnaprej naložite modele
 ```bash
-# Download and load all models you'll use before running notebooks
+# Download models you'll use before running notebooks
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+# Load the models you need
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
-#### Naj storitev ostane zagnana
+#### Storitev naj ostane zagnana
 ```bash
 # Start service manually and leave it running
-foundry service start
+foundry server start
 ```
 
 ---
 
-## Težave specifične za sejo 04
+## Posebne težave v seji 04
 
 ### Napačna konfiguracija vrat
 
-**Težava:** Zvezek se povezuje na napačna vrata (55769 namesto 59959 ali 57127)
+**Težava:** Zvezek uporablja zastarelo ali napačno končno točko.
 
 **Rešitev:**
 
-1. Preverite, katera vrata uporablja Foundry Local:
+1. Preverite, katero končno točko uporablja Foundry Local:
 ```bash
-foundry service status
-# Note the port number displayed
+foundry server status
+# Use the URL shown in the status output.
 ```
 
 2. Posodobite celico 10 v zvezku:
 ```python
-ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:59959/v1')
-# Replace 59959 with your actual port
+ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:<port>/v1')
+# Replace <port> with your actual port
 ```
 
 3. Znova zaženite jedro in ponovno zaženite celice 6, 8, 10, 12, 16, 20, 22
@@ -251,78 +252,78 @@ ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:59959/v1')
 
 ### Napačna izbira modela
 
-**Težava:** Zvezek prikazuje gpt-oss-20b ali qwen2.5-7b namesto qwen2.5-3b
+**Težava:** Zvezek prikazuje gpt-oss-20b ali qwen2.5-7b namesto qwen2.5-1.5b
 
 **Rešitev:**
 
-1. Znova zaženite jedro zvezka (počisti staro stanje spremenljivk)
-2. Ponovno zaženite celico 10 (nastavite vzdevke modelov)
-3. Ponovno zaženite celico 12 (prikaz konfiguracije)
-4. **Preverite:** Celica 12 mora prikazati `LLM Model: qwen2.5-3b`
+1. Znova zaženite jedro zvezka (s tem počistite staro stanje spremenljivk)
+2. Znova zaženite celico 10 (Nastavite vzdevke modelov)
+3. Znova zaženite celico 12 (Prikaz konfiguracije)
+4. **Preverite:** Celica 12 mora prikazati `LLM Model: qwen2.5-1.5b`
 
 ---
 
-### Diagnostična celica ne uspe
+### Diagnostična celica ne deluje
 
-**Težava:** Celica 16 prikazuje "❌ Foundry Local storitev ni najdena!"
+**Težava:** Celica 16 prikazuje »❌ Storitev Foundry Local ni najdena!"
 
 **Rešitev:**
 
-1. Preverite, ali storitev deluje:
+1. Preverite, ali se storitev izvaja:
 ```bash
-foundry service status
+foundry server status
 ```
 
 2. Ročno preizkusite končno točko:
 ```bash
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
 3. Če curl deluje, zvezek pa ne:
    - Znova zaženite jedro zvezka
-   - Ponovno zaženite celice v vrstnem redu: 6, 8, 10, 12, 14, 16
+   - Po vrsti znova zaženite celice 6, 8, 10, 12, 14, 16
 
 4. Če curl ne deluje:
-   - Zaženite storitev: `foundry service start`
-   - Naložite modele: `foundry model run phi-4-mini` in `foundry model run qwen2.5-3b`
+   - Zaženite storitev: `foundry server start`
+   - Naložite modele: `foundry run phi-4-mini` in `foundry run qwen2.5-1.5b`
 
 ---
 
-### Pre-flight preverjanje ne uspe
+### Preverjanje pred zagonom ne uspe
 
-**Težava:** Celica 20 prikazuje napake povezave, čeprav je diagnostika uspela
+**Težava:** Celica 20 prikazuje napake povezave, čeprav je diagnostika uspešna
 
 **Rešitev:**
 
 1. Preverite, ali so modeli naloženi:
 ```bash
-foundry model ls
-# Should show phi-4-mini and qwen2.5-3b
+foundry model list
+# Should show phi-4-mini and qwen2.5-1.5b
 ```
 
-2. Če modeli manjkajo:
+2. Če manjkajo modeli:
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
-3. Ponovno zaženite celico 20, ko so modeli naloženi
+3. Ko so modeli naloženi, znova zaženite celico 20
 
 ---
 
-### Primerjava ne uspe z vrednostmi None
+### Primerjava ne uspe in vrne vrednosti None
 
-**Težava:** Celica 22 se zaključi, vendar prikazuje latenco kot None
+**Težava:** Celica 22 se izvede, vendar za zakasnitev prikaže None
 
 **Rešitev:**
 
-1. Preverite, ali je pre-flight preverjanje uspelo (celica 20)
-2. Ponovno zaženite celico 22 - modeli se morda morajo ogreti ob prvi zahtevi
-3. Preverite, ali sta oba modela naložena: `foundry model ls`
+1. Najprej preverite, ali je preverjanje pred zagonom uspešno (Celica 20)
+2. Znova zaženite celico 22 – modeli se bodo morda morali ogreti ob prvi zahtevi
+3. Preverite, ali sta naložena oba modela: `foundry model list`
 
 ---
 
-## Težave specifične za sejo 05
+## Posebne težave v seji 05
 
 ### Agent uporablja napačen model
 
@@ -337,33 +338,33 @@ print(f"Researcher: {researcher.model_id}")
 print(f"Editor: {editor.model_id}")
 ```
 
-Znova zaženite jedro, če so modeli napačni.
+Če modeli niso pravilni, znova zaženite jedro.
 
 ---
 
-### Presežek konteksta pomnilnika
+### Prekoračitev konteksta pomnilnika
 
-**Težava:** Odzivi agenta se sčasoma slabšajo
+**Težava:** Odgovori agenta se sčasoma poslabšujejo
 
-**Rešitev:** To je že samodejno urejeno - agenti hranijo le zadnjih 6 sporočil v pomnilniku.
+**Rešitev:** To je že samodejno urejeno – agenti v pomnilniku ohranijo le zadnjih 6 sporočil.
 
 ---
 
-## Težave specifične za sejo 06
+## Posebne težave v seji 06
 
-### Zmeda med CPU in GPU modeli
+### Zmeda med modeli CPE in grafičnega procesorja
 
-**Težava:** Pojavljajo se CUDA napake pri uporabi privzete konfiguracije
+**Težava:** Pri uporabi privzete konfiguracije prihaja do napak CUDA
 
-**Rešitev:** Privzeta konfiguracija zdaj uporablja CPU modele. Če vidite CUDA napake:
+**Rešitev:** Privzeta konfiguracija zdaj uporablja modele za CPE. Če se pojavijo napake CUDA:
 
-1. Preverite, ali uporabljate privzeti CPU katalog:
+1. Preverite, ali uporabljate privzeti katalog za CPE:
 ```python
 # Cell should show CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
@@ -373,7 +374,7 @@ CATALOG = {
 
 ### Zaznavanje namena ne deluje
 
-**Težava:** Pozivi se usmerjajo na napačne modele
+**Težava:** Pozivi so usmerjeni k napačnim modelom
 
 **Rešitev:**
 
@@ -385,25 +386,25 @@ for prompt in test_prompts:
     print(f"{prompt[:50]}... → {intent}")
 ```
 
-Posodobite RULES, če je treba prilagoditi vzorce.
+Po potrebi prilagodite vzorce v RULES.
 
 ---
 
-## Težave specifične za strojno opremo
+## Težave, povezane s strojno opremo
 
-### NVIDIA GPU
+### Grafični procesor NVIDIA
 
-**Preverite stanje GPU:**
+**Preverite stanje grafičnega procesorja:**
 ```bash
 nvidia-smi
 ```
 
 **Pogoste težave:**
-- **Zastarel gonilnik:** Posodobite NVIDIA gonilnike
-- **Neskladje različic CUDA:** Znova namestite Foundry Local
-- **Fragmentiran pomnilnik GPU:** Znova zaženite sistem
+- **Zastarel gonilnik**: Posodobite gonilnike NVIDIA
+- **Neujemanje različice CUDA**: Znova namestite Foundry Local
+- **Pomnilnik grafičnega procesorja je razdrobljen**: Znova zaženite sistem
 
-### Qualcomm NPU
+### NPU Qualcomm
 
 **Preverite stanje NPU:**
 ```bash
@@ -411,24 +412,24 @@ foundry device info
 ```
 
 **Pogoste težave:**
-- **Gonilniki NPU niso nameščeni:** Namestite Qualcomm NPU gonilnike
-- **Različica NPU ni na voljo:** Uporabite CPU različico
-- **Windows različica je preveč zastarela:** Posodobite na najnovejši Windows 11
+- **Gonilniki NPU niso nameščeni**: Namestite gonilnike NPU Qualcomm
+- **Različica za NPU ni na voljo**: Uporabite različico za CPE
+- **Različica sistema Windows je prestara**: Posodobite na najnovejšo različico sistema Windows 11
 
-### Sistemi samo s CPU
+### Sistemi samo s CPE
 
 **Priporočeni modeli:**
 ```python
 CATALOG = {
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','general'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','general'],'priority':2},
 }
 ```
 
-**Nasveti za zmogljivost:**
+**Nasveti za učinkovitost:**
 - Uporabite najmanjše modele
 - Zmanjšajte max_tokens
-- Bodite potrpežljivi pri prvi zahtevi
+- Pri prvi zahtevi bodite potrpežljivejši
 
 ---
 
@@ -437,10 +438,10 @@ CATALOG = {
 ### Preverite vse
 ```bash
 # Service status
-foundry service status
+foundry server status
 
 # List models
-foundry model ls
+foundry model list
 
 # Device info
 foundry device info
@@ -449,14 +450,14 @@ foundry device info
 foundry --version
 
 # Health check
-curl http://localhost:55769/health
+curl http://localhost:<port>/health
 ```
 
 ### V Pythonu
 ```python
 # Check SDK import
 try:
-    from foundry_local import FoundryLocalManager
+    from foundry_local_sdk import Configuration, FoundryLocalManager
     print('✓ SDK imported')
 except ImportError as e:
     print(f'✗ SDK import failed: {e}')
@@ -465,7 +466,7 @@ except ImportError as e:
 from openai import OpenAI
 
 try:
-    client = OpenAI(base_url='http://localhost:59959/v1', api_key='test')
+    client = OpenAI(base_url='http://localhost:<port>/v1', api_key='test')
     models = client.models.list()
     print(f'✓ Service reachable, {len(list(models.data))} models available')
 except Exception as e:
@@ -474,94 +475,96 @@ except Exception as e:
 
 ---
 
-## Pomoč
+## Pridobivanje pomoči
 
 ### 1. Preverite dnevnike
 ```bash
 # Windows
-foundry service logs
+foundry server logs
 
 # Or check Windows Event Viewer
 # Application Logs -> Microsoft-FoundryLocal
 ```
 
-### 2. GitHub težave
+### 2. Težave v GitHubu
 - Poiščite obstoječe težave: https://github.com/microsoft/Foundry-Local/issues
-- Ustvarite novo težavo z:
+- Ustvarite novo težavo z naslednjim:
   - Sporočilo o napaki (celotno besedilo)
-  - Izhod `foundry service status`
-  - Izhod `foundry --version`
-  - Informacije o GPU/NPU (nvidia-smi itd.)
-  - Koraki za reprodukcijo
+  - Izhod ukaza `foundry server status`
+  - Izhod ukaza `foundry --version`
+  - Podatki o grafičnem procesorju/Podatki o NPU (nvidia-smi itd.)
+  - Koraki za ponovitev
 
 ### 3. Dokumentacija
-- **Glavno skladišče:** https://github.com/microsoft/Foundry-Local
-- **Python SDK:** https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- **CLI referenca:** https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
-- **Odpravljanje težav:** https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-troubleshooting.md
+- **Glavni repozitorij**: https://github.com/microsoft/Foundry-Local
+- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **Referenca CLI**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
+- **Odpravljanje težav**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-troubleshooting.md
 
 ---
 
-## Kontrolni seznam hitrih rešitev
+## Seznam hitrih rešitev
 
-Ko gre kaj narobe, poskusite naslednje po vrsti:
+Ko gre kaj narobe, poskusite po tem vrstnem redu:
 
-- [ ] Preverite, ali storitev deluje: `foundry service status`
-- [ ] Znova zaženite storitev: `foundry service stop && foundry service start`
-- [ ] Preverite, ali model obstaja: `foundry model ls | grep phi-4-mini`
-- [ ] Naložite potrebne modele: `foundry model run phi-4-mini`
-- [ ] Preverite pomnilnik GPU: `nvidia-smi` (če uporabljate NVIDIA)
-- [ ] Poskusite CPU različico: Uporabite `phi-4-mini-cpu` namesto `phi-4-mini`
+- [ ] Preverite, ali se storitev izvaja: `foundry server status`
+- [ ] Znova zaženite storitev: `foundry server stop && foundry server start`
+- [ ] Preverite, ali model obstaja: `foundry model list | grep phi-4-mini`
+- [ ] Naložite zahtevane modele: `foundry run phi-4-mini`
+- [ ] Preverite pomnilnik grafičnega procesorja: `nvidia-smi` (če uporabljate NVIDIA)
+- [ ] Uporabite osnovni vzdevek, ki podpira CPE, na primer `qwen3-0.6b`; katalog naj izbere ustrezno različico
 - [ ] Znova zaženite jedro zvezka
 - [ ] Počistite izhode zvezka in ponovno zaženite vse celice
-- [ ] Znova namestite SDK: `pip install --upgrade --force-reinstall foundry-local-sdk`
+- [ ] Znova namestite SDK: `pip install --upgrade --force-reinstall foundry-local-sdk==2.5.0`
 - [ ] Znova zaženite sistem (zadnja možnost)
 
 ---
 
-## Nasveti za preprečevanje
+## Nasveti za preprečevanje težav
 
 ### Najboljše prakse
 
 1. **Vedno najprej preverite storitev:**
    ```bash
-   foundry service status
+   foundry server status
    ```
 
-2. **Privzeto uporabljajte CPU različice:**
+2. **Privzeto uporabljajte različice za CPE:**
    ```python
    CATALOG = {
-       'phi-4-mini-cpu': {...},
-       'qwen2.5-0.5b-cpu': {...},
+       'qwen3-0.6b': {...},
+       'qwen2.5-0.5b': {...},
    }
    ```
 
-3. **Predhodno naložite modele pred zagonom zvezkov:**
+3. **Pred zagonom zvezkov vnaprej naložite modele:**
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-3b
+   foundry run phi-4-mini
+   foundry run qwen2.5-1.5b
    ```
 
-4. **Naj storitev ostane zagnana:**
-   - Ne ustavljajte/zaženite storitve po nepotrebnem
-   - Naj deluje v ozadju med sejami
+4. **Storitev naj ostane zagnana:**
+   - Ne zaustavljajte in/ne zaganjajte storitve po nepotrebnem
+   - Med sejami naj deluje v ozadju
 
-5. **Spremljajte vire:**
-   - Preverite pomnilnik GPU pred zagonom
-   - Zaprite nepotrebne aplikacije, ki uporabljajo GPU
+5. **Spremljajte porabo virov:**
+   - Pred zagonom preverite pomnilnik grafičnega procesorja
+   - Zaprite nepotrebne aplikacije, ki uporabljajo grafični procesor
    - Uporabite Upravitelja opravil / nvidia-smi
 
 6. **Redno posodabljajte:**
    ```bash
    winget upgrade Microsoft.FoundryLocal
-   pip install --upgrade foundry-local-sdk
+   pip install --upgrade foundry-local-sdk==2.5.0
    ```
 
 ---
 
-**Zadnja posodobitev:** 8. oktober 2025
+**Nazadnje posodobljeno:** 8. oktober 2025
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve AI za prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

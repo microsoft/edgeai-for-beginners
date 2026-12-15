@@ -1,313 +1,312 @@
-# Vodnik za razvoj Windows Edge AI
+# Vodnik za razvoj robne umetne inteligence v sistemu Windows
 
 ## Uvod
 
-Dobrodošli v razvoju Windows Edge AI - vašem celovitem vodniku za izdelavo inteligentnih aplikacij, ki izkoriščajo moč on-device AI z uporabo Microsoftove platforme Windows AI Foundry. Ta vodič je posebej zasnovan za razvijalce Windows, ki želijo v svoje aplikacije vključiti najsodobnejše zmožnosti Edge AI, hkrati pa izkoristiti celoten spekter strojne pospešitve v sistemu Windows.
+Dobrodošli v vodniku za razvoj robne umetne inteligence v sistemu Windows – obsežnem vodniku za izdelavo inteligentnih aplikacij, ki izkoriščajo moč umetne inteligence v napravi s platformo Microsoft Windows AI Foundry. Vodnik je namenjen razvijalcem za Windows, ki želijo v svoje aplikacije vključiti najsodobnejše zmogljivosti robne umetne inteligence in hkrati izkoristiti celoten nabor strojnega pospeševanja sistema Windows.
 
-### Prednosti Windows AI
+### Prednosti umetne inteligence v sistemu Windows
 
-Windows AI Foundry predstavlja enovito, zanesljivo in varno platformo, ki podpira celoten življenjski cikel razvoja AI - od izbire in fino nastavitev modela do optimizacije in uvajanja na CPU, GPU, NPU in hibridnih oblačnih arhitekturah. Ta platforma demokratično omogoča razvoj AI z zagotavljanjem:
+Windows AI Foundry je enotna, zanesljiva in varna platforma, ki podpira celoten življenjski cikel razvoja umetne inteligence – od izbire in prilagajanja modelov do optimizacije in uvajanja v arhitekturah CPU, GPU, NPU ter hibridnega oblaka. Platforma demokratizira razvoj umetne inteligence in zagotavlja:
 
-- **Abstrakcija strojne opreme**: Brezhibno uvajanje na silicije iz AMD, Intela, NVIDIA in Qualcomm
-- **Inteligenca na napravi**: AI, ki ščiti zasebnost in deluje popolnoma na lokalni strojni opremi
-- **Optimizirana zmogljivost**: Modeli vnaprej optimizirani za konfiguracije strojne opreme Windows
-- **Pripravljeno za podjetja**: Varnostne in skladnostne funkcije ravni proizvodnje
+- **Abstrakcija strojne opreme**: Nemoteno uvajanje na silicijevih čipih AMD, Intel, NVIDIA in Qualcomm
+- **Inteligenca v napravi**: Umetna inteligenca, ki varuje zasebnost in deluje v celoti na lokalni strojni opremi
+- **Optimizirana zmogljivost**: Modeli, vnaprej optimizirani za konfiguracije strojne opreme sistema Windows
+- **Pripravljeno za podjetja**: Varnostne funkcije in funkcije skladnosti, primerne za produkcijsko okolje
 
 ### Windows ML 
-Windows Machine Learning (ML) omogoča razvijalcem v C#, C++ in Pythonu, da lokalno izvajajo ONNX AI modele na računalnikih Windows preko ONNX Runtime, z avtomatskim upravljanjem izvajalnih ponudnikov za različne strojne opreme (CPU, GPU, NPU). [ONNX Runtime](https://onnxruntime.ai/docs/) je mogoče uporabljati z modeli iz PyTorch, Tensorflow/Keras, TFLite, scikit-learn in drugih okvirov.
+Windows Machine Learning (ML) omogoča razvijalcem C#, C++ in Python izvajanje lokalnih modelov umetne inteligence ONNX v računalnikih s sistemom Windows prek ONNX Runtime, s samodejnim upravljanjem ponudnikov izvajanja za različno strojno opremo (CPU, GPU in NPU). [ONNX Runtime](https://onnxruntime.ai/docs/) je mogoče uporabljati z modeli iz ogrodij PyTorch, Tensorflow/Keras, TFLite, scikit-learn in drugih.
 
 
-![WindowsML Diagram, ki prikazuje model ONNX, ki gre skozi Windows ML do NPUs, GPUs in CPUs.](https://learn.microsoft.com/en-us/windows/ai/images/winml-diagram.png)
+![WindowsML Shema prikazuje model ONNX, ki gre skozi Windows ML in nato doseže enote NPU, GPU in CPU.l](https://learn.microsoft.com/en-us/windows/ai/images/winml-diagram.png)
 
-Windows ML zagotavlja deljeno sistemsko kopijo ONNX Runtime, poleg možnosti dinamičnega prenosa izvajalnih ponudnikov (EP-jev).
+Windows ML zagotavlja skupno sistemsko kopijo ONNX Runtime za Windows in možnost dinamičnega prenosa ponudnikov izvajanja (EP).
 
-### Zakaj Windows za Edge AI?
+### Zakaj Windows za robno umetno inteligenco?
 
-**Univerzalna podpora strojne opreme**
-Windows ML ponuja samodejno optimizacijo strojne opreme po celotnem Windows ekosistemu, kar zagotavlja optimalno delovanje vaših AI aplikacij ne glede na podlago silicon arhitekture.
+**Univerzalna podpora strojni opremi**
+Windows ML samodejno optimizira delovanje na celotnem ekosistemu Windows, zato vaše aplikacije umetne inteligence delujejo optimalno ne glede na arhitekturo uporabljenega silicija.
 
-**Integrirano AI izvajanje**
-Vgrajen Windows ML inferenčni pogon odpravlja zapletene nastavitve, kar razvijalcem omogoča osredotočanje na aplikacijsko logiko in ne na infrastrukturo.
+**Vgrajeno izvajalno okolje za umetno inteligenco**
+Vgrajeni mehanizem za sklepanje Windows ML odpravlja zahtevno nastavitev, zato se lahko razvijalci osredotočijo na logiko aplikacije namesto na infrastrukturo.
 
-**Optimizacija Copilot+ PC**
-Specifično zasnovani API-ji za naslednjo generacijo Windows naprav z namensko nevronsko obdelovalno enoto (NPU), ki zagotavlja izjemno zmogljivost na wat.
+**Optimizacija za Copilot+ PC**
+Namenski API-ji, zasnovani posebej za naprave Windows naslednje generacije z namenskim nevronskim procesorjem (NPU) za izjemno zmogljivost na vat.
 
-**Razvojni ekosistem**
-Bogato orodje, vključno z integracijo v Visual Studio, celovito dokumentacijo in vzorčnimi aplikacijami, ki pospešujejo razvojne cikle.
+**Ekosistem za razvijalce**
+Bogata zbirka orodij, vključno z integracijo v Visual Studio, obsežno dokumentacijo in vzorčnimi aplikacijami, ki pospešujejo razvojne cikle.
 
 ## Cilji učenja
 
-Z dokončanjem tega vodnika za razvoj Windows Edge AI boste obvladali ključne veščine za izdelavo proizvodno pripravljenih AI aplikacij na platformi Windows.
+Po končanem vodniku za razvoj robne umetne inteligence v sistemu Windows boste obvladali ključna znanja za izdelavo produkcijsko pripravljenih aplikacij umetne inteligence na platformi Windows.
 
 ### Temeljne tehnične kompetence
 
 **Obvladovanje Windows AI Foundry**
 - Razumeti arhitekturo in komponente platforme Windows AI Foundry
-- Krmariti skozi celoten življenjski cikel razvoja AI v Windows ekosistemu
-- Uvesti najboljše varnostne prakse za AI aplikacije na napravi
-- Optimizirati aplikacije za različne konfiguracije strojne opreme Windows
+- Usvojiti celoten življenjski cikel razvoja umetne inteligence v ekosistemu Windows
+- Uvesti najboljše varnostne prakse za aplikacije umetne inteligence v napravi
+- Optimizirati aplikacije za različne konfiguracije strojne opreme sistema Windows
 
-**Strokovnost integracije API**
-- Obvladati Windows AI API-je za besedilo, vizijo in multimodalne aplikacije
-- Implementirati integracijo jezika Phi Silica za generiranje besedil in sklepanje
-- Uporabiti kapacitete računalniškega vida z vgrajenimi API-ji za obdelavo slik
-- Prilagoditi vnaprej trenirane modele z metodami LoRA (nizko rangske prilagoditve)
+**Strokovno znanje o integraciji API-jev**
+- Obvladati API-je Windows AI za besedilne, vizualne in večmodalne aplikacije
+- Vključiti jezikovni model Phi Silica za ustvarjanje besedila in sklepanje
+- Uvesti zmogljivosti računalniškega vida z vgrajenimi API-ji za obdelavo slik
+- Prilagoditi vnaprej naučene modele s tehnikami LoRA (prilagajanje z nizkim rangom) tehnike
 
-**Lokalna implementacija Foundry**
-- Brskati, ocenjevati in uvajati odprtokodne jezikovne modele z Foundry Local CLI
+**Uvedba Foundry Local**
+- Brskati po odprtokodnih jezikovnih modelih, jih ovrednotiti in uvesti z vmesnikom CLI Foundry Local
 - Razumeti optimizacijo modelov in kvantizacijo za lokalno uvajanje
-- Implementirati offline AI zmogljivosti, ki delujejo brez internetne povezave
-- Upravljati življenjske cikle modelov in posodobitve v proizvodnih okoljih
+- Uvesti zmogljivosti umetne inteligence brez povezave, ki delujejo brez internetne povezave
+- Upravljati življenjske cikle modelov in njihove posodobitve v produkcijskih okoljih
 
 **Uvajanje Windows ML**
-- Prinašati prilagojene ONNX modele v Windows aplikacije z uporabo Windows ML
-- Izkoristiti samodejno pospešitev strojne opreme prek CPU, GPU in NPU arhitektur
-- Izvesti inferenco v realnem času z optimalno izrabo virov
-- Oblikovati prilagodljive AI aplikacije za različne kategorije Windows naprav
+- Vključiti modele ONNX po meri v aplikacije Windows z uporabo Windows ML
+- Izkoristiti samodejno strojno pospeševanje v arhitekturah CPU, GPU in NPU
+- Uvesti sklepanje v realnem času z optimalno uporabo virov
+- Načrtovati razširljive aplikacije umetne inteligence za različne kategorije naprav Windows
 
-### Veščine razvoja aplikacij
+### Znanja za razvoj aplikacij
 
-**Razvoj Windows aplikacij za več platform**
-- Izdelati AI-poganjane aplikacije z uporabo .NET MAUI za univerzalno uvajanje na Windows
-- Integrirati AI zmogljivosti v Win32, UWP in progresivne spletne aplikacije
-- Izvesti odzivne UI zasnove, ki se prilagajajo stanjem AI obdelave
-- Upravljati asinhrone AI operacije z ustreznimi vzorci uporabniške izkušnje
+**Razvoj za več platform Windows**
+- Izdelati aplikacije z umetno inteligenco z uporabo .NET MAUI za univerzalno uvajanje v sistemu Windows
+- Vključiti zmogljivosti umetne inteligence v aplikacije Win32, UWP in progresivne spletne aplikacije
+- Uvesti odzivne zasnove uporabniškega vmesnika, ki se prilagajajo stanju obdelave umetne inteligence
+- Upravljati asinhrone operacije umetne inteligence z ustreznimi vzorci uporabniške izkušnje
 
 **Optimizacija zmogljivosti**
-- Profilirati in optimizirati zmogljivost AI inferenc po različnih konfiguracijah strojne opreme
+- Profilirati in optimizirati zmogljivost sklepanja umetne inteligence v različnih konfiguracijah strojne opreme
 - Uvesti učinkovito upravljanje pomnilnika za velike jezikovne modele
-- Oblikovati aplikacije, ki se prilagojeno zmanjšujejo glede na razpoložljive zmogljivosti strojne opreme
-- Uporabiti strategije predpomnjenja za pogosto uporabljene AI operacije
+- Zasnovati aplikacije, ki se ustrezno prilagodijo glede na razpoložljive zmogljivosti strojne opreme
+- Uporabiti strategije predpomnjenja za pogosto uporabljene operacije umetne inteligence
 
-**Pripravljenost za proizvodnjo**
-- Izvesti celovito ravnanje z napakami in mehanizme rezervnih rešitev
-- Oblikovati telemetrijo in nadzor nad zmogljivostjo AI aplikacij
-- Uvesti varnostne najboljše prakse za lokalno shranjevanje in izvajanje AI modelov
+**Pripravljenost za produkcijo**
+- Uvesti celovito obravnavo napak in nadomestne mehanizme
+- Zasnovati telemetrijo in spremljanje zmogljivosti aplikacij umetne inteligence
+- Uporabiti najboljše varnostne prakse za shranjevanje in izvajanje lokalnih modelov umetne inteligence
 - Načrtovati strategije uvajanja za podjetniške in potrošniške aplikacije
 
 ### Poslovno in strateško razumevanje
 
-**Arhitektura AI aplikacij**
-- Oblikovati hibridne arhitekture, ki optimizirajo med lokalno in oblačno AI obdelavo
-- Oceniti kompromise med velikostjo modela, natančnostjo in hitrostjo inference
-- Načrtovati arhitekture pretoka podatkov, ki ohranjajo zasebnost in omogočajo inteligentnost
-- Uvesti stroškovno učinkovite AI rešitve, ki se prilagajajo zahtevam uporabnikov
+**Arhitektura aplikacij umetne inteligence**
+- Zasnovati hibridne arhitekture, ki optimizirajo porazdelitev obdelave umetne inteligence med napravo in oblakom
+- Oceniti kompromise med velikostjo modela, natančnostjo in hitrostjo sklepanja
+- Načrtovati arhitekture pretoka podatkov, ki ohranjajo zasebnost in omogočajo inteligentno obdelavo
+- Uvesti stroškovno učinkovite rešitve umetne inteligence, ki se prilagajajo potrebam uporabnikov
 
-**Tržna pozicioniranja**
-- Razumeti konkurenčne prednosti AI aplikacij, naravnanih na Windows
-- Identificirati primere uporabe, kjer on-device AI zagotavlja boljšo uporabniško izkušnjo
-- Razviti strategije prodora na trg za Windows aplikacije z dodatno AI vrednostjo
-- Pozicionirati aplikacije, da izkoristijo prednosti Windows ekosistema
+**Pozicioniranje na trgu**
+- Razumeti konkurenčne prednosti aplikacij umetne inteligence, zasnovanih izvirno za Windows
+- Prepoznati primere uporabe, pri katerih umetna inteligenca v napravi zagotavlja boljšo uporabniško izkušnjo
+- Razviti strategije vstopa na trg za aplikacije Windows z umetno inteligenco
+- Pozicionirati aplikacije tako, da izkoristijo prednosti ekosistema Windows
 
-## Primeri AI Windows App SDK
+## Vzorci umetne inteligence v Windows App SDK
 
-Windows App SDK ponuja celovite primere, ki prikazujejo integracijo AI skozi več različnih okvirov in scenarijev uvajanja. Ti primeri so ključne reference za razumevanje vzorcev razvoja Windows AI.
+Windows App SDK ponuja obsežne vzorce, ki prikazujejo integracijo umetne inteligence v več ogrodjih in scenarijih uvajanja. Ti vzorci so ključni viri za razumevanje razvojnih vzorcev umetne inteligence v sistemu Windows.
 
-### Primeri Windows AI Foundry
+### Vzorci Windows AI Foundry
 
-| Primer | Okvir | Osrednje področje | Ključne značilnosti |
+| Vzorec | Ogrodje | Področje uporabe | Ključne funkcije |
 |--------|-----------|------------|-------------|
-| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry/cs-winui) | C# WinUI 3 | Integracija Windows AI API-jev | Celovita WinUI aplikacija, ki prikazuje Windows AI api-je, optimizacijo za ARM64, pakirano uvajanje |
+| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry/cs-winui) | C# WinUI 3 | Integracija API-jev Windows AI | Celovita aplikacija WinUI, ki prikazuje API-je Windows AI, optimizacijo ARM64 in paketno uvajanje |
 
 **Ključne tehnologije:**
-- Windows AI API-ji
-- Okvir WinUI 3
-- Optimizacija platforme ARM64
-- Združljivost Copilot+ PC
-- Pakirano uvajanje aplikacij
+- API-ji Windows AI
+- ogrodje WinUI 3
+- optimizacija platforme ARM64
+- združljivost s Copilot+ PC
+- uvajanje paketnih aplikacij
 
-**Zahteve:**
-- Priporočen Windows 11 z Copilot+ PC za optimalno zmogljivost
+**Predpogoji:**
+- Priporočen je Windows 11 s Copilot+ PC
 - Visual Studio 2022
-- Konfiguracija za gradnjo ARM64
+- konfiguracija gradnje ARM64
 - Windows App SDK 1.8.1 ali novejši
 
-### Primeri Windows ML
+### Vzorci Windows ML
 
-#### Primeri v C++
+#### Vzorci C++
 
-| Primer | Tip | Osrednje področje | Ključne značilnosti |
+| Vzorec | Vrsta | Področje uporabe | Ključne funkcije |
 |--------|------|------------|-------------|
-| [CppConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Konzolna aplikacija | Osnovni Windows ML | Odkritje EP-jev, možnosti ukazne vrstice, kompilacija modelov |
-| [CppConsoleDesktop.FrameworkDependent](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Konzolna aplikacija | Uvajanje okvira | Deljeno izvajanje, manjši odtis uvajanja |
-| [CppConsoleDesktop.SelfContained](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Konzolna aplikacija | Samostojno uvajanje | Samostojno uvajanje, brez odvisnosti izvajanja |
-| [CppConsoleDll](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | DLL | Uporaba knjižnice | WindowsML v deljeni knjižnici, upravljanje pomnilnika |
-| [CppResnetBuildDemo](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Demonstracija | Domača naloga ResNet | Pretvorba modela, kompilacija EP, vadnica Build 2025 |
+| [CppConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Konzolna aplikacija | Osnove Windows ML | odkrivanje EP, možnosti ukazne vrstice, prevajanje modelov |
+| [CppConsoleDesktop.FrameworkDependent](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Konzolna aplikacija | Uvajanje ogrodja | skupno izvajalno okolje, manjši obseg uvajanja |
+| [CppConsoleDesktop.SelfContained](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Konzolna aplikacija | Samostojno uvajanje | samostojno uvajanje, brez odvisnosti od izvajalnega okolja |
+| [CppConsoleDll](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | DLL | Uporaba knjižnice | WindowsML v knjižnici v skupni rabi, upravljanje pomnilnika |
+| [CppResnetBuildDemo](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Predstavitev | Vadnica za ResNet | pretvorba modela, prevajanje EP, vadnica Build 2025 |
 
-#### Primeri v C#
+#### C# vzorci
 
 **Konzolne aplikacije**
 
-| Primer | Tip | Osrednje področje | Ključne značilnosti |
+| Vzorec | Vrsta | Področje uporabe | Ključne funkcije |
 |--------|------|------------|-------------|
-| [CSharpConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Konzolna aplikacija | Osnovna integracija C# | Uporaba deljenih pomožnih programov, ukazno-vrstični vmesnik |
-| [ResnetBuildDemoCS](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Demonstracija | Domača naloga ResNet | Pretvorba modela, kompilacija EP, vadnica Build 2025 |
+| [CSharpConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Konzolna aplikacija | Osnove integracije C# integracija | uporaba skupnih pomožnih funkcij, vmesnik ukazne vrstice |
+| [ResnetBuildDemoCS](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Predstavitev | Vadnica za ResNet | pretvorba modela, prevajanje EP, vadnica Build 2025 |
 
-**GUI aplikacije**
+**Aplikacije z grafičnim uporabniškim vmesnikom**
 
-| Primer | Okvir | Osrednje področje | Ključne značilnosti |
+| Vzorec | Ogrodje | Področje uporabe | Ključne funkcije |
 |--------|-----------|------------|-------------|
-| [cs-wpf](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-wpf) | WPF | Namizni GUI | Klasifikacija slik z WPF vmesnikom |
-| [cs-winforms](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winforms) | Windows Forms | Tradicionalni GUI | Klasifikacija slik z Windows Forms |
-| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winui) | WinUI 3 | Sodobni GUI | Klasifikacija slik z WinUI 3 vmesnikom |
+| [cs-wpf](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-wpf) | WPF | Namizni grafični uporabniški vmesnik | klasifikacija slik z vmesnikom WPF |
+| [cs-winforms](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winforms) | Windows Forms | Tradicionalni grafični uporabniški vmesnik | klasifikacija slik z Windows Forms |
+| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winui) | WinUI 3 | Sodoben grafični uporabniški vmesnik | klasifikacija slik z vmesnikom WinUI 3 |
 
-#### Primeri v Pythonu
+#### Vzorci Python
 
-| Primer | Jezik | Osrednje področje | Ključne značilnosti |
+| Vzorec | Jezik | Področje uporabe | Ključne funkcije |
 |--------|----------|------------|-------------|
-| [SqueezeNetPython](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/python) | Python | Klasifikacija slik | Povezave WinML Python, serijska obdelava slik |
+| [SqueezeNetPython](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/python) | Python | Klasifikacija slik | vezave WinML za Python, paketna obdelava slik |
 
-### Zahteve za primere
+### Predpogoji za vzorce
 
 **Sistemske zahteve:**
-- Računalnik z Windows 11, različica 24H2 (build 26100) ali novejši
-- Visual Studio 2022 z delovnimi obremenitvami za C++ in .NET
+- Računalnik s sistemom Windows 11, različica 24H2 (gradnja 26100) ali novejšo
+- Visual Studio 2022 z delovnimi obremenitvami C++ in .NET
 - Windows App SDK 1.8.1 ali novejši
-- Python 3.10-3.13 za Python primere na napravah x64 in ARM64
+- Python 3.10–3.13 za vzorce Python v napravah x64 in ARM64
 
-**Specifično za Windows AI Foundry:**
-- Priporočen Copilot+ PC za optimalno zmogljivost
-- Konfiguracija gradnje ARM64 za Windows AI primere
-- Zahtevana identiteta paketa (nepakirane aplikacije niso več podprte)
+**Posebne zahteve za Windows AI Foundry:**
+- Za optimalno zmogljivost je priporočen Copilot+ PC
+- konfiguracija gradnje ARM64 za vzorce Windows AI
+- Zahtevana je identiteta paketa (nepakirane aplikacije niso več podprte)
 
-### Pogost delovni potek primerov
+### Pogost potek dela z vzorci
 
-Večina Windows ML primerov sledi temu standardnemu vzorcu:
+Večina vzorcev Windows ML sledi temu standardnemu vzorcu:
 
-1. **Inicializacija okolja** - Ustvarite ONNX Runtime okolje
-2. **Registracija izvajalnih ponudnikov** - Odkrijte in registrirajte razpoložljive strojne pospeševalnike (CPU, GPU, NPU)
-3. **Nalaganje modela** - Naložite ONNX model, po potrebi kompilirajte za ciljno strojno opremo
-4. **Predobdelava vhoda** - Pretvorite slike/podatke v format vhodnih podatkov za model
-5. **Izvajanje inference** - Zaženite model in pridobite napovedi
-6. **Obdelava rezultatov** - Uporabite softmax in prikažite najvišje napovedi
+1. **Inicializacija okolja** - Ustvarite okolje ONNX Runtime
+2. **Registracija ponudnikov izvajanja** - Odkrijte in registrirajte razpoložljive strojne pospeševalnike (CPU, GPU in NPU)
+3. **Nalaganje modela** - Naložite model ONNX in ga po želji prevedite za ciljno strojno opremo
+4. **Predobdelava vhoda** - Pretvorite slikovne/podatke v vhodno obliko modela
+5. **Izvajanje sklepanja** - Zaženite model in pridobite napovedi
+6. **Obdelava rezultatov** - Uporabite softmax in prikažite najvišje uvrščene napovedi
 
-### Upodobljene datoteke modelov
+### Uporabljene datoteke modelov
 
-| Model | Namen | Vključeno | Opombe |
+| Model | Namen | Vključen | Opombe |
 |-------|---------|----------|-------|
-| SqueezeNet | Lahka klasifikacija slik | ✅ Vključeno | Vnaprej treniran, pripravljen za uporabo |
-| ResNet-50 | Visoko natančna klasifikacija slik | ❌ Zahteva pretvorbo | Uporabite [AI Toolkit](https://code.visualstudio.com/docs/intelligentapps/modelconversion) za pretvorbo |
+| SqueezeNet | Lahka klasifikacija slik | ✅ Vključen | Vnaprej naučen in pripravljen za uporabo |
+| ResNet-50 | Visokonatančna klasifikacija slik | ❌ Zahteva pretvorbo | Uporabite [AI Toolkit](https://code.visualstudio.com/docs/intelligentapps/modelconversion) za pretvorbo |
 
-### Podpora strojne opreme
+### Podpora strojni opremi
 
-Vsi primeri samodejno zaznajo in izkoristijo razpoložljivo strojno opremo:
-- **CPU** - Univerzalna podpora na vseh Windows napravah
+Vsi vzorci samodejno zaznajo in uporabijo razpoložljivo strojno opremo:
+- **CPU** - Univerzalna podpora v vseh napravah Windows
 - **GPU** - Samodejno zaznavanje in optimizacija za razpoložljivo grafično strojno opremo
-- **NPU** - Izrablja nevronske procesne enote na podprtih napravah (Copilot+ PC-ji)
+- **NPU** - Uporablja nevronske procesne enote v podprtih napravah (Copilot+ PC)
 
 ## Komponente platforme Windows AI Foundry
 
-### 1. Windows AI API-ji
+### 1. API-ji Windows AI
 
-Windows AI API-ji zagotavljajo takoj uporabne AI zmogljivosti, ki temeljijo na modelih na napravi, optimiziranih za učinkovitost in zmogljivost na napravah Copilot+ PC, z minimalnimi potrebami po nastavitvi.
+API-ji Windows AI ponujajo zmogljivosti umetne inteligence, pripravljene za uporabo in podprte z modeli v napravi, optimizirane za učinkovitost in zmogljivost v napravah Copilot+ PC ter zahtevajo le minimalno nastavitev.
 
 #### Osnovne kategorije API-jev
 
 **Jezikovni model Phi Silica**
-- Majhen a zmogljiv jezikovni model za generiranje besedila in sklepanje
-- Optimiziran za inferenčni čas v realnem času z minimalno porabo energije
-- Podpora za prilagajanje z uporabo tehnik LoRA
-- Integracija z Windows semantičnim iskanjem in pridobivanjem znanja
+- Majhen, a zmogljiv jezikovni model za ustvarjanje besedila in sklepanje
+- Optimiziran za sklepanje v realnem času z minimalno porabo energije
+- Podpora za prilagojeno fino nastavitev s tehnikami LoRA
+- Integracija s semantičnim iskanjem in pridobivanjem znanja v sistemu Windows
 
 **API-ji za računalniški vid**
-- **Prepoznavanje besedila (OCR)**: Izvleček besedila iz slik z visoko natančnostjo
-- **Izboljšanje ločljivosti slik**: Povečanje slik z lokalnimi AI modeli
-- **Segmentacija slik**: Prepoznavanje in ločevanje specifičnih objektov na slikah
-- **Opis slik**: Generiranje podrobnih besedilnih opisov vizualnih vsebin
-- **Briši objekt**: Odstranitev nezaželenih objektov z AI-poganskim osveževanjem slik
+- **Prepoznavanje besedila (OCR)**: Z visoko natančnostjo izvleče besedilo iz slik
+- **Povečanje ločljivosti slik**: Poveča ločljivost slik z uporabo lokalnih modelov umetne inteligence
+- **Segmentacija slik**: Prepozna in izloči določene predmete na slikah
+- **Opisovanje slik**: Ustvari podrobne besedilne opise vizualne vsebine
+- **Odstranjevanje predmetov**: Z odstranjevanjem neželenih predmetov s slik s pomočjo umetne inteligence
 
-**Multimodalne zmogljivosti**
-- **Integracija vida in jezika**: Združevanje besedila in razumevanja slik
-- **Semantično iskanje**: Omogoča poizvedbe v naravnem jeziku po multimedijskih vsebinah
-- **Pridobivanje znanja**: Gradnja inteligentnih izkušenj iskanja z lokalnimi podatki
+**Večmodalne zmogljivosti**
+- **Integracija vida in jezika**: Združuje razumevanje besedila in slik
+- **Semantično iskanje**: Omogoča poizvedbe v naravnem jeziku po večpredstavnostni vsebini
+- **Pridobivanje znanja**: Ustvarja inteligentne izkušnje iskanja z lokalnimi podatki
 
 ### 2. Foundry Local
 
-Foundry Local razvijalcem omogoča hiter dostop do takoj uporabnih odprtokodnih jezikovnih modelov na Windows Silicon, ponuja možnost brskanja, testiranja, interakcije in uvajanja modelov v lokalnih aplikacijah.
+Foundry Local razvijalcem omogoča hiter dostop do odprtokodnih jezikovnih modelov, pripravljenih za uporabo v sistemu Windows Silicon, ter ponuja možnost brskanja po modelih, njihovega preizkušanja, uporabe in uvajanja v lokalnih aplikacijah.
 
 #### Vzorčne aplikacije Foundry Local
 
-[Foundry Local repozitorij](https://github.com/microsoft/Foundry-Local/tree/main/samples) nudi celovite primere v različnih programskih jezikih in okvirih, ki prikazujejo različne vzorce integracije in primere uporabe.
+Repozitorij [Foundry Local](https://github.com/microsoft/Foundry-Local/tree/main/samples) ponuja obsežne vzorce v več programskih jezikih in ogrodjih, ki prikazujejo različne vzorce integracije in primere uporabe.
 
-| Primer | Jezik/Okvir | Osrednje področje | Ključne značilnosti |
+| Vzorec | Jezik/Ogrodje | Področje uporabe | Ključne funkcije |
 |--------|-------------------|------------|-------------|
-| [dotNET/rag](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag) | C# / .NET | Uvedba RAG | Integracija Semantic Kernel, Qdrant vektorska zbirka, JINA vdelave, ingestija dokumentov, pretočni klepet |
-| [electron/foundry-chat](https://github.com/microsoft/Foundry-Local/tree/main/samples/electron/foundry-chat) | JavaScript / Electron | Namizna klepetalnica | Večplatformski klepet, preklapljanje lokalnih/in oblak modelov, integracija OpenAI SDK, pretočni prenos v realnem času |
-| [js/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/js/hello-foundry-local) | JavaScript / Node.js | Osnovna integracija | Enostavna uporaba SDK, inicializacija modela, osnovna klepetalna funkcionalnost |
-| [python/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/python/hello-foundry-local) | Python | Osnovna integracija | Uporaba Python SDK, pretočni odzivi, OpenAI-kompatibilen API |
+| [dotNET/rag](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag) | C# / .NET | Izvedba RAG | integracija Semantic Kernel, vektorska shramba Qdrant, vdelave JINA, vnos dokumentov, pretočni klepet |
+| [electron/foundry-chat](https://github.com/microsoft/Foundry-Local/tree/main/samples/electron/foundry-chat) | JavaScript / Electron | Namizna aplikacija za klepet | večplatformski klepet, preklapljanje med lokalnim in/oblačnim modelom, integracija OpenAI SDK, pretočno predvajanje v realnem času |
+| [js/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/js/hello-foundry-local) | JavaScript / Node.js | Osnovna integracija | preprosta uporaba SDK-ja, inicializacija modela, osnovne funkcije klepeta |
+| [python/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/python/hello-foundry-local) | Python | Osnovna integracija | uporaba SDK-ja Python, pretočni odgovori, API, združljiv z OpenAI |
+| [rust/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/rust/hello-foundry-local) | Rust | Sistemska integracija | nizkonivojska uporaba SDK-ja, asinhrone operacije, odjemalec HTTP reqwest |
 
-| [rust/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/rust/hello-foundry-local) | Rust | Sistemska integracija | Nizkonivojska uporaba SDK-ja, asinkrone operacije, HTTP odjemalec reqwest |
+#### Kategorije vzorcev glede na primer uporabe
 
-#### Kategorije vzorcev po uporabi
-
-**RAG (Generiranje zpoizvedbo obogateno z iskanjem)**
-- **dotNET/rag**: Popolna implementacija RAG z uporabo Semantic Kernel, Qdrant vektorske baze podatkov in vdelkov JINA
-- **Arhitektura**: Vnos dokumentov → Razbijanje besedila → Vektorski vdelki → Iskanje podobnosti → Odzivi, ki upoštevajo kontekst
-- **Tehnologije**: Microsoft.SemanticKernel, Qdrant.Client, BERT ONNX vdelki, pretočno dokončanje klepeta
+**RAG (generiranje, podprto s priklicem)**
+- **dotNET/rag**: Celovita izvedba RAG z uporabo Semantic Kernel, vektorske podatkovne zbirke Qdrant in vdelav JINA
+- **Arhitektura**: Vnos dokumentov → razdelitev besedila na odseke → vektorske vdelave → iskanje podobnosti → odzivi, prilagojeni kontekstu
+- **Tehnologije**: Microsoft.SemanticKernel, Qdrant.Client, vdelave BERT ONNX, pretočno dokončanje klepeta
 
 **Namizne aplikacije**
-- **electron/foundry-chat**: Produkcijsko pripravljen klepetalni aplikaciji z lokalnim/oblačnim preklapljanjem modelov
-- **Funkcije**: Izbirnik modelov, pretočni odgovori, obravnava napak, večplatformska namestitev
-- **Arhitektura**: Glavni proces Electron, IPC komunikacija, varni predhodni skripti
+- **electron/foundry-chat**: Aplikacija za klepet, pripravljena za produkcijsko uporabo, z lokalnim/preklapljanjem med oblačnimi modeli
+- **Funkcije**: izbirnik modela, pretočni odzivi, obravnava napak, večplatformsko uvajanje
+- **Arhitektura**: glavni proces Electron, komunikacija IPC, varni skripti preload
 
-**Primeri integracije SDK**
+**Primeri integracije SDK-jev**
 - **JavaScript (Node.js)**: Osnovna interakcija z modelom in pretočni odgovori
-- **Python**: Uporaba OpenAI-kompatibilnega API-ja z asinhronim pretokom
+- **Python**: Uporaba API-ja, združljivega z OpenAI, z asinhrim pretočnim prenosom
 - **Rust**: Nizkonivojska integracija z reqwest in tokio za asinhrone operacije
 
 #### Predpogoji za vzorce Foundry Local
 
 **Sistemske zahteve:**
 - Windows 11 z nameščenim Foundry Local
-- Node.js v16+ za JavaScript/Electron vzorce
-- .NET 8.0+ za vzorce C#
-- Python 3.10+ za Python vzorce
-- Rust 1.70+ za Rust vzorce
+- Node.js v16+ za vzorce JavaScript/vzorci Electron
+- .NET 8.0+ za vzorce C# vzorci
+- Python 3.10+ za vzorce Python
+- Rust 1.70+ za vzorce Rust
 
 **Namestitev:**
 ```powershell
-# Namestite Foundry Local
+# Install Foundry Local
 winget install Microsoft.FoundryLocal
 
-# Preverite namestitev
+# Verify installation
 foundry --version
 foundry model list
 ```
 
-#### Nastavitev za posamezen vzorec
+#### Nastavitev, značilna za vzorec
 
-**dotNET RAG vzorec:**
+**Vzorec RAG za dotNET:**
 ```powershell
-# Namestite zahtevane pakete prek NuGet
+# Install required packages via NuGet
 # Microsoft.SemanticKernel.Connectors.Onnx
 # Microsoft.SemanticKernel.Connectors.Qdrant
 # Qdrant.Client
 
-# Zaženite Qdrant vektorsko podatkovno bazo
+# Start Qdrant vector database
 docker run -p 6333:6333 qdrant/qdrant
 
-# Zaženite Jupyter beležnico
+# Run Jupyter notebook
 jupyter notebook rag_foundrylocal_demo.ipynb
 ```
 
-**Elektronski klepetalni vzorec:**
+**Vzorec klepeta Electron:**
 ```powershell
-# Nastavite okoljske spremenljivke za oblačni rezervni načrt
+# Set environment variables for cloud fallback
 $env:YOUR_API_KEY="your-cloud-api-key"
 $env:YOUR_ENDPOINT="your-cloud-endpoint"
 $env:YOUR_MODEL_NAME="your-cloud-model"
 
-# Namestite odvisnosti in zaženite
+# Install dependencies and run
 npm install
 npm start
 ```
 
-**JavaScript/Python/Rust vzorci:**
+**JavaScript/Python/vzorci Rust:**
 ```powershell
-# Prenesite model (primer s phi-3.5-mini)
-foundry model run phi-3.5-mini
+# Download model (confirmed Windows v2.5.0 small-chat alias)
+foundry run qwen3-0.6b
 
-# Zaženite ustrezni vzorec
+# Run respective sample
 node src/app.js          # JavaScript
 python src/app.py        # Python
 cargo run               # Rust
@@ -316,351 +315,350 @@ cargo run               # Rust
 #### Ključne funkcije
 
 **Katalog modelov**
-- Celovita zbirka pred-optimiziranih odprtokodnih modelov
-- Modeli optimizirani za CPU-je, GPU-je in NPU-je za takojšnjo namestitev
-- Podpora za priljubljene družine modelov, vključno z Llama, Mistral, Phi in specializiranimi domenami
+- Obsežna zbirka vnaprej optimiziranih odprtokodnih modelov
+- Modeli, optimizirani za procesorje, grafične procesorje in NPU-je, pripravljeni za takojšnjo uvedbo
+- Podpora priljubljenim družinam modelov, vključno z Llama, Mistral, Phi in specializiranimi domenskimi modeli
 
-**CLI integracija**
-- Ukazna vrstica za upravljanje in nameščanje modelov
-- Avtomatizirani delovni tokovi optimizacije in kvantizacije
-- Integracija s priljubljenimi razvojnimi okolji in CI/CD cevovodi
+**Integracija CLI**
+- Vmesnik ukazne vrstice za upravljanje modelov in uvedbo
+- Samodejni poteki dela za optimizacijo in kvantizacijo
+- Integracija s priljubljenimi razvojnimi okolji in cevovodi/CI
 
-**Lokalna namestitev**
-- Popolno delovanje brez povezave brez oblačnih odvisnosti
-- Podpora za prilagojene formate in konfiguracije modelov
-- Učinkovita dostava modelov z avtomatsko optimizacijo strojne opreme
+**Lokalna uvedba**
+- Popolno delovanje brez povezave, brez odvisnosti od oblaka
+- Podpora oblikam in konfiguracijam modelov po meri
+- Učinkovito streženje modelov s samodejno optimizacijo strojne opreme
 
 ### 3. Windows ML
 
-Windows ML služi kot jedrna platforma AI in integrirano izvršilno okolje na Windows, ki razvijalcem omogoča učinkovito nameščanje prilagojenih modelov znotraj širokega Windows ekosistema strojne opreme.
+Windows ML je osrednja platforma za umetno inteligenco in integrirano izvajalno okolje za sklepanje v sistemu Windows, ki razvijalcem omogoča učinkovito uvajanje modelov po meri v širokem ekosistemu strojne opreme Windows.
 
 #### Prednosti arhitekture
 
-**Univerzalna podpora strojne opreme**
-- Samodejna optimizacija za AMD, Intel, NVIDIA in Qualcomm silikon
-- Podpora za CPU, GPU in NPU izvajanje z zunanjim preklapljanjem
-- Strojna abstrakcija, ki odpravi delo specifične optimizacije platforme
+**Univerzalna podpora za strojno opremo**
+- Samodejna optimizacija za silicijeve čipe AMD, Intel, NVIDIA in Qualcomm
+- Podpora izvajanju na procesorju, grafičnem procesorju in NPU-ju s preglednim preklapljanjem
+- Abstrakcija strojne opreme, ki odpravlja potrebo po optimizacijskem delu za posamezne platforme
 
-**Fleksibilnost modelov**
-- Podpora ONNX formatu modelov z avtomatsko pretvorbo iz priljubljenih frameworkov
-- Prilagojena namestitev modelov z zmogljivostmi produktne ravni
-- Integracija z obstoječimi Windows arhitekturami aplikacij
+**Prilagodljivost modelov**
+- Podpora obliki modelov ONNX s samodejno pretvorbo iz priljubljenih ogrodij
+- Uvajanje modelov po meri z zmogljivostjo za produkcijsko rabo
+- Integracija z obstoječimi arhitekturami aplikacij Windows
 
-**Integracija v gospodarstvo**
-- Združljivo z varnostnimi in skladnostnimi okviri Windows
-- Podpora orodjem za upravljanje in namestitev za gospodarstvo
-- Integracija z upravljanjem naprav in sistemi spremljanja Windows
+**Integracija v podjetja**
+- Združljivost z varnostnimi in skladnostnimi ogrodji Windows
+- Podpora orodjem za uvajanje in upravljanje v podjetjih
+- Integracija s sistemi za upravljanje in spremljanje naprav Windows
 
-## Razvojni potek
+## Potek razvoja
 
-### Faza 1: Nastavitev okolja in konfiguracija orodij
+### 1. faza: priprava okolja in konfiguracija orodij
 
 **Priprava razvojnega okolja**
 1. Namestite Visual Studio 2022 z delovnimi obremenitvami C++ in .NET
-2. Namestite Windows App SDK 1.8.1 ali novejši
-3. Konfigurirajte Windows AI Foundry CLI orodja
-4. Nastavite razširitev AI Toolkit za Visual Studio Code
-5. Vzpostavite orodja za profiliranje zmogljivosti in spremljanje
+2. Namestite Windows App SDK 1.8.1 ali novejšo različico
+3. Konfigurirajte orodja CLI Windows AI Foundry
+4. Namestite razširitev AI Toolkit za Visual Studio Code
+5. Pripravite orodja za profiliranje in spremljanje zmogljivosti
 6. Zagotovite konfiguracijo gradnje ARM64 za optimizacijo Copilot+ PC
 
-**Nastavitev repozitorija vzorcev**
-1. Klonirajte [Windows App SDK vzorce](https://github.com/microsoft/WindowsAppSDK-Samples)
-2. Pomaknite se v `Samples/WindowsAIFoundry/cs-winui` za primere Windows AI API-jev
-3. Pomaknite se v `Samples/WindowsML` za obsežne primere Windows ML
-4. Preglejte [zahteve za gradnjo](https://learn.microsoft.com/windows/apps/windows-app-sdk/system-requirements) za vaše ciljne platforme
+**Priprava vzorčnega skladišča**
+1. Klonirajte [skladišče Windows App SDK Samples](https://github.com/microsoft/WindowsAppSDK-Samples)
+2. Pomaknite se do `Samples/WindowsAIFoundry/cs-winui` za primere uporabe API-ja Windows AI
+3. Pomaknite se do `Samples/WindowsML` za obsežne primere Windows ML
+4. Preglejte [zahteve za gradnjo](https://learn.microsoft.com/windows/apps/windows-app-sdk/system-requirements) za ciljne platforme
 
-**Raziskovanje AI Dev galerije**
-- Raziskujte vzorčne aplikacije in referenčne implementacije
-- Preizkusite Windows AI API-je z interaktivnimi demonstracijami
-- Preglejte izvorno kodo za dobre prakse in vzorce
-- Prepoznajte relevantne vzorce za vaš specifičen primer uporabe
+**Raziskovanje galerije AI Dev Gallery**
+- Raziščite vzorčne aplikacije in referenčne izvedbe
+- Preizkusite API-je Windows AI z interaktivnimi predstavitvami
+- Preglejte izvorno kodo in dobre prakse ter vzorce
+- Določite ustrezne vzorce za svoj primer uporabe
 
-### Faza 2: Izbira in integracija modela
+### 2. faza: izbira in integracija modela
 
 **Analiza zahtev**
-- Določite funkcionalne zahteve za AI zmožnosti
-- Ugotovite omejitve zmogljivosti in cilje optimizacije
+- Določite funkcionalne zahteve za zmogljivosti umetne inteligence
+- Določite omejitve zmogljivosti in cilje optimizacije
 - Ocenite zahteve glede zasebnosti in varnosti
-- Načrtujte arhitekturo namestitve in strategije skaliranja
+- Načrtujte arhitekturo uvajanja in strategije za prilagajanje obremenitvi
 
-**Vrednotenje modela**
-- Uporabite Foundry Local za testiranje odprtokodnih modelov za vaš primer uporabe
-- Primerjajte Windows AI API-je glede na zahteve za prilagojene modele
+**Ocenjevanje modelov**
+- Uporabite Foundry Local za preizkušanje odprtokodnih modelov za svoj primer uporabe
+- Primerjajte API-je Windows AI z zahtevami modelov po meri
 - Ocenite kompromise med velikostjo modela, natančnostjo in hitrostjo sklepanja
-- Prototipirajte integracijske pristope z izbranimi modeli
+- Izdelajte prototipe pristopov integracije z izbranimi modeli
 
-### Faza 3: Razvoj aplikacij
+### 3. faza: razvoj aplikacije
 
-**Jezgro integracije**
-- Implementirajte integracijo Windows AI API z ustrezno obravnavo napak
-- Oblikujte uporabniške vmesnike, ki podpirajo AI delovne tokove
-- Implementirajte strategije predpomnenja in optimizacije za sklepanja modelov
-- Dodajte telemetrijo in spremljanje zmogljivosti AI operacij
+**Osrednja integracija**
+- Vključite API Windows AI z ustrezno obravnavo napak
+- Oblikujte uporabniške vmesnike, prilagojene potekom dela z obdelavo umetne inteligence
+- Uvedite strategije predpomnjenja in optimizacije za sklepanje modelov
+- Dodajte telemetrijo in spremljanje zmogljivosti delovanja umetne inteligence
 
-**Testiranje in validacija**
-- Testirajte aplikacije na različnih konfiguracijah Windows strojne opreme
-- Validirajte metrike zmogljivosti pri različnih obremenitvah
-- Implementirajte avtomatizirano testiranje zanesljivosti AI funkcionalnosti
-- Izvedite testiranje uporabniške izkušnje z AI izboljšavami
+**Preizkušanje in potrjevanje**
+- Preizkusite aplikacije v različnih konfiguracijah strojne opreme Windows
+- Preverite meritve zmogljivosti pri različnih obremenitvah
+- Uvedite samodejno preizkušanje zanesljivosti funkcij umetne inteligence
+- Izvedite preizkuse uporabniške izkušnje s funkcijami, izboljšanimi z umetno inteligenco
 
-### Faza 4: Optimizacija in nameščanje
+### 4. faza: optimizacija in uvedba
 
 **Optimizacija zmogljivosti**
-- Profilirajte zmogljivost aplikacije na ciljni strojni opremi
-- Optimizirajte uporabo pomnilnika in strategije nalaganja modelov
-- Implementirajte prilagodljivo vedenje glede na razpoložljive strojne zmožnosti
-- Dodelajte uporabniško izkušnjo za različne scenarije zmogljivosti
+- Profilirajte zmogljivost aplikacije v ciljnih konfiguracijah strojne opreme
+- Optimizirajte porabo pomnilnika in strategije nalaganja modelov
+- Uvedite prilagodljivo delovanje glede na razpoložljive zmogljivosti strojne opreme
+- Prilagodite uporabniško izkušnjo različnim scenarijem zmogljivosti
 
-**Produkcijsko nameščanje**
-- Pakirajte aplikacije z ustreznimi odvisnostmi AI modelov
-- Implementirajte mehanizme posodobitev modelov in aplikacijske logike
-- Konfigurirajte spremljanje in analitiko produkcijskih okolij
-- Načrtujte strategije uvajanja za podjetja in končne uporabnike
+**Uvedba v produkcijo**
+- Zapakirajte aplikacije z ustreznimi odvisnostmi modelov umetne inteligence
+- Uvedite mehanizme za posodabljanje modelov in logike aplikacije
+- Konfigurirajte spremljanje in analitiko za produkcijska okolja
+- Načrtujte strategije postopne uvedbe za podjetja in potrošnike
 
-## Praktični primeri implementacije
+## Primeri praktične izvedbe
 
-### Primer 1: Pametna aplikacija za obdelavo dokumentov
+### Primer 1: aplikacija za inteligentno obdelavo dokumentov
 
-Izdelajte Windows aplikacijo, ki obdeluje dokumente z več AI zmožnostmi:
+Izdelajte aplikacijo Windows, ki obdeluje dokumente z več zmogljivostmi umetne inteligence:
 
 **Uporabljene tehnologije:**
 - Phi Silica za povzemanje dokumentov in odgovarjanje na vprašanja
-- OCR API-ji za izločanje besedila iz skeniranih dokumentov
+- API-ji OCR za pridobivanje besedila iz optično prebranih dokumentov
 - API-ji za opisovanje slik za analizo grafikonov in diagramov
-- Prilagojeni ONNX modeli za klasifikacijo dokumentov
+- Modeli ONNX po meri za razvrščanje dokumentov
 
-**Pristop implementacije:**
-- Oblikujte modularno arhitekturo s priključnimi AI komponentami
-- Implementirajte asinhrono obdelavo velikih paketov dokumentov
-- Dodajte indikatorje napredka in podporo preklicu za dolgotrajne operacije
-- Vključite zmožnost delovanja brez povezave za obdelavo zaupnih dokumentov
+**Pristop k izvedbi:**
+- Oblikujte modularno arhitekturo z zamenljivimi komponentami umetne inteligence
+- Uvedite asinhrono obdelavo velikih serij dokumentov
+- Dodajte kazalnike napredka in možnost preklica dolgotrajnih opravil
+- Zagotovite delovanje brez povezave za obdelavo občutljivih dokumentov
 
-### Primer 2: Sistem upravljanja zalog za maloprodajo
+### Primer 2: sistem za upravljanje zalog v maloprodaji
 
-Ustvarite AI-podprt sistem zalog za maloprodajne aplikacije:
-
-**Uporabljene tehnologije:**
-- Segmentacija slik za identifikacijo izdelkov
-- Prilagojeni modeli vida za klasifikacijo znamk in kategorij
-- Foundry Local namestitev specializiranih maloprodajnih jezikovnih modelov
-- Integracija z obstoječimi POS in sistemi upravljanja zalog
-
-**Pristop implementacije:**
-- Zgradite integracijo kamere za skeniranje izdelkov v realnem času
-- Implementirajte prepoznavanje črtnih kod in vizualnih izdelkov
-- Dodajte poizvedbe v naravnem jeziku za upravljanje zalog z lokalnimi jezikovnimi modeli
-- Oblikujte skalabilno arhitekturo za distribucijsko namestitev v več trgovinah
-
-### Primer 3: Asistent za zdravstveno dokumentacijo
-
-Razvijte orodje za zdravstveno dokumentacijo z varstvom zasebnosti:
+Ustvarite sistem zalog za maloprodajne aplikacije, ki ga poganja umetna inteligenca:
 
 **Uporabljene tehnologije:**
-- Phi Silica za generiranje medicinskih opomb in podporo kliničnim odločitvam
-- OCR za digitalizacijo ročno napisanih medicinskih zapisov
-- Prilagojeni zdravstveni jezikovni modeli nameščeni preko Windows ML
-- Lokalno shranjevanje vektorjev za pridobivanje medicinskega znanja
+- Segmentacija slik za prepoznavanje izdelkov
+- Modeli vida po meri za razvrščanje blagovnih znamk in kategorij
+- Uvedba specializiranih jezikovnih modelov za maloprodajo prek Foundry Local
+- Integracija z obstoječimi sistemi POS in sistemi za upravljanje zalog
 
-**Pristop implementacije:**
-- Zagotovite popolno delovanje brez povezave za zasebnost pacientov
-- Implementirajte preverjanje in predloge medicinske terminologije
-- Dodajte beleženje revizijskih zapisov za skladnost z regulativo
-- Oblikujte integracijo z obstoječimi sistemi elektronskih zdravstvenih kartonov
+**Pristop k izvedbi:**
+- Vzpostavite integracijo kamere za sprotno skeniranje izdelkov
+- Uvedite prepoznavanje črtnih kod in vizualno prepoznavanje izdelkov
+- Dodajte poizvedbe o zalogah v naravnem jeziku z uporabo lokalnih jezikovnih modelov
+- Oblikujte prilagodljivo arhitekturo za uvedbo v več trgovinah
 
-## Strategije za optimizacijo zmogljivosti
+### Primer 3: pomočnik za zdravstveno dokumentacijo
 
-### Razvoj z zavedanjem strojne opreme
+Razvijte orodje za zdravstveno dokumentacijo, ki varuje zasebnost:
+
+**Uporabljene tehnologije:**
+- Phi Silica za ustvarjanje zdravstvenih zapisov in podporo kliničnemu odločanju
+- OCR za digitalizacijo ročno napisanih zdravstvenih zapisov
+- Medicinski jezikovni modeli po meri, uvedeni prek Windows ML
+- Lokalna vektorska shramba za iskanje zdravstvenega znanja
+
+**Pristop k izvedbi:**
+- Zagotovite popolno delovanje brez povezave za varovanje zasebnosti pacientov
+- Uvedite preverjanje in predloge medicinske terminologije
+- Dodajte beleženje revizijskih sledi za skladnost s predpisi
+- Oblikujte integracijo z obstoječimi sistemi elektronskih zdravstvenih zapisov
+
+## Strategije optimizacije zmogljivosti
+
+### Razvoj ob upoštevanju strojne opreme
 
 **Optimizacija NPU**
-- Oblikujte aplikacije za izkoriščanje zmogljivosti NPU na računalnikih Copilot+
-- Implementirajte prijazno preusmeritev na GPU/CPU na napravah brez NPU
-- Optimizirajte formate modelov za pospeševanje specifično za NPU
-- Spremljajte uporabo NPU in toplotne značilnosti
+- Oblikujte aplikacije tako, da izkoristijo zmogljivosti NPU v računalnikih Copilot+ PC
+- Uvedite nemoten preklop na grafični procesor/in procesor v napravah brez NPU
+- Optimizirajte oblike modelov za pospeševanje, značilno za NPU
+- Spremljajte izkoriščenost NPU in toplotne značilnosti
 
 **Upravljanje pomnilnika**
-- Implementirajte učinkovite strategije nalaganja in predpomnenja modelov
-- Uporabite preslikavo pomnilnika za velike modele za zmanjšanje časa zagona
-- Oblikujte aplikacije, ki varčujejo s pomnilnikom za naprave z omejenimi viri
-- Implementirajte kvantizacijo modelov za optimizacijo pomnilnika
+- Uvedite učinkovite strategije nalaganja in predpomnjenja modelov
+- Za velike modele uporabite preslikavo pomnilnika, da skrajšate čas zagona
+- Oblikujte aplikacije z majhno porabo pomnilnika za naprave z omejenimi viri
+- Za optimizacijo pomnilnika uvedite kvantizacijo modelov
 
-**Učinkovitost baterije**
-- Optimizirajte AI operacije za minimalno porabo energije
-- Implementirajte prilagodljivo obdelavo glede na stanje baterije
-- Oblikujte učinkovito ozadinsko obdelavo za neprekinjene AI operacije
-- Uporabite orodja za profiliranje porabe energije za optimizacijo
+**Učinkovitost porabe baterije**
+- Optimizirajte postopke umetne inteligence za čim manjšo porabo energije
+- Uvedite prilagodljivo obdelavo glede na stanje baterije
+- Oblikujte učinkovito obdelavo v ozadju za neprekinjeno delovanje umetne inteligence
+- Za optimizacijo porabe energije uporabite orodja za profiliranje porabe
 
-### Premisleki o skalabilnosti
+### Vidiki razširljivosti
 
-**Večnitičnost**
-- Oblikujte niti varne AI operacije za vzporedno obdelavo
-- Implementirajte učinkovito razporeditev dela prek razpoložljivih jeder
-- Uporabite vzorce async/await za neblokirajoče AI operacije
-- Načrtujte optimizacijo niti za različne konfiguracije strojne opreme
+**Večnitnost**
+- Oblikujte varne operacije umetne inteligence za sočasno obdelavo
+- Uvedite učinkovito porazdelitev dela med razpoložljiva jedra
+- Uporabite vzorce/async/await za neblokirne operacije umetne inteligence
+- Načrtujte optimizacijo skupine niti za različne konfiguracije strojne opreme
 
-**Strategije predpomnenja**
-- Implementirajte inteligentno predpomnenje za pogosto uporabljene AI operacije
-- Oblikujte strategije poteka predpomnenja za posodobitve modelov
-- Uporabite vztrajno predpomnenje za drage predprocesne operacije
-- Implementirajte distribuirano predpomnenje za scenarije z več uporabniki
+**Strategije predpomnjenja**
+- Uvedite inteligentno predpomnjenje pogosto uporabljenih operacij umetne inteligence
+- Oblikujte strategije razveljavljanja predpomnilnika za posodobitve modelov
+- Za zahtevne operacije predobdelave uporabite trajno predpomnjenje
+- Uvedite porazdeljeno predpomnjenje za scenarije z več uporabniki
 
-## Najboljše prakse za varnost in zasebnost
+## Dobre varnostne prakse in prakse varovanja zasebnosti
 
-### Zaščita podatkov
+### Varstvo podatkov
 
 **Lokalna obdelava**
 - Zagotovite, da občutljivi podatki nikoli ne zapustijo lokalne naprave
-- Implementirajte varno shranjevanje za AI modele in začasne podatke
-- Uporabite varnostne funkcije sistema Windows za peskovnik aplikacij
-- Uporabite šifriranje za shranjene modele in vmesne rezultate obdelave
+- Uvedite varno shranjevanje modelov umetne inteligence in začasnih podatkov
+- Za peskovniško izvajanje aplikacij uporabite varnostne funkcije Windows
+- Šifrirajte shranjene modele in vmesne rezultate obdelave
 
-**Varnost modela**
-- Preverite integriteto modela pred nalaganjem in izvajanjem
-- Implementirajte varne mehanizme posodobitve modela
-- Uporabite podpisane modele za preprečitev spreminjanja
-- Uporabite kontrolni dostop za datoteke modelov in konfiguracije
+**Varnost modelov**
+- Pred nalaganjem in izvajanjem preverite celovitost modelov
+- Uvedite varne mehanizme za posodabljanje modelov
+- Za preprečevanje nedovoljenih sprememb uporabite podpisane modele
+- Uvedite nadzor dostopa do datotek modelov in konfiguracije
 
-### Premisleki skladnosti
+### Vidiki skladnosti
 
-**Usklajenost z regulativo**
-- Oblikujte aplikacije za skladnost z GDPR, HIPAA in drugimi regulativami
-- Implementirajte beleženje revizijskih zapisov za AI odločitvene procese
-- Zagotovite funkcije preglednosti za rezultate, ki jih generira AI
-- Omogočite nadzor uporabnikov nad obdelavo AI podatkov
+**Usklajenost s predpisi**
+- Oblikujte aplikacije tako, da izpolnjujejo zahteve GDPR, HIPAA in drugih predpisov
+- Uvedite beleženje revizijskih sledi za procese odločanja umetne inteligence
+- Zagotovite funkcije za preglednost rezultatov, ustvarjenih z umetno inteligenco
+- Omogočite uporabnikom nadzor nad obdelavo podatkov z umetno inteligenco
 
-**Varnost podjetij**
-- Integrirajte z varnostnimi politikami podjetij Windows
-- Podpirajte upravljano nameščanje preko orodij za poslovno upravljanje
-- Implementirajte kontrole dostopa, ki temeljijo na vlogah za AI funkcije
-- Zagotovite administratorske kontrole za AI funkcionalnosti
+**Varnost v podjetjih**
+- Integrirajte se z varnostnimi pravilniki podjetij Windows
+- Podprite upravljano uvajanje z orodji za upravljanje v podjetjih
+- Uvedite nadzor dostopa do funkcij umetne inteligence na podlagi vlog
+- Zagotovite skrbniški nadzor nad funkcionalnostjo umetne inteligence
 
 ## Odpravljanje težav in razhroščevanje
 
-### Pogoste razvojne težave
+### Pogosti razvojni izzivi
 
 **Težave s konfiguracijo gradnje**
-- Zagotovite konfiguracijo platforme ARM64 za vzorce Windows AI API-jev
-- Preverite združljivost različice Windows App SDK (zahtevana 1.8.1+)
-- Preverite pravilno konfiguracijo identitete paketa (zahtevano za Windows AI API-je)
-- Validirajte podporo orodij za gradnjo različici ciljnega okvira
+- Za vzorce API-ja Windows AI zagotovite konfiguracijo platforme ARM64
+- Preverite združljivost različice Windows App SDK (potrebna je različica 1.8.1 ali novejša)
+- Preverite, ali je identiteta paketa pravilno konfigurirana (potrebno za API-je Windows AI)
+- Preverite, ali orodja za gradnjo podpirajo različico ciljnega ogrodja
 
 **Težave pri nalaganju modelov**
-- Validirajte združljivost ONNX modelov z Windows ML
-- Preverite integriteto datotek modelov in zahteve formata
-- Preverite zahteve strojne zmogljivosti za specifične modele
-- Razširite napake pri dodeljevanju pomnilnika med nalaganjem modela
-- Zagotovite registracijo izvajalskega ponudnika za pospešitev strojne opreme
+- Preverite združljivost modela ONNX z Windows ML
+- Preverite celovitost datoteke modela in zahteve glede oblike
+- Preverite zahteve glede zmogljivosti strojne opreme za posamezne modele
+- Odpravite težave z dodeljevanjem pomnilnika med nalaganjem modela
+- Zagotovite registracijo ponudnika izvajanja za pospeševanje strojne opreme
 
-**Premisleki glede načina nameščanja**
-- **Način brez odvisnosti (Self-Contained)**: Popolnoma podprt z večjo velikostjo namestitve
-- **Način, odvisen od ogrodja (Framework-Dependent)**: Manjši odtis, a zahteva skupni runtime
-- **Nenamestljive aplikacije (Unpackaged Applications)**: Ni več podprto za Windows AI API-je
-- Uporabite `dotnet run -p:Platform=ARM64 -p:SelfContained=true` za samostojno ARM64 namestitev
+**Premisleki glede načina uvajanja**
+- **Samostojni način**: V celoti podprt, vendar poveča velikost uvedbe
+- **Način, odvisen od ogrodja**: Manjši obseg, vendar zahteva skupno izvajalno okolje
+- **Aplikacije brez paketa**: Za API-je Windows AI ni več podprt
+- Uporabite `dotnet run -p:Platform=ARM64 -p:SelfContained=true` za samostojno uvedbo ARM64
 
 **Težave z zmogljivostjo**
-- Profilirajte zmogljivost aplikacij na različnih konfiguracijah strojne opreme
-- Prepoznajte ozka grla v AI obdelovalnih cevovodih
-- Optimizirajte predobdelavo in poobdelavo podatkov
-- Implementirajte spremljanje zmogljivosti in opozarjanje
+- Profilirajte zmogljivost aplikacije v različnih konfiguracijah strojne opreme
+- Poiščite ozka grla v cevovodih obdelave umetne inteligence
+- Optimizirajte operacije predobdelave in naknadne obdelave podatkov
+- Uvedite spremljanje zmogljivosti in opozarjanje
 
-**Težave z integracijo**
-- Razhroščujte težave z integracijo API z ustrezno obravnavo napak
-- Validirajte formate vhodnih podatkov in zahteve za predobdelavo
-- Temeljito testirajte robne primere in pogoje napak
-- Implementirajte obsežno beleženje za razhroščevanje produkcijskih težav
+**Težave pri integraciji**
+- Odpravite težave pri integraciji API-jev z ustrezno obravnavo napak
+- Preverite oblike vhodnih podatkov in zahteve za predobdelavo
+- Temeljito preizkusite robne primere in pogoje napak
+- Uvedite obsežno beleženje za razhroščevanje težav v produkciji
 
 ### Orodja in tehnike za razhroščevanje
 
-**Integracija z Visual Studiom**
-- Uporabite razhroščevalnik AI Toolkita za analizo izvajanja modelov
-- Implementirajte profiliranje zmogljivosti AI operacij
-- Razhroščujte asinhrone AI operacije z ustrezno obravnavo izjem
-- Uporabite orodja za profiliranje pomnilnika za optimizacijo
+**Integracija s programom Visual Studio**
+- Za analizo izvajanja modelov uporabite razhroščevalnik AI Toolkit
+- Uvedite profiliranje zmogljivosti operacij umetne inteligence
+- Razhroščujte asinhrone operacije umetne inteligence z ustrezno obravnavo izjem
+- Za optimizacijo uporabite orodja za profiliranje pomnilnika
 
 **Orodja Windows AI Foundry**
-- Uporabite Foundry Local CLI za testiranje in validacijo modelov
-- Uporabite orodja za testiranje Windows AI API-jev za preverjanje integracije
-- Implementirajte prilagojeno beleženje za spremljanje AI operacij
-- Ustvarite avtomatizirano testiranje za zanesljivost AI funkcionalnosti
+- Za preizkušanje in preverjanje modelov uporabite CLI Foundry Local
+- Za preverjanje integracije uporabite orodja za preizkušanje API-jev Windows AI
+- Uvedite beleženje po meri za spremljanje operacij umetne inteligence
+- Ustvarite samodejne preizkuse za zagotavljanje zanesljivosti funkcij umetne inteligence
 
-## Priprava vaših aplikacij na prihodnost
+## Priprava aplikacij na prihodnost
 
-### Naraščajoče tehnologije
+### Nastajajoče tehnologije
 
 **Strojna oprema naslednje generacije**
-- Oblikujte aplikacije za izkoriščanje prihodnjih zmogljivosti NPU
-- Načrtujte za povečane velikosti in kompleksnost modelov
-- Implementirajte prilagodljive arhitekture za razvijajočo se strojno opremo
-- Razmislite o kvantno-pripravljenih algoritmih za prihodnjo združljivost
+- Oblikujte aplikacije tako, da bodo izkoristile prihodnje zmogljivosti NPU
+- Predvidite večje modele in večjo kompleksnost
+- Uvedite prilagodljive arhitekture za razvijajočo se strojno opremo
+- Za prihodnjo združljivost upoštevajte algoritme, pripravljene na kvantno računalništvo
 
-**Napredne AI zmožnosti**
-- Pripravite se na multimodalno AI integracijo med različnimi vrstami podatkov
-- Načrtujte za sodelovalni AI v realnem času med več napravami
-- Oblikujte za federativno učenje
-- Razmislite o hibridnih arhitekturah rob-oblak inteligence
+**Napredne zmogljivosti umetne inteligence**
+- Pripravite se na multimodalno integracijo umetne inteligence z več vrstami podatkov
+- Načrtujte sodelovalno umetno inteligenco v realnem času med več napravami
+- Oblikujte rešitve za zmožnosti združenega učenja
+- Upoštevajte hibridne arhitekture inteligence na robu omrežja in v oblaku
 
-### Neprestano učenje in prilagajanje
+### Nenehno učenje in prilagajanje
 
 **Posodobitve modelov**
-- Implementirajte tekoče mehanizme posodobitev modelov
-- Oblikujte aplikacije, ki se prilagajajo izboljšanim zmožnostim modelov
-- Načrtujte združljivost nazaj z obstoječimi modeli
-- Implementirajte A/B testiranje za vrednotenje zmogljivosti modelov
+- Uvedite nemotene mehanizme za posodabljanje modelov
+- Oblikujte aplikacije, ki se prilagajajo izboljšanim zmogljivostim modelov
+- Načrtujte združljivost za nazaj z obstoječimi modeli
+- Uvedite testiranje/A/B za ocenjevanje zmogljivosti modelov
 
 **Razvoj funkcij**
-- Oblikujte modularne arhitekture, ki podpirajo nove AI zmogljivosti
-- Načrtujte integracijo naraščajočih Windows AI API-jev
-- Implementirajte signalizacijo funkcij za postopni uvod zmožnosti
-- Oblikujte uporabniške vmesnike, ki se prilagajajo izboljšanim AI funkcijam
+- Oblikujte modularne arhitekture, ki omogočajo dodajanje novih zmogljivosti umetne inteligence
+- Načrtujte integracijo nastajajočih API-jev Windows AI
+- Uvedite zastavice funkcij za postopno uvajanje zmogljivosti
+- Oblikujte uporabniške vmesnike, ki se prilagajajo izboljšanim funkcijam umetne inteligence
 
 ## Zaključek
 
-Razvoj Windows Edge AI predstavlja združitev zmogljivih AI zmožnosti z robustno, varno in skalabilno Windows platformo. Z obvladovanjem ekosistema Windows AI Foundry lahko razvijalci ustvarjajo inteligentne aplikacije, ki nudijo izjemne uporabniške izkušnje ob ohranjanju najvišjih standardov zasebnosti, varnosti in zmogljivosti.
+Razvoj robne umetne inteligence za Windows združuje zmogljive zmožnosti umetne inteligence z robustno, varno in prilagodljivo platformo Windows. Z obvladovanjem ekosistema Windows AI Foundry lahko razvijalci ustvarijo inteligentne aplikacije, ki zagotavljajo izjemno uporabniško izkušnjo ter hkrati izpolnjujejo najvišje standarde zasebnosti, varnosti in zmogljivosti.
 
-Kombinacija Windows AI API-jev, Foundry Local in Windows ML nudi neprimerljivo osnovo za gradnjo naslednje generacije inteligentnih Windows aplikacij. Ker AI še naprej napreduje, Windows platforma zagotavlja, da se vaše aplikacije skalirajo z novimi tehnologijami ob ohranjanju združljivosti in zmogljivosti skozi raznoliko Windows strojno opremo.
+Kombinacija API-jev Windows AI, Foundry Local in Windows ML zagotavlja neprekosljivo osnovo za izdelavo naslednje generacije inteligentnih aplikacij Windows. Ker se umetna inteligenca še naprej razvija, platforma Windows zagotavlja, da bodo vaše aplikacije sledile nastajajočim tehnologijam, pri tem pa ohranile združljivost in zmogljivost v raznolikem ekosistemu strojne opreme Windows.
 
-Ne glede na to, ali gradite potrošniške aplikacije, podjetniške rešitve ali specializirana industrijska orodja, vam razvoj Windows Edge AI omogoča ustvarjanje inteligentnih, odzivnih in globoko integriranih izkušenj, ki izkoriščajo polni potencial sodobnih Windows naprav.
+Ne glede na to, ali izdelujete potrošniške aplikacije, poslovne rešitve ali specializirana orodja za posamezne panoge, vam razvoj robne umetne inteligence za Windows omogoča ustvarjanje inteligentnih, odzivnih in tesno integriranih izkušenj, ki izkoristijo ves potencial sodobnih naprav Windows.
 
 ## Dodatni viri
 
 ### Dokumentacija in učenje
-- [Windows AI Foundry dokumentacija](https://learn.microsoft.com/windows/ai/)
-- [Referenca Windows AI API-jev](https://learn.microsoft.com/windows/ai/apis/)
-- [Začnite z gradnjo aplikacije z Windows AI API-ji](https://learn.microsoft.com/windows/ai/apis/model-setup)
-- [Začetek dela z Foundry Local](https://learn.microsoft.com/windows/ai/foundry-local/get-started/)
+- [Dokumentacija Windows AI Foundry](https://learn.microsoft.com/windows/ai/)
+- [Referenca za API-je Windows AI](https://learn.microsoft.com/windows/ai/apis/)
+- [Začnite izdelovati aplikacijo z API-ji Windows AI](https://learn.microsoft.com/windows/ai/apis/model-setup)
+- [Uvod v Foundry Local](https://learn.microsoft.com/windows/ai/foundry-local/get-started/)
 - [Pregled Windows ML](https://learn.microsoft.com/windows/ai/new-windows-ml/overview/)
-- [Sistemske zahteve Windows App SDK](https://docs.microsoft.com/windows/apps/windows-app-sdk/system-requirements)
-
+- [Sistemske zahteve za Windows App SDK](https://docs.microsoft.com/windows/apps/windows-app-sdk/system-requirements)
 - [Nastavitev razvojnega okolja za Windows App SDK](https://docs.microsoft.com/windows/apps/windows-app-sdk/set-up-your-development-environment)
 - 
 
-### Primeri repozitorijev in kode
-- [Primeri Windows App SDK - Windows AI Foundry](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry)
-- [Primeri Windows App SDK - Windows ML](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML)
-- [Primeri ONNX Runtime Inference](https://github.com/microsoft/onnxruntime-inference-examples)
-- [Repozitorij primerov Windows App SDK](https://github.com/microsoft/WindowsAppSDK-Samples)
+### Vzorčna skladišča in koda
+- [Vzorci Windows App SDK – Windows AI Foundry](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry)
+- [Vzorci Windows App SDK – Windows ML](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML)
+- [Primeri sklepanja z ONNX Runtime](https://github.com/microsoft/onnxruntime-inference-examples)
+- [Skladišče vzorcev Windows App SDK](https://github.com/microsoft/WindowsAppSDK-Samples)
 
 ### Razvojna orodja
-- [AI orodjarna za Visual Studio Code](https://learn.microsoft.com/windows/ai/toolkit/)
-- [AI Dev galerija](https://learn.microsoft.com/windows/ai/ai-dev-gallery/)
-- [Primeri Windows AI](https://learn.microsoft.com/windows/ai/samples/)
+- [AI Toolkit za Visual Studio Code](https://learn.microsoft.com/windows/ai/toolkit/)
+- [AI Dev Gallery](https://learn.microsoft.com/windows/ai/ai-dev-gallery/)
+- [Vzorci Windows AI](https://learn.microsoft.com/windows/ai/samples/)
 - [Orodja za pretvorbo modelov](https://code.visualstudio.com/docs/intelligentapps/modelconversion)
 
 ### Tehnična podpora
 - [Dokumentacija Windows ML](https://learn.microsoft.com/windows/ai/new-windows-ml/overview)
 - [Dokumentacija ONNX Runtime](https://onnxruntime.ai/docs/)
 - [Dokumentacija Windows App SDK](https://docs.microsoft.com/windows/apps/windows-app-sdk/)
-- [Poročanje o težavah - Primeri Windows App SDK](https://github.com/microsoft/WindowsAppSDK-Samples/issues)
+- [Prijavite težave – vzorci Windows App SDK](https://github.com/microsoft/WindowsAppSDK-Samples/issues)
 
 ### Skupnost in podpora
-- [Skupnost razvijalcev za Windows](https://developer.microsoft.com/en-us/windows/)
-- [Windows AI Foundry Blog](https://blogs.windows.com/windowsdeveloper/)
-- [Microsoft Learn AI usposabljanje](https://learn.microsoft.com/training/browse/?products=windows&subjects=artificial-intelligence)
+- [Skupnost razvijalcev Windows](https://developer.microsoft.com/en-us/windows/)
+- [Spletni dnevnik Windows AI Foundry](https://blogs.windows.com/windowsdeveloper/)
+- [Usposabljanje za umetno inteligenco v Microsoft Learn](https://learn.microsoft.com/training/browse/?products=windows&subjects=artificial-intelligence)
 
 ---
 
-*Ta vodnik je zasnovan tako, da se razvija skupaj z hitro napredujočim ekosistemom Windows AI. Redne posodobitve zagotavljajo usklajenost z najnovejšimi zmožnostmi platforme in najboljšimi praksami razvoja.*
+*Ta vodnik se bo razvijal skupaj s hitro napredujočim ekosistemom umetne inteligence Windows. Z rednimi posodobitvami zagotavljamo usklajenost z najnovejšimi zmogljivostmi platforme in najboljšimi praksami razvoja.*
 
-[08. Praktično delo z Microsoft Foundry Local - Celotna orodjarna za razvijalce](../Module08/README.md)
+[08. Praktično delo z Microsoft Foundry Local – celovit nabor orodij za razvijalce](../Module08/README.md)
 
 ---
 

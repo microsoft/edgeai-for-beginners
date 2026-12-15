@@ -1,41 +1,36 @@
-# Сесија 6 Пример: Модели као алати
+# Пример за сесију 6: модели као алати
 
-Овај пример имплементира минимални рутер + регистар алата који бира модел на основу корисничког упита и позива OpenAI-компатибилни крајњи тачку Foundry Local-а.
+Овај пример имплементира минимални рутер и регистар алата који бира модел на основу корисничког упита и позива Foundry Local крајњу тачку компатибилну са OpenAI-јем.
 
-## Фајлови
-- `router.py`: једноставан регистар и хеуристичко рутирање; откривање крајњих тачака + провера здравља.
+## Датотеке
+- `router.py`: једноставан регистар и хеуристичко усмеравање; откривање крајње тачке и провера исправности.
 
 ## Покретање (cmd.exe)
 ```cmd
 cd Module08
 .\.venv\Scripts\activate
-REM Start whatever models you plan to route to
-foundry model run phi-4-mini
-foundry model run qwen2.5-7b
-foundry model run deepseek-r1-7b
-
 python samples\06\router.py "Explain how local-first AI improves privacy in two sentences."
 ```
 
 ## Напомене
-- Рутер користи једноставне хеуристике засноване на кључним речима за избор између алата `general`, `reasoning` и `code` и исписује `/v1/models` при покретању.
-- Конфигуришите преко променљивих окружења:
+- Рутер учитава сваки конфигурисани модел из каталога, одређује његов ID варијанте, покреће опциону веб-услугу SDK-ја и усмерава захтеве помоћу тих ID-јева.
+- Конфигуришите помоћу променљивих окружења:
 ```cmd
-set BASE_URL=http://localhost:8000
-set API_KEY=
 REM Override models per tool
-set GENERAL_MODEL=phi-4-mini
-set REASONING_MODEL=deepseek-r1-7b
-set CODE_MODEL=qwen2.5-7b
+set GENERAL_MODEL=qwen3-0.6b
+set REASONING_MODEL=phi-3.5-mini
+set CODE_MODEL=qwen2.5-0.5b
 REM Or provide a full JSON registry
-set TOOL_REGISTRY={"general":{"model":"phi-4-mini"},"reasoning":{"model":"deepseek-r1-7b"},"code":{"model":"qwen2.5-7b"}}
+set TOOL_REGISTRY={"general":{"model":"qwen3-0.6b"},"reasoning":{"model":"phi-3.5-mini"},"code":{"model":"qwen2.5-0.5b"}}
 ```
 
 ## Референце
-- Foundry Local (Учите): https://learn.microsoft.com/azure/ai-foundry/foundry-local/
-- Интеграција са SDK-овима за инференцију: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
+- Foundry Local (Сазнајте више): https://learn.microsoft.com/azure/ai-foundry/foundry-local/
+- Интегришите са SDK-јевима за инференцију: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
 
 ---
 
-**Одрицање од одговорности**:  
-Овај документ је преведен помоћу услуге за превођење уз помоћ вештачке интелигенције [Co-op Translator](https://github.com/Azure/co-op-translator). Иако се трудимо да обезбедимо тачност, молимо вас да имате у виду да аутоматски преводи могу садржати грешке или нетачности. Оригинални документ на његовом изворном језику треба сматрати меродавним извором. За критичне информације препоручује се професионални превод од стране људи. Не преузимамо одговорност за било каква погрешна тумачења или неспоразуме који могу настати услед коришћења овог превода.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Изјава о одрицању одговорности**:
+Овај документ је преведен коришћењем услуге за аутоматски превод [Co-op Translator](https://github.com/Azure/co-op-translator). Иако тежимо тачности, имајте у виду да аутоматски преводи могу садржати грешке или нетачности. Оригинални документ на његовом изворном језику треба сматрати ауторитативним извором. За критичне информације препоручује се професионални људски превод. Нисмо одговорни за било каква неспоразума или погрешна тумачења која произилазе из коришћења овог превода.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

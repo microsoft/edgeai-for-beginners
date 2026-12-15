@@ -1,15 +1,15 @@
-# Vzorci delavnice - Hitri referenčni karton
+# Primeri delavnice – hitri referenčni priročnik
 
-**Zadnja posodobitev**: 8. oktober 2025
+**Nazadnje posodobljeno**: 8. oktober 2025
 
 ---
 
-## 🚀 Hiter začetek
+## 🚀 Hitri začetek
 
 ```bash
 # 1. Ensure Foundry Local is running
-foundry service status
-foundry model run phi-4-mini
+foundry server status
+foundry run qwen3-0.6b
 
 # 2. Install dependencies
 pip install -r Workshop/requirements.txt
@@ -21,18 +21,18 @@ python -m session01.chat_bootstrap "What is edge AI?"
 
 ---
 
-## 📂 Pregled vzorcev
+## 📂 Pregled primerov
 
-| Seja | Vzorec | Namen | Čas |
-|------|--------|-------|------|
-| 01 | `chat_bootstrap.py` | Osnovni klepet + pretakanje | ~30s |
-| 02 | `rag_pipeline.py` | RAG z vdelavami | ~45s |
-| 02 | `rag_eval_ragas.py` | Ocena RAG | ~60s |
-| 03 | `benchmark_oss_models.py` | Primerjava modelov | ~2m |
-| 04 | `model_compare.py` | SLM proti LLM | ~45s |
-| 05 | `agents_orchestrator.py` | Sistem z več agenti | ~60s |
-| 06 | `models_router.py` | Usmerjanje namenov | ~45s |
-| 06 | `models_pipeline.py` | Večstopenjski proces | ~60s |
+| Seja | Primer | Namen | Čas |
+|---------|--------|---------|------|
+| 01 | `chat_bootstrap.py` | Osnovni klepet + pretakanje | ~30 s |
+| 02 | `rag_pipeline.py` | RAG z vdelavami | ~45 s |
+| 02 | `rag_eval_ragas.py` | Vrednotenje RAG | ~60 s |
+| 03 | `benchmark_oss_models.py` | Primerjalno testiranje modelov | ~2 min |
+| 04 | `model_compare.py` | SLM proti LLM | ~45 s |
+| 05 | `agents_orchestrator.py` | Večagentski sistem | ~60 s |
+| 06 | `models_router.py` | Usmerjanje namenov | ~45 s |
+| 06 | `models_pipeline.py` | Večstopenjski cevovod | ~60 s |
 
 ---
 
@@ -41,10 +41,13 @@ python -m session01.chat_bootstrap "What is edge AI?"
 ### Osnovne
 ```bash
 # Choose model
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
-# Override endpoint (optional)
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Connect to an existing service (optional)
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
+
+# Or bind the local SDK service to a custom port
+set FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Show token usage
 set SHOW_USAGE=1
@@ -57,16 +60,16 @@ set RAG_QUESTION="What is local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 
 # Session 03: Benchmarking
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 set BENCH_STREAM=1
 
 # Session 04: Comparison
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 
 # Session 05: Agents
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_QUESTION="Why use edge AI?"
 
 # Session 06: Pipeline
@@ -75,7 +78,7 @@ set PIPELINE_TASK="Your task here"
 
 ---
 
-## ✅ Validacija in testiranje
+## ✅ Preverjanje in testiranje
 
 ```bash
 # Validate syntax and imports
@@ -98,35 +101,35 @@ python scripts/test_samples.py --verbose
 ### Napaka pri povezavi
 ```bash
 # Check Foundry Local
-foundry service status
+foundry server status
 
 # Start if needed
-foundry service start
-foundry model run phi-4-mini
+foundry server start
+foundry run qwen3-0.6b
 ```
 
 ### Napaka pri uvozu
 ```bash
 # Install missing dependencies
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 
 # Or install all
 pip install -r Workshop/requirements.txt
 ```
 
-### Model ni najden
+### Modela ni mogoče najti
 ```bash
 # List available models
-foundry model ls
+foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 ```
 
 ### Počasno delovanje
 ```bash
 # Use smaller model
-set FOUNDRY_LOCAL_ALIAS=qwen2.5-0.5b
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
 # Reduce benchmark rounds
 set BENCH_ROUNDS=1
@@ -158,13 +161,13 @@ manager, client, model_id = get_client(
 )
 ```
 
-### Obdelava napak
+### Obravnava napak
 ```python
 try:
     manager, client, model_id = get_client(alias)
 except Exception as e:
     print(f"[ERROR] Failed: {e}")
-    print("[INFO] Check: foundry service status")
+    print("[INFO] Check: foundry server status")
     sys.exit(1)
 ```
 
@@ -185,58 +188,59 @@ for chunk in stream:
 
 ## 📊 Izbira modela
 
-| Model | Velikost | Najboljše za | Hitrost |
-|-------|----------|--------------|---------|
-| `qwen2.5-0.5b` | 0.5B | Hitra klasifikacija | ⚡⚡⚡ |
-| `qwen2.5-coder-0.5b` | 0.5B | Hitro generiranje kode | ⚡⚡⚡ |
-| `gemma-2-2b` | 2B | Kreativno pisanje | ⚡⚡ |
-| `phi-3.5-mini` | 3.5B | Koda, prestrukturiranje | ⚡⚡ |
-| `phi-4-mini` | 4B | Splošno, povzetki | ⚡⚡ |
-| `qwen2.5-7b` | 7B | Kompleksno razmišljanje | ⚡ |
+| Model | Velikost | Najprimernejši za | Hitrost |
+|-------|------|----------|-------|
+| `qwen2.5-0.5b` | 0,5B | Hitro razvrščanje | ⚡⚡⚡ |
+| `qwen2.5-coder-0.5b` | 0,5B | Hitro ustvarjanje kode | ⚡⚡⚡ |
+| `qwen3-1.7b` | 1,7B | Ustvarjalno pisanje | ⚡⚡ |
+| `phi-3.5-mini` | 3,5B | Koda, refaktoriranje | ⚡⚡ |
+| `qwen3-0.6b` | 0,6B | Splošna raba, povzemanje | ⚡⚡⚡ |
+| `phi-4-mini` | 4B | Splošna raba, povzemanje | ⚡⚡ |
+| `qwen2.5-7b` | 7B | Kompleksno sklepanje | ⚡ |
 
 ---
 
 ## 🔗 Viri
 
-- **SDK dokumentacija**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- **Hitri referenčni vodič**: `Workshop/FOUNDRY_SDK_QUICKREF.md`
+- **Dokumentacija SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **Hitri pregled**: `Workshop/FOUNDRY_SDK_QUICKREF.md`
 
 ---
 
 ## 💡 Nasveti
 
-1. **Predpomnilnik odjemalcev**: `workshop_utils` to naredi namesto vas
-2. **Uporabite manjše modele**: Za testiranje začnite z `qwen2.5-0.5b`
+1. **Predpomnite odjemalce**: `workshop_utils` poskrbi za predpomnjenje
+2. **Uporabljajte manjše modele**: Začnite z `qwen3-0.6b` za testiranje
 3. **Omogočite statistiko uporabe**: Nastavite `SHOW_USAGE=1` za sledenje žetonom
-4. **Obdelava v serijah**: Obdelajte več pozivov zaporedno
-5. **Znižajte max_tokens**: Zmanjša zakasnitve za hitre odgovore
+4. **Paketna obdelava**: Zaporedno obdelajte več pozivov
+5. **Znižajte max_tokens**: Zmanjša zakasnitev za hitre odgovore
 
 ---
 
-## 🎯 Vzorčni delovni tokovi
+## 🎯 Poteki dela s primeri
 
-### Testiraj vse
+### Preizkusite vse
 ```bash
 python scripts/validate_samples.py
 python scripts/test_samples.py --quick
 ```
 
-### Primerjava modelov
+### Primerjalno testiranje modelov
 ```bash
 cd samples
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 python -m session03.benchmark_oss_models
 ```
 
-### RAG proces
+### Cevovod RAG
 ```bash
 cd samples
 set RAG_QUESTION="What is RAG?"
 python -m session02.rag_pipeline
 ```
 
-### Sistem z več agenti
+### Večagentski sistem
 ```bash
 cd samples
 set AGENT_QUESTION="Why edge AI for healthcare?"
@@ -245,18 +249,18 @@ python -m session05.agents_orchestrator
 
 ---
 
-**Hitri pomočnik**: Zaženite kateri koli vzorec z `--help` iz mape `samples` ali preverite docstring:
+**Hitra pomoč**: Zaženite poljuben primer z `--help` iz imenika `samples` ali preverite dokumentacijski niz:
 ```bash
 python -c "import session01.chat_bootstrap; help(session01.chat_bootstrap)"
 ```
 
 ---
 
-**Vsi vzorci posodobljeni oktobra 2025 z najboljšimi praksami Foundry Local SDK** ✨
+**Vsi primeri so bili posodobljeni oktobra 2025 v skladu z najboljšimi praksami za Foundry Local SDK ✨** ✨
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitne nesporazume ali napačne razlage, ki izhajajo iz uporabe tega prevoda.
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

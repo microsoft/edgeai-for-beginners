@@ -1,162 +1,162 @@
-# EdgeAI za začetnike - delavnica
+# EdgeAI za začetnike – delavnica
 
-> **Praktična učna pot za gradnjo produkcijsko pripravljenih Edge AI aplikacij**
+> **Praktična učna pot za izdelavo produkcijsko pripravljenih aplikacij Edge AI**
 >
-> Obvladajte lokalno uvajanje AI z Microsoft Foundry Local, od prvega klepeta do orkestracije več agentov v 6 progresivnih sejah.
+> Osvojite lokalno uvajanje umetne inteligence z Microsoft Foundry Local, od prvega klepetalnega dokončanja do orkestracije več agentov v šestih postopnih srečanjih.
 
 ---
 
 ## 🎯 Uvod
 
-Dobrodošli na **delavnici EdgeAI za začetnike** - vaš praktični, praktični vodič za gradnjo inteligentnih aplikacij, ki delujejo izključno na lokalni strojni opremi. Ta delavnica pretvori teoretične koncepte Edge AI v resnične veščine skozi postopno zahtevne vaje z uporabo Microsoft Foundry Local in majhnih jezikovnih modelov (SLM).
+Dobrodošli na **delavnici EdgeAI za začetnike** – praktičnem vodniku z vajami za izdelavo inteligentnih aplikacij, ki v celoti delujejo na lokalni strojni opremi. Na tej delavnici boste teoretične koncepte Edge AI pretvorili v praktične veščine z vajami, ki postajajo postopoma zahtevnejše ter uporabljajo Microsoft Foundry Local in majhne jezikovne modele (SLM-i).
 
 ### Zakaj ta delavnica?
 
-**Revolucija Edge AI je tukaj**
+**Revolucija Edge AI je tu**
 
-Organizacije po vsem svetu prehajajo iz AI, odvisnega od oblaka, na robno računalništvo iz treh ključnih razlogov:
+Organizacije po vsem svetu prehajajo od umetne inteligence, odvisne od oblaka, k robnemu računalništvu iz treh ključnih razlogov:
 
-1. **Zasebnost in skladnost** - Obdelava občutljivih podatkov lokalno brez prenosa v oblak (HIPAA, GDPR, finančne regulative)
-2. **Zmogljivost** - Odprava omrežne zakasnitve (50-500 ms lokalno proti 500-2000 ms oblačnega prenosa)
-3. **Nadzor stroškov** - Odprava stroškov na zahtevo API in skaliranje brez oblačnih stroškov
+1. **Zasebnost in skladnost** – občutljive podatke obdelujte lokalno, ne da bi jih pošiljali v oblak (HIPAA, GDPR, finančni predpisi)
+2. **Zmogljivost** – odpravite zakasnitev omrežja (50–500 ms lokalno v primerjavi s 500–2000 ms za povratno pot prek oblaka)
+3. **Nadzor stroškov** – odpravite stroške API-ja na žeton in povečujte obseg brez stroškov oblaka
 
 **Toda Edge AI je drugačen**
 
-Zagon AI na lokalni ravni zahteva nove veščine:
-- Izbor in optimizacija modelov za omejene vire
-- Upravljanje lokalnih storitev in pospeševanje strojne opreme
+Za lokalno izvajanje umetne inteligence potrebujete nova znanja:
+- Izbiranje in optimizacija modelov glede na omejene vire
+- Upravljanje lokalnih storitev in strojno pospeševanje
 - Oblikovanje pozivov za manjše modele
-- Vzorci uvajanja v produkcijo za robne naprave
+- Vzorci za produkcijsko uvajanje v robnih napravah
 
-**Ta delavnica prinaša te veščine**
+**Na tej delavnici boste pridobili ta znanja**
 
-V 6 osredotočenih sejah (~3 ure skupaj) boste napredovali od "Hello World" do uvajanja produkcijsko pripravljenih sistemov z več agenti - vse lokalno na vašem računalniku.
-
----
-
-## 📚 Cilji učenja
-
-Z dokončanjem te delavnice boste sposobni:
-
-### Osnovne kompetence
-1. **Uvajanje in upravljanje lokalnih AI storitev**
-   - Namestitev in konfiguracija Microsoft Foundry Local
-   - Izbor ustreznih modelov za robno uvajanje
-   - Upravljanje življenjskega cikla modelov (prenos, nalaganje, predpomnjenje)
-   - Spremljanje uporabe virov in optimizacija zmogljivosti
-
-2. **Gradnja aplikacij, ki jih poganja AI**
-   - Implementacija lokalnih klepetov, združljivih z OpenAI
-   - Oblikovanje učinkovitih pozivov za majhne jezikovne modele
-   - Upravljanje pretočnih odgovorov za boljšo uporabniško izkušnjo
-   - Integracija lokalnih modelov v obstoječe aplikacije
-
-3. **Ustvarjanje sistemov RAG (Retrieval Augmented Generation)**
-   - Gradnja semantičnega iskanja z vdelavami
-   - Utemeljitev odgovorov LLM v specifičnem znanju
-   - Ocena kakovosti RAG z industrijskimi standardnimi metrikami
-   - Skaliranje od prototipa do produkcije
-
-4. **Optimizacija zmogljivosti modelov**
-   - Primerjava več modelov za vaš primer uporabe
-   - Merjenje zakasnitve, prepustnosti in časa prvega odgovora
-   - Izbor optimalnih modelov glede na kompromis med hitrostjo in kakovostjo
-   - Primerjava kompromisov med SLM in LLM v resničnih scenarijih
-
-5. **Orkestracija sistemov z več agenti**
-   - Oblikovanje specializiranih agentov za različne naloge
-   - Implementacija spomina agentov in upravljanje konteksta
-   - Koordinacija agentov v kompleksnih delovnih tokovih
-   - Pametno usmerjanje zahtev med več modeli
-
-6. **Uvajanje produkcijsko pripravljenih rešitev**
-   - Implementacija obravnave napak in logike ponovnih poskusov
-   - Spremljanje uporabe žetonov in sistemskih virov
-   - Gradnja skalabilnih arhitektur z vzorci model-as-tools
-   - Načrtovanje migracijskih poti od robnega do hibridnega (rob + oblak)
+V šestih osredotočenih srečanjih boste napredovali od osnovnega lokalnega klepetalnega primera do primerjave modelov, pridobivanja informacij in vzorcev za več agentov. Izbirne vaje prilagodite svoji konfiguraciji in razpoložljivemu času.
 
 ---
 
-## 🎓 Rezultati učenja
+## 🎓 Učni cilji
 
-### Kaj boste zgradili
+Po koncu te delavnice boste znali:
 
-Do konca te delavnice boste ustvarili:
+### Ključne kompetence
+1. **Uvajati in upravljati lokalne storitve umetne inteligence**
+   - Namestiti in konfigurirati Microsoft Foundry Local
+   - Izbirati ustrezne modele za uvajanje na robnih napravah
+   - Upravljati življenjski cikel modela (prenos, nalaganje, predpomnjenje)
+   - Spremljati porabo virov in optimizirati zmogljivost
 
-| Seja | Rezultat | Prikazane veščine |
-|------|----------|-------------------|
-| **1** | Klepetalna aplikacija s pretočnim odzivom | Nastavitev storitve, osnovni klepeti, pretočna UX |
-| **2** | RAG sistem z oceno | Vdelave, semantično iskanje, kakovostne metrike |
-| **3** | Benchmarking več modelov | Merjenje zmogljivosti, primerjava modelov |
-| **4** | Primerjalnik SLM proti LLM | Analiza kompromisov, strategije optimizacije |
-| **5** | Orkestrator z več agenti | Oblikovanje agentov, upravljanje spomina, koordinacija |
-| **6** | Sistem za pametno usmerjanje | Zaznavanje namena, izbor modelov, skalabilnost |
+2. **Izdelovati aplikacije, ki uporabljajo umetno inteligenco**
+   - Lokalno izvajati klepetalne dokončitve, združljive z OpenAI
+   - Oblikovati učinkovite pozive za majhne jezikovne modele
+   - Obravnavati pretočne odzive za boljšo uporabniško izkušnjo
+   - Vključevati lokalne modele v obstoječe aplikacije
+
+3. **Ustvarjati sisteme RAG (generiranje z dopolnjevanjem s priklicem) informacij**
+   - Izdelovati semantično iskanje z vdelavami
+   - Utemeljevati odzive LLM na znanju, specifičnem za domeno
+   - Ocenjevati kakovost RAG z metriko, ki je uveljavljena v panogi
+   - Razširiti rešitev od prototipa do produkcije
+
+4. **Optimizirati zmogljivost modelov**
+   - Primerjati več modelov glede na svoj primer uporabe
+   - Meriti zakasnitev, prepustnost in čas do prvega žetona
+   - Izbirati optimalne modele glede na hitrost/in kakovost
+   - Primerjati kompromise med SLM in LLM v resničnih okoliščinah
+
+5. **Orkestrirati sisteme z več agenti**
+   - Oblikovati specializirane agente za različne naloge
+   - Uvajati pomnilnik agentov in upravljanje konteksta
+   - Usklajevati agente v zapletenih potekih dela
+   - Pametno usmerjati zahteve med več modeli
+
+6. **Uvajati produkcijsko pripravljene rešitve**
+   - Uvajati obravnavo napak in logiko ponovnih poskusov
+   - Spremljati porabo žetonov in sistemskih virov
+   - Izdelovati razširljive arhitekture z vzorci modelov kot orodij
+   - Načrtovati poti prehoda z robnih naprav na hibridno okolje (rob in oblak)
+
+---
+
+## 🎓 Učni rezultati
+
+### Kaj boste izdelali
+
+Do konca delavnice boste izdelali:
+
+| Srečanje | Rezultat | Prikazane veščine |
+|---------|-------------|---------------------|
+| **1** | Klepetalna aplikacija s pretočnim odzivanjem | Nastavitev storitve, osnovna dokončanja, pretočna uporabniška izkušnja |
+| **2** | Sistem RAG z vrednotenjem | Vdelave, semantično iskanje, metrike kakovosti |
+| **3** | Zbirka primerjalnih testov za več modelov | Merjenje zmogljivosti, primerjava modelov |
+| **4** | Primerjalnik SLM in LLM | Analiza kompromisov, strategije optimizacije |
+| **5** | Orkestrator več agentov | Zasnova agentov, upravljanje pomnilnika, usklajevanje |
+| **6** | Sistem za inteligentno usmerjanje | Zaznavanje namere, izbira modela, razširljivost |
 
 ### Matrika kompetenc
 
-| Raven veščin | Seja 1-2 | Seja 3-4 | Seja 5-6 |
-|--------------|----------|----------|----------|
-| **Začetnik** | ✅ Nastavitev in osnove | ⚠️ Zahtevno | ❌ Preveč napredno |
-| **Srednje izkušen** | ✅ Hitri pregled | ✅ Osnovno učenje | ⚠️ Razširjeni cilji |
-| **Napreden** | ✅ Hitro napredovanje | ✅ Izpopolnjevanje | ✅ Vzorci za produkcijo |
+| Raven znanja | Srečanje 1–2 | Srečanje 3–4 | Srečanje 5–6 |
+|-------------|-------------|-------------|-------------|
+| **Začetnik** | ✅ Nastavitev in osnove | ⚠️ Zahtevno | ❌ Prezahtevno |
+| **Srednje napredno** | ✅ Hiter pregled | ✅ Ključno učenje | ⚠️ Dodatni izzivi |
+| **Napredno** | ✅ Zlahka opravite | ✅ Izpopolnjevanje | ✅ Produkcijski vzorci |
 
 ### Veščine za kariero
 
 **Po tej delavnici boste pripravljeni na:**
 
-✅ **Gradnjo aplikacij, osredotočenih na zasebnost**
-- Zdravstvene aplikacije za lokalno obdelavo PHI/PII
-- Finančne storitve s skladnostjo z regulativami
-- Vladni sistemi z zahtevami po suverenosti podatkov
+✅ **Izdelavo aplikacij, ki dajejo prednost zasebnosti**
+- Zdravstvene aplikacije za obdelavo PHI/in PII lokalno
+- Finančne storitve z zahtevami glede skladnosti
+- Vladne sisteme, ki potrebujejo suverenost podatkov
 
 ✅ **Optimizacijo za robna okolja**
-- IoT naprave z omejenimi viri
-- Mobilne aplikacije, ki delujejo brez povezave
-- Sistemi za realnočasovno nizko zakasnitev
+- Naprave IoT z omejenimi viri
+- Mobilne aplikacije, zasnovane za delovanje brez povezave
+- Sisteme v realnem času z majhno zakasnitvijo
 
-✅ **Oblikovanje inteligentnih arhitektur**
-- Sistemi z več agenti za kompleksne delovne tokove
-- Hibridne robno-oblačne uvajanja
-- Stroškovno optimizirana AI infrastruktura
+✅ **Zasnovo inteligentnih arhitektur**
+- Sisteme z več agenti za zapletene poteke dela
+- Hibridne uvedbe na robu in v oblaku
+- Infrastrukturo umetne inteligence z optimiziranimi stroški
 
-✅ **Vodenje pobud za Edge AI**
-- Ocena izvedljivosti Edge AI za projekte
-- Izbor ustreznih modelov in ogrodij
-- Arhitektura skalabilnih lokalnih AI rešitev
+✅ **Vodenje pobud Edge AI**
+- Oceniti izvedljivost Edge AI za projekte
+- Izbrati ustrezne modele in ogrodja
+- Načrtovati razširljive lokalne rešitve umetne inteligence
 
 ---
 
-## 🗺️ Struktura delavnice
+## 🗺️ Zgradba delavnice
 
-### Pregled sej (6 sej × 30 minut = 3 ure)
+### Pregled srečanj (6 srečanj × 30 minut = 3 ure)
 
-| Seja | Tema | Fokus | Trajanje |
-|------|------|-------|----------|
-| **1** | Začetek z Foundry Local | Namestitev, validacija, prvi klepeti | 30 min |
-| **2** | Gradnja AI rešitev z RAG | Oblikovanje pozivov, vdelave, ocena | 30 min |
-| **3** | Odprtokodni modeli | Odkritje modelov, benchmarking, izbor | 30 min |
-| **4** | Napredni modeli | SLM proti LLM, optimizacija, ogrodja | 30 min |
-| **5** | Agenti, ki jih poganja AI | Oblikovanje agentov, orkestracija, spomin | 30 min |
-| **6** | Modeli kot orodja | Usmerjanje, povezovanje, strategije skaliranja | 30 min |
+| Srečanje | Tema | Vsebina | Trajanje |
+|---------|-------|-------|----------|
+| **1** | Uvod v Foundry Local | Namestitev, preverjanje, prva dokončanja | 30 min |
+| **2** | Izdelava rešitev umetne inteligence z RAG | Oblikovanje pozivov, vdelave, vrednotenje | 30 min |
+| **3** | Odprtokodni modeli | Odkrivanje, primerjalno testiranje in izbiranje modelov | 30 min |
+| **4** | Najsodobnejši modeli | SLM in LLM, optimizacija, ogrodja | 30 min |
+| **5** | Agenti, ki uporabljajo umetno inteligenco | Zasnova agentov, orkestracija, pomnilnik | 30 min |
+| **6** | Modeli kot orodja | Usmerjanje, povezovanje, strategije za povečanje obsega | 30 min |
 
 ---
 
 ## 🚀 Hiter začetek
 
-### Predpogoji
+### Pogoji
 
 **Sistemske zahteve:**
-- **OS**: Windows 10/11, macOS 11+ ali Linux (Ubuntu 20.04+)
-- **RAM**: najmanj 8 GB, priporočeno 16 GB+
-- **Shramba**: 10 GB+ prostega prostora za modele
-- **CPU**: sodoben procesor s podporo za AVX2
-- **GPU** (neobvezno): združljiv s CUDA ali Qualcomm NPU za pospeševanje
+- **Operacijski sistem**: Windows 10/11, macOS 11+ ali Linux (Ubuntu 20.04+)
+- **Pomnilnik RAM**: Najmanj 8 GB, priporočeno 16 GB ali več
+- **Prostor na disku**: Vsaj 10 GB prostega prostora za modele
+- **Procesor**: Sodoben procesor s podporo za AVX2
+- **GPE** (izbirno): združljiva s CUDA ali NPE Qualcomm za pospeševanje
 
 **Programske zahteve:**
-- **Python 3.8+** ([Prenesi](https://www.python.org/downloads/))
-- **Microsoft Foundry Local** ([Navodila za namestitev](../../../Workshop))
-- **Git** ([Prenesi](https://git-scm.com/downloads))
-- **Visual Studio Code** (priporočeno) ([Prenesi](https://code.visualstudio.com/))
+- **Python 3.11+** ([Prenos](https://www.python.org/downloads/))
+- **Microsoft Foundry Local** ([Navodila za namestitev](#1-install-foundry-local))
+- **Git** ([Prenos](https://git-scm.com/downloads))
+- **Visual Studio Code** (priporočeno) ([Prenos](https://code.visualstudio.com/))
 
 ### Nastavitev v 3 korakih
 
@@ -176,36 +176,36 @@ brew install foundrylocal
 **Preverite namestitev:**
 ```bash
 foundry --version
-foundry service status
+foundry server status
 ```
 
-**Prepričajte se, da Azure AI Foundry Local deluje s fiksnim portom**
+**Za ta primer zaženite Foundry Local z izrecno določenimi vrati**
 
 ```bash
-# Set FoundryLocal to use port 58123 (default)
-foundry service set --port 58123 --show
+# Choose a port for this example; Foundry Local may otherwise use a dynamic port.
+foundry server start --port 58123
 
 # Or use a different port
-foundry service set --port 58000 --show
+foundry server start --port 58000
 ```
 
 **Preverite delovanje:**
 ```bash
 # Check service status
-foundry service status
+foundry server status
 
 # Test the endpoint
 curl http://127.0.0.1:58123/v1/models
 ```
 **Iskanje razpoložljivih modelov**
-Če želite videti, kateri modeli so na voljo v vaši instanci Foundry Local, lahko poizvedujete endpoint modelov:
+Če želite preveriti, kateri modeli so na voljo v vašem primerku Foundry Local, lahko poizvedujete po končni točki za modele:
 
 ```bash
 # cmd/bash/powershell
 foundry model list
 ```
 
-Uporaba spletnega endpointa 
+Uporaba spletne končne točke 
 
 ```bash
 # Windows PowerShell
@@ -235,110 +235,110 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-#### 3. Zaženite svoj prvi vzorec
+#### 3. Zaženite prvi primer
 
 ```bash
 # Start Foundry Local and load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Run the chat bootstrap sample
 cd samples
 python -m session01.chat_bootstrap "What is edge AI?"
 ```
 
-**✅ Uspešno!** Videti bi morali pretočni odgovor o Edge AI.
+**✅ Uspeh!** Prikazati bi se moral pretočni odziv o robni umetni inteligenci.
 
 ---
 
-## 📦 Viri delavnice
+## 📦 Viri za delavnico
 
-### Python vzorci
+### Primeri v Pythonu
 
 Postopni praktični primeri, ki prikazujejo vsak koncept:
 
-| Seja | Vzorec | Opis | Čas izvajanja |
-|------|--------|------|---------------|
-| 1 | [`chat_bootstrap.py`](../../../Workshop/samples/session01/chat_bootstrap.py) | Osnovni in pretočni klepet | ~30s |
-| 2 | [`rag_pipeline.py`](../../../Workshop/samples/session02/rag_pipeline.py) | RAG z vdelavami | ~45s |
-| 2 | [`rag_eval_ragas.py`](../../../Workshop/samples/session02/rag_eval_ragas.py) | Ocena kakovosti RAG | ~60s |
-| 3 | [`benchmark_oss_models.py`](../../../Workshop/samples/session03/benchmark_oss_models.py) | Benchmarking več modelov | ~2-3m |
-| 4 | [`model_compare.py`](../../../Workshop/samples/session04/model_compare.py) | Primerjava SLM proti LLM | ~45s |
-| 5 | [`agents_orchestrator.py`](../../../Workshop/samples/session05/agents_orchestrator.py) | Sistem z več agenti | ~60s |
-| 6 | [`models_router.py`](../../../Workshop/samples/session06/models_router.py) | Usmerjanje na podlagi namena | ~45s |
-| 6 | [`models_pipeline.py`](../../../Workshop/samples/session06/models_pipeline.py) | Večstopenjska cevovodna obdelava | ~60s |
+| Srečanje | Primer | Opis | Čas izvajanja |
+|---------|--------|-------------|----------|
+| 1 | [`chat_bootstrap.py`](../../../Workshop/samples/session01/chat_bootstrap.py) | Osnovni klepet in pretočni odzivi | ~30 s |
+| 2 | [`rag_pipeline.py`](../../../Workshop/samples/session02/rag_pipeline.py) | RAG z vdelavami | ~45 s |
+| 2 | [`rag_eval_ragas.py`](../../../Workshop/samples/session02/rag_eval_ragas.py) | Vrednotenje kakovosti RAG | ~60 s |
+| 3 | [`benchmark_oss_models.py`](../../../Workshop/samples/session03/benchmark_oss_models.py) | Primerjalno testiranje več modelov | ~2–3 min |
+| 4 | [`model_compare.py`](../../../Workshop/samples/session04/model_compare.py) | Primerjava SLM in LLM | ~45 s |
+| 5 | [`agents_orchestrator.py`](../../../Workshop/samples/session05/agents_orchestrator.py) | Sistem z več agenti | ~60 s |
+| 6 | [`models_router.py`](../../../Workshop/samples/session06/models_router.py) | Usmerjanje na podlagi namere | ~45 s |
+| 6 | [`models_pipeline.py`](../../../Workshop/samples/session06/models_pipeline.py) | Večstopenjski cevovod | ~60 s |
 
-### Jupyter zvezki
+### Zvezki Jupyter
 
 Interaktivno raziskovanje z razlagami in vizualizacijami:
 
-| Seja | Zvezek | Opis | Težavnost |
-|------|--------|------|----------|
-| 1 | [`session01_chat_bootstrap.ipynb`](./notebooks/session01_chat_bootstrap.ipynb) | Osnove klepeta in pretočni klepet | ⭐ Začetnik |
-| 2 | [`session02_rag_pipeline.ipynb`](./notebooks/session02_rag_pipeline.ipynb) | Gradnja sistema RAG | ⭐⭐ Srednje |
-| 2 | [`session02_rag_eval_ragas.ipynb`](./notebooks/session02_rag_eval_ragas.ipynb) | Ocena kakovosti RAG | ⭐⭐ Srednje |
-| 3 | [`session03_benchmark_oss_models.ipynb`](./notebooks/session03_benchmark_oss_models.ipynb) | Benchmarking modelov | ⭐⭐ Srednje |
-| 4 | [`session04_model_compare.ipynb`](./notebooks/session04_model_compare.ipynb) | Primerjava modelov | ⭐⭐ Srednje |
+| Srečanje | Zvezek | Opis | Zahtevnost |
+|---------|----------|-------------|------------|
+| 1 | [`session01_chat_bootstrap.ipynb`](./notebooks/session01_chat_bootstrap.ipynb) | Osnove klepeta in pretočni odzivi | ⭐ Začetno |
+| 2 | [`session02_rag_pipeline.ipynb`](./notebooks/session02_rag_pipeline.ipynb) | Izdelava sistema RAG | ⭐⭐ Srednje zahtevno |
+| 2 | [`session02_rag_eval_ragas.ipynb`](./notebooks/session02_rag_eval_ragas.ipynb) | Vrednotenje kakovosti RAG | ⭐⭐ Srednje zahtevno |
+| 3 | [`session03_benchmark_oss_models.ipynb`](./notebooks/session03_benchmark_oss_models.ipynb) | Primerjalno testiranje modelov | ⭐⭐ Srednje zahtevno |
+| 4 | [`session04_model_compare.ipynb`](./notebooks/session04_model_compare.ipynb) | Primerjava modelov | ⭐⭐ Srednje zahtevno |
 | 5 | [`session05_agents_orchestrator.ipynb`](./notebooks/session05_agents_orchestrator.ipynb) | Orkestracija agentov | ⭐⭐⭐ Napredno |
-| 6 | [`session06_models_router.ipynb`](./notebooks/session06_models_router.ipynb) | Usmerjanje na podlagi namena | ⭐⭐⭐ Napredno |
-| 6 | [`session06_models_pipeline.ipynb`](./notebooks/session06_models_pipeline.ipynb) | Orkestracija cevovoda | ⭐⭐⭐ Napredno |
+| 6 | [`session06_models_router.ipynb`](./notebooks/session06_models_router.ipynb) | Usmerjanje namer | ⭐⭐⭐ Napredno |
+| 6 | [`session06_models_pipeline.ipynb`](./notebooks/session06_models_pipeline.ipynb) | Orkestracija cevovodov | ⭐⭐⭐ Napredno |
 
 ### Dokumentacija
 
-Celoviti vodiči in reference:
+Izčrpni vodniki in referenčni dokumenti:
 
-| Dokument | Opis | Uporaba |
-|----------|------|---------|
-| [QUICK_START.md](./QUICK_START.md) | Hiter vodič za nastavitev | Začetek od začetka |
-| [QUICK_REFERENCE.md](./QUICK_REFERENCE.md) | Kratka navodila za ukaze in API | Potrebujete hitre odgovore |
-| [FOUNDRY_SDK_QUICKREF.md](./FOUNDRY_SDK_QUICKREF.md) | Vzorci SDK in primeri | Pisanje kode |
-| [ENV_CONFIGURATION.md](./ENV_CONFIGURATION.md) | Vodič za spremenljivke okolja | Konfiguracija vzorcev |
-| [notebooks/TROUBLESHOOTING.md](./notebooks/TROUBLESHOOTING.md) | Pogoste težave in rešitve | Odpravljanje težav |
+| Dokument | Opis | Kdaj uporabiti |
+|----------|-------------|----------|
+| [QUICK_START.md](./QUICK_START.md) | Vodnik za hitro nastavitev | Začetek od začetka |
+| [QUICK_REFERENCE.md](./QUICK_REFERENCE.md) | Pregled ukazov in API-ja | Ko potrebujete hitre odgovore |
+| [FOUNDRY_SDK_QUICKREF.md](./FOUNDRY_SDK_QUICKREF.md) | Vzorci SDK-ja in primeri | Pri pisanju kode |
+| [ENV_CONFIGURATION.md](./ENV_CONFIGURATION.md) | Vodnik po spremenljivkah okolja | Pri konfiguriranju primerov |
+| [notebooks/TROUBLESHOOTING.md](./notebooks/TROUBLESHOOTING.md) | Pogoste težave in rešitve | Odpravljanje napak |
 
 ---
 
-## 🎓 Priporočila za učne poti
+## 🎓 Priporočila za učno pot
 
-### Za začetnike (3-4 ure)
-1. ✅ Seja 1: Začetek (osredotočite se na nastavitev in osnovni klepet)
-2. ✅ Seja 2: Osnove RAG (sprva preskočite ocenjevanje)
-3. ✅ Seja 3: Enostavno benchmarking (samo 2 modela)
-4. ⏭️ Za zdaj preskočite seje 4-6
-5. 🔄 Vrnite se na seje 4-6 po gradnji prve aplikacije
+### Za začetnike (3–4 ure)
+1. ✅ Srečanje 1: Uvod (osredotočite se na nastavitev in osnovni klepet)
+2. ✅ Srečanje 2: Osnove RAG (vrednotenje sprva izpustite)
+3. ✅ Srečanje 3: Preprosto primerjalno testiranje (samo 2 modela)
+4. ⏭️ Srečanja 4–6 za zdaj izpustite
+5. 🔄 K srečanjem 4–6 se vrnite, ko izdelate prvo aplikacijo
 
 ### Za srednje izkušene razvijalce (3 ure)
-1. ⚡ Seja 1: Hitro preverjanje nastavitve
-2. ✅ Seja 2: Celoten RAG cevovod z ocenjevanjem
-3. ✅ Seja 3: Celoten benchmarking paket
-4. ✅ Seja 4: Optimizacija modelov
-5. ✅ Seje 5-6: Osredotočite se na vzorce arhitekture
+1. ⚡ Srečanje 1: Hitro preverjanje nastavitve
+2. ✅ Srečanje 2: Celoten cevovod RAG z vrednotenjem
+3. ✅ Srečanje 3: Celovita zbirka primerjalnih testov
+4. ✅ Srečanje 4: Optimizacija modelov
+5. ✅ Srečanji 5–6: Osredotočite se na arhitekturne vzorce
 
-### Za napredne praktike (2-3 ure)
-1. ⚡ Seje 1-3: Hitri pregled in preverjanje
-2. ✅ Seja 4: Poglobljena optimizacija
-3. ✅ Seja 5: Arhitektura z več agenti
-4. ✅ Seja 6: Vzorci za produkcijo in skaliranje
-5. 🚀 Razširite: Zgradite logiko za usmerjanje po meri in hibridne uvajanja
+### Za napredne strokovnjake (2–3 ure)
+1. ⚡ Srečanja 1–3: Hiter pregled in preverjanje
+2. ✅ Srečanje 4: Poglobljena optimizacija
+3. ✅ Srečanje 5: Arhitektura z več agenti
+4. ✅ Srečanje 6: Produkcijski vzorci in povečanje obsega
+5. 🚀 Nadgradnja: Izdelajte lastno logiko usmerjanja in hibridne uvedbe
 
 ---
 
-## Paket delavnic (osredotočeni 30-minutni laboratoriji)
+## Paket srečanj delavnice (Osredotočene 30-minutne praktične vaje)
 
-Če sledite strnjeni 6-sejni obliki delavnice, uporabite te namenske vodiče (vsak se ujema z in dopolnjuje širšo dokumentacijo modulov zgoraj):
+Če sledite zgoščeni obliki delavnice s šestimi srečanji, uporabite te namenske vodnike (vsak je povezan s širšo dokumentacijo modulov zgoraj in jo dopolnjuje):
 
-| Seja delavnice | Vodič | Osrednji fokus |
-|----------------|-------|----------------|
-| 1 | [Session01-GettingStartedFoundryLocal](./Session01-GettingStartedFoundryLocal.md) | Namestitev, validacija, zagon phi & GPT-OSS-20B, pospeševanje |
-| 2 | [Session02-BuildAISolutionsRAG](./Session02-BuildAISolutionsRAG.md) | Oblikovanje pozivov, vzorci RAG, CSV & dokumentacija, migracija |
-| 3 | [Session03-OpenSourceModels](./Session03-OpenSourceModels.md) | Integracija Hugging Face, benchmarking, izbor modelov |
-| 4 | [Session04-CuttingEdgeModels](./Session04-CuttingEdgeModels.md) | SLM proti LLM, WebGPU, Chainlit RAG, pospeševanje ONNX |
-| 5 | [Session05-AIPoweredAgents](./Session05-AIPoweredAgents.md) | Vloge agentov, spomin, orodja, orkestracija |
-| 6 | [Session06-ModelsAsTools](./Session06-ModelsAsTools.md) | Usmerjanje, povezovanje, skaliranje poti do Azure |
+| Srečanje delavnice | Vodnik | Glavna vsebina |
+|------------------|-------|------------|
+| 1 | [Session01-GettingStartedFoundryLocal](./Session01-GettingStartedFoundryLocal.md) | Namestitev, preverjanje, zagon phi in GPT-OSS-20B, pospeševanje |
+| 2 | [Session02-BuildAISolutionsRAG](./Session02-BuildAISolutionsRAG.md) | Oblikovanje pozivov, vzorci RAG, utemeljevanje z datotekami CSV in dokumenti, migracija |
+| 3 | [Session03-OpenSourceModels](./Session03-OpenSourceModels.md) | Integracija Hugging Face, primerjalno testiranje, izbiranje modelov |
+| 4 | [Session04-CuttingEdgeModels](./Session04-CuttingEdgeModels.md) | SLM in LLM, WebGPU, RAG s Chainlit, pospeševanje ONNX |
+| 5 | [Session05-AIPoweredAgents](./Session05-AIPoweredAgents.md) | Vloge agentov, pomnilnik, orodja, orkestracija |
+| 6 | [Session06-ModelsAsTools](./Session06-ModelsAsTools.md) | Usmerjanje, povezovanje, pot do povečanja obsega v Azure |
 
-Vsaka datoteka seje vključuje: povzetek, učne cilje, 30-minutni demo potek, začetni projekt, kontrolni seznam za validacijo, odpravljanje težav in reference na uradni Foundry Local Python SDK.
+Vsaka datoteka seje vključuje: povzetek, učne cilje, 30-minutni potek predstavitve, začetni projekt, kontrolni seznam za preverjanje, odpravljanje težav in sklice na uradni Foundry Local Python SDK.
 
 ### Vzorčni skripti
 
-Namestitev odvisnosti delavnice (Windows):
+Namestite odvisnosti delavnice (Windows):
 
 ```powershell
 cd Workshop
@@ -356,149 +356,152 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Če izvajate storitev Foundry Local na drugi (Windows) napravi ali VM iz macOS, izvozite končno točko:
+Če storitev Foundry Local izvajate na drugem (Windows) računalniku ali navideznem računalniku z macOS, izvozite končno točko:
 
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
 | Seja | Skript(i) | Opis |
-|------|-----------|-------|
-| 1 | `samples/session01/chat_bootstrap.py` | Zagon storitve & pretočni klepet |
-| 2 | `samples/session02/rag_pipeline.py` | Minimalni RAG (v pomnilniku vdelane vsebine) |
-|   | `samples/session02/rag_eval_ragas.py` | Ocena RAG z metrikami ragas |
-| 3 | `samples/session03/benchmark_oss_models.py` | Primerjava več modelov glede na zakasnitev & prepustnost |
-| 4 | `samples/session04/model_compare.py` | Primerjava SLM proti LLM (zakasnitev & vzorčni izhod) |
-| 5 | `samples/session05/agents_orchestrator.py` | Raziskovalni → uredniški proces z dvema agentoma |
-| 6 | `samples/session06/models_router.py` | Demo usmerjanja na podlagi namena |
-|   | `samples/session06/models_pipeline.py` | Večstopenjska veriga načrtovanja/izvajanja/izboljšanja |
+|---------|-----------|-------------|
+| 1 | `samples/session01/chat_bootstrap.py` | Zagon storitve in pretočni klepet |
+| 2 | `samples/session02/rag_pipeline.py` | Minimalni RAG (vgnezditve v pomnilniku) |
+|   | `samples/session02/rag_eval_ragas.py` | Vrednotenje RAG z metrikami ragas |
+| 3 | `samples/session03/benchmark_oss_models.py` | Primerjava zakasnitev in prepustnosti več modelov |
+| 4 | `samples/session04/model_compare.py` | Primerjava SLM in LLM (zakasnitev in vzorčni izhod) |
+| 5 | `samples/session05/agents_orchestrator.py` | Raziskovalni cevovod z dvema agentoma → uredniški cevovod |
+| 6 | `samples/session06/models_router.py` | Predstavitev usmerjanja na podlagi namena |
+|   | `samples/session06/models_pipeline.py` | Večstopenjski načrt/izvedi/izpopolni verigo |
 
-### Spremenljivke okolja (skupne za vzorce)
+### Spremenljivke okolja (Skupne za vzorce)
 
 | Spremenljivka | Namen | Primer |
-|---------------|-------|--------|
-| `FOUNDRY_LOCAL_ALIAS` | Privzeti vzdevek enega modela za osnovne vzorce | `phi-4-mini` |
-| `SLM_ALIAS` / `LLM_ALIAS` | Izrecni SLM proti večjemu modelu za primerjavo | `phi-4-mini` / `gpt-oss-20b` |
-| `BENCH_MODELS` | Seznam vzdevkov modelov za primerjavo | `qwen2.5-0.5b,mistral-7b` |
-| `BENCH_ROUNDS` | Ponovitve primerjave na model | `3` |
-| `BENCH_PROMPT` | Poziv, uporabljen pri primerjavi | `Explain retrieval augmented generation briefly.` |
-| `EMBED_MODEL` | Model vdelave sentence-transformers | `sentence-transformers/all-MiniLM-L6-v2` |
-| `RAG_QUESTION` | Preklic testnega vprašanja za RAG proces | `Why use RAG with local inference?` |
-| `AGENT_QUESTION` | Preklic vprašanja za proces agentov | `Explain why edge AI matters for compliance.` |
-| `AGENT_MODEL_PRIMARY` | Vzdevek modela za raziskovalnega agenta | `phi-4-mini` |
-| `AGENT_MODEL_EDITOR` | Vzdevek modela za uredniškega agenta (lahko se razlikuje) | `gpt-oss-20b` |
-| `SHOW_USAGE` | Ko je `1`, izpiše uporabo žetonov na dokončanje | `1` |
-| `RETRY_ON_FAIL` | Ko je `1`, enkrat ponovi pri začasnih napakah klepeta | `1` |
-| `RETRY_BACKOFF` | Sekunde čakanja pred ponovnim poskusom | `1.0` |
+|----------|---------|---------|
+| `FOUNDRY_LOCAL_ALIAS` | Privzeti vzdevek enega modela za osnovne vzorce | `qwen3-0.6b` |
+| `SLM_ALIAS` / `LLM_ALIAS` | Izrecna izbira manjšega ali večjega modela za primerjavo | `qwen3-0.6b` / `qwen2.5-7b` |
+| `BENCH_MODELS` | Z vejicami ločen seznam vzdevkov za primerjalno testiranje | `qwen2.5-0.5b,mistral-7b-v0.2` |
+| `BENCH_ROUNDS` | Ponovitve primerjalnega testiranja na model | `3` |
+| `BENCH_PROMPT` | Poziv, uporabljen pri primerjalnem testiranju | `Explain retrieval augmented generation briefly.` |
+| `EMBED_MODEL` | Model vdelav sentence-transformers | `sentence-transformers/all-MiniLM-L6-v2` |
+| `RAG_QUESTION` | Preglasitev testne poizvedbe za cevovod RAG | `Why use RAG with local inference?` |
+| `AGENT_QUESTION` | Preglasitev poizvedbe za cevovod agentov | `Explain why edge AI matters for compliance.` |
+| `AGENT_MODEL_PRIMARY` | Vzdevek modela za raziskovalnega agenta | `qwen3-0.6b` |
+| `AGENT_MODEL_EDITOR` | Vzdevek modela za uredniškega agenta (se lahko razlikujeta) | `gpt-oss-20b` |
+| `SHOW_USAGE` | Ko `1`, izpiše porabo žetonov za vsak zaključek | `1` |
+| `RETRY_ON_FAIL` | Ko `1`, enkrat ponovi poskus ob prehodnih napakah klepeta | `1` |
+| `RETRY_BACKOFF` | Število sekund čakanja pred ponovnim poskusom | `1.0` |
 
-Če spremenljivka ni nastavljena, skripti privzeto uporabijo smiselne nastavitve. Za enomodelne demonstracije običajno potrebujete le `FOUNDRY_LOCAL_ALIAS`.
+Če spremenljivka ni nastavljena, skripti uporabijo smiselne privzete vrednosti. Za predstavitve z enim modelom običajno potrebujete samo `FOUNDRY_LOCAL_ALIAS`.
 
 ### Pomožni modul
 
-Vsi vzorci zdaj delijo pripomoček `samples/workshop_utils.py`, ki omogoča:
+Vsi vzorci zdaj uporabljajo skupni pomožni modul `samples/workshop_utils.py` ki zagotavlja:
 
-* Ustvarjanje predpomnjenega `FoundryLocalManager` + OpenAI odjemalca
-* Pomočnika `chat_once()` z opcijskim ponovnim poskusom + prikazom uporabe
-* Preprosto poročanje o uporabi žetonov (omogočeno z `SHOW_USAGE=1`)
+* Predpomnjeno `FoundryLocalManager` + ustvarjanje odjemalca OpenAI
+* `chat_once()` pomožni modul z izbirnim ponovnim poskusom in izpisom porabe
+* Preprosto poročanje o porabi žetonov (omogočite z `SHOW_USAGE=1`)
 
-To zmanjšuje podvajanje in poudarja najboljše prakse za učinkovito lokalno orkestracijo modelov.
+S tem se zmanjša podvajanje in poudarijo najboljše prakse za učinkovito usklajevanje lokalnih modelov.
 
 ## Izbirne izboljšave (med sejami)
 
-| Tema | Izboljšava | Seje | Okolje / Preklop |
-|------|------------|------|------------------|
-| Determinizem | Fiksna temperatura + stabilni nabori pozivov | 1–6 | Nastavite `temperature=0`, `top_p=1` |
-| Vidnost uporabe žetonov | Poučevanje o stroških/učinkovitosti | 1–6 | `SHOW_USAGE=1` |
-| Pretok prvega žetona | Metrična zakasnitev zaznave | 1,3,4,6 | `BENCH_STREAM=1` (primerjava) |
-| Odpornost pri ponovnem poskusu | Obvladovanje začasnega hladnega zagona | Vse | `RETRY_ON_FAIL=1` + `RETRY_BACKOFF` |
-| Večmodelni agenti | Specializacija vlog | 5 | `AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR` |
-| Prilagodljivo usmerjanje | Namenske + stroškovne heuristike | 6 | Razširite usmerjevalnik z logiko eskalacije |
-| Vektorski pomnilnik | Dolgoročni semantični spomin | 2,5,6 | Integrirajte FAISS/Chroma vdelani indeks |
-| Izvoz sledi | Revizija & ocena | 2,5,6 | Dodajte JSON vrstice na korak |
-| Kakovostne metrike | Kvalitativno sledenje | 3–6 | Sekundarni pozivi za ocenjevanje |
-| Testi delovanja | Hitro preverjanje pred delavnico | Vse | `python Workshop/tests/smoke.py` |
+| Tema | Izboljšava | Seje | Preklop / okoljske spremenljivke |
+|-------|-------------|----------|--------------|
+| Determinističnost | Fiksna temperatura in stabilni nabori pozivov | 1–6 | Nastavite `temperature=0`, `top_p=1` |
+| Vidnost porabe žetonov | Dosledno učenje o/stroškovni učinkovitosti | 1–6 | `SHOW_USAGE=1` |
+| Pretakanje prvega žetona | Merilo zaznane zakasnitve | 1,3,4,6 | `BENCH_STREAM=1` (primerjalno testiranje) |
+| Odpornost pri ponovnih poskusih | Obravnava prehodnega hladnega zagona | Vse | `RETRY_ON_FAIL=1` + `RETRY_BACKOFF` |
+| Agenti z več modeli | Specializacija različnih vlog | 5 | `AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR` |
+| Prilagodljivo usmerjanje | Hevristike namena in stroškov | 6 | Razširite usmerjevalnik z logiko stopnjevanja |
+| Vektorski pomnilnik | Dolgoročni semantični priklic | 2,5,6 | Vključite FAISS/indeks vdelav Chroma |
+| Izvoz sledi | Revizija in vrednotenje | 2,5,6 | Dodajanje vrstic JSON za vsak korak |
+| Rubrike kakovosti | Kvalitativno spremljanje | 3–6 | Pozivi za sekundarno ocenjevanje |
+| Preizkusi delovanja | Hitro preverjanje pred delavnico | Vse | `python Workshop/tests/smoke.py` |
 
-### Deterministični hitri začetek
+### Hiter deterministični začetek
 
 ```powershell
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 python Workshop\tests\smoke.py
 ```
 
-Pričakujte stabilno število žetonov pri ponavljajočih se identičnih vnosih.
+Pri ponavljajočih se enakih vhodih pričakujte stabilno število žetonov.
 
-### Ocena RAG (Seja 2)
+### Vrednotenje RAG (Seja 2)
 
-Uporabite `rag_eval_ragas.py` za izračun ustreznosti odgovorov, zanesljivosti in natančnosti konteksta na majhnem sintetičnem naboru podatkov:
+Uporabite `rag_eval_ragas.py` za izračun ustreznosti odgovora, zvestobe in natančnosti konteksta na majhnem sintetičnem naboru podatkov:
 
 ```powershell
 cd Workshop/samples
 python -m session02.rag_eval_ragas
 ```
 
-Razširite tako, da zagotovite večji JSONL z vprašanji, konteksti in resničnimi podatki, nato pa ga pretvorite v Hugging Face `Dataset`.
+Razširite tako, da podate večjo datoteko JSONL z vprašanji, konteksti in pravilnimi odgovori, nato pa jo pretvorite v obliko Hugging Face `Dataset`.
 
-## Dodatek k natančnosti ukazov CLI
+## Dodatek o pravilnosti ukazov CLI
 
-Delavnica namerno uporablja samo trenutno dokumentirane/stabilne ukaze Foundry Local CLI.
+Delavnica namenoma uporablja samo trenutno dokumentirane / stabilne ukaze Foundry Local CLI.
 
-### Referencirani stabilni ukazi
+### Uporabljeni stabilni ukazi
 
 | Kategorija | Ukaz | Namen |
-|------------|------|-------|
-| Jedro | `foundry --version` | Prikaže nameščeno različico |
-| Storitev | `foundry service start` | Zažene lokalno storitev (če ni samodejno) |
-| Storitev | `foundry service status` | Prikaže stanje storitve |
-| Modeli | `foundry model list` | Prikaže katalog / razpoložljive modele |
-| Modeli | `foundry model download <alias>` | Prenese uteži modela v predpomnilnik |
-| Modeli | `foundry model run <alias>` | Zažene (naloži) model lokalno; kombinirajte z `--prompt` za enkratni zagon |
-| Modeli | `foundry model unload <alias>` / `foundry model stop <alias>` | Odstrani model iz pomnilnika (če je podprto) |
-| Predpomnilnik | `foundry cache list` | Prikaže predpomnjene (prenesene) modele |
+|----------|---------|---------|
+| Osnovno | `foundry --version` | Prikaz nameščene različice |
+| Storitev | `foundry server start` | Zagon lokalne storitve (če ni zagnana samodejno) |
+| Storitev | `foundry server status` | Prikaz stanja storitve |
+| Modeli | `foundry model list` | Seznam kataloga / razpoložljivi modeli |
+| Modeli | `foundry model download <alias>` | Prenos uteži modela v predpomnilnik |
+| Modeli | `foundry run <alias>` | Zagon modela; CLI ga po potrebi prenese |
+| Modeli | `foundry model unload <alias>` | Odstranitev modela iz pomnilnika |
+| Modeli | `foundry complete <model> "<prompt>"` | Pošiljanje enkratnega poziva |
+| Storitev | `foundry server stop` | Ustavitev strežnika Foundry Local |
+| Predpomnilnik | `foundry cache remove <alias>` | Odstranitev modela iz predpomnilnika |
+| Predpomnilnik | `foundry cache list` | Seznam predpomnjenih (prenesenih) modelov |
 
 ### Vzorec enkratnega poziva
 
-Namesto zastarelega podukaza `model chat` uporabite:
+Namesto opuščenega `model chat` podukaza uporabite:
 
 ```powershell
-foundry model run <alias> --prompt "Your question here"
+foundry complete <alias> "Your question here"
 ```
 
-To izvede en cikel poziva/odgovora in nato konča.
+S tem se izvede en cikel odgovora na en poziv/in nato program konča.
 
-### Odstranjeni / izogibani vzorci
+### Odstranjeni / Izogibajte se vzorcem
 
-| Zastareli / nedokumentirani | Nadomestni / smernice |
-|-----------------------------|-----------------------|
-| `foundry model chat <model> "..."` | `foundry model run <model> --prompt "..."` |
-| `foundry model list --running` | Uporabite običajni `foundry model list` + nedavne aktivnosti / dnevnike |
-| `foundry model list --cached` | `foundry cache list` |
-| `foundry model stats <model>` | Uporabite primerjalni Python skript + orodja OS (Upravitelj opravil / `nvidia-smi`) |
+| Opuščeno / Nedokumentirano | Zamenjava / Smernice |
+|---------------------------|------------------------|
+| `foundry model chat <model> "..."` | `foundry complete <model> "..."` |
+| `foundry model list --running` | Uporabite navadni `foundry model list` |
+| `foundry model list --cached` | Uporabite `foundry cache list` |
+| `foundry model stats <model>` | Uporabite skript za primerjalno testiranje v Pythonu in orodja OS (Upravitelj opravil / `nvidia-smi`) |
 | `foundry model benchmark ...` | `samples/session03/benchmark_oss_models.py` |
 
-### Primerjava & telemetrija
+### Primerjalno testiranje in telemetrija
 
-- Zakasnitev, p95, žetoni/sekundo: `samples/session03/benchmark_oss_models.py`
-- Zakasnitev prvega žetona (pretok): nastavite `BENCH_STREAM=1`
-- Uporaba virov: OS monitorji (Upravitelj opravil, Activity Monitor, `nvidia-smi`).
+- Zakasnitev, p95, žetoni/na sekundo: `samples/session03/benchmark_oss_models.py`
+- Zakasnitev do prvega žetona (pretakanje): nastavite `BENCH_STREAM=1`
+- Poraba virov: sistemski nadzorniki (Upravitelj opravil, Nadzornik dejavnosti, `nvidia-smi`).
 
-Ko se novi ukazi telemetrije CLI stabilizirajo, jih je mogoče vključiti z minimalnimi urejanji v markdown datotekah sej.
+Ko se novi ukazi telemetrije CLI ustalijo v izvorni kodi, jih je mogoče vključiti z minimalnimi spremembami v datoteke Markdown za seje.
 
-### Samodejni nadzor linterja
+### Samodejno preverjanje z linterjem
 
-Samodejni linter preprečuje ponovno uvedbo zastarelih CLI vzorcev znotraj blokov kode v markdown datotekah:
+Samodejni linter preprečuje ponovno uvedbo opuščenih vzorcev CLI v blokih kode z omejitvami v datotekah Markdown:
 
 Skript: `Workshop/scripts/lint_markdown_cli.py`
 
-Zastareli vzorci so blokirani znotraj ograjenih kodnih blokov.
+Opuščeni vzorci so v blokih kode z omejitvami prepovedani.
 
 Priporočene zamenjave:
-| Zastareli | Nadomestni |
-|-----------|------------|
-| `foundry model chat <a> "..."` | `foundry model run <a> --prompt "..."` |
+| Opuščeno | Zamenjava |
+|------------|-------------|
+| `foundry model chat <a> "..."` | `foundry complete <a> "..."` |
 | `model list --running` | `model list` |
 | `model list --cached` | `cache list` |
-| `model stats` | Primerjalni skript + sistemska orodja |
+| `model stats` | Skript za primerjalno testiranje in sistemska orodja |
 | `model benchmark` | `samples/session03/benchmark_oss_models.py` |
 | `model list --available` | `model list` |
 
@@ -507,49 +510,49 @@ Zaženite lokalno:
 python Workshop\scripts\lint_markdown_cli.py --verbose
 ```
 
-GitHub Action: `.github/workflows/markdown-cli-lint.yml` se zažene ob vsakem pushu & PR.
+Dejanje GitHub: `.github/workflows/markdown-cli-lint.yml` se zažene ob vsakem potisku in zahtevku za vključitev sprememb.
 
-Izbirni pre-commit hook:
+Izbirni kavelj pre-commit:
 ```bash
 echo "python Workshop/scripts/lint_markdown_cli.py" > .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 ```
 
-## Hitri prehod iz CLI → SDK
+## Hitra primerjalna tabela za prehod s CLI na SDK
 
-| Naloga | CLI enovrstični ukaz | SDK (Python) ekvivalent | Opombe |
-|--------|-----------------------|-------------------------|--------|
-| Zaženi model enkrat (poziv) | `foundry model run phi-4-mini --prompt "Hello"` | `manager=FoundryLocalManager("phi-4-mini"); client=OpenAI(base_url=manager.endpoint, api_key=manager.api_key or "not-needed"); client.chat.completions.create(model=manager.get_model_info("phi-4-mini").id, messages=[{"role":"user","content":"Hello"}])` | SDK samodejno zažene storitev & predpomnjenje |
-| Prenesi (predpomni) model | `foundry model download qwen2.5-0.5b` | `FoundryLocalManager("qwen2.5-0.5b")  # sproži prenos/nalaganje` | Manager izbere najboljšo različico, če vzdevek ustreza več gradnjam |
-| Prikaži katalog | `foundry model list` | `# uporabite manager za vsak vzdevek ali vzdržujte znan seznam` | CLI združuje; SDK trenutno po vzdevkih |
-| Prikaži predpomnjene modele | `foundry cache list` | `manager.list_cached_models()` | Po inicializaciji managerja (katerikoli vzdevek) |
-| Pridobi URL končne točke | (implicitno) | `manager.endpoint` | Uporablja se za ustvarjanje OpenAI-kompatibilnega odjemalca |
-| Ogrevanje modela | `foundry model run <alias>` nato prvi poziv | `chat_once(alias, messages=[...])` (pripomoček) | Pripomočki obravnavajo začetno zakasnitev hladnega zagona |
-| Merjenje zakasnitve | `python -m session03.benchmark_oss_models` | `import benchmark_oss_models` (ali nov izvozni skript) | Prednost ima skript za dosledne meritve |
-| Ustavi / odstrani model | `foundry model unload <alias>` | (Ni izpostavljeno – ponovno zaženite storitev / proces) | Običajno ni potrebno za potek delavnice |
-| Pridobi uporabo žetonov | (oglejte si izhod) | `resp.usage.total_tokens` | Na voljo, če backend vrne objekt uporabe |
+| Opravilo | Enovrstični ukaz CLI | Enakovredno v (SDK za Python) SDK | Opombe |
+|------|---------------|-------------------------|-------|
+| Enkratni zagon modela (poziv) | `foundry complete qwen3-0.6b "Hello"` | Inicializirajte `FoundryLocalManager` z `Configuration`, uporabite `manager.catalog.get_model("qwen3-0.6b")`, prenesite/ga, pokličite `manager.start_web_service()`in nato uporabite `manager.urls[0] + "/v1"` | Vzorec za singleton v SDK 2.5.0 in izbirno spletno storitev |
+| Prenos (predpomnilnik) modela | `foundry model download qwen2.5-0.5b` | `model = manager.catalog.get_model("qwen2.5-0.5b"); model.download()` | Razrešite model iz kataloga SDK |
+| Seznam kataloga | `foundry model list` | `# use manager for each alias or maintain known list` | CLI združuje; SDK trenutno ustvari instanco za vsak vzdevek posebej |
+| Seznam predpomnjenih modelov | `foundry cache list` | Z orodjem Foundry Local CLI preglejte prenesene modele | SDK 2.5.0 upravlja modele prek kataloga |
+| Pridobitev URL-ja končne točke | (implicitno) | `manager.urls[0] + "/v1"` | Zahteva konfiguracijo izbirne spletne storitve |
+| Ogrevanje modela | `foundry run <alias>` nato prvi poziv | `chat_once(alias, messages=[...])` (pripomoček) | Pripomočki poskrbijo za začetno ogrevanje ob hladni zakasnitvi |
+| Merjenje zakasnitve | `python -m session03.benchmark_oss_models` | `import benchmark_oss_models` (ali nov skript za izvoz) | Za dosledne meritve raje uporabite skript |
+| Ustavitev / odstranitev modela iz pomnilnika | `foundry model unload <alias>` | (Ni na voljo – znova zaženite storitev / postopek) | Običajno ni potrebno za potek delavnice |
+| Pridobitev porabe žetonov | (ogled izhoda) | `resp.usage.total_tokens` | Na voljo, če zaledni sistem vrne objekt porabe |
 
-## Izvoz primerjalnega markdowna
+## Izvoz primerjalnega preizkusa v Markdown
 
-Uporabite skript `Workshop/scripts/export_benchmark_markdown.py` za izvedbo sveže primerjave (ista logika kot `samples/session03/benchmark_oss_models.py`) in ustvarjanje GitHub-prijazne markdown tabele ter surovega JSON-a.
+Uporabite skript `Workshop/scripts/export_benchmark_markdown.py` za izvedbo novega primerjalnega preizkusa (enaka logika kot pri `samples/session03/benchmark_oss_models.py`) in ustvarjanje tabele Markdown, primerne za GitHub, ter neobdelanega JSON-a.
 
 ### Primer
 
 ```powershell
-python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b,mistral-7b" --prompt "Explain retrieval augmented generation briefly." --rounds 3 --output benchmark_report.md
+python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b,mistral-7b-v0.2" --prompt "Explain retrieval augmented generation briefly." --rounds 3 --output benchmark_report.md
 ```
 
 Ustvarjene datoteke:
 | Datoteka | Vsebina |
-|----------|---------|
-| `benchmark_report.md` | Markdown tabela + namigi za interpretacijo |
-| `benchmark_report.json` | Surovo polje metrik (za primerjavo / sledenje trendom) |
+|------|----------|
+| `benchmark_report.md` | Tabela Markdown in namigi za razlago |
+| `benchmark_report.json` | Neobdelana matrika meritev (za primerjanje razlik / spremljanje trendov) |
 
-Nastavite `BENCH_STREAM=1` v okolju za vključitev zakasnitve prvega žetona, če je podprto.
+Nastavite `BENCH_STREAM=1` v okolju, da vključite zakasnitev do prvega žetona, če je podprta.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitne nesporazume ali napačne razlage, ki izhajajo iz uporabe tega prevoda.
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

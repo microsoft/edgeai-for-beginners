@@ -1,251 +1,255 @@
-# Modul 08: Praktično iskustvo s Microsoft Foundry Local - Kompletan alat za razvoj
+# Modul 08: Praktični rad s Microsoft Foundry Local – cjelovit alatni komplet za razvojne inženjere
 
 ## Pregled
 
-[Microsoft Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) predstavlja novu generaciju razvoja AI tehnologije na rubnim uređajima, omogućujući programerima moćne alate za izgradnju, implementaciju i skaliranje AI aplikacija lokalno, uz besprijekornu integraciju s Azure AI Foundry. Ovaj modul pruža sveobuhvatan pregled Foundry Local-a, od instalacije do naprednog razvoja agenata.
+[Microsoft Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) predstavlja sljedeću generaciju razvoja rubne umjetne inteligencije te razvojnim inženjerima pruža napredne alate za lokalnu izradu, implementaciju i skaliranje aplikacija umjetne inteligencije uz neometanu integraciju s Azure AI Foundryjem. Ovaj modul pruža sveobuhvatan pregled Foundry Locala, od instalacije do naprednog razvoja agenata.
 
 **Ključne tehnologije:**
 - Microsoft Foundry Local CLI i SDK
-- Integracija s Azure AI Foundry
-- Lokalna inferencija modela
-- Predmemoriranje i optimizacija modela na uređaju
+- Integracija s Azure AI Foundryjem
+- Lokalno izvođenje modela na uređaju
+- Lokalno predmemoriranje i optimizacija modela
 - Arhitekture temeljene na agentima
 
 ## Ciljevi učenja
 
-Nakon završetka ovog modula, moći ćete:
+Po završetku ovog modula moći ćete:
 
-- **Savladati Foundry Local**: Instalirati, konfigurirati i optimizirati za razvoj na Windows 11
-- **Implementirati raznolike modele**: Pokretati phi, qwen, deepseek i GPT modele lokalno pomoću CLI naredbi
-- **Izraditi produkcijska rješenja**: Kreirati AI aplikacije s naprednim inženjeringom upita i integracijom podataka
-- **Iskoristiti otvoreni ekosustav**: Integrirati modele iz Hugging Face-a i doprinose zajednice
-- **Razviti AI agente**: Izraditi inteligentne agente s mogućnostima utemeljenja i orkestracije
-- **Primijeniti obrasce za poduzeća**: Kreirati modularna, skalabilna AI rješenja za produkcijsku implementaciju
+- **Ovladati platformom Foundry Local**: Instalirati, konfigurirati i optimizirati okruženje za razvoj u sustavu Windows 11
+- **Implementirati različite modele**: Lokalno pokretati modele phi, qwen, deepseek i GPT pomoću CLI naredbi
+- **Izrađivati produkcijska rješenja**: Izrađivati aplikacije umjetne inteligencije uz napredno oblikovanje upita i integraciju podataka
+- **Iskoristiti ekosustav otvorenog koda**: Integrirati modele Hugging Facea i doprinose zajednice
+- **Razvijati agente umjetne inteligencije**: Izrađivati inteligentne agente s mogućnostima utemeljenja i orkestracije
+- **Primijeniti obrasce za poduzeća**: Izrađivati modularna, skalabilna rješenja umjetne inteligencije za produkcijsku implementaciju
 
-## Struktura sesije
+## Struktura sesija
 
-### [1: Početak rada s Foundry Local](./01.FoundryLocalSetup.md)
-**Fokus**: Instalacija, postavljanje CLI-a, implementacija modela i optimizacija hardvera
+### [1: Početak rada s Foundry Localom](./01.FoundryLocalSetup.md)
+**Fokus**: Instalacija, postavljanje CLI-ja, implementacija modela i optimizacija hardvera
 
-**Ključne teme**: Kompletna instalacija • CLI naredbe • Predmemoriranje modela • Ubrzanje hardvera • Implementacija više modela
+**Ključne teme**: Cjelovita instalacija • CLI naredbe • Predmemoriranje modela • Hardversko ubrzanje • Implementacija više modela
 
-**Primjer**: [REST Chat Quickstart](./samples/01/README.md) • [OpenAI SDK Integracija](./samples/02/README.md) • [Otkrivanje i testiranje modela](./samples/03/README.md)
+**Primjer**: [Brzi početak za REST chat](./samples/01/README.md) • [Integracija s OpenAI SDK-om](./samples/02/README.md) • [Otkrivanje i testiranje performansi modela](./samples/03/README.md)
 
-**Trajanje**: 2-3 sata | **Razina**: Početnik
-
----
-
-### [2: Izgradnja AI rješenja s Azure AI Foundry](./02.AzureAIFoundryIntegration.md)
-**Fokus**: Napredni inženjering upita, integracija podataka i povezivanje s oblakom
-
-**Ključne teme**: Inženjering upita • Integracija podataka • Azure radni tokovi • Optimizacija performansi • Praćenje
-
-**Primjer**: [Chainlit RAG aplikacija](./samples/04/README.md)
-
-**Trajanje**: 2-3 sata | **Razina**: Srednja
+**Trajanje**: 2–3 sata | **Razina**: Početna
 
 ---
 
-### [3: Otvoreni modeli u Foundry Local](./03.OpenSourceModels.md)
-**Fokus**: Integracija Hugging Face-a, strategije BYOM i modeli zajednice
+### [2: Izrada rješenja umjetne inteligencije uz Azure AI Foundry](./02.AzureAIFoundryIntegration.md)
+**Fokus**: Napredno oblikovanje upita, integracija podataka i povezivost s oblakom
 
-**Ključne teme**: Integracija Hugging Face-a • Donošenje vlastitog modela • Uvidi iz Model Mondays • Doprinosi zajednice • Odabir modela
+**Ključne teme**: Oblikovanje upita • Integracija podataka • Tijekovi rada u Azureu • Optimizacija performansi • Nadzor
+
+**Primjer**: [Aplikacija RAG s Chainlitom](./samples/04/README.md)
+
+**Trajanje**: 2–3 sata | **Razina**: Srednja
+
+---
+
+### [3: Modeli otvorenog koda u Foundry Localu](./03.OpenSourceModels.md)
+**Fokus**: Integracija s Hugging Faceom, strategije BYOM i modeli zajednice
+
+**Ključne teme**: Integracija s Hugging Faceom • Donesite vlastiti model • Uvidi iz serije Model Mondays • Doprinosi zajednice • Odabir modela
 
 **Primjer**: [Orkestracija više agenata](./samples/05/README.md)
 
-**Trajanje**: 2-3 sata | **Razina**: Srednja
+**Trajanje**: 2–3 sata | **Razina**: Srednja
 
 ---
 
-### [4: Istraživanje najnaprednijih modela](./04.CuttingEdgeModels.md)
-**Fokus**: LLM-ovi vs SLM-ovi, implementacija EdgeAI-a i napredni demo primjeri
+### [4: Istraživanje vrhunskih modela](./04.CuttingEdgeModels.md)
+**Fokus**: LLM-ovi naspram SLM-ova, implementacija EdgeAI-ja i napredni primjeri
 
-**Ključne teme**: Usporedba modela • Inferencija na rubu vs oblaku • Phi + ONNX Runtime • Chainlit RAG aplikacija • Optimizacija WebGPU-a
+**Ključne teme**: Usporedba modela • Izvođenje na rubu naspram oblaka • Phi + ONNX Runtime • Aplikacija RAG s Chainlitom • Optimizacija WebGPU-a
 
-**Primjer**: [Router za modele kao alate](./samples/06/README.md)
+**Primjer**: [Usmjerivač modela kao alata](./samples/06/README.md)
 
-**Trajanje**: 3-4 sata | **Razina**: Napredna
+**Trajanje**: 3–4 sata | **Razina**: Napredna
 
 ---
 
-### [5: Brza izrada AI agenata](./05.AIPoweredAgents.md)
+### [5: Brza izrada agenata pokretanih umjetnom inteligencijom](./05.AIPoweredAgents.md)
 **Fokus**: Arhitekture agenata, sistemski upiti, utemeljenje i orkestracija
 
-**Ključne teme**: Obrasci dizajna agenata • Inženjering sistemskih upita • Tehnike utemeljenja • Sustavi s više agenata • Produkcijska implementacija
+**Ključne teme**: Obrasci dizajna agenata • Oblikovanje sistemskih upita • Tehnike utemeljenja • Sustavi s više agenata • Produkcijska implementacija
 
 **Primjer**: [Orkestracija više agenata](./samples/05/README.md) • [Napredni sustav s više agenata](./samples/09/README.md)
 
-**Trajanje**: 3-4 sata | **Razina**: Napredna
+**Trajanje**: 3–4 sata | **Razina**: Napredna
 
 ---
 
-### [6: Foundry Local - modeli kao alati](./06.ModelsAsTools.md)
-**Fokus**: Modularna AI rješenja, skaliranje za poduzeća i produkcijski obrasci
+### [6: Foundry Local – modeli kao alati](./06.ModelsAsTools.md)
+**Fokus**: Modularna rješenja umjetne inteligencije, skaliranje za poduzeća i obrasci za produkciju
 
-**Ključne teme**: Modeli kao alati • Implementacija na uređaju • SDK/API integracija • Arhitekture za poduzeća • Strategije skaliranja
+**Ključne teme**: Modeli kao alati • Implementacija na uređaju • SDK/Integracija API-ja • Arhitekture za poduzeća • Strategije skaliranja
 
-**Primjer**: [Router za modele kao alate](./samples/06/README.md) • [Foundry Tools Framework](./samples/10/README.md)
+**Primjer**: [Usmjerivač modela kao alata](./samples/06/README.md) • [Okvir Foundry Tools](./samples/10/README.md)
 
-**Trajanje**: 3-4 sata | **Razina**: Ekspert
-
----
-
-### [7: Obrasci za direktnu API integraciju](./samples/07/README.md)
-**Fokus**: Čista REST API integracija bez ovisnosti o SDK-u za maksimalnu kontrolu
-
-**Ključne teme**: Implementacija HTTP klijenta • Prilagođena autentifikacija • Praćenje zdravlja modela • Streaming odgovora • Rukovanje greškama u produkciji
-
-**Primjer**: [Direktni API klijent](./samples/07/README.md)
-
-**Trajanje**: 2-3 sata | **Razina**: Srednja
+**Trajanje**: 3–4 sata | **Razina**: Stručna
 
 ---
 
-### [8: Izrada nativne aplikacije za chat na Windows 11](./samples/08/README.md)
-**Fokus**: Izrada modernih nativnih aplikacija za chat s integracijom Foundry Local-a
+### [7: Obrasci izravne integracije API-ja](./samples/07/README.md)
+**Fokus**: Izravna integracija REST API-ja bez ovisnosti o SDK-u radi maksimalne kontrole
 
-**Ključne teme**: Razvoj s Electronom • Fluent Design System • Nativna integracija s Windowsom • Streaming u stvarnom vremenu • Dizajn sučelja za chat
+**Ključne teme**: Implementacija HTTP klijenta • Prilagođena provjera autentičnosti • Nadzor stanja modela • Odgovori u toku • Obrada pogrešaka u produkciji
 
-**Primjer**: [Aplikacija za chat na Windows 11](./samples/08/README.md)
+**Primjer**: [Izravni API klijent](./samples/07/README.md)
 
-**Trajanje**: 3-4 sata | **Razina**: Napredna
+**Trajanje**: 2–3 sata | **Razina**: Srednja
+
+---
+
+### [8: Izvorna aplikacija za chat u sustavu Windows 11](./samples/08/README.md)
+**Fokus**: Izrada modernih izvornih aplikacija za chat s integracijom Foundry Locala
+
+**Ključne teme**: Razvoj u Electronu • Fluent Design System • Izvorna integracija sa sustavom Windows • Strujanje u stvarnom vremenu • Dizajn sučelja za chat
+
+**Primjer**: [Aplikacija za chat u sustavu Windows 11](./samples/08/README.md)
+
+**Trajanje**: 3–4 sata | **Razina**: Napredna
 
 ---
 
 ### [9: Napredna orkestracija više agenata](./samples/09/README.md)
-**Fokus**: Sofisticirana koordinacija agenata, specijalizirana delegacija zadataka i suradnički AI radni tokovi
+**Fokus**: Napredna koordinacija agenata, delegiranje specijaliziranih zadataka i suradnički tijekovi rada umjetne inteligencije
 
-**Ključne teme**: Koordinacija inteligentnih agenata • Obrasci pozivanja funkcija • Komunikacija među agentima • Orkestracija radnih tokova • Mehanizmi osiguranja kvalitete
+**Ključne teme**: Inteligentna koordinacija agenata • Obrasci pozivanja funkcija • Komunikacija među agentima • Orkestracija tijekova rada • Mehanizmi osiguranja kvalitete
 
 **Primjer**: [Napredni sustav s više agenata](./samples/09/README.md)
 
-**Trajanje**: 4-5 sati | **Razina**: Ekspert
+**Trajanje**: 4–5 sati | **Razina**: Stručna
 
 ---
 
-### [10: Foundry Local kao okvir za alate](./samples/10/README.md)
-**Fokus**: Arhitektura usmjerena na alate za integraciju Foundry Local-a u postojeće aplikacije i okvire
+### [10: Foundry Local kao okvir alata](./samples/10/README.md)
+**Fokus**: Arhitektura usmjerena na alate za integraciju Foundry Locala u postojeće aplikacije i okvire
 
-**Ključne teme**: Integracija s LangChainom • Funkcije Semantic Kernel-a • REST API okviri • CLI alati • Integracija s Jupyterom • Obrasci za produkcijsku implementaciju
+**Ključne teme**: Integracija s LangChainom • Funkcije Semantic Kernela • Okviri REST API-ja • CLI alati • Integracija s Jupyterom • Obrasci produkcijske implementacije
 
-**Primjer**: [Foundry Tools Framework](./samples/10/README.md)
+**Primjer**: [Okvir Foundry Tools](./samples/10/README.md)
 
-**Trajanje**: 4-5 sati | **Razina**: Ekspert
+**Trajanje**: 4–5 sati | **Razina**: Stručna
 
 ## Preduvjeti
 
-### Sistemski zahtjevi
-- **Operativni sustav**: Windows 11 (22H2 ili noviji)
-- **Memorija**: 16GB RAM-a (32GB preporučeno za veće modele)
-- **Pohrana**: 50GB slobodnog prostora za predmemoriranje modela
-- **Hardver**: Preporučen uređaj s NPU-om (Copilot+ PC), GPU opcionalan
-- **Mreža**: Brzi internet za početno preuzimanje modela
+Foundry Local prema zadanim postavkama dodjeljuje dinamički priključak. Pythonovi primjeri koji upotrebljavaju v2
+SDK pokreću neobaveznu HTTP uslugu i dohvaćaju njezin URL iz `manager.urls`; vanjski
+klijenti će možda morati upotrijebiti priključak prikazan u `foundry server status`.
+
+### Zahtjevi sustava
+- **Operacijski sustav**: Windows 11 (22H2 ili noviji)
+- **Memorija**: 16 GB RAM-a (Za veće modele preporučuje se 32 GB)
+- **Prostor za pohranu**: 50 GB slobodnog prostora za predmemoriranje modela
+- **Hardver**: Preporučuje se uređaj s omogućenim NPU-om (Copilot+ PC), GPU nije obvezan
+- **Mreža**: Brza internetska veza za početno preuzimanje modela
 
 ### Razvojno okruženje
-- Visual Studio Code s AI Toolkit ekstenzijom
-- Python 3.10+ i pip
-- Git za kontrolu verzija
-- PowerShell ili Command Prompt
-- Azure CLI (opcionalno za integraciju s oblakom)
+- Visual Studio Code s proširenjem AI Toolkit
+- Python 3.11–3.13 i pip (kompatibilni sa zajedničkim preduvjetima za Module08)
+- Git za upravljanje verzijama
+- PowerShell ili naredbeni redak
+- Azure CLI (neobavezan za integraciju s oblakom)
 
-### Preduvjeti znanja
-- Osnovno razumijevanje AI/ML koncepata
+### Potrebno predznanje
+- Osnovno razumijevanje umjetne inteligencije/i koncepata strojnog učenja
 - Poznavanje naredbenog retka
 - Osnove programiranja u Pythonu
 - Koncepti REST API-ja
-- Osnovno znanje o upitima i inferenciji modela
+- Osnovno poznavanje oblikovanja upita i izvođenja modela
 
-## Vremenski okvir modula
+## Vremenski plan modula
 
-**Ukupno procijenjeno vrijeme**: 30-38 sati
+**Procijenjeno ukupno trajanje odjeljaka**: 28–38 sati ako se zbroje procjene za svih deset odjeljaka. U nekoliko se odjeljaka ponovno upotrebljavaju isti primjeri, pa ovaj zbroj ne predstavlja vrijeme potrebno za jednokratno dovršavanje svakog jedinstvenog primjera.
 
-| Sesija | Fokus područje | Primjeri | Vrijeme | Složenost |
-|--------|----------------|----------|---------|-----------|
-|  1 | Postavljanje i osnove | 01, 02, 03 | 2-3 sata | Početnik |
-|  2 | AI rješenja | 04 | 2-3 sata | Srednja |
-|  3 | Otvoreni modeli | 05 | 2-3 sata | Srednja |
-|  4 | Napredni modeli | 06 | 3-4 sata | Napredna |
-|  5 | AI agenti | 05, 09 | 3-4 sata | Napredna |
-|  6 | Alati za poduzeća | 06, 10 | 3-4 sata | Ekspert |
-|  7 | Direktna API integracija | 07 | 2-3 sata | Srednja |
-|  8 | Chat aplikacija za Windows 11 | 08 | 3-4 sata | Napredna |
-|  9 | Napredna orkestracija | 09 | 4-5 sati | Ekspert |
-| 10 | Okvir za alate | 10 | 4-5 sati | Ekspert |
+| Sesija | Područje fokusa | Primjeri | Vrijeme | Složenost |
+|---------|------------|---------|------|------------|
+|  1 | Postavljanje i osnove | 01, 02, 03 | 2–3 sata | Početna |
+|  2 | Rješenja umjetne inteligencije | 04 | 2–3 sata | Srednja |
+|  3 | Otvoreni kod | 05 | 2–3 sata | Srednja |
+|  4 | Napredni modeli | 06 | 3–4 sata | Napredna |
+|  5 | Agenti umjetne inteligencije | 05, 09 | 3–4 sata | Napredna |
+|  6 | Alati za poduzeća | 06, 10 | 3–4 sata | Stručna |
+|  7 | Izravna integracija API-ja | 07 | 2–3 sata | Srednja |
+|  8 | Aplikacija za chat u sustavu Windows 11 | 08 | 3–4 sata | Napredna |
+|  9 | Napredni sustav s više agenata | 09 | 4–5 sati | Stručna |
+| 10 | Okvir alata | 10 | 4–5 sati | Stručna |
 
 ## Ključni resursi
 
 **Službena dokumentacija:**
-- [Microsoft Foundry Local GitHub](https://github.com/microsoft/Foundry-Local) - Izvorni kod i službeni primjeri
-- [Azure AI Foundry Dokumentacija](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/) - Kompletan vodič za postavljanje i korištenje
-- [Model Mondays Series](https://aka.ms/model-mondays) - Tjedni pregledi modela i vodiči
+- [GitHub za Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) – Izvorni kod i službeni primjeri
+- [Dokumentacija za Azure AI Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/) – Cjelovit vodič za postavljanje i upotrebu
+- [Serija Model Mondays](https://aka.ms/model-mondays) – Tjedni pregledi modela i vodiči
 
 **Zajednica i podrška:**
-- [Foundry Local Rasprave](https://github.com/microsoft/Foundry-Local/discussions) - Pitanja i prijedlozi zajednice
-- [Microsoft AI Developer Community](https://techcommunity.microsoft.com/category/artificialintelligence) - Najnovije vijesti i najbolje prakse
+- [Rasprave o Foundry Localu](https://github.com/microsoft/Foundry-Local/discussions) – Pitanja i odgovori zajednice te zahtjevi za značajkama
+- [Zajednica razvojnih inženjera Microsoft AI-ja](https://techcommunity.microsoft.com/category/artificialintelligence) – Najnovije vijesti i najbolje prakse
 
 ## Ishodi učenja
 
-Nakon završetka ovog modula, bit ćete osposobljeni za:
+Po završetku ovog modula moći ćete:
 
-### Tehničko znanje
-- **Implementacija i upravljanje**: Instalacije Foundry Local-a u razvojnim i produkcijskim okruženjima
-- **Integracija modela**: Rad s raznolikim obiteljima modela iz Microsofta, Hugging Face-a i izvora zajednice
-- **Izrada aplikacija**: Kreiranje produkcijski spremnih AI aplikacija s naprednim značajkama i optimizacijama
-- **Razvoj agenata**: Implementacija sofisticiranih AI agenata s utemeljenjem, zaključivanjem i integracijom alata
+### Tehnička stručnost
+- **Implementirati i upravljati**: instalacijama Foundry Locala u razvojnim i produkcijskim okruženjima
+- **Integrirati modele**: neometano raditi s različitim obiteljima modela iz Microsofta, Hugging Facea i zajednice
+- **Izrađivati aplikacije**: stvarati aplikacije umjetne inteligencije spremne za produkciju s naprednim značajkama i optimizacijama
+- **Razvijati agente**: implementirati napredne agente umjetne inteligencije s utemeljenjem, zaključivanjem i integracijom alata
 
 ### Strateško razumijevanje
-- **Odluke o arhitekturi**: Donošenje informiranih odluka između lokalne i oblačne implementacije
-- **Optimizacija performansi**: Optimizacija performansi inferencije na različitim hardverskim konfiguracijama
-- **Skaliranje za poduzeća**: Dizajn aplikacija koje se skaliraju od lokalnih prototipova do implementacija u poduzećima
-- **Privatnost i sigurnost**: Implementacija AI rješenja koja čuvaju privatnost uz lokalnu inferenciju
+- **Arhitekturne odluke**: donositi informirane odluke o lokalnoj implementaciji ili implementaciji u oblaku
+- **Optimizacija performansi**: optimizirati performanse izvođenja u različitim hardverskim konfiguracijama
+- **Skaliranje za poduzeća**: dizajnirati aplikacije koje se mogu skalirati od lokalnih prototipova do implementacija za poduzeća
+- **Privatnost i sigurnost**: implementirati rješenja umjetne inteligencije koja štite privatnost lokalnim izvođenjem
 
-### Inovacijske sposobnosti
-- **Brzo prototipiranje**: Brza izrada i testiranje AI koncepta aplikacija kroz svih 10 uzoraka
-- **Integracija zajednice**: Iskorištavanje otvorenih modela i doprinos ekosustavu
-- **Napredni obrasci**: Implementacija najnovijih AI obrazaca uključujući RAG, agente i integraciju alata
-- **Ovladavanje okvirima**: Ekspertna integracija s LangChainom, Semantic Kernelom, Chainlitom i Electronom
-- **Produkcijska implementacija**: Implementacija skalabilnih AI rješenja od lokalnih prototipova do sustava za poduzeća
-- **Razvoj za budućnost**: Izrada aplikacija spremnih za nove AI tehnologije i obrasce
+### Sposobnosti za inovacije
+- **Brza izrada prototipova**: brzo izrađivati i testirati koncepte aplikacija umjetne inteligencije u svih 10 oglednih obrazaca
+- **Integracija sa zajednicom**: iskoristiti modele otvorenog koda i doprinositi ekosustavu
+- **Napredni obrasci**: implementirati najsuvremenije obrasce umjetne inteligencije, uključujući RAG, agente i integraciju alata
+- **Ovladavanje okvirima**: stručna integracija s LangChainom, Semantic Kernelom, Chainlitom i Electronom
+- **Produkcijska implementacija**: implementirati skalabilna rješenja umjetne inteligencije, od lokalnih prototipova do sustava za poduzeća
+- **Razvoj spreman za budućnost**: izrađivati aplikacije spremne za nove tehnologije i obrasce umjetne inteligencije
 
 ## Početak rada
 
-1. **Postavljanje okruženja**: Osigurajte Windows 11 s preporučenim hardverom (vidi preduvjete)
-2. **Instalirajte Foundry Local**: Slijedite Sesiju 1 za kompletnu instalaciju i konfiguraciju
-3. **Pokrenite Primjer 01**: Započnite s osnovnom REST API integracijom kako biste provjerili postavke
-4. **Napredujte kroz primjere**: Završite primjere 01-10 za sveobuhvatno ovladavanje
+1. **Postavljanje okruženja**: Provjerite imate li sustav Windows 11 s preporučenim hardverom (pogledajte Preduvjete)
+2. **Instalirajte Foundry Local**: Slijedite sesiju 1 za cjelovitu instalaciju i konfiguraciju
+3. **Pokrenite primjer 01**: Započnite s osnovnom integracijom REST API-ja kako biste provjerili postavljanje
+4. **Napredujte kroz primjere**: Dovršite primjere 01–10 kako biste stekli sveobuhvatno znanje
 
-## Metrike uspjeha
+## Pokazatelji uspjeha
 
-Pratite svoj napredak kroz svih 10 sveobuhvatnih primjera:
+Pratite napredak kroz svih 10 sveobuhvatnih primjera:
 
-### Osnovna razina (Primjeri 01-03)
+### Temeljna razina (Primjeri 01–03)
 - [ ] Uspješno instalirajte i konfigurirajte Foundry Local
-- [ ] Završite REST API integraciju (Primjer 01)
+- [ ] Dovršite integraciju REST API-ja (Primjer 01)
 - [ ] Implementirajte kompatibilnost s OpenAI SDK-om (Primjer 02)
-- [ ] Provedite otkrivanje i testiranje modela (Primjer 03)
+- [ ] Provedite otkrivanje i testiranje performansi modela (Primjer 03)
 
-### Razina aplikacije (Primjeri 04-06)
+### Razina aplikacija (Primjeri 04–06)
 - [ ] Implementirajte i pokrenite najmanje 4 različite obitelji modela
 - [ ] Izradite funkcionalnu RAG aplikaciju za chat (Primjer 04)
-- [ ] Kreirajte sustav za orkestraciju više agenata (Primjer 05)
+- [ ] Izradite sustav za orkestraciju više agenata (Primjer 05)
 - [ ] Implementirajte inteligentno usmjeravanje modela (Primjer 06)
 
-### Razina napredne integracije (Primjeri 07-10)
-- [ ] Izradite produkcijski spreman API klijent (Primjer 07)
-- [ ] Razvijte nativnu aplikaciju za chat na Windows 11 (Primjer 08)
+### Razina napredne integracije (Primjeri 07–10)
+- [ ] Izradite API klijent spreman za produkciju (Primjer 07)
+- [ ] Razvijte izvornu aplikaciju za chat u sustavu Windows 11 (Primjer 08)
 - [ ] Implementirajte napredni sustav s više agenata (Primjer 09)
-- [ ] Kreirajte sveobuhvatan okvir za alate (Primjer 10)
+- [ ] Izradite sveobuhvatan okvir alata (Primjer 10)
 
-### Indikatori ovladavanja
-- [ ] Uspješno pokrenite svih 10 primjera bez grešaka
-- [ ] Prilagodite najmanje 3 primjera za specifične slučajeve
-- [ ] Implementirajte 2+ primjera u produkcijskim okruženjima
-- [ ] Doprinite poboljšanjima ili proširenjima koda primjera
-- [ ] Integrirajte obrasce Foundry Local-a u osobne/profesionalne projekte
+### Pokazatelji ovladanosti
+- [ ] Uspješno pokrenite svih 10 primjera bez pogrešaka
+- [ ] Prilagodite najmanje 3 primjera određenim slučajevima upotrebe
+- [ ] Implementirajte 2 ili više primjera u okruženjima nalik produkcijskima
+- [ ] Doprinesite poboljšanjima ili proširenjima oglednog koda
+- [ ] Integrirajte obrasce Foundry Locala u osobne/i profesionalne projekte
 
-## Vodič za brzi početak - Svi primjeri
+## Vodič za brzi početak – svih 10 primjera
 
-### Postavljanje okruženja (Potrebno za sve primjere)
+### Postavljanje okruženja (Obvezno za sve primjere)
 
 ```powershell
 # 1. Clone and navigate to Module08
@@ -261,50 +265,41 @@ pip install -r requirements.txt
 # 4. Install Foundry Local (if not already installed)
 winget install Microsoft.FoundryLocal
 
-# 5. Verify Foundry Local installation
+# 5. Verify Foundry Local and its catalog
 foundry --version
-foundry model list
+foundry model ls
 ```
 
 ### Osnovni primjeri (01-06)
 
-**Primjer 01: REST Chat Quickstart**
+**Primjer 01: Brzi početak za REST chat**
 ```powershell
-# Start Foundry Local service
-foundry model run phi-4-mini
-
-# Run REST chat demo
+# The SDK downloads/loads its catalog model and starts the optional HTTP service.
 python samples/01/chat_quickstart.py
 ```
 
-**Primjer 02: OpenAI SDK Integracija**
+**Primjer 02: Integracija s OpenAI SDK-om**
 ```powershell
-# Ensure model is running
-foundry status
-
 # Run SDK demo
 python samples/02/sdk_quickstart.py
 ```
 
-**Primjer 03: Otkrivanje i testiranje modela**
+**Primjer 03: Otkrivanje i testiranje performansi modela**
 ```powershell
 # Run comprehensive model testing
 samples/03/list_and_bench.cmd
 
 # Or run individual components
-foundry model list --available
-foundry model download qwen2.5-0.5b
-foundry model benchmark phi-4-mini
+foundry model ls
+foundry run qwen2.5-0.5b
+python Workshop/samples/session03/benchmark_oss_models.py
 ```
 
-**Primjer 04: Chainlit RAG aplikacija**
+**Primjer 04: Aplikacija RAG s Chainlitom**
 ```powershell
-# Install Chainlit dependencies
-pip install chainlit langchain chromadb
-
 # Start RAG chat application
 chainlit run samples/04/app.py -w
-# Opens browser at http://localhost:8000
+# Opens browser at http://localhost:<port>
 ```
 
 **Primjer 05: Orkestracija više agenata**
@@ -316,20 +311,19 @@ python -m samples.05.agents.coordinator
 python samples/05/examples/specialists_demo.py
 ```
 
-**Primjer 06: Router za modele kao alate**
+**Primjer 06: Usmjerivač modela kao alata**
 ```powershell
-# Configure environment
-set BASE_URL=http://localhost:8000
-set GENERAL_MODEL=phi-4-mini
-set CODE_MODEL=qwen2.5-7b
+# Optional catalog alias overrides
+set GENERAL_MODEL=qwen3-0.6b
+set CODE_MODEL=qwen2.5-0.5b
 
 # Run intelligent router
 python samples/06/router.py "Analyze this Python code for performance issues"
 ```
 
-### Napredni primjeri (07-10)
+### Primjeri napredne integracije (07-10)
 
-**Primjer 07: Direktni API klijent**
+**Primjer 07: Izravni API klijent**
 ```powershell
 # Navigate to sample directory
 cd samples/07
@@ -347,7 +341,7 @@ python examples/streaming.py
 python examples/production.py
 ```
 
-**Primjer 08: Aplikacija za chat na Windows 11**
+**Primjer 08: Aplikacija za chat u sustavu Windows 11**
 ```powershell
 # Navigate to sample directory
 cd samples/08
@@ -380,7 +374,7 @@ python examples/complex_workflow.py
 python examples/interactive_demo.py
 ```
 
-**Primjer 10: Foundry Tools Framework**
+**Uzorak 10: Foundry Tools Framework**
 ```powershell
 # Navigate to sample directory
 cd samples/10
@@ -407,30 +401,22 @@ python examples/langchain_demo.py
 
 ### Rješavanje uobičajenih problema
 
-**Problemi s povezivanjem Foundry Local-a**
+**Pogreške povezivanja s Foundry Local**
 ```powershell
 # Check service status
-foundry status
+foundry model ls
 
 # Restart if needed
 foundry restart
 
 # Verify endpoint accessibility
-curl http://localhost:5273/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
 **Problemi s učitavanjem modela**
 ```powershell
-# Check available models
-foundry model list --cached
-
-# Download missing models
-foundry model download phi-4-mini
-foundry model download qwen2.5-0.5b
-
-# Force reload if needed
-foundry model unload --all
-foundry model run phi-4-mini
+# Inspect catalog aliases with `foundry model ls`; Python SDK samples download
+# and load their selected models through their catalog model handles.
 ```
 
 **Problemi s ovisnostima**
@@ -445,16 +431,19 @@ npm install
 ```
 
 ## Sažetak
-Ovaj modul predstavlja vrhunac razvoja rubne umjetne inteligencije, kombinirajući Microsoftove alate na razini poduzeća s fleksibilnošću i inovacijama otvorenog ekosustava. Savladavanjem Foundry Local kroz svih 10 sveobuhvatnih primjera, bit ćete na čelu razvoja AI aplikacija.
 
-**Kompletan put učenja:**
-- **Osnove** (Primjeri 01-03): Integracija API-ja i upravljanje modelima
-- **Aplikacije** (Primjeri 04-06): RAG, agenti i inteligentno usmjeravanje
-- **Napredno** (Primjeri 07-10): Okviri za produkciju i integracija u poduzeće
+Ovaj modul predstavlja sam vrh razvoja rubne umjetne inteligencije, spajajući Microsoftove alate poslovne razine s fleksibilnošću i inovativnošću ekosustava otvorenog koda. Ovladavanjem alatom Foundry Local kroz svih 10 sveobuhvatnih uzoraka bit ćete na čelu razvoja aplikacija umjetne inteligencije.
 
-Za integraciju s Azure OpenAI (Sesija 2), pogledajte pojedinačne README datoteke primjera za potrebne varijable okruženja i postavke verzije API-ja.
+**Cjelovit put učenja:**
+- **Osnove** (Uzorci 01–03): integracija API-ja i upravljanje modelima
+- **Aplikacije** (Uzorci 04–06): RAG, agenti i inteligentno usmjeravanje 
+- **Napredno** (Uzorci 07–10): produkcijski okviri i integracija u poduzeću
+
+Za integraciju s Azure OpenAI (Sesija 2), pogledajte pojedinačne datoteke README uzoraka za obavezne varijable okruženja i postavke verzije API-ja.
 
 ---
 
-**Izjava o odricanju odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane ljudskog prevoditelja. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

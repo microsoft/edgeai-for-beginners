@@ -1,10 +1,10 @@
-# Sistem za orkestracijo več agentov - Foundry Local
+# Sistem za orkestracijo več agentov – Foundry Local
 
-Napreden sistem več agentov, ki ga poganja Microsoft Foundry Local, prikazuje koordinacijo inteligentnih agentov, delegiranje specializiranih nalog in vzorce sodelovalnega reševanja problemov.
+Napreden sistem z več agenti, ki ga poganja Microsoft Foundry Local ter prikazuje inteligentno usklajevanje agentov, specializirano delegiranje nalog in vzorce sodelovalnega reševanja problemov.
 
 ## Pregled
 
-Ta primer prikazuje, kako zgraditi sofisticirane sisteme AI agentov z uporabo Foundry Local, pri čemer se implementirajo uradni Microsoftovi vzorci za klic funkcij, orkestracijo agentov in sodelovalne AI delovne tokove.
+Ta primer prikazuje, kako z orodjem Foundry Local zgraditi izpopolnjene sisteme agentov umetne inteligence z uporabo uradnih Microsoftovih vzorcev za klicanje funkcij, orkestracijo agentov in sodelovalne poteke dela z umetno inteligenco.
 
 ## Arhitektura
 
@@ -31,9 +31,9 @@ Ta primer prikazuje, kako zgraditi sofisticirane sisteme AI agentov z uporabo Fo
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-## Ključne značilnosti
+## Ključne funkcije
 
-### 🤖 **Koordinacija inteligentnih agentov**
+### 🤖 **Inteligentno usklajevanje agentov**
 - Dinamična analiza nalog in izbira agentov
 - Samodejna porazdelitev delovne obremenitve
 - Združevanje in sinteza rezultatov
@@ -41,52 +41,49 @@ Ta primer prikazuje, kako zgraditi sofisticirane sisteme AI agentov z uporabo Fo
 
 ### 🔧 **Specializirane vrste agentov**
 - **Strokovnjak za kodo**: Programiranje, odpravljanje napak, pregled kode
-- **Analitik podatkov**: Obdelava podatkov, vizualizacija, vpogledi
-- **Raziskovalni asistent**: Zbiranje informacij, povzemanje
-- **Pisni specialist**: Ustvarjanje vsebin, urejanje, dokumentacija
-- **Reševalec problemov**: Kompleksno razmišljanje, sprejemanje odločitev
+- **Podatkovni analitik**: Obdelava podatkov, vizualizacija, vpogledi
+- **Raziskovalni pomočnik**: Zbiranje informacij, povzemanje
+- **Strokovnjak za pisanje**: Ustvarjanje vsebine, urejanje, dokumentacija
+- **Reševalec problemov**: Kompleksno sklepanje, sprejemanje odločitev
 
 ### ⚡ **Napredno klicanje funkcij**
-- Vzorci klicanja funkcij Microsoft Foundry Local
-- Orodja z varnim tipom
+- Vzorci klicanja funkcij v Microsoft Foundry Local
+- Definicije orodij s preverjanjem tipov
 - Samodejno preverjanje parametrov
-- Upravljanje napak in okrevanje
-- Verižna uporaba in sestavljanje orodij
+- Obravnavanje napak in obnovitev
+- Povezovanje in sestavljanje orodij
 
 ### 🎯 **Pametno usmerjanje nalog**
-- Razvrščanje in analiza namenov
-- Ujemanje sposobnosti agentov
-- Uravnoteženje obremenitve in optimizacija
-- Upravljanje rezervnih možnosti in redundance
+- Klasifikacija in analiza namena
+- Ujemanje zmožnosti agentov
+- Uravnavanje obremenitve in optimizacija
+- Obravnavanje nadomestnih možnosti in redundance
 
 ## Predpogoji
 
 ### Sistemske zahteve
-- **Python**: 3.9+ s podporo za asyncio
-- **Pomnilnik**: Priporočeno 16GB+ za več agentov
-- **Shramba**: 15GB+ za več modelov
-- **CPU/GPU**: Večjedrni procesor, priporočena GPU
+- **Python**: 3.11–3.13 s podporo za asyncio
+- **Pomnilnik**: Za več agentov je priporočeno 16 GB ali več
+- **Prostor za shranjevanje**: 15 GB ali več za več modelov
+- **CPE/GPE**: Večjedrni procesor; priporočena je GPE
 
 ### Odvisnosti
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
-### Namestitev Foundry Local
+### Nastavitev Foundry Local
 ```powershell
 # Install and verify Foundry Local
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# Download recommended models for agents
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# The SDK resolves, downloads, and loads each selected catalog alias when the sample starts.
 ```
 
 ## Hitri začetek
 
-### 1. Osnovni delovni tok več agentov
+### 1. Osnovni potek dela z več agenti
 ```python
 from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 
@@ -94,8 +91,8 @@ from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 orchestrator = AgentOrchestrator()
 
 # Add specialized agents
-await orchestrator.add_agent(CodeAgent("phi-4-mini"))
-await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
+await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
+await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
 
 # Execute a complex task
 result = await orchestrator.execute_task(
@@ -105,7 +102,7 @@ result = await orchestrator.execute_task(
 print(result.summary)
 ```
 
-### 2. Ustvarjanje prilagojenih agentov
+### 2. Ustvarjanje agenta po meri
 ```python
 from agentic_system import BaseAgent, tool
 
@@ -208,9 +205,9 @@ orchestrator.register_tools(tools)
     └── test_integration.py    # Integration tests
 ```
 
-## Podrobnosti o vrstah agentov
+## Poglobljen pregled vrst agentov
 
-### 1. Agent strokovnjak za kodo
+### 1. Agent, strokovnjak za kodo
 ```python
 class CodeAgent(BaseAgent):
     """Expert in programming, debugging, and code review."""
@@ -233,7 +230,7 @@ class CodeAgent(BaseAgent):
         """Perform comprehensive code review."""
 ```
 
-### 2. Agent raziskovalni asistent
+### 2. Agent, raziskovalni pomočnik
 ```python
 class ResearchAgent(BaseAgent):
     """Specialized in information gathering and analysis."""
@@ -281,7 +278,7 @@ class DataAgent(BaseAgent):
 
 ## Vzorci orkestracije
 
-### 1. Sekvenčni delovni tok
+### 1. Zaporedni potek dela
 ```python
 # Define a sequential workflow
 workflow = orchestrator.create_workflow("sequential")
@@ -293,7 +290,7 @@ workflow.add_step("test", CodeAgent, "create_tests")
 result = await workflow.execute("Build a REST API for user management")
 ```
 
-### 2. Vzporedna izvedba
+### 2. Vzporedno izvajanje
 ```python
 # Execute tasks in parallel
 parallel_tasks = [
@@ -320,7 +317,7 @@ result = await orchestrator.execute_with_agents(task, selected_agents)
 
 ## Integracija klicanja funkcij
 
-### Vzorci Microsoft Foundry Local
+### Vzorci za Microsoft Foundry Local
 ```python
 # Define tools following Microsoft's function calling schema
 def define_foundry_tools():
@@ -355,27 +352,39 @@ def define_foundry_tools():
     ]
 
 # Integration with Foundry Local
+from foundry_local_sdk import Configuration, FoundryLocalManager
+
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-09"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+
 async def setup_function_calling():
     tools = define_foundry_tools()
     
-    # Configure Foundry Local for function calling
-    client = openai.OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
+    # Use the resolved variant ID for OpenAI-compatible requests.
+    client = openai.AsyncOpenAI(
+        base_url=f"{manager.urls[0]}/v1",
+        api_key="none"
     )
     
     # Use tools in conversation
     response = await client.chat.completions.create(
-        model=manager.get_model_info("phi-4-mini").id,
+        model=model.id,
         messages=[
             {"role": "user", "content": "Analyze this Python code for quality issues"}
         ],
         tools=[{"type": "function", "function": tool} for tool in tools],
         tool_choice="auto"
     )
+    await client.close()
+
+# After all calls finish: manager.stop_web_service(); model.unload(); manager.close()
 ```
 
-## Napredne funkcije koordinacije
+## Napredne funkcije usklajevanja
 
 ### 1. Upravljanje konteksta
 ```python
@@ -424,14 +433,14 @@ class QualityController:
 
 ## Optimizacija zmogljivosti
 
-### 1. Uravnoteženje obremenitve modelov
+### 1. Uravnavanje obremenitve modelov
 ```python
 # Distribute models across agents for optimal resource usage
 model_allocation = {
-    "code_tasks": "phi-4-mini",
-    "research_tasks": "qwen2.5-coder-0.5b", 
+    "code_tasks": "qwen3-0.6b",
+    "research_tasks": "qwen2.5-0.5b",
     "analysis_tasks": "phi-3.5-mini",
-    "general_tasks": "phi-4-mini"
+    "general_tasks": "qwen3-0.6b"
 }
 
 orchestrator.configure_model_allocation(model_allocation)
@@ -450,7 +459,7 @@ cache_config = {
 orchestrator.configure_caching(cache_config)
 ```
 
-### 3. Sočasna izvedba
+### 3. Sočasno izvajanje
 ```python
 # Optimize for parallel processing
 concurrency_config = {
@@ -465,15 +474,15 @@ orchestrator.configure_concurrency(concurrency_config)
 
 ## Primeri uporabe
 
-### Primer 1: Delovni tok razvoja programske opreme
+### Primer 1: Potek dela pri razvoju programske opreme
 ```python
 async def software_development_workflow():
     """Complete software development using multiple agents."""
     
     # Initialize orchestrator with specialized agents
     orchestrator = AgentOrchestrator()
-    await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
-    await orchestrator.add_agent(CodeAgent("phi-4-mini"))
+    await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
+    await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
     await orchestrator.add_agent(DataAgent("phi-3.5-mini"))
     
     # Define the development task
@@ -495,7 +504,7 @@ async def software_development_workflow():
     return result
 ```
 
-### Primer 2: Raziskave in analiza
+### Primer 2: Raziskovanje in analiza
 ```python
 async def comprehensive_research():
     """Multi-agent research coordination."""
@@ -522,7 +531,7 @@ async def comprehensive_research():
     return final_report
 ```
 
-### Primer 3: Seja reševanja problemov
+### Primer 3: Reševanje problemov
 ```python
 async def collaborative_problem_solving():
     """Multi-agent collaborative problem solving."""
@@ -555,20 +564,20 @@ async def collaborative_problem_solving():
     return action_plan
 ```
 
-## Konfiguracija in prilagoditev
+## Konfiguracija in prilagajanje
 
-### Konfiguracija agentov
+### Konfiguracija agenta
 ```python
 # Configure individual agents
 agent_configs = {
     "CodeAgent": {
-        "model": "phi-4-mini",
+        "model": "qwen3-0.6b",
         "temperature": 0.3,
         "max_tokens": 2000,
         "specialization_level": "expert"
     },
     "ResearchAgent": {
-        "model": "qwen2.5-coder-0.5b",
+        "model": "qwen2.5-0.5b",
         "temperature": 0.7,
         "max_tokens": 1500,
         "research_depth": "comprehensive"
@@ -578,7 +587,7 @@ agent_configs = {
 orchestrator.configure_agents(agent_configs)
 ```
 
-### Prilagoditev delovnega toka
+### Prilagajanje poteka dela
 ```python
 # Custom workflow definitions
 custom_workflows = {
@@ -603,7 +612,7 @@ orchestrator.register_workflows(custom_workflows)
 
 ## Spremljanje in analitika
 
-### Sledenje zmogljivosti
+### Spremljanje zmogljivosti
 ```python
 # Monitor orchestrator performance
 metrics = await orchestrator.get_performance_metrics()
@@ -624,46 +633,50 @@ print(f"Completeness: {quality_report.completeness_score}")
 
 ## Učni cilji
 
-Po zaključku tega primera boste razumeli:
+Po dokončanju tega primera boste razumeli:
 
-1. **Arhitekturo sistema več agentov**
-   - Vzorci koordinacije agentov
+1. **Arhitekturo sistema z več agenti**
+   - Vzorce usklajevanja agentov
    - Strategije porazdelitve nalog
    - Tehnike sinteze rezultatov
    - Upravljanje konteksta med agenti
 
-2. **Integracijo Microsoft Foundry Local**
-   - Implementacijo klicanja funkcij
+2. **Integracijo z Microsoft Foundry Local**
+   - Izvedbo klicanja funkcij
    - Vzorce integracije orodij
    - Orkestracijo več modelov
    - Optimizacijo zmogljivosti
 
-3. **Napredno orkestracijo AI**
-   - Oblikovanje in izvedba delovnih tokov
-   - Mehanizmi zagotavljanja kakovosti
-   - Upravljanje napak in okrevanje
-   - Premisleki o skalabilnosti
+3. **Napredno orkestracijo umetne inteligence**
+   - Načrtovanje in izvajanje potekov dela
+   - Mehanizme za zagotavljanje kakovosti
+   - Obravnavanje napak in obnovitev
+   - Vidike razširljivosti
 
-4. **Oblikovanje produkcijskega sistema**
-   - Spremljanje in analitika
+4. **Načrtovanje produkcijskih sistemov**
+   - Spremljanje in analitiko
    - Upravljanje konfiguracije
-   - Najboljše prakse za varnost
-   - Prilagoditev zmogljivosti
+   - Najboljše varnostne prakse
+   - Prilagajanje zmogljivosti
 
 ## Naslednji koraki
 
-- **Primer 10**: Foundry Local kot integracija orodij
-- **Napredne teme**: Razvoj prilagojenih agentov
-- **Skaliranje**: Sistemi z razpršenimi agenti
-- **Integracija**: Integracija delovnih tokov v podjetju
+- **Primer 10**: Integracija Foundry Local kot orodij
+- **Napredne teme**: Razvoj agentov po meri
+- **Razširjanje**: Porazdeljeni sistemi agentov
+- **Integracija**: Integracija s poslovnimi poteki dela
 
 ## Prispevanje
 
-Oglejte si smernice glavnega repozitorija za navodila o prispevanju.
+Navodila za prispevanje najdete v smernicah glavnega repozitorija.
 
 ## Licenca
 
-Ta primer sledi isti licenci kot projekt Microsoft Foundry Local.
+Za ta primer velja ista licenca kot za projekt Microsoft Foundry Local.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

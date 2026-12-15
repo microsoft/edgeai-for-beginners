@@ -1,37 +1,37 @@
 # Foundry Local kot integracija orodij
 
-Celovit okvir za integracijo Microsoft Foundry Local kot klicljivih orodij v večje aplikacije, skladno z uradnimi Microsoftovimi vzorci za integracijo AI na osnovi orodij.
+Celovit ogrodni sistem za integracijo Microsoft Foundry Local kot orodij, ki jih je mogoče klicati, v večje aplikacije, skladno z uradnimi Microsoftovimi vzorci za integracijo umetne inteligence z orodji.
 
 ## Pregled
 
-Ta primer prikazuje, kako modele Foundry Local predstaviti kot ponovno uporabna orodja, ki jih je mogoče vključiti v obstoječe aplikacije, delovne procese in razvojna okolja. Prikazuje priporočene Microsoftove vzorce za integracijo orodij in klicanje funkcij.
+Ta vzorec prikazuje, kako modele Foundry Local izpostaviti kot orodja za večkratno uporabo, ki jih je mogoče vključiti v obstoječe aplikacije, poteke dela in razvojna okolja. Predstavlja priporočene Microsoftove vzorce za integracijo orodij in klicanje funkcij.
 
 ## Ključni koncepti
 
 ### 🔧 **Arhitektura, osredotočena na orodja**
-- Modeli Foundry Local kot klicljive funkcije
+- Modeli Foundry Local kot funkcije, ki jih je mogoče klicati
 - Standardizirani vmesniki in sheme orodij
-- Enostavna integracija v obstoječe kode
-- Tipno varne definicije orodij in validacija
+- Nemotena integracija v obstoječe kodne zbirke
+- Tipsko varne definicije orodij in preverjanje veljavnosti
 
-### ⚡ **Vzorce klicanja funkcij**
-- Implementacija klicanja funkcij Microsoft Foundry Local
+### ⚡ **Vzorci klicanja funkcij**
+- Implementacija klicanja funkcij v Microsoft Foundry Local
 - Definicije orodij, združljive z OpenAI
-- Samodejna validacija in pretvorba parametrov
-- Upravljanje napak in formatiranje odgovorov
+- Samodejno preverjanje veljavnosti in pretvorba parametrov
+- Obravnava napak in oblikovanje odgovorov
 
-### 🔌 **Okviri za integracijo**
-- **LangChain integracija**: Podpora za orodja LangChain
+### 🔌 **Ogrodja za integracijo**
+- **Integracija z LangChain**: Vgrajena podpora za orodja LangChain
 - **Semantic Kernel**: Funkcije Microsoft Semantic Kernel
-- **REST API**: Končne točke na osnovi HTTP
-- **CLI orodja**: Integracija ukazne vrstice
-- **Jupyter Notebooks**: Interaktivna razvojna orodja
+- **REST API**: Končne točke orodij na osnovi HTTP
+- **Orodja CLI**: Integracija z vmesnikom ukazne vrstice
+- **Beležnice Jupyter**: Interaktivna razvojna orodja
 
-### 🎯 **Vzorce uporabe**
+### 🎯 **Vzorci uporabe**
 - Orodja za analizo in generiranje kode
-- Procesiranje in povzemanje vsebine
-- Analiza podatkov in vizualizacija
-- Raziskovanje in iskanje informacij
+- Obdelava vsebine in povzemanje
+- Analiza in vizualizacija podatkov
+- Raziskovanje in pridobivanje informacij
 - Sistemi za podporo odločanju
 
 ## Arhitektura
@@ -69,20 +69,20 @@ Ta primer prikazuje, kako modele Foundry Local predstaviti kot ponovno uporabna 
 ## Predpogoji
 
 ### Sistemske zahteve
-- **Python**: 3.9+ s podporo za asyncio
-- **Node.js**: v18+ (za integracije v JavaScriptu)
-- **Pomnilnik**: Priporočeno 12 GB+
-- **Shranjevanje**: 10 GB+ za modele in orodja
+- **Python**: 3.11–3.13 s podporo za asyncio
+- **Node.js**: v18+ (za integracije JavaScript)
+- **Pomnilnik**: Priporočeno najmanj 12 GB
+- **Prostor za shranjevanje**: 10 GB+ za modele in orodja
 
 ### Osnovne odvisnosti
 ```bash
-pip install foundry-local-sdk openai langchain semantic-kernel fastapi uvicorn typer rich
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" langchain semantic-kernel fastapi uvicorn typer rich
 ```
 
-### Odvisnosti specifične za okvir
+### Odvisnosti, specifične za ogrodje
 ```bash
 # LangChain integration
-pip install langchain-openai langchain-community
+pip install langchain-openai
 
 # Semantic Kernel integration  
 pip install semantic-kernel
@@ -96,7 +96,7 @@ pip install jupyter ipywidgets
 
 ## Hitri začetek
 
-### 1. Osnovna izdelava orodij
+### 1. Ustvarjanje osnovnega orodja
 ```python
 from foundry_tools import FoundryTool, FoundryToolRegistry
 
@@ -104,7 +104,7 @@ from foundry_tools import FoundryTool, FoundryToolRegistry
 @FoundryTool(
     name="code_analyzer",
     description="Analyze code quality and suggest improvements",
-    model="phi-4-mini"
+    model="qwen3-0.6b"
 )
 async def analyze_code(code: str, language: str = "python") -> dict:
     """Analyze code and return quality metrics and suggestions."""
@@ -120,7 +120,7 @@ result = await registry.call("code_analyzer", {
 })
 ```
 
-### 2. LangChain integracija
+### 2. Integracija z LangChain
 ```python
 from langchain.tools import BaseTool
 from foundry_tools.langchain import FoundryLangChainTool
@@ -129,7 +129,7 @@ from foundry_tools.langchain import FoundryLangChainTool
 class CodeAnalyzerTool(FoundryLangChainTool):
     name = "code_analyzer"
     description = "Analyze code quality using Foundry Local"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     async def _arun(self, code: str, language: str = "python") -> str:
         return await self.foundry_call({
@@ -137,18 +137,22 @@ class CodeAnalyzerTool(FoundryLangChainTool):
             "language": language
         })
 
-# Use with LangChain agents
-from langchain.agents import initialize_agent, AgentType
+# Use with a LangChain 1.x agent
+from langchain.agents import create_agent
+from langchain_openai import ChatOpenAI
 
-tools = [CodeAnalyzerTool()]
-agent = initialize_agent(
-    tools=tools,
-    llm=None,  # Uses Foundry Local
-    agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION
+llm = ChatOpenAI(
+    model=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    base_url="http://localhost:<port>/v1",
+    api_key="none",
 )
+agent = create_agent(model=llm, tools=[CodeAnalyzerTool()])
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze: def hello(): print('world')"}]
+})
 ```
 
-### 3. REST API integracija
+### 3. Integracija REST API
 ```python
 from fastapi import FastAPI
 from foundry_tools.rest import FoundryRESTEndpoint
@@ -234,7 +238,7 @@ from typing import List, Dict, Any
 @FoundryTool(
     name="summarize_content",
     description="Summarize long-form content into key points",
-    model="phi-4-mini",
+    model="qwen3-0.6b",
     parameters={
         "content": {"type": "string", "description": "Content to summarize"},
         "max_points": {"type": "integer", "description": "Maximum summary points", "default": 5},
@@ -277,7 +281,7 @@ class CodeAnalysisTool(BaseFoundryTool):
     
     name = "advanced_code_analyzer"
     description = "Perform comprehensive code analysis"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     def __init__(self):
         super().__init__()
@@ -316,7 +320,7 @@ class CodeAnalysisTool(BaseFoundryTool):
         pass
 ```
 
-### 3. Orodja za pretakanje
+### 3. Pretočna orodja
 ```python
 from foundry_tools import StreamingFoundryTool
 from typing import AsyncGenerator
@@ -324,7 +328,7 @@ from typing import AsyncGenerator
 @StreamingFoundryTool(
     name="code_generator",
     description="Generate code with real-time streaming",
-    model="qwen2.5-coder-0.5b"
+    model="qwen2.5-0.5b"
 )
 async def generate_code(
     specification: str,
@@ -365,43 +369,35 @@ async def generate_code(
             }
 ```
 
-## Primeri integracije
+## Primeri integracij
 
-### LangChain integracija
+### Integracija z LangChain
 ```python
-from langchain.agents import AgentExecutor, create_openai_functions_agent
-from langchain.prompts import ChatPromptTemplate
+from langchain.agents import create_agent
 from foundry_tools.langchain import FoundryToolkit
 
 # Create Foundry-powered toolkit
 toolkit = FoundryToolkit()
-toolkit.add_tool("code_analyzer", model="phi-4-mini")
+toolkit.add_tool("code_analyzer", model="qwen3-0.6b")
 toolkit.add_tool("content_summarizer", model="qwen2.5-0.5b") 
 toolkit.add_tool("research_assistant", model="phi-3.5-mini")
 
-# Create agent with Foundry tools
-prompt = ChatPromptTemplate.from_messages([
-    ("system", "You are a helpful assistant with access to Foundry Local tools."),
-    ("user", "{input}"),
-    ("assistant", "{agent_scratchpad}")
-])
-
-agent = create_openai_functions_agent(
-    llm=toolkit.get_llm(),  # Uses Foundry Local as LLM
+# Create a LangChain 1.x agent with Foundry tools
+agent = create_agent(
+    model=toolkit.get_llm(),  # Uses Foundry Local as LLM
     tools=toolkit.get_tools(),
-    prompt=prompt
+    system_prompt="You are a helpful assistant with access to Foundry Local tools.",
 )
 
-agent_executor = AgentExecutor(agent=agent, tools=toolkit.get_tools())
-
 # Use the agent
-result = await agent_executor.ainvoke({
-    "input": "Analyze this Python code and summarize any issues you find"
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze this Python code and summarize any issues you find"}]
 })
 ```
 
-### Semantic Kernel integracija
+### Integracija s Semantic Kernel
 ```python
+from openai import AsyncOpenAI
 from semantic_kernel import Kernel
 from semantic_kernel.connectors.ai.open_ai import OpenAIChatCompletion
 from foundry_tools.semantic_kernel import FoundryKernelPlugin
@@ -409,32 +405,31 @@ from foundry_tools.semantic_kernel import FoundryKernelPlugin
 # Initialize kernel with Foundry Local
 kernel = Kernel()
 
-# Add Foundry Local as chat service
+# Add Foundry Local as chat service through its OpenAI-compatible endpoint
 foundry_service = OpenAIChatCompletion(
     service_id="foundry_chat",
-    ai_model_id="phi-4-mini",
-    api_key="not-needed",
-    base_url="http://localhost:5273/v1"
+    ai_model_id=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    async_client=AsyncOpenAI(base_url="http://localhost:<port>/v1", api_key="none"),
 )
 kernel.add_service(foundry_service)
 
 # Create and add Foundry plugin
 foundry_plugin = FoundryKernelPlugin()
-foundry_plugin.add_function("analyze_code", model="phi-4-mini")
+foundry_plugin.add_function("analyze_code", model="qwen3-0.6b")
 foundry_plugin.add_function("summarize_text", model="qwen2.5-0.5b")
 
 kernel.add_plugin(foundry_plugin, plugin_name="foundry_tools")
 
 # Use in Semantic Kernel workflows
 result = await kernel.invoke(
-    "foundry_tools", 
-    "analyze_code",
+    plugin_name="foundry_tools",
+    function_name="analyze_code",
     code="def hello(): print('world')",
-    language="python"
+    language="python",
 )
 ```
 
-### FastAPI integracija
+### Integracija s FastAPI
 ```python
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
@@ -488,7 +483,7 @@ async def health_check():
     }
 ```
 
-### Integracija ukazne vrstice
+### Integracija z ukazno vrstico
 ```python
 import typer
 from rich.console import Console
@@ -586,7 +581,7 @@ async def comprehensive_code_review(code: str, language: str = "python") -> Dict
     return await call_tool("analysis_synthesizer", analyses=analyses)
 ```
 
-### 2. Orodja, ki se zavedajo konteksta
+### 2. Orodja, ki upoštevajo kontekst
 ```python
 from foundry_tools.context import ContextAwareFoundryTool
 
@@ -612,7 +607,7 @@ class ProjectAnalyzerTool(ContextAwareFoundryTool):
         pass
 ```
 
-### 3. Verižna orodja
+### 3. Veriženje orodij
 ```python
 from foundry_tools.chains import FoundryToolChain
 
@@ -653,14 +648,14 @@ async def cached_code_analyzer(code: str) -> Dict[str, Any]:
     pass
 ```
 
-### 2. Upravljanje bazenov modelov
+### 2. Upravljanje skupine modelov
 ```python
 from foundry_tools.pool import ModelPoolConfig
 
 pool_config = ModelPoolConfig(
     models={
-        "phi-4-mini": {"instances": 2, "priority": "high"},
-        "qwen2.5-coder-0.5b": {"instances": 1, "priority": "medium"},
+        "qwen3-0.6b": {"instances": 2, "priority": "high"},
+        "qwen2.5-0.5b": {"instances": 1, "priority": "medium"},
         "phi-3.5-mini": {"instances": 1, "priority": "low"}
     },
     load_balancing="round_robin",
@@ -671,7 +666,7 @@ pool_config = ModelPoolConfig(
 registry = FoundryToolRegistry(model_pool_config=pool_config)
 ```
 
-### 3. Obdelava v serijah
+### 3. Paketna obdelava
 ```python
 from foundry_tools.batch import BatchProcessor
 
@@ -694,7 +689,7 @@ async def batch_code_analysis(code_files: List[str]) -> List[Dict[str, Any]]:
     return results
 ```
 
-## Spremljanje in opazovanje
+## Spremljanje in opazljivost
 
 ### 1. Meritve orodij
 ```python
@@ -707,7 +702,7 @@ print(f"Success rate: {metrics.success_rate}%")
 print(f"Cache hit rate: {metrics.cache_hit_rate}%")
 ```
 
-### 2. Spremljanje zdravja
+### 2. Spremljanje stanja
 ```python
 from foundry_tools.health import HealthMonitor
 
@@ -735,48 +730,52 @@ print(f"Most used tool: {usage_report.most_used_tool}")
 print(f"Peak usage time: {usage_report.peak_usage_time}")
 ```
 
-## Cilji učenja
+## Kaj se boste naučili
 
-Po zaključku tega primera boste razumeli:
+Po zaključku tega vzorca boste razumeli:
 
-1. **Vzorce integracije orodij**
-   - Oblikovanje orodij na osnovi funkcij in razredov
-   - Vzorce integracije Microsoft Foundry Local
-   - Validacijo shem in tipno varnost
-   - Upravljanje napak in okrevanje
+1. **Vzorci integracije orodij**
+   - Načrtovanje orodij na osnovi funkcij in razredov
+   - Vzorci integracije Microsoft Foundry Local
+   - Preverjanje veljavnosti shem in tipska varnost
+   - Obravnava napak in okrevanje
 
-2. **Integracijo okvirjev**
+2. **Integracija z ogrodji**
    - Razvoj orodij LangChain
-   - Integracijo funkcij Semantic Kernel
-   - Integracijo REST API okvirjev
-   - Razvoj aplikacij ukazne vrstice
+   - Integracija funkcij Semantic Kernel
+   - Integracija ogrodja REST API
+   - Razvoj aplikacij CLI
 
-3. **Premisleke za produkcijo**
+3. **Upoštevanje pri produkciji**
    - Strategije optimizacije zmogljivosti
-   - Upravljanje predpomnjenja in virov
-   - Spremljanje in opazovanje
-   - Varnost in validacija
+   - Predpomnjenje in upravljanje virov
+   - Spremljanje in opazljivost
+   - Varnost in preverjanje veljavnosti
 
-4. **Napredne vzorce orodij**
-   - Sestavljanje in verižna orodja
-   - Procesiranje, ki se zaveda konteksta
-   - Operacije v serijah in pretakanje
-   - Razvoj prilagojenih integracij
+4. **Napredni vzorci orodij**
+   - Sestavljanje in veriženje orodij
+   - Obdelava, ki upošteva kontekst
+   - Paketne in pretočne operacije
+   - Razvoj integracij po meri
 
 ## Naslednji koraki
 
-- **Integracijski projekti**: Zgradite prilagojene integracije z vašimi priljubljenimi okvirji
-- **Razvoj orodij**: Ustvarite specializirana orodja za vaše področje
-- **Prilagoditev zmogljivosti**: Optimizirajte za vaše specifične primere uporabe
-- **Produkcijska uvedba**: Razširite orodja za uporabo v podjetjih
+- **Integracijski projekti**: Ustvarite integracije po meri z ogrodji, ki jih izberete
+- **Razvoj orodij**: Ustvarite specializirana orodja za svoje področje
+- **Prilagajanje zmogljivosti**: Optimizirajte za svoje specifične primere uporabe
+- **Uvajanje v produkcijo**: Prilagodite orodja za uporabo v podjetjih
 
 ## Prispevanje
 
-Oglejte si smernice glavnega repozitorija za navodila o prispevanju.
+Navodila za prispevanje najdete v smernicah glavnega repozitorija.
 
 ## Licenca
 
-Ta primer sledi isti licenci kot projekt Microsoft Foundry Local.
+Za ta vzorec velja enaka licenca kot za projekt Microsoft Foundry Local.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

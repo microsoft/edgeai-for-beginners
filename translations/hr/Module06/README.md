@@ -1,57 +1,57 @@
-# Poglavlje 06: SLM Agentni Sustavi: Sveobuhvatan Pregled
+# Poglavlje 06: Agentski sustavi SLM-ova: sveobuhvatan pregled
 
-Krajolik umjetne inteligencije prolazi kroz temeljnu transformaciju dok prelazimo od jednostavnih chatbotova do sofisticiranih AI agenata koje pokreću Mali Jezični Modeli (SLM). Ovaj sveobuhvatan vodič istražuje tri ključna aspekta modernih SLM agentnih sustava: temeljne koncepte i strategije implementacije, mogućnosti pozivanja funkcija te revolucionarnu integraciju Model Context Protocol (MCP).
+Ovo poglavlje predstavlja AI agente i male jezične modele (SLM-ove) kroz tri lekcije: koncepte agenata i dokumentiranu lokalnu integraciju, pozivanje funkcija te Protokol konteksta modela (MCP). Primjeri razlikuju izvršivi Python kod od konceptualnih usporedbi kako biste svaki API mogli provjeriti prema njegovoj aktualnoj dokumentaciji.
 
-## [Odjeljak 1: Temelji AI Agenata i Malih Jezičnih Modela](./01.IntroduceAgent.md)
+## [Odjeljak 1: Temelji AI agenata i malih jezičnih modela](./01.IntroduceAgent.md)
 
-Prvi odjeljak uspostavlja temeljno razumijevanje AI agenata i Malih Jezičnih Modela, pozicionirajući 2025. godinu kao godinu AI agenata nakon ere chatbotova u 2023. i ekspanzije kopilota u 2024. Ovaj odjeljak uvodi **agentne AI sustave** koji razmišljaju, zaključuju, planiraju, koriste alate i izvršavaju zadatke uz minimalan ljudski unos.
+Prvi odjeljak predstavlja koncepte agenata, male modele i kompromise povezane s implementacijom na rubnim uređajima. Sadrži jedan dokumentirani primjer u Pythonu koji koristi Microsoft Agent Framework s alatom Foundry Local. Usporedbe s drugim okruženjima za izvođenje konceptualne su prirode, a ne upute za instalaciju ni provjereni primjeri API-ja.
 
-### Ključni Koncepti:
-- **Okvir za Klasifikaciju Agenata**: Od jednostavnih refleksnih agenata do agenata koji uče, pružajući sveobuhvatnu taksonomiju za različite računalne scenarije
-- **Osnove SLM-a**: Definiranje Malih Jezičnih Modela kao modela s manje od 10 milijardi parametara koji mogu obavljati praktične inferencije na potrošačkim uređajima
-- **Napredne Strategije Optimizacije**: Pokrivanje implementacije u GGUF formatu, tehnike kvantizacije (Q4_K_M, Q5_K_S, Q8_0) i okviri optimizirani za rubne uređaje poput Llama.cpp i Apple MLX
-- **SLM vs LLM Kompromisi**: Prikazivanje smanjenja troškova od 10-30× uz SLM-ove, uz održavanje učinkovitosti za 70-80% tipičnih zadataka agenata
+### Ključni obuhvaćeni pojmovi:
+- **Koncepti agenata**: Kako modeli, alati i aplikacije djeluju zajedno
+- **Osnove SLM-ova**: Kako veličina i mogućnosti lokalnog modela utječu na zahtjeve uređaja
+- **Kompromisi pri implementaciji na rubnim uređajima**: Razmatranja o formatima modela, hardveru i lokalnom zaključivanju
+- **Dokumentirana integracija**: Primjer u Pythonu za povezivanje agenta s alatom Foundry Local
 
-Odjeljak završava praktičnim strategijama implementacije koristeći Ollama, VLLM i Microsoftova rješenja za rubne uređaje, uspostavljajući SLM-ove kao budućnost ekonomične i privatne implementacije agentne AI.
+Lekcija na konceptualnoj razini opisuje i druge pristupe s različitim okruženjima za izvođenje. Ne tvrdi da sama lokalna obrada jamči privatnost, sigurnost ili rad bez mrežne veze.
 
-## [Odjeljak 2: Pozivanje Funkcija u Malim Jezičnim Modelima](./02.FunctionCalling.md)
+## [Odjeljak 2: Pozivanje funkcija u malim jezičnim modelima](./02.FunctionCalling.md)
 
-Drugi odjeljak detaljno istražuje **mogućnosti pozivanja funkcija**, mehanizam koji statične jezične modele pretvara u dinamične AI agente sposobne za interakciju u stvarnom svijetu. Ovaj tehnički pregled pokriva cjelokupan tijek rada od detekcije namjere do integracije odgovora.
+Drugi odjeljak detaljno obrađuje **mogućnosti pozivanja funkcija**, mehanizam koji statične jezične modele pretvara u dinamične AI agente sposobne za interakciju sa stvarnim svijetom. Ovaj tehnički detaljni pregled obuhvaća cijeli tijek rada, od otkrivanja namjere do integracije odgovora.
 
-### Ključna Područja Implementacije:
-- **Sustavni Tijek Rada**: Detaljno istraživanje integracije alata, definicije funkcija, detekcije namjere, generiranja JSON izlaza i vanjskog izvršavanja
-- **Implementacije Specifične za Platformu**: Sveobuhvatni vodiči za Phi-4-mini s Ollama, Qwen3 pozivanje funkcija i Microsoft Foundry Local integraciju
-- **Napredni Primjeri**: Sustavi za suradnju više agenata, dinamički odabir alata i obrasci integracije u poduzećima s detaljnim rukovanjem greškama
-- **Razmatranja za Produkciju**: Ograničavanje brzine, zapisivanje revizija, sigurnosne mjere i strategije optimizacije performansi
+### Ključna područja implementacije:
+- **Sustavni tijek rada**: Detaljan prikaz integracije alata, definiranja funkcija, otkrivanja namjere, generiranja JSON izlaza i vanjskog izvršavanja
+- **Integracija s alatom Foundry Local**: Primjer u Pythonu koji koristi aktualni SDK i oblik zahtjeva za pozivanje alata kompatibilan s OpenAI API-jem
+- **Konceptualni obrasci**: Primjeri prilagođenih alata, višekoračnih tijekova rada i provjere valjanosti na strani aplikacije
+- **Razmatranja za produkciju**: Ograničavanje učestalosti zahtjeva, zapisivanje revizijskih tragova, sigurnosne mjere i strategije optimizacije performansi
 
-Ovaj odjeljak pruža i teorijsko razumijevanje i praktične obrasce implementacije, omogućujući programerima izgradnju robusnih sustava za pozivanje funkcija koji mogu obraditi sve, od jednostavnih API poziva do složenih višestupanjskih radnih tijekova u poduzećima.
+Lekcija razlikuje izvršivi primjer s alatom Foundry Local od konceptualnih integracija ili integracija s vanjskim uslugama za koje je potrebno zasebno postaviti aktualni paket i uslugu.
 
-## [Odjeljak 3: Integracija Model Context Protocol (MCP)](./03.IntroduceMCP.md)
+## [Odjeljak 3: Protokol konteksta modela (MCP) integracija](./03.IntroduceMCP.md)
 
-Završni odjeljak uvodi **Model Context Protocol (MCP)**, revolucionarni okvir koji standardizira način na koji jezični modeli komuniciraju s vanjskim alatima i sustavima. Ovaj odjeljak pokazuje kako MCP stvara most između AI modela i stvarnog svijeta kroz dobro definirane protokole.
+Završni odjeljak predstavlja **Protokol konteksta modela (MCP)**, otvoreni standard za povezivanje AI aplikacija s alatima i podacima. Primjeri koriste službeni Python SDK `mcp` verzije 2.3.0 te obrađuju stdio i aktualni prijenos Streamable HTTP.
 
-### Istaknute Integracije:
-- **Arhitektura Protokola**: Slojeviti dizajn sustava koji pokriva aplikacijski sloj, LLM klijent, MCP klijent i sloj obrade alata
-- **Podrška za Više Pozadinskih Sustava**: Fleksibilna implementacija koja podržava Ollama (lokalni razvoj) i vLLM (produkcijski) pozadinske sustave
-- **Protokoli Povezivanja**: STDIO način za direktnu komunikaciju procesa i SSE način za HTTP streaming
-- **Primjene u Stvarnom Svijetu**: Automatizacija weba, obrada podataka i primjeri integracije API-ja s detaljnim rukovanjem greškama
+### Ključne značajke integracije:
+- **Arhitektura protokola**: Glavna računala, klijenti, poslužitelji te alati, resursi i upiti koje izlažu
+- **Aktualni tijek protokola**: Metapodaci za otkrivanje, bezstanjeni HTTP POST zahtjevi i odgovori vezani uz pojedinačni zahtjev
+- **Prijenosi**: stdio za lokalne podprocese i Streamable HTTP za mrežni pristup; stari tok GET zastario je
+- **Sigurnost**: Provjera valjanosti izvora, lokalno vezivanje, autentifikacija, nepouzdan izlaz alata i izolirano okruženje
 
-Integracija MCP-a pokazuje kako se SLM-ovi mogu nadograditi vanjskim mogućnostima, nadoknađujući manji broj parametara kroz poboljšanu funkcionalnost uz održavanje prednosti lokalne implementacije i učinkovitosti resursa.
+MCP ne ovisi o veličini modela ni o pružatelju. Povezivanje poslužitelja ne čini automatski njegove alate sigurnima; glavna aplikacija mora provjeravati izlaze i upravljati dopuštenjima.
 
-## Strateške Implikacije
+## Strateške implikacije
 
-Zajedno, ova tri odjeljka predstavljaju sveobuhvatan okvir za razumijevanje i implementaciju SLM agentnih sustava. Evolucija od temeljnih koncepata preko pozivanja funkcija do MCP integracije pokazuje jasan put prema demokratiziranoj implementaciji AI-a gdje:
+Ova tri odjeljka zajedno grade znanje od osnova agenata preko pozivanja funkcija do interoperabilnosti putem MCP-a:
 
-- **Učinkovitost susreće sposobnost** kroz optimizirane male modele
-- **Ekonomičnost** omogućuje široku primjenu
-- **Standardizirani protokoli** osiguravaju interoperabilnost
-- **Lokalna implementacija** čuva privatnost i smanjuje kašnjenje
+- **Odabir modela** uravnotežuje kvalitetu izvršavanja zadataka i ograničenja uređaja
+- **Alati kojima upravlja aplikacija** mogu proširiti mogućnosti modela
+- **MCP** omogućuje zajednički protokol za povezivanje klijenata i poslužitelja
+- **Sigurnosne kontrole** i dalje su odgovornost aplikacije i poslužitelja
 
-Ovaj napredak predstavlja ne samo tehnološki razvoj već i promjenu paradigme prema pristupačnijim, učinkovitijim i praktičnijim AI sustavima koji mogu učinkovito djelovati u okruženjima s ograničenim resursima, istovremeno pružajući sofisticirane agentne mogućnosti.
-
-Kombinacija SLM-ova s naprednim strategijama implementacije, robusnim pozivanjem funkcija i standardiziranim protokolima za integraciju alata pozicionira ove sustave kao temelj za sljedeću generaciju AI agenata koji će transformirati način na koji komuniciramo s umjetnom inteligencijom i koristimo njezine prednosti u različitim industrijama i primjenama.
+Lekcije koriste dokumentiranu lokalnu integraciju gdje je ona dostupna, a neprovjerene obrasce koda jasno označavaju kao konceptualne. Prije prilagodbe primjera aplikaciji provjerite verzije paketa, mogućnosti modela i sigurnosno ponašanje.
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

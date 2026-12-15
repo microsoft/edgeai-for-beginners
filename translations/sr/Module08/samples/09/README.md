@@ -1,10 +1,10 @@
-# Систем за оркестрацију више агената - Foundry Local
+# Систем за оркестрацију више агената — Foundry Local
 
-Напредни систем више агената који покреће Microsoft Foundry Local, демонстрира интелигентну координацију агената, специјализовану делегацију задатака и обрасце за сарадничко решавање проблема.
+Напредни систем са више агената који покреће Microsoft Foundry Local и који демонстрира интелигентну координацију агената, делегирање специјализованих задатака и обрасце за заједничко решавање проблема.
 
 ## Преглед
 
-Овај пример приказује како изградити софистициране AI системе агената користећи Foundry Local, имплементирајући званичне Microsoft обрасце за позивање функција, оркестрацију агената и сарадничке AI токове рада.
+Овај пример показује како да се направе софистицирани системи AI агената помоћу Foundry Local-а, уз примену званичних Microsoft образаца за позивање функција, оркестрацију агената и заједничке AI токове рада.
 
 ## Архитектура
 
@@ -31,62 +31,59 @@
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-## Кључне карактеристике
+## Кључне функције
 
 ### 🤖 **Интелигентна координација агената**
 - Динамичка анализа задатака и избор агената
 - Аутоматска расподела радног оптерећења
-- Агрегација и синтеза резултата
+- Обједињавање и синтеза резултата
 - Протоколи за комуникацију између агената
 
 ### 🔧 **Специјализовани типови агената**
-- **Експерт за код**: Програмирање, отклањање грешака, преглед кода
-- **Аналитичар података**: Обрада података, визуализација, увиди
-- **Асистент за истраживање**: Прикупљање информација, сумирање
-- **Специјалиста за писање**: Креирање садржаја, уређивање, документација
-- **Решавач проблема**: Комплексно резоновање, доношење одлука
+- **Стручњак за код**: Програмирање, отклањање грешака, преглед кода
+- **Аналитичар података**: Обрада података, визуелизација, увиди
+- **Истраживачки асистент**: Прикупљање информација, сажимање
+- **Стручњак за писање**: Креирање садржаја, уређивање, документација
+- **Решавач проблема**: Сложено резоновање, доношење одлука
 
 ### ⚡ **Напредно позивање функција**
-- Обрасци за позивање функција Microsoft Foundry Local
-- Дефиниције алата са безбедним типовима
-- Аутоматска валидација параметара
-- Руковање грешкама и опоравак
-- Лансирање и композиција алата
+- Обрасци за позивање функција у Microsoft Foundry Local-у
+- Дефиниције алата са провером типова
+- Аутоматска провера параметара
+- Обрада грешака и опоравак
+- Повезивање и комбиновање алата
 
 ### 🎯 **Паметно усмеравање задатака**
-- Класификација и анализа намере
-- Усклађивање способности агената
-- Балансирање оптерећења и оптимизација
-- Руковање резервним опцијама и редунданцијом
+- Класификација и анализа намера
+- Усклађивање са могућностима агената
+- Уравнотежавање оптерећења и оптимизација
+- Руковање резервним опцијама и редундантношћу
 
 ## Предуслови
 
 ### Системски захтеви
-- **Python**: 3.9+ са подршком за asyncio
-- **Меморија**: Препоручено 16GB+ за више агената
-- **Складиште**: 15GB+ за више модела
-- **CPU/GPU**: Вишекорни процесор, препоручује се GPU
+- **Python**: 3.11–3.13 са подршком за asyncio
+- **Меморија**: Препоручује се 16 GB или више за више агената
+- **Складишни простор**: 15 GB или више за више модела
+- **Процесор/Графички процесор**: Вишејезгарни процесор; препоручује се графички процесор
 
 ### Зависности
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
-### Подешавање Foundry Local
+### Подешавање Foundry Local-а
 ```powershell
 # Install and verify Foundry Local
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# Download recommended models for agents
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# The SDK resolves, downloads, and loads each selected catalog alias when the sample starts.
 ```
 
 ## Брзи почетак
 
-### 1. Основни ток рада више агената
+### 1. Основни ток рада са више агената
 ```python
 from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 
@@ -94,8 +91,8 @@ from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 orchestrator = AgentOrchestrator()
 
 # Add specialized agents
-await orchestrator.add_agent(CodeAgent("phi-4-mini"))
-await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
+await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
+await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
 
 # Execute a complex task
 result = await orchestrator.execute_task(
@@ -105,7 +102,7 @@ result = await orchestrator.execute_task(
 print(result.summary)
 ```
 
-### 2. Креирање прилагођених агената
+### 2. Креирање прилагођеног агента
 ```python
 from agentic_system import BaseAgent, tool
 
@@ -208,9 +205,9 @@ orchestrator.register_tools(tools)
     └── test_integration.py    # Integration tests
 ```
 
-## Детаљан преглед типова агената
+## Детаљни преглед типова агената
 
-### 1. Агенти - Експерт за код
+### 1. Агент — стручњак за код
 ```python
 class CodeAgent(BaseAgent):
     """Expert in programming, debugging, and code review."""
@@ -233,7 +230,7 @@ class CodeAgent(BaseAgent):
         """Perform comprehensive code review."""
 ```
 
-### 2. Агенти - Асистент за истраживање
+### 2. Агент — истраживачки асистент
 ```python
 class ResearchAgent(BaseAgent):
     """Specialized in information gathering and analysis."""
@@ -256,7 +253,7 @@ class ResearchAgent(BaseAgent):
         """Verify factual claims."""
 ```
 
-### 3. Агенти - Аналитичар података
+### 3. Агент за анализу података
 ```python
 class DataAgent(BaseAgent):
     """Expert in data processing and analysis."""
@@ -320,7 +317,7 @@ result = await orchestrator.execute_with_agents(task, selected_agents)
 
 ## Интеграција позивања функција
 
-### Обрасци Microsoft Foundry Local
+### Обрасци за Microsoft Foundry Local
 ```python
 # Define tools following Microsoft's function calling schema
 def define_foundry_tools():
@@ -355,24 +352,36 @@ def define_foundry_tools():
     ]
 
 # Integration with Foundry Local
+from foundry_local_sdk import Configuration, FoundryLocalManager
+
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-09"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+
 async def setup_function_calling():
     tools = define_foundry_tools()
     
-    # Configure Foundry Local for function calling
-    client = openai.OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
+    # Use the resolved variant ID for OpenAI-compatible requests.
+    client = openai.AsyncOpenAI(
+        base_url=f"{manager.urls[0]}/v1",
+        api_key="none"
     )
     
     # Use tools in conversation
     response = await client.chat.completions.create(
-        model=manager.get_model_info("phi-4-mini").id,
+        model=model.id,
         messages=[
             {"role": "user", "content": "Analyze this Python code for quality issues"}
         ],
         tools=[{"type": "function", "function": tool} for tool in tools],
         tool_choice="auto"
     )
+    await client.close()
+
+# After all calls finish: manager.stop_web_service(); model.unload(); manager.close()
 ```
 
 ## Напредне функције координације
@@ -407,7 +416,7 @@ class ResultMerger:
         """Create comprehensive summary."""
 ```
 
-### 3. Осигурање квалитета
+### 3. Обезбеђење квалитета
 ```python
 class QualityController:
     """Ensures output quality and consistency."""
@@ -424,14 +433,14 @@ class QualityController:
 
 ## Оптимизација перформанси
 
-### 1. Балансирање оптерећења модела
+### 1. Уравнотежавање оптерећења модела
 ```python
 # Distribute models across agents for optimal resource usage
 model_allocation = {
-    "code_tasks": "phi-4-mini",
-    "research_tasks": "qwen2.5-coder-0.5b", 
+    "code_tasks": "qwen3-0.6b",
+    "research_tasks": "qwen2.5-0.5b",
     "analysis_tasks": "phi-3.5-mini",
-    "general_tasks": "phi-4-mini"
+    "general_tasks": "qwen3-0.6b"
 }
 
 orchestrator.configure_model_allocation(model_allocation)
@@ -450,7 +459,7 @@ cache_config = {
 orchestrator.configure_caching(cache_config)
 ```
 
-### 3. Конкурентно извршавање
+### 3. Истовремено извршавање
 ```python
 # Optimize for parallel processing
 concurrency_config = {
@@ -472,8 +481,8 @@ async def software_development_workflow():
     
     # Initialize orchestrator with specialized agents
     orchestrator = AgentOrchestrator()
-    await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
-    await orchestrator.add_agent(CodeAgent("phi-4-mini"))
+    await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
+    await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
     await orchestrator.add_agent(DataAgent("phi-3.5-mini"))
     
     # Define the development task
@@ -562,13 +571,13 @@ async def collaborative_problem_solving():
 # Configure individual agents
 agent_configs = {
     "CodeAgent": {
-        "model": "phi-4-mini",
+        "model": "qwen3-0.6b",
         "temperature": 0.3,
         "max_tokens": 2000,
         "specialization_level": "expert"
     },
     "ResearchAgent": {
-        "model": "qwen2.5-coder-0.5b",
+        "model": "qwen2.5-0.5b",
         "temperature": 0.7,
         "max_tokens": 1500,
         "research_depth": "comprehensive"
@@ -601,7 +610,7 @@ custom_workflows = {
 orchestrator.register_workflows(custom_workflows)
 ```
 
-## Праћење и аналитика
+## Надгледање и аналитика
 
 ### Праћење перформанси
 ```python
@@ -622,32 +631,32 @@ print(f"Factual Accuracy: {quality_report.accuracy_score}")
 print(f"Completeness: {quality_report.completeness_score}")
 ```
 
-## Резултати учења
+## Шта ћете научити
 
-Након завршетка овог примера, разумећете:
+Када завршите овај пример, разумећете:
 
-1. **Архитектуру система више агената**
+1. **Архитектура система са више агената**
    - Обрасце координације агената
    - Стратегије расподеле задатака
    - Технике синтезе резултата
-   - Управљање контекстом међу агентима
+   - Управљање контекстом између агената
 
-2. **Интеграцију Microsoft Foundry Local**
+2. **Интеграција са Microsoft Foundry Local-ом**
    - Имплементацију позивања функција
    - Обрасце интеграције алата
    - Оркестрацију више модела
    - Оптимизацију перформанси
 
-3. **Напредну оркестрацију AI**
+3. **Напредну AI оркестрацију**
    - Дизајн и извршавање токова рада
-   - Механизме осигурања квалитета
-   - Руковање грешкама и опоравак
-   - Разматрања скалабилности
+   - Механизме за обезбеђење квалитета
+   - Обраду грешака и опоравак
+   - Разматрања у вези са скалабилношћу
 
-4. **Дизајн производног система**
-   - Праћење и аналитика
+4. **Дизајн продукционог система**
+   - Надгледање и аналитика
    - Управљање конфигурацијом
-   - Најбоље праксе за безбедност
+   - Најбоље безбедносне праксе
    - Подешавање перформанси
 
 ## Следећи кораци
@@ -655,15 +664,19 @@ print(f"Completeness: {quality_report.completeness_score}")
 - **Пример 10**: Foundry Local као интеграција алата
 - **Напредне теме**: Развој прилагођених агената
 - **Скалирање**: Дистрибуирани системи агената
-- **Интеграција**: Интеграција токова рада у предузећима
+- **Интеграција**: Интеграција токова рада у предузећу
 
-## Допринос
+## Доприноси пројекту
 
-Погледајте смернице главног репозиторијума за упутства о доприносу.
+Упутства за давање доприноса потражите у смерницама главног репозиторијума.
 
 ## Лиценца
 
-Овај пример прати исту лиценцу као и пројекат Microsoft Foundry Local.
+Овај пример користи исту лиценцу као пројекат Microsoft Foundry Local.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Изјава о одрицању одговорности**:
+Овај документ је преведен коришћењем услуге за аутоматски превод [Co-op Translator](https://github.com/Azure/co-op-translator). Иако тежимо тачности, имајте у виду да аутоматски преводи могу садржати грешке или нетачности. Оригинални документ на његовом изворном језику треба сматрати ауторитативним извором. За критичне информације препоручује се професионални људски превод. Нисмо одговорни за било каква неспоразума или погрешна тумачења која произилазе из коришћења овог превода.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

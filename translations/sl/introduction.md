@@ -1,210 +1,211 @@
-# Uvod v Edge AI za začetnike
+# Uvod v robno umetno inteligenco za začetnike
 
-![Uvod v Edge AI](../../translated_images/sl/cover.eb18d1b9605d754b.webp)
+![Uvod v robno umetno inteligenco](../../translated_images/sl/cover.eb18d1b9605d754b.webp)
 
-Dobrodošli na vaši poti v **Edge umetno inteligenco** – revolucionarni pristop, ki prinaša moč AI neposredno tja, kjer se ustvarjajo podatki in sprejemajo odločitve. Ta uvod bo postavil temelje za razumevanje, zakaj Edge AI predstavlja prihodnost inteligentnega računalništva in kako lahko obvladate njegovo implementacijo.
+Dobrodošli na poti v svet **robne umetne inteligence** – revolucionarnega pristopa, ki moč umetne inteligence prinaša neposredno tja, kjer nastajajo podatki in kjer je treba sprejemati odločitve. V tem uvodu boste spoznali osnove, potrebne za razumevanje, zakaj robna umetna inteligenca predstavlja prihodnost inteligentnega računalništva in kako lahko osvojite njeno uporabo.
 
-## Kaj je Edge AI?
+## Kaj je robna umetna inteligenca?
 
-Edge AI pomeni temeljni premik od tradicionalne obdelave AI v oblaku k **lokalni, napravi lastni inteligenci**. Namesto pošiljanja podatkov na oddaljene strežnike Edge AI obdeluje informacije neposredno na robnih napravah – pametnih telefonih, IoT senzorjih, industrijski opremi, avtonomnih vozilih in vgrajenih sistemih.
+Robna umetna inteligenca pomeni temeljni odmik od tradicionalne obdelave umetne inteligence v oblaku k **lokalni inteligenci v napravi**. Namesto pošiljanja podatkov oddaljenim strežnikom robna umetna inteligenca obdeluje informacije neposredno v robnih napravah – pametnih telefonih, senzorjih interneta stvari, industrijski opremi, avtonomnih vozilih in vgrajenih sistemih.
 
-### Paradigma Edge AI
+### Paradigma robne umetne inteligence
 
 ```
 Traditional AI:     Device → Cloud → Processing → Response → Device
 Edge AI:           Device → Local Processing → Immediate Response
 ```
 
-Ta premik paradigme odpravlja potrebo po obdelavi v oblaku in omogoča:
-- **Takojšnje odzive** (latenca pod milisekundo)
-- **Izboljšano zasebnost** (podatki ne zapustijo naprave)
-- **Zanesljivo delovanje** (deluje brez internetne povezave)
-- **Znižane stroške** (minimalna uporaba pasovne širine in oblačne obdelave)
+Kadar aplikacija izvaja sklepanje lokalno, namesto da bi klicala storitev v oblaku, se lahko izogne povratnemu prenosu prek omrežja:
+- **Manjša zakasnitev** če so model in potrebni podatki na voljo lokalno; dejanski odzivni čas je odvisen od naprave in delovne obremenitve
+- **Večji nadzor nad podatki** saj jih lahko aplikacija obdela lokalno, namesto da bi jih poslala storitvi v oblaku
+- **Delovanje brez povezave** če aplikacija, model in njegove odvisnosti ne potrebujejo omrežne povezave
+- **Manj prenosa podatkov** in potencialno manjša poraba računalniških virov v oblaku, kar je treba pretehtati glede na stroške lokalne strojne opreme, energije in vzdrževanja
 
-## Zakaj je Edge AI pomemben zdaj
+## Zakaj je robna umetna inteligenca pomembna prav zdaj
 
-### Popolna nevihta inovacij
+### Popoln splet inovacij
 
-Tri tehnološke smernice so se združile, da Edge AI ni le mogoč, ampak nujen:
+Združili so se trije tehnološki trendi, zaradi katerih robna umetna inteligenca ni le mogoča, temveč nujna:
 
-1. **Revolucija strojne opreme**: Sodobni čipi (Apple Silicon, Qualcomm Snapdragon, NVIDIA Jetson) zdaj vključujejo AI pospeševanje v kompaktnih, energetsko učinkovitih paketih
-2. **Optimizacija modelov**: Majhni jezikovni modeli (SLM) kot Phi-4, Gemma in Mistral zagotavljajo 80-90 % zmogljivosti velikih modelov v 10-20 % velikosti
-3. **Potrebe industrije**: Panoge zahtevajo takojšnjo, zasebno in zanesljivo AI, ki je oblačne rešitve ne morejo zagotoviti
+1. **Revolucija strojne opreme**: Sodobni nabori čipov (Apple Silicon, Qualcomm Snapdragon, NVIDIA Jetson) zdaj vključujejo pospeševanje umetne inteligence v kompaktnih in energijsko učinkovitih paketih
+2. **Optimizacija modelov**: Majhni jezikovni modeli (SLM-i) lahko zmanjšajo zahteve pri uvajanju, vendar sta kakovost in poraba virov odvisni od modela, naloge, strojne opreme in metode optimizacije
+3. **Povpraševanje iz resničnega sveta**: Industrije potrebujejo takojšnjo, zasebno in zanesljivo umetno inteligenco, ki je rešitve v oblaku ne morejo zagotoviti
 
 ### Ključni poslovni dejavniki
 
 **Zasebnost in skladnost**
-- Zdravstvo: Podatki pacientov morajo ostati lokalni (skladnost s HIPAA)
-- Finance: Obdelava transakcij zahteva suverenost podatkov
-- Proizvodnja: Lastniški procesi potrebujejo zaščito pred izpostavitvijo
+- Zdravstvo: Zaščita podatkov o pacientih in upoštevanje zahtev, ki veljajo za organizacijo in uvedbo
+- Finance: Upoštevanje zahtev glede upravljanja podatkov in njihove lokacije pri obdelavi transakcij
+- Proizvodnja: Zaščita operativnih in lastniških podatkov pred nepooblaščenim dostopom
 
 **Zahteve glede zmogljivosti**
-- Avtonomna vozila: Življenjsko pomembne odločitve v milisekundah
-- Industrijska avtomatizacija: Nadzor kakovosti in varnosti v realnem času
-- Igre in AR/VR: Potopitvene izkušnje zahtevajo ničelno zaznavno latenco
+- Avtonomna vozila: Odločitve, pomembne za življenje, v milisekundah
+- Industrijska avtomatizacija: Nadzor kakovosti in spremljanje varnosti v realnem času
+- Igre in AR/VR: Poglobljena doživetja ne dopuščajo zaznavne zakasnitve
 
 **Ekonomska učinkovitost**
-- Telekomunikacije: Lokalna obdelava milijonov IoT senzorjev
-- Trgovina: Analitika v trgovinah brez velikih stroškov pasovne širine
-- Pametna mesta: Razpršena inteligenca na tisočih napravah
+- Telekomunikacije: Lokalna obdelava milijonov odčitkov senzorjev interneta stvari
+- Trgovina na drobno: Analitika v trgovinah brez ogromnih stroškov pasovne širine
+- Pametna mesta: Porazdeljena inteligenca v tisočih napravah
 
-## Panoge, ki jih je Edge AI preoblikoval
+## Industrije, ki jih spreminja robna umetna inteligenca
 
 ### 🏭 **Proizvodnja in Industrija 4.0**
-- **Prediktivno vzdrževanje**: AI modeli na industrijski opremi napovedujejo okvare, preden se zgodijo
-- **Nadzor kakovosti**: Zaznavanje napak v realnem času na proizvodnih linijah
-- **Nadzor varnosti**: Takojšnje zaznavanje nevarnosti in odziv
-- **Dobavna veriga**: Inteligentno upravljanje zalog na vsakem vozlišču
+- **Prediktivno vzdrževanje**: Modeli umetne inteligence v industrijski opremi napovedujejo okvare, še preden pride do njih
+- **Nadzor kakovosti**: Zaznavanje napak na proizvodnih linijah v realnem času
+- **Spremljanje varnosti**: Takojšnje zaznavanje nevarnosti in odzivanje nanje
+- **Dobavna veriga**: Inteligentno upravljanje zalog na vsaki točki
 
-**Vpliv v resničnem svetu**: Siemens uporablja Edge AI za prediktivno vzdrževanje, kar zmanjša čas izpadov za 30-50 % in stroške vzdrževanja za 25 %.
+**Primer uporabe**: Lokalni model lahko analizira podatke senzorjev opreme in pomaga zaznati pogoje, ki jih mora preučiti vzdrževalna ekipa.
 
-### 🏥 **Zdravstvo in medicinske naprave**
-- **Diagnostično slikanje**: Analiza rentgenskih in MRI slik z AI na mestu oskrbe
-- **Nadzor pacientov**: Neprekinjeno ocenjevanje zdravja prek nosljivih naprav
-- **Pomoč pri operacijah**: Vodenje v realnem času med postopki
-- **Raziskovanje zdravil**: Lokalna obdelava molekularnih simulacij
+### 🏥 **Zdravstvo in medicinski pripomočki**
+- **Diagnostično slikanje**: Analiza rentgenskih in MRI-posnetkov s pomočjo umetne inteligence na mestu oskrbe
+- **Spremljanje pacientov**: Stalno ocenjevanje zdravstvenega stanja z nosljivimi napravami
+- **Pomoč pri operacijah**: Vodenje v realnem času med posegi
+- **Odkrivanje zdravil**: Lokalna obdelava molekularnih simulacij
 
-**Vpliv v resničnem svetu**: Philipsove Edge AI rešitve omogočajo radiologom, da diagnosticirajo stanja 40 % hitreje ob ohranjanju 99 % natančnosti.
+**Primer uporabe**: Potek dela pri slikanju lahko izvaja model blizu naprave in tako pomaga določiti prednostni vrstni red slik za klinični pregled. Vsaka klinična uporaba zahteva ustrezno validacijo in nadzor.
 
-### 🚗 **Avtonomni sistemi in transport**
-- **Samovozeča vozila**: Odločanje v delčku sekunde za navigacijo in varnost
-- **Upravljanje prometa**: Inteligentno upravljanje križišč in optimizacija pretoka
-- **Upravljanje voznih parkov**: Optimizacija poti v realnem času in nadzor zdravja vozil
-- **Logistika**: Avtonomni robotski sistemi v skladiščih in dostavi
+### 🚗 **Avtonomni sistemi in promet**
+- **Samovozeča vozila**: Odločanje v delčkih sekunde za navigacijo in varnost
+- **Upravljanje prometa**: Inteligentno upravljanje križišč in prometnega toka
+- **Upravljanje voznega parka**: Optimizacija poti in spremljanje stanja vozil v realnem času
+- **Logistika**: Avtonomni skladiščni roboti in dostavni sistemi
 
-**Vpliv v resničnem svetu**: Teslin sistem Full Self-Driving lokalno obdeluje podatke senzorjev in sprejema več kot 40 odločitev na sekundo za varno avtonomno navigacijo.
+**Primer uporabe**: Vozilo lahko lokalno obdeluje podatke senzorjev za podporo navigaciji in funkcijam za pomoč vozniku. Varnostno kritični sistemi zahtevajo strogo validacijo.
 
 ### 🏙️ **Pametna mesta in infrastruktura**
-- **Javna varnost**: Zaznavanje groženj v realnem času in odziv na nujne primere
-- **Upravljanje energije**: Optimizacija pametnih omrežij in integracija obnovljivih virov energije
-- **Okoljsko spremljanje**: Spremljanje kakovosti zraka, hrupa in podnebja
-- **Urbanistično načrtovanje**: Analiza prometnih tokov in optimizacija infrastrukture
+- **Javna varnost**: Zaznavanje groženj in odzivanje v sili v realnem času
+- **Upravljanje energije**: Optimizacija pametnega omrežja in vključevanje obnovljivih virov energije
+- **Spremljanje okolja**: Spremljanje kakovosti zraka, hrupa in podnebja
+- **Urbanistično načrtovanje**: Analiza prometnega toka in optimizacija infrastrukture
 
-**Vpliv v resničnem svetu**: Pobuda pametnega mesta v Singapurju uporablja več kot 100.000 Edge AI senzorjev za upravljanje prometa, kar zmanjša čas vožnje za 25 %.
+**Primer uporabe**: Prometni sistem lahko lokalno obdeluje podatke kamer ali senzorjev in deli le informacije, potrebne za upravljanje prometa.
 
 ### 📱 **Potrošniška tehnologija in mobilne naprave**
-- **Pametni telefoni**: Izboljšana fotografija, glasovni asistenti in personalizacija
+- **Umetna inteligenca v pametnih telefonih**: Izboljšana fotografija, glasovni pomočniki in prilagajanje uporabniku
 - **Pametni domovi**: Inteligentna avtomatizacija in varnostni sistemi
 - **Nosljive naprave**: Spremljanje zdravja in optimizacija telesne pripravljenosti
-- **Igranje iger**: Izboljšanje grafike v realnem času in optimizacija igranja
+- **Igre**: Izboljšava grafike in optimizacija igranja v realnem času
 
-**Vpliv v resničnem svetu**: Applov Neural Engine lokalno obdeluje 15,8 bilijona operacij na sekundo, kar omogoča funkcije, kot so prevajanje v realnem času in računalniška fotografija.
+**Primer uporabe**: Telefoni in osebni računalniki lahko lokalno izvajajo slikovne in jezikovne modele za funkcije, kot sta izboljšava slik ali prevajanje.
 
-## Majhni jezikovni modeli: Motor Edge AI
+## Majhni jezikovni modeli: gonilo robne umetne inteligence
 
-### Kaj so majhni jezikovni modeli (SLM)?
+### Kaj so majhni jezikovni modeli (SLM-i)?
 
-SLM so **stisnjene, optimizirane različice** velikih jezikovnih modelov, posebej zasnovane za robno uporabo:
+Majhni jezikovni modeli (SLM-i) so jezikovni modeli, zasnovani ali prilagojeni tako, da porabijo manj virov kot številni veliki jezikovni modeli. Njihova velikost in zmogljivosti se razlikujejo glede na model:
 
-- **Phi-4**: 14B parametrov, optimiziran za razmišljanje in generiranje kode
-- **Gemma 2B/7B**: Googlove učinkovite modele za raznolike NLP naloge
-- **Mistral-7B**: Visoko zmogljiv model s komercialno prijazno licenco
-- **Qwen serija**: Alibabini večjezični modeli, optimizirani za mobilno uporabo
+- **Phi-4**: Član družine modelov s 14 milijardami parametrov, zasnovan za sklepanje in jezikovne naloge
+- **Gemma 3**: Googlova družina modelov z različnimi velikostmi in zmogljivostmi posameznih različic
+- **Mistral**: Družina jezikovnih modelov; preverite licenco in zahteve glede uvedbe za izbrani model
+- **Qwen**: Večjezična družina modelov z zmogljivostmi in licencami, ki se razlikujejo glede na različico
 
-### Prednosti SLM
+### Prednosti SLM-ov
 
-| Zmožnost | Veliki jezikovni modeli | Majhni jezikovni modeli |
-|----------|--------------------------|--------------------------|
-| **Velikost** | 70B-405B parametrov | 1B-14B parametrov |
-| **Pomnilnik** | 40-200GB RAM | 2-16GB RAM |
-| **Hitrost sklepanja** | 2-10 sekund | 50-500ms |
-| **Namestitev** | Strežniki višjega razreda | Pametni telefoni, vgrajene naprave |
-| **Stroški** | $1000s/mesec | Enkratni stroški strojne opreme |
-| **Zasebnost** | Podatki se pošiljajo v oblak | Obdelava ostane lokalna |
+| Zmogljivost | Veliki jezikovni modeli | Majhni jezikovni modeli |
+|------------|----------------------|----------------------|
+| **Velikost** | Pogosto veliki, vendar se razlikujejo glede na model | Pogosto manjši, vendar se razlikujejo glede na model |
+| **Pomnilnik** | Odvisno od modela, konteksta in nastavitve izvajanja | Odvisno od modela, kvantizacije, konteksta in izvajalnega okolja |
+| **Hitrost sklepanja** | Izmerite jo za izbrani model in delovno obremenitev | Izmerite jo na ciljni napravi in pri ciljni delovni obremenitvi |
+| **Uvajanje** | Običajno gostujejo na strežnikih | Lahko se izvajajo v osebnih računalnikih, telefonih ali vgrajenih napravah, ki izpolnjujejo njihove zahteve |
+| **Stroški** | Lahko vključujejo stalne stroške gostovanja in uporabe | Odpravijo nekatere stroške sklepanja v oblaku, vendar še vedno uporabljajo lokalno strojno opremo in energijo |
+| **Zasebnost** | Ravnanje s podatki je odvisno od storitve in konfiguracije | Lokalna obdelava lahko ohrani podatke v napravi, če je aplikacija tako nastavljena |
 
-### Resničnost zmogljivosti
+### Preverimo dejansko zmogljivost
 
-Sodobni SLM dosegajo izjemne zmogljivosti:
-- **90 % zmogljivosti GPT-3.5** pri mnogih nalogah
-- **Sposobnosti pogovora v realnem času**
-- **Generiranje in odpravljanje napak v kodi**
-- **Večjezično prevajanje**
-- **Analiza in povzemanje dokumentov**
+SLM-i lahko opravljajo koristno delo na omejeni strojni opremi, vendar ni ene same številke zmogljivosti, ki bi veljala za vse modele in naloge. Primerjajte kandidate z reprezentativnimi pozivi ter izmerite zakasnitev, kakovost in porabo virov na strojni opremi, na kateri jih nameravate uvesti.
 
-## Cilji učenja
+Odvisno od modela in izvajalnega okolja lahko aplikacije SLM podpirajo pogovor, pomoč pri programiranju, prevajanje in povzemanje dokumentov.
 
-Z zaključkom tečaja EdgeAI za začetnike boste:
+## Učni cilji
+
+Po zaključku tega tečaja EdgeAI za začetnike boste:
 
 ### 🎯 **Temeljno znanje**
-- Razumeli tehnične in poslovne dejavnike za sprejetje Edge AI
-- Primerjali arhitekture Edge in oblačne AI ter njihove ustrezne primere uporabe
-- Prepoznali značilnosti in zmogljivosti različnih družin SLM
-- Analizirali zahteve strojne opreme za namestitev Edge AI
+- Razumeli tehnične in poslovne dejavnike, ki spodbujajo uvajanje robne umetne inteligence
+- Primerjali arhitekture umetne inteligence na robu in v oblaku ter njihove ustrezne primere uporabe
+- Prepoznali značilnosti in zmogljivosti različnih družin SLM-ov
+- Analizirali zahteve glede strojne opreme za uvedbo robne umetne inteligence
 
 ### 🛠️ **Tehnične veščine**
-- Namestili SLM na različne platforme (Windows, mobilne naprave, vgrajene sisteme, hibrid oblak-rob)
-- Optimizirali modele za robne omejitve z uporabo kvantizacije, obrezovanja in stiskanja
-- Implementirali Edge AI aplikacije, pripravljene za produkcijo, z nadzorom in skaliranjem
-- Zgradili sisteme z več agenti in okvire za klic funkcij za kompleksne delovne tokove
+- Uvajali SLM-e na različnih platformah (Windows, mobilne naprave, vgrajeni sistemi, hibridni sistemi oblak–rob)
+- Optimizirali modele za omejitve robnih naprav s kvantizacijo, obrezovanjem in stiskanjem
+- Izdelali produkcijsko pripravljene aplikacije robne umetne inteligence s spremljanjem in prilagajanjem obsega
+- Zgradili večagentne sisteme in ogrodja za klicanje funkcij za zahtevne poteke dela
 
-### 🏗️ **Praktična implementacija**
-- Ustvarili aplikacije za klepet z lokalnim preklapljanjem modelov in upravljanjem pogovorov
-- Razvili sisteme RAG (Retrieval-Augmented Generation) z lokalno obdelavo dokumentov
-- Zgradili usmerjevalnike modelov, ki inteligentno izbirajo med specializiranimi AI modeli
-- Oblikovali API okvire s pretokom, nadzorom zdravja in obravnavo napak
+### 🏗️ **Praktična izvedba**
+- Ustvarili klepetalne aplikacije z lokalnim preklapljanjem med modeli in upravljanjem pogovorov
+- Razvili sisteme RAG (generiranja z obogatitvijo pridobivanja) z lokalno obdelavo dokumentov
+- Zgradili usmerjevalnike modelov, ki inteligentno izbirajo med specializiranimi modeli umetne inteligence
+- Zasnovali ogrodja API z odzivanjem v toku, spremljanjem stanja in obravnavo napak
 
-### 🚀 **Produkcijska namestitev**
-- Vzpostavili SLMOps procese za različice modelov, testiranje in namestitev
-- Implementirali najboljše prakse varnosti za aplikacije Edge AI
-- Oblikovali skalabilne arhitekture, ki uravnotežijo obdelavo na robu in v oblaku
-- Ustvarili strategije za nadzor in vzdrževanje produkcijskih sistemov Edge AI
+### 🚀 **Uvedba v produkcijo**
+- Vzpostavili cevovode SLMOps za različice modelov, testiranje in uvajanje
+- Uvedli najboljše varnostne prakse za aplikacije robne umetne inteligence
+- Zasnovali razširljive arhitekture, ki uravnotežijo obdelavo na robu in v oblaku
+- Ustvarili strategije spremljanja in vzdrževanja za produkcijske sisteme robne umetne inteligence
 
-## Rezultati učenja
+## Učni izidi
 
-Po zaključku tečaja boste opremljeni za:
+Po zaključku tečaja boste usposobljeni za:
 
-### **Tehnično obvladovanje**
-✅ **Namestitev produkcijsko pripravljenih Edge AI rešitev** na Windows, mobilne naprave in vgrajene platforme  
-✅ **Optimizacijo AI modelov za robne omejitve** z doseganjem 75 % zmanjšanja velikosti ob ohranjanju 85 % zmogljivosti  
-✅ **Izgradnjo inteligentnih sistemov agentov** s klicem funkcij in orkestracijo več modelov  
-✅ **Oblikovanje skalabilnih hibridnih arhitektur rob-oblak** za poslovne aplikacije
+### **Tehnično mojstrstvo**
+✅ **Uvajanje produkcijsko pripravljenih rešitev robne umetne inteligence** na platformah Windows, mobilnih in vgrajenih platformah  
+✅ **Ocenjevanje optimizacije modelov za omejitve robnih naprav**, vključno z njenim vplivom na velikost, zakasnitev in kakovost izvajanja nalog
+✅ **Izdelavo inteligentnih agentskih sistemov** s klicanjem funkcij in orkestracijo več modelov  
+✅ **Ustvarjanje razširljivih hibridnih arhitektur roba in oblaka** za poslovne aplikacije
 
-### **Industrijske aplikacije**
-✅ **Oblikovanje rešitev za proizvodnjo** za prediktivno vzdrževanje in nadzor kakovosti  
-✅ **Razvoj zdravstvenih aplikacij** z obdelavo podatkov pacientov v skladu z zasebnostjo  
-✅ **Izgradnjo avtomobilskih sistemov** za odločanje v realnem času in varnost  
-✅ **Ustvarjanje infrastrukture pametnih mest** za promet, varnost in okoljsko spremljanje
+### **Uporaba v industriji**
+✅ **Zasnovo proizvodnih rešitev** za prediktivno vzdrževanje in nadzor kakovosti  
+✅ **Razvoj aplikacij za zdravstvo** z obdelavo podatkov o pacientih, skladno z zahtevami glede zasebnosti  
+✅ **Izdelavo avtomobilskih sistemov** za odločanje v realnem času in varnost  
+✅ **Ustvarjanje infrastrukture pametnih mest** za promet, varnost in spremljanje okolja
 
 ### **Napredovanje v karieri**
-✅ **Arhitekt rešitev EdgeAI**: Oblikovanje celovitih strategij Edge AI  
-✅ **ML inženir (specializacija za rob)**: Optimizacija in namestitev modelov za robna okolja  
-✅ **Razvijalec IoT AI**: Ustvarjanje inteligentnih IoT sistemov z lokalno obdelavo  
-✅ **Razvijalec mobilne AI**: Gradnja AI-pogonjenih mobilnih aplikacij z lokalnim sklepanjem
+✅ **Arhitekt rešitev robne umetne inteligence**: Zasnova celovitih strategij robne umetne inteligence  
+✅ **Inženir strojnega učenja (specializacija za robne naprave)**: Optimizacija in uvajanje modelov v robnih okoljih  
+✅ **Razvijalec umetne inteligence interneta stvari**: Ustvarjanje inteligentnih sistemov interneta stvari z lokalno obdelavo  
+✅ **Razvijalec mobilne umetne inteligence**: Izdelava mobilnih aplikacij z umetno inteligenco in lokalnim sklepanjem
 
-## Arhitektura tečaja
+## Zasnova tečaja
 
-Ta tečaj sledi **pristopu progresivnega obvladovanja**:
+Ta tečaj sledi **postopnemu pristopu k mojstrstvu**:
 
-### **Faza 1: Temelji** (Moduli 01-02)
-Razvijte konceptualno razumevanje in raziščite družine modelov
+### **1. faza: Osnove** (Moduli 01–02)
+Zgradite konceptualno razumevanje in spoznajte družine modelov
 
-### **Faza 2: Implementacija** (Moduli 03-04) 
-Obvladujte tehnike namestitve in optimizacije
+### **2. faza: Izvedba** (Moduli 03–04) 
+Osvojite tehnike uvajanja in optimizacije
 
-### **Faza 3: Produkcija** (Moduli 05-06)
-Naučite se SLMOps in naprednih okvirov agentov
+### **3. faza: Produkcija** (Moduli 05–06)
+Spoznajte SLMOps in napredna agentska ogrodja
 
-### **Faza 4: Specializacija** (Moduli 07-08)
-Implementacija, specifična za platformo, in celoviti primeri
+### **4. faza: Specializacija** (Moduli 07–08)
+Izvedba za posamezne platforme in obsežni primeri
 
 ## Merila uspeha
 
-Sledite svojemu napredku s temi konkretnimi rezultati:
+Spremljajte svoj napredek s temi konkretnimi rezultati:
 
-- **Projekti portfelja**: 10+ aplikacij, pripravljenih za produkcijo, ki pokrivajo več industrij
-- **Merila zmogljivosti**: Modeli, ki delujejo z <500ms časom sklepanja na robnih napravah
-- **Cilji namestitve**: Aplikacije, ki delujejo na Windows, mobilnih napravah in vgrajenih platformah
-- **Pripravljenost za podjetja**: Rešitve z nadzorom, skaliranjem in varnostnimi okviri
+- **Projekti za portfelj**: Dokončajte in dokumentirajte eno ali več vzorčnih aplikacij
+- **Primerjalni preizkusi zmogljivosti**: Izmerite zakasnitev modela in porabo virov na izbrani robni napravi
+- **Ciljne platforme za uvajanje**: Aplikacije, ki delujejo na platformah Windows, mobilnih in vgrajenih platformah
+- **Pripravljenost za podjetja**: Rešitve z ogrodji za spremljanje, prilagajanje obsega in varnost
 
 ## Začetek
 
-Pripravljeni na preoblikovanje vašega razumevanja namestitve AI? Vaša pot se začne z **[Modulom 01: Osnove EdgeAI](./Module01/README.md)**, kjer boste raziskali tehnične temelje, ki omogočajo Edge AI, in preučili študije primerov iz resničnega sveta vodilnih v industriji.
+Ste pripravljeni spremeniti svoje razumevanje uvajanja umetne inteligence? Vaša pot se začne z modulom **[Modul 01: Osnove EdgeAI](./Module01/README.md)**, kjer boste spoznali tehnične temelje, ki omogočajo robno umetno inteligenco, in preučili primere uporabe iz resničnega sveta, ki jih predstavljajo vodilna podjetja v industriji.
 
-**Naslednji korak**: [📚 Modul 01 - Osnove EdgeAI →](./Module01/README.md)
-
----
-
-**Prihodnost AI je lokalna, takojšnja in zasebna. Obvladajte Edge AI, da ustvarite naslednjo generacijo inteligentnih aplikacij.**
+**Naslednji korak**: [📚 Modul 01 – Osnove EdgeAI →](./Module01/README.md)
 
 ---
 
+**Prihodnost umetne inteligence je lokalna, takojšnja in zasebna. Osvojite robno umetno inteligenco in ustvarite naslednjo generacijo inteligentnih aplikacij.**
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -43,11 +43,11 @@ Delavnica podpira različna strojna okolja:
 ## Kaj boste potrebovali
 
 ### Programska oprema ✅
-- **Python 3.10+** (vaš programski jezik)
-- **Ollama** (zaženete AI modele lokalno)
-- **VS Code** (urejevalnik kode)
-- **Python razširitev** (upanjujeni dodatek za VS Code)
-- **Git** (za prenos kode)
+- **Python 3.11+** (Vaš programski jezik)
+- **Ollama** (Poganja modele umetne inteligence v vašem računalniku)
+- **VS Code** (Vaš urejevalnik kode)
+- **Python Extension** (Poskrbi, da je VS Code pametnejši)
+- **Git** (Za prenos kode)
 
 ### Strojna oprema 💻
 - **Lahko to tečem?**: 8GB RAM, 10GB prostega prostora (deluje, vendar lahko počasneje)
@@ -58,11 +58,11 @@ Delavnica podpira različna strojna okolja:
 
 ### 1. korak: Aktivirajte Python
 
-Prepričajte se, da imate Python 3.10 ali novejši:
+Preverite, ali imate nameščen Python 3.11 ali novejši:
 
 ```bash
 python --version
-# Mora prikazati Python 3.10.x ali višjo različico
+# Should show Python 3.11.x or higher
 ```
 
 Nimate Pythona? Prenesite ga na [python.org](https://python.org) — brezplačno!
@@ -107,10 +107,19 @@ Resno, že ste pripravljeni začeti. Ustvarimo nekaj AI čarovnije!
 Namestite vse potrebne odvisnosti za delavnico:
 
 ```bash
-pip install -r ./Installations/requirements.txt -U
+python -m pip install -r WorkshopForAgentic/code/Installations/requirements.txt
 ```
 
 *To bo namestilo Microsoft Agent Framework in vse potrebne pakete. Pripravite si kavo — prvič lahko traja nekaj minut! ☕*
+
+Zaženite ta ukaz iz korena repozitorija. Zahteve določajo združljive izdaje Agent Framework
+in Ollama za Python; DevUI in integracija Ollama sta paketa v predogledni različici.
+Kopirajte `WorkshopForAgentic/code/.env.example` v `WorkshopForAgentic/code/.env`
+in nastavite `OLLAMA_CHAT_MODEL_ID` na `qwen3:8b`, ki je navedena v
+[knjižnici modelov Ollama](https://ollama.com/library/qwen3). Primeri iskanja
+potrebujejo tudi ključ API-ja Ollama v `OLLAMA_API_KEY`: spletno iskanje je gostovana
+storitev in poizvedbe pošilja Ollami, čeprav se klepet izvaja lokalno.
+Nikoli ne vključujte svojega ključa v commit. Pred zagonom primerov zaženite strežnik Ollama.
 
 ## Navodila za delavnico
 
@@ -144,6 +153,6 @@ Našli ste napako? Imate idejo? Sporočite preko Issue ali PR! Radi imamo skupno
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Izjava o omejitvi odgovornosti**:
-Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, upoštevajte, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku velja za avtoritativni vir. Za kritične informacije priporočamo strokovni človeški prevod. Za morebitne nesporazume ali napačne razlage, ki izhajajo iz uporabe tega prevoda, ne odgovarjamo.
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

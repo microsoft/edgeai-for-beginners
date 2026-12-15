@@ -1,8 +1,8 @@
-# Водич за конфигурацију окружења
+# Водич за конфигурисање окружења
 
 ## Преглед
 
-Примери радионице користе променљиве окружења за конфигурацију, централизоване у `.env` датотеци на корену репозиторијума. Ово омогућава лаку прилагодбу без измене кода.
+Примери за Workshop користе променљиве окружења за конфигурацију, обједињене у датотеци `.env` у основном директоријуму репозиторијума. То омогућава лако прилагођавање без измена кода.
 
 ## Брзи почетак
 
@@ -13,17 +13,17 @@
 foundry --version
 
 # Check service is running
-foundry service status
+foundry server status
 
 # Load a model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 ```
 
 ### 2. Конфигуришите окружење
 
-`.env` датотека је већ конфигурисана са разумним подразумеваним вредностима. Већина корисника неће морати ништа да мења.
+Датотека `.env` је већ конфигурисана са разумним подразумеваним вредностима. Већина корисника неће морати ништа да мења.
 
-**Опционо**: Прегледајте и прилагодите подешавања:
+**Опционално**: Прегледајте и прилагодите подешавања:
 ```bash
 # Edit .env file
 notepad .env  # Windows
@@ -45,145 +45,145 @@ python -m session01.chat_bootstrap "Your question here"
 # Variables are loaded when cells execute
 ```
 
-## Референца променљивих окружења
+## Референца за променљиве окружења
 
 ### Основна конфигурација
 
 | Променљива | Подразумевано | Опис |
-|------------|---------------|------|
-| `FOUNDRY_LOCAL_ALIAS` | `phi-4-mini` | Подразумевани модел за примере |
-| `FOUNDRY_LOCAL_ENDPOINT` | (празно) | Замена за сервисни крајњи чвор |
-| `PYTHONPATH` | Путање радионице | Путања за претрагу Python модула |
+|----------|---------|-------------|
+| `FOUNDRY_LOCAL_ALIAS` | `qwen3-0.6b` | Подразумевани модел за примере |
+| `FOUNDRY_LOCAL_ENDPOINT` | (празно) | Повезивање са постојећом услугом компатибилном са OpenAI API-јем |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | Опционална URL адреса за локално везивање SDK веб-услуге |
+| `PYTHONPATH` | Путање за Workshop | Путања за претрагу Python модула |
 
-**Када поставити FOUNDRY_LOCAL_ENDPOINT:**
-- Удаљена Foundry Local инстанца
-- Прилагођена конфигурација порта
-- Раздвајање развоја и продукције
+**Када треба подесити FOUNDRY_LOCAL_ENDPOINT:**
+- Удаљена инстанца Foundry Local
+- Користите HTTPS за хостове који нису повратна петља; HTTP је дозвољен само за localhost или IP адресу повратне петље.
 
 **Пример:**
 ```bash
-# Local custom port
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Local custom bind port
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Remote instance
-FOUNDRY_LOCAL_ENDPOINT=http://192.168.1.50:5273/v1
+FOUNDRY_LOCAL_ENDPOINT=https://192.168.1.50:<port>/v1
 ```
 
 ### Променљиве специфичне за сесију
 
-#### Сесија 02: RAG Пипелин
-| Променљива | Подразумевано | Сврха |
-|------------|---------------|-------|
+#### Сесија 02: RAG цевовод
+| Променљива | Подразумевано | Намена |
+|----------|---------|---------|
 | `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Модел за уграђивање |
-| `RAG_QUESTION` | Предефинисано | Тест питање |
+| `RAG_QUESTION` | Унапред конфигурисано | Пробно питање |
 
 #### Сесија 03: Бенчмаркинг
-| Променљива | Подразумевано | Сврха |
-|------------|---------------|-------|
-| `BENCH_MODELS` | `phi-4-mini,qwen2.5-0.5b` | Модели за бенчмаркинг |
-| `BENCH_ROUNDS` | `3` | Број итерација по моделу |
-| `BENCH_PROMPT` | Предефинисано | Тест упит |
-| `BENCH_STREAM` | `0` | Мерење кашњења првог токена |
+| Променљива | Подразумевано | Намена |
+|----------|---------|---------|
+| `BENCH_MODELS` | `qwen3-0.6b,qwen2.5-0.5b` | Модели за бенчмаркинг |
+| `BENCH_ROUNDS` | `3` | Број понављања за сваки модел |
+| `BENCH_PROMPT` | Унапред конфигурисано | Пробни упит |
+| `BENCH_STREAM` | `0` | Мерење кашњења до првог токена |
 
 #### Сесија 04: Поређење модела
-| Променљива | Подразумевано | Сврха |
-|------------|---------------|-------|
-| `SLM_ALIAS` | `phi-4-mini` | Мали језички модел |
+| Променљива | Подразумевано | Намена |
+|----------|---------|---------|
+| `SLM_ALIAS` | `qwen3-0.6b` | Мали језички модел |
 | `LLM_ALIAS` | `qwen2.5-7b` | Велики језички модел |
-| `COMPARE_PROMPT` | Предефинисано | Упит за поређење |
-| `COMPARE_RETRIES` | `2` | Покушаји поновног покушаја |
+| `COMPARE_PROMPT` | Унапред конфигурисано | Упит за поређење |
+| `COMPARE_RETRIES` | `2` | Покушаји поновног покретања |
 
 #### Сесија 05: Оркестрација више агената
-| Променљива | Подразумевано | Сврха |
-|------------|---------------|-------|
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | Модел истраживачког агента |
-| `AGENT_MODEL_EDITOR` | `phi-4-mini` | Модел уредничког агента |
-| `AGENT_QUESTION` | Предефинисано | Тест питање |
+| Променљива | Подразумевано | Намена |
+|----------|---------|---------|
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | Модел агента истраживача |
+| `AGENT_MODEL_EDITOR` | `qwen3-0.6b` | Модел агента уредника |
+| `AGENT_QUESTION` | Унапред конфигурисано | Пробно питање |
 
 ### Конфигурација поузданости
 
-| Променљива | Подразумевано | Сврха |
-|------------|---------------|-------|
-| `SHOW_USAGE` | `1` | Испис коришћења токена |
-| `RETRY_ON_FAIL` | `1` | Омогућава логику поновног покушаја |
-| `RETRY_BACKOFF` | `1.0` | Кашњење поновног покушаја (секунде) |
+| Променљива | Подразумевано | Намена |
+|----------|---------|---------|
+| `SHOW_USAGE` | `1` | Штампање употребе токена |
+| `RETRY_ON_FAIL` | `1` | Омогућавање логике поновног покушаја |
+| `RETRY_BACKOFF` | `1.0` | Пауза између покушаја (секунде) |
 
 ## Уобичајене конфигурације
 
-### Развојно окружење (брза итерација)
+### Развојно окружење (Брза итерација)
 ```bash
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-SLM_ALIAS=phi-4-mini
-LLM_ALIAS=phi-4-mini
-BENCH_MODELS=phi-4-mini
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+SLM_ALIAS=qwen3-0.6b
+LLM_ALIAS=qwen3-0.6b
+BENCH_MODELS=qwen3-0.6b
 SHOW_USAGE=1
 ```
 
-### Продукцијско окружење (фокус на квалитет)
+### Продукционо окружење (Приоритет је квалитет)
 ```bash
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-SLM_ALIAS=phi-4-mini
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+SLM_ALIAS=qwen3-0.6b
 LLM_ALIAS=qwen2.5-7b
 AGENT_MODEL_PRIMARY=phi-4-mini
 AGENT_MODEL_EDITOR=qwen2.5-7b
 SHOW_USAGE=0
 ```
 
-### Бенчмаркинг конфигурација
+### Конфигурација за бенчмаркинг
 ```bash
-BENCH_MODELS=phi-4-mini,qwen2.5-0.5b,qwen2.5-7b
+BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b,qwen2.5-7b
 BENCH_ROUNDS=5
 BENCH_STREAM=1
 ```
 
 ### Специјализација више агената
 ```bash
-AGENT_MODEL_PRIMARY=phi-4-mini        # Fast for research
+AGENT_MODEL_PRIMARY=qwen3-0.6b        # Small default model
 AGENT_MODEL_EDITOR=qwen2.5-7b         # Quality for editing
 ```
 
 ### Удаљени развој
 ```bash
-FOUNDRY_LOCAL_ENDPOINT=http://dev-server.local:5273/v1
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
+FOUNDRY_LOCAL_ENDPOINT=https://dev-server.local:<port>/v1
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 ```
 
 ## Препоручени модели
 
 ### Према случају употребе
 
-**Општа намена:**
-- `phi-4-mini` - Балансиран квалитет и брзина
+**За општу намену:**
+- `phi-4-mini` - Уравнотежен квалитет и брзина
 
 **Брзи одговори:**
 - `qwen2.5-0.5b` - Веома брз, добар за класификацију
-- `phi-4-mini` - Брз са добрим квалитетом
+- `phi-4-mini` - Брз и доброг квалитета
 
 **Висок квалитет:**
-- `qwen2.5-7b` - Најбољи квалитет, већа употреба ресурса
-- `phi-4-mini` - Добар квалитет, мањи ресурси
+- `qwen2.5-7b` - Најбољи квалитет, већа потрошња ресурса
+- `phi-4-mini` - Добар квалитет, мања потрошња ресурса
 
 **Генерисање кода:**
-- `deepseek-coder-1.3b` - Специјализован за код
-- `phi-4-mini` - Општа намена за кодирање
+- `qwen2.5-coder-0.5b` - Специјализован за код
+- `phi-4-mini` - Кодирање опште намене
 
-### Према доступности ресурса
+### Према доступним ресурсима
 
-**Мали ресурси (< 8GB RAM):**
+**Мало ресурса (< 8 GB RAM-а):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=qwen2.5-0.5b
 SLM_ALIAS=qwen2.5-0.5b
 LLM_ALIAS=phi-4-mini
 ```
 
-**Средњи ресурси (8-16GB RAM):**
+**Средње ресурса (8–16 GB RAM-а):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=phi-4-mini
 SLM_ALIAS=phi-4-mini
 LLM_ALIAS=qwen2.5-7b
 ```
 
-**Велики ресурси (16GB+ RAM):**
+**Много ресурса (16 GB+ RAM-а):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=qwen2.5-7b
 SLM_ALIAS=phi-4-mini
@@ -192,20 +192,23 @@ LLM_ALIAS=qwen2.5-14b
 
 ## Напредна конфигурација
 
-### Прилагођени крајњи чворови
+### Прилагођене крајње тачке
 
 ```bash
-# Development environment
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Connect to an existing service
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 
-# Staging environment
-FOUNDRY_LOCAL_ENDPOINT=http://staging.internal:5273/v1
+# Remote staging service
+FOUNDRY_LOCAL_ENDPOINT=https://staging.internal:<port>/v1
 
-# Production environment
-FOUNDRY_LOCAL_ENDPOINT=http://prod.internal:5273/v1
+# Remote production service
+FOUNDRY_LOCAL_ENDPOINT=https://prod.internal:<port>/v1
+
+# To change the local SDK service's listening address instead:
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 ```
 
-### Температура и узорковање (замена у коду)
+### Температура и узорковање (Замена у коду)
 
 ```python
 # In your scripts/notebooks
@@ -213,7 +216,7 @@ os.environ['TEMPERATURE'] = '0.7'
 os.environ['TOP_P'] = '0.9'
 ```
 
-### Azure OpenAI хибридна конфигурација
+### Хибридно подешавање Azure OpenAI
 
 ```bash
 # Use local for development
@@ -222,8 +225,11 @@ FOUNDRY_LOCAL_ALIAS=phi-4-mini
 # Configure Azure for production fallback
 AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 AZURE_OPENAI_API_KEY=your-key-here
-AZURE_OPENAI_API_VERSION=2024-08-01-preview
 ```
+
+Примери за Azure cloud користе опште доступни API Foundry Models v1 на адреси
+`<AZURE_OPENAI_ENDPOINT>/openai/v1/`; није потребно подешавање са датумом `api-version` —
+Погледајте [животни циклус API-ја v1](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle).
 
 ## Решавање проблема
 
@@ -231,7 +237,7 @@ AZURE_OPENAI_API_VERSION=2024-08-01-preview
 
 **Симптоми:**
 - Скрипте користе погрешне моделе
-- Грешке у повезивању
+- Грешке при повезивању
 - Променљиве нису препознате
 
 **Решења:**
@@ -250,24 +256,24 @@ dir .env     # Windows
 pwd  # Should be in Workshop or repository root
 ```
 
-### Проблеми са повезивањем сервиса
+### Проблеми са везом са услугом
 
 **Симптоми:**
-- Грешке "Connection refused"
-- "Сервис није доступан"
-- Грешке временског истека
+- Грешке „Веза је одбијена“
+- „Услуга није доступна“
+- Грешке услед истека времена
 
 **Решења:**
 ```bash
 # 1. Check service status
-foundry service status
+foundry server status
 
 # 2. Start if not running
-foundry service start
+foundry server start
 
 # 3. Verify endpoint
 # Check port in status output
-foundry service status | grep "Port"
+foundry server status | grep "Port"
 
 # 4. Update .env if needed
 FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
@@ -276,8 +282,8 @@ FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ### Модел није пронађен
 
 **Симптоми:**
-- Грешке "Model not found"
-- "Alias није препознат"
+- Грешке „Модел није пронађен“
+- „Псеудоним није препознат“
 
 **Решења:**
 ```bash
@@ -285,7 +291,7 @@ FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 foundry model list
 
 # 2. Load required model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # 3. Update .env with available model
 FOUNDRY_LOCAL_ALIAS=<available-model>
@@ -294,7 +300,7 @@ FOUNDRY_LOCAL_ALIAS=<available-model>
 ### Грешке при увозу
 
 **Симптоми:**
-- Грешке "Module not found"
+- Грешке „Модул није пронађен“
 
 **Решења:**
 
@@ -331,32 +337,40 @@ print(f"  AGENT_MODEL_PRIMARY: {os.getenv('AGENT_MODEL_PRIMARY')}")
 print(f"  AGENT_MODEL_EDITOR: {os.getenv('AGENT_MODEL_EDITOR')}")
 ```
 
-### Тестирајте повезивање са Foundry Local
+### Тестирајте везу са Foundry Local
 
 ```python
 # test_connection.py
 import os
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 
-alias = os.getenv('FOUNDRY_LOCAL_ALIAS', 'phi-4-mini')
-endpoint = os.getenv('FOUNDRY_LOCAL_ENDPOINT')
+alias = os.getenv('FOUNDRY_LOCAL_ALIAS', 'qwen3-0.6b')
+endpoint = os.getenv('FOUNDRY_LOCAL_BIND_URL', 'http://127.0.0.1:0').rstrip('/')
+if endpoint.endswith('/v1'):
+    endpoint = endpoint[:-3]
 
 try:
-    if endpoint:
-        manager = FoundryLocalManager(alias, endpoint=endpoint)
-    else:
-        manager = FoundryLocalManager(alias)
-    
-    print(f"✓ Connected to {manager.endpoint}")
-    print(f"✓ Model: {manager.get_model_info(alias).id}")
-    print(f"✓ Available models: {len(manager.list_models())}")
+    config = Configuration(
+        app_name="edgeai-for-beginners-workshop",
+        web=Configuration.WebService(urls=endpoint),
+    )
+    FoundryLocalManager.initialize(config)
+    manager = FoundryLocalManager.instance
+    model = manager.catalog.get_model(alias)
+    if model is None:
+        raise ValueError(f"Model {alias!r} was not found in the catalog")
+    model.download()
+    model.load()
+    manager.start_web_service()
+    print(f"✓ Connected to {manager.urls[0]}/v1")
+    print(f"✓ Model: {model.id}")
 except Exception as e:
     print(f"✗ Connection failed: {e}")
 ```
 
-## Најбоље праксе за безбедност
+## Најбоље безбедносне праксе
 
-### 1. Никада не комитујте тајне
+### 1. Никада не предајте тајне у репозиторијум
 
 ```bash
 # .gitignore should include:
@@ -365,7 +379,7 @@ except Exception as e:
 *.key
 ```
 
-### 2. Користите одвојене `.env` датотеке
+### 2. Користите засебне .env датотеке
 
 ```bash
 .env              # Default configuration
@@ -373,7 +387,7 @@ except Exception as e:
 .env.production   # Production config (secure storage)
 ```
 
-### 3. Ротирајте API кључеве
+### 3. Редовно мењајте API кључеве
 
 ```bash
 # For Azure OpenAI or other cloud services
@@ -383,33 +397,36 @@ except Exception as e:
 ### 4. Користите конфигурацију специфичну за окружење
 
 ```bash
-# Development
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:5273/v1
+# Connect to an existing development service
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
+
+# Or bind the local SDK web service to a custom port
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Production (use secrets management)
 FOUNDRY_LOCAL_ENDPOINT=${PROD_FOUNDRY_ENDPOINT}
 ```
 
-## SDK документација
+## Документација SDK-а
 
 - **Главни репозиторијум**: https://github.com/microsoft/Foundry-Local
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
-- **API документација**: Проверите SDK репозиторијум за најновије
+- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **API документација**: Проверите најновије информације у репозиторијуму SDK-а
 
 ## Додатни ресурси
 
-- `QUICK_START.md` - Водич за почетак
-- `Workshop/samples/*/README.md` - Водичи специфични за примере
+- `QUICK_START.md` - Водич за почетак рада
+- `Workshop/samples/*/README.md` - Водичи за појединачне примере
 
 ---
 
 **Последње ажурирање**: 2025-01-08  
 **Верзија**: 2.0  
-**SDK**: Foundry Local Python SDK (најновији)
+**SDK**: Foundry Local Python SDK 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Одрицање од одговорности**:  
-Овај документ је преведен помоћу услуге за превођење вештачке интелигенције [Co-op Translator](https://github.com/Azure/co-op-translator). Иако настојимо да обезбедимо тачност, молимо вас да имате у виду да аутоматски преводи могу садржати грешке или нетачности. Оригинални документ на његовом изворном језику треба сматрати ауторитативним извором. За критичне информације препоручује се професионални превод од стране људи. Не преузимамо одговорност за било каква погрешна тумачења или неспоразуме који могу настати услед коришћења овог превода.
+**Изјава о одрицању одговорности**:
+Овај документ је преведен коришћењем услуге за аутоматски превод [Co-op Translator](https://github.com/Azure/co-op-translator). Иако тежимо тачности, имајте у виду да аутоматски преводи могу садржати грешке или нетачности. Оригинални документ на његовом изворном језику треба сматрати ауторитативним извором. За критичне информације препоручује се професионални људски превод. Нисмо одговорни за било каква неспоразума или погрешна тумачења која произилазе из коришћења овог превода.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
