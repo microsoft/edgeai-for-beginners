@@ -1,49 +1,49 @@
 # AGENTS.md
 
-> **Fejlesztői útmutató kezdőknek szánt EdgeAI hozzájáruláshoz**
+> **Fejlesztői útmutató az EdgeAI for Beginners projekthez való hozzájáruláshoz**
 > 
-> Ez a dokumentum átfogó információkat nyújt a fejlesztőknek, AI ügynököknek és közreműködőknek, akik ezen a táron dolgoznak. Tartalmazza a beállítást, fejlesztési munkafolyamatokat, tesztelést és legjobb gyakorlatokat.
+> Ez a dokumentum átfogó tájékoztatást nyújt a tárolóval dolgozó fejlesztők, AI-ügynökök és közreműködők számára. Ismerteti a beállítást, a fejlesztési munkafolyamatokat, a tesztelést és a bevált gyakorlatokat.
 > 
-> **Utolsó frissítés**: 2025. október 30. | **Dokumentum verzió**: 3.0
+> **Utolsó frissítés**: 2026. december 12. | **Dokumentumverzió**: 3.1
 
 ## Tartalomjegyzék
 
-- [Projekt áttekintés](../..)
-- [Tároló struktúra](../..)
-- [Előfeltételek](../..)
-- [Beállítási parancsok](../..)
-- [Fejlesztési munkafolyamat](../..)
-- [Tesztelési utasítások](../..)
-- [Kódstílus irányelvek](../..)
-- [Pull Request irányelvek](../..)
-- [Fordítási rendszer](../..)
-- [Foundry Local integráció](../..)
-- [Build és telepítés](../..)
-- [Gyakori problémák és hibaelhárítás](../..)
-- [További források](../..)
-- [Projekt-specifikus megjegyzések](../..)
-- [Segítség kérése](../..)
+- [A projekt áttekintése](#project-overview)
+- [A tároló felépítése](#repository-structure)
+- [Előfeltételek](#prerequisites)
+- [Beállítási parancsok](#setup-commands)
+- [Fejlesztési munkafolyamat](#development-workflow)
+- [Tesztelési útmutató](#testing-instructions)
+- [Kódstílus-útmutató](#code-style-guidelines)
+- [Pull requestekre vonatkozó útmutató](#pull-request-guidelines)
+- [Fordítási rendszer](#translation-system)
+- [Foundry Local-integráció](#foundry-local-integration)
+- [Build és üzembe helyezés](#build-and-deployment)
+- [Gyakori problémák és hibaelhárítás](#common-issues-and-troubleshooting)
+- [További források](#additional-resources)
+- [A projektre vonatkozó megjegyzések](#project-specific-notes)
+- [Segítség kérése](#getting-help)
 
-## Projekt áttekintés
+## A projekt áttekintése
 
-Az EdgeAI for Beginners egy átfogó oktatási tároló, amely az Edge AI fejlesztést tanítja Kis Nyelvi Modellekkel (SLM-ek). A kurzus az EdgeAI alapjait, modell telepítést, optimalizálási technikákat és gyártásra kész megvalósításokat tárgyalja a Microsoft Foundry Local és különböző AI keretrendszerek használatával.
+Az EdgeAI for Beginners egy átfogó oktatási tároló, amely Small Language Modellek használatával tanítja az Edge AI fejlesztését (SLM-ek). A tananyag az EdgeAI alapjait, a modellek üzembe helyezését, az optimalizálási technikákat és a Microsoft Foundry Local, valamint különféle AI-keretrendszerek használatával készült, éles környezetben használható megvalósításokat tárgyalja.
 
-**Kulcstechnológiák:**
-- Python 3.8+ (AI/ML minták elsődleges nyelve)
-- .NET C# (AI/ML minták)
+**Főbb technológiák:**
+- Python 3.8+ az általános példákhoz; Python 3.11+ a Foundry Local SDK-példákhoz
+- .NET C# (AI/ML-példák)
 - JavaScript/Node.js Electronnal (asztali alkalmazásokhoz)
 - Microsoft Foundry Local SDK
 - Microsoft Windows ML 
 - VSCode AI Toolkit
 - OpenAI SDK
-- AI keretrendszerek: LangChain, Semantic Kernel, Chainlit
-- Modell optimalizálás: Llama.cpp, Microsoft Olive, OpenVINO, Apple MLX
+- AI-keretrendszerek: LangChain, Semantic Kernel, Chainlit
+- Modelloptimalizálás: Llama.cpp, Microsoft Olive, OpenVINO, Apple MLX
 
-**Tároló típusa:** Oktatási tartalom tároló 8 modul és 10 átfogó mintapéldával
+**A tároló típusa:** Oktatási tartalmakat tartalmazó tároló 8 modullal és 10 átfogó mintaalkalmazással
 
-**Architektúra:** Többmodulos tanulási útvonal gyakorlati mintákkal, amelyek bemutatják az Edge AI telepítési mintákat
+**Architektúra:** Többmodulos tanulási út gyakorlati példákkal, amelyek az Edge AI üzembe helyezési mintáit mutatják be
 
-## Tároló struktúra
+## A tároló felépítése
 
 ```
 edgeai-for-beginners/
@@ -70,34 +70,34 @@ edgeai-for-beginners/
 
 ### Szükséges eszközök
 
-- **Python 3.8+** - AI/ML mintákhoz és jegyzetfüzetekhez
-- **Node.js 16+** - Electron mintapéldához
+- **Python 3.11+** - A Foundry Local SDK 2.5.0-s példáihoz; más példáknak eltérő követelményeik lehetnek
+- **Node.js 16+** - Az Electron-mintalkalmazáshoz
 - **Git** - Verziókezeléshez
-- **Microsoft Foundry Local** - AI modellek helyi futtatásához
+- **Microsoft Foundry Local** - AI-modellek helyi futtatásához
 
 ### Ajánlott eszközök
 
-- **Visual Studio Code** - Python, Jupyter és Pylance bővítményekkel
-- **Windows Terminal** - Jobb parancssori élményhez (Windows felhasználók számára)
-- **Docker** - Konténeres fejlesztéshez (opcionális)
+- **Visual Studio Code** - Python-, Jupyter- és Pylance-bővítményekkel
+- **Windows Terminal** - A parancssori élmény javításához (Windows-felhasználóknak)
+- **Docker** - Konténeralapú fejlesztéshez (nem kötelező)
 
 ### Rendszerkövetelmények
 
-- **RAM**: Minimum 8GB, ajánlott 16GB+ többmodell-szcenáriókhoz
-- **Tárhely**: Legalább 10GB szabad hely modellekhez és függőségekhez
-- **Operációs rendszer**: Windows 10/11, macOS 11+, vagy Linux (Ubuntu 20.04+)
-- **Hardver**: AVX2 támogatással rendelkező CPU; GPU (CUDA, Qualcomm NPU) opcionális, de ajánlott
+- **RAM**: Legalább 8 GB; több modell egyidejű használatához 16 GB vagy több ajánlott
+- **Tárhely**: 10 GB vagy több szabad hely a modellek és függőségek számára
+- **Operációs rendszer**: Windows 10/11, macOS 11+ vagy Linux (Ubuntu 20.04+)
+- **Hardver**: AVX2-t támogató CPU; GPU (CUDA, Qualcomm NPU) nem kötelező, de ajánlott
 
-### Tudás előfeltételek
+### Előzetes ismeretek
 
-- Alapvető Python programozási ismeretek
-- Parancssori felületek ismerete
-- AI/ML fogalmak megértése (minták fejlesztéséhez)
-- Git munkafolyamatok és pull request folyamatok ismerete
+- A Python-programozás alapvető ismerete
+- A parancssori felületek ismerete
+- Az AI/ML-fogalmak ismerete (minták fejlesztéséhez)
+- A Git-munkafolyamatok és a pull requestek folyamatának ismerete
 
 ## Beállítási parancsok
 
-### Tároló beállítása
+### A tároló beállítása
 
 ```bash
 # Clone the repository
@@ -107,7 +107,7 @@ cd edgeai-for-beginners
 # No build step required - this is primarily an educational content repository
 ```
 
-### Python minták beállítása (Module08 és Workshop minták)
+### Python-minták beállítása (Module08- és Workshop-minták)
 
 ```bash
 # Create and activate virtual environment
@@ -118,7 +118,7 @@ python -m venv .venv
 source .venv/bin/activate
 
 # Install Foundry Local SDK and dependencies
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install additional dependencies for Module08 samples
 cd Module08
@@ -129,7 +129,7 @@ cd ../Workshop
 pip install -r requirements.txt
 ```
 
-### Node.js minták beállítása (Minta 08 - Windows Chat App)
+### Node.js-minta beállítása (08-as minta – Windows Chat App)
 
 ```bash
 cd Module08/samples/08
@@ -145,63 +145,78 @@ npm run build
 npm run dist
 ```
 
-### Foundry Local beállítása
+### A Foundry Local beállítása
 
-A Foundry Local szükséges a minták futtatásához. Töltse le és telepítse az hivatalos tárolóból:
+A minták futtatásához szükség van a Foundry Localra. Töltse le és telepítse a hivatalos tárolóból:
 
 **Telepítés:**
 - **Windows**: `winget install Microsoft.FoundryLocal`
 - **macOS**: `brew tap microsoft/foundrylocal && brew install foundrylocal`
-- **Manuális**: Töltse le a [kiadások oldaláról](https://github.com/microsoft/Foundry-Local/releases)
+- **Manuális**: Letöltés innen: [kiadások oldala](https://github.com/microsoft/Foundry-Local/releases)
 
-**Gyors kezdés:**
+**Gyors üzembe helyezés:**
 ```bash
-# Run your first model (auto-downloads if needed)
-foundry model run phi-4-mini
+# Run a small model in the current Foundry Local catalog
+foundry run qwen3-0.6b
 
 # List available models
-foundry model ls
+foundry model list
 
 # Check service status
-foundry service status
+foundry server status
 ```
 
-**Megjegyzés**: A Foundry Local automatikusan kiválasztja a legjobb modellváltozatot a hardveréhez (CUDA GPU, Qualcomm NPU vagy CPU).
+**Megjegyzés**: A Foundry Local automatikusan kiválasztja a hardveréhez legmegfelelőbb modellváltozatot (CUDA GPU, Qualcomm NPU vagy CPU).
+
+### GA-státusz és API-útmutatás
+
+- A Microsoft általánosan elérhetőként jelentette be a Foundry Locált, de ne feltételezze, hogy minden SDK vagy eszköz életciklusa azonos. 2026-12-13-i állapot szerint a legújabb Python-csomag, `foundry-local-sdk` a 2.5.0-s verzió, Alpha besorolású a PyPI-n; a korábbi 1.2.4-es csomag szintén Alpha besorolású. Ezekhez a példákhoz a rögzített 2.5.0-s csomagot használja, Python API-ját azonban tekintse Alpha állapotúnak mindaddig, amíg a hivatalos csomagmetaadatok nem jeleznek GA-kiadást.
+- A Foundry Local CLI Preview állapotú a Microsoft Learn dokumentációjában. A CLI legújabb kiadása `cli-preview-0.14.0`; a CLI-útmutatásokat Preview, ne pedig GA állapotúként tüntesse fel.
+- A tananyag Azure-felhővel kapcsolatos példái az általánosan elérhető Microsoft Foundry Models v1 OpenAI-kompatibilis API-t használják. Állítsa be az alap URL-t erre: `<resource-endpoint>/openai/v1/`; ne adjon hozzá dátumhoz kötött `api-version` paramétert. A tananyag jelenleg nem használja a következőt: `azure-ai-projects`, ezért ne adja hozzá nem használt függőségként.
+- A Python OpenAI-ügyfél minimális verziója a tananyag-környezetekben: `3.68.0`. A requirements-fájlokban és a notebookok telepítési celláiban ezt a minimális verziót tartsa egységesen.
+
+Hivatalos státuszra vonatkozó hivatkozások:
+
+- [A Foundry Local GA-bejelentése](https://devblogs.microsoft.com/foundry/foundry-local-ga/)
+- [Foundry Local Python SDK a PyPI-n](https://pypi.org/project/foundry-local-sdk/)
+- [A Foundry Local CLI dokumentációja](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+- [A Microsoft Foundry Models v1 API életciklusa](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
+- [OpenAI Python SDK a PyPI-n](https://pypi.org/project/openai/)
 
 ## Fejlesztési munkafolyamat
 
 ### Tartalomfejlesztés
 
-Ez a tároló elsősorban **Markdown oktatási tartalmat** tartalmaz. Módosítások végrehajtásakor:
+Ez a tároló elsősorban **Markdown-formátumú oktatási tartalmakat**. tartalmaz. Módosítások esetén:
 
-1. Szerkessze a megfelelő modul könyvtárakban található `.md` fájlokat
+1. Szerkessze a megfelelő modulmappákban található `.md` fájlokat
 2. Kövesse a meglévő formázási mintákat
-3. Biztosítsa, hogy a kódpéldák pontosak és teszteltek legyenek
-4. Frissítse a megfelelő fordított tartalmat, ha szükséges (vagy hagyja, hogy az automatizálás elvégezze)
+3. Gondoskodjon róla, hogy a kódpéldák pontosak és teszteltek legyenek
+4. Szükség esetén frissítse a megfelelő lefordított tartalmat (vagy bízza ezt az automatizálásra)
 
-### Mintapéldák fejlesztése
+### Mintalkalmazások fejlesztése
 
-A Module08 Python mintákhoz (minták 01-07, 09-10):
+A Module08 Python-mintáihoz (a 01–07. és a 09–10. minta):
 ```bash
 cd Module08
 python samples/01/chat_quickstart.py "Test message"
 ```
 
-Workshop Python mintákhoz:
+A Workshop Python-mintáihoz:
 ```bash
 cd Workshop/samples/session01
 python chat_bootstrap.py "Test message"
 ```
 
-Electron mintához (minta 08):
+Az Electron-mintához (a 08. minta):
 ```bash
 cd Module08/samples/08
 npm run dev  # Development with hot reload
 ```
 
-### Mintapéldák tesztelése
+### Mintalkalmazások tesztelése
 
-A Python minták nem rendelkeznek automatizált tesztekkel, de futtatással ellenőrizhetők:
+A Python-mintákhoz nincsenek automatizált tesztek, de futtatással ellenőrizhetők:
 ```bash
 # Test basic chat functionality
 python samples/01/chat_quickstart.py "Hello"
@@ -211,7 +226,7 @@ set MODEL=phi-4-mini
 python samples/02/openai_sdk_client.py
 ```
 
-Az Electron mintának van tesztinfrastruktúrája:
+Az Electron-minta tesztelési infrastruktúrával rendelkezik:
 ```bash
 cd Module08/samples/08
 npm test           # Run unit tests
@@ -219,21 +234,21 @@ npm run test:e2e   # Run end-to-end tests
 npm run lint       # Check code style
 ```
 
-## Tesztelési utasítások
+## Tesztelési útmutató
 
-### Tartalom ellenőrzése
+### A tartalom ellenőrzése
 
 A tároló automatizált fordítási munkafolyamatokat használ. A fordítások manuális tesztelése nem szükséges.
 
-**Manuális ellenőrzés tartalomváltozások esetén:**
-1. Ellenőrizze a Markdown megjelenítést `.md` fájlok előnézetével
-2. Győződjön meg róla, hogy minden hivatkozás érvényes célra mutat
+**A tartalmi módosítások manuális ellenőrzése:**
+1. Ellenőrizze a Markdown megjelenítését az előnézetben `.md` fájlokat
+2. Ellenőrizze, hogy minden hivatkozás érvényes célpontra mutat-e
 3. Tesztelje a dokumentációban szereplő kódrészleteket
-4. Ellenőrizze, hogy a képek helyesen töltődnek be
+4. Ellenőrizze, hogy a képek megfelelően töltődnek-e be
 
-### Mintapéldák tesztelése
+### Mintalkalmazások tesztelése
 
-**Module08/minták/08 (Electron app) átfogó tesztelést tartalmaz:**
+**A Module08/mintái/08 (Electron-alkalmazás) átfogó teszteléssel rendelkezik:**
 ```bash
 cd Module08/samples/08
 
@@ -253,7 +268,7 @@ npm run test:e2e
 npm test -- --coverage
 ```
 
-**Python minták manuálisan tesztelendők:**
+**A Python-mintákat manuálisan kell tesztelni:**
 ```bash
 # Module08 samples
 python samples/01/chat_quickstart.py "Test prompt"
@@ -270,25 +285,25 @@ python validate_samples.py  # Validate syntax and imports
 python test_samples.py      # Run smoke tests
 ```
 
-## Kódstílus irányelvek
+## Kódstílus-útmutató
 
-### Markdown tartalom
+### Markdown-tartalom
 
-- Használjon következetes címsor hierarchiát (# a címhez, ## a fő szakaszokhoz, ### az alfejezetekhez)
-- Tartalmazzon kódrészleteket nyelvi megjelöléssel: ```python, ```bash, ```javascript
-- Kövesse a meglévő formázást táblázatok, listák és kiemelések esetén
-- Tartsa olvasható sorokat (~80-100 karakter, de nem szigorú)
-- Használjon relatív hivatkozásokat belső referenciákhoz
+- Következetes címsorszinteket használjon (# a címhez, ## a fő szakaszokhoz, ### az alszakaszokhoz)
+- A kódblokkoknál adja meg a nyelvet: ```python, ```bash, ```javascript
+- A táblázatoknál, listáknál és kiemeléseknél kövesse a meglévő formázási mintákat
+- Gondoskodjon a sorok olvashatóságáról (törekedjen ~80–100 karakterre, de ez nem szigorú korlát)
+- A belső hivatkozásokhoz használjon relatív útvonalakat
 
-### Python kódstílus
+### Python-kódstílus
 
-- Kövesse a PEP 8 konvenciókat
-- Használjon típusjelöléseket, ahol szükséges
-- Tartalmazzon dokumentációs szövegeket a függvényekhez és osztályokhoz
-- Használjon értelmes változóneveket
-- Tartsa a függvényeket fókuszáltan és tömören
+- Kövesse a PEP 8 konvencióit
+- Ahol indokolt, használjon típusmegjelöléseket
+- Lássa el a függvényeket és osztályokat docstringekkel
+- Használjon beszédes változóneveket
+- A függvények legyenek célratörők és tömörek
 
-### JavaScript/Node.js kódstílus
+### JavaScript/Node.js-kódstílus
 
 ```bash
 # Electron sample follows ESLint configuration
@@ -298,33 +313,33 @@ npm run lint:fix    # Auto-fix style issues
 npm run format      # Format with Prettier
 ```
 
-**Kulcskonvenciók:**
-- ESLint konfiguráció a 08-as mintában
-- Prettier a kódformázáshoz
+**Főbb konvenciók:**
+- A 08. mintában található ESLint-konfiguráció
+- Prettier a kód formázásához
 - Használjon modern ES6+ szintaxist
-- Kövesse a meglévő mintákat a kódbázisban
+- Kövesse a kódbázis meglévő mintáit
 
-## Pull Request irányelvek
+## Pull requestekre vonatkozó útmutató
 
-### Hozzájárulási munkafolyamat
+### Közreműködési munkafolyamat
 
-1. **Forkolja a tárolót**, és hozzon létre egy új ágat a `main`-ből
-2. **Végezze el a módosításokat** a kódstílus irányelvek szerint
-3. **Tesztelje alaposan** a fent leírt tesztelési utasítások alapján
-4. **Készítsen egyértelmű üzeneteket** a commitokhoz a konvencionális commit formátum szerint
-5. **Pusholja a forkjára**, és hozzon létre egy pull requestet
-6. **Válaszoljon a karbantartók visszajelzéseire** az áttekintés során
+1. **Készítsen forkot a tárolóról** és hozzon létre egy új ágat innen: `main`
+2. **Végezze el a módosításokat** a kódstílusra vonatkozó útmutatást követve
+3. **Alaposan tesztelje** a fenti tesztelési útmutató szerint
+4. **Készítsen egyértelmű üzenetű commitot** a Conventional Commits formátumát követve
+5. **Küldje fel a módosításokat a saját forkjába** és hozzon létre egy pull requestet
+6. **Válaszoljon a visszajelzésekre** amelyeket az ellenőrzés során a karbantartók adnak
 
-### Ágnevezési konvenció
+### Ágelnevezési konvenció
 
-- `feature/<modul>-<leírás>` - Új funkciók vagy tartalom esetén
-- `fix/<modul>-<leírás>` - Hibajavításokhoz
-- `docs/<leírás>` - Dokumentációs fejlesztésekhez
-- `refactor/<leírás>` - Kód átalakításához
+- `feature/<module>-<description>` - Új funkciókhoz vagy tartalmakhoz
+- `fix/<module>-<description>` - Hibajavításokhoz
+- `docs/<description>` - Dokumentációs fejlesztésekhez
+- `refactor/<description>` - Kód átalakításához
 
-### Commit üzenet formátum
+### Commitüzenet-formátum
 
-Kövesse a [Conventional Commits](https://www.conventionalcommits.org/) irányelveit:
+Kövesse a [Conventional Commits szabványt](https://www.conventionalcommits.org/):
 
 ```
 <type>(<scope>): <description>
@@ -341,7 +356,7 @@ docs(AGENTS): update Foundry Local setup instructions
 fix(samples/08): resolve Electron build issue
 ```
 
-### Cím formátum
+### Cím formátuma
 ```
 [ModuleXX] Brief description of change
 ```
@@ -352,49 +367,49 @@ vagy
 
 ### Magatartási kódex
 
-Minden közreműködőnek követnie kell a [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/) irányelveit. Kérjük, tekintse át a [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) fájlt mielőtt hozzájárulna.
+Minden közreműködőnek be kell tartania a [Microsoft nyílt forráskódú projektekre vonatkozó magatartási kódexét](https://opensource.microsoft.com/codeofconduct/). Közreműködés előtt olvassa el a [CODE_OF_CONDUCT.md fájlt](CODE_OF_CONDUCT.md) .
 
 ### Beküldés előtt
 
-**Tartalomváltozások esetén:**
-- Tekintse meg az összes módosított Markdown fájlt
-- Ellenőrizze, hogy a hivatkozások és képek működnek
-- Ellenőrizze a helyesírási és nyelvtani hibákat
+**Tartalmi módosítások esetén:**
+- Tekintse meg az összes módosított Markdown-fájl előnézetét
+- Ellenőrizze a hivatkozások és képek működését
+- Ellenőrizze az elírásokat és a nyelvtani hibákat
 
-**Mintakód változások esetén (Module08/minták/08):**
+**Mintakód módosítása esetén (A Module08/mintáihoz/08):**
 ```bash
 npm run lint
 npm test
 ```
 
-**Python minták változásai esetén:**
-- Tesztelje, hogy a minta sikeresen fut
+**Python-minták módosítása esetén:**
+- Tesztelje, hogy a minta sikeresen fut-e
 - Ellenőrizze a hibakezelés működését
-- Ellenőrizze a kompatibilitást a Foundry Local-lal
+- Ellenőrizze a Foundry Locallal való kompatibilitást
 
-### Áttekintési folyamat
+### Ellenőrzési folyamat
 
-- Oktatási tartalom változásait pontosság és érthetőség szempontjából vizsgálják
-- Kódmintákat funkcionalitás szempontjából tesztelik
-- Fordítási frissítéseket automatikusan a GitHub Actions kezeli
+- Az oktatási tartalom módosításait a pontosság és az érthetőség szempontjából ellenőrzik
+- A kódmintákat működés szempontjából tesztelik
+- A fordítási frissítéseket a GitHub Actions automatikusan kezeli
 
 ## Fordítási rendszer
 
 **FONTOS:** Ez a tároló automatizált fordítást használ a GitHub Actions segítségével.
 
-- A fordítások a `/translations/` könyvtárban találhatók (50+ nyelv)
-- Automatizált a `co-op-translator.yml` munkafolyamat által
-- **NE szerkessze manuálisan a fordítási fájlokat** - felülíródnak
-- Csak az angol forrásfájlokat szerkessze a gyökérben és a modul könyvtárakban
-- A fordítások automatikusan generálódnak a `main` ágra történő push után
+- A fordítások a következő mappában találhatók: `/translations/` könyvtár (több mint 50 nyelven)
+- Automatizálása a következő munkafolyamattal történik: `co-op-translator.yml` munkafolyamat
+- **NE szerkessze manuálisan a fordítási fájlokat** - ezeket felülírja a rendszer
+- Csak a gyökérkönyvtárban és a modulmappákban lévő angol forrásfájlokat szerkessze
+- A fordítások automatikusan létrejönnek, amikor feltolja a módosításokat a következő ágra: `main` ág
 
-## Foundry Local integráció
+## Foundry Local-integráció
 
-A legtöbb Module08 minta a Microsoft Foundry Local futtatását igényli.
+A Module08 legtöbb mintájának futtatásához el kell indítani a Microsoft Foundry Local szolgáltatást.
 
 ### Telepítés és beállítás
 
-**Foundry Local telepítése:**
+**A Foundry Local telepítése:**
 ```bash
 # Windows
 winget install Microsoft.FoundryLocal
@@ -404,93 +419,97 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**Python SDK telepítése:**
+**A Python SDK telepítése:**
 ```bash
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-### Foundry Local indítása
+### A Foundry Local indítása
 ```bash
-# Start service and run a model (auto-downloads if needed)
-foundry model run phi-3.5-mini
-
-# Or use model aliases for automatic hardware optimization
-foundry model run phi-4-mini
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-coder-0.5b
+# Start the runtime and run a small model from the current catalog
+foundry run qwen3-0.6b
 
 # Check service status
-foundry service status
+foundry server status
 
 # List available models
-foundry model ls
+foundry model list
 ```
 
-### SDK használata (Python)
+### Az SDK használata (Python)
 ```python
-from foundry_local import FoundryLocalManager
-import openai
-
-# Use model alias for automatic hardware optimization
-alias = "phi-4-mini"
-
-# Create manager (auto-starts service and loads model)
-manager = FoundryLocalManager(alias)
-
-# Configure OpenAI client for local Foundry service
-client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+from foundry_local_sdk import (
+    ChatSession,
+    Configuration,
+    FoundryLocalManager,
+    MessageItem,
+    Request,
+    TextItem,
 )
 
-# Use the model
-response = client.chat.completions.create(
-    model=manager.get_model_info(alias).id,
-    messages=[{"role": "user", "content": "Hello!"}]
-)
+FoundryLocalManager.initialize(Configuration(app_name="EdgeAIForBeginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise RuntimeError("The qwen3-0.6b alias is not available in this catalog.")
+model.download()
+model.load()
+
+with ChatSession(model) as session:
+    with Request().add_item(MessageItem.user("Hello!")) as request:
+        with session.process_request(request) as response:
+            for item in response:
+                if isinstance(item, TextItem):
+                    print(item.text)
+
+model.unload()
+manager.close()
 ```
 
-### Foundry Local ellenőrzése
+### A Foundry Local működésének ellenőrzése
 ```bash
 # Service status and endpoint
-foundry service status
+foundry server status
 
-# List loaded models (REST API)
-curl http://localhost:<port>/v1/models
+# List loaded models (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 
-# Note: Port is displayed when running 'foundry service status'
+# Note: Port is displayed when running 'foundry server status'
 ```
 
-### Környezeti változók mintákhoz
+### Környezeti változók a mintákhoz
 
-A legtöbb minta ezeket a környezeti változókat használja:
+A legtöbb minta a következő környezeti változókat használja:
 ```bash
 # Foundry Local configuration
-# Note: The SDK (FoundryLocalManager) automatically detects endpoint
-set MODEL=phi-4-mini  # or phi-3.5-mini, qwen2.5-0.5b, qwen2.5-coder-0.5b
-set API_KEY=            # Not required for local usage
+# Model alias used by the local samples
+set MODEL=qwen3-0.6b
+# The in-process SDK does not require an API key. HTTP samples may use a
+# placeholder key when they explicitly start the optional local web service.
+set API_KEY=none
 
-# Manual endpoint (if not using SDK)
-# Port is shown via 'foundry service status'
-set BASE_URL=http://localhost:<port>
+# Optional HTTP endpoint (only for samples using the web service).
+# Replace PORT with the port reported by the running service.
+set BASE_URL=http://localhost:PORT
 
-# For Azure OpenAI fallback (optional)
-set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
-set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
+# Microsoft Foundry project clients use this endpoint with Microsoft Entra ID.
+set FOUNDRY_PROJECT_ENDPOINT=https://your-resource.services.ai.azure.com/api/projects/your-project
+
+# OpenAI-compatible Microsoft Foundry endpoints accept a key or bearer token.
+set AZURE_INFERENCE_CREDENTIAL=your-key-or-token
 ```
 
-**Megjegyzés**: A `FoundryLocalManager` használatakor az SDK automatikusan kezeli a szolgáltatás felfedezését és a modell betöltését. Modell aliasok (például `phi-3.5-mini`) biztosítják, hogy a legjobb változat legyen kiválasztva a hardveréhez.
+**Megjegyzés**: A Foundry Local SDK 2.5.0 alapértelmezés szerint folyamaton belül futtatja az inferenciát. Az OpenAI-kompatibilis HTTP-t használó minták esetén kifejezetten el kell indítani az opcionális webszolgáltatást, és a jelentett URL-t kell használni. A katalógusbeli aliasok és az elérhető változatok a hardvertől függenek, és idővel változhatnak. A Python-csomag Alpha besorolású; a CLI Preview állapotú.
 
-## Build és telepítés
+## Build és üzembe helyezés
 
-### Tartalom telepítése
+### Tartalom üzembe helyezése
 
-Ez a tároló elsősorban dokumentáció - nincs szükség build folyamatra a tartalomhoz.
+Ez a tároló elsősorban dokumentációt tartalmaz – a tartalomhoz nincs szükség buildfolyamatra.
 
-### Mintapéldák építése
+### Mintalkalmazások buildelése
 
-**Electron alkalmazás (Module08/minták/08):**
+**Electron-alkalmazás (A Module08/mintáihoz/08):**
 ```bash
 cd Module08/samples/08
 
@@ -507,40 +526,40 @@ npm run dist
 npm run pack
 ```
 
-**Python minták:**
-Nincs build folyamat - a minták közvetlenül a Python interpreterrel futtathatók.
+**Python-minták:**
+Nincs buildfolyamat – a minták közvetlenül a Python-értelmezővel futtathatók.
 
 ## Gyakori problémák és hibaelhárítás
 
-> **Tipp**: Nézze meg a [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues) oldalt ismert problémák és megoldások miatt.
+> **Tipp**: Tekintse meg a [GitHub-problémákat](https://github.com/microsoft/edgeai-for-beginners/issues) az ismert problémákért és megoldásokért.
 
-### Kritikus problémák (blokkoló)
+### Kritikus problémák (Blokkoló)
 
-#### Foundry Local nem fut
-**Probléma:** Minták csatlakozási hibákkal meghiúsulnak
+#### A Foundry Local nem fut
+**Probléma:** A minták kapcsolódási hibával leállnak
 
 **Megoldás:**
 ```bash
 # Check if service is running
-foundry service status
+foundry server status
 
 # Start service with a model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Or explicitly start service
-foundry service start
+foundry server start
 
 # List loaded models
-foundry model ls
+foundry model list
 
-# Verify via REST API (port shown in 'foundry service status')
-curl http://localhost:<port>/v1/models
+# Verify via REST API (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 ```
 
-### Gyakori problémák (mérsékelt)
+### Gyakori problémák (Közepes súlyosságú)
 
-#### Python virtuális környezet problémák
-**Probléma:** Modul importálási hibák
+#### Python virtuális környezetével kapcsolatos problémák
+**Probléma:** Modulimportálási hibák
 
 **Megoldás:**
 ```bash
@@ -554,8 +573,8 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-#### Electron build problémák
-**Probléma:** npm install vagy build hibák
+#### Electron-buildelési problémák
+**Probléma:** Az npm install vagy a build sikertelen
 
 **Megoldás:**
 ```bash
@@ -566,25 +585,25 @@ rm -rf node_modules package-lock.json
 npm install
 ```
 
-### Munkafolyamat problémák (kisebb)
+### Munkafolyamattal kapcsolatos problémák (Enyhe)
 
-#### Fordítási munkafolyamat konfliktusok
-**Probléma:** Fordítás PR ütközik a változásaival
+#### Fordítási munkafolyamatok ütközései
+**Probléma:** A fordítási PR ütközik a módosításaival
 
 **Megoldás:**
 - Csak az angol forrásfájlokat szerkessze
-- Hagyja, hogy az automatizált fordítási munkafolyamat kezelje a fordításokat
-- Ha konfliktusok lépnek fel, merge-ölje a `main`-t az ágába, miután a fordítások merge-ölve lettek
+- A fordításokat bízza az automatizált fordítási munkafolyamatra
+- Ütközés esetén egyesítse a következőt: `main` az ágával, miután a fordítások össze lettek egyesítve
 
-#### Modell letöltési hibák
-**Probléma:** Foundry Local nem tudja letölteni a modelleket
+#### Modellletöltési hibák
+**Probléma:** A Foundry Local nem tudja letölteni a modelleket
 
 **Megoldás:**
 ```bash
 # Check internet connectivity
 # Clear model cache and retry
-foundry model remove <model-alias>
-foundry model run <model-alias>
+foundry cache remove <model-alias>
+foundry run <model-alias>
 
 # Check available disk space (models can be 2-16GB)
 # Verify firewall settings allow downloads
@@ -593,90 +612,109 @@ foundry model run <model-alias>
 ## További források
 
 ### Tanulási útvonalak
-- **Kezdő útvonal:** Modulok 01-02 (7-9 óra)
-- **Középhaladó útvonal:** Modulok 03-04 (9-11 óra)
-- **Haladó útvonal:** Modulok 05-07 (12-15 óra)
-- **Szakértői útvonal:** Modul 08 (8-10 óra)
-- **Gyakorlati workshop:** Workshop anyagok (6-8 óra)
+- **Kezdő szintű útvonal:** 01–02. modul (7–9 óra)
+- **Középhaladó útvonal:** 03–04. modul (9–11 óra)
+- **Haladó útvonal:** 05–07. modul (12–15 óra)
+- **Szakértői útvonal:** 08. modul (8–10 óra)
+- **Gyakorlati workshop:** Workshop-anyagok (6–8 óra)
 
-### Kulcsmodul tartalom
-- **Module01:** EdgeAI alapok és valós esettanulmányok
-- **Module02:** Kis Nyelvi Modell (SLM) családok és architektúrák
-- **Module03:** Helyi és felhő telepítési stratégiák
-- **Module04:** Modell optimalizálás több keretrendszerrel (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
-- **Module05:** SLMOps - gyártási műveletek
-- **Module06:** AI ügynökök és funkcióhívások
-- **Module07:** Platform-specifikus megvalósítások
+### A modulok főbb tartalma
+- **Module01:** Az EdgeAI alapjai és valós esettanulmányok
+- **Module02:** Small Language Model (SLM) családok és architektúrák
+- **Module03:** Helyi és felhőalapú üzembe helyezési stratégiák
+- **Module04:** Modelloptimalizálás több keretrendszerrel (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
+- **Module05:** SLMOps – éles üzemi működtetés
+- **Module06:** MI-ügynökök és függvényhívás
+- **Module07:** Platformspecifikus implementációk
 - **Module08:** Foundry Local eszközkészlet 10 átfogó mintával
 
 ### Külső függőségek
-- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - Helyi AI modell futtatási környezet OpenAI-kompatibilis API-val
+- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - Helyi MI-modell-futtatókörnyezet OpenAI-kompatibilis API-val
   - [Dokumentáció](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-  - [Python SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/python)
+  - [Python SDK 2.5.0](https://github.com/microsoft/Foundry-Local/blob/releases/rel-2.5.0/sdk_v2/python/README.md)
   - [JavaScript SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/javascript)
-- [Llama.cpp](https://github.com/ggml-org/llama.cpp) - Optimalizációs keretrendszer
-- [
-10. **10-Foundry Tools Framework** - LangChain/Semantic Kernel integráció
+- [Llama.cpp](https://github.com/ggml-org/llama.cpp) - Optimalizálási keretrendszer
+- [Microsoft Olive](https://microsoft.github.io/Olive/) - Modelloptimalizálási eszközkészlet
+- [OpenVINO](https://docs.openvino.ai/) - Az Intel optimalizálási eszközkészlete
 
-### Workshop Mintapéldák
+## Projekt-specifikus megjegyzések
 
-A workshop 6 egymásra épülő szekciót tartalmaz gyakorlati megvalósításokkal:
+### Module08 mintaprogramok
 
-1. **01. szekció** - Chat indítása Foundry Local integrációval
-2. **02. szekció** - RAG folyamat és értékelés RAGAS segítségével
-3. **03. szekció** - Nyílt forráskódú modellek összehasonlítása
-4. **04. szekció** - Modellek összehasonlítása és kiválasztása
-5. **05. szekció** - Több ügynököt kezelő rendszerek
-6. **06. szekció** - Modellirányítás és folyamatkezelés
+A tárház 10 átfogó mintaprogramot tartalmaz:
 
-Minden minta bemutatja az Edge AI fejlesztés különböző aspektusait Foundry Local segítségével.
+1. **01-REST Chat Quickstart** - Alapszintű OpenAI SDK-integráció
+2. **02-OpenAI SDK Integration** - Az SDK speciális funkciói
+3. **03-Model Discovery & Benchmarking** - Modell-összehasonlító eszközök
+4. **04-Chainlit RAG Application** - Visszakereséssel kiegészített generálás
+5. **05-Multi-Agent Orchestration** - Alapszintű ügynökkoordináció
+6. **06-Models-as-Tools Router** - Intelligens modellútválasztás
+7. **07-Direct API Client** - Alacsony szintű API-integráció
+8. **08-Windows 11 Chat App** - Natív Electron asztali alkalmazás
+9. **09-Advanced Multi-Agent System** - Összetett ügynökkoordináció
+10. **10-Foundry Tools Framework** - LangChain- és/Semantic Kernel-integráció
 
-### Teljesítmény Szempontok
+### Workshop mintaprogramok
 
-- Az SLM-ek optimalizálva vannak Edge környezetben való használatra (2-16GB RAM)
-- Helyi következtetés 50-500ms válaszidőt biztosít
-- Kvantálási technikák 75%-os méretcsökkentést érnek el 85%-os teljesítménymegtartással
-- Valós idejű beszélgetési képességek helyi modellekkel
+A workshop 6 fokozatosan felépülő alkalmat tartalmaz gyakorlati megvalósításokkal:
 
-### Biztonság és Adatvédelem
+1. **01. alkalom** - Csevegőalkalmazás elindítása Foundry Local-integrációval
+2. **02. alkalom** - RAG-folyamat és értékelés RAGAS-szal
+3. **03. alkalom** - Nyílt forráskódú modellek teljesítménytesztelése
+4. **04. alkalom** - Modell-összehasonlítás és -kiválasztás
+5. **05. alkalom** - Többügynökös koordinációs rendszerek
+6. **06. alkalom** - Modellútválasztás és folyamatkezelés
 
-- Minden feldolgozás helyben történik - nincs adatküldés a felhőbe
-- Alkalmas adatvédelmi szempontból érzékeny alkalmazásokhoz (egészségügy, pénzügy)
-- Megfelel az adat-szuverenitási követelményeknek
-- A Foundry Local teljes mértékben helyi hardveren fut
+Minden minta az Edge AI-fejlesztés különböző aspektusait mutatja be a Foundry Local használatával.
 
-## Segítség Kérése
+### Teljesítménnyel kapcsolatos szempontok
+
+- Az SLM-eket peremhálózati telepítésre optimalizálták (2–16 GB RAM)
+- A helyi következtetés 50–500 ms-os válaszidőt biztosít
+- A kvantálási technikák 75%-os méretcsökkenést érnek el a teljesítmény 85%-ának megtartása mellett
+- Valós idejű beszélgetési lehetőségek helyi modellekkel
+
+### Biztonság és adatvédelem
+
+- A feldolgozás teljes egészében helyben történik – nem kerül adat a felhőbe
+- Adatvédelem szempontjából érzékeny alkalmazásokhoz is megfelelő (egészségügy, pénzügy)
+- Megfelel az adatszuverenitási követelményeknek
+- A Foundry Local teljes egészében helyi hardveren fut
+
+## Segítség kérése
 
 ### Dokumentáció
 
-- **Fő README**: [README.md](README.md) - A repozitórium áttekintése és tanulási útvonalak
-- **Tanulmányi Útmutató**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - Tanulási források és idővonal
-- **Támogatás**: [SUPPORT.md](SUPPORT.md) - Hogyan kérj segítséget
-- **Biztonság**: [SECURITY.md](SECURITY.md) - Biztonsági problémák jelentése
+- **Fő README**: [README.md](README.md) - A tárház áttekintése és tanulási útvonalak
+- **Tanulási útmutató**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - Tanulási források és ütemterv
+- **Támogatás**: [SUPPORT.md](SUPPORT.md) - Segítségkérés módja
+- **Biztonság**: [SECURITY.md](SECURITY.md) - Biztonsági problémák bejelentése
 
-### Közösségi Támogatás
+### Közösségi támogatás
 
-- **GitHub Issues**: [Hibák jelentése vagy funkciók kérése](https://github.com/microsoft/edgeai-for-beginners/issues)
-- **GitHub Discussions**: [Kérdések feltevése és ötletek megosztása](https://github.com/microsoft/edgeai-for-beginners/discussions)
-- **Foundry Local Issues**: [Technikai problémák a Foundry Local kapcsán](https://github.com/microsoft/Foundry-Local/issues)
+- **GitHub-problémák**: [Hibák bejelentése vagy funkciók kérése](https://github.com/microsoft/edgeai-for-beginners/issues)
+- **GitHub-beszélgetések**: [Kérdések feltevése és ötletek megosztása](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- **Foundry Local-problémák**: [A Foundry Local műszaki problémái](https://github.com/microsoft/Foundry-Local/issues)
 
 ### Kapcsolat
 
-- **Karbantartók**: Lásd [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
-- **Biztonsági Problémák**: Kövesd a felelős bejelentési eljárást a [SECURITY.md](SECURITY.md) dokumentumban
-- **Microsoft Támogatás**: Vállalati támogatásért lépj kapcsolatba a Microsoft ügyfélszolgálatával
+- **Karbantartók**: Lásd a [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
+- **Biztonsági problémák**: Kövesd a felelős közzétételi eljárást a [SECURITY.md](SECURITY.md)
+- **Microsoft-támogatás**: Vállalati támogatásért fordulj a Microsoft ügyfélszolgálatához
 
-### További Források
+### További források
 
-- **Microsoft Learn**: [AI és Gépi Tanulás Tanulási Útvonalak](https://learn.microsoft.com/training/browse/?products=ai-services)
-- **Foundry Local Dokumentáció**: [Hivatalos Dokumentáció](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-- **Közösségi Minták**: Nézd meg a [GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions) oldalt közösségi hozzájárulásokért
-
----
-
-**Ez egy oktatási repozitórium, amely az Edge AI fejlesztés tanítására fókuszál. Az elsődleges hozzájárulási forma az oktatási tartalom fejlesztése és olyan mintapéldák hozzáadása vagy javítása, amelyek bemutatják az Edge AI koncepcióit.**
+- **Microsoft Learn**: [MI- és gépi tanulási tanulási útvonalak](https://learn.microsoft.com/training/browse/?products=ai-services)
+- **Foundry Local-dokumentáció**: [Hivatalos dokumentáció](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
+- **Közösségi minták**: Nézd meg a [GitHub-beszélgetések](https://github.com/microsoft/edgeai-for-beginners/discussions) részt a közösség hozzájárulásaiért
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+**Ez egy oktatási célú tárház, amely az Edge AI-fejlesztés tanítására összpontosít. A hozzájárulás elsődleges módja az oktatási tartalom fejlesztése és olyan mintaprogramok hozzáadása, valamint/az Edge AI fogalmait bemutató mintaprogramok továbbfejlesztése.**
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

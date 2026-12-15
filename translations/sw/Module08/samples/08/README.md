@@ -1,454 +1,222 @@
-# Mfano wa Mazungumzo ya Windows 11 - Foundry Local
+# Sampuli ya Gumzo ya Windows 11 - Foundry Local
 
-Programu ya kisasa ya mazungumzo kwa Windows 11 inayojumuisha Microsoft Foundry Local na kiolesura cha asili chenye mvuto. Imejengwa kwa kutumia Electron na kufuata mifumo rasmi ya Microsoft Foundry Local.
+Sampuli hii ya Electron hutoa kiolesura kidogo cha gumzo cha kompyuta ya mezani kwa modeli inayoendeshwa
+kwenye kompyuta yako. Electron huunganisha kiolesura cha wavuti na programu ya kompyuta ya mezani.
+Anza hapa ili kuchunguza upakiaji wa modeli, maombi ya gumzo na daraja lenye vizuizi
+kati ya kiolesura na mchakato mkuu wa programu.
 
-## Muhtasari
+Sampuli hii hutumia Foundry Local JavaScript SDK **2.5.0**. Huanzisha
+huduma ya HTTP ya ndani ya hiari ya SDK na kutuma maombi yanayooana na OpenAI kwa kutumia **modeli iliyotatuliwa
+ID**, si lakabu ya katalogi. Haitumii modeli ya wingu wala kuhitaji ufunguo wa wingu.
 
-Mfano huu unaonyesha jinsi ya kuunda programu ya mazungumzo inayofaa kwa uzalishaji ambayo inatumia mifano ya AI ya ndani kupitia Foundry Local, ikiwapa watumiaji mazungumzo ya AI yanayozingatia faragha bila utegemezi wa wingu.
+## Masharti ya awali
 
-## Vipengele
+Tumia Windows 11 kwenye maunzi ya x64 au ARM64, yenye angalau GB 8 za RAM na GB 10 za nafasi tupu
+ya hifadhi. Modeli kubwa zinahitaji kumbukumbu zaidi. Ufikiaji wa intaneti unahitajika ili kusakinisha
+vitegemezi na kupakua modeli; majibu hutengenezwa ndani ya kifaa.
 
-### 🎨 **Muundo Asilia wa Windows 11**
-- Muunganisho wa Mfumo wa Fluent Design
-- Athari za nyenzo za Mica na uwazi
-- Msaada wa mandhari asilia ya Windows 11
-- Mpangilio unaojibika kwa ukubwa wote wa skrini
-- Kubadilisha kiotomatiki kati ya hali ya giza/nuru
+Sakinisha [Node.js 26 LTS](https://nodejs.org/en/download) pamoja na npm **11.21.3 au toleo jipya zaidi**,
+na Git. Node.js 26.15.0 na npm 11.21.3 zilitumika kwa ukaguzi ulio hapa chini. Kifurushi
+kinaunga mkono Node.js 22.12 au toleo jipya zaidi, lakini tumia toleo la LTS linaloungwa mkono badala ya toleo
+ambalo muda wake wa matumizi umekwisha. Electron ni tegemezi la mradi, kwa hiyo huhitaji usakinishaji wa Electron
+wa mfumo mzima.
 
-### 🤖 **Ujumuishaji wa Mfano wa AI**
-- Huduma ya Foundry Local imejumuishwa
-- Msaada wa mifano mingi na kubadilisha papo hapo
-- Majibu ya utiririshaji wa wakati halisi
-- Kubadilisha kati ya mifano ya ndani na wingu
-- Ufuatiliaji wa afya ya mifano na hali
+Kwa ukaguzi wa hiari wa katalogi wa mstari wa amri, sakinisha Foundry Local **2.5.0**
+kwa kufuata maelekezo ya [Foundry Local](https://foundrylocal.ai).
+Programu hii hutumia kidhibiti chake cha SDK; kuanzisha seva tofauti ya CLI
+hakusanidi sehemu ya mwisho ya programu.
 
-### 💬 **Uzoefu wa Mazungumzo**
-- Viashiria vya kuandika kwa wakati halisi
-- Uhifadhi wa historia ya ujumbe
-- Kusafirisha mazungumzo
-- Maagizo maalum ya mfumo
-- Usimamizi na matawi ya mazungumzo
+## Sanidi na uendeshe
 
-### ⚡ **Vipengele vya Utendaji**
-- Upakiaji wa polepole na uhalisia
-- Utoaji ulioboreshwa kwa mazungumzo marefu
-- Upakiaji wa mifano kwa nyuma
-- Usimamizi mzuri wa kumbukumbu
-- Uhuishaji laini na mabadiliko
+Fungua PowerShell katika hazina yako iliyoundwa kwa clone, kisha nenda kwenye saraka ya sampuli.
+Endelea kutekeleza amri katika saraka hii ili zitumie faili ya manifest ya sampuli.
 
-## Muundo wa Kifaa
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    Windows 11 Chat App                     │
-├─────────────────┬─────────────────┬─────────────────────────┤
-│   Electron UI   │   IPC Bridge    │    Foundry Manager      │
-│                 │                 │                         │
-│ • Fluent Design │ • Secure Comms  │ • Model Loading         │
-│ • Chat Interface│ • Event Routing │ • Health Monitoring     │
-│ • Settings      │ • State Sync    │ • Performance Tracking │
-│ • Themes        │ • Error Handler │ • Resource Management   │
-└─────────────────┴─────────────────┴─────────────────────────┘
-                           │
-                           ▼
-┌─────────────────────────────────────────────────────────────┐
-│               Microsoft Foundry Local Service               │
-│                                                             │
-│ • Local Model Hosting    • OpenAI API Compatibility        │
-│ • Real-time Inference    • Model Catalog Management        │
-│ • Streaming Responses    • Health & Status Monitoring      │
-└─────────────────────────────────────────────────────────────┘
-```
-
-## Mahitaji ya Awali
-
-### Mahitaji ya Mfumo
-- **OS**: Windows 11 (22H2 au baadaye inapendekezwa)
-- **RAM**: Angalau 8GB, 16GB+ inapendekezwa kwa mifano mikubwa
-- **Hifadhi**: Angalau 10GB nafasi ya bure kwa mifano
-- **GPU**: Hiari lakini inapendekezwa kwa utambuzi wa haraka
-
-### Mahitaji ya Programu
-- **Node.js**: v18.0.0 au baadaye
-- **Foundry Local**: Toleo la hivi karibuni kutoka Microsoft
-- **Git**: Kwa kunakili na maendeleo
-
-## Usakinishaji
-
-### 1. Sakinisha Foundry Local
 ```powershell
-# Download from GitHub releases and install
-winget install Microsoft.FoundryLocal
-
-# Verify installation
-foundry --version
-```
-
-### 2. Nakili na Sanidi
-```bash
-# Navigate to sample directory
-cd Module08/samples/08
-
-# Install dependencies
-npm install
-
-# Install Electron if not global
-npm install -g electron
-```
-
-### 3. Sanidi Mazingira
-```powershell
-# Optional: Set cloud model credentials for hybrid mode
-$env:AZURE_OPENAI_KEY="your-api-key"
-$env:AZURE_OPENAI_ENDPOINT="your-endpoint"
-$env:AZURE_OPENAI_MODEL="gpt-4"
-```
-
-### 4. Endesha Programu
-```bash
-# Development mode
+cd Module08\samples\08
+npm ci
 npm start
-
-# Production build
-npm run build
-npm run dist
 ```
 
-## Muundo wa Mradi
+`npm ci` husakinisha matoleo mahususi ya vitegemezi katika `package-lock.json`. Faili ya
+manifest pia hurekodi idhini iliyokaguliwa ya hati ya usakinishaji asilia ya Foundry Local
+kwa matoleo ya hivi karibuni ya npm. Sampuli hii huunda visakinishi vya NSIS na faili
+zinazotekelezeka zinazobebeka, kwa hiyo haihitaji vifurushi vya kisakinishi cha Squirrel vya electron-builder.
+Sampuli hii ya `.npmrc` huweka `legacy-peer-deps=true`, hali inayozuia npm kusakinisha kiotomatiki vifurushi hivyo vya peer
+visivyotumika. Tekeleza amri za npm kutoka saraka hii ili npm itumie mpangilio huo.
+ili npm itumie mpangilio huo.
 
-```
+Uzinduzi wa kwanza hupakua na kupakia `qwen3-0.6b` kabla ya kufungua dirisha.
+Hii inaweza kuchukua dakika kadhaa. Upatikanaji wa katalogi hutegemea maunzi yako
+na unaweza kubadilika; modeli ya ndani iliyoorodheshwa haihakikishi sera yoyote ya muda wa matumizi
+au kuacha kutumika kwa huduma za wingu.
+
+Chagua **Modeli ya ndani** na **Pakia modeli** ili kubadilisha modeli. Weka swali na
+uchague **Tuma ujumbe**. Majibu huonekana uzalishaji unapokamilika (kiolesura hiki
+hakionyeshi tokeni zinapotiririka). **Mazungumzo mapya** hufuta muktadha wa gumzo la sasa.
+Kubadilisha modeli pia huanzisha mazungumzo mapya.
+
+### Matoleo ya vitegemezi
+
+Faili ya lock hurekodi matoleo yaliyojaribiwa hapa chini (yaliyokaguliwa tarehe 13 Desemba 2026).
+Electron na OpenAI hutumia masafa ya caret katika manifest, hivyo kuruhusu masasisho ndani ya
+toleo kuu lilelile unaposasisha faili ya lock kimakusudi. `npm ci`
+huendelea kutumia matoleo yaliyojaribiwa.
+
+| Kifurushi | Toleo lililojaribiwa | Toleo la hivi karibuni la GA lililokaguliwa |
+| --- | --- | --- |
+| [Electron](https://github.com/electron/electron/releases) | 45.6.1 | 45.7.0 |
+| [OpenAI JavaScript SDK](https://github.com/openai/openai-node/releases) | 7.71.0 | 7.74.0 |
+| [Foundry Local SDK](https://github.com/microsoft/Foundry-Local/releases/tag/v2.5.0) | 2.5.0 | 2.5.0 |
+| [electron-store](https://www.npmjs.com/package/electron-store) | 12.0.0 | 12.0.0 |
+| [electron-window-state](https://www.npmjs.com/package/electron-window-state) | 5.0.3 | 5.0.3 |
+| [electron-builder](https://github.com/electron-userland/electron-builder/releases) | 26.18.1 | 26.18.1 |
+
+Matoleo ya hivi karibuni ya GA ya Electron 45.7.0 na OpenAI 7.74.0 bado hayajathibitishwa
+kwa sampuli hii. Hakuna vifurushi vya toleo la majaribio vinavyohitajika. Programu hii hutumia
+ya Node.js iliyojengewa ndani `crypto.randomUUID()` badala ya tegemezi tofauti la UUID.
+
+## Jinsi sampuli hii inavyofanya kazi
+
+Renderer ni ukurasa wa wavuti unaoonyeshwa ndani ya Electron. Hauwezi kufikia Node.js au
+modeli moja kwa moja. Hati ya preload hufichua seti ndogo ya mbinu za
+mawasiliano kati ya michakato (IPC) ili ukurasa uweze kuomba upakiaji wa modeli na gumzo.
+
+```text
 08/
-├── README.md                 # This documentation
-├── package.json             # Project dependencies and scripts
-├── electron.js              # Main Electron process
-├── preload.js              # Secure preload script
-├── src/
-│   ├── index.html          # Main application UI
-│   ├── styles/
-│   │   ├── fluent.css      # Windows 11 Fluent Design
-│   │   ├── chat.css        # Chat interface styles
-│   │   └── themes.css      # Light/Dark theme support
-│   ├── scripts/
-│   │   ├── app.js          # Main application logic
-│   │   ├── chat.js         # Chat functionality
-│   │   ├── models.js       # Model management
-│   │   ├── settings.js     # Settings and preferences
-│   │   └── utils.js        # Utility functions
-│   └── assets/
-│       ├── icons/          # Application icons
-│       ├── sounds/         # Notification sounds
-│       └── images/         # UI images and illustrations
-├── foundry/
-│   ├── manager.js          # Foundry Local integration
-│   └── health.js           # Health monitoring
-└── build/
-    ├── icon.ico            # Windows application icon
-    └── installer.nsi       # NSIS installer script
+|-- README.md
+|-- .npmrc                      Skips unused Squirrel peer packages
+|-- package.json
+|-- package-lock.json           Exact dependency versions and integrity hashes
+|-- electron.js                 Main process, SDK manager, chat and local storage
+|-- preload.js                  Restricted IPC bridge
+|-- src/
+|   |-- index.html              Chat form and model selector
+|   |-- styles.css              System-font light/dark styling
+|   `-- app.js                  Renderer events and conversation context
+|-- scripts/
+|   `-- smoke.cjs               Isolated Electron and native SDK startup check
+`-- __tests__/
+    |-- external-links.test.js  External-link policy regression tests
+    `-- setup.test.js           Setup and preload contract checks
 ```
 
-## Uchambuzi wa Vipengele Muhimu
+SDK hutatua lakabu ya katalogi, hupakua na kupakia modeli iliyochaguliwa, na
+huanzisha huduma yake ya wavuti iliyopachikwa. Mchakato mkuu hupitisha `model.id` kwa kiteja cha OpenAI
+Vishikio vya modeli hubaki katika mchakato mkuu; taarifa za modeli zinazoweza kusasishwa pekee
+ndizo zinazovuka daraja la IPC.
 
-### Ujumuishaji wa Windows 11
+OpenAI SDK bado inaunga mkono `chat.completions.create()`, inayolingana na
+sehemu ya mwisho ya Foundry Local `/v1/chat/completions` . Kusasisha kiteja hakuhitaji
+kubadilisha sampuli hii itumie API ya wingu. `electron-store` sasa hufichua export chaguomsingi ya moduli ya ES
+inayofikiwa kama `.default` kutoka kwenye mchakato mkuu wa CommonJS.
 
-**Mfumo wa Fluent Design**
-- Nyenzo za mandharinyuma za Mica
-- Athari za uwazi wa Acrylic
-- Pembe zilizozunguka na nafasi ya kisasa
-- Paleti ya rangi asilia ya Windows 11
-- Ishara za rangi za semantic kwa upatikanaji
+## Uendelezaji na ufungashaji
 
-**Vipengele Asilia vya Windows**
-- Muunganisho wa orodha ya kuruka kwa mazungumzo ya hivi karibuni
-- Arifa za Windows kwa ujumbe mpya
-- Maendeleo ya upau wa kazi kwa operesheni za mifano
-- Muunganisho wa tray ya mfumo na vitendo vya haraka
-- Msaada wa uthibitishaji wa Windows Hello
+Tumia hali ya uendelezaji ili kufungua zana za msanidi za Electron. Majaribio ya unit hutumia
+kikimbiza-majaribio kilichojengewa ndani cha Node.js na hayahitaji mfumo tofauti wa majaribio.
 
-### Usimamizi wa Mfano wa AI
-
-**Mifano ya Ndani**
-```javascript
-// Automatic model discovery and loading
-const models = await foundryManager.discoverModels();
-await foundryManager.loadModel('phi-4-mini');
-
-// Model health monitoring
-const health = await foundryManager.checkHealth();
-console.log(`Model Status: ${health.status}`);
-console.log(`Memory Usage: ${health.memoryUsage}MB`);
-```
-
-**Msaada wa Mseto wa Wingu/Ndani**
-```javascript
-// Seamless switching between local and cloud models
-if (useCloudModel) {
-    await chatManager.switchToCloud('gpt-4');
-} else {
-    await chatManager.switchToLocal('phi-4-mini');
-}
-```
-
-### Vipengele vya Kiolesura cha Mazungumzo
-
-**Utiririshaji wa Wakati Halisi**
-- Onyesho la majibu tokeni kwa tokeni
-- Uhuishaji laini wa kuandika
-- Maombi yanayoweza kufutwa
-- Viashiria vya kuandika na hali
-
-**Usimamizi wa Mazungumzo**
-- Historia ya mazungumzo inayodumu
-- Usafirishaji/uingizaji wa mazungumzo
-- Utafutaji na uchujaji wa ujumbe
-- Matawi ya mazungumzo
-- Maagizo maalum ya mfumo kwa kila mazungumzo
-
-**Upatikanaji**
-- Uabiri kamili wa kibodi
-- Utangamano wa wasomaji wa skrini
-- Msaada wa hali ya utofauti wa juu
-- Ukubwa wa fonti unaoweza kubadilishwa
-- Muunganisho wa sauti kwa pembejeo
-
-## Mifano ya Matumizi
-
-### Ujumuishaji wa Mazungumzo ya Msingi
-```javascript
-// Initialize the chat system
-const chat = new ChatManager({
-    foundryEndpoint: 'http://localhost:5273',
-    defaultModel: 'phi-4-mini',
-    streaming: true
-});
-
-// Send a message
-const response = await chat.sendMessage({
-    content: 'Explain quantum computing',
-    model: 'phi-4-mini',
-    systemPrompt: 'You are a helpful physics teacher.'
-});
-
-// Handle streaming responses
-chat.on('chunk', (chunk) => {
-    appendMessageChunk(chunk.content);
-});
-```
-
-### Usimamizi wa Mfano
-```javascript
-// Load a new model
-await modelManager.loadModel('qwen2.5-coder-0.5b', {
-    showProgress: true,
-    autoStart: true
-});
-
-// Monitor model performance
-modelManager.on('performance', (metrics) => {
-    updatePerformanceUI(metrics);
-});
-
-// Switch models mid-conversation
-await chat.switchModel('phi-4-mini', {
-    preserveContext: true
-});
-```
-
-### Mipangilio na Ubinafsishaji
-```javascript
-// Configure chat behavior
-const settings = {
-    theme: 'system', // auto, light, dark
-    model: 'phi-4-mini',
-    streaming: true,
-    maxTokens: 1000,
-    temperature: 0.7,
-    systemPrompt: 'You are a helpful assistant.'
-};
-
-await settingsManager.updateSettings(settings);
-```
-
-## Chaguo za Usanidi
-
-### Mipangilio ya Programu
-- **Mandhari**: Hali ya kiotomatiki, nuru, giza
-- **Mfano**: Uchaguzi wa mfano wa msingi
-- **Utendaji**: Mipangilio ya utambuzi
-- **Faragha**: Sera za uhifadhi wa data
-- **Arifa**: Tahadhari za ujumbe
-- **Njia za mkato**: Njia za mkato za kibodi
-
-### Mipangilio ya Mazungumzo
-- **Utiririshaji**: Washa/zima majibu ya wakati halisi
-- **Urefu wa Muktadha**: Kumbukumbu ya mazungumzo
-- **Joto**: Ubunifu wa majibu
-- **Tokeni za Juu**: Vikomo vya urefu wa majibu
-- **Maagizo ya Mfumo**: Tabia ya msaidizi ya msingi
-
-### Mipangilio ya Mfano
-- **Upakuaji wa kiotomatiki**: Sasisho za mifano kiotomatiki
-- **Ukubwa wa Akiba**: Vikomo vya hifadhi ya mifano ya ndani
-- **Hali ya Utendaji**: Mapendeleo ya CPU dhidi ya GPU
-- **Ukaguzi wa Afya**: Vipindi vya ufuatiliaji
-
-## Maendeleo
-
-### Kujenga kutoka Chanzo
-```bash
-# Install development dependencies
-npm install
-
-# Run in development mode
+```powershell
 npm run dev
+npm test
+npm run test:smoke
+```
 
-# Build for production
-npm run build
+Jaribio la msingi hufungua programu halisi kwa kutumia wasifu wa muda wa mipangilio,
+hupakia SDK asilia, hukagua katalogi na daraja la preload, kisha hutoka. Halifanyi
+upakuaji wa modeli wala kutengeneza jibu, na huacha gumzo zako zilizohifadhiwa
+bila kubadilika. Majaribio ya unit pia hutuma ombi halisi la OpenAI SDK kwa seva ya majaribio ya ndani; ukaguzi huo si jaribio la
+uendeshaji wa modeli. Hakuna amri ya lint ya JavaScript iliyosanidiwa.
+Hakuna amri ya lint ya JavaScript iliyosanidiwa.
 
-# Create installer
+Jenga kwenye Windows kwa malengo ya Windows, ukitumia usanifu uleule wa
+mashine uliyosakinishia vitegemezi (x64 kwenye x64, ARM64 kwenye ARM64). Hatua ya
+usakinishaji ya SDK huandaa maktaba asilia kwa mashine hiyo; usitumie tena saraka yake
+`node_modules` kwa usanifu tofauti. Aikoni chaguomsingi ya Electron hutumika;
+hakuna aikoni maalum wala vipengee vya kisakinishi vinavyohitajika. Hifadhi ya programu ya Electron
+(ASAR) imezimwa kwa sampuli hii ili njia za maktaba asilia za SDK zielekeze kwenye
+faili halisi zilizo kwenye diski.
+
+```powershell
+# Create an unpacked application in dist/
+npm run pack
+
+# Create Windows installers and a portable executable in dist/
 npm run dist
 ```
 
-### Ufuatiliaji wa Hitilafu
-```bash
-# Enable debug mode
-set DEBUG=foundry-chat:*
-npm start
+Matokeo ya kisakinishi hayajasainiwa na sampuli hii ya kielimu haina huduma ya kuchapisha masasisho
+wala tegemezi la kisasishaji kiotomatiki. Hii si programu iliyo tayari kwa
+matumizi ya uzalishaji.
 
-# View developer tools
-# Press F12 in the application
-```
+Kwenye Windows 11 x64, usakinishaji safi, majaribio yote 10 ya unit/API, jaribio la msingi la Electron,
+sehemu ya mwisho ya HTTP asilia, `/v1/models` ujenzi usiofungashwa, na ufungashaji wa NSIS
+na wa kubebeka vilifaulu. Baada ya sasisho la tegemezi la zana za ujenzi lililoelezwa
+hapa chini, usakinishaji safi, majaribio ya unit/API, jaribio la msingi, ujenzi usiofungashwa
+na ufungashaji wa NSIS na wa kubebeka vilifaulu tena. Ujenzi usiofungashwa
+ulikuwa na faili zilezile kama kabla ya sasisho. Upakuaji wa modeli na uelekezaji wa
+hitimisho la gumzo, usakinishaji wa faili inayotekelezeka iliyotengenezwa na utendaji wa ARM64 havijathibitishwa.
+havijathibitishwa.
 
-### Upimaji
-```bash
-# Run unit tests
-npm test
+### Ubatilishaji wa vitegemezi vya zana za ujenzi
 
-# Run integration tests
-npm run test:integration
+electron-builder 26.18.1, toleo thabiti la hivi karibuni, hutegemea matoleo ya
+`tar`, `glob` na `minimatch` yenye ushauri unaojulikana wa kiusalama. Vifurushi hivi hutumiwa tu
+na zana za ujenzi, si na programu inayoendeshwa. Sehemu ya `overrides` hii
+katika `package.json` husasisha builder hadi matoleo mapya zaidi ambayo toleo kuu lijalo la electron-builder
+tayari linatumia:
 
-# Run end-to-end tests
-npm run test:e2e
-```
+| Ubatilishaji | Athari |
+| --- | --- |
+| `@electron/asar` `^4.3.4` | Hubadilisha `glob` 7 na kutumia `glob` 14.0.6 au toleo jipya zaidi |
+| `@electron/universal` `^3.0.6` | Hutumia ASAR 4; inahitajika tu kwa miundo ya macOS ya ulimwengu wote |
+| `minimatch` `^11.0.8` kwa `app-builder-lib` | Hubadilisha ya builder `minimatch` 10 |
+| `tar` `^8.0.2` kwa `app-builder-lib` | Builder hufungua zana za ujenzi zilizopakuliwa kwa kutumia `tar` |
 
-## Uboreshaji wa Utendaji
+Ingizo la `node-gyp` hudumisha `node-gyp` katika `tar` 7. node-gyp 12.4.0, ambayo
+`@electron/rebuild` 4.2.1 hutumia, haiwezi kupakua vichwa vya Node.js kwa kutumia `tar` 8.
+node-gyp 13.2.0 huongeza usaidizi wa `tar` 8. Toleo hilo likipatikana, ongeza ubatilishaji wa
+`node-gyp` `^13.2.0` , ondoa ingizo la `tar` 7, na uongeze masafa ya
+`engines.node` ili yalingane na node-gyp 13 (`^22.22.2 || ^24.15.0 || >=26.0.0`).
+Sampuli hii hutumia maktaba asilia zilizojengwa awali, kwa hiyo ufungashaji hauendeshi node-gyp.
 
-### Usimamizi wa Kumbukumbu
-- Uhalisia wa ujumbe mzuri
-- Ukusanyaji wa takataka kiotomatiki
-- Ufuatiliaji wa kumbukumbu ya mifano
-- Usafishaji wa rasilimali wakati wa kutoka
+Tekeleza `npm audit` ili kuangalia ushauri wa vitegemezi. Tarehe 13 Desemba 2026, ukaguzi kamili wa
+vitegemezi uliripoti **tokeo 1 la hatari kubwa:** tokeo 1 la hatari kubwa: `tar` 7.5.24, linalotumiwa tu na `node-gyp`
+kupitia `@electron/rebuild`. `npm audit --omit=dev` iliripoti **sifuri**. Usiendeshe
+bila kufikiria: inaweza kubadilisha msururu wa zana uliojaribiwa. `npm audit fix --force` bila kufikiria: inaweza kubadilisha msururu wa zana uliojaribiwa.
 
-### Uboreshaji wa Utoaji
-- Utembezi wa kawaida kwa mazungumzo marefu
-- Upakiaji wa polepole wa historia ya ujumbe
-- Sasisho za React/DOM zilizoboreshwa
-- Uhuishaji unaotumia GPU
+## Utatuzi wa matatizo na uhifadhi wa data
 
-### Uboreshaji wa Mtandao
-- Ujumuishaji wa muunganisho
-- Kundi la maombi
-- Mantiki ya kurudia kiotomatiki
-- Msaada wa hali ya nje ya mtandao
+Ikiwa uzinduzi utashindwa, programu huonyesha kisanduku cha mazungumzo cha hitilafu. Kagua ujumbe,
+nafasi ya diski iliyopo, ufikiaji wa mtandao kwa upakuaji wa kwanza na katalogi ya
+modeli. Unaweza kukagua lakabu zinazopatikana kwa kutumia `foundry model list` ikiwa
+CLI ya hiari imesakinishwa. Ikiwa lakabu chaguomsingi haipatikani, sasisha
+`model` chaguomsingi katika `electron.js` kabla ya uzinduzi wa kwanza.
 
-## Masuala ya Usalama
+Mipangilio na historia ya mazungumzo huhifadhiwa na `electron-store` katika saraka ya data ya programu ya kila mtumiaji ya Electron. Hifadhi hii
+haijasimbwa kwa njia fiche **haijasimbwa kwa njia fiche**. Kufunga
+programu hupakua modeli ya sasa na kufuta kidhibiti chake cha SDK.
+Usiweke taarifa nyeti katika sampuli hii ya kielimu.
 
-### Faragha ya Data
-- Muundo wa ndani kwanza
-- Hakuna usambazaji wa data ya wingu (hali ya ndani)
-- Uhifadhi wa mazungumzo uliofichwa
-- Usimamizi salama wa hati
+Ikiwa tayari ulizindua toleo la awali, kubadilisha chaguomsingi kwenye chanzo hakubadilishi
+uteuzi wa modeli uliohifadhiwa. Programu ikiwa imefungwa, hifadhi nakala na uondoe
+faili yake ya `config.json` kutoka kwenye `Foundry Local Chat` au
+`foundry-local-chat-windows11` folda iliyo chini ya `%APPDATA%` ili kuweka upya mipangilio
+na historia. Jina halisi la folda hutegemea jinsi Electron ilivyozinduliwa.
 
-### Usalama wa Programu
-- Michakato ya renderer iliyotengwa
-- Sera ya Usalama wa Maudhui (CSP)
-- Hakuna utekelezaji wa msimbo wa mbali
-- Mawasiliano salama ya IPC
+Kubadilisha hadi wingu, kuhamisha mazungumzo, madoido ya Mica, masasisho ya kiotomatiki na
+majaribio ya mwisho-hadi-mwisho hayajatekelezwa wala kusanidiwa na sampuli hii. Sera yake ya
+Usalama wa Maudhui huzuia miunganisho ya mtandao ya renderer; maombi ya modeli
+hufanywa na mchakato mkuu pekee.
 
-## Utatuzi wa Hitilafu
+## Endelea kujifunza
 
-### Masuala ya Kawaida
-
-**Foundry Local Haianzi**
-```powershell
-# Check service status
-foundry status
-
-# Restart service
-foundry restart
-
-# Check logs
-foundry logs
-```
-
-**Hitilafu za Kupakia Mfano**
-- Hakikisha nafasi ya diski ya kutosha
-- Angalia muunganisho wa mtandao kwa upakuaji
-- Hakikisha madereva ya GPU yamesasishwa
-- Jaribu aina tofauti za mifano
-
-**Masuala ya Utendaji**
-- Fuatilia rasilimali za mfumo
-- Rekebisha mipangilio ya mifano
-- Washa kasi ya vifaa
-- Funga programu nyingine zinazotumia rasilimali nyingi
-
-### Hali ya Ufuatiliaji
-Washa ufuatiliaji wa hitilafu kwa kuweka vigezo vya mazingira:
-```powershell
-$env:DEBUG="foundry:*"
-$env:FOUNDRY_LOG_LEVEL="debug"
-```
-
-## Kuchangia
-
-### Usanidi wa Maendeleo
-1. Nakili hifadhi
-2. Unda tawi la kipengele
-3. Sakinisha mahitaji: `npm install`
-4. Fanya mabadiliko na ujaribu
-5. Tuma ombi la kuvuta
-
-### Mtindo wa Msimbo
-- Usanidi wa ESLint umetolewa
-- Prettier kwa muundo wa msimbo
-- TypeScript kwa usalama wa aina
-- Maoni ya JSDoc kwa nyaraka
-
-## Matokeo ya Kujifunza
-
-Baada ya kukamilisha mfano huu, utaelewa:
-
-1. **Maendeleo Asilia ya Windows 11**
-   - Utekelezaji wa Mfumo wa Fluent Design
-   - Ujumuishaji wa asili wa Windows
-   - Mazoea bora ya usalama wa Electron
-
-2. **Ujumuishaji wa Mfano wa AI**
-   - Muundo wa huduma ya Foundry Local
-   - Usimamizi wa mzunguko wa maisha wa mifano
-   - Ufuatiliaji wa utendaji na uboreshaji
-
-3. **Mifumo ya Mazungumzo ya Wakati Halisi**
-   - Ushughulikiaji wa majibu ya utiririshaji
-   - Usimamizi wa hali ya mazungumzo
-   - Mifumo ya uzoefu wa mtumiaji
-
-4. **Maendeleo ya Programu ya Uzalishaji**
-   - Ushughulikiaji wa hitilafu na urejeshaji
-   - Uboreshaji wa utendaji
-   - Masuala ya usalama
-   - Mikakati ya upimaji
-
-## Hatua Zifuatazo
-
-- **Mfano 09**: Mfumo wa Uratibu wa Wakala Wengi
-- **Mfano 10**: Foundry Local kama Ujumuishaji wa Zana
-- **Mada za Juu**: Kuboresha mifano maalum
-- **Upelekaji**: Mifumo ya upelekaji wa biashara
-
-## Leseni
-
-Mfano huu unafuata leseni sawa na mradi wa Microsoft Foundry Local.
+Chunguza [sampuli ya 09](../09/README.md) kwa uratibu wa mawakala wengi, au
+[sampuli ya 10](../10/README.md) kwa ujumuishaji wa zana. Kwa API za SDK, tazama
+[hati za Foundry Local JavaScript SDK v2](https://github.com/microsoft/Foundry-Local/tree/v2.5.0/sdk_v2/js).
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

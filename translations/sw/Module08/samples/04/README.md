@@ -1,15 +1,15 @@
-# Mfano 04: Programu za Gumzo za Uzalishaji na Chainlit
+# Mfano 04: Programu za Gumzo za Uzalishaji kwa kutumia Chainlit
 
-Mfano wa kina unaoonyesha mbinu mbalimbali za kujenga programu za gumzo zinazofaa kwa uzalishaji kwa kutumia Microsoft Foundry Local, zikiwa na miingiliano ya kisasa ya wavuti, majibu ya mtiririko, na teknolojia za kisasa za kivinjari.
+Mfano wa kina unaoonyesha mbinu mbalimbali za kuunda programu za gumzo zilizo tayari kwa matumizi ya uzalishaji kwa kutumia Microsoft Foundry Local, zikiwa na violesura vya kisasa vya wavuti, majibu yanayotiririshwa, na teknolojia za kisasa za vivinjari.
 
-## Kile Kilichojumuishwa
+## Vilivyojumuishwa
 
-- **🚀 Chainlit Chat App** (`app.py`): Programu ya gumzo inayofaa kwa uzalishaji na mtiririko wa majibu
-- **🌐 WebGPU Demo** (`webgpu-demo/`): Utoaji wa AI kwenye kivinjari kwa kutumia kasi ya vifaa
-- **🎨 Ujumuishaji wa Open WebUI** (`open-webui-guide.md`): Muonekano wa kitaalamu kama ChatGPT
-- **📚 Daftari la Elimu** (`chainlit_app.ipynb`): Vifaa vya kujifunza vya maingiliano
+- **🚀 Programu ya Gumzo ya Chainlit** (`app.py`): Programu ya gumzo iliyo tayari kwa matumizi ya uzalishaji yenye utiririshaji
+- **🌐 Onyesho la WebGPU** (`webgpu-demo/`): Utekelezaji wa AI kwenye kivinjari unaotumia uharakishaji wa maunzi
+- **🎨 Uunganishaji wa Open WebUI** (`open-webui-guide.md`): Kiolesura cha kitaalamu kinachofanana na ChatGPT
+- **📚 Daftari la Kujifunzia** (`chainlit_app.ipynb`): Nyenzo shirikishi za kujifunzia
 
-## Kuanza Haraka
+## Anza Haraka
 
 ### 1. Programu ya Gumzo ya Chainlit
 
@@ -18,15 +18,15 @@ Mfano wa kina unaoonyesha mbinu mbalimbali za kujenga programu za gumzo zinazofa
 cd Module08
 
 # Start your model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Run Chainlit app (using port 8080 to avoid conflicts)
 chainlit run samples\04\app.py -w --port 8080
 ```
 
-Fungua kwenye: `http://localhost:8080`
+Hufunguka kwenye: `http://localhost:8080`
 
-### 2. Demo ya WebGPU kwenye Kivinjari
+### 2. Onyesho la WebGPU kwenye Kivinjari
 
 ```cmd
 # Navigate to WebGPU demo
@@ -36,50 +36,51 @@ cd Module08\samples\04\webgpu-demo
 python -m http.server 5173
 ```
 
-Fungua kwenye: `http://localhost:5173`
+Hufunguka kwenye: `http://localhost:5173`
 
 ### 3. Usanidi wa Open WebUI
 
 ```cmd
 # Run Open WebUI with Docker
 docker run -d --name open-webui -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
-Fungua kwenye: `http://localhost:3000`
+Hufunguka kwenye: `http://localhost:3000`
 
-## Mifumo ya Usanifu
+## Miundo ya Usanifu
 
-### Matirisho ya Uamuzi wa Kawaida ya Kifaa cha Ndani vs Wingu
+### Jedwali la Uamuzi kati ya Ndani na Wingu
 
 | Hali | Pendekezo | Sababu |
-|------|-----------|--------|
-| **Takwimu Nyeti za Faragha** | 🏠 Ndani (Foundry) | Takwimu hazitoki kwenye kifaa |
-| **Uchambuzi wa Kina** | ☁️ Wingu (Azure OpenAI) | Ufikiaji wa mifano mikubwa |
-| **Gumzo la Wakati Halisi** | 🏠 Ndani (Foundry) | Ucheleweshaji mdogo, majibu ya haraka |
-| **Uchambuzi wa Nyaraka** | 🔄 Mseto | Ndani kwa uchimbaji, wingu kwa uchambuzi |
-| **Uzalishaji wa Nambari** | 🏠 Ndani (Foundry) | Faragha + mifano maalum |
-| **Kazi za Utafiti** | ☁️ Wingu (Azure OpenAI) | Hifadhidata pana ya maarifa inahitajika |
+|----------|----------------|--------|
+| **Data Nyeti kwa Faragha** | 🏠 Ndani (Foundry) | Data haiondoki kamwe kwenye kifaa |
+| **Hoja Changamani** | ☁️ Wingu (Azure OpenAI) | Ufikiaji wa miundo mikubwa zaidi |
+| **Gumzo la Wakati Halisi** | 🏠 Ndani (Foundry) | Kuchelewa kidogo, majibu ya haraka zaidi |
+| **Uchambuzi wa Hati** | 🔄 Mseto | Ya ndani kwa uchimbaji, wingu kwa uchambuzi |
+| **Uzalishaji wa Msimbo** | 🏠 Ndani (Foundry) | Faragha + miundo maalum |
+| **Kazi za Utafiti** | ☁️ Wingu (Azure OpenAI) | Inahitaji msingi mpana wa maarifa |
 
 ### Ulinganisho wa Teknolojia
 
 | Teknolojia | Matumizi | Faida | Hasara |
-|------------|----------|-------|-------|
-| **Chainlit** | Watengenezaji wa Python, prototyping ya haraka | Usanidi rahisi, msaada wa mtiririko | Python pekee |
-| **WebGPU** | Faragha ya juu, hali za nje ya mtandao | Asili ya kivinjari, hakuna seva inayohitajika | Ukubwa mdogo wa mfano |
-| **Open WebUI** | Utekelezaji wa uzalishaji, timu | UI ya kitaalamu, usimamizi wa watumiaji | Inahitaji Docker |
+|------------|----------|------|------|
+| **Chainlit** | Wasanidi wa Python, uundaji wa mifano kwa haraka | Usanidi rahisi, usaidizi wa utiririshaji | Python pekee |
+| **WebGPU** | Faragha ya juu zaidi, matumizi bila mtandao | Hufanya kazi moja kwa moja kwenye kivinjari, hakuna seva inayohitajika | Ukubwa wa modeli ni mdogo |
+| **Open WebUI** | Usambazaji wa uzalishaji, timu | Kiolesura cha kitaalamu, usimamizi wa watumiaji | Inahitaji Docker |
 
 ## Mahitaji ya Awali
 
-- **Foundry Local**: Imewekwa na inafanya kazi ([Pakua](https://aka.ms/foundry-local-installer))
-- **Python**: 3.10+ na mazingira ya kawaida
-- **Mfano**: Angalau mmoja umepakiwa (`foundry model run phi-4-mini`)
-- **Kivinjari**: Chrome/Edge na msaada wa WebGPU kwa maonyesho
-- **Docker**: Kwa Open WebUI (hiari)
+- **Foundry Local**: Imesakinishwa na inaendeshwa ([Pakua](https://aka.ms/foundry-local-installer))
+- **Python**: 3.11 hadi 3.13 yenye mazingira pepe
+- **Chainlit**: 2.12.0, imesakinishwa kutoka `Module08/requirements.txt`
+- **Modeli**: Modeli ya ndani inayooana, kama vile `qwen3-0.6b`
+- **Kivinjari**: Chrome/Edge yenye usaidizi wa WebGPU kwa maonyesho
+- **Docker**: Kwa Open WebUI (si lazima)
 
-## Usanidi na Kuweka
+## Usakinishaji na Usanidi
 
 ### 1. Usanidi wa Mazingira ya Python
 
@@ -102,13 +103,13 @@ pip install -r requirements.txt
 foundry --version
 
 # Start the service
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Verify model is running
-foundry service ps
+foundry status
 ```
 
 ## Programu za Mfano
@@ -116,13 +117,13 @@ foundry service ps
 ### Programu ya Gumzo ya Chainlit
 
 **Vipengele:**
-- 🚀 **Mtiririko wa Wakati Halisi**: Tokeni zinaonekana zinapozalishwa
-- 🛡️ **Ushughulikiaji wa Makosa Imara**: Kushuka kwa neema na urejeshaji
-- 🎨 **UI ya Kisasa**: Muonekano wa kitaalamu wa gumzo moja kwa moja
-- 🔧 **Usanidi Rahisi**: Vigezo vya mazingira na utambuzi wa moja kwa moja
-- 📱 **Muundo wa Kujibika**: Inafanya kazi kwenye kompyuta na vifaa vya mkononi
+- 🚀 **Utiririshaji wa Wakati Halisi**: Tokeni huonekana zinapozalishwa
+- 🛡️ **Udhibiti Imara wa Makosa**: Kushughulikia hitilafu na kurejesha utendaji kwa utulivu
+- 🎨 **Kiolesura cha Kisasa**: Kiolesura cha kitaalamu cha gumzo kinachopatikana tayari
+- 🔧 **Usanidi Unaonyumbulika**: Vigezo vya mazingira na utambuzi wa kiotomatiki
+- 📱 **Muundo Unaobadilika**: Hufanya kazi kwenye vifaa vya mezani na vya mkononi
 
-**Kuanza Haraka:**
+**Anza Haraka:**
 ```cmd
 # Run with default settings (recommended)
 chainlit run samples\04\app.py -w --port 8080
@@ -132,40 +133,40 @@ set MODEL=qwen2.5-7b
 chainlit run samples\04\app.py -w --port 8080
 
 # Manual endpoint configuration
-set BASE_URL=http://localhost:51211
+set BASE_URL=http://localhost:<port>
 set API_KEY=your-api-key
 chainlit run samples\04\app.py -w --port 8080
 ```
 
-### Demo ya WebGPU kwenye Kivinjari
+### Onyesho la WebGPU kwenye Kivinjari
 
 **Vipengele:**
-- 🌐 **AI Asilia ya Kivinjari**: Hakuna seva inayohitajika, inafanya kazi kabisa kwenye kivinjari
-- ⚡ **Uharakishaji wa WebGPU**: Kasi ya vifaa inapopatikana
-- 🔒 **Faragha ya Juu**: Hakuna data inayotoka kwenye kifaa chako
-- 🎯 **Hakuna Usakinishaji**: Inafanya kazi kwenye kivinjari chochote kinachofaa
-- 🔄 **Urejeshaji wa Neema**: Inarudi kwa CPU ikiwa WebGPU haipatikani
+- 🌐 **AI inayofanya kazi moja kwa moja kwenye kivinjari**: Haihitaji seva, hufanya kazi kikamilifu ndani ya kivinjari
+- ⚡ **Uharakishaji wa WebGPU**: Uharakishaji wa maunzi unapopatikana
+- 🔒 **Faragha ya Juu Zaidi**: Data haiondoki kamwe kwenye kifaa chako
+- 🎯 **Hakuna Usakinishaji**: Hufanya kazi kwenye kivinjari chochote kinachooana
+- 🔄 **Kibadala Laini**: Hutumia CPU kama WebGPU haipatikani
 
-**Kuendesha:**
+**Inaendeshwa:**
 ```cmd
 cd samples\04\webgpu-demo
 python -m http.server 5173
 # Open http://localhost:5173
 ```
 
-### Ujumuishaji wa Open WebUI
+### Uunganishaji wa Open WebUI
 
 **Vipengele:**
-- 🎨 **Muonekano Kama ChatGPT**: UI ya kitaalamu, inayofahamika
-- 👥 **Msaada wa Watumiaji Wengi**: Akaunti za watumiaji na historia ya mazungumzo
-- 📁 **Usindikaji wa Faili**: Pakia na uchambue nyaraka
-- 🔄 **Kubadilisha Mfano**: Kubadilisha kwa urahisi kati ya mifano tofauti
-- 🐳 **Utekelezaji wa Docker**: Usanidi wa kontena unaofaa kwa uzalishaji
+- 🎨 **Kiolesura kinachofanana na ChatGPT**: Kiolesura cha kitaalamu na kinachofahamika
+- 👥 **Usaidizi wa Watumiaji Wengi**: Akaunti za watumiaji na historia ya mazungumzo
+- 📁 **Uchakataji wa Faili**: Pakia na uchanganue hati
+- 🔄 **Kubadilisha Modeli**: Kubadilisha modeli tofauti kwa urahisi
+- 🐳 **Usambazaji wa Docker**: Usanidi wa kontena ulio tayari kwa matumizi ya uzalishaji
 
-**Usanidi Haraka:**
+**Usanidi wa Haraka:**
 ```cmd
 docker run -d --name open-webui -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
@@ -174,29 +175,29 @@ docker run -d --name open-webui -p 3000:8080 \
 
 ### Vigezo vya Mazingira
 
-| Kigezo | Maelezo | Chaguo-msingi | Mfano |
-|--------|---------|--------------|-------|
-| `MODEL` | Jina la mfano wa kutumia | `phi-4-mini` | `qwen2.5-7b` |
-| `BASE_URL` | Endpoint ya Foundry Local | Inatambuliwa moja kwa moja | `http://localhost:51211` |
-| `API_KEY` | API key (hiari kwa ndani) | `""` | `your-api-key` |
+| Kigezo | Maelezo | Chaguomsingi | Mfano |
+|----------|-------------|---------|----------|
+| `MODEL` | Jina mbadala la modeli litakalotumika | `phi-4-mini` | `qwen2.5-7b` |
+| `BASE_URL` | Mwisho wa Foundry Local | Imetambuliwa kiotomatiki | `http://localhost:<port>` |
+| `API_KEY` | Ufunguo wa API (si lazima kwa matumizi ya ndani) | `""` | `your-api-key` |
 
 ## Utatuzi wa Matatizo
 
-### Masuala ya Kawaida
+### Matatizo ya Kawaida
 
 **Programu ya Chainlit:**
 
 1. **Huduma haipatikani:**
    ```cmd
    # Check Foundry Local status
-   foundry service status
-   foundry service ps
+   foundry server status
+   foundry status
    
-   # Validate API endpoint (note: port 51211)
-   curl http://localhost:51211/v1/models
+   # Validate API endpoint; replace <port> with the value from `foundry server status`.
+   curl http://localhost:<port>/v1/models
    ```
 
-2. **Migongano ya Bandari:**
+2. **Migongano ya bandari:**
    ```cmd
    # Check what's using port 8080
    netstat -ano | findstr :8080
@@ -205,7 +206,7 @@ docker run -d --name open-webui -p 3000:8080 \
    chainlit run samples\04\app.py -w --port 3000
    ```
 
-3. **Masuala ya Mazingira ya Python:**
+3. **Matatizo ya mazingira ya Python:**
    ```cmd
    # Verify correct interpreter in VS Code
    # Ctrl+Shift+P → Python: Select Interpreter
@@ -215,18 +216,18 @@ docker run -d --name open-webui -p 3000:8080 \
    pip install -r requirements.txt
    ```
 
-**Demo ya WebGPU:**
+**Onyesho la WebGPU:**
 
-1. **WebGPU haijaungwa mkono:**
+1. **WebGPU haitumiki:**
    - Sasisha hadi Chrome/Edge 113+
    - Washa WebGPU: `chrome://flags/#enable-unsafe-webgpu`
    - Angalia hali ya GPU: `chrome://gpu`
-   - Demo itarudi kwa CPU moja kwa moja
+   - Onyesho litabadilika na kutumia CPU kiotomatiki
 
-2. **Makosa ya kupakia mfano:**
-   - Hakikisha muunganisho wa intaneti kwa upakuaji wa mfano
-   - Angalia console ya kivinjari kwa makosa ya CORS
-   - Hakikisha unatumia kupitia HTTP (sio file://)
+2. **Hitilafu za kupakia modeli:**
+   - Hakikisha kuwa kuna muunganisho wa intaneti ili kupakua modeli
+   - Angalia hitilafu za CORS kwenye dashibodi ya kivinjari
+   - Hakikisha unaihudumia kupitia HTTP (si file://)
 
 **Open WebUI:**
 
@@ -242,23 +243,23 @@ docker run -d --name open-webui -p 3000:8080 \
    docker logs open-webui
    ```
 
-2. **Mifano haionekani:**
+2. **Modeli hazionekani:**
    ```cmd
    # Verify Foundry Local endpoint
-   curl http://localhost:51211/v1/models
+   curl http://localhost:<port>/v1/models
    
    # Restart Open WebUI
    docker restart open-webui
    ```
 
-### Orodha ya Uhakiki
+### Orodha Hakiki ya Uthibitishaji
 
 ```cmd
 # ✅ 1. Foundry Local Setup
 foundry --version                    # Should show version
-foundry service status               # Should show "running"
+foundry server status               # Should show "running"
 foundry model list                   # Should show loaded models
-curl http://localhost:51211/v1/models  # Should return JSON
+curl http://localhost:<port>/v1/models  # Should return JSON
 
 # ✅ 2. Python Environment  
 python --version                     # Should be 3.10+
@@ -271,29 +272,29 @@ chainlit run samples\04\app.py -w --port 8080  # Should open browser
 # Test Open WebUI at localhost:3000
 ```
 
-## Matumizi ya Juu
+## Matumizi ya Kina
 
 ### Uboreshaji wa Utendaji
 
 **Chainlit:**
-- Tumia mtiririko kwa utendaji bora unaoonekana
-- Tekeleza pooling ya muunganisho kwa ushirikiano wa juu
-- Hifadhi majibu ya mfano kwa maswali yanayojirudia
-- Fuata matumizi ya kumbukumbu na historia kubwa ya mazungumzo
+- Tumia utiririshaji ili utendaji uonekane bora zaidi
+- Tekeleza mkusanyiko wa miunganisho ili kusaidia matumizi mengi kwa wakati mmoja
+- Hifadhi majibu ya modeli kwenye akiba kwa hoja zinazojirudia
+- Fuatilia matumizi ya kumbukumbu kwa historia ndefu za mazungumzo
 
 **WebGPU:**
-- Tumia WebGPU kwa faragha ya juu na kasi
-- Tekeleza quantization ya mfano kwa mifano midogo
-- Tumia Web Workers kwa usindikaji wa nyuma
-- Hifadhi mifano iliyosanikwa kwenye hifadhi ya kivinjari
+- Tumia WebGPU kwa faragha na kasi ya juu zaidi
+- Tekeleza upunguzaji wa ukubwa wa modeli kwa modeli ndogo zaidi
+- Tumia Web Workers kwa uchakataji wa chinichini
+- Hifadhi modeli zilizokusanywa kwenye hifadhi ya kivinjari
 
 **Open WebUI:**
-- Tumia volumes za kudumu kwa historia ya mazungumzo
-- Sanidi mipaka ya rasilimali kwa kontena la Docker
-- Tekeleza mikakati ya kuhifadhi nakala kwa data ya watumiaji
-- Sanidi proxy ya nyuma kwa kumaliza SSL
+- Tumia hifadhi endelevu kwa historia ya mazungumzo
+- Sanidi vikomo vya rasilimali kwa kontena la Docker
+- Tekeleza mikakati ya kuhifadhi nakala za data za watumiaji
+- Sanidi proksi ya nyuma ili kukamilisha SSL
 
-### Mifumo ya Ujumuishaji
+### Miundo ya Uunganishaji
 
 **Mseto wa Ndani/Wingu:**
 ```python
@@ -307,7 +308,7 @@ async def intelligent_routing(prompt: str, metadata: dict):
         return await foundry_local_completion(prompt)  # Default local
 ```
 
-**Njia ya Multi-Modal:**
+**Mtiririko wa Kazi wa Miundo Nyingi:**
 ```python
 # Combine different AI capabilities
 async def analyze_document(file_path: str):
@@ -324,42 +325,44 @@ async def analyze_document(file_path: str):
     return summary
 ```
 
-## Utekelezaji wa Uzalishaji
+## Usambazaji wa Uzalishaji
 
-### Masuala ya Usalama
+### Mazingatio ya Usalama
 
-- **API Keys**: Tumia vigezo vya mazingira, usiwahi kuweka moja kwa moja
-- **Mtandao**: Tumia HTTPS katika uzalishaji, fikiria VPN kwa ufikiaji wa timu
+- **Vifunguo vya API**: Tumia vigezo vya mazingira; usiviweke moja kwa moja kwenye msimbo kamwe
+- **Mtandao**: Tumia HTTPS katika mazingira ya uzalishaji; zingatia VPN kwa ufikiaji wa timu
 - **Udhibiti wa Ufikiaji**: Tekeleza uthibitishaji kwa Open WebUI
-- **Faragha ya Data**: Kagua ni data gani inabaki ndani vs. inayoenda kwenye wingu
-- **Sasisho**: Weka Foundry Local na kontena zikiwa zimesasishwa
+- **Faragha ya Data**: Kagua ni data gani inabaki ndani na ipi huenda kwenye wingu
+- **Masasisho**: Sasisha Foundry Local na kontena
 
 ### Ufuatiliaji na Matengenezo
 
-- **Ukaguzi wa Afya**: Tekeleza ufuatiliaji wa endpoint
-- **Kumbukumbu**: Kumbukumbu za kati kutoka kwa vipengele vyote
-- **Metriki**: Fuata nyakati za majibu, viwango vya makosa, matumizi ya rasilimali
-- **Hifadhi Nakala**: Hifadhi nakala mara kwa mara ya data ya mazungumzo na usanidi
+- **Ukaguzi wa Hali**: Tekeleza ufuatiliaji wa miisho
+- **Uwekaji wa Kumbukumbu**: Kusanya kumbukumbu kutoka kwa vipengele vyote sehemu moja
+- **Vipimo**: Fuatilia muda wa majibu, viwango vya hitilafu na matumizi ya rasilimali
+- **Hifadhi Nakala**: Hifadhi nakala za mara kwa mara za data za mazungumzo na usanidi
 
 ## Marejeleo na Rasilimali
 
 ### Nyaraka
 - [Nyaraka za Chainlit](https://docs.chainlit.io/) - Mwongozo kamili wa mfumo
 - [Nyaraka za Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) - Nyaraka rasmi za Microsoft
-- [ONNX Runtime Web](https://onnxruntime.ai/docs/get-started/with-javascript/web.html) - Ujumuishaji wa WebGPU
-- [Nyaraka za Open WebUI](https://docs.openwebui.com/) - Usanidi wa hali ya juu
+- [ONNX Runtime Web](https://onnxruntime.ai/docs/get-started/with-javascript/web.html) - Uunganishaji wa WebGPU
+- [Nyaraka za Open WebUI](https://docs.openwebui.com/) - Usanidi wa kina
 
 ### Faili za Mfano
 - [`app.py`](../../../../../Module08/samples/04/app.py) - Programu ya Chainlit ya uzalishaji
-- [`chainlit_app.ipynb`](./chainlit_app.ipynb) - Daftari la elimu
-- [`webgpu-demo/`](../../../../../Module08/samples/04/webgpu-demo) - Utoaji wa AI kwenye kivinjari
+- [`chainlit_app.ipynb`](./chainlit_app.ipynb) - Daftari la kujifunzia
+- [`webgpu-demo/`](../../../../../Module08/samples/04/webgpu-demo) - Utekelezaji wa AI kwenye kivinjari
 - [`open-webui-guide.md`](./open-webui-guide.md) - Usanidi kamili wa Open WebUI
 
-### Sampuli Zinazohusiana
-- [Nyaraka za Kikao cha 4](../../04.CuttingEdgeModels.md) - Mwongozo kamili wa kikao
-- [Sampuli za Foundry Local](https://github.com/microsoft/foundry-local/tree/main/samples) - Sampuli rasmi
+### Mifano Husika
+- [Nyaraka za Kipindi cha 4](../../04.CuttingEdgeModels.md) - Mwongozo kamili wa kipindi
+- [Mifano ya Foundry Local](https://github.com/microsoft/foundry-local/tree/main/samples) - Mifano rasmi
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

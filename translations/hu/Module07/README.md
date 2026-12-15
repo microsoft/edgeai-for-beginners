@@ -1,98 +1,98 @@
-# 7. fejezet: EdgeAI minták
+# 07. fejezet: EdgeAI-minták
 
-Az Edge AI az intelligens feldolgozás lehetőségét hozza el közvetlenül az eszközökre, a felhőkapcsolattól függetlenül, az edge computing és a mesterséges intelligencia konvergenciáját képviselve. Ez a fejezet öt különböző EdgeAI megvalósítást mutat be különböző platformokon és keretrendszereken, bemutatva az AI modellek edge környezetben történő futtatásának sokoldalúságát és erejét.
+Az Edge AI a mesterséges intelligencia és az edge computing találkozása: lehetővé teszi az intelligens feldolgozást közvetlenül az eszközökön, felhőkapcsolat nélkül. Ez a fejezet öt különböző, eltérő platformokon és keretrendszerekkel megvalósított EdgeAI-megoldást mutat be, szemléltetve az AI peremhálózaton történő futtatásának sokoldalúságát és erejét.
 
-## 1. EdgeAI az NVIDIA Jetson Orin Nano platformon
+## 1. EdgeAI az NVIDIA Jetson Orin Nano eszközön
 
-Az NVIDIA Jetson Orin Nano áttörést jelent az elérhető edge AI számítástechnikában, akár 67 TOPS AI teljesítményt nyújtva egy kompakt, hitelkártya méretű eszközben. Ez az erőteljes edge AI platform demokratizálja a generatív AI fejlesztést hobbisták, diákok és profi fejlesztők számára.
+Az NVIDIA Jetson Orin Nano áttörést jelent a hozzáférhető edge AI-számítástechnikában: akár 67 TOPS AI-teljesítményt nyújt kompakt, hitelkártya-méretű kivitelben. Ez a nagy teljesítményű edge AI-platform széles körben elérhetővé teszi a generatív AI-fejlesztést a hobbisták, diákok és professzionális fejlesztők számára egyaránt.
 
 ### Főbb jellemzők
-- Akár 67 TOPS AI teljesítmény – 1,7-szeres javulás az elődjéhez képest
-- 1024 CUDA mag és akár 32 Tensor Core az AI feldolgozáshoz
-- 6-magos Arm Cortex-A78AE v8.2 64 bites CPU, maximum 1,5 GHz frekvenciával
-- Mindössze 249 dolláros áron, a legmegfizethetőbb és legelérhetőbb platformot kínálva fejlesztőknek, diákoknak és alkotóknak
+- Akár 67 TOPS AI-teljesítmény – 1,7-szerese az elődjéének
+- 1024 CUDA-mag és akár 32 Tensor Core az AI-feldolgozáshoz
+- 6 magos, 64 bites Arm Cortex-A78AE v8.2 CPU, legfeljebb 1,5 GHz-es frekvenciával
+- Mindössze $249, így a fejlesztők, diákok és alkotók számára elérhető legolcsóbb és legkönnyebben hozzáférhető platformot kínálja
 
 ### Alkalmazások
-A Jetson Orin Nano kiválóan futtatja a modern generatív AI modelleket, például a látás transzformátorokat, nagy nyelvi modelleket és látás-nyelv modelleket. Kifejezetten GenAI felhasználási esetekre tervezték, és most már több LLM-et is futtathat egy tenyérnyi eszközön. Népszerű felhasználási területek: AI-alapú robotika, okos drónok, intelligens kamerák és autonóm edge eszközök.
+A Jetson Orin Nano kiválóan alkalmas modern generatív AI-modellek, többek között vision transformer modellek, nagy nyelvi modellek és látás-nyelvi modellek futtatására. Kifejezetten GenAI-használati esetekre tervezték, és most már több LLM is futtatható egy tenyérnyi eszközön. Népszerű felhasználási területei közé tartoznak az AI-alapú robotok, az intelligens drónok és kamerák, valamint az autonóm edge-eszközök.
 
-**További információ**: [NVIDIA Jetson Orin Nano szuperkomputer: Az EdgeAI következő nagy dobása](https://medium.com/data-science-in-your-pocket/nvidias-jetson-orin-nano-supercomputer-the-next-big-thing-in-edgeai-e9eff687ae62)
+**További információ**: [Az NVIDIA Jetson Orin Nano SuperComputer eszköze: az EdgeAI következő nagy dobása](https://medium.com/data-science-in-your-pocket/nvidias-jetson-orin-nano-supercomputer-the-next-big-thing-in-edgeai-e9eff687ae62)
 
-## 2. EdgeAI mobilalkalmazásokban .NET MAUI és ONNX Runtime GenAI segítségével
+## 2. EdgeAI mobilalkalmazásokban .NET MAUI és ONNX Runtime GenAI használatával
 
-Ez a megoldás bemutatja, hogyan integrálható a Generatív AI és a Nagy Nyelvi Modellek (LLM-ek) keresztplatformos mobilalkalmazásokba a .NET MAUI (Multi-platform App UI) és az ONNX Runtime GenAI segítségével. Ez a megközelítés lehetővé teszi a .NET fejlesztők számára, hogy kifinomult AI-alapú mobilalkalmazásokat építsenek, amelyek natívan futnak Android és iOS eszközökön.
+Ez a megoldás bemutatja, hogyan integrálható a generatív AI és a nagy nyelvi modellek (LLM-ek) platformfüggetlen mobilalkalmazásokba a .NET MAUI segítségével (többplatformos alkalmazásfelület) és az ONNX Runtime GenAI használatával. Ezzel a megközelítéssel a .NET-fejlesztők kifinomult, AI-alapú mobilalkalmazásokat készíthetnek, amelyek natívan futnak Android- és iOS-eszközökön.
 
 ### Főbb jellemzők
-- A .NET MAUI keretrendszerre épül, amely egyetlen kódbázist biztosít Android és iOS alkalmazásokhoz
-- Az ONNX Runtime GenAI integráció lehetővé teszi generatív AI modellek futtatását közvetlenül mobil eszközökön
-- Támogatja a mobil eszközökre szabott különféle hardvergyorsítókat, beleértve a CPU-t, GPU-t és speciális mobil AI processzorokat
-- Platformspecifikus optimalizációk, mint például CoreML iOS-hez és NNAPI Androidhoz az ONNX Runtime segítségével
-- Megvalósítja a teljes generatív AI folyamatot, beleértve az elő- és utófeldolgozást, az inferenciát, a logitok feldolgozását, a keresést és mintavételezést, valamint a KV cache kezelését
+- A .NET MAUI keretrendszerre épül, így egyetlen kódbázissal készíthetők Android- és iOS-alkalmazások
+- Az ONNX Runtime GenAI-integráció lehetővé teszi a generatív AI-modellek közvetlen futtatását mobileszközökön
+- Támogatja a mobileszközökhöz igazított hardveres gyorsítók, köztük a CPU, a GPU és a speciális mobil AI-processzorok használatát
+- Az ONNX Runtime-on keresztül platformspecifikus optimalizációkat is kínál, például CoreML-t iOS-hez és NNAPI-t Androidhoz
+- Megvalósítja a teljes generatív AI-folyamatot, beleértve az elő- és utófeldolgozást, a következtetést, a logits feldolgozását, a keresést és mintavételezést, valamint a KV-gyorsítótár kezelését
 
 ### Fejlesztési előnyök
-A .NET MAUI megközelítés lehetővé teszi a fejlesztők számára, hogy meglévő C# és .NET készségeiket kihasználva építsenek keresztplatformos AI alkalmazásokat. Az ONNX Runtime GenAI keretrendszer több modellarchitektúrát támogat, például Llama, Mistral, Phi, Gemma és sok más. Az optimalizált ARM64 kernel gyorsítja az INT4 kvantált mátrixszorzást, biztosítva a hatékony teljesítményt mobil hardveren, miközben megőrzi a megszokott .NET fejlesztési élményt.
+A .NET MAUI megközelítés lehetővé teszi, hogy a fejlesztők a már meglévő C# és .NET-ismereteiket használják fel platformfüggetlen AI-alkalmazások fejlesztésekor. Az ONNX Runtime GenAI keretrendszer számos modellarchitektúrát támogat, többek között a Llama, a Mistral, a Phi és a Gemma modelleket. Az optimalizált ARM64-kernelek felgyorsítják az INT4-kvantált mátrixszorzást, így hatékony teljesítményt biztosítanak a mobilhardvereken, miközben megmarad a megszokott .NET-fejlesztési élmény.
 
 ### Felhasználási területek
-Ez a megoldás ideális azoknak a fejlesztőknek, akik .NET technológiák segítségével szeretnének AI-alapú mobilalkalmazásokat építeni, például intelligens chatbotokat, képfelismerő alkalmazásokat, nyelvfordító eszközöket és személyre szabott ajánlórendszereket, amelyek teljesen eszközön futnak a fokozott adatvédelem és offline képességek érdekében.
+Ez a megoldás ideális azoknak a fejlesztőknek, akik .NET-technológiákkal szeretnének AI-alapú mobilalkalmazásokat készíteni, például intelligens csevegőrobotokat, képfelismerő alkalmazásokat, nyelvfordító eszközöket és személyre szabott ajánlórendszereket, amelyek fokozott adatvédelem és offline működés érdekében teljes egészében az eszközön futnak.
 
-**További információ**: [.NET MAUI ONNX Runtime GenAI példa](https://github.com/microsoft/onnxruntime-genai/tree/jialli/genny-maui/examples/csharp/GennyMaui)
+**További információ**: [.NET MAUI ONNX Runtime GenAI-példa](https://github.com/microsoft/onnxruntime-genai/tree/jialli/genny-maui/examples/csharp/GennyMaui)
 
-## 3. EdgeAI az Azure-ban Kis Nyelvi Modellek Motorjával
+## 3. EdgeAI az Azure-ban, Small Language Models Engine használatával
 
-A Microsoft Azure-alapú EdgeAI megoldása a Kis Nyelvi Modellek (SLM-ek) hatékony telepítésére összpontosít felhő-edge hibrid környezetekben. Ez a megközelítés áthidalja a felhőméretű AI szolgáltatások és az edge telepítési követelmények közötti szakadékot.
+A Microsoft Azure-alapú EdgeAI-megoldása a kis nyelvi modellek (SLM-ek) hatékony telepítésére összpontosít hibrid felhő-edge környezetekben. Ez a megközelítés áthidalja a felhőszintű AI-szolgáltatások és az edge-eszközökön történő telepítés követelményei közötti szakadékot.
 
-### Architektúra előnyei
-- Zökkenőmentes integráció az Azure AI szolgáltatásokkal
-- SLM-ek/LLM-ek és multimodális modellek futtatása eszközön és felhőben az ONNX Runtime segítségével
-- Optimalizált vállalati méretű telepítéshez
-- Támogatja a folyamatos modellfrissítéseket és kezelést
+### Az architektúra előnyei
+- Zökkenőmentes integráció az Azure AI-szolgáltatásokkal
+- Futtassa az SLM-eket/LLM-eket és multimodális modelleket az eszközön és a felhőben, az ONNX Runtime használatával
+- Nagyvállalati méretű telepítésre optimalizálva
+- A modellek folyamatos frissítésének és kezelésének támogatása
 
 ### Felhasználási területek
-Az Azure EdgeAI megvalósítás kiválóan alkalmas olyan helyzetekben, amelyek vállalati szintű AI telepítést igényelnek felhőkezelési képességekkel. Ide tartozik az intelligens dokumentumfeldolgozás, valós idejű elemzés és hibrid AI munkafolyamatok, amelyek kihasználják a felhő és az edge számítástechnikai erőforrásokat.
+Az Azure EdgeAI-megvalósítás kiválóan alkalmas olyan helyzetekre, amelyek vállalati szintű AI-telepítést igényelnek felhőalapú felügyeleti lehetőségekkel. Ilyen például az intelligens dokumentumfeldolgozás, a valós idejű elemzés, valamint a felhő és az edge számítási erőforrásait egyaránt kihasználó hibrid AI-munkafolyamatok.
 
-**További információ**: [Azure EdgeAI SLM Motor](https://github.com/microsoft/onnxruntime-genai/tree/main/examples/slm_engine)
+**További információ**: [Azure EdgeAI SLM Engine](https://github.com/microsoft/onnxruntime-genai/tree/main/examples/slm_engine)
 
-## [4. EdgeAI a Windows ML segítségével](./windowdeveloper.md)
+## [4. EdgeAI Windows ML használatával](./windowdeveloper.md)
 
-A Windows ML a Microsoft legmodernebb futtatókörnyezete, amely optimalizált eszközön történő modellinferenciát és egyszerűsített telepítést kínál, a Windows AI Foundry alapjaként szolgálva. Ez a platform lehetővé teszi a fejlesztők számára, hogy AI-alapú Windows alkalmazásokat hozzanak létre, amelyek kihasználják a PC hardver teljes spektrumát.
+A Windows ML a Microsoft legmodernebb, nagy teljesítményű eszközön futó modellkövetkeztetésre és egyszerűsített telepítésre optimalizált futtatókörnyezete, amely a Windows AI Foundry alapjául szolgál. A platform lehetővé teszi, hogy a fejlesztők a számítógépek hardverének teljes képességkészletét kihasználó, AI-alapú Windows-alkalmazásokat készítsenek.
 
-### Platform képességek
-- Minden Windows 11 PC-n működik, amely a 24H2 (26100-as build) vagy újabb verziót futtatja
-- Minden x64 és ARM64 PC hardveren működik, még olyan PC-ken is, amelyek nem rendelkeznek NPU-val vagy GPU-val
-- Lehetővé teszi a fejlesztők számára, hogy saját modelleiket hozzák és hatékonyan telepítsék az AMD, Intel, NVIDIA és Qualcomm szilícium partnerökoszisztémájában, amely CPU-t, GPU-t és NPU-t foglal magában
-- Az infrastruktúra API-k kihasználásával a fejlesztőknek már nem kell több buildet készíteniük alkalmazásukból különböző szilícium célpontokhoz
+### Platformképességek
+- Minden, 24H2-es vagy újabb verziót futtató Windows 11-es PC-n működik (26100-es buildtől) vagy újabb verziótól
+- Minden x64 és ARM64 architektúrájú PC-hardveren működik, még az NPU-val vagy GPU-val nem rendelkező számítógépeken is
+- Lehetővé teszi a fejlesztők számára, hogy saját modelleket használjanak, és hatékonyan telepítsék azokat a szilíciumipari partnerek – köztük az AMD, az Intel, az NVIDIA és a Qualcomm – CPU-, GPU- és NPU-hardvereire
+- Az infrastruktúra-API-k használatával a fejlesztőknek többé nem kell külön alkalmazásverziókat készíteniük a különböző hardverek támogatásához
 
 ### Fejlesztői előnyök
-A Windows ML absztrahálja a hardvert és a végrehajtási szolgáltatókat, így Ön a kódírásra koncentrálhat. Ráadásul a Windows ML automatikusan frissül, hogy támogassa a legújabb NPU-kat, GPU-kat és CPU-kat, amint azok megjelennek. A platform egységes keretrendszert biztosít az AI fejlesztéshez a Windows hardverökoszisztéma sokszínűségén belül.
+A Windows ML elrejti a hardver és a végrehajtási szolgáltatók részleteit, így Ön a kódírásra összpontosíthat. Ráadásul a Windows ML automatikusan frissül, és támogatja a legújabb NPU-kat, GPU-kat és CPU-kat, amint azok megjelennek. A platform egységes keretrendszert kínál az AI-fejlesztéshez a sokféle Windows-hardverkörnyezetben.
 
 **További információ**: 
-- [Windows ML áttekintés](https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview)
-- [Windows EdgeAI fejlesztési útmutató](./windowdeveloper.md) - Átfogó útmutató a Windows Edge AI fejlesztéséhez
+- [A Windows ML áttekintése](https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview)
+- [Windows EdgeAI-fejlesztési útmutató](./windowdeveloper.md) – Átfogó útmutató a Windows Edge AI fejlesztéséhez
 
-## [5. EdgeAI Foundry Local alkalmazásokkal](./foundrylocal.md)
+## [5. EdgeAI Foundry Local-alkalmazásokkal](./foundrylocal.md)
 
-A Foundry Local lehetővé teszi a Windows és Mac fejlesztők számára, hogy Retrieval Augmented Generation (RAG) alkalmazásokat építsenek helyi erőforrások felhasználásával .NET-ben, kombinálva a helyi nyelvi modelleket szemantikus keresési képességekkel. Ez a megközelítés adatvédelmi szempontból fókuszált AI megoldásokat kínál, amelyek teljes mértékben helyi infrastruktúrán működnek.
+A Foundry Local lehetővé teszi a Windows- és Mac-fejlesztők számára, hogy lokális erőforrásokkal Retrieval Augmented Generation (RAG) alkalmazásokat készítsenek .NET-ben, a helyi nyelvi modelleket szemantikus keresési képességekkel ötvözve. Ez a megközelítés az adatvédelemre összpontosító AI-megoldásokat kínál, amelyek teljes egészében helyi infrastruktúrán működnek.
 
-### Technikai architektúra
-- Kombinálja a Phi nyelvi modellt, helyi beágyazásokat és a Szemantikus Kernel-t egy RAG forgatókönyv létrehozásához
-- A beágyazásokat vektorokként (lebegőpontos értékek tömbjeiként) használja, amelyek tartalmat és annak szemantikai jelentését képviselik
-- A Szemantikus Kernel fő integrátorként működik, összekapcsolva a Phi-t és az intelligens komponenseket egy zökkenőmentes RAG csővezeték létrehozásához
-- Támogatja a helyi vektoradatbázisokat, például SQLite és Qdrant
+### Műszaki architektúra
+- A Phi nyelvi modellt, a helyi beágyazásokat és a Semantic Kernelt ötvözi egy RAG-forgatókönyv létrehozásához
+- A beágyazásokat vektorként használja (tömböket) – lebegőpontos értékekből álló tömböket, amelyek a tartalmat és annak szemantikai jelentését képviselik
+- A Semantic Kernel a fő vezérlőként működik, integrálja a Phi-t és a Smart Components összetevőket egy zökkenőmentes RAG-folyamat létrehozásához
+- Támogatja a helyi vektoradatbázisokat, köztük az SQLite-ot és a Qdrantot
 
-### Megvalósítási előnyök
-A RAG, vagy Retrieval Augmented Generation, egyszerűen azt jelenti, hogy "keressünk meg néhány dolgot, és tegyük bele a promptba". Ez a helyi megvalósítás biztosítja az adatvédelmet, miközben intelligens válaszokat nyújt, amelyek egyedi tudásbázisokon alapulnak. Ez a megközelítés különösen értékes vállalati forgatókönyvekben, amelyek adatfüggetlenséget és offline működési képességeket igényelnek.
+### A megvalósítás előnyei
+A RAG, vagyis a Retrieval Augmented Generation egyszerűen fogalmazva annyit tesz: „keress meg valamit, és tedd bele az utasításba”. Ez a helyi megvalósítás biztosítja az adatok védelmét, miközben egyéni tudásbázisokra támaszkodó, intelligens válaszokat ad. Különösen hasznos olyan nagyvállalati helyzetekben, ahol fontos az adatok feletti rendelkezés és az offline működés.
 
 **További információ**: 
 - [Foundry Local](./foundrylocal.md)
-- [Foundry Local RAG minták](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag)
+- [Foundry Local RAG-minták](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag)
 
 ### Windows Foundry Local
 
-A Microsoft Foundry Local egy OpenAI-kompatibilis REST szervert biztosít, amelyet az ONNX Runtime hajt, és amely lehetővé teszi modellek helyi futtatását Windows rendszeren. Az alábbiakban egy gyors, validált összefoglaló található; a teljes részletekért lásd a hivatalos dokumentációt.
+A Microsoft Foundry Local ONNX Runtime-alapú, OpenAI-kompatibilis REST-kiszolgálót biztosít a modellek helyi, Windows rendszeren történő futtatásához. Az alábbiakban egy rövid, ellenőrzött összefoglaló olvasható; a teljes részletekért tekintse meg a hivatalos dokumentációt.
 
 - Első lépések: https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started
 - Architektúra: https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture
-- CLI referencia: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
-- Teljes Windows útmutató ebben a repóban: [foundrylocal.md](./foundrylocal.md)
+- CLI-referencia: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
+- A teljes Windows-útmutató ebben a repóban: [foundrylocal.md](./foundrylocal.md)
 
 Telepítés vagy frissítés Windows rendszeren (cmd.exe):
 ```cmd
@@ -101,71 +101,75 @@ winget upgrade --id Microsoft.FoundryLocal
 foundry --version
 ```
 
-CLI kategóriák felfedezése:
+A CLI-kategóriák áttekintése:
 ```cmd
 foundry model --help
-foundry service --help
+foundry server --help
 foundry cache --help
 ```
 
-Modell futtatása és dinamikus végpont felfedezése:
+Modell futtatása és a dinamikus végpont megkeresése:
 ```cmd
-foundry model run gpt-oss-20b
-foundry service status
+foundry run qwen3-0.6b
+foundry server status
 ```
 
-Gyors REST ellenőrzés a modellek listázásához (cserélje ki a PORT-ot az állapotból):
+A Windows Foundry Local v2.5.0 példájában a `qwen3-0.6b` a CLI-aliasként szolgál. A modellek és változatok elérhetősége a céleszköztől függhet; a katalógus részleteiért tekintse meg a [Foundry Local útmutatót](./foundrylocal.md) .
+
+Gyors REST-ellenőrzés a modellek listázásához (a PORT helyére írja be az állapotból kapott értéket):
 ```cmd
 curl -s http://localhost:PORT/v1/models
 ```
 
 Tippek:
-- SDK integráció: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
-- Saját modell hozatala (fordítás): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
+- SDK-integráció: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
+- Saját modell használata (fordítás): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
 
-## Windows EdgeAI fejlesztési források
+## Windows EdgeAI-fejlesztési források
 
-A kifejezetten Windows platformot célzó fejlesztők számára átfogó útmutatót készítettünk, amely a teljes Windows EdgeAI ökoszisztémát lefedi. Ez az erőforrás részletes információkat nyújt a Windows AI Foundry-ról, beleértve az API-kat, eszközöket és legjobb gyakorlatokat a Windows EdgeAI fejlesztéséhez.
+A kifejezetten Windows-platformra fejlesztők számára átfogó útmutatót készítettünk, amely a teljes Windows EdgeAI-ökoszisztémát bemutatja. Ez az anyag részletes információkat nyújt a Windows AI Foundryról, többek között az API-król, az eszközökről és a Windows-alapú EdgeAI-fejlesztés bevált módszereiről.
 
 ### Windows AI Foundry platform
-A Windows AI Foundry platform átfogó eszköz- és API-készletet kínál, amelyet kifejezetten Edge AI fejlesztésre terveztek Windows eszközökön. Ide tartozik a NPU-gyorsított hardverek speciális támogatása, a Windows ML integráció és a platformspecifikus optimalizációs technikák.
+A Windows AI Foundry platform átfogó eszköz- és API-készletet kínál, amelyet kifejezetten Windows-eszközökön történő Edge AI-fejlesztésre terveztek. Ide tartozik az NPU-gyorsítású hardverek speciális támogatása, a Windows ML-integráció és a platformspecifikus optimalizálási technikák.
 
-**Átfogó útmutató**: [Windows EdgeAI fejlesztési útmutató](../windowdeveloper.md)
+**Átfogó útmutató**: [Windows EdgeAI-fejlesztési útmutató](./windowdeveloper.md)
 
-Ez az útmutató lefedi:
-- A Windows AI Foundry platform áttekintése és komponensei
-- Phi Silica API hatékony inferenciához NPU hardveren
-- Számítógépes látás API-k képfeldolgozáshoz és OCR-hez
-- Windows ML futtatókörnyezet integrációja és optimalizációja
-- Foundry Local CLI helyi fejlesztéshez és teszteléshez
-- Hardveroptimalizációs stratégiák Windows eszközökhöz
-- Gyakorlati megvalósítási példák és legjobb gyakorlatok
+Az útmutató a következőket tartalmazza:
+- A Windows AI Foundry platform és összetevőinek áttekintése
+- Phi Silica API a hatékony NPU-hardveres következtetéshez
+- Számítógépes látási API-k képfeldolgozáshoz és OCR-hez
+- A Windows ML futtatókörnyezet integrálása és optimalizálása
+- Foundry Local CLI a helyi fejlesztéshez és teszteléshez
+- Hardveroptimalizálási stratégiák Windows-eszközökhöz
+- Gyakorlati megvalósítási példák és bevált módszerek
 
-### [AI Toolkit Edge AI fejlesztéshez](./aitoolkit.md)
-A Visual Studio Code-ot használó fejlesztők számára az AI Toolkit kiterjesztés átfogó fejlesztési környezetet biztosít, amelyet kifejezetten Edge AI alkalmazások építésére, tesztelésére és telepítésére terveztek. Ez az eszközkészlet leegyszerűsíti az Edge AI fejlesztési munkafolyamatot a VS Code-on belül.
+### [AI Toolkit az Edge AI fejlesztéséhez](./aitoolkit.md)
+A Visual Studio Code-ot használó fejlesztők számára az AI Toolkit bővítmény átfogó fejlesztőkörnyezetet biztosít Edge AI-alkalmazások készítéséhez, teszteléséhez és telepítéséhez. Ez az eszközkészlet egyszerűsíti az Edge AI-fejlesztés teljes munkafolyamatát a VS Code-on belül.
 
-**Fejlesztési útmutató**: [AI Toolkit Edge AI fejlesztéshez](./aitoolkit.md)
+**Fejlesztési útmutató**: [AI Toolkit az Edge AI fejlesztéséhez](./aitoolkit.md)
 
-Az AI Toolkit útmutató lefedi:
-- Modell felfedezése és kiválasztása edge telepítéshez
-- Helyi tesztelési és optimalizációs munkafolyamatok
-- ONNX és Ollama integráció edge modellekhez
-- Modellkonverzió és kvantálási technikák
-- Ügynökfejlesztés edge forgatókönyvekhez
-- Teljesítményértékelés és monitorozás
-- Telepítési előkészületek és legjobb gyakorlatok
+Az AI Toolkit útmutatója a következőket ismerteti:
+- Modellek felkutatása és kiválasztása edge-eszközön történő telepítéshez
+- Helyi tesztelési és optimalizálási munkafolyamatok
+- ONNX- és Ollama-integráció edge-modellekhez
+- Modellkonverziós és kvantálási technikák
+- Ügynökök fejlesztése edge-esetekhez
+- Teljesítményértékelés és -felügyelet
+- Felkészülés a telepítésre és bevált módszerek
 
 ## Összegzés
 
-Ez az öt EdgeAI megvalósítás bemutatja az edge AI megoldások érettségét és sokszínűségét, amelyek ma elérhetők. A Jetson Orin Nano hardvergyorsított edge eszközeitől kezdve az ONNX Runtime GenAI keresztplatformos mobilfejlesztési keretrendszerén és a Windows ML Windows-natív alkalmazásain át egészen a Foundry Local adatvédelmi szempontból fókuszált RAG megvalósításáig, a fejlesztőknek példátlan lehetőségeik vannak intelligens alkalmazások telepítésére az edge környezetben.
+Ez az öt EdgeAI-megvalósítás jól szemlélteti a ma elérhető edge AI-megoldások érettségét és sokféleségét. A Jetson Orin Nano hardveres gyorsítású edge-eszközeitől az olyan szoftveres keretrendszerekig, mint az ONNX Runtime GenAI és a Windows ML, a fejlesztők eddig soha nem látott választékból választhatnak az intelligens alkalmazások peremhálózaton való telepítéséhez. 
 
-A közös szál ezekben a platformokban az AI képességek demokratizálása, amely lehetővé teszi a fejlett gépi tanulás elérését különböző szintű készségekkel és felhasználási esetekkel rendelkező fejlesztők számára. Legyen szó mobilalkalmazások, asztali szoftverek vagy beágyazott rendszerek építéséről, ezek az EdgeAI megoldások alapot nyújtanak a következő generációs intelligens alkalmazásokhoz, amelyek hatékonyan és privát módon működnek az edge környezetben.
+E platformok közös jellemzője az AI-képességek széles körű hozzáférhetővé tétele: a kifinomult gépi tanulás így különböző tudásszintű fejlesztők és felhasználási esetek számára is elérhetővé válik. Akár mobilalkalmazásokat, asztali szoftvereket vagy beágyazott rendszereket fejleszt, ezek az EdgeAI-megoldások biztos alapot nyújtanak az intelligens alkalmazások következő generációjához, amelyek hatékonyan és biztonságosan működnek a peremhálózaton.
 
-Minden platform egyedi előnyöket kínál: Jetson Orin Nano a hardvergyorsított edge számítástechnikához, ONNX Runtime GenAI a keresztplatformos mobilfejlesztéshez, Azure EdgeAI a vállalati felhő-edge integrációhoz, Windows ML a Windows-natív alkalmazásokhoz, és Foundry Local az adatvédelmi szempontból fókuszált RAG megvalósításokhoz. Együtt átfogó ökoszisztémát képviselnek az EdgeAI fejlesztéshez.
+Mindegyik platform egyedi előnyöket kínál: a Jetson Orin Nano hardveres gyorsítású edge-számítástechnikához, az ONNX Runtime GenAI platformfüggetlen mobilfejlesztéshez, az Azure EdgeAI nagyvállalati felhő-edge integrációhoz, a Windows ML natív Windows-alkalmazásokhoz, a Foundry Local pedig adatvédelem-központú RAG-megvalósításokhoz ideális. Együtt átfogó ökoszisztémát biztosítanak az EdgeAI-fejlesztéshez.
 
-[Következő AI Toolkit](aitoolkit.md)
+[Következő: AI Toolkit](aitoolkit.md)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

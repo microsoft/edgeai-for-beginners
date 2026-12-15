@@ -10,7 +10,7 @@ Ez az útmutató végigvezeti Önt az AI Eszközkészlet Edge AI projektjeiben v
 
 ## Áttekintés
 
-Az AI Eszközkészlet a Visual Studio Code-hoz egy erőteljes bővítmény, amely egyszerűsíti az ügynökfejlesztést és az AI alkalmazások létrehozását. Az eszközkészlet átfogó képességeket nyújt AI modellek feltérképezésére, értékelésére és üzembe helyezésére számos szolgáltatótól – beleértve az Anthropict, OpenAI-t, GitHub-ot, Google-t –, miközben támogatja a helyi modell futtatást ONNX és Ollama segítségével.
+Az AI Toolkit for Visual Studio Code egy hatékony bővítmény, amely egyszerűsíti az ügynökök fejlesztését és az AI-alkalmazások létrehozását. Az eszközkészlet átfogó lehetőségeket kínál a Microsoft Foundry Models, az Anthropic, az OpenAI és a Google által biztosított AI-modellek felfedezéséhez, kiértékeléséhez és üzembe helyezéséhez, emellett támogatja a modellek helyi futtatását az ONNX és az Ollama használatával.
 
 Ami megkülönbözteti az AI Eszközkészletet, az a teljes AI fejlesztési életciklusra kiterjedő átfogó megközelítés. A hagyományos AI fejlesztőeszközökkel ellentétben, amelyek egy-egy aspektusra összpontosítanak, az AI Eszközkészlet egy integrált környezetet biztosít, amely lefedi a modell felfedezését, kísérletezést, ügynökfejlesztést, értékelést és üzembe helyezést – mindezt a megszokott VS Code környezetben.
 
@@ -53,10 +53,10 @@ Az útmutató végére képes lesz:
 ## Főbb jellemzők az Edge AI Fejlesztéshez
 
 ### 1. Modell Katalógus és Felfedezés
-- **Többszolgáltatói támogatás**: Böngésszen és férjen hozzá AI modellekhez az Anthropic, OpenAI, GitHub, Google és más szolgáltatóktól
-- **Helyi modell integráció**: Egyszerűsített felfedezés ONNX és Ollama modellekhez edge telepítésre
-- **GitHub modellek**: Közvetlen integráció a GitHub modell-tárolókkal a zökkenőmentes hozzáférésért
-- **Model összehasonlítás**: Oldal-az-oldal melletti összehasonlítás, hogy megtalálja az optimális egyensúlyt az edge eszköz-korlátokhoz
+- **Több szolgáltató támogatása**: Böngésszen a Microsoft Foundry Models, az Anthropic, az OpenAI, a Google és más szolgáltatók AI-modelljei között, és férjen hozzájuk
+- **Helyi modellek integrációja**: Az ONNX- és Ollama-modellek egyszerűbb felderítése peremhálózati telepítéshez
+- **Microsoft Foundry Models**: Csatlakozzon telepített modellekhez egy Foundry-projekt végpontjával és API-kulcsával, vagy Microsoft Entra-hitelesítéssel
+- **Modellek összehasonlítása**: Hasonlítsa össze egymás mellett a modelleket, hogy megtalálja a peremeszközök korlátaihoz legmegfelelőbb egyensúlyt
 
 ### 2. Interaktív Játékterem
 - **Interaktív tesztelési környezet**: Gyors kísérletezés modell-képességekkel szabályozott környezetben
@@ -190,11 +190,11 @@ Telepítse az AI Eszközkészlet bővítményt közvetlenül a Visual Studio Cod
 - **Hardver gyorsító eszközök**: CUDA, OpenVINO vagy platform-specifikus gyorsítók
 
 ### Kezdeti konfiguráció
-1. **Bővítmény aktiválás**: Nyissa meg a VS Code-ot és ellenőrizze, hogy az AI Eszközkészlet megjelenik az aktivitás sávban
-2. **Modell szolgáltató beállítása**: Konfigurálja a hozzáférést GitHub-hoz, OpenAI-hoz, Anthropic-hoz vagy más modell szolgáltatókhoz
-3. **Helyi környezet**: Állítsa be a Python környezetet és telepítse a szükséges csomagokat
-4. **Hardver gyorsítás**: Konfigurálja a GPU/NPU gyorsítást, ha elérhető
-5. **MCP integráció**: Állítsa be a Model Context Protocol szervereket, ha szükséges
+1. **Bővítmény aktiválása**: Nyissa meg a VS Code-ot, és ellenőrizze, hogy az AI Toolkit megjelenik-e a Tevékenységsávon
+2. **Modellszolgáltató beállítása**: Állítsa be a hozzáférést a Microsoft Foundry Modelshez, az OpenAI-hoz, az Anthropic-hoz vagy más modellszolgáltatókhoz
+3. **Helyi környezet**: Állítsa be a Python-környezetet, és telepítse a szükséges csomagokat
+4. **Hardveres gyorsítás**: GPU konfigurálása/NPU-gyorsítás, ha elérhető
+5. **MCP-integráció**: Szükség esetén állítsa be a Model Context Protocol-kiszolgálókat
 
 ### Első beállítás ellenőrző lista
 - [ ] AI Eszközkészlet bővítmény telepítve és aktiválva
@@ -208,27 +208,64 @@ Telepítse az AI Eszközkészlet bővítményt közvetlenül a Visual Studio Cod
 
 ### Gyors indítási útmutató
 
-Ajánljuk, hogy kezdje a GitHub által tárolt modellekkel a legzökkenőmentesebb élmény érdekében:
+A Microsoft Foundry Models az útmutatóban javasolt felhőalapú modellhasználati mód. A GitHub Models 2026. július 30-án megszűnt, ezért a játszótere, katalógusa és inferencia-API-ja már nem érhető el. Helyette használd a Foundry-projekt végpontját, és hitelesíts API-kulccsal vagy Microsoft Entra-hitelesítéssel.
 
-1. **Telepítés**: Kövesse a [telepítési útmutatót](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) az AI Eszközkészlet eszközére való beállításához
-2. **Modell felfedezés**: A bővítmény fa nézetében válassza a **CATALOG > Models** lehetőséget az elérhető modellek böngészéséhez
-3. **GitHub modellek**: Kezdje a GitHub által tárolt modellekkel az optimális integrációért
-4. **Játékterem tesztelés**: Bármely modell kártyáról válassza a **Try in Playground** lehetőséget, hogy elkezdje a modell képességek kipróbálását
+1. **Telepítés**: Kövesd a [telepítési útmutatót](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) az AI Toolkit eszközödön való beállításához
+2. **Modellek felfedezése**: A bővítmény fanézetében válaszd ki a **KATALÓGUS > Modellek** az elérhető modellek felfedezéséhez
+3. **Csatlakozás a Foundryhoz**: A Csevegés nézetben válaszd ki a **Nyelvi modellek kezelése**, , majd válaszd a **Modellek hozzáadása** > **Azure**, lehetőséget, és add meg a Foundry-projekt végpontját és API-kulcsát az áttelepítési útmutatóban leírtak szerint.
+4. **Tesztelés a Playgroundban**: Bármelyik modellkártyán válaszd a **Kipróbálás a Playgroundban** lehetőséget a modell képességeivel való kísérletezés megkezdéséhez
+
+A Foundry projektvégpontja és az OpenAI-kompatibilis erőforrás-végpont különböző URL-ek. A projektvégpont formátuma `https://<resource>.services.ai.azure.com/api/projects/<project>` és a Foundry projekt SDK-val használatos. Az OpenAI SDK ehelyett ehhez csatlakozik `https://<resource>.openai.azure.com/openai/v1/`.
+
+Például a Foundry projekt SDK használhatja a Microsoft Entra-hitelesítést:
+
+```python
+import os
+from azure.ai.projects import AIProjectClient
+from azure.identity import DefaultAzureCredential
+
+project = AIProjectClient(
+    endpoint=os.environ["PROJECT_ENDPOINT"],
+    credential=DefaultAzureCredential(),
+)
+openai = project.get_openai_client()
+```
+
+Az OpenAI SDK-t közvetlenül használó alkalmazások esetén állítsa be `model` értékét a telepítés nevére. Állítsa be `AZURE_INFERENCE_CREDENTIAL` értékét a Foundry API-kulcsra, vagy használjon helyette Microsoft Entra-token-szolgáltatót.
+
+**Telepítési felülvizsgálati szabályzat:** Ez a felülvizsgálat legalább nyolc hónapnyi időtartalékot követel meg 2026. december 12-től. Csak pontosan egyező GA Microsoft Foundry-modellt/verziót/ajánlatot/régiót telepítsen, ha a hivatalos életciklusra vonatkozó bizonyítékok szerint azt 2027. augusztus 12. előtt nem nyilvánítják elavulttá. Ellenőrizze az aktuális [Microsoft Foundry-modellek kivezetési ütemtervét](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) és a [régiók elérhetőségét](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability). A határidő utáni kivezetési dátum nem bizonyítja, hogy az elavulttá nyilvánítás dátuma későbbi. Ha a források nem igazolják az előírt időtartalékot, hagyja a telepítést helyőrzőként, és ne állítsa, hogy megfelel a követelményeknek.
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://<resource>.openai.azure.com/openai/v1/",
+    api_key=os.environ["AZURE_INFERENCE_CREDENTIAL"],
+)
+
+response = client.chat.completions.create(
+    model="<deployment-name>",
+    messages=[{"role": "user", "content": "Hello!"}],
+)
+print(response.choices[0].message.content)
+```
+
+Ez megőrzi az OpenAI SDK megszokott munkafolyamatát: az erőforrás-végpont azonosítja a Foundry-erőforrást, a környezeti változó biztosítja a kulcsot, és `model` nevezi meg a telepítést. Az áttelepítés részleteiért lásd [Áttelepítés a GitHub Modelsről a Microsoft Foundry Modelsre](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models), [Első lépések a Microsoft Foundry SDK-val](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code), valamint [Áttelepítés az OpenAI SDK-ra](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration).
 
 ### Lépésről lépésre Edge AI fejlesztés
 
 #### 1. lépés: Modell felfedezés és kiválasztás
-1. Nyissa meg az AI Eszközkészlet nézetet a VS Code aktivitás sávjában
-2. Böngésszen a Modell Katalógusban edge telepítésre alkalmas modellek után
-3. Szűrje szolgáltatók szerint (GitHub, ONNX, Ollama) az edge követelményeinek megfelelően
-4. Használja a **Try in Playground** funkciót a modell képességek azonnali teszteléséhez
+1. Nyissa meg az AI Toolkit nézetet a VS Code Tevékenységsávjában
+2. Böngéssze át a Model Catalogot a peremhálózati telepítésre alkalmas modellekért
+3. Szűrjön szolgáltató szerint (Microsoft Foundry Models, ONNX, Ollama) a peremhálózati követelmények alapján
+4. Használja a **Playgroundban való kipróbálást** a modell képességeinek azonnali teszteléséhez
 
 #### 2. lépés: Ügynök fejlesztés
 1. Használja a **Prompt (Agent) Builder**-t edge-optimalizált AI ügynökök létrehozásához
 2. Generáljon indító promptokat természetes nyelvű leírások alapján
 3. Ismételje és finomítsa a promptokat a modell válaszai alapján
 4. Integrálja az MCP eszközöket a továbbfejlesztett ügynöki képességekhez
-
 
 #### 3. lépés: Tesztelés és értékelés
 1. Használja a **Bulk Run** funkciót több prompt tesztelésére a kiválasztott modellek között
@@ -261,7 +298,8 @@ Előfeltételek
 
 - Visual Studio Code
 - AI Toolkit for Visual Studio Code
-- GitHub finomhangolt személyes hozzáférési token (PAT)
+- Microsoft Foundry-projektvégpont
+- Foundry API-kulcs vagy Microsoft Entra-hitelesítés
 - Foundry Local
 
 ## Legjobb gyakorlatok az Edge AI fejlesztéshez
@@ -361,7 +399,12 @@ Előfeltételek
 ### Hivatalos dokumentáció
 - [AI Toolkit fejlesztői dokumentáció](https://aka.ms/AIToolkit/doc)
 - [Telepítési és beállítási útmutató](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)
-- [VS Code Intelligent Apps dokumentáció](https://code.visualstudio.com/docs/intelligentapps)
+- [VS Code intelligens alkalmazások dokumentációja](https://code.visualstudio.com/docs/intelligentapps)
+- [Migrálás a GitHub Modelsről a Microsoft Foundry Modelsre](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models)
+- [Microsoft Foundry Models-végpontok](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/endpoints)
+- [A Microsoft Foundry-modellek kivezetési ütemterve](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule)
+- [Migrálás az Azure AI Inference SDK-ról az OpenAI SDK-ra](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration)
+- [Kezdő lépések a Microsoft Foundry SDK-val](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code)
 - [Model Context Protocol (MCP) dokumentáció](https://modelcontextprotocol.io/)
 
 ### Közösség és támogatás
@@ -390,7 +433,7 @@ Előfeltételek
 
 ## Összefoglalás
 
-Az AI Toolkit a Visual Studio Code-hoz egy átfogó platformot képvisel a modern AI fejlesztéshez, egyszerűsített ügynökfejlesztési képességekkel, amelyek különösen értékesek az Edge AI alkalmazások számára. Széles modellkatalógusával, amely támogatja az olyan szolgáltatókat, mint az Anthropic, OpenAI, GitHub és Google, valamint helyi végrehajtással ONNX és Ollama segítségével, a toolkit rugalmasságot kínál a változatos él telepítési forgatókönyvekhez.
+Az AI Toolkit for Visual Studio Code átfogó platformot kínál a modern AI-fejlesztéshez, és egyszerűsített ügynökfejlesztési lehetőségeket biztosít, amelyek különösen értékesek az Edge AI-alkalmazások esetében. A Microsoft Foundry Modelshez, az Anthropicshoz, az OpenAI-hoz és a Google-höz hasonló szolgáltatók modellkatalógusával, valamint az ONNX és az Ollama használatával történő helyi futtatással az eszközkészlet biztosítja a különféle peremhálózati üzembe helyezési forgatókönyvekhez szükséges rugalmasságot.
 
 A toolkit ereje az integrált megközelítésben rejlik – a modell felfedezéstől és kísérletezéstől a Playground-ban a kifinomult ügynökfejlesztésig a Prompt Builder-rel, átfogó értékelési képességeken át az akadálytalan MCP eszköz integrációig. Az Edge AI fejlesztők számára ez gyors prototipizálást és tesztelést jelent az élre történő telepítés előtt, a gyors iteráció és optimalizálás lehetőségével az erőforrás-korlátozott környezetekben.
 

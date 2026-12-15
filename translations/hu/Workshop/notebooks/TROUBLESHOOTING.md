@@ -1,140 +1,140 @@
-# Workshop Jegyzetek - Hibaelhárítási Útmutató
+# Műhelyjegyzetfüzetek – Hibaelhárítási útmutató
 
 ## Tartalomjegyzék
 
-- [Gyakori problémák és megoldások](../../../../Workshop/notebooks)
-- [04. szekció specifikus problémák](../../../../Workshop/notebooks)
-- [05. szekció specifikus problémák](../../../../Workshop/notebooks)
-- [06. szekció specifikus problémák](../../../../Workshop/notebooks)
-- [Hardver-specifikus problémák](../../../../Workshop/notebooks)
-- [Diagnosztikai parancsok](../../../../Workshop/notebooks)
-- [Segítség kérése](../../../../Workshop/notebooks)
+- [Gyakori problémák és megoldásaik](#common-issues-and-solutions)
+- [A 04. munkamenet konkrét problémái](#session-04-specific-issues)
+- [Az 05. munkamenet konkrét problémái](#session-05-specific-issues)
+- [Az 06. munkamenet konkrét problémái](#session-06-specific-issues)
+- [Hardverspecifikus problémák](#hardware-specific-issues)
+- [Diagnosztikai parancsok](#diagnostic-commands)
+- [Segítség kérése](#getting-help)
 
 ---
 
-## Gyakori problémák és megoldások
+## Gyakori problémák és megoldásaik
 
-### 🔴 CUDA Out of Memory
+### 🔴 CUDA: elfogyott a memória
 
 **Hibaüzenet:**
 ```
 CUDA failure 2: out of memory
 ```
-  
-**Ok:** A GPU nem rendelkezik elegendő VRAM-mal a modell betöltéséhez.
+
+**Kiváltó ok:** A GPU-n nincs elég VRAM a modell betöltéséhez.
 
 **Megoldások:**
 
-#### Opció 1: Használj CPU változatokat (Ajánlott)
+#### 1. lehetőség: CPU-változatok használata (Ajánlott)
 ```python
 # In your notebook, update the CATALOG to use CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
-  
-#### Opció 2: Használj kisebb modelleket GPU-n
+
+#### 2. lehetőség: kisebb modellek használata GPU-n
 ```python
 # Use only the smallest model
 CATALOG = {
     'qwen2.5-0.5b': {'capabilities':['general','code','summarize','classification'],'priority':1},
 }
 ```
-  
-#### Opció 3: Tisztítsd meg a GPU memóriát
+
+#### 3. lehetőség: GPU-memória felszabadítása
 ```bash
 # Close other GPU-intensive applications
 # Check GPU memory usage
 nvidia-smi
 
 # Restart Foundry Local service
-foundry service stop
-foundry service start
+foundry server stop
+foundry server start
 ```
-  
-#### Opció 4: Növeld a GPU memóriát (ha lehetséges)
-- Zárd be a böngészőlapokat, videószerkesztőket vagy más GPU-t használó alkalmazásokat
-- Csökkentsd a Windows vizuális effektusait
-- Használj dedikált GPU-t, ha van integrált + dedikált GPU-d
+
+#### 4. lehetőség: GPU-memória növelése (ha lehetséges)
+- Zárja be a böngészőlapokat, a videoszerkesztőket és más GPU-t használó alkalmazásokat
+- Csökkentse a Windows vizuális effektusait
+- Használja a dedikált GPU-t, ha integrált és dedikált GPU-val is rendelkezik
 
 ---
 
-### 🔴 APIConnectionError: Kapcsolódási hiba
+### 🔴 APIConnectionError: kapcsolódási hiba
 
 **Hibaüzenet:**
 ```
 APIConnectionError: Connection error
 [Retry 1/2] Setup failed for 'phi-4-mini': APIConnectionError: Connection error.
 ```
-  
-**Ok:** A Foundry Local szolgáltatás nem fut vagy nem elérhető.
+
+**Kiváltó ok:** A Foundry Local szolgáltatás nem fut, vagy nem érhető el.
 
 **Megoldások:**
 
-#### 1. lépés: Ellenőrizd a szolgáltatás állapotát
+#### 1. lépés: A szolgáltatás állapotának ellenőrzése
 ```bash
-foundry service status
+foundry server status
 ```
-  
-#### 2. lépés: Indítsd el a szolgáltatást, ha leállt
+
+#### 2. lépés: Leállt szolgáltatás indítása
 ```bash
-foundry service start
+foundry server start
 ```
-  
-#### 3. lépés: Ellenőrizd az endpointot
+
+#### 3. lépés: A végpont ellenőrzése
 ```bash
 # Check what port the service is using
-foundry service status
+foundry server status
 
 # Test with curl (adjust port if different)
-curl http://localhost:59959/health
-curl http://localhost:55769/health
+curl http://localhost:<port>/health
+curl http://localhost:<port>/health
 ```
-  
-#### 4. lépés: Töltsd be a szükséges modelleket
+
+#### 4. lépés: A szükséges modellek betöltése
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
-  
-#### 5. lépés: Indítsd újra a notebook kernelét  
-A szolgáltatás elindítása és a modellek betöltése után indítsd újra a notebook kernelét, és futtasd újra az összes cellát.
+
+#### 5. lépés: A jegyzetfüzet kerneljének újraindítása
+A szolgáltatás elindítása és a modellek betöltése után indítsa újra a jegyzetfüzet kerneljét, majd futtassa újra az összes cellát.
 
 ---
 
-### 🔴 Modell nem található a katalógusban
+### 🔴 A modell nem található a katalógusban
 
 **Hibaüzenet:**
 ```
-ValueError: Model phi-3.5-mini-cpu not found in the catalog.
+ValueError: Model phi-3.5-mini not found in the catalog.
 [ERROR] Model 'phi-4-mini' not found in the catalog
 ```
-  
-**Ok:** A modell nincs letöltve vagy betöltve a Foundry Local-ba.
+
+**Kiváltó ok:** A modell nincs letöltve vagy betöltve a Foundry Localban.
 
 **Megoldások:**
 
-#### Opció 1: Töltsd le és töltsd be a modelleket
+#### 1. lehetőség: Modellek letöltése és betöltése
 ```bash
 # List available models
-foundry model ls
+foundry model list
 
 # Download the model if not present
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
 # Load the model into memory
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
-  
-#### Opció 2: Használj automatikus kiválasztási módot  
-Frissítsd a CATALOG-ot, hogy az alapmodell neveket használja (a `-cpu` utótag nélkül):
+
+#### 2. lehetőség: Automatikus kiválasztási mód használata
+Frissítse a CATALOG értékét úgy, hogy alapmodell-neveket használjon (a `-cpu` nélkül):
 
 ```python
 CATALOG = {
@@ -143,304 +143,305 @@ CATALOG = {
     'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
-  
-A Foundry Local SDK automatikusan kiválasztja a legjobb változatot (CPU, GPU vagy NPU) a hardveredhez.
+
+A Foundry Local SDK automatikusan kiválasztja a legmegfelelőbb változatot (CPU-, GPU- vagy NPU-változatot) a hardveréhez.
 
 ---
 
-### 🔴 HttpResponseError: 500 - Modell betöltése sikertelen
+### 🔴 HttpResponseError: 500 – Nem sikerült betölteni a modellt
 
 **Hibaüzenet:**
 ```
 HttpResponseError: 500 - Failed loading model
 ```
-  
-**Ok:** A modell fájl sérült vagy nem kompatibilis a hardverrel.
+
+**Kiváltó ok:** A modellfájl sérült, vagy nem kompatibilis a hardverrel.
 
 **Megoldások:**
 
-#### Töltsd le újra a modellt
+#### Töltse le újra a modellt
 ```bash
 # Remove corrupted model
-foundry model remove phi-3.5-mini
+foundry cache remove phi-3.5-mini
 
 # Download fresh copy
 foundry model download phi-3.5-mini
 ```
-  
-#### Használj másik változatot
+
+#### Használjon másik változatot
 ```bash
 # Try CPU variant instead
-foundry model download phi-3.5-mini-cpu
+foundry run phi-3.5-mini
 ```
-  
+
 ---
 
-### 🔴 ImportError: Modul nem található
+### 🔴 ImportError: nem található modul
 
 **Hibaüzenet:**
 ```
-ModuleNotFoundError: No module named 'foundry_local'
+ModuleNotFoundError: No module named 'foundry_local_sdk'
 ```
-  
-**Ok:** A foundry-local-sdk csomag nincs telepítve.
+
+**Kiváltó ok:** A foundry-local-sdk csomag nincs telepítve.
 
 **Megoldások:**
 
 ```bash
 # Install SDK
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 
 # Verify installation
 pip show foundry-local-sdk
-python -c "from foundry_local import FoundryLocalManager; print('SDK OK')"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; print('SDK OK')"
 ```
-  
+
 ---
 
-### � Lassú első kérés
+### � Lassú az első kérés
 
-**Tünet:** Az első válasz több mint 30 másodpercet vesz igénybe, a következő kérések gyorsak.
+**Tünet:** Az első generálás több mint 30 másodpercig tart, a későbbiek gyorsak.
 
-**Ok:** Ez normális viselkedés - a szolgáltatás az első kéréskor tölti be a modellt a memóriába.
+**Kiváltó ok:** Ez normális: az első kéréskor a szolgáltatás betölti a modellt a memóriába.
 
 **Megoldások:**
 
-#### Töltsd be előre a modelleket
+#### Modellek előzetes betöltése
 ```bash
-# Download and load all models you'll use before running notebooks
+# Download models you'll use before running notebooks
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+# Load the models you need
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
-  
-#### Hagyd futni a szolgáltatást
+
+#### A szolgáltatás folyamatos futtatása
 ```bash
 # Start service manually and leave it running
-foundry service start
+foundry server start
 ```
-  
+
 ---
 
-## 04. szekció specifikus problémák
+## A 04. munkamenet konkrét problémái
 
-### Rossz port konfiguráció
+### Hibás portbeállítás
 
-**Probléma:** A notebook rossz porthoz csatlakozik (55769 vs 59959 vs 57127)
+**Probléma:** A jegyzetfüzet elavult vagy hibás végpontot használ.
 
 **Megoldás:**
 
-1. Ellenőrizd, hogy melyik portot használja a Foundry Local:
+1. Ellenőrizze, hogy a Foundry Local melyik végpontot használja:
 ```bash
-foundry service status
-# Note the port number displayed
+foundry server status
+# Use the URL shown in the status output.
 ```
-  
-2. Frissítsd a 10. cellát a notebookban:
+
+2. Frissítse a jegyzetfüzet 10. celláját:
 ```python
-ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:59959/v1')
-# Replace 59959 with your actual port
+ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:<port>/v1')
+# Replace <port> with your actual port
 ```
-  
-3. Indítsd újra a kernelt, és futtasd újra a 6., 8., 10., 12., 16., 20., 22. cellákat
+
+3. Indítsa újra a kernelt, majd futtassa újra a 6., 8., 10., 12., 16., 20. és 22. cellát
 
 ---
 
-### Rossz modell kiválasztás
+### Hibás modellválasztás
 
-**Probléma:** A notebook a gpt-oss-20b vagy qwen2.5-7b modellt mutatja a qwen2.5-3b helyett
+**Probléma:** A jegyzetfüzet a qwen2.5-1.5b helyett a gpt-oss-20b vagy a qwen2.5-7b modellt jeleníti meg
 
 **Megoldás:**
 
-1. Indítsd újra a notebook kernelét (törli a régi változó állapotot)
-2. Futtasd újra a 10. cellát (Állítsd be a modell aliasokat)
-3. Futtasd újra a 12. cellát (Konfiguráció megjelenítése)
-4. **Ellenőrizd:** A 12. cellának ezt kell mutatnia: `LLM Model: qwen2.5-3b`
+1. Indítsa újra a jegyzetfüzet kerneljét (ezzel törli a régi változóállapotot)
+2. Futtassa újra a 10. cellát (Állítsa be a modellaliasokat)
+3. Futtassa újra a 12. cellát (Konfiguráció megjelenítése)
+4. **Ellenőrzés:** A 12. cellának ezt kell megjelenítenie `LLM Model: qwen2.5-1.5b`
 
 ---
 
-### Diagnosztikai cella hibás
+### Nem fut le a diagnosztikai cella
 
-**Probléma:** A 16. cella "❌ Foundry Local service not found!" üzenetet mutat
+**Probléma:** A 16. cellában ez jelenik meg: „❌ A Foundry Local szolgáltatás nem található!"
 
 **Megoldás:**
 
-1. Ellenőrizd, hogy a szolgáltatás fut-e:
+1. Ellenőrizze, hogy fut-e a szolgáltatás:
 ```bash
-foundry service status
+foundry server status
 ```
-  
-2. Teszteld az endpointot manuálisan:
+
+2. Tesztelje manuálisan a végpontot:
 ```bash
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 ```
-  
-3. Ha a curl működik, de a notebook nem:
-   - Indítsd újra a notebook kernelét
-   - Futtasd újra a cellákat sorrendben: 6, 8, 10, 12, 14, 16
+
+3. Ha a curl működik, de a jegyzetfüzet nem:
+   - Indítsa újra a jegyzetfüzet kerneljét
+   - Futtassa újra a cellákat sorrendben: 6, 8, 10, 12, 14, 16
 
 4. Ha a curl nem működik:
-   - Indítsd el a szolgáltatást: `foundry service start`
-   - Töltsd be a modelleket: `foundry model run phi-4-mini` és `foundry model run qwen2.5-3b`
+   - Indítsa el a szolgáltatást: `foundry server start`
+   - Töltse be a modelleket: `foundry run phi-4-mini` és `foundry run qwen2.5-1.5b`
 
 ---
 
-### Előzetes ellenőrzés sikertelen
+### Sikertelen az előzetes ellenőrzés
 
-**Probléma:** A 20. cella kapcsolódási hibákat mutat, annak ellenére, hogy a diagnosztika sikeres volt
+**Probléma:** A 20. cella kapcsolódási hibákat jelez, noha a diagnosztika sikeres volt
 
 **Megoldás:**
 
-1. Ellenőrizd, hogy a modellek betöltve vannak-e:
+1. Ellenőrizze, hogy a modellek be vannak-e töltve:
 ```bash
-foundry model ls
-# Should show phi-4-mini and qwen2.5-3b
+foundry model list
+# Should show phi-4-mini and qwen2.5-1.5b
 ```
-  
+
 2. Ha hiányoznak a modellek:
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
-  
-3. Futtasd újra a 20. cellát, miután a modellek betöltve vannak
+
+3. A modellek betöltése után futtassa újra a 20. cellát
 
 ---
 
-### Összehasonlítás sikertelen None értékekkel
+### Az összehasonlítás None értékekkel hiúsul meg
 
-**Probléma:** A 22. cella lefut, de a késleltetést None értékként mutatja
+**Probléma:** A 22. cella lefut, de a késleltetés értékeként None jelenik meg
 
 **Megoldás:**
 
-1. Ellenőrizd, hogy az előzetes ellenőrzés sikeres volt-e (20. cella)
-2. Futtasd újra a 22. cellát - a modelleknek fel kell melegedniük az első kérésnél
-3. Ellenőrizd, hogy mindkét modell betöltve van-e: `foundry model ls`
+1. Ellenőrizze, hogy először sikeres volt-e az előzetes ellenőrzés (20. cella)
+2. Futtassa újra a 22. cellát – az első kérésnél szükség lehet a modellek bemelegítésére
+3. Ellenőrizze, hogy mindkét modell be van-e töltve: `foundry model list`
 
 ---
 
-## 05. szekció specifikus problémák
+## Az 05. munkamenet konkrét problémái
 
-### Ügynök rossz modellt használ
+### Az ügynök nem a megfelelő modellt használja
 
-**Probléma:** Az ügynök nem a várt modellt használja
+**Probléma:** Az ügynök nem az elvárt modellt használja
 
 **Megoldás:**
 
-Ellenőrizd a konfigurációt:
+Ellenőrizze a konfigurációt:
 ```python
 # Check which models are assigned
 print(f"Researcher: {researcher.model_id}")
 print(f"Editor: {editor.model_id}")
 ```
-  
-Indítsd újra a kernelt, ha a modellek helytelenek.
+
+Ha a modellek nem megfelelőek, indítsa újra a kernelt.
 
 ---
 
-### Memória kontextus túlcsordulás
+### Túlcsordul a memóriában tárolt kontextus
 
-**Probléma:** Az ügynök válaszai idővel romlanak
+**Probléma:** Az ügynök válaszainak minősége idővel romlik
 
-**Megoldás:** Már automatikusan kezelve - az ügynökök csak az utolsó 6 üzenetet tartják meg a memóriában.
+**Megoldás:** Ez már automatikusan kezelve van: az ügynökök csak az utolsó 6 üzenetet tartják a memóriában.
 
 ---
 
-## 06. szekció specifikus problémák
+## Az 06. munkamenet konkrét problémái
 
-### CPU vs GPU modell zavar
+### CPU- és GPU-modellek összekeverése
 
-**Probléma:** CUDA hibák a default konfiguráció használatakor
+**Probléma:** CUDA-hibák jelentkeznek az alapértelmezett konfiguráció használatakor
 
-**Megoldás:** Az alapértelmezett konfiguráció most CPU modelleket használ. Ha CUDA hibákat látsz:
+**Megoldás:** Az alapértelmezett konfiguráció most CPU-modelleket használ. Ha CUDA-hibát tapasztal:
 
-1. Ellenőrizd, hogy az alapértelmezett CPU katalógust használod-e:
+1. Ellenőrizze, hogy az alapértelmezett CPU-katalógust használja-e:
 ```python
 # Cell should show CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
-  
-2. Indítsd újra a kernelt, és futtasd újra az összes cellát
+
+2. Indítsa újra a kernelt, majd futtassa újra az összes cellát
 
 ---
 
-### Szándékfelismerés nem működik
+### Nem működik a szándékfelismerés
 
-**Probléma:** A promptok rossz modellekhez kerülnek
+**Probléma:** A promptok rossz modellekhez vannak irányítva
 
 **Megoldás:**
 
-Teszteld a szándékfelismerést:
+Tesztelje a szándékfelismerést:
 ```python
 # Run the intent detection test cell
 for prompt in test_prompts:
     intent = detect_intent(prompt)
     print(f"{prompt[:50]}... → {intent}")
 ```
-  
-Frissítsd a RULES-t, ha a minták módosításra szorulnak.
+
+Szükség esetén módosítsa a RULES szabályait.
 
 ---
 
-## Hardver-specifikus problémák
+## Hardverspecifikus problémák
 
 ### NVIDIA GPU
 
-**Ellenőrizd a GPU állapotát:**
+**A GPU állapotának ellenőrzése:**
 ```bash
 nvidia-smi
 ```
-  
+
 **Gyakori problémák:**
-- **Elavult driver:** Frissítsd az NVIDIA drivereket
-- **CUDA verzió eltérés:** Telepítsd újra a Foundry Local-t
-- **GPU memória töredezett:** Indítsd újra a rendszert
+- **Elavult illesztőprogram**: Frissítse az NVIDIA illesztőprogramjait
+- **Nem egyező CUDA-verzió**: Telepítse újra a Foundry Local szolgáltatást
+- **Töredezett GPU-memória**: Indítsa újra a rendszert
 
 ### Qualcomm NPU
 
-**Ellenőrizd az NPU állapotát:**
+**Az NPU állapotának ellenőrzése:**
 ```bash
 foundry device info
 ```
-  
-**Gyakori problémák:**
-- **NPU driverek nincsenek telepítve:** Telepítsd a Qualcomm NPU drivereket
-- **NPU változat nem elérhető:** Használj CPU változatot
-- **Windows verzió túl régi:** Frissítsd a legújabb Windows 11-re
 
-### Csak CPU-t használó rendszerek
+**Gyakori problémák:**
+- **Nincsenek telepítve az NPU illesztőprogramjai**: Telepítse a Qualcomm NPU illesztőprogramjait
+- **Az NPU-változat nem érhető el**: Használja a CPU-változatot
+- **Túl régi a Windows verziója**: Frissítsen a legújabb Windows 11-verzióra
+
+### Kizárólag CPU-val rendelkező rendszerek
 
 **Ajánlott modellek:**
 ```python
 CATALOG = {
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','general'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','general'],'priority':2},
 }
 ```
-  
-**Teljesítmény tippek:**
-- Használj kisebb modelleket
-- Csökkentsd a max_tokens értéket
-- Légy türelmes az első kérésnél
+
+**Teljesítményre vonatkozó tippek:**
+- Használja a legkisebb modelleket
+- Csökkentse a max_tokens
+- Legyen türelmesebb az első kérésnél
 
 ---
 
 ## Diagnosztikai parancsok
 
-### Ellenőrizd mindent
+### Minden ellenőrzése
 ```bash
 # Service status
-foundry service status
+foundry server status
 
 # List models
-foundry model ls
+foundry model list
 
 # Device info
 foundry device info
@@ -449,14 +450,14 @@ foundry device info
 foundry --version
 
 # Health check
-curl http://localhost:55769/health
+curl http://localhost:<port>/health
 ```
-  
+
 ### Pythonban
 ```python
 # Check SDK import
 try:
-    from foundry_local import FoundryLocalManager
+    from foundry_local_sdk import Configuration, FoundryLocalManager
     print('✓ SDK imported')
 except ImportError as e:
     print(f'✗ SDK import failed: {e}')
@@ -465,103 +466,105 @@ except ImportError as e:
 from openai import OpenAI
 
 try:
-    client = OpenAI(base_url='http://localhost:59959/v1', api_key='test')
+    client = OpenAI(base_url='http://localhost:<port>/v1', api_key='test')
     models = client.models.list()
     print(f'✓ Service reachable, {len(list(models.data))} models available')
 except Exception as e:
     print(f'✗ Service not reachable: {e}')
 ```
-  
+
 ---
 
 ## Segítség kérése
 
-### 1. Ellenőrizd a naplókat
+### 1. Naplók ellenőrzése
 ```bash
 # Windows
-foundry service logs
+foundry server logs
 
 # Or check Windows Event Viewer
 # Application Logs -> Microsoft-FoundryLocal
 ```
-  
-### 2. GitHub problémák
-- Keresd meg a meglévő problémákat: https://github.com/microsoft/Foundry-Local/issues
-- Hozz létre új problémát az alábbiakkal:
-  - Hibaüzenet (teljes szöveg)
-  - `foundry service status` kimenete
-  - `foundry --version` kimenete
-  - GPU/NPU információ (nvidia-smi, stb.)
-  - Lépések a reprodukáláshoz
+
+### 2. GitHub-problémák
+- Keressen a meglévő problémák között: https://github.com/microsoft/Foundry-Local/issues
+- Új probléma bejelentésekor adja meg:
+  - Hibaüzenet (teljes szövege)
+  - Kimenet `foundry server status`
+  - Kimenet `foundry --version`
+  - GPU-/NPU-információk (nvidia-smi stb.)
+  - A hiba reprodukálásának lépései
 
 ### 3. Dokumentáció
-- **Fő repository**: https://github.com/microsoft/Foundry-Local
+- **Fő adattár**: https://github.com/microsoft/Foundry-Local
 - **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- **CLI referencia**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
+- **CLI-referencia**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
 - **Hibaelhárítás**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-troubleshooting.md
 
 ---
 
-## Gyors javítások ellenőrzőlistája
+## Gyorsjavítási ellenőrzőlista
 
-Ha problémák merülnek fel, próbáld ki ezeket sorrendben:
+Ha valami nem működik, próbálja ki az alábbiakat ebben a sorrendben:
 
-- [ ] Ellenőrizd, hogy a szolgáltatás fut-e: `foundry service status`
-- [ ] Indítsd újra a szolgáltatást: `foundry service stop && foundry service start`
-- [ ] Ellenőrizd, hogy a modell létezik-e: `foundry model ls | grep phi-4-mini`
-- [ ] Töltsd be a szükséges modelleket: `foundry model run phi-4-mini`
-- [ ] Ellenőrizd a GPU memóriát: `nvidia-smi` (ha NVIDIA)
-- [ ] Próbáld ki a CPU változatot: Használj `phi-4-mini-cpu`-t a `phi-4-mini` helyett
-- [ ] Indítsd újra a notebook kernelét
-- [ ] Tisztítsd meg a notebook kimeneteit, és futtasd újra az összes cellát
-- [ ] Telepítsd újra az SDK-t: `pip install --upgrade --force-reinstall foundry-local-sdk`
-- [ ] Indítsd újra a rendszert (végső megoldásként)
+- [ ] Ellenőrizze, hogy fut-e a szolgáltatás: `foundry server status`
+- [ ] Indítsa újra a szolgáltatást: `foundry server stop && foundry server start`
+- [ ] Ellenőrizze, hogy létezik-e a modell: `foundry model list | grep phi-4-mini`
+- [ ] Töltse be a szükséges modelleket: `foundry run phi-4-mini`
+- [ ] Ellenőrizze a GPU-memóriát: `nvidia-smi` (NVIDIA esetén)
+- [ ] Használjon CPU-kompatibilis alapaliast, például `qwen3-0.6b`; a változat kiválasztását bízza a katalógusra
+- [ ] Indítsa újra a jegyzetfüzet kerneljét
+- [ ] Törölje a jegyzetfüzet kimeneteit, és futtassa újra az összes cellát
+- [ ] Telepítse újra az SDK-t: `pip install --upgrade --force-reinstall foundry-local-sdk==2.5.0`
+- [ ] Indítsa újra a rendszert (végső megoldásként)
 
 ---
 
 ## Megelőzési tippek
 
-### Legjobb gyakorlatok
+### Bevált módszerek
 
-1. **Mindig ellenőrizd először a szolgáltatást:**
+1. **Mindig először a szolgáltatást ellenőrizze:**
    ```bash
-   foundry service status
+   foundry server status
    ```
-  
-2. **Használj alapértelmezés szerint CPU változatokat:**
+
+2. **Alapértelmezés szerint CPU-változatokat használjon:**
    ```python
    CATALOG = {
-       'phi-4-mini-cpu': {...},
-       'qwen2.5-0.5b-cpu': {...},
+       'qwen3-0.6b': {...},
+       'qwen2.5-0.5b': {...},
    }
    ```
-  
-3. **Töltsd be a modelleket a notebookok futtatása előtt:**
+
+3. **A jegyzetfüzetek futtatása előtt töltse be a modelleket:**
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-3b
+   foundry run phi-4-mini
+   foundry run qwen2.5-1.5b
    ```
-  
-4. **Hagyd futni a szolgáltatást:**
-   - Ne állítsd le/indítsd újra a szolgáltatást feleslegesen
-   - Hagyd, hogy a háttérben fusson a szekciók között
 
-5. **Figyeld az erőforrásokat:**
-   - Ellenőrizd a GPU memóriát futtatás előtt
-   - Zárd be a felesleges GPU alkalmazásokat
-   - Használj Feladatkezelőt / nvidia-smi-t
+4. **Hagyja futni a szolgáltatást:**
+   - Ne állítsa le és ne/indítsa el feleslegesen a szolgáltatást
+   - A munkamenetek között hagyja a háttérben futni
 
-6. **Frissíts rendszeresen:**
+5. **Figyelje az erőforrásokat:**
+   - Futtatás előtt ellenőrizze a GPU-memóriát
+   - Zárja be a szükségtelen, GPU-t használó alkalmazásokat
+   - Használja a Feladatkezelőt / nvidia-smi
+
+6. **Rendszeresen frissítsen:**
    ```bash
    winget upgrade Microsoft.FoundryLocal
-   pip install --upgrade foundry-local-sdk
+   pip install --upgrade foundry-local-sdk==2.5.0
    ```
-  
+
 ---
 
 **Utolsó frissítés:** 2025. október 8.
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével került lefordításra. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

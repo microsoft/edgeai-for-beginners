@@ -1,13 +1,13 @@
-# Foundry Local Windows és Mac rendszeren
+# Foundry Local Windowsen és Macen
 
-Ez az útmutató segít telepíteni, futtatni és integrálni a Microsoft Foundry Local-t Windows és Mac rendszeren. Minden lépés és parancs a Microsoft Learn dokumentáció alapján lett ellenőrizve.
+Ez az útmutató bemutatja a Microsoft Foundry Local telepítését, futtatását és integrálását Windows és Mac rendszeren. Minden lépést és parancsot a Microsoft Learn dokumentációja alapján ellenőriztünk.
 
-- Kezdés: https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started
+- Első lépések: https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started
 - Architektúra: https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture
-- CLI Referencia: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
+- CLI-referencia: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
 - SDK-k integrálása: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
-- HF modellek fordítása (BYOM): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
-- Windows AI: Lokális vs Felhő: https://learn.microsoft.com/windows/ai/cloud-ai#key-decision-factors-for-app-developers
+- HF-modellek fordítása (Saját modell használata (BYOM)): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
+- Windows AI: helyi vagy felhőalapú: https://learn.microsoft.com/windows/ai/cloud-ai#key-decision-factors-for-app-developers
 
 ## 1) Telepítés / Frissítés Windows rendszeren
 
@@ -19,33 +19,33 @@ winget install Microsoft.FoundryLocal
 ```cmd
 winget upgrade --id Microsoft.FoundryLocal
 ```
-- Verzió ellenőrzése:
+- Verzióellenőrzés:
 ```cmd
 foundry --version
 ```
      
-**Telepítés / Mac**
+**Telepítés / Macen**
 
-**MacOS**: 
-Nyiss meg egy terminált, és futtasd az alábbi parancsot:
+**macOS**: 
+Nyisson meg egy terminált, és futtassa a következő parancsot:
 ```bash
    brew tap microsoft/foundrylocal
    brew install foundrylocal
 ```
 
-## 2) CLI Alapok (Három kategória)
+## 2) A CLI alapjai (Három kategória)
 
 - Modell:
 ```cmd
 foundry model --help
 foundry model list
-foundry model run gpt-oss-20b
+foundry run qwen3-0.6b
 ```
 - Szolgáltatás:
 ```cmd
-foundry service --help
-foundry service status
-foundry service ps
+foundry server --help
+foundry server status
+foundry status
 ```
 - Gyorsítótár:
 ```cmd
@@ -54,18 +54,20 @@ foundry cache list
 ```
 
 Megjegyzések:
-- A szolgáltatás egy OpenAI-kompatibilis REST API-t biztosít. A végpont portja dinamikusan van kiosztva; használd a `foundry service status` parancsot a felfedezéshez.
-- Használd az SDK-kat a kényelem érdekében; ezek automatikusan kezelik a végpont felfedezését, ahol támogatott.
+- A szolgáltatás OpenAI-kompatibilis REST API-t biztosít. A végpont portját dinamikusan osztja ki a rendszer; a port megkereséséhez használja a `foundry server status` parancsot.
+- A kényelmes használat érdekében használja az SDK-kat; ahol ez támogatott, automatikusan megkeresik a végpontot.
+- Windows rendszeren a Foundry Local v2.5.0 esetében a `qwen3-0.6b` alias erre oldódik fel: `qwen3-0.6b-generic-cpu:4`. Az aliast a CLI-vel, a feloldott változatazonosítót pedig az OpenAI-kompatibilis kérésekben használja. A katalógus bejegyzései és a használható változatok az eszköztől, a hardvertől és a katalógus elérhetőségétől függenek; ellenőrizze a `foundry model list` célgépen.
+- Lásd a [Foundry Local v2.5.0 kiadási megjegyzéseit](https://github.com/microsoft/Foundry-Local/releases/tag/v2.5.0), [a v2.5.0 SDK-hoz készült rövid útmutatókat](https://github.com/microsoft/foundry-local/blob/releases/rel-2.5.0/README.md)valamint a [jelenlegi SDK-referenciát](https://learn.microsoft.com/en-us/azure/foundry-local/reference/reference-sdk-current).
 
-## 3) Lokális végpont felfedezése (Dinamikus port)
+## 3) A helyi végpont megkeresése (Dinamikus port)
 
-A Foundry Local minden indításkor dinamikus portot rendel:
+A Foundry Local minden indításkor dinamikus portot rendel a szolgáltatáshoz:
 ```cmd
-foundry service status
+foundry server status
 ```
-Használd a jelentett `http://localhost:<PORT>` címet `base_url`-ként OpenAI-kompatibilis útvonalakkal (például `/v1/chat/completions`).
+A megjelenített `http://localhost:<PORT>` értéket használja `base_url` alap URL-ként, OpenAI-kompatibilis útvonalakkal (például: `/v1/chat/completions`).
 
-## 4) Gyors teszt OpenAI Python SDK-val
+## 4) Gyors teszt az OpenAI Python SDK-val
 
 ```cmd
 set BASE_URL=http://localhost:PORT
@@ -73,57 +75,59 @@ python - <<PY
 from openai import OpenAI
 client = OpenAI(base_url="%BASE_URL%/v1", api_key="")
 resp = client.chat.completions.create(
-    model="gpt-oss-20b",
+    model="qwen3-0.6b-generic-cpu:4",
     messages=[{"role":"user","content":"Say hello from Foundry Local."}],
     max_tokens=64,
 )
 print(resp.choices[0].message.content)
 PY
 ```
-Referenciák:
-- SDK integráció: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
+Hivatkozások:
+- SDK-integráció: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
 
-## 5) Saját modell használata (Fordítás Olive-val)
+## 5) Saját modell használata (Fordítás Olive-dal)
 
-Ha szükséged van egy katalógusban nem szereplő modellre, fordítsd ONNX formátumba a Foundry Local számára Olive segítségével.
+Ha olyan modellre van szüksége, amely nem szerepel a katalógusban, fordítsa ONNX formátumra az Olive segítségével, hogy használhassa a Foundry Localban.
 
-Magas szintű folyamat (lásd a dokumentációban a lépéseket):
+Áttekintő folyamat (a lépésekért tekintse meg a dokumentációt):
 ```cmd
 foundry cache cd models
 foundry cache list
-foundry model run llama-3.2 --verbose
+foundry run qwen3-0.6b
 ```
 Dokumentáció:
-- BYOM fordítás: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
+- BYOM-fordítás: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
 
-## 6) Hibakeresés
+## 6) Hibaelhárítás
 
-- Szolgáltatás állapotának és naplóinak ellenőrzése:
+- Ellenőrizze a szolgáltatás állapotát és naplóit:
 ```cmd
-foundry service status
-foundry service diag
+foundry server status
+foundry status
 ```
-- Gyorsítótár törlése vagy áthelyezése:
+- Törölje vagy helyezze át a gyorsítótárat:
 ```cmd
 foundry cache list
 foundry cache remove <model>
 foundry cache cd <path>
 ```
-- Frissítés a legújabb előzetes verzióra:
+- Frissítsen a legújabb előzetes verzióra:
 ```cmd
 winget upgrade --id Microsoft.FoundryLocal
 ```
 
-## 7) Kapcsolódó Windows fejlesztői élmény
+## 7) Kapcsolódó Windows-fejlesztői élmény
 
-- Windows lokális vs felhő AI választások, beleértve a Foundry Local-t és a Windows ML-t:
+- A Windows helyi és felhőalapú MI-lehetőségei, köztük a Foundry Local és a Windows ML:
   https://learn.microsoft.com/windows/ai/cloud-ai#key-decision-factors-for-app-developers
-- VS Code AI Toolkit Foundry Local-lal (használd a `foundry service status` parancsot a chat végpont URL-jének megszerzéséhez):
+- VS Code AI Toolkit a Foundry Locallal (használja a `foundry server status` parancsot a csevegési végpont URL-címének lekéréséhez):
   https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture#key-components
 
-[Next Windows Developer](./windowdeveloper.md)
+[Következő: Windows-fejlesztő](./windowdeveloper.md)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

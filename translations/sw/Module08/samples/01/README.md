@@ -1,20 +1,20 @@
-# Mfano 01: Mazungumzo ya Haraka kupitia OpenAI SDK
+# Mfano 01: Gumzo la Haraka kupitia OpenAI SDK
 
-Mfano rahisi wa mazungumzo unaoonyesha jinsi ya kutumia OpenAI SDK na Microsoft Foundry Local kwa utambuzi wa AI wa ndani.
+Mfano rahisi wa gumzo unaoonyesha jinsi ya kutumia OpenAI SDK pamoja na Microsoft Foundry Local kwa ajili ya uendeshaji wa AI kwenye kifaa cha ndani.
 
 ## Muhtasari
 
 Mfano huu unaonyesha jinsi ya:
-- Kutumia OpenAI Python SDK na Foundry Local
-- Kushughulikia mipangilio ya Azure OpenAI na Foundry ya ndani
-- Kutekeleza utunzaji sahihi wa makosa na mikakati ya mbadala
-- Kutumia FoundryLocalManager kwa usimamizi wa huduma
+- Kutumia OpenAI Python SDK pamoja na Foundry Local
+- Kushughulikia usanidi wa Azure OpenAI na Foundry ya ndani
+- Kutumia ushughulikiaji sahihi wa hitilafu na mikakati ya kutumia mbadala
+- Kutumia FoundryLocalManager kwa ajili ya usimamizi wa huduma
 
 ## Mahitaji ya Awali
 
-- **Foundry Local**: Imewekwa na inapatikana kwenye PATH
-- **Python**: Toleo la 3.8 au baadaye
-- **Modeli**: Modeli iliyopakiwa kwenye Foundry Local (mfano, `phi-4-mini`)
+- **Foundry Local**: Imesakinishwa na inapatikana kwenye PATH
+- **Python**: 3.11–3.13 (mahitaji ya pamoja ya Module08)
+- **Modeli**: Lakabu ya modeli inayopatikana katika Foundry Local (chaguomsingi: `qwen3-0.6b`)
 
 ## Usakinishaji
 
@@ -25,119 +25,100 @@ Mfano huu unaonyesha jinsi ya:
    .venv\Scripts\activate
    ```
 
-2. **Sakinisha mahitaji:**
+2. **Sakinisha vitegemezi:**
    ```cmd
    pip install -r requirements.txt
    ```
 
-3. **Anzisha huduma ya Foundry Local na pakia modeli:**
-   ```cmd
-   foundry model run phi-4-mini
-   ```
-
+3. **Chagua modeli (si lazima):** weka `MODEL` kuwa lakabu ya katalogi ya Foundry Local. SDK huipakua na kuipakia.
 
 ## Matumizi
 
-### Foundry Local (Chaguo la Kawaida)
+### Foundry Local (Chaguomsingi)
 
 ```cmd
 # Using FoundryLocalManager (recommended)
 python samples\01\chat_quickstart.py "Explain what Foundry Local is"
 
-# Using manual configuration
-set BASE_URL=http://localhost:8000
-set MODEL=phi-4-mini
-set API_KEY=
+# Select another catalog alias
+set MODEL=qwen2.5-0.5b
 python samples\01\chat_quickstart.py "Write a welcome message"
 ```
 
 ### Azure OpenAI
 
+Njia ya wingu hutumia API ya Microsoft Foundry Models v1 inayopatikana kwa ujumla kwenye
+`<AZURE_OPENAI_ENDPOINT>/openai/v1/`; mpangilio wa toleo la API lenye tarehe hauhitajiki.
+
 ```cmd
 set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
 set MODEL=your-deployment-name
 python samples\01\chat_quickstart.py "Hello from Azure OpenAI"
 ```
 
-
 ## Vipengele vya Msimbo
 
-### Ujumuishaji wa FoundryLocalManager
+### Muunganisho wa FoundryLocalManager
 
-Mfano huu unatumia Foundry Local SDK rasmi kwa usimamizi sahihi wa huduma:
+Mfano huu hutumia SDK rasmi ya Foundry Local kwa usimamizi sahihi wa huduma:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
 # Initialize Foundry Local
-manager = FoundryLocalManager(alias)
-model_info = manager.get_model_info(alias)
-
-# Configure OpenAI client
-client = OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
-)
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-01"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+client = OpenAI(base_url=f"{manager.urls[0]}/v1", api_key="none")
+# After use: client.close(); manager.stop_web_service(); model.unload(); manager.close()
 ```
 
+### Ushughulikiaji wa Hitilafu
 
-### Utunzaji wa Makosa
+Mfano huu huripoti hitilafu za kupakia modeli na za maombi. Azure OpenAI bado inapatikana endpoint yake na ufunguo wake vikiwa vimesanidiwa.
 
-Utunzaji wa makosa wenye nguvu na mbadala wa usanidi wa mwongozo:
-- Ugunduzi wa huduma kiotomatiki
-- Kupungua kwa utendaji kwa neema ikiwa SDK haipatikani
-- Ujumbe wa makosa wazi kwa utatuzi wa matatizo
+## Vigeu vya Mazingira
 
-## Vigezo vya Mazingira
-
-| Kigezo | Maelezo | Chaguo-msingi | Inahitajika |
-|--------|---------|--------------|-------------|
-| `MODEL` | Jina au alias ya modeli | `phi-4-mini` | Hapana |
-| `BASE_URL` | URL ya msingi ya Foundry Local | `http://localhost:8000` | Hapana |
-| `API_KEY` | API key (kawaida haitahitajika kwa ndani) | `""` | Hapana |
-| `AZURE_OPENAI_ENDPOINT` | Endpoint ya Azure OpenAI | - | Kwa Azure |
-| `AZURE_OPENAI_API_KEY` | API key ya Azure OpenAI | - | Kwa Azure |
-| `AZURE_OPENAI_API_VERSION` | Toleo la API ya Azure | `2024-08-01-preview` | Hapana |
+| Kigeu | Maelezo | Chaguomsingi | Kinahitajika |
+|----------|-------------|---------|----------|
+| `MODEL` | Lakabu ya Foundry Local au jina la deployment ya Azure | `qwen3-0.6b` | Hapana |
+| `AZURE_OPENAI_ENDPOINT` | Endpoint ya rasilimali ya Azure OpenAI, bila `/openai/v1/` | - | Kwa Azure |
+| `AZURE_OPENAI_API_KEY` | Ufunguo wa API ya Azure OpenAI | - | Kwa Azure |
 
 ## Utatuzi wa Matatizo
 
-### Masuala ya Kawaida
+### Matatizo ya Kawaida
 
-1. **Onyo: "Haikuweza kutumia Foundry SDK":**
-   - Sakinisha foundry-local-sdk: `pip install foundry-local-sdk`
-   - Au weka vigezo vya mazingira kwa usanidi wa mwongozo
+1. **Hitilafu ya kuleta SDK:** sakinisha mahitaji ya Module08 yaliyowekwa matoleo mahususi.
 
 2. **Muunganisho umekataliwa:**
-   - Hakikisha Foundry Local inaendesha: `foundry service status`
-   - Angalia kama modeli imepakiwa: `foundry service ps`
+   - Thibitisha kuwa lakabu ya katalogi iliyochaguliwa inapatikana na runtime ya ndani imesakinishwa.
 
-3. **Modeli haikupatikana:**
-   - Orodhesha modeli zinazopatikana: `foundry model list`
-   - Pakia modeli: `foundry model run phi-4-mini`
+3. **Modeli haijapatikana:**
+   - Orodhesha modeli zinazopatikana: `foundry model ls`
+   - Angalia lakabu kwa kutumia `manager.catalog.list_models()` kisha jaribu kupakua tena.
 
 ### Uthibitishaji
 
 ```cmd
-# Check Foundry Local status
-foundry service status
-
-# List loaded models
-foundry service ps
-
-# Test API endpoint
-curl http://localhost:8000/v1/models
+# The SDK starts the optional HTTP service and discovers its URL.
 ```
-
 
 ## Marejeleo
 
 - [Nyaraka za Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
 - [OpenAI Python SDK](https://github.com/openai/openai-python)
-- [Foundry Local GitHub](https://github.com/microsoft/Foundry-Local)
-- [Marejeleo ya API inayolingana na OpenAI](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks)
+- [GitHub ya Foundry Local](https://github.com/microsoft/Foundry-Local)
+- [Marejeleo ya API inayooana na OpenAI](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

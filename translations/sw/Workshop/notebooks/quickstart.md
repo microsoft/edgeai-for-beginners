@@ -1,14 +1,14 @@
-# Mwongozo wa Haraka wa Workshop Notebooks
+# Daftari za Warsha - Mwongozo wa Kuanza Haraka
 
-## Jedwali la Maudhui
+## Yaliyomo
 
-- [Mahitaji ya Awali](../../../../Workshop/notebooks)
-- [Usanidi wa Awali](../../../../Workshop/notebooks)
-- [Kikao 04: Ulinganisho wa Miundo](../../../../Workshop/notebooks)
-- [Kikao 05: Msimamizi wa Wakala Wengi](../../../../Workshop/notebooks)
-- [Kikao 06: Uelekezaji wa Miundo kwa Msingi wa Nia](../../../../Workshop/notebooks)
-- [Vigezo vya Mazingira](../../../../Workshop/notebooks)
-- [Amri za Kawaida](../../../../Workshop/notebooks)
+- [Mahitaji ya Awali](#prerequisites)
+- [Usanidi wa Awali](#initial-setup)
+- [Kipindi cha 04: Ulinganisho wa Miundo](#session-04-model-comparison)
+- [Kipindi cha 05: Mratibu wa Mawakala Wengi](#session-05-multi-agent-orchestrator)
+- [Kipindi cha 06: Uelekezaji wa Miundo Kulingana na Dhamira](#session-06-intent-based-model-routing)
+- [Vigeu vya Mazingira](#environment-variables)
+- [Amri za Kawaida](#common-commands)
 
 ---
 
@@ -32,16 +32,16 @@ brew install foundrylocal
 foundry --version
 ```
 
-### 2. Sakinisha Maktaba za Python
+### 2. Sakinisha Mategemezi ya Python
 
 ```bash
 cd Workshop
 pip install -r requirements.txt
 ```
 
-Au sakinisha moja moja:
+Au sakinisha kila kimoja kivyake:
 ```bash
-pip install foundry-local-sdk openai numpy requests
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy requests
 ```
 
 ---
@@ -54,81 +54,81 @@ pip install foundry-local-sdk openai numpy requests
 
 ```bash
 # Start the service
-foundry service start
+foundry server start
 
 # Verify it's running
-foundry service status
+foundry server status
 ```
 
 Matokeo yanayotarajiwa:
 ```
 ✅ Service started successfully
-Endpoint: http://localhost:59959
+Endpoint: http://localhost:<port>
 ```
 
 ### Pakua na Pakia Miundo
 
-Daftari hutumia miundo hii kwa chaguo-msingi:
+Daftari hutumia miundo hii kwa chaguomsingi:
 
 ```bash
 # Download models (first time only - may take several minutes)
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 foundry model download qwen2.5-0.5b
 
 # Load models into memory
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
 ### Thibitisha Usanidi
 
 ```bash
 # List loaded models
-foundry model ls
+foundry model list
 
 # Check service health
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
 ---
 
-## Kikao 04: Ulinganisho wa Miundo
+## Kipindi cha 04: Ulinganisho wa Miundo
 
-### Kusudi
-Linganisheni utendaji kati ya Miundo Midogo ya Lugha (SLM) na Miundo Mikubwa ya Lugha (LLM).
+### Madhumuni
+Linganisha utendaji kati ya Miundo Midogo ya Lugha (SLM) na Miundo Mikubwa ya Lugha (LLM).
 
 ### Usanidi wa Haraka
 
 ```bash
 # Start service (if not already running)
-foundry service start
+foundry server start
 
 # Load required models
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
 ### Kuendesha Daftari
 
-1. **Fungua** `session04_model_compare.ipynb` kwenye VS Code au Jupyter
-2. **Anzisha upya kernel** (Kernel → Restart Kernel)
-3. **Endesha seli zote** kwa mpangilio
+1. **Fungua** `session04_model_compare.ipynb` katika VS Code au Jupyter
+2. **Anzisha upya kernel** (Kernel → Anzisha Upya Kernel)
+3. **Endesha visanduku vyote** kwa mpangilio
 
 ### Usanidi Muhimu
 
-**Miundo ya Chaguo-msingi:**
-- **SLM:** `phi-4-mini` (~4GB RAM, haraka)
-- **LLM:** `qwen2.5-3b` (~3GB RAM, imeboreshwa kwa kumbukumbu)
+**Miundo Chaguomsingi:**
+- **SLM:** `phi-4-mini` (~RAM ya 4GB, kasi zaidi)
+- **LLM:** `qwen2.5-1.5b` (~3GB RAM, imeboreshwa kwa matumizi ya kumbukumbu)
 
-**Vigezo vya Mazingira (hiari):**
+**Vigeu vya Mazingira (si lazima):**
 ```python
 import os
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 ```
 
 ### Matokeo Yanayotarajiwa
@@ -137,10 +137,10 @@ os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
 ================================================================================
 COMPARISON SUMMARY
 ================================================================================
-Alias                Latency(s)      Tokens     Route               
+Alias                Latency(s)      Tokens     Route
 --------------------------------------------------------------------------------
-phi-4-mini           1.234           150        chat.completions    
-qwen2.5-3b           2.456           180        chat.completions    
+phi-4-mini           1.234           150        chat.completions
+qwen2.5-1.5b           2.456           180        chat.completions
 ================================================================================
 
 💡 SLM is 1.99x faster than LLM for this prompt
@@ -154,64 +154,64 @@ os.environ['SLM_ALIAS'] = 'phi-3.5-mini'
 os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 ```
 
-**Mwongozo maalum:**
+**Kidokezo maalum:**
 ```python
 os.environ['COMPARE_PROMPT'] = 'Explain quantum computing in simple terms'
 ```
 
-### Orodha ya Uthibitishaji
+### Orodha Hakiki ya Uthibitishaji
 
-- [ ] Seli ya 12 inaonyesha miundo sahihi (phi-4-mini, qwen2.5-3b)
-- [ ] Seli ya 12 inaonyesha endpoint sahihi (bandari 59959)
-- [ ] Seli ya 16 uchunguzi unafaulu (✅ Huduma inaendesha)
-- [ ] Seli ya 20 ukaguzi wa awali unafaulu (miundo yote sawa)
-- [ ] Seli ya 22 ulinganisho unakamilika na thamani za ucheleweshaji
-- [ ] Seli ya 24 uthibitishaji unaonyesha 🎉 UKAGUZI WOTE UMEPITA!
+- [ ] Kisanduku cha 12 kinaonyesha miundo sahihi (phi-4-mini, qwen2.5-1.5b)
+- [ ] Kisanduku cha 12 kinaonyesha endpoint sahihi (port <port>)
+- [ ] Kisanduku cha uchunguzi cha 16 kimefaulu (✅ Huduma inafanya kazi)
+- [ ] Ukaguzi wa awali wa kisanduku cha 20 umefaulu (miundo yote miwili iko sawa)
+- [ ] Ulinganisho wa kisanduku cha 22 umekamilika na thamani za muda wa kusubiri
+- [ ] Uthibitishaji wa kisanduku cha 24 unaonyesha 🎉 UKAGUZI WOTE UMEFAULU!
 
 ### Makadirio ya Muda
-- **Mara ya kwanza:** Dakika 5-10 (pamoja na upakuaji wa miundo)
-- **Mara zinazofuata:** Dakika 1-2
+- **Uendeshaji wa kwanza:** dakika 5-10 (pamoja na upakuaji wa miundo)
+- **Uendeshaji unaofuata:** dakika 1-2
 
 ---
 
-## Kikao 05: Msimamizi wa Wakala Wengi
+## Kipindi cha 05: Mratibu wa Mawakala Wengi
 
-### Kusudi
-Onyesha ushirikiano wa wakala wengi kwa kutumia Foundry Local SDK - mawakala hufanya kazi pamoja kutoa matokeo yaliyoboreshwa.
+### Madhumuni
+Onyesha ushirikiano wa mawakala wengi kwa kutumia Foundry Local SDK - mawakala hushirikiana ili kutoa matokeo yaliyoboreshwa.
 
 ### Usanidi wa Haraka
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load models
-foundry model run phi-4-mini  # Primary model
-foundry model run qwen2.5-7b  # Optional: higher quality editor
+foundry run phi-4-mini  # Primary model
+foundry run qwen2.5-7b  # Optional: higher quality editor
 ```
 
 ### Kuendesha Daftari
 
 1. **Fungua** `session05_agents_orchestrator.ipynb`
 2. **Anzisha upya kernel**
-3. **Endesha seli zote** kwa mpangilio
+3. **Endesha visanduku vyote** kwa mpangilio
 
 ### Usanidi Muhimu
 
-**Usanidi wa Chaguo-msingi (Model Moja kwa Mawakala Wote):**
+**Usanidi Chaguomsingi (Muundo Uleule kwa Mawakala Wote Wawili):**
 ```python
 PRIMARY_ALIAS = 'phi-4-mini'
 EDITOR_ALIAS = 'phi-4-mini'  # Uses same model
 ```
 
-**Usanidi wa Juu (Miundo Tofauti):**
+**Usanidi wa Kina (Miundo Tofauti):**
 ```python
 import os
 os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'     # Fast for research
 os.environ['AGENT_MODEL_EDITOR'] = 'qwen2.5-7b'      # High quality for editing
 ```
 
-### Muundo
+### Usanifu
 
 ```
 User Question
@@ -239,14 +239,14 @@ Output: • Edge AI processes data locally, reducing transmission...
 Output: Executive Summary: Edge AI enhances compliance by keeping data...
 
 [FINAL OUTPUT]
-Executive Summary: Edge AI enhances compliance by keeping sensitive data 
+Executive Summary: Edge AI enhances compliance by keeping sensitive data
 on-premises and reduces latency through local processing.
 
 [METADATA]
 Models used: {'researcher': 'phi-4-mini', 'editor': 'phi-4-mini'}
 ```
 
-### Nyongeza
+### Viendelezi
 
 **Ongeza mawakala zaidi:**
 ```python
@@ -271,44 +271,44 @@ for q in test_questions:
 ```
 
 ### Makadirio ya Muda
-- **Mara ya kwanza:** Dakika 3-5
-- **Mara zinazofuata:** Dakika 1-2 kwa swali
+- **Uendeshaji wa kwanza:** dakika 3-5
+- **Uendeshaji unaofuata:** dakika 1-2 kwa kila swali
 
 ---
 
-## Kikao 06: Uelekezaji wa Miundo kwa Msingi wa Nia
+## Kipindi cha 06: Uelekezaji wa Miundo Kulingana na Dhamira
 
-### Kusudi
-Elekeza kwa busara maelekezo kwa miundo maalum kulingana na nia iliyogunduliwa.
+### Madhumuni
+Elekeza vidokezo kwa akili kwenye miundo maalum kulingana na dhamira iliyotambuliwa.
 
 ### Usanidi wa Haraka
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load all routing models (CPU variants recommended)
-foundry model run phi-4-mini-cpu
-foundry model run qwen2.5-0.5b-cpu
-foundry model run phi-3.5-mini-cpu
+foundry run qwen3-0.6b
+foundry run phi-4-mini
+foundry run phi-3.5-mini
 ```
 
-**Kumbuka:** Kikao cha 06 kinatumia miundo ya CPU kwa utangamano wa juu zaidi.
+**Kumbuka:** Kipindi cha 06 hutumia miundo ya CPU kwa chaguomsingi ili kuhakikisha uoanifu wa hali ya juu.
 
 ### Kuendesha Daftari
 
 1. **Fungua** `session06_models_router.ipynb`
 2. **Anzisha upya kernel**
-3. **Endesha seli zote** kwa mpangilio
+3. **Endesha visanduku vyote** kwa mpangilio
 
 ### Usanidi Muhimu
 
-**Katalogi ya Chaguo-msingi (Miundo ya CPU):**
+**Katalogi Chaguomsingi (Miundo ya CPU):**
 ```python
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
@@ -322,33 +322,33 @@ CATALOG = {
 }
 ```
 
-### Ugunduzi wa Nia
+### Utambuzi wa Dhamira
 
-Router hutumia mifumo ya regex kugundua nia:
+Kielekezaji hutumia mifumo ya regex kutambua dhamira:
 
-| Nia | Mifano ya Mifumo | Inaelekezwa Kwa |
-|-----|------------------|-----------------|
-| `code` | "rekebisha", "tekeleza kazi" | phi-3.5-mini-cpu |
-| `classification` | "ainisha", "ainisha hili" | qwen2.5-0.5b-cpu |
-| `summarize` | "fupisha", "tl;dr" | phi-4-mini-cpu |
-| `general` | Kila kitu kingine | phi-4-mini-cpu |
+| Dhamira | Mifano ya Miundo | Inaelekezwa Kwa |
+|--------|-----------------|-----------|
+| `code` | "refactor", "implement function" | phi-3.5-mini |
+| `classification` | "categorize", "classify this" | qwen2.5-0.5b |
+| `summarize` | "summarize", "tl;dr" | qwen3-0.6b |
+| `general` | Kila kitu kingine | qwen3-0.6b |
 
 ### Matokeo Yanayotarajiwa
 
 ```
 ✓ Using CPU-optimized models (default configuration)
-  Models: phi-4-mini-cpu, qwen2.5-0.5b-cpu, phi-3.5-mini-cpu
+  Models: qwen3-0.6b, qwen2.5-0.5b, phi-3.5-mini
 
 Routing prompts to specialized models...
 ============================================================
 
 Prompt: Refactor this Python function for readability
-  Intent: code           | Model: phi-3.5-mini-cpu
+  Intent: code           | Model: phi-3.5-mini
   Output: Here's a refactored version...
   Tokens: 156
 
 Prompt: Categorize this email as urgent or normal
-  Intent: classification | Model: qwen2.5-0.5b-cpu
+  Intent: classification | Model: qwen2.5-0.5b
   Output: Category: Normal
   Tokens: 45
 
@@ -357,7 +357,7 @@ Prompt: Categorize this email as urgent or normal
 
 ### Kubinafsisha
 
-**Ongeza nia maalum:**
+**Ongeza dhamira maalum:**
 ```python
 import re
 
@@ -365,58 +365,58 @@ import re
 RULES.append((re.compile('translate|翻译', re.I), 'translation'))
 
 # Add capability to catalog
-CATALOG['phi-4-mini-cpu']['capabilities'].append('translation')
+CATALOG['qwen3-0.6b']['capabilities'].append('translation')
 ```
 
-**Wezesha ufuatiliaji wa tokeni:**
+**Washa ufuatiliaji wa tokeni:**
 ```python
 import os
 os.environ['SHOW_USAGE'] = '1'
 ```
 
-### Kubadilisha Miundo ya GPU
+### Kubadilisha kwenda Miundo ya GPU
 
-Ikiwa una 8GB+ VRAM:
+Ikiwa una VRAM ya 8GB au zaidi:
 
-1. Katika **Seli #6**, toa maoni katalogi ya CPU
-2. Ondoa maoni katalogi ya GPU
+1. Katika **Kisanduku #6**, toa alama ya maoni kwenye katalogi ya CPU
+2. Ondoa alama ya maoni kwenye katalogi ya GPU
 3. Pakia miundo ya GPU:
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-0.5b
-   foundry model run phi-3.5-mini
+   foundry run phi-4-mini
+   foundry run qwen2.5-0.5b
+   foundry run phi-3.5-mini
    ```
-4. Anzisha upya kernel na endesha tena daftari
+4. Anzisha upya kernel na uendeshe tena daftari
 
 ### Makadirio ya Muda
-- **Mara ya kwanza:** Dakika 5-10 (upakiaji wa miundo)
-- **Mara zinazofuata:** Sekunde 30-60 kwa kila jaribio
+- **Uendeshaji wa kwanza:** dakika 5-10 (upakiaji wa miundo)
+- **Uendeshaji unaofuata:** sekunde 30-60 kwa kila jaribio
 
 ---
 
-## Vigezo vya Mazingira
+## Vigeu vya Mazingira
 
-### Usanidi wa Kimataifa
+### Usanidi wa Jumla
 
-Weka kabla ya kuanza Jupyter/VS Code:
+Weka kabla ya kuanzisha Jupyter/VS Code:
 
 **Windows (Command Prompt):**
 ```cmd
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 set SHOW_USAGE=1
 set RETRY_ON_FAIL=1
 ```
 
 **Windows (PowerShell):**
 ```powershell
-$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:59959/v1"
+$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:<port>/v1"
 $env:SHOW_USAGE="1"
 $env:RETRY_ON_FAIL="1"
 ```
 
 **macOS/Linux:**
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+export FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 export SHOW_USAGE=1
 export RETRY_ON_FAIL=1
 ```
@@ -429,11 +429,11 @@ Weka mwanzoni mwa daftari lolote:
 import os
 
 # Foundry Local configuration
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 
 # Model selection
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 
 # Agent models
 os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'
@@ -453,57 +453,58 @@ os.environ['RETRY_BACKOFF'] = '2.0'  # Retry delay
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # View logs
-foundry service logs
+foundry server logs
 ```
 
 ### Usimamizi wa Miundo
 
 ```bash
 # List all available models in catalog
-foundry model catalog
+foundry model list
 
 # List loaded models
-foundry model ls
+foundry model list
 
 # Download a model
 foundry model download phi-4-mini
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Unload a model
 foundry model unload phi-4-mini
 
 # Remove a model
-foundry model remove phi-4-mini
+foundry cache remove phi-4-mini
 
 # Get model info
 foundry model info phi-4-mini
 ```
 
-### Kupima Endpoints
+### Kujaribu Endpoints
 
 ```bash
 # Check service health
-curl http://localhost:59959/health
+curl http://localhost:<port>/health
 
 # List available models via API
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 
 # Test model completion
-curl http://localhost:59959/v1/chat/completions \
+# Use the exact variant ID returned by /v1/models, not the catalog alias.
+curl http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "phi-4-mini",
+    "model": "qwen3-0.6b-generic-cpu:4",
     "messages": [{"role":"user","content":"Hello"}],
     "max_tokens": 50
   }'
@@ -514,8 +515,8 @@ curl http://localhost:59959/v1/chat/completions \
 ```bash
 # Check everything
 foundry --version
-foundry service status
-foundry model ls
+foundry server status
+foundry model list
 foundry device info
 
 # GPU status (NVIDIA)
@@ -527,62 +528,62 @@ foundry device info
 
 ---
 
-## Mazoea Bora
+## Mbinu Bora
 
-### Kabla ya Kuanza Daftari Lolote
+### Kabla ya Kuanzisha Daftari Lolote
 
-1. **Hakikisha huduma inaendesha:**
+1. **Hakikisha huduma inafanya kazi:**
    ```bash
-   foundry service status
+   foundry server status
    ```
 
-2. **Thibitisha miundo imepakia:**
+2. **Thibitisha kuwa miundo imepakiwa:**
    ```bash
-   foundry model ls
+   foundry model list
    ```
 
 3. **Anzisha upya kernel ya daftari** ikiwa unaendesha tena
 
-4. **Futa matokeo yote** kwa uendeshaji safi
+4. **Futa matokeo yote** ili kuendesha kwa usafi
 
 ### Usimamizi wa Rasilimali
 
-1. **Tumia miundo ya CPU kwa chaguo-msingi** kwa utangamano
-2. **Badilisha miundo ya GPU** tu ikiwa una 8GB+ VRAM
+1. **Tumia miundo ya CPU kwa chaguomsingi** kwa ajili ya uoanifu
+2. **Badilisha kwenda miundo ya GPU** ikiwa tu una VRAM ya 8GB au zaidi
 3. **Funga programu nyingine za GPU** kabla ya kuendesha
-4. **Weka huduma ikiendesha** kati ya vikao vya daftari
-5. **Fuatilia matumizi ya rasilimali** kwa Task Manager / nvidia-smi
+4. **Acha huduma ikiendelea kufanya kazi** kati ya vipindi vya daftari
+5. **Fuatilia matumizi ya rasilimali** kwa kutumia Task Manager / nvidia-smi
 
 ### Utatuzi wa Matatizo
 
-1. **Kagua huduma kila wakati kwanza** kabla ya kutatua matatizo ya msimbo
-2. **Anzisha upya kernel** ikiwa unaona usanidi wa zamani
-3. **Endesha tena seli za uchunguzi** baada ya mabadiliko yoyote
-4. **Hakikisha majina ya miundo** yanalingana na yaliyo pakia
-5. **Thibitisha bandari ya endpoint** inalingana na hali ya huduma
+1. **Kagua huduma kwanza kila wakati** kabla ya kutatua hitilafu za msimbo
+2. **Anzisha upya kernel** ukiona usanidi wa zamani
+3. **Endesha tena visanduku vya uchunguzi** baada ya mabadiliko yoyote
+4. **Angalia majina ya miundo** yalingane na zilizopakiwa
+5. **Thibitisha port ya endpoint** ilingane na hali ya huduma
 
 ---
 
-## Marejeleo ya Haraka: Majina ya Miundo
+## Rejeleo la Haraka: Majina Mbadala ya Miundo
 
 ### Miundo ya Kawaida
 
-| Jina | Ukubwa | Bora Kwa | RAM/VRAM | Aina |
-|------|-------|----------|----------|------|
+| Jina Mbadala | Ukubwa | Inafaa Zaidi Kwa | RAM/VRAM | Matoleo |
+|-------|------|----------|----------|----------|
 | `phi-4-mini` | ~4B | Mazungumzo ya jumla, ufupishaji | 4-6GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `phi-3.5-mini` | ~3.5B | Uzalishaji wa msimbo, marekebisho | 3-5GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `qwen2.5-3b` | ~3B | Kazi za jumla, ufanisi | 3-4GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-1.5b` | ~1.5B | Haraka, rasilimali ndogo | 2-3GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-0.5b` | ~0.5B | Uainishaji, rasilimali ndogo | 1-2GB | `-cpu`, `-cuda-gpu` |
+| `phi-3.5-mini` | ~3.5B | Uzalishaji wa msimbo, urekebishaji wa msimbo | 3-5GB | `-cpu`, `-cuda-gpu`, `-npu` |
+| `qwen2.5-1.5b` | ~3B | Kazi za jumla, matumizi bora | 3-4GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-1.5b` | ~1.5B | Haraka, hutumia rasilimali chache | 2-3GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-0.5b` | ~0.5B | Uainishaji, matumizi madogo sana ya rasilimali | 1-2GB | `-cpu`, `-cuda-gpu` |
 
-### Jina la Aina
+### Majina ya Matoleo
 
-- **Jina la msingi** (mfano, `phi-4-mini`): Huchagua kiotomatiki aina bora kwa vifaa vyako
-- **`-cpu`**: Imeboreshwa kwa CPU, inafanya kazi kila mahali
-- **`-cuda-gpu`**: Imeboreshwa kwa NVIDIA GPU, inahitaji 8GB+ VRAM
-- **`-npu`**: Imeboreshwa kwa Qualcomm NPU, inahitaji madereva ya NPU
+- **Jina la msingi** (kwa mfano, `phi-4-mini`): Huchagua toleo bora zaidi kwa maunzi yako kiotomatiki
+- **`-cpu`**: Imeboreshwa kwa CPU, hufanya kazi kila mahali
+- **`-cuda-gpu`**: Imeboreshwa kwa NVIDIA GPU, inahitaji VRAM ya 8GB au zaidi
+- **`-npu`**: Imeboreshwa kwa Qualcomm NPU, inahitaji viendeshi vya NPU
 
-**Pendekezo:** Tumia majina ya msingi (bila kiambishi) na acha Foundry Local ichague kiotomatiki aina bora.
+**Pendekezo:** Tumia majina ya msingi (bila kiambishi tamati) na uiruhusu Foundry Local ichague kiotomatiki toleo bora zaidi.
 
 ---
 
@@ -590,22 +591,22 @@ foundry device info
 
 Uko tayari unapoona:
 
-✅ `foundry service status` inaonyesha "inaendesha"
-✅ `foundry model ls` inaonyesha miundo unayohitaji
+✅ `foundry server status` inaonyesha "running"
+✅ `foundry model list` inaonyesha miundo unayohitaji
 ✅ Huduma inapatikana kwenye endpoint sahihi
 ✅ Ukaguzi wa afya unarudisha 200 OK
-✅ Seli za uchunguzi wa daftari zinapita
-✅ Hakuna makosa ya muunganisho kwenye matokeo
+✅ Visanduku vya uchunguzi vya daftari vimefaulu
+✅ Hakuna hitilafu za muunganisho kwenye matokeo
 
 ---
 
-## Kupata Msaada
+## Kupata Usaidizi
 
 ### Nyaraka
-- **Hifadhi Kuu:** https://github.com/microsoft/Foundry-Local
-- **Python SDK:** https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- **Marejeleo ya CLI:** https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
-- **Utatuzi wa Matatizo:** Tazama `troubleshooting.md` kwenye folda hii
+- **Hazina Kuu**: https://github.com/microsoft/Foundry-Local
+- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **Marejeleo ya CLI**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
+- **Utatuzi wa Matatizo**: Angalia `troubleshooting.md` katika saraka hii
 
 ### Masuala ya GitHub
 - https://github.com/microsoft/Foundry-Local/issues
@@ -613,10 +614,12 @@ Uko tayari unapoona:
 
 ---
 
-**Imeboreshwa Mwisho:** Oktoba 8, 2025  
-**Toleo:** Workshop Notebooks 2.0
+**Ilisasishwa Mara ya Mwisho:** Oktoba 8, 2025
+**Toleo:** Daftari za Warsha 2.0
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

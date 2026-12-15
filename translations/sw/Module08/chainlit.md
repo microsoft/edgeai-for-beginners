@@ -1,17 +1,21 @@
-# Karibu kwenye Chainlit! 🚀🤖
+# Karibu Chainlit! 🚀🤖
 
-Habari Developer! 👋 Tunafurahi sana kukuona hapa. Chainlit ni zana yenye nguvu iliyoundwa kusaidia kuunda, kurekebisha, na kushiriki programu zinazojengwa juu ya LLMs.
+Habari, Msanidi programu! 👋 Tunafurahi kukukaribisha. Chainlit ni zana yenye nguvu iliyoundwa kukusaidia kuunda mifano ya awali, kutatua hitilafu na kushiriki programu zilizojengwa kwa kutumia LLMs.
 
-## Viungo Muhimu 🔗
+## Viungo muhimu 🔗
 
-- **Nyaraka:** Anza na [Nyaraka za Chainlit](https://docs.chainlit.io) zetu za kina 📚
-- **Jamii ya Discord:** Jiunge na [Discord ya Chainlit](https://discord.gg/k73SQ3FyUh) yetu yenye urafiki ili kuuliza maswali, kushiriki miradi yako, na kuungana na watengenezaji wengine! 💬
+- **Nyaraka:** Anza kutumia nyaraka zetu za kina [Nyaraka za Chainlit](https://docs.chainlit.io) 📚
+- **Jumuiya ya Discord:** Jiunge na jumuiya yetu yenye urafiki ya [Discord ya Chainlit](https://discord.gg/k73SQ3FyUh) ili kuuliza maswali, kushiriki miradi yako na kuwasiliana na wasanidi programu wengine! 💬
 
-Hatuwezi kusubiri kuona unachounda na Chainlit! Coding njema! 💻😊
+Hatuwezi kusubiri kuona utakachounda kwa kutumia Chainlit! Furaha ya kuandika msimbo! 💻😊
 
-## Skrini ya Karibu
+## Skrini ya kukaribisha
 
-Ili kubadilisha skrini ya karibu, hariri faili ya `chainlit.md` iliyo kwenye mzizi wa mradi wako. Ikiwa hutaki skrini ya karibu, acha tu faili hii ikiwa tupu.
+Ili kurekebisha skrini ya kukaribisha, hariri `chainlit.md` faili iliyo kwenye mzizi wa mradi wako. Ikiwa hutaki skrini ya kukaribisha, acha faili hii tupu.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

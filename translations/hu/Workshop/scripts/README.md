@@ -1,40 +1,40 @@
-# Workshop Szkriptek
+# Műhelyszkriptek
 
-Ez a könyvtár automatizálási és támogatási szkripteket tartalmaz, amelyek a Workshop anyagok minőségének és konzisztenciájának fenntartására szolgálnak.
+Ez a könyvtár a műhelyanyagok minőségének és egységességének fenntartásához használt automatizálási és támogató szkripteket tartalmazza.
 
 ## Tartalom
 
 | Fájl | Cél |
-|------|-----|
-| `lint_markdown_cli.py` | Ellenőrzi a markdown kódfüggvényeket, hogy blokkolja az elavult Foundry Local CLI parancsmintákat. |
-| `export_benchmark_markdown.py` | Több modell késleltetési benchmarkot futtat, és Markdown + JSON jelentéseket generál. |
+|------|---------|
+| `lint_markdown_cli.py` | Ellenőrzi a Markdown-kódblokkokat, hogy kiszűrje az elavult Foundry Local CLI-parancsmintákat. |
+| `export_benchmark_markdown.py` | Többmodelles késleltetési teljesítménytesztet futtat, és Markdown- és JSON-jelentéseket készít. |
 
-## 1. Markdown CLI Minta Ellenőrző
+## 1. Markdown CLI-mintákat ellenőrző linter
 
-A `lint_markdown_cli.py` szkenneli az összes nem fordított `.md` fájlt a nem engedélyezett Foundry Local CLI minták után **keretezett kódrészletekben** (``` ... ```). Az információs szöveg továbbra is említheti az elavult parancsokat történelmi kontextusban.
+`lint_markdown_cli.py` minden nem fordítási `.md` fájlt átvizsgál, hogy megtalálja a tiltott Foundry Local CLI-mintákat **a bekerített kódblokkokon belül** (``` ... ```). A tájékoztató jellegű prózai szöveg történeti háttérként továbbra is említheti az elavult parancsokat.
 
-### Elavult minták (blokkolva a kódrészletekben)
+### Elavult minták (A kódblokkokon belül letiltva)
 
-Az ellenőrző blokkolja az elavult CLI mintákat. Használj modern alternatívákat helyettük.
+A linter letiltja az elavult CLI-mintákat. Használj helyettük modern alternatívákat.
 
-### Kötelező cserék
-| Elavult | Használj helyette |
-|---------|-------------------|
-| `foundry model chat <a> "..."` | `foundry model run <a> --prompt "..."` |
-| `foundry model list --running` | `foundry model list` |
-| `foundry model list --cached` | `foundry cache list` |
-| `foundry model stats` | Benchmark szkript + rendszereszközök (`Feladatkezelő`, `nvidia-smi`) |
+### Kötelező helyettesítések
+| Elavult | Használd helyette |
+|------------|-------------|
+| `foundry model chat <a> "..."` | `foundry complete <a> "..."` |
+| `foundry model list` | `foundry model list` |
+| `foundry cache list` | `foundry cache list` |
+| `foundry model stats` | Teljesítményteszt-szkript + rendszereszközök (`Task Manager`, `nvidia-smi`) |
 | `foundry model benchmark` | `samples/session03/benchmark_oss_models.py` |
-| `foundry model list --available` | `foundry model list` |
+| `foundry model list` | `foundry model list` |
 
 ### Kilépési kódok
 | Kód | Jelentés |
-|-----|----------|
-| 0 | Nincs észlelt szabálysértés |
-| 1 | Egy vagy több elavult minta található |
+|------|---------|
+| 0 | Nem található szabálysértés |
+| 1 | Egy vagy több elavult mintát találtunk |
 
-### Helyi futtatás
-A repository gyökérkönyvtárából (ajánlott):
+### Futtatás helyben
+A tároló gyökérkönyvtárából (ajánlott):
 
 Windows (PowerShell):
 ```powershell
@@ -46,49 +46,49 @@ macOS / Linux:
 python Workshop/scripts/lint_markdown_cli.py --verbose
 ```
 
-### Pre-Commit Hook (Opcionális)
+### Pre-commit hook (Nem kötelező)
 ```bash
 echo "python Workshop/scripts/lint_markdown_cli.py" > .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 ```
-Ez blokkolja az elavult mintákat bevezető commitokat.
+Ez megakadályozza az elavult mintákat bevezető commitok létrehozását.
 
-### CI Integráció
-Egy GitHub Action munkafolyamat (`.github/workflows/markdown-cli-lint.yml`) futtatja az ellenőrzőt minden `main` és `Reactor` ágra történő push és pull request esetén. A hibás munkák javítása kötelező a merge előtt.
+### CI-integráció
+Egy GitHub Actions-munkafolyamat (`.github/workflows/markdown-cli-lint.yml`) minden push és pull request esetén futtatja a lintelőt a `main` és `Reactor` ágakon. A sikertelen feladatokat javítani kell az összevonás előtt.
 
 ### Új elavult minták hozzáadása
-1. Nyisd meg a `lint_markdown_cli.py` fájlt.
-2. Adj hozzá egy tuple-t `(regex, suggestion)` a `DEPRECATED` listához. Használj nyers stringet, és tartalmazz `\b` szóhatárokat, ahol szükséges.
-3. Futtasd az ellenőrzőt helyileg, hogy ellenőrizd a detektálást.
-4. Commitolj és pusholj; a CI érvényesíti az új szabályt.
+1. Nyisd meg `lint_markdown_cli.py`.
+2. Fűzz hozzá egy tuple-t `(regex, suggestion)` a `DEPRECATED` listához. Használj nyers karakterláncot, és adj meg `\b` szóhatárokat, ahol szükséges.
+3. Futtasd helyben a lintelőt az észlelés ellenőrzéséhez.
+4. Commitold és pushold a módosításokat; a CI érvényesíti az új szabályt.
 
-Példa hozzáadás:
+Példa a hozzáadásra:
 ```python
 DEPRECATED.append((r"\\bfoundry\\s+experimental\\s+foo\\b", "Remove experimental foo usage"))
 ```
 
 ### Magyarázó említések engedélyezése
-Mivel csak a keretezett kódrészletek vannak érvényesítve, elavult parancsokat biztonságosan leírhatsz narratív szövegben. Ha *muszáj* megmutatni őket keretben kontrasztként, adj meg egy keretezett blokkot **három backtick nélkül** (pl. behúzás vagy idézet), vagy írd át pszeudo formára.
+Mivel az ellenőrzés csak a bekerített kódblokkokra terjed ki, az elavult parancsokat biztonságosan leírhatod a magyarázó szövegben. Ha *mindenképpen* egy kódblokkban szeretnéd bemutatni őket az összehasonlítás kedvéért, adj hozzá olyan kódblokkot, amelyben **nincsenek** hármas fordított aposztrófok (például behúzással vagy idézőjelek közé téve) vagy írd át pszeudokódra.
 
-### Specifikus fájlok kihagyása (Haladó)
-Ha szükséges, helyezd el a régi példákat egy külön fájlban a repo-n kívül, vagy nevezd át más kiterjesztéssel a tervezés során. A fordított példányok szándékos kihagyása automatikus (az `translations` tartalmú útvonalak esetén).
+### Meghatározott fájlok kihagyása (Haladó)
+Szükség esetén a régi példákat külön, a tárolón kívüli fájlba teheted, vagy írás közben más kiterjesztést adhatsz nekik. A fordított másolatok szándékos kihagyása automatikus (az alábbiakat tartalmazó útvonalak esetén: `translations`).
 
-### Hibakeresés
+### Hibaelhárítás
 | Probléma | Ok | Megoldás |
-|----------|----|----------|
-| Az ellenőrző megjelöl egy általad frissített sort | Túl általános regex | Szűkítsd a mintát további szóhatárral (`\b`) vagy horgonyokkal |
-| CI hibát jelez, de helyileg nem | Eltérő Python verzió vagy nem commitolt változások | Futtasd újra helyileg, győződj meg róla, hogy tiszta a munkaterület, ellenőrizd a munkafolyamat Python verzióját (3.11) |
-| Ideiglenes megkerülés szükséges | Sürgős javítás | Azonnal alkalmazd a javítást; fontold meg egy ideiglenes branch és utólagos PR használatát (kerüld a megkerülő kapcsolók hozzáadását) |
+|-------|-------|-----------|
+| A linter jelez egy általad módosított sort | Túl tág reguláris kifejezés | Szűkítsd a mintát további szóhatárokkal (`\b`) vagy horgonyokkal |
+| A CI sikertelen, de helyben sikeres | Eltérő Python-verzió vagy nem commitolt módosítások | Futtasd újra helyben, ellenőrizd, hogy tiszta-e a munkakönyvtár, és nézd meg a munkafolyamat Python-verzióját (3.11) |
+| Ideiglenesen ki kell kerülni | Sürgős gyorsjavítás | Alkalmazd azonnal a javítást; fontold meg egy ideiglenes ág használatát, majd készíts egy utólagos PR-t (ne adj hozzá megkerülési kapcsolókat) |
 
 ### Indoklás
-A dokumentáció *aktuális* stabil CLI felülethez való igazítása csökkenti a workshop frusztrációt, elkerüli a tanulók zavartságát, és központosítja a teljesítménymérést karbantartott Python szkripteken keresztül, a sodródó CLI alparancsok helyett.
+A dokumentáció összehangolása a *jelenlegi* stabil CLI-felülettel megelőzi a műhelymunka fennakadásait, elkerüli a tanulók összezavarását, és a teljesítménymérést a karbantartott Python-szkriptekben összpontosítja, a folyamatosan változó CLI-alparancsok helyett.
 
 ---
-A workshop minőségi eszközláncának részeként karbantartva. Fejlesztésekhez (pl. automatikus javítási javaslatok vagy HTML jelentés generálás), nyiss egy issue-t vagy küldj be egy PR-t.
+A műhely minőségbiztosítási eszköztárának részeként karbantartva. Fejlesztési javaslatokhoz (például automatikus javítási javaslatok vagy HTML-jelentés készítése)nyiss egy issue-t vagy küldj be egy PR-t.
 
-## 2. Példa Ellenőrző Szkript
+## 2. Minták érvényesítésére szolgáló szkript
 
-A `validate_samples.py` ellenőrzi az összes Python példa fájlt szintaxis, importok és legjobb gyakorlatok betartása szempontjából.
+`validate_samples.py` Az összes Python-mintafájlt ellenőrzi szintaxis, importok és bevált gyakorlatoknak való megfelelés szempontjából.
 
 ### Használat
 ```bash
@@ -105,25 +105,25 @@ python scripts/validate_samples.py --verbose
 python scripts/validate_samples.py --summary
 ```
 
-### Mit ellenőriz
-- ✅ Python szintaxis érvényessége
-- ✅ Szükséges importok jelenléte
-- ✅ Hibakezelés megvalósítása (részletes mód)
-- ✅ Típusjelölések használata (részletes mód)
-- ✅ Funkció docstringek (részletes mód)
-- ✅ SDK referencia linkek (részletes mód)
+### Ellenőrzések
+- ✅ A Python-szintaxis érvényessége
+- ✅ A szükséges importok megléte
+- ✅ A hibakezelés megvalósítása (részletes mód)
+- ✅ Típusannotációk használata (részletes mód)
+- ✅ Függvények dokumentációs karakterláncai (részletes mód)
+- ✅ SDK-hivatkozások (részletes mód)
 
 ### Környezeti változók
-- `SKIP_IMPORT_CHECK=1` - Import ellenőrzés kihagyása
-- `SKIP_SYNTAX_CHECK=1` - Szintaxis ellenőrzés kihagyása
+- `SKIP_IMPORT_CHECK=1` - Importellenőrzés kihagyása
+- `SKIP_SYNTAX_CHECK=1` - Szintaxisellenőrzés kihagyása
 
 ### Kilépési kódok
-- `0` - Minden példa megfelelt az ellenőrzésen
-- `1` - Egy vagy több példa nem felelt meg
+- `0` - Minden minta megfelelt az ellenőrzésen
+- `1` - Egy vagy több minta nem felelt meg
 
-## 3. Példa Teszt Futtató
+## 3. Mintateszt-futtató
 
-A `test_samples.py` füstteszteket futtat az összes példán, hogy ellenőrizze, hibamentesen végrehajthatók-e.
+`test_samples.py` Füstteszteket futtat az összes mintán annak ellenőrzésére, hogy hibamentesen végrehajthatók-e.
 
 ### Használat
 ```bash
@@ -141,35 +141,35 @@ python scripts/test_samples.py --verbose
 ```
 
 ### Előfeltételek
-- Foundry Local szolgáltatás fut: `foundry service start`
-- Modellek betöltve: `foundry model run phi-4-mini`
-- Függőségek telepítve: `pip install -r requirements.txt`
+- A Foundry Local szolgáltatás fut: `foundry server start`
+- A modellek betöltve: `foundry run phi-4-mini`
+- A függőségek telepítve: `pip install -r requirements.txt`
 
-### Mit tesztel
-- ✅ A példa hibamentesen végrehajtható
-- ✅ A szükséges kimenet generálva van
+### Ellenőrzések
+- ✅ A minta futtatása futásidejű hibák nélkül végrehajtható
+- ✅ A szükséges kimenet létrejön
 - ✅ Megfelelő hibakezelés hiba esetén
 - ✅ Teljesítmény (végrehajtási idő)
 
 ### Környezeti változók
-- `FOUNDRY_LOCAL_ALIAS=phi-4-mini` - Teszteléshez használt modell
-- `TEST_TIMEOUT=30` - Időtúllépés mintánként másodpercben
+- `FOUNDRY_LOCAL_ALIAS=phi-4-mini` - A teszteléshez használandó modell
+- `TEST_TIMEOUT=30` - Mintánkénti időkorlát másodpercben
 
 ### Várható hibák
-Néhány teszt sikertelen lehet, ha opcionális függőségek nincsenek telepítve (pl. `ragas`, `sentence-transformers`). Telepítés:
+Néhány teszt sikertelen lehet, ha nem állnak rendelkezésre az opcionális függőségek (például: `ragas`, `sentence-transformers`). Telepítés ezzel:
 ```bash
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 ```
 
 ### Kilépési kódok
 - `0` - Minden teszt sikeres
 - `1` - Egy vagy több teszt sikertelen
 
-## 4. Benchmark Markdown Exportáló
+## 4. Benchmarkadatokat Markdownba exportáló eszköz
 
 Szkript: `export_benchmark_markdown.py`
 
-Reprodukálható teljesítménytáblázatot generál modellek számára.
+Reprodukálható teljesítménytáblázatot készít adott modellekhez.
 
 ### Használat
 ```powershell
@@ -178,28 +178,30 @@ python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b" --p
 
 ### Kimenetek
 | Fájl | Leírás |
-|------|--------|
-| `benchmark_report.md` | Markdown táblázat (átlag, p95, tokenek/másodperc, opcionális első token) |
-| `benchmark_report.json` | Nyers metrikák tömbje összehasonlításhoz és történethez |
+|------|-------------|
+| `benchmark_report.md` | Markdown-táblázat (átlag, p95, tokenek/mp, opcionálisan az első token ideje) |
+| `benchmark_report.json` | Nyers mérési adatokat tartalmazó tömb összehasonlításhoz és előzményekhez |
 
-### Opciók
-| Flag | Leírás | Alapértelmezett |
-|------|--------|-----------------|
-| `--models` | Modell aliasok vesszővel elválasztva | (kötelező) |
-| `--prompt` | Minden körben használt prompt | (kötelező) |
+### Beállítások
+| Jelző | Leírás | Alapértelmezett |
+|------|-------------|---------|
+| `--models` | Vesszővel elválasztott modellálnevek | (kötelező) |
+| `--prompt` | Az egyes körökben használt prompt | (kötelező) |
 | `--rounds` | Körök száma modellenként | 3 |
-| `--output` | Markdown kimeneti fájl | `benchmark_report.md` |
-| `--json` | JSON kimeneti fájl | `benchmark_report.json` |
-| `--fail-on-empty` | Nem nulla kilépés, ha minden benchmark sikertelen | kikapcsolva |
+| `--output` | Markdown-kimeneti fájl | `benchmark_report.md` |
+| `--json` | JSON-kimeneti fájl | `benchmark_report.json` |
+| `--fail-on-empty` | Nem nulla kilépési kód, ha minden benchmark sikertelen | ki |
 
-A `BENCH_STREAM=1` környezeti változó hozzáadja az első token késleltetési mérést.
+Környezeti változó `BENCH_STREAM=1` hozzáadja az első token késleltetésének mérését.
 
 ### Megjegyzések
-- Újrahasználja a `workshop_utils`-t a következetes modell bootstrap és cache érdekében.
-- Ha más munkakönyvtárból futtatják, a szkript útvonal visszaeséseket próbál meg a `workshop_utils` megtalálásához.
-- GPU összehasonlításhoz: futtasd egyszer, engedélyezd a gyorsítást a CLI konfigurációval, futtasd újra, és hasonlítsd össze a JSON-t.
+- Újra felhasználja a `workshop_utils` modelltöltés és gyorsítótárazás egységességének biztosításához.
+- Ha másik munkakönyvtárból futtatod, a szkript alternatív útvonalakon is megpróbálja megkeresni `workshop_utils`.
+- GPU-k összehasonlításához: futtasd egyszer, engedélyezd a gyorsítást a CLI-konfigurációban, majd futtasd újra és hasonlítsd össze a JSON-fájlokat.
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

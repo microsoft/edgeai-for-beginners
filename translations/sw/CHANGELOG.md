@@ -1,313 +1,341 @@
-# Mabadiliko ya Taarifa
+# Rekodi ya mabadiliko
 
-Mabadiliko yote muhimu kwa EdgeAI kwa Waheshimiwa wanadocument alipo hapa. Mradi huu unatumia ingizo za tarehe na mtindo wa Keep a Changelog (Imeongezwa, Imebadilishwa, Imerekebishwa, Imekutwa, Nyaraka, Imesogezwa).
+Mabadiliko yote muhimu ya EdgeAI for Beginners yameandikwa hapa. Mradi huu hutumia maingizo yenye tarehe na mtindo wa Keep a Changelog (Yaliyoongezwa, Yaliyobadilishwa, Yaliyorekebishwa, Yaliyoondolewa, Nyaraka, Yaliyohamishwa).
+
+## 2026-12-13
+
+### Yaliyobadilishwa
+- Imehamisha mifano ya wingu la Azure kutoka kwenye `2024-08-01-preview` endpoint yenye tarehe hadi API ya Microsoft Foundry Models v1 inayopatikana kwa ujumla katika `/openai/v1/`.
+- Imesasisha kiwango cha chini cha Python OpenAI SDK kuwa 3.68.0 katika mahitaji ya kozi na mifano ya usakinishaji.
+- Imeandika kwamba Foundry Local ni bidhaa ya GA huku kifurushi chake cha sasa cha Python SDK kikiwa bado Alpha kwenye PyPI na CLI yake ikiwa bado Preview; kozi inaendelea kutumia toleo la hivi karibuni la kifurushi cha Python kwa kuwa hakuna toleo la GA la Python SDK lililothibitishwa.
+- Imesasisha matoleo yaliyobandikwa ya vitegemezi vya Workshop hadi matoleo mapya zaidi yanayotumia kiwango cha chini cha Python 3.11 cha kozi: datasets 5.2.0, NumPy 2.4.6, pandas 3.1.2, scikit-learn 1.9.1, na Rich 15.0.0. NumPy 2.5 na scikit-learn 1.10 zinahitaji Python 3.12.
+- Imesasisha `requests` toleo lililobandikwa la Module08 kuwa 2.34.2.
+- Imehamisha sampuli na daftari la RAGAS la Kipindi cha 2 cha Workshop kutoka kwenye `ragas.metrics` instansi zilizopitwa na wakati na `evaluate()` mwito wa `ragas.metrics.collections` kwa kutumia `llm_factory`.
+- Imesasisha mifano ya LangChain na Semantic Kernel ya sampuli ya 10 ya Module08 kutumia LangChain 1.x `create_agent` na `async_client` ya Semantic Kernel pamoja na hoja za keyword `kernel.invoke` , na kuinua viwango vya chini vinavyolingana vya mahitaji.
+
+### Yaliyoondolewa
+- Imeondoa `asyncio` backport ya PyPI iliyopitwa na wakati kutoka sampuli za 09 na 10 za Module08; `asyncio` huja pamoja na Python.
+- Imeondoa utegemezi wa `langchain-community` ambao haukutumika kwenye sampuli ya 10 ya Module08.
+
+## 2026-12-12
+
+### Yaliyobadilishwa
+- Imesasisha mifano ya Foundry Local CLI kutumia `foundry run`, `foundry server`ya sasa, na amri za/akiba ya modeli.
+- Imefafanua kwamba Foundry Local huweka mlango unaobadilika na kwamba sampuli zinapaswa kutumia endpoint inayoonyeshwa na `foundry server status`.
+- Imeondoa madai yasiyoungwa mkono kuhusu jumla ya muda wa kozi na utendaji wa Phi Silica.
+- Imesasisha mwongozo wa Gemma na Qwen ili kutofautisha uzito wa modeli unaopatikana na masharti ya leseni, na kurejelea kadi za modeli za sasa.
+
+### Yaliyorekebishwa
+- Imerekebisha ulinganishaji wa uingizaji katika hati ya uthibitishaji ya Workshop na kosa la sintaksia la Python.
+- Imesasisha kiendeshi cha majaribio ya haraka cha Workshop ili kuendesha sampuli kama moduli na kutumia amri za sasa za hali ya Foundry Local.
+- Imerekebisha linter ya CLI ya Markdown ili kuruhusu `foundry model info`, `download`zinazoungwa mkono, na amri za `unload` ; imerejesha mifano yake ya Kiingereza na kuongeza majaribio ya uzuiaji wa hitilafu kurudi tena.
+- Imesasisha utegemezi wa Chainlit katika sampuli ya mazungumzo ya Module08 hadi toleo la sasa lenye viraka.
 
 ## 2025-10-30
 
-### Imeongezwa - Kuboresha Kamili kwa Wakala wa AI wa Module06
-- **Muunganisho wa Mfumo wa Wakala wa Microsoft** (`Module06/01.IntroduceAgent.md`):
-  - Sehemu kamili juu ya Mfumo wa Wakala wa Microsoft kwa maendeleo ya wakala tayari kwa uzalishaji
-  - Mifumo ya muunganisho wa kina na Foundry Local kwa uanzishaji wa edge
-  - Mifano ya usimamizi wa mawakala wengi kwa mifano maalum ya SLM
-  - Mifumo ya uanzishaji wa biashara pamoja na usimamizi wa rasilimali na ufuatiliaji
-  - Sifa za usalama na uzingatiaji kwa mifumo ya mawakala wa edge
-  - Mifano halisi ya utekelezaji (rejareja, huduma za afya, huduma kwa wateja)
+### Yaliyoongezwa - Maboresho Kamili ya Module06 AI Agents
+- **Ujumuishaji wa Microsoft Agent Framework** (`Module06/01.IntroduceAgent.md`):
+  - Sehemu kamili kuhusu Microsoft Agent Framework kwa ajili ya uundaji wa mawakala walio tayari kutumika katika uzalishaji
+  - Miundo ya kina ya ujumuishaji na Foundry Local kwa ajili ya uwekaji wa AI kwenye vifaa vya edge
+  - Mifano ya uratibu wa mawakala wengi kwa kutumia modeli maalumu za SLM
+  - Miundo ya uwekaji wa kiwango cha biashara yenye usimamizi na ufuatiliaji wa rasilimali
+  - Vipengele vya usalama na uzingatiaji wa kanuni kwa mifumo ya mawakala wa edge
+  - Mifano ya utekelezaji katika ulimwengu halisi (rejareja, huduma za afya, huduma kwa wateja)
 
-- **Mikakati ya Uanzishaji wa Wakala wa SLM kwa Uzalishaji**:
-  - **Foundry Local**: Taarifa ya kina ya wakati wa AI wa ngazi ya biashara kwa edge pamoja na usakinishaji, usanidi, na mifumo ya uzalishaji
-  - **Ollama**: Uanzishaji ulioimarishwa kwa jamii na ufuatiliaji wa kina na usimamizi wa mifano
-  - **VLLM**: Injini ya utambuzi yenye utendaji wa hali ya juu na mbinu za hali ya juu za uboreshaji na sifa za biashara
-  - Orodha za ukaguzi za uanzishaji wa uzalishaji na meza za kulinganisha kwa majukwaa yote matatu
+- **Mikakati ya Uwekaji wa SLM katika Uzalishaji**:
+  - **Foundry Local**: Nyaraka kamili za runtime ya AI ya edge ya kiwango cha biashara, zenye usakinishaji, usanidi na miundo ya uzalishaji
+  - **Ollama**: Uwekaji ulioboreshwa unaolenga jamii, wenye ufuatiliaji wa kina na usimamizi wa modeli
+  - **VLLM**: Injini ya uingizaji wa utendaji wa juu yenye mbinu za hali ya juu za uboreshaji na vipengele vya biashara
+  - Orodha za ukaguzi za uwekaji wa uzalishaji na majedwali ya ulinganisho kwa mifumo yote mitatu
 
-- **Ubunifu wa Mfumo wa SLM ulioboresha kwa Edge**:
-  - **ONNX Runtime**: Sehemu mpya kamili kwa uanzishaji wa wakala wa SLM kuvuka majukwaa
-  - Mifumo ya uanzishaji wa jumla kwenye Windows, Linux, macOS, iOS, na Android
-  - Chaguzi za kuharakisha vifaa (CPU, GPU, NPU) kwa utambuzi wa moja kwa moja
-  - Sifa za uzalishaji na uboreshaji maalum kwa mawakala
-  - Mifano kamili ya utekelezaji na muunganisho wa Mfumo wa Wakala wa Microsoft
+- **Maboresho ya Miundo ya SLM Iliyoboreshwa kwa Edge**:
+  - **ONNX Runtime**: Sehemu mpya ya kina kuhusu uwekaji wa mawakala wa SLM katika mifumo mbalimbali
+  - Miundo ya uwekaji ya jumla katika Windows, Linux, macOS, iOS na Android
+  - Chaguo za uharakishaji wa maunzi (CPU, GPU, NPU) pamoja na utambuzi wa kiotomatiki
+  - Vipengele vilivyo tayari kwa uzalishaji na uboreshaji maalumu kwa mawakala
+  - Mifano kamili ya utekelezaji yenye ujumuishaji wa Microsoft Agent Framework
 
-- **Marejeleo na Kusoma Zaidi**:
-  - Maktaba ya rasilimali ya kina yenye vyanzo 100+
-  - Makala za msingi za utafiti juu ya mawakala wa AI na Mifano Midogo ya Lugha
-  - Nyaraka rasmi kwa mifumo na zana kuu zote
-  - Ripoti za sekta, uchambuzi wa soko, na viwango vya kiufundi
-  - Rasilimali za elimu, mikutano, na vikao vya jamii
-  - Vigezo, maelezo, na mifumo ya uzingatiaji
+- **Marejeleo na Usomaji Zaidi**:
+  - Maktaba pana ya nyenzo yenye vyanzo zaidi ya 100 vinavyoaminika
+  - Makala muhimu za utafiti kuhusu mawakala wa AI na Small Language Models
+  - Nyaraka rasmi za mifumo na zana zote kuu
+  - Ripoti za sekta, uchanganuzi wa soko na vipimo vya kiufundi
+  - Nyenzo za elimu, mikutano na majukwaa ya jamii
+  - Viwango, vipimo na mifumo ya uzingatiaji wa kanuni
 
-### Imabadilishwa - Mabadiliko ya Maudhui ya Module06
-- **Malengo ya Kujifunza yaliyoboreshwa**: Imeongezwa ustadi wa Mfumo wa Wakala wa Microsoft na uwezo wa uanzishaji wa edge
-- **Lengo la Uzalishaji**: Ilisogezwa kutoka kwa dhana kwenda miongozo tayari kwa utekelezaji na mifano ya uzalishaji
-- **Mifano ya Msimbo**: Imeboreshwa mifano yote kwa kutumia mifumo ya hivi punde ya SDK na mbinu bora
-- **Mifumo ya Usanifu**: Imeongezwa usanifu wa mawakala wenye ngazi nyingi na uratibu kutoka edge kwenda mawinguni
-- **Uboreshaji wa Utendaji**: Umeimarishwa na usimamizi wa rasilimali na mapendekezo ya upanuzi wa moja kwa moja
+### Yaliyobadilishwa - Usasishaji wa Maudhui ya Module06
+- **Malengo ya Kujifunza Yaliyoboreshwa**: Imeongeza umahiri wa Microsoft Agent Framework na uwezo wa uwekaji wa edge
+- **Mwelekeo wa Uzalishaji**: Imehamisha mwelekeo kutoka maelezo ya dhana hadi mwongozo ulio tayari kwa utekelezaji, wenye mifano ya uzalishaji
+- **Mifano ya Msimbo**: Imesasisha mifano yote kutumia miundo ya kisasa ya SDK na mbinu bora
+- **Miundo ya Usanifu**: Imeongeza usanifu wa mawakala wa ngazi mbalimbali na uratibu kati ya edge na wingu
+- **Uboreshaji wa Utendaji**: Imeboresha kwa mapendekezo ya usimamizi wa rasilimali na kuongeza ukubwa kiotomatiki
 
 ### Nyaraka - Uboreshaji wa Muundo wa Module06
-- **Ufunuo Kamili wa Mfumo wa Wakala**: Kuanzia dhana za msingi hadi uanzishaji wa biashara
-- **Mikakati ya Uanzishaji wa Uzalishaji**: Mwongozo kamili kwa Foundry Local, Ollama, na VLLM
-- **Uboreshaji wa Uvukaji Majukwaa**: Imeongezwa ONNX Runtime kwa uanzishaji wa jumla
-- **Maktaba ya Rasilimali**: Marejeleo mengi kwa kujifunza zaidi na utekelezaji
+- **Ufikiaji Kamili wa Agent Framework**: Kuanzia dhana za msingi hadi uwekaji wa kiwango cha biashara
+- **Mikakati ya Uwekaji wa Uzalishaji**: Miongozo kamili ya Foundry Local, Ollama na VLLM
+- **Uboreshaji wa Mifumo Mbalimbali**: Imeongeza ONNX Runtime kwa uwekaji wa jumla
+- **Maktaba ya Nyenzo**: Marejeleo mengi kwa ajili ya kuendelea kujifunza na kutekeleza
 
-### Imeongezwa - Sasisho la Nyaraka za Itifaki ya Muktadha wa Mfano (MCP) wa Module06
-- **Ubadilishaji wa Utangulizi wa MCP** (`Module06/03.IntroduceMCP.md`):
-  - Imesasishwa na vipimo vya hivi punde vya MCP kutoka modelcontextprotocol.io (toleo la 2025-06-18)
-  - Imeongezwa mfano rasmi wa USB-C kwa miunganisho ya kawaida ya programu za AI
-  - Sehemu ya usanifu imeboreshwa na muundo rasmi wa tabaka mbili (Tabaka la Data + Tabaka la Usafirishaji)
-  - Uandishi wa kina wa misingi ya msingi na uchambuzi wa misingi ya seva (Zana, Rasilimali, Michocheo) na misingi ya mteja (Kuchambua, Kushawishi, Kuingiza kumbukumbu)
+### Yaliyoongezwa - Usasishaji wa Nyaraka za Model Context Protocol ya Module06 (MCP) Usasishaji wa Nyaraka
+- **Uboreshaji wa Utangulizi wa MCP** (`Module06/03.IntroduceMCP.md`):
+  - Imesasishwa kwa vipimo vya hivi karibuni vya MCP kutoka modelcontextprotocol.io (toleo la 2025-06-18)
+  - Imeongeza ulinganisho rasmi wa USB-C unaoonyesha miunganisho sanifu ya programu za AI
+  - Imesasisha sehemu ya usanifu kwa muundo rasmi wa tabaka mbili (Tabaka la Data + Tabaka la Usafirishaji)
+  - Imeboresha nyaraka za vipengele vya msingi kwa kuongeza vipengele vya seva (Zana, Rasilimali, Vidokezo) na vipengele vya mteja (Sampuli, Ufafanuzi, Uwekaji kumbukumbu)
 
-- **Marejeleo na Rasilimali Kamili za MCP**:
-  - Imeongezwa kiungo cha **MCP kwa Waanziaji** (https://aka.ms/mcp-for-beginners) 
-  - Nyaraka rasmi za MCP na vipimo (modelcontextprotocol.io)
-  - Rasilimali za maendeleo zikiwemo MCP Inspector na mifano ya marejeleo
-  - Viwango vya kiufundi (JSON-RPC 2.0, Schema ya JSON, OpenAPI, Matukio Yanayotumwa na Seva)
+- **Marejeleo na Nyenzo Kamili za MCP**:
+  - Imeongeza **MCP kwa Wanaoanza** kiungo (https://aka.ms/mcp-for-beginners) 
+  - Nyaraka na vipimo rasmi vya MCP (modelcontextprotocol.io)
+  - Nyenzo za uendelezaji, zikiwemo MCP Inspector na utekelezaji wa marejeleo
+  - Viwango vya kiufundi (JSON-RPC 2.0, JSON Schema, OpenAPI, Server-Sent Events)
 
 
-### Imeongezwa - Muunganisho wa Qualcomm QNN wa Module04
-- **Sehemu Mpya 7: Suite ya Uboreshaji ya Qualcomm QNN** (`Module04/05.QualcommQNN.md`):
-  - Mwongozo wa kina wa mistari 400+ unaohusu mfumo mmoja wa utambuzi wa AI wa Qualcomm
-  - Ufunuo wa kina wa kompyuta mseto (Hexagon NPU, Adreno GPU, Kryo CPU)
-  - Uboreshaji unaojali vifaa kwa majukwaa ya Snapdragon na mgawanyo wa kazi unaojifunza
-  - Mbinu za hali ya juu za kuhesabu (INT8, INT16, uwiano mchanganyiko) kwa uanzishaji wa simu
-  - Uboreshaji wa utambuzi wa ufanisi wa nguvu kwa vifaa vinavyotumia betri na programu halisi za wakati
-  - Mwongozo kamili wa usakinishaji na usanidi wa mazingira wa QNN SDK
-  - Mifano ya vitendo: Ubadilishaji wa PyTorch kwenda QNN, uboreshaji wa nyuma nyingi, kizazi cha binary cha muktadha
-  - Mbinu za hali ya juu za matumizi: usanidi maalum wa nyuma, kuhesabu kwa nguvu inayobadilika, uchambuzi wa utendaji
-  - Sehemu kamili ya utatuzi wa matatizo na rasilimali za jamii
+### Yaliyoongezwa - Ujumuishaji wa Qualcomm QNN wa Module04
+- **Sehemu Mpya ya 7: Qualcomm QNN Optimization Suite** (`Module04/05.QualcommQNN.md`):
+  - Mwongozo kamili wenye zaidi ya mistari 400 kuhusu mfumo wa pamoja wa uingizaji wa AI wa Qualcomm
+  - Maelezo ya kina kuhusu kompyuta mseto (Hexagon NPU, Adreno GPU, Kryo CPU)
+  - Uboreshaji unaozingatia maunzi kwa majukwaa ya Snapdragon, wenye usambazaji mahiri wa mzigo wa kazi
+  - Mbinu za hali ya juu za quantization (INT8, INT16, usahihi mchanganyiko) kwa uwekaji kwenye vifaa vya mkononi
+  - Uboreshaji wa uingizaji unaotumia nishati kwa ufanisi kwa vifaa vinavyotumia betri na programu za wakati halisi
+  - Mwongozo kamili wa usakinishaji wenye usanidi wa QNN SDK na mazingira
+  - Mifano ya vitendo: ubadilishaji wa PyTorch hadi QNN, uboreshaji wa backend nyingi, utengenezaji wa binary ya muktadha
+  - Miundo ya matumizi ya hali ya juu: usanidi maalumu wa backend, quantization inayobadilika, uchanganuzi wa utendaji
+  - Sehemu kamili ya utatuzi wa matatizo na nyenzo za jamii
 
 - **Muundo wa Module04 ulioboreshwa**:
-  - README.md imesasishwa kwa kuongeza sehemu 7 zinazoendelea (zilikuwa 6)
-  - Qualcomm QNN imeongezwa kwenye meza ya viwango vya utendaji (uboresha kasi 5-15x, kupunguza kumbukumbu 50-80%)
-  - Matokeo ya kina ya kujifunza kuhusu uanzishaji wa AI wa simu na uboreshaji wa nguvu
+  - Imesasisha README.md kujumuisha sehemu 7 zinazoendelea hatua kwa hatua (zilikuwa 6)
+  - Imeongeza Qualcomm QNN kwenye jedwali la vipimo vya utendaji (Kuongezeka kwa kasi ya utendaji mara 5-15, kupungua kwa matumizi ya kumbukumbu kwa asilimia 50-80)
+  - Matokeo kamili ya kujifunza kwa ajili ya uwekaji wa AI kwenye vifaa vya mkononi na uboreshaji wa matumizi ya nishati
 
-### Imabadilishwa - Sasisho za Nyaraka za Module04
+### Yaliyobadilishwa - Masasisho ya Nyaraka za Module04
 - **Uboreshaji wa nyaraka za Microsoft Olive** (`Module04/03.MicrosoftOlive.md`):
-  - Imeongezwa sehemu ya "Hifadhi za Mapishi za Olive" yenye mapishi 100+ ya uboreshaji uliotengenezwa awali
-  - Ufunuo wa kina wa familia za mifano zinazounga mkono (Phi, Llama, Qwen, Gemma, Mistral, DeepSeek)
-  - Mifano ya matumizi ya vitendo kwa ubinafsishaji wa mapishi na michango ya jamii
-  - Uboreshaji wa viwango vya utendaji na miongozo ya muunganisho
+  - Imeongeza sehemu kamili ya "Hifadhi ya Olive Recipes" inayohusu mapishi zaidi ya 100 ya uboreshaji yaliyotayarishwa awali
+  - Maelezo ya kina kuhusu familia za modeli zinazoungwa mkono (Phi, Llama, Qwen, Gemma, Mistral, DeepSeek)
+  - Mifano ya vitendo ya kubinafsisha mapishi na michango ya jamii
+  - Imeboresha kwa vipimo vya utendaji na mwongozo wa ujumuishaji
 
-- **Upangishaji upya wa Sehemu katika Module04**:
-  - Apple MLX imesogezwa kwenye Sehemu ya 5 (ilikuwa Sehemu ya 6)
-  - Mwisho wa mchakato umehamishwa kwenye Sehemu ya 6 (ilikuwa Sehemu ya 7)  
-  - Qualcomm QNN imewekwa kama Sehemu ya 7 (lengo maalum la simu/edge)
-  - Marejeleo yote ya faili na viungo vya urambazaji vimesasishwa ipasavyo
+- **Kupanga upya sehemu katika Module04**:
+  - Apple MLX imehamishwa hadi Sehemu ya 5 (ilikuwa Sehemu ya 6)
+  - Muhtasari wa Mchakato umehamishwa hadi Sehemu ya 6 (ilikuwa Sehemu ya 7)  
+  - Qualcomm QNN imewekwa kama Sehemu ya 7 (maalumu kwa vifaa vya mkononi/inayolenga edge)
+  - Imesasisha marejeleo yote ya faili na viungo vya urambazaji ipasavyo
 
-### Imerekebishwa - Ukaguzi wa Sampuli za Warsha
-- **Ukaguzi na ukarabati wa chat_bootstrap.py**:
-  - Kisemezo cha kuingiza kilichoharibika kimerekebishwa (`util.util.workshop_utils` → `util.workshop_utils`)
-  - Faili la `__init__.py` lililokosekana limeundwa ndani ya pakiti ya util kwa utambuzi sahihi wa moduli ya Python
-  - Vitegemezi muhimu (openai, foundry-local-sdk) vimesakinishwa kwenye mazingira ya conda
-  - Ukaguzi wa utekelezaji wa sampuli umefanikiwa kwa michocheo ya chaguo na ile ya kawaida
-  - Uthibitisho wa muunganisho na huduma ya Foundry Local na upakiaji wa mfano (phi-4-mini na uboreshaji wa CUDA)
+### Yaliyorekebishwa - Uthibitishaji wa Sampuli za Workshop
+- **chat_bootstrap.py uthibitishaji na urekebishaji**:
+  - Imerekebisha kauli ya import iliyoharibika (`util.util.workshop_utils` → `util.workshop_utils`)
+  - Imeunda `__init__.py` iliyokosekana kwenye kifurushi cha util kwa ajili ya utatuzi sahihi wa moduli za Python
+  - Imesakinisha vitegemezi vinavyohitajika (openai, foundry-local-sdk) katika mazingira ya conda
+  - Imethibitisha kwa mafanikio utekelezaji wa sampuli kwa kutumia prompt za kawaida na maalumu
+  - Imethibitisha ujumuishaji na huduma ya Foundry Local na upakiaji wa modeli (phi-4-mini yenye uboreshaji wa CUDA)
 
-### Nyaraka - Sasisho kamili za Mwongozo
-- **Mapangilio makubwa ya README.md ya Module04**:
-  - Qualcomm QNN imeongezwa kama mfumo mkubwa wa uboreshaji pamoja na OpenVINO, Olive, MLX
-  - Matokeo ya kujifunza ya sura yamesasishwa kujumuisha uanzishaji wa AI wa simu na uboreshaji wa nguvu
-  - Jedwali la kulinganisha utendaji limeimarishwa kwa vitengo vya QNN na matumizi ya simu/edge
-  - Mchakato wa mantiki umehifadhiwa kutoka kwa suluhisho za biashara hadi uboreshaji wa majukwaa maalum
+### Nyaraka - Masasisho Kamili ya Mwongozo
+- **Muundo mpya kamili wa Module04 README.md**:
+  - Imeongeza Qualcomm QNN kama mfumo mkuu wa uboreshaji pamoja na OpenVINO, Olive na MLX
+  - Imesasisha matokeo ya kujifunza ya sura ili yajumuishe uwekaji wa AI kwenye vifaa vya mkononi na uboreshaji wa matumizi ya nishati
+  - Imeboresha jedwali la ulinganisho wa utendaji kwa vipimo vya QNN na matumizi ya/edge kwenye vifaa vya mkononi
+  - Imehifadhi mfuatano wenye mantiki kutoka suluhisho za biashara hadi uboreshaji mahususi kwa majukwaa
 
-- **Marejeleo ya ndani na urambazaji**:
-  - Viungo vyote vya ndani na marejeleo ya faili vimesasishwa kwa nambari mpya za sehemu
-  - Maelezo ya mchakato wa warsha yameboreshwa kujumuisha mazingira ya simu, dawati, na mawingu
-  - Viungo vya rasilimali vya kina kwa mfumo wa maendeleo ya Qualcomm vimeongezwa
+- **Marejeleo mtambuka na urambazaji**:
+  - Imesasisha viungo vyote vya ndani na marejeleo ya faili kwa ajili ya nambari mpya za sehemu
+  - Imeboresha maelezo ya muhtasari wa mchakato ili yajumuishe mazingira ya vifaa vya mkononi, kompyuta za mezani na wingu
+  - Imeongeza viungo kamili vya nyenzo za mfumo ikolojia wa wasanidi programu wa Qualcomm
 
 ## 2025-10-08
 
-### Imeongezwa - Sasisho Kamili la Warsha
-- **Uandishi upya kamili wa README.md ya Warsha**:
-  - Utangulizi kamili ulioelezea thamani ya Edge AI (faragha, utendaji, gharama)
-  - Malengo 6 ya msingi ya kujifunza yenye ustadi wa kina
-  - Jedwali la matokeo ya kujifunza yenye vitu vinavyotolewa na matriki ya ustadi
-  - Sehemu ya ujuzi wa kazi kwa ajili ya taaluma inayohusiana
-  - Mwongozo wa kuanza haraka pamoja na mahitaji ya awali na hatua 3 za usanidi
-  - Meza za rasilimali kwa mifano ya Python (faili 8 zenye muda wa uendeshaji)
-  - Meza ya daftari za Jupyter (daftari 8 zenye viwango vya ugumu)
-  - Meza ya nyaraka (nyaraka kuu 7 zenye mwongozo wa "Tumia Wakati")
-  - Mapendekezo ya njia za kujifunza kwa ngazi tofauti za ustadi
+### Yaliyoongezwa - Usasishaji Kamili wa Workshop
+- **Uandikaji upya kamili wa Workshop README.md**:
+  - Imeongeza utangulizi kamili unaoeleza thamani ya Edge AI (faragha, utendaji, gharama)
+  - Imeunda malengo 6 ya msingi ya kujifunza yenye umahiri uliofafanuliwa kwa kina
+  - Imeongeza jedwali la matokeo ya kujifunza lenye kazi za kuwasilisha na matriki ya umahiri
+  - Imejumuisha sehemu ya ujuzi unaotayarisha kwa taaluma ili kuendana na mahitaji ya sekta
+  - Imeongeza mwongozo wa kuanza haraka wenye mahitaji ya awali na usanidi wa hatua 3
+  - Imeunda majedwali ya nyenzo za sampuli za Python (faili 8 zenye muda wa utekelezaji)
+  - Imeongeza jedwali la daftari za Jupyter (madaftari 8 yenye ukadiriaji wa ugumu)
+  - Imeunda jedwali la nyaraka (nyaraka 7 muhimu zenye mwongozo wa "Wakati wa Kutumia")
+  - Imeongeza mapendekezo ya njia za kujifunza kwa viwango tofauti vya ujuzi
 
-- **Miundombinu ya ukaguzi na majaribio ya Warsha**:
-  - Undwa `scripts/validate_samples.py` - Zana kamili ya ukaguzi kwa sarufi, kuingiza, na mbinu bora
-  - Undwa `scripts/test_samples.py` - Kimbiaji wa mtihani wa moshi kwa mifano yote ya Python
-  - Nyaraka za ukaguzi zimeongezwa `scripts/README.md`
+- **Miundombinu ya uthibitishaji na majaribio ya Workshop**:
+  - Imeunda `scripts/validate_samples.py` - Zana kamili ya uthibitishaji wa sintaksia, imports na mbinu bora
+  - Imeunda `scripts/test_samples.py` - Kiendeshi cha majaribio ya haraka cha sampuli zote za Python
+  - Imeongeza nyaraka za uthibitishaji kwenye `scripts/README.md`
 
 - **Nyaraka kamili**:
-  - Undwa `SAMPLES_UPDATE_SUMMARY.md` - Mwongozo wa mistari 400+ unaofunika maboresho yote
-  - Undwa `UPDATE_COMPLETE.md` - Muhtasari wa utekelezaji wa sasisho
-  - Undwa `QUICK_REFERENCE.md` - Kadi ya kumbukumbu ya haraka kwa Warsha
+  - Imeunda `SAMPLES_UPDATE_SUMMARY.md` - Mwongozo wa kina wenye zaidi ya mistari 400 unaoeleza maboresho yote
+  - Imeunda `UPDATE_COMPLETE.md` - Muhtasari wa kiutendaji wa kukamilika kwa usasishaji
+  - Imeunda `QUICK_REFERENCE.md` - Kadi ya marejeleo ya haraka ya Workshop
 
-### Imabadilishwa - Uboreshaji wa Mifano ya Python ya Warsha
-- **Mifano 8 yote ya Python imesasishwa kwa mbinu bora**:
-  - Uboreshaji wa usindikaji wa makosa kwa vitengo vya jaribu-baini kwa shughuli zote za I/O
-  - Imeongezwa aina za aina za data na mistari kamili ya maelezo ya docstrings
-  - Kutekelezwa kwa mtindo thabiti wa uandishi wa kumbukumbu [INFO]/[ERROR]/[RESULT]
-  - Ulinzi wa kuingiza hiari kwa vidokezo vya usakinishaji
-  - Uboreshaji wa maoni ya mtumiaji katika mifano yote
+### Yaliyobadilishwa - Usasishaji wa Sampuli za Python za Workshop
+- **Sampuli zote 8 za Python zimesasishwa kwa mbinu bora**:
+  - Udhibiti wa hitilafu umeboreshwa kwa vizuizi vya try-except kuzunguka shughuli zote za I/O
+  - Imeongeza vidokezo vya aina na docstring za kina
+  - Imetekeleza muundo thabiti wa [INFO]/[ERROR]/[RESULT] uwekaji kumbukumbu
+  - Imelinda imports za hiari kwa vidokezo vya usakinishaji
+  - Imeboresha maoni kwa mtumiaji katika sampuli zote
 
 - **session01/chat_bootstrap.py**:
-  - Uboreshaji wa kuanzisha mteja na ujumbe wa makosa ya kina
-  - Uboreshaji wa usindikaji wa makosa wakati wa kuvuja kwa data na ukaguzi wa vipande
-  - Uboreshaji wa utambuzi wa makosa maalum ya huduma wasiopatikana
+  - Uanzishaji wa mteja umeboreshwa kwa ujumbe kamili wa hitilafu
+  - Udhibiti wa hitilafu za utiririshaji umeboreshwa kwa uthibitishaji wa vipande
+  - Imeongeza udhibiti bora wa vighairi huduma isipatikane
 
 - **session02/rag_pipeline.py**:
-  - Imeongezwa ulinzi wa kuingiza kwa sentence-transformers na vidokezo vya usakinishaji
-  - Uboreshaji wa usindikaji wa makosa wa uingizaji na utengenezaji
-  - Uboreshaji wa muundo wa matokeo kwa matokeo yaliyopangwa
+  - Imeongeza vizuizi vya import kwa sentence-transformers pamoja na vidokezo vya usakinishaji
+  - Udhibiti wa hitilafu umeboreshwa kwa shughuli za uwekaji wa vekta na uzalishaji
+  - Uumbizaji wa matokeo umeboreshwa kwa matokeo yaliyopangwa
 
 - **session02/rag_eval_ragas.py**:
-  - Kuingiza hiari kulilindwa (ragas, datasets) kwa ujumbe wa makosa wa kirafiki kwa mtumiaji
-  - Imeongezwa usindikaji wa makosa kwa vipimo vya tathmini
-  - Uboreshaji wa muundo wa matokeo ya tathmini
+  - Imelinda imports za hiari (ragas, datasets) kwa ujumbe rahisi kueleweka kwa watumiaji
+  - Imeongeza udhibiti wa hitilafu kwa vipimo vya tathmini
+  - Uumbizaji wa matokeo umeboreshwa kwa matokeo ya tathmini
 
 - **session03/benchmark_oss_models.py**:
-  - Kutekeleza kupungua kwa heshima (kuendelea hata ikiwa modeli zinashindwa)
-  - Imeongezwa ripoti za maendeleo za kina na usindikaji wa makosa kwa kila modeli
-  - Uboreshaji wa kalkulisho takwimu na utatuzi wa makosa ya kina
+  - Imetekeleza upunguzaji wa utendaji kwa utaratibu (huendelea hata modeli zinaposhindwa)
+  - Imeongeza taarifa za kina za maendeleo na udhibiti wa hitilafu kwa kila modeli
+  - Ukokotoaji wa takwimu umeboreshwa kwa urejeshaji kamili wa hitilafu
 
 - **session04/model_compare.py**:
-  - Imeongezwa aina za taarifa (Aina za kurudisha za Tuple)
-  - Uboreshaji wa muundo wa matokeo kwa matokeo ya JSON yaliyopangwa
-  - Kutekeleza usindikaji wa makosa kwa kila modeli na utatuzi
+  - Imeongeza vidokezo vya aina (aina za matokeo za Tuple)
+  - Uumbizaji wa matokeo umeboreshwa kwa matokeo ya JSON yaliyopangwa
+  - Imetekeleza udhibiti wa hitilafu kwa kila modeli pamoja na urejeshaji
 
 - **session05/agents_orchestrator.py**:
-  - Uboreshaji wa Agent.act() na docstrings za kina
-  - Imeongezwa usindikaji wa makosa kwa njia ya mtiririko wa hatua kwa hatua wa uandishi wa kumbukumbu
-  - Uboreshaji wa usimamizi wa kumbukumbu na ufuatiliaji wa hali
+  - Imeboresha Agent.act() kwa docstring kamili
+  - Imeongeza udhibiti wa hitilafu za pipeline pamoja na uwekaji kumbukumbu wa kila hatua
+  - Usimamizi wa kumbukumbu na ufuatiliaji wa hali umeboreshwa
 
 - **session06/models_router.py**:
-  - Uboreshaji wa nyaraka za kazi kwa vipengele vyote vya usafirishaji
-  - Imeongezwa uandishi wa kumbukumbu wa kina katika kazi ya route()
-  - Uboreshaji wa matokeo ya mtihani kwa matokeo yaliyopangwa
+  - Imeboresha nyaraka za kitendaji kwa vipengele vyote vya uelekezaji
+  - Imeongeza uwekaji kumbukumbu wa kina katika() kitendaji cha route
+  - Matokeo ya majaribio yameboreshwa kwa matokeo yaliyopangwa
 
 - **session06/models_pipeline.py**:
-  - Imeongezwa usindikaji wa makosa kwa kazi ya msaidizi chat()
-  - Uboreshaji wa pipeline() na uandishi wa kumbukumbu wa hatua na ripoti za maendeleo
-  - Uboreshaji wa main() na utatuzi wa makosa wa kina
+  - Imeongeza udhibiti wa hitilafu kwenye() kitendaji saidizi cha chat
+  - Imeboresha pipeline() kwa uwekaji kumbukumbu wa hatua na taarifa za maendeleo
+  - Imeboresha main() kwa urejeshaji kamili wa hitilafu
 
-### Nyaraka - Uboreshaji wa Nyaraka za Warsha
-- README.md kuu imesasishwa na sehemu ya Warsha inayoonyesha njia ya kujifunza kwa vitendo
-- STUDY_GUIDE.md imeboreshwa na sehemu ya Warsha yenye:
-  - Malengo ya kujifunza na maeneo ya mkazo wa masomo
-  - Maswali ya kujipima mwenyewe
+### Nyaraka - Uboreshaji wa Nyaraka za Workshop
+- Imesasisha README.md kuu kwa kuongeza sehemu ya Workshop inayoangazia njia ya kujifunza kwa vitendo
+- Imeboresha STUDY_GUIDE.md kwa kuongeza sehemu kamili ya Workshop inayojumuisha:
+  - Malengo ya kujifunza na maeneo ya kuzingatia katika masomo
+  - Maswali ya kujitathmini
   - Mazoezi ya vitendo yenye makadirio ya muda
-  - Ugawaji wa muda kwa masomo ya mda mrefu na sehemu
-  - Warsha imeongezwa kwenye templeti ya ufuatiliaji wa maendeleo
-- Mwongozo wa ugawaji wa muda umesasishwa kutoka saa 20 hadi saa 30 (ikiwa ni pamoja na Warsha)
-- Maelezo ya sampuli za Warsha na matokeo ya kujifunza yameongezwa kwenye README
+  - Mgao wa muda kwa masomo ya muda wote na ya muda wa ziada
+  - Imeongeza Workshop kwenye kiolezo cha kufuatilia maendeleo
+- Imesasisha mwongozo wa mgao wa muda kutoka saa 20 hadi saa 30 (pamoja na Workshop)
+- Imeongeza maelezo ya sampuli za Workshop na matokeo ya kujifunza kwenye README
 
-### Imerekebishwa
-- Matumizi yasiyolingana ya usindikaji makosa kwa sampuli za Warsha yamepitishwa
-- Makosa ya kuingiza utegemezi hiari yamerekebishwa kwa kinga zinazofaa
-- Aina za data zilizokosekana katika kazi muhimu zimebadilishwa
-- Maoni ya mtumiaji yasiyotosheleza katika hali za makosa yameboreshwa
-- Masuala ya ukaguzi yamerekebishwa na miundombinu kamili ya majaribio
+### Yaliyorekebishwa
+- Imesuluhisha miundo isiyolingana ya udhibiti wa hitilafu katika sampuli za Workshop
+- Imerekebisha hitilafu za uingizaji wa vitegemezi vya hiari kwa kutumia vizuizi sahihi
+- Imerekebisha vidokezo vya aina vilivyokosekana katika vitendaji muhimu
+- Imeshughulikia maoni yasiyotosha kwa mtumiaji wakati wa hitilafu
+- Imerekebisha matatizo ya uthibitishaji kwa kutumia miundombinu kamili ya majaribio
 
 ---
 
 ## 2025-09-23
 
-### Imabadilishwa - Uboreshaji Mkubwa wa Module 08
-- **Kuendana kwa kina na mifumo ya hifadhidata ya Microsoft Foundry-Local**
-  - Mifano yote ya msimbo imesasishwa kwa kutumia usimamizi wa kisasa wa `FoundryLocalManager` na muunganisho wa OpenAI SDK
-  - Mabadilishano yaliyopita ya `requests` ya mikono yamebadilishwa na matumizi sahihi ya SDK
-  - Mifumo ya utekelezaji imeendana na nyaraka rasmi za Microsoft na mifano
+### Imebadilishwa - Uboreshaji Mkuu wa Module 08
+- **Ulinganifu wa kina na mifumo ya hazina ya Microsoft Foundry-Local**
+  - Mifano yote ya msimbo imesasishwa ili kutumia `FoundryLocalManager` na muunganisho wa OpenAI SDK
+  - Imeondoa simu za mikono zilizopitwa na wakati `requests` na kuzibadilisha kwa matumizi sahihi ya SDK
+  - Mifumo ya utekelezaji imewekwa sambamba na nyaraka na mifano rasmi ya Microsoft
 
-- **Ubadilishaji wa 05.AIPoweredAgents.md**:
-  - Usimamizi wa mawakala wengi umesasishwa kutumia mifumo ya hivi punde ya SDK
-  - Utekelezaji wa mratibu umeongezwa kwa vipengele vya hali ya juu (minyororo ya maoni, ufuatiliaji wa utendaji)
-  - Umeongezwa usindikaji wa makosa wa kina na ukaguzi wa afya ya huduma
-  - Kurejelea mifano ya ndani ya `samples/05/multi_agent_orchestration.ipynb`
-  - Mifano ya wito wa kazi imesasishwa kutumia parameter mpya ya `tools` badala ya `functions` iliyopitwa
-  - Mikakati ya uanzishaji kwa uzalishaji ikiwa na ufuatiliaji na takwimu za utendaji
+- **Uboreshaji wa 05.AIPoweredAgents.md**:
+  - Uratibu wa mawakala wengi umesasishwa ili kutumia mifumo ya kisasa ya SDK
+  - Utekelezaji wa mratibu umeboreshwa kwa vipengele vya hali ya juu (mizunguko ya mrejesho, ufuatiliaji wa utendaji)
+  - Ushughulikiaji wa kina wa hitilafu na ukaguzi wa hali ya huduma umeongezwa
+  - Marejeleo yanayofaa kwa sampuli za ndani yameunganishwa (`samples/05/multi_agent_orchestration.ipynb`)
+  - Mifano ya kuita vitendaji imesasishwa ili kutumia ya kisasa `tools` parameta badala ya ile iliyopitwa na wakati `functions`
+  - Mifumo iliyo tayari kwa uzalishaji imeongezwa, pamoja na ufuatiliaji na takwimu
 
-- **Uandishi Kamili wa 06.ModelsAsTools.md**:
-  - Kurejeshwa kwa rejista ya zana za msingi na utekelezaji wa mpelelezi wa mifumo ya akili
-  - Uteuzi wa mifano unategemea maneno muhimu kwa aina tofauti za kazi (ya jumla, ufafanuzi, msimbo, ubunifu)
-  - Muunganisho wa usanidi wa mazingira na mgawanyo mbadala wa mifano
-  - Uboreshaji wa ufuatiliaji wa afya ya huduma na usindikaji wa makosa
-  - Mikakati ya uanzishaji wa uzalishaji ikiwa na ufuatiliaji wa maombi na ufuatiliaji wa utendaji
-  - Inalingana na utekelezaji wa ndani katika `samples/06/router.py` na `samples/06/model_router.ipynb`
+- **06.ModelsAsTools.md imeandikwa upya kikamilifu**:
+  - Usajili wa msingi wa zana umebadilishwa na utekelezaji wa kipanga njia mahiri cha modeli
+  - Uteuzi wa modeli kulingana na maneno muhimu umeongezwa kwa aina tofauti za kazi (ya jumla, hoja, msimbo, ubunifu)
+  - Usanidi unaotegemea mazingira umeunganishwa, ukiwa na ugawaji wa modeli unaoweza kubadilika
+  - Ufuatiliaji wa kina wa hali ya huduma na ushughulikiaji wa hitilafu vimeongezwa
+  - Mifumo ya uwekaji katika uzalishaji imeongezwa, pamoja na ufuatiliaji wa maombi na utendaji
+  - Imewekwa sambamba na utekelezaji wa ndani katika `samples/06/router.py` na `samples/06/model_router.ipynb`
 
-- **Uboreshaji wa muundo wa nyaraka**:
-  - Sehemu za muhtasari zikionyesha maendeleo na ulinganifu wa SDK
-  - Imeimarishwa kwa emojis na uwasilishaji bora kwa usomaji rahisi
-  - Marejeleo sahihi ya mifano ya ndani kwa nyaraka zote
-  - Mwongozo wa utekelezaji tayari kwa uzalishaji na mbinu bora
+- **Maboresho ya muundo wa nyaraka**:
+  - Sehemu za muhtasari zilizoangazia uboreshaji na ulinganifu wa SDK zimeongezwa
+  - Emoji na uumbizaji bora vimeongezwa ili kuboresha usomaji
+  - Marejeleo yanayofaa ya faili za sampuli za ndani yameongezwa katika nyaraka zote
+  - Mwongozo wa utekelezaji ulio tayari kwa uzalishaji na mbinu bora umejumuishwa
 
 ### Imeongezwa
-- Sehemu kamili za muhtasari katika faili za Module 08 zikionyesha muunganisho wa SDK wa kisasa
-- Vipengele vya usanifu vikionyesha vipengele vya hali ya juu (mifumo ya mawakala wengi, usafirishaji wa akili)
-- Marejeleo ya moja kwa moja kwa mifano ya ndani ya utekelezaji kwa uzoefu wa vitendo
-- Mwongozo wa uanzishaji wa uzalishaji unaojumuisha mifumo ya usindikaji wa makosa na ufuatiliaji
-- Mifano ya daftari za Jupyter shirikishi yenye vipengele vya hali ya juu na viwango vya utendaji
+- Sehemu za muhtasari wa kina katika faili za Module 08 zinazoangazia muunganisho wa kisasa wa SDK
+- Mambo muhimu ya usanifu yanayoonyesha vipengele vya hali ya juu (mifumo ya mawakala wengi, uelekezaji mahiri)
+- Marejeleo ya moja kwa moja ya utekelezaji wa sampuli za ndani kwa uzoefu wa vitendo
+- Mwongozo wa uwekaji katika uzalishaji wenye mifumo ya ufuatiliaji na ushughulikiaji wa hitilafu
+- Mifano shirikishi ya daftari la Jupyter yenye vipengele vya hali ya juu na vipimo vya utendaji
 
-### Imerekebishwa
-- Tofauti kati ya nyaraka na utekelezaji halisi wa mifano ya ndani imepunguzwa
-- Mifumo ya matumizi ya SDK isiyo ya kisasa kote Module 08
-- Marejeleo yaliyokosekana kwa maktaba ya mifano ya ndani ya kina
-- Mbinu zisizolingana za utekelezaji katika sehemu tofauti
+### Imerekebisha
+- Tofauti za ulinganifu kati ya nyaraka na utekelezaji halisi wa sampuli
+- Mifumo ya zamani ya matumizi ya SDK katika Module 08 nzima
+- Marejeleo yaliyokosekana ya maktaba pana ya sampuli za ndani
+- Mbinu zisizolingana za utekelezaji katika sehemu mbalimbali
 
 ---
 
 ## 2025-09-18
 
 ### Imeongezwa
-- Module 08: Microsoft Foundry Local – Kikapu Kamili cha Zana za Mjenzi
-  - Vipindi sita: usanidi, muunganisho wa Azure AI Foundry, mifano ya chanzo huria, maonyesho ya hali ya juu, mawakala, na mifano kama zana
-  - Mifano inayoweza kuendeshwa chini ya `Module08/samples/01`–`06` na maelekezo ya cmd ya Windows
-    - `01` mazungumzo ya haraka ya REST (`chat_quickstart.py`)
-
-    - `02` SDK quickstart na OpenAI/Foundry Local na msaada wa Azure OpenAI (`sdk_quickstart.py`)
-    - `03` Orodha na mtihani wa CLI (`list_and_bench.cmd`)
+- Module 08: Microsoft Foundry Local – Kifurushi Kamili cha Zana za Wasanidi Programu
+  - Vipindi sita: usanidi, muunganisho wa Azure AI Foundry, modeli huria, maonyesho ya kisasa, mawakala na modeli kama zana
+  - Sampuli zinazoweza kutekelezwa katika `Module08/samples/01`–`06` pamoja na maagizo ya Windows cmd
+    - `01` Mazungumzo ya haraka kupitia REST (`chat_quickstart.py`)
+    - `02` Mwanzo wa haraka wa SDK na OpenAI/Usaidizi wa Foundry Local na Azure OpenAI (`sdk_quickstart.py`)
+    - `03` Orodhesha na pima utendaji kupitia CLI (`list_and_bench.cmd`)
     - `04` Onyesho la Chainlit (`app.py`)
-    - `05` Usimamizi wa mawakala wengi (`python -m samples.05.agents.coordinator`)
-    - `06` Kiturushi cha Models-as-Tools (`router.py`)
-- Msaada wa Azure OpenAI katika mfano wa SDK wa Kipindi cha 2 na usanidi wa mazingira
-- `.vscode/settings.json` kuelekeza kwenye `Module08/.venv` na kuboresha utambuzi wa Python
-- `.env` na kidokezo cha `PYTHONPATH` kwa ufahamu wa VS Code/Pylance
+    - `05` Uratibu wa mawakala wengi (`python -m samples.05.agents.coordinator`)
+    - `06` Kipanga njia cha modeli kama zana (`router.py`)
+- Usaidizi wa Azure OpenAI katika sampuli ya SDK ya Kipindi cha 2, ukiwa na usanidi wa kigezo cha mazingira
+- `.vscode/settings.json` kuelekeza kwenye `Module08/.venv` na kuboresha utatuzi wa msimbo wa Python
+- `.env` pamoja na `PYTHONPATH` kidokezo cha VS Code/utambuzi wa Pylance
 
-### Imebadilika
-- Mfano wa msingi umebadilishwa kuwa `phi-4-mini` katika nyaraka na mifano ya Module 08; maelezo ya `phi-3.5` yaliyobakia yameondolewa ndani ya Module 08
-- Maboresho ya Kiturushi (`Module08/samples/06/router.py`):
-  - Ugunduzi wa pembejeo kupitia `foundry service status` kwa uchambuzi wa regex
-  - Ukaguzi wa afya wa `/v1/models` wakati wa kuanzisha
-  - Usajili wa mfano unaoendeshwa na mazingira (`GENERAL_MODEL`, `REASONING_MODEL`, `CODE_MODEL`, `TOOL_REGISTRY` JSON)
-- Mahitaji yameboreshwa: `Module08/requirements.txt` sasa ina `openai` (pamoja na `requests`, `chainlit`)
-- Mwongozo wa mfano wa Chainlit umefafanuliwa na utatuzi wa matatizo umeongezwa; utambuzi wa kuagiza kupitia mipangilio ya mkono wa kazi
+### Imebadilishwa
+- Modeli chaguomsingi imesasishwa kuwa `phi-4-mini` katika nyaraka na sampuli zote za Module 08; zilizobaki zimeondolewa `phi-3.5` marejeleo ndani ya Module 08
+- Kipanga njia (`Module08/samples/06/router.py`) maboresho:
+  - Ugunduzi wa endpoint kupitia `foundry service status` kwa uchanganuzi wa regex
+  - `/v1/models` ukaguzi wa hali wakati wa kuwasha
+  - Rejesta ya modeli inayosanidiwa kupitia mazingira (`GENERAL_MODEL`, `REASONING_MODEL`, `CODE_MODEL`, `TOOL_REGISTRY` JSON)
+- Mahitaji yamesasishwa: `Module08/requirements.txt` sasa inajumuisha `openai` (pamoja na `requests`, `chainlit`)
+- Mwongozo wa sampuli ya Chainlit umefafanuliwa na utatuzi wa matatizo umeongezwa; utatuzi wa uingizaji kupitia mipangilio ya eneo la kazi
 
-### Imerekebishwa
-- Masuala ya kuagiza yamekatuliwa:
-  - Kiturushi hakitegemei tena moduli isiyopo iitwayo `utils`; kazi zimeingizwa moja kwa moja
-  - Mratibu anatumia uagizaji wa jamaa (`from .specialists import ...`) na huanzishwa kupitia njia ya moduli
-  - Usanidi wa VS Code/Pylance kuboresha utambuzi wa `chainlit` na vifurushi vya kuagiza
-- Makosa madogo katika `STUDY_GUIDE.md` yamerekebishwa na mfukuzo wa Module 08 umeongezwa
+### Imerekebisha
+- Matatizo ya uingizaji yametatuliwa:
+  - Kipanga njia hakitegemei tena moduli ya `utils` ambayo haipo; vitendaji vimejumuishwa moja kwa moja
+  - Mratibu hutumia uingizaji wa njia husika (`from .specialists import ...`) na huendeshwa kupitia njia ya moduli
+  - VS Code/Usanidi wa Pylance ili kutatua `chainlit` na uingizaji wa vifurushi
+- Imesahihisha kosa dogo la tahajia katika `STUDY_GUIDE.md` na kuongeza ufunikaji wa Module 08
 
-### Imeondolewa
-- Imefutwa `Module08/infra/obs.py` isiyotumika na saraka tupu ya `infra/` imeondolewa; mifumo ya uangalizi imebaki kuwa ya hiari katika nyaraka
+### Imeondoa
+- Imefuta isiyotumika `Module08/infra/obs.py` na kuondoa tupu `infra/` saraka; mifumo ya uangalizi imehifadhiwa kama hiari katika nyaraka
 
-### Imesogezwa
-- Maonyesho ya Module 08 yamekusanywa chini ya `Module08/samples` na folda za idadi ya vipindi
-  - Programu ya Chainlit imesogezwa kwenda `samples/04`
-  - Mawakala yamesogezwa kwenda `samples/05` na faili za `__init__.py` zimeongezwa kwa ajili ya utambuzi wa kifurushi
+### Imehamisha
+- Maonyesho ya Module 08 yamekusanywa chini ya `Module08/samples` yakiwa na folda zilizopewa nambari za vipindi
+  - Programu ya Chainlit imehamishiwa kwenye `samples/04`
+  - Mawakala wamehamishiwa kwenye `samples/05` na kuongeza `__init__.py` faili kwa ajili ya utatuzi wa vifurushi
 
 ### Nyaraka
-- Nyaraka za vipindi vya Module 08 na README za mifano zote zimeimarishwa kwa marejeleo ya Microsoft Learn na wauzaji wa kuaminika
-- `Module08/README.md` imesasishwa na Muhtasari wa Mifano, usanidi wa kiturushi, na vidokezo vya uthibitishaji
-- Sehemu ya Windows Foundry Local ya `Module07/README.md` imethibitishwa dhidi ya nyaraka za Learn
+- Nyaraka za vipindi vya Module 08 na faili zote za README za sampuli zimeboreshwa kwa marejeleo ya Microsoft Learn na wachuuzi wanaoaminika
+- `Module08/README.md` imesasishwa kwa Muhtasari wa Sampuli, usanidi wa kipanga njia na vidokezo vya uthibitishaji
+- `Module07/README.md` Sehemu ya Windows Foundry Local imethibitishwa kwa kulinganisha na nyaraka za Learn
 - `STUDY_GUIDE.md` imesasishwa:
-  - Module 08 imeongezwa kwa muhtasari, ratiba, na kihesabu cha maendeleo
-  - Sehemu ya Marejeleo kamili imeongezwa (Foundry Local, Azure AI, Olive, ONNX Runtime, OpenVINO, MLX, Llama.cpp, vLLM, Ollama, AI Toolkit, Windows ML)
+  - Module 08 imeongezwa kwenye muhtasari, ratiba na kifuatiliaji cha maendeleo
+  - Sehemu ya Marejeleo ya kina imeongezwa (Foundry Local, Azure AI, Olive, ONNX Runtime, OpenVINO, MLX, Llama.cpp, vLLM, Ollama, AI Toolkit, Windows ML)
 
 ---
 
-## Za kale (muhtasari)
-- Muundo wa kozi na moduli ulianzishwa (Moduli 01–07)
-- Uboreshaji wa maudhui kwa hatua, umeshughulikiwa mwonekano, na kuongeza masomo ya kesi
-- Eneo la mitazamo ya uboreshaji limepanuliwa (Llama.cpp, Olive, OpenVINO, Apple MLX)
+## Ya kihistoria (muhtasari)
+- Usanifu na moduli za kozi zimeanzishwa (Moduli 01–07)
+- Uboreshaji wa maudhui kwa hatua, usanifishaji wa uumbizaji na tafiti za mifano zimeongezwa
+- Ufunikaji wa mifumo ya uboreshaji umepanuliwa (Llama.cpp, Olive, OpenVINO, Apple MLX)
 
-## Haijatokewa / Orodha ya kazi (mapendekezo)
-- Vipimo vya moshi kwa kila mfano kama hiari kuhakikisha upatikanaji wa Foundry Local
-- Kagua tafsiri ili kuoanisha marejeleo ya mfano (mfano, `phi-4-mini`) inapofaa
-- Ongeza usanidi wa pyright mdogo ikiwa timu zinapendelea mkazo mkali kwa eneo la kazi nzima
+## Haijatolewa / Mambo yanayosubiri (mapendekezo)
+- Majaribio ya hiari ya haraka kwa kila sampuli ili kuthibitisha upatikanaji wa Foundry Local
+- Pitia tafsiri ili kulinganisha marejeleo ya modeli (kwa mfano, `phi-4-mini`) panapofaa
+- Ongeza usanidi mdogo wa pyright ikiwa timu zinapendelea ukali katika eneo lote la kazi
 
 ---
 

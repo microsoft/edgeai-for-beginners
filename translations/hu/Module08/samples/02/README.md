@@ -1,25 +1,29 @@
-# Minta 02: OpenAI SDK Integráció
+# 02. minta: OpenAI SDK-integráció
 
-Bemutatja az OpenAI Python SDK fejlett integrációját, amely támogatja a Microsoft Foundry Local és az Azure OpenAI szolgáltatásokat, streaming válaszokkal és megfelelő hibakezeléssel.
+A minta bemutatja az OpenAI Python SDK-val való fejlett integrációt, amely támogatja a Microsoft Foundry Local és az Azure OpenAI használatát, a streamelt válaszokat és a megfelelő hibakezelést.
 
 ## Áttekintés
 
-Ez a minta bemutatja:
+A minta bemutatja a következőket:
 - Zökkenőmentes váltás a Foundry Local és az Azure OpenAI között
-- Streaming chat válaszok a jobb felhasználói élmény érdekében
-- A FoundryLocalManager SDK helyes használata
-- Robusztus hibakezelési és visszaállítási mechanizmusok
-- Gyártásra kész kódminták
+- Streamelt csevegés-befejezések a jobb felhasználói élmény érdekében
+- A FoundryLocalManager SDK megfelelő használata
+- Megbízható hibakezelés és tartalékmechanizmusok
+- Éles környezetben használható kódminták
+
+Az Azure-felhőútvonal a Microsoft Foundry Models v1 GA API-t használja. Állítsa be az
+erőforrás-végpontot útvonal nélkül; a minta hozzáfűzi a `/openai/v1/` és nem
+igényel `api-version` beállítást.
 
 ## Előfeltételek
 
-- **Foundry Local**: Telepítve és futtatva (helyi inferenciához)
-- **Python**: 3.8 vagy újabb OpenAI SDK-val
-- **Azure OpenAI**: Érvényes végpont és API kulcs (felhőalapú inferenciához)
+- **Foundry Local**: Telepítve (az SDK betölti a kiválasztott modellt, és el tudja indítani az opcionális HTTP-szolgáltatást)
+- **Python**: 3.11–3.13, a megosztott Module08 követelményeivel és az OpenAI SDK-val
+- **Azure OpenAI**: Érvényes végpont és API-kulcs (felhőbeli következtetéshez)
 
 ## Telepítés
 
-1. **Python környezet beállítása:**
+1. **Python-környezet beállítása:**
    ```cmd
    cd Module08
    py -m venv .venv
@@ -31,28 +35,22 @@ Ez a minta bemutatja:
    pip install -r requirements.txt
    ```
 
-3. **Foundry Local indítása (helyi módhoz):**
-   ```cmd
-   foundry model run phi-4-mini
-   ```
+3. **Helyi modell kiválasztása (opcionális):** állítsa `MODEL` katalógusbeli aliashoz; az alapértelmezett érték `qwen3-0.6b`.
 
-## Használati forgatókönyvek
+A streamelési példa figyelmeztet, ha a modell nem ad vissza látható szöveget, vagy eléri a
+kimeneti korlátot. A sikeres HTTP-válasz nem mindig jelenti azt, hogy a válasz teljes.
+Az alapértelmezett Foundry Local Qwen3 modellel a gyorsindítás hozzáadja a dokumentált
+`/no_think` kapcsolót, és legalább 512 kimeneti tokent használ, hogy a rövid demóban elegendő hely legyen
+a látható szöveg számára. Más szolgáltatók és modellaliasok megtartják a meglévő beállításaikat.
+
+## Használati esetek
 
 ### Foundry Local (Alapértelmezett)
 
-**1. opció: FoundryLocalManager használata (Ajánlott)**
+**1. lehetőség: FoundryLocalManager használata (Ajánlott)**
 ```cmd
 # Automatic service discovery and model management
-set MODEL=phi-4-mini
-python samples\02\sdk_quickstart.py
-```
-
-**2. opció: Manuális konfiguráció**
-```cmd
-# Manual endpoint configuration
-set BASE_URL=http://localhost:8000
-set MODEL=phi-4-mini
-set API_KEY=
+set MODEL=qwen3-0.6b
 python samples\02\sdk_quickstart.py
 ```
 
@@ -62,40 +60,43 @@ python samples\02\sdk_quickstart.py
 # Azure OpenAI configuration
 set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
 set MODEL=your-deployment-name
 python samples\02\sdk_quickstart.py
 ```
 
 ## Kódarchitektúra
 
-### Ügyfélgyár mintázat
+### Ügyfélgyár-minta
 
-A minta gyári mintázatot használ a megfelelő ügyfelek létrehozásához:
+A minta gyármintát használ a megfelelő ügyfelek létrehozásához:
 
 ```python
 def create_foundry_client():
-    """Create Foundry Local client with SDK management."""
-    manager = FoundryLocalManager(alias)
-    client = OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
-    )
-    return client, manager.get_model_info(alias).id
+    """Load a local model and create its OpenAI-compatible client."""
+    alias = os.environ.get("MODEL", "qwen3-0.6b")
+    FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-02"))
+    manager = FoundryLocalManager.instance
+    model = manager.catalog.get_model(alias)
+    model.download()
+    model.load()
+    manager.start_web_service()
+    client = OpenAI(base_url=f"{manager.urls[0]}/v1", api_key="none")
+    return client, model.id, manager, model
+
+# After local use: client.close(); manager.stop_web_service(); model.unload(); manager.close()
 
 def create_azure_client():
     """Create Azure OpenAI client."""
     client = OpenAI(
-        base_url=f"{endpoint}/openai",
-        api_key=api_key,
-        default_query={"api-version": api_version}
+        base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+        api_key=api_key
     )
     return client, model
 ```
 
-### Streaming válaszok
+### Streamelt válaszok
 
-A minta bemutatja a streaminget valós idejű válaszgeneráláshoz:
+A minta bemutatja a valós idejű válaszgeneráláshoz szükséges streamelést:
 
 ```python
 stream = client.chat.completions.create(
@@ -114,103 +115,98 @@ for chunk in stream:
 ### Foundry Local konfiguráció
 
 | Változó | Leírás | Alapértelmezett | Kötelező |
-|---------|--------|-----------------|----------|
-| `MODEL` | Használandó modell alias | `phi-4-mini` | Nem |
-| `BASE_URL` | Foundry Local végpont | `http://localhost:8000` | Nem |
-| `API_KEY` | API kulcs (opcionális helyi használathoz) | `""` | Nem |
+|----------|-------------|---------|----------|
+| `MODEL` | Foundry Local-alias vagy Azure-telepítés neve | `qwen3-0.6b` | Nem |
 
-### Azure OpenAI konfiguráció
+### Azure OpenAI-konfiguráció
 
 | Változó | Leírás | Alapértelmezett | Kötelező |
-|---------|--------|-----------------|----------|
-| `AZURE_OPENAI_ENDPOINT` | Azure OpenAI erőforrás végpont | - | Igen |
-| `AZURE_OPENAI_API_KEY` | Azure OpenAI API kulcs | - | Igen |
-| `AZURE_OPENAI_API_VERSION` | API verzió | `2024-08-01-preview` | Nem |
-| `MODEL` | Azure telepítési név | `your-deployment-name` | Igen |
+|----------|-------------|---------|----------|
+| `AZURE_OPENAI_ENDPOINT` | Azure OpenAI-erőforrás végpontja | - | Igen |
+| `AZURE_OPENAI_API_KEY` | Azure OpenAI API-kulcs | - | Igen |
+| `MODEL` | Azure-telepítés neve | `your-deployment-name` | Igen |
 
-## Fejlett funkciók
+## Speciális funkciók
 
-### Automatikus szolgáltatásfelismerés
+### Automatikus szolgáltatásfelderítés
 
-A minta automatikusan felismeri a megfelelő szolgáltatást a környezeti változók alapján:
+A minta a környezeti változók alapján automatikusan felismeri a megfelelő szolgáltatást:
 
-1. **Azure mód**: Ha `AZURE_OPENAI_ENDPOINT` és `AZURE_OPENAI_API_KEY` be van állítva
-2. **Foundry SDK mód**: Ha a Foundry Local SDK elérhető
-3. **Manuális mód**: Visszaállás manuális konfigurációra
+1. **Azure-mód**: Ha `AZURE_OPENAI_ENDPOINT` és `AZURE_OPENAI_API_KEY` be vannak állítva
+2. **Foundry Local**: Alapértelmezés szerint ezt használja, ha nincsenek konfigurálva Azure-hitelesítő adatok
 
 ### Hibakezelés
 
-- Zökkenőmentes visszaállás az SDK-ról manuális konfigurációra
 - Egyértelmű hibaüzenetek a hibaelhárításhoz
-- Megfelelő kivételkezelés hálózati problémák esetén
-- Kötelező környezeti változók validálása
+- Egyértelmű hibaüzenetek a hibaelhárításhoz
+- Hálózati problémák megfelelő kivételkezelése
+- A kötelező környezeti változók ellenőrzése
 
-## Teljesítmény szempontok
+## Teljesítménnyel kapcsolatos szempontok
 
-### Helyi vs Felhő előnyök
+### Helyi és felhőbeli használat közötti kompromisszumok
 
-**Foundry Local előnyök:**
-- ✅ Nincsenek API költségek
+**A Foundry Local előnyei:**
+- ✅ Nincsenek API-költségek
 - ✅ Adatvédelem (az adatok nem hagyják el az eszközt)
-- ✅ Alacsony késleltetés a támogatott modellekhez
-- ✅ Offline működés
+- ✅ Alacsony késleltetés a támogatott modelleknél
+- ✅ Offline is működik
 
-**Azure OpenAI előnyök:**
-- ✅ Hozzáférés a legújabb nagy modellekhez
-- ✅ Magasabb áteresztőképesség
-- ✅ Nincsenek helyi számítási követelmények
+**Az Azure OpenAI előnyei:**
+- ✅ Hozzáférés a legújabb nagy méretű modellekhez
+- ✅ Nagyobb átviteli sebesség
+- ✅ Nincs szükség helyi számítási kapacitásra
 - ✅ Vállalati szintű SLA
 
 ## Hibaelhárítás
 
 ### Gyakori problémák
 
-1. **"Nem lehetett használni a Foundry SDK-t" figyelmeztetés:**
+1. **SDK-importálási hiba:**
    ```cmd
    pip install foundry-local-sdk
    ```
 
-2. **Azure hitelesítési hibák:**
+2. **Azure-hitelesítési hibák:**
    ```cmd
    # Verify your endpoint format
    echo %AZURE_OPENAI_ENDPOINT%
    # Should be: https://your-resource.openai.azure.com
    ```
 
-3. **Modell nem elérhető:**
+3. **A modell nem érhető el:**
    ```cmd
-   # For Foundry Local
-   foundry model list
-   foundry model run your-model-name
-   
    # For Azure OpenAI
    # Check your deployment name in Azure Portal
    ```
 
-### Egészségügyi ellenőrzések
+### Állapotellenőrzések
 
 ```cmd
-# Foundry Local
-foundry service status
-curl http://localhost:8000/v1/models
+# Foundry Local starts its optional HTTP service through the Python SDK.
 
 # Azure OpenAI
-curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/deployments?api-version=2024-08-01-preview"
+curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/v1/models"
 ```
 
 ## Következő lépések
 
-- **Minta 03**: Modellfelismerés és teljesítménytesztelés
-- **Minta 04**: Chainlit RAG alkalmazás építése
-- **Minta 05**: Többügynökös orkestráció
-- **Minta 06**: Modellek eszközként történő irányítása
+- **03. minta**: Modellfelderítés és teljesítménytesztelés
+- **04. minta**: Chainlit RAG-alkalmazás készítése
+- **05. minta**: Többügynökös vezérlés
+- **06. minta**: Modellek eszközként történő útválasztása
 
 ## Hivatkozások
 
-- [Azure OpenAI Dokumentáció](https://learn.microsoft.com/azure/ai-services/openai/)
-- [Foundry Local SDK Referencia](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
-- [OpenAI Python SDK Dokumentáció](https://github.com/openai/openai-python)
-- [Streaming válaszok útmutató](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/integrate-with-inference-sdks)
+- [Azure OpenAI-dokumentáció](https://learn.microsoft.com/azure/ai-services/openai/)
+- [A Microsoft Foundry Models v1 API életciklusa](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
+- [Foundry Local SDK-referencia](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
+- [OpenAI Python SDK-dokumentáció](https://github.com/openai/openai-python)
+- [Útmutató a streamelt befejezésekhez](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/integrate-with-inference-sdks)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

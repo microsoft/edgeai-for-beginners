@@ -1,74 +1,76 @@
-# 3. fejezet: Kis Nyelvi Modellek (SLM-ek) telepítése
+# 03. fejezet: Kis nyelvi modellek üzembe helyezése (SLM-ek)
 
-Ez az átfogó fejezet bemutatja a Kis Nyelvi Modellek (SLM-ek) telepítésének teljes életciklusát, beleértve az elméleti alapokat, gyakorlati megvalósítási stratégiákat és a gyártásra kész konténeres megoldásokat. A fejezet három egymást követő szakaszra van osztva, amelyek az olvasókat az alapfogalmaktól a fejlett telepítési forgatókönyvekig vezetik.
+Ez az átfogó fejezet a kis nyelvi modellek teljes életciklusát mutatja be (SLM-ek) üzembe helyezését, az elméleti alapoktól és a gyakorlati megvalósítási stratégiáktól kezdve az éles használatra kész, konténerizált megoldásokig. A fejezet három egymásra épülő szakaszból áll, amelyek az alapfogalmaktól a haladó üzembe helyezési forgatókönyvekig vezetik az olvasót.
 
-## A fejezet felépítése és tanulási útja
+## A fejezet felépítése és tanulási útvonala
 
-### **[1. szakasz: SLM fejlett tanulás - Alapok és optimalizálás](./01.SLMAdvancedLearning.md)**
-A nyitó szakasz lefekteti az elméleti alapokat a Kis Nyelvi Modellek megértéséhez és azok stratégiai fontosságához az edge AI telepítésekben. Ez a szakasz az alábbiakat tartalmazza:
+### **[1. szakasz: Az SLM-ek haladó szintű megismerése – alapok és optimalizálás](./01.SLMAdvancedLearning.md)**
+A nyitó szakasz megteremti a kis nyelvi modellek és az éles peremhálózati MI-megoldásokban betöltött stratégiai szerepük megértéséhez szükséges elméleti alapokat. A szakasz témái:
 
-- **Paraméterek osztályozási keretrendszere**: Részletes bemutató az SLM kategóriákról, a Mikro SLM-ekről (100M-1,4B paraméter) a Közepes SLM-ekig (14B-30B paraméter), különös tekintettel olyan modellekre, mint a Phi-4-mini-3.8B, Qwen3 sorozat és Google Gemma3, beleértve a hardverkövetelmények és memóriahasználat elemzését minden modell szinten
-- **Fejlett optimalizálási technikák**: Átfogó ismertetés a kvantálási módszerekről, mint például a Llama.cpp, Microsoft Olive és Apple MLX keretrendszerek, beleértve a legmodernebb BitNET 1-bites kvantálást gyakorlati kódpéldákkal, amelyek bemutatják a kvantálási folyamatokat és a benchmarking eredményeket
-- **Modellek beszerzési stratégiái**: Mélyreható elemzés a Hugging Face ökoszisztémáról és az Azure AI Foundry Model Catalog-ról vállalati szintű SLM telepítéshez, kódmintákkal a modellek programozott letöltéséhez, validálásához és formátumkonverziójához
-- **Fejlesztői API-k**: Python, C++ és C# kódpéldák, amelyek bemutatják, hogyan lehet modelleket betölteni, következtetéseket végezni, és integrálni népszerű keretrendszerekkel, mint a PyTorch, TensorFlow és ONNX Runtime
+- **Paraméterek szerinti osztályozási keretrendszer**: Az SLM-kategóriák részletes bemutatása, a mikro-SLM-ektől (100 millió–1,4 milliárd paraméter) a közepes SLM-ekig (14–30 milliárd paraméter); különös tekintettel az olyan modellekre, mint a Phi-4-mini-3.8B, a Qwen3 sorozat és a Google Gemma3, valamint az egyes modellkategóriák hardverigényére és memóriaigényére
+- **Haladó optimalizálási technikák**: A kvantálási módszerek átfogó ismertetése a Llama.cpp, a Microsoft Olive és az Apple MLX keretrendszerek használatával, beleértve a korszerű, 1 bites BitNET-kvantálást is, gyakorlati kódpéldákkal a kvantálási folyamatokról és a teljesítménytesztek eredményeiről
+- **Modellbeszerzési stratégiák**: A Hugging Face ökoszisztéma és az Azure AI Foundry Model Catalog részletes elemzése vállalati szintű SLM-ek üzembe helyezéséhez, kódmintákkal a modellek programozott letöltéséhez, ellenőrzéséhez és formátumkonvertálásához
+- **Fejlesztői API-k**: Kódpéldák Python, C++ és C nyelven# annak bemutatására, hogyan tölthetők be a modellek, hogyan végezhető következtetés, és hogyan integrálhatók olyan népszerű keretrendszerekkel, mint a PyTorch, a TensorFlow és az ONNX Runtime
 
-Ez az alapozó szakasz hangsúlyozza az operatív hatékonyság, a telepítési rugalmasság és a költséghatékonyság egyensúlyát, amely ideálissá teszi az SLM-eket edge computing forgatókönyvekhez, gyakorlati kódpéldákkal, amelyeket a fejlesztők közvetlenül alkalmazhatnak projektjeikben.
+Ez az alapozó szakasz a működési hatékonyság, az üzembe helyezési rugalmasság és a költséghatékonyság közötti egyensúlyra helyezi a hangsúlyt, amely az SLM-eket ideálissá teszi a peremhálózati számítástechnikai környezetekben. Gyakorlati kódpéldákat is tartalmaz, amelyeket a fejlesztők közvetlenül felhasználhatnak projektjeikben.
 
-### **[2. szakasz: Helyi környezet telepítése - Adatvédelem-központú megoldások](./02.DeployingSLMinLocalEnv.md)**
-A második szakasz az elmélettől a gyakorlati megvalósítás felé halad, a helyi telepítési stratégiákra összpontosítva, amelyek prioritásként kezelik az adatfüggetlenséget és az operatív önállóságot. Főbb területek:
+### **[2. szakasz: Üzembe helyezés helyi környezetben – adatvédelem-központú megoldások](./02.DeployingSLMinLocalEnv.md)**
+A második szakasz az elmélettől a gyakorlati megvalósítás felé lép tovább, és az adatszuverenitást, valamint a működési önállóságot előtérbe helyező helyi üzembe helyezési stratégiákra összpontosít. Főbb témái:
 
-- **Ollama Universal Platform**: Átfogó bemutató a platformok közötti telepítésről, különös tekintettel a fejlesztőbarát munkafolyamatokra, a modellek életciklus-kezelésére és testreszabására Modelfile-ok segítségével, beleértve teljes REST API integrációs példákat és CLI automatizálási szkripteket
-- **Microsoft Foundry Local**: Vállalati szintű telepítési megoldások ONNX-alapú optimalizálással, Windows ML integrációval és átfogó biztonsági funkciókkal, C# és Python kódpéldákkal a natív alkalmazásintegrációhoz
-- **Összehasonlító elemzés**: Részletes keretrendszer-összehasonlítás, amely lefedi a technikai architektúrát, teljesítményjellemzőket és használati esetek optimalizálási irányelveit, benchmark kóddal a következtetési sebesség és memóriahasználat értékeléséhez különböző hardvereken
-- **API integráció**: Mintapéldák, amelyek bemutatják, hogyan lehet webszolgáltatásokat, chat alkalmazásokat és adatfeldolgozó csatornákat építeni helyi SLM telepítésekkel, kódpéldákkal Node.js, Python Flask/FastAPI és ASP.NET Core környezetben
-- **Tesztelési keretrendszerek**: Automatizált tesztelési megközelítések a modellek minőségbiztosításához, beleértve egység- és integrációs tesztpéldákat SLM megvalósításokhoz
+- **Az Ollama univerzális platform**: A platformfüggetlen üzembe helyezés átfogó bemutatása, különös tekintettel a fejlesztőbarát munkafolyamatokra, a modell életciklusának kezelésére és a Modelfile-okkal történő testreszabásra, teljes REST API-integrációs példákkal és CLI-automatizálási szkriptekkel
+- **Microsoft Foundry Local**: Vállalati szintű üzembe helyezési megoldások ONNX-alapú optimalizálással, Windows ML-integrációval és átfogó biztonsági funkciókkal, valamint C-# és Python-kódpéldákkal a natív alkalmazásokba történő integrációhoz
+- **Összehasonlító elemzés**: Részletes keretrendszer-összehasonlítás a műszaki architektúra, a teljesítményjellemzők és a felhasználási esetek optimalizálására vonatkozó útmutatás alapján, valamint tesztkóddal a következtetési sebesség és a memóriahasználat különböző hardvereken történő méréséhez
+- **API-integráció**: Példaalkalmazások, amelyek bemutatják, hogyan hozhatók létre webszolgáltatások, csevegőalkalmazások és adatfeldolgozási folyamatok helyi SLM-ek használatával, Node.js-, Python Flask-/FastAPI- és ASP.NET Core-példákkal
+- **Tesztelési keretrendszerek**: Automatizált tesztelési módszerek a modellek minőségbiztosításához, beleértve az SLM-megvalósítások egység- és integrációs tesztjeit
 
-Ez a szakasz gyakorlati útmutatást nyújt azoknak a szervezeteknek, amelyek adatvédelmet biztosító AI megoldásokat kívánnak megvalósítani, miközben teljes kontrollt tartanak fenn telepítési környezetük felett, kész kódmintákkal, amelyeket a fejlesztők saját igényeikhez igazíthatnak.
+Ez a szakasz gyakorlati útmutatást nyújt azoknak a szervezeteknek, amelyek az üzembe helyezési környezetük feletti teljes ellenőrzés fenntartása mellett szeretnének adatvédelmet biztosító MI-megoldásokat bevezetni. Az igényekhez igazítható, azonnal használható kódmintákat is tartalmaz.
 
-### **[3. szakasz: Konténeres felhőtelepítés - Gyártási méretű megoldások](./03.DeployingSLMinCloud.md)**
-Az utolsó szakasz a fejlett konténeres telepítési stratégiákra összpontosít, a Microsoft Phi-4-mini-instruct modellt használva elsődleges esettanulmányként. Ez a szakasz az alábbiakat tartalmazza:
+### **[3. szakasz: Üzembe helyezés felhőben, konténerek használatával – megoldások éles környezetekhez](./03.DeployingSLMinCloud.md)**
+A záró szakasz a haladó, konténerizált üzembe helyezési stratégiák bemutatásával teljesedik ki, elsődleges esettanulmányként a Microsoft Phi-4-mini-instruct modellt használva. A szakasz témái:
 
-- **vLLM telepítés**: Nagy teljesítményű következtetési optimalizálás OpenAI-kompatibilis API-kkal, fejlett GPU-gyorsítással és gyártásra kész konfigurációval, beleértve teljes Dockerfile-okat, Kubernetes manifesteket és teljesítményhangolási paramétereket
-- **Ollama konténeres orkestráció**: Egyszerűsített telepítési munkafolyamatok Docker Compose segítségével, modelloptimalizálási változatokkal és webes UI integrációval, CI/CD pipeline példákkal az automatizált telepítéshez és teszteléshez
-- **ONNX Runtime megvalósítás**: Edge-optimalizált telepítés átfogó modellkonverzióval, kvantálási stratégiákkal és platformok közötti kompatibilitással, részletes kódmintákkal a modelloptimalizáláshoz és telepítéshez
-- **Monitoring és megfigyelhetőség**: Prometheus/Grafana dashboardok megvalósítása egyedi metrikákkal az SLM teljesítményének monitorozásához, beleértve riasztási konfigurációkat és naplóaggregációt
-- **Terheléselosztás és skálázás**: Gyakorlati példák horizontális és vertikális skálázási stratégiákra, automatikus skálázási konfigurációkkal CPU/GPU kihasználtság és kérésminták alapján
-- **Biztonsági megerősítés**: Konténerbiztonsági legjobb gyakorlatok, beleértve a jogosultságcsökkentést, hálózati szabályzatokat és titkosításkezelést API kulcsokhoz és modellhozzáférési hitelesítő adatokhoz
+- **Üzembe helyezés vLLM-mel**: Nagy teljesítményű következtetésoptimalizálás OpenAI-kompatibilis API-kkal, haladó GPU-gyorsítással és éles környezetekhez megfelelő konfigurációval, teljes Dockerfile-okkal, Kubernetes-manifesztekkel és teljesítményhangolási paraméterekkel
+- **Ollama-konténerek vezénylése**: Egyszerűsített üzembe helyezési munkafolyamatok Docker Compose használatával, modelloptimalizálási változatokkal és webes felületi integrációval, CI-/CD-folyamat-példákkal az automatizált üzembe helyezéshez és teszteléshez
+- **Megvalósítás ONNX Runtime-mal**: Peremhálózati használatra optimalizált üzembe helyezés átfogó modellkonverzióval, kvantálási stratégiákkal és platformfüggetlen kompatibilitással, a modelloptimalizáláshoz és -üzembe helyezéshez szükséges részletes kódmintákkal
+- **Felügyelet és megfigyelhetőség**: Prometheus-megvalósítás/Grafana-irányítópultok egyéni metrikákkal az SLM-ek teljesítményének felügyeletéhez, riasztási konfigurációkkal és napló-összesítéssel
+- **Terheléselosztás és skálázás**: Gyakorlati példák a horizontális és vertikális skálázási stratégiákra, CPU-/és GPU-kihasználtság, valamint a kérések mintázatai alapján meghatározott automatikus skálázási konfigurációkkal
+- **Biztonsági megerősítés**: A konténerek biztonságának bevált gyakorlatai, többek között a jogosultságok csökkentése, a hálózati szabályzatok és az API-kulcsokhoz, valamint a modellek eléréséhez szükséges hitelesítő adatok kezelése
 
-Minden telepítési megközelítés teljes konfigurációs példákkal, tesztelési eljárásokkal, gyártásra kész ellenőrzőlistákkal és infrastruktúra-kód sablonokkal kerül bemutatásra, amelyeket a fejlesztők közvetlenül alkalmazhatnak telepítési munkafolyamataikban.
+Minden üzembe helyezési módszert teljes konfigurációs példák, tesztelési eljárások, éles használatra való felkészültséget ellenőrző listák és infrastruktúra-kódsablonok kísérnek, amelyeket a fejlesztők közvetlenül felhasználhatnak az üzembe helyezési munkafolyamataikban.
 
-## Fő tanulási eredmények
+## A legfontosabb tanulási eredmények
 
-A fejezet elvégzésével az olvasók elsajátítják:
+A fejezet elvégzésével az olvasók elsajátítják a következőket:
 
-1. **Stratégiai modellválasztás**: A paraméterhatárok megértése és megfelelő SLM-ek kiválasztása erőforrás-korlátok és teljesítménykövetelmények alapján
-2. **Optimalizálási készségek**: Fejlett kvantálási technikák megvalósítása különböző keretrendszerekben az optimális teljesítmény-hatékonyság egyensúly eléréséhez
-3. **Telepítési rugalmasság**: Helyi adatvédelem-központú megoldások és skálázható konténeres telepítések közötti választás szervezeti igények alapján
-4. **Gyártásra kész megoldások**: Monitoring, biztonság és skálázási rendszerek konfigurálása vállalati szintű SLM telepítésekhez
+1. **Stratégiai modellválasztás**: A paraméterhatárok megértése, valamint a megfelelő SLM-ek kiválasztása az erőforrás-korlátok és a teljesítményigények alapján
+2. **Az optimalizálás mesterfokon**: Haladó kvantálási technikák alkalmazása különböző keretrendszerekben a teljesítmény és a hatékonyság közötti optimális egyensúly eléréséhez
+3. **Rugalmas üzembe helyezés**: A szervezeti igények alapján választás a helyi, adatvédelem-központú megoldások és a skálázható, konténerizált üzembe helyezések között
+4. **Felkészültség az éles használatra**: Felügyeleti, biztonsági és skálázási rendszerek konfigurálása vállalati szintű SLM-üzembe helyezésekhez
 
-## Gyakorlati fókusz és valós alkalmazások
+## Gyakorlati szemlélet és valós alkalmazások
 
-A fejezet erős gyakorlati orientációt tart fenn, amely magában foglalja:
+A fejezet végig erősen gyakorlatorientált megközelítést követ, és többek között az alábbiakat mutatja be:
 
-- **Gyakorlati példák**: Teljes konfigurációs fájlok, API tesztelési eljárások és telepítési szkriptek
-- **Teljesítmény benchmarking**: Részletes összehasonlítások a következtetési sebesség, memóriahasználat és erőforrás-követelmények terén
-- **Biztonsági megfontolások**: Vállalati szintű biztonsági gyakorlatok, megfelelőségi keretrendszerek és adatvédelmi stratégiák
-- **Legjobb gyakorlatok**: Gyártásban bevált irányelvek monitorozáshoz, skálázáshoz és karbantartáshoz
+- **Gyakorlati példák**: Teljes konfigurációs fájlok, API-tesztelési eljárások és üzembe helyezési szkriptek
+- **Teljesítménytesztelés**: A következtetési sebesség, a memóriahasználat és az erőforrásigény részletes összehasonlítása
+- **Biztonsági szempontok**: Vállalati szintű biztonsági gyakorlatok, megfelelőségi keretrendszerek és adatvédelmi stratégiák
+- **Bevált gyakorlatok**: Éles környezetben igazolt irányelvek a felügyelethez, a skálázáshoz és a karbantartáshoz
 
-## Jövőorientált perspektíva
+## Jövőbe mutató szemlélet
 
-A fejezet zárásként előremutató betekintést nyújt a feltörekvő trendekbe, beleértve:
+A fejezet a kibontakozó trendekkel kapcsolatos előretekintő gondolatokkal zárul, többek között az alábbi témákban:
 
-- Fejlettebb modellarchitektúrák jobb hatékonysági arányokkal
-- Mélyebb hardverintegráció speciális AI gyorsítókkal
-- Az ökoszisztéma fejlődése a szabványosítás és interoperabilitás irányába
-- Vállalati adaptációs minták, amelyeket az adatvédelem és megfelelőség követelményei vezérelnek
+- Hatékonyabb architektúrájú, fejlettebb modellek
+- Szorosabb hardverintegráció speciális MI-gyorsítókkal
+- Az ökoszisztéma fejlődése a szabványosítás és az együttműködési képesség irányába
+- Az adatvédelmi és megfelelőségi követelmények által vezérelt vállalati bevezetési minták
 
-Ez az átfogó megközelítés biztosítja, hogy az olvasók felkészültek legyenek a jelenlegi SLM telepítési kihívásokra és a jövőbeli technológiai fejlesztésekre, lehetővé téve számukra, hogy megalapozott döntéseket hozzanak, amelyek összhangban vannak szervezeti igényeikkel és korlátaikkal.
+Ez az átfogó megközelítés biztosítja, hogy az olvasók felkészülten nézhessenek szembe mind az SLM-ek üzembe helyezésének jelenlegi kihívásaival, mind a jövő technológiai fejleményeivel, és a szervezetük saját igényeihez és korlátaihoz igazodó, megalapozott döntéseket hozhassanak.
 
-A fejezet egyszerre szolgál gyakorlati útmutatóként az azonnali megvalósításhoz és stratégiai forrásként a hosszú távú AI telepítési tervezéshez, hangsúlyozva a képességek, hatékonyság és operatív kiválóság kritikus egyensúlyát, amely a sikeres SLM telepítéseket jellemzi.
+A fejezet egyszerre szolgál gyakorlati útmutatóként az azonnali megvalósításhoz és stratégiai forrásként a hosszú távú MI-üzembe helyezés megtervezéséhez. Hangsúlyozza a képességek, a hatékonyság és a működési kiválóság közötti kritikus egyensúlyt, amely meghatározza az SLM-ek sikeres üzembe helyezését.
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

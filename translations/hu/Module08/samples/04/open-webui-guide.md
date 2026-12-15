@@ -1,17 +1,17 @@
-# Open WebUI + Foundry Local Integrációs Útmutató
+# Open WebUI + Foundry Local integrációs útmutató
 
-Ez az útmutató bemutatja, hogyan csatlakoztathatja az Open WebUI-t a Microsoft Foundry Local-hoz, hogy egy professzionális, ChatGPT-szerű felületet kapjon, amelyet helyi AI modellek működtetnek.
+Ez az útmutató bemutatja, hogyan csatlakoztatható az Open WebUI a Microsoft Foundry Localhoz, hogy professzionális, ChatGPT-szerű felületet használhasson a helyi AI-modellekkel.
 
 ## Áttekintés
 
-Az Open WebUI egy modern, felhasználóbarát chatfelületet kínál, amely bármely OpenAI-kompatibilis API-hoz csatlakoztatható. A Foundry Local-hoz való csatlakoztatással az alábbiakat kapja:
+Az Open WebUI modern, felhasználóbarát csevegőfelületet kínál, amely bármely OpenAI-kompatibilis API-hoz csatlakoztatható. Ha a Foundry Localhoz csatlakoztatja, a következőket kapja:
 
-- **Professzionális felület**: ChatGPT-szerű modern dizájn
-- **Helyi adatvédelem**: Minden feldolgozás az Ön eszközén történik
-- **Modellek váltása**: Egyszerű váltás különböző helyi modellek között
-- **Beszélgetési előzmények**: Tartós chatelőzmények és kontextus
-- **Fájlok feltöltése**: Dokumentumelemzés és fájlok feldolgozása
-- **Egyedi személyiségek**: Rendszerpromptok és szerepkör testreszabása
+- **Professzionális felület**: Modern kialakítású, ChatGPT-szerű felület
+- **Helyi adatvédelem**: Minden feldolgozás az eszközén történik
+- **Modellek közötti váltás**: Könnyű váltás a különböző helyi modellek között
+- **Beszélgetési előzmények**: Megőrzött csevegési előzmények és kontextus
+- **Fájlfeltöltés**: Dokumentumelemzési és fájlfeldolgozási lehetőségek
+- **Egyéni személyiségek**: Rendszerpromptok és szerepkörök testreszabása
 
 ## Előfeltételek
 
@@ -25,25 +25,25 @@ foundry --version
 docker --version
 
 # Start Foundry Local service
-foundry service start
+foundry server start
 ```
 
 ### Modell betöltése
 
 ```cmd
 # List available models
-foundry model list
+foundry model ls
 
 # Load your preferred model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Verify model is running
-foundry service ps
+foundry model ls
 ```
 
 ## Gyors beállítás (Ajánlott)
 
-### 1. lépés: Open WebUI futtatása Dockerrel
+### 1. lépés: Az Open WebUI futtatása Dockerrel
 
 ```cmd
 # Pull the latest Open WebUI image
@@ -53,7 +53,7 @@ docker pull ghcr.io/open-webui/open-webui:main
 docker run -d \
   --name open-webui \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   -v open-webui-data:/app/backend/data \
   ghcr.io/open-webui/open-webui:main
@@ -64,7 +64,7 @@ docker run -d \
 docker run -d `
   --name open-webui `
   -p 3000:8080 `
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 `
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 `
   -e OPENAI_API_KEY=foundry-local-key `
   -v open-webui-data:/app/backend/data `
   ghcr.io/open-webui/open-webui:main
@@ -72,39 +72,39 @@ docker run -d `
 
 ### 2. lépés: Kezdeti beállítás
 
-1. **Böngésző megnyitása**: Nyissa meg a `http://localhost:3000` címet
-2. **Fiók létrehozása**: Hozza létre az adminisztrátori felhasználót (az első felhasználó admin lesz)
-3. **Kapcsolat ellenőrzése**: A modelleknek automatikusan meg kell jelenniük a legördülő menüben
+1. **Böngésző megnyitása**: Nyissa meg a következő címet: `http://localhost:3000`
+2. **Fiók létrehozása**: Állítsa be a rendszergazdai felhasználót (az első felhasználó lesz a rendszergazda)
+3. **Kapcsolat ellenőrzése**: A modelleknek automatikusan meg kell jelenniük a legördülő listában
 
-### 3. lépés: Kapcsolat tesztelése
+### 3. lépés: A kapcsolat tesztelése
 
-1. Válassza ki a modellt a legördülő menüből (pl. "phi-4-mini")
-2. Írjon egy tesztüzenetet: "Szia! Bemutatnád magad?"
-3. A helyi modellnek streaming válaszban kell reagálnia
+1. Válassza ki a modellt a legördülő listából (például: „qwen3-0.6b”)
+2. Írjon be egy tesztüzenetet: „Helló! Bemutatkoznál?”
+3. A helyi modelltől folyamatosan érkező választ kell kapnia
 
-## Haladó konfiguráció
+## Speciális konfiguráció
 
 ### Környezeti változók
 
-| Változó | Cél | Alapértelmezett | Példa |
-|---------|-----|-----------------|-------|
-| `OPENAI_API_BASE_URL` | Foundry Local végpont | - | `http://host.docker.internal:51211/v1` |
-| `OPENAI_API_KEY` | API kulcs (szükséges, de helyben nem használatos) | - | `foundry-local-key` |
-| `WEBUI_SECRET_KEY` | Munkamenet titkosítási kulcs | automatikusan generált | `your-secret-key` |
+| Változó | Rendeltetés | Alapértelmezett | Példa |
+|----------|---------|---------|----------|
+| `OPENAI_API_BASE_URL` | Foundry Local-végpont | - | `http://host.docker.internal:<port>/v1` |
+| `OPENAI_API_KEY` | API-kulcs (kötelező, de helyben nincs használatban) | - | `foundry-local-key` |
+| `WEBUI_SECRET_KEY` | Munkamenet-titkosítási kulcs | automatikusan létrehozva | `your-secret-key` |
 | `ENABLE_SIGNUP` | Új felhasználók regisztrációjának engedélyezése | `True` | `False` |
 
 ### Manuális konfiguráció (Alternatíva)
 
-Ha a környezeti változók nem működnek, állítsa be manuálisan:
+Ha a környezeti változók nem működnek, végezze el a manuális konfigurációt:
 
-1. **Beállítások megnyitása**: Kattintson a Beállítások (fogaskerék ikon) gombra
-2. **Kapcsolatok navigálása**: Beállítások → Kapcsolatok → OpenAI
-3. **API adatok beállítása**:
-   - API alap URL: `http://host.docker.internal:51211/v1`
-   - API kulcs: `foundry-local-key` (bármilyen érték működik)
-4. **Mentés és tesztelés**: Kattintson a "Mentés" gombra, majd tesztelje egy modellel
+1. **Beállítások megnyitása**: Kattintson a Beállítások elemre (fogaskerék ikon)
+2. **Lépjen a Kapcsolatok menüpontra**: Beállítások → Kapcsolatok → OpenAI
+3. **API-adatok beállítása**:
+   - API alap-URL: `http://host.docker.internal:<port>/v1`
+   - API-kulcs: `foundry-local-key` (bármilyen érték megfelel)
+4. **Mentés és tesztelés**: Kattintson a „Mentés” gombra, majd tesztelje egy modellel
 
-### Tartós adatmentés
+### Tartós adattárolás
 
 A beszélgetések és beállítások megőrzéséhez:
 
@@ -117,25 +117,25 @@ docker run -d \
   --name open-webui \
   -p 3000:8080 \
   -v "%USERPROFILE%\openwebui-data:/app/backend/data" \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
-## Hibakeresés
+## Hibaelhárítás
 
 ### Kapcsolati problémák
 
-**Probléma**: "Kapcsolat megtagadva" vagy a modellek nem töltődnek be
+**Probléma**: "A kapcsolat elutasítva” vagy a modellek nem töltődnek be
 
 **Megoldások**:
 ```cmd
 # 1. Verify Foundry Local is running
-foundry service status
-foundry service ps
+foundry server status
+foundry model ls
 
 # 2. Test API endpoint directly
-curl http://localhost:51211/v1/models
+curl http://localhost:<port>/v1/models
 
 # 3. Check Docker container logs
 docker logs open-webui
@@ -144,61 +144,61 @@ docker logs open-webui
 docker restart open-webui
 ```
 
-### Modell nem jelenik meg
+### A modell nem jelenik meg
 
-**Probléma**: Az Open WebUI nem mutat modelleket a legördülő menüben
+**Probléma**: Az Open WebUI legördülő listájában nem jelennek meg modellek
 
 **Hibakeresési lépések**:
 ```cmd
 # Check if model is loaded in Foundry Local
-foundry model list
+foundry model ls
 
 # Test API response
-curl -X GET http://localhost:51211/v1/models \
+curl -X GET http://localhost:<port>/v1/models \
   -H "Content-Type: application/json"
 
-# Verify correct port (should be 51211 for Foundry Local)
-netstat -ano | findstr :51211
+# Use the endpoint and port shown by `foundry server status`.
 ```
 
-**Megoldás**: Győződjön meg róla, hogy a modell megfelelően betöltődött:
+**Javítás**: Ellenőrizze, hogy a modell megfelelően be van-e töltve:
 ```cmd
-# Stop and restart model
-foundry model stop phi-4-mini
-foundry model run phi-4-mini
+# Restart the local server and load the model again
+foundry server stop
+foundry server start
+foundry run qwen3-0.6b
 
 # Wait for model to fully load, then refresh Open WebUI
 ```
 
-### Docker hálózati problémák
+### Docker-hálózati problémák
 
 **Probléma**: `host.docker.internal` nem oldódik fel
 
-**Windows megoldás**:
+**Megoldás Windows rendszeren**:
 ```cmd
 # Use localhost alternative (may need admin privileges)
 docker run -d \
   --name open-webui \
   -p 3000:8080 \
   --add-host=host.docker.internal:host-gateway \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
-**Alternatíva**: Keresse meg a gép IP-címét:
+**Alternatíva**: Keresse meg a gépe IP-címét:
 ```cmd
 ipconfig | findstr IPv4
 # Use your actual IP instead of host.docker.internal
-# Example: http://192.168.1.100:51211/v1
+# Example: http://<host>:<port>/v1; use the endpoint shown by `foundry server status`.
 ```
 
 ### Teljesítményproblémák
 
 **Lassú válaszok**:
-1. Ellenőrizze, hogy a modell GPU gyorsítást használ-e: `foundry service ps`
-2. Győződjön meg róla, hogy elegendő rendszererőforrás áll rendelkezésre (RAM/GPU memória)
-3. Teszteléshez használjon kisebb modellt
+1. Ellenőrizze, hogy a modell GPU-gyorsítást használ-e: `foundry model ls`
+2. Ellenőrizze, hogy elegendő rendszererőforrás áll-e rendelkezésre (RAM/GPU-memória)
+3. Teszteléshez fontolja meg egy kisebb modell használatát
 
 **Memóriaproblémák**:
 ```cmd
@@ -211,56 +211,56 @@ docker restart open-webui
 
 ## Használati útmutató
 
-### Alapvető chat
+### Alapvető csevegés
 
-1. **Modell kiválasztása**: Válasszon a legördülő menüből (Foundry Local modellek jelennek meg)
-2. **Üzenet írása**: Használja az alsó szövegbeviteli mezőt
-3. **Küldés**: Nyomja meg az Entert vagy kattintson a Küldés gombra
-4. **Válasz megtekintése**: Nézze meg a streaming választ valós időben
+1. **Modell kiválasztása**: Válasszon a legördülő listából (a Foundry Local modelljei jelennek meg)
+2. **Üzenet beírása**: Használja az alsó szövegmezőt
+3. **Küldés**: Nyomja meg az Enter billentyűt, vagy kattintson a Küldés gombra
+4. **Válasz megtekintése**: Valós időben láthatja a folyamatosan érkező választ
 
-### Haladó funkciók
+### Speciális funkciók
 
-**Fájl feltöltése**:
+**Fájlfeltöltés**:
 1. Kattintson a gemkapocs ikonra
-2. Töltsön fel dokumentumot (PDF, TXT stb.)
+2. Dokumentum feltöltése (PDF, TXT stb.)
 3. Tegyen fel kérdéseket a tartalommal kapcsolatban
-4. A modell elemezni fogja és válaszol a dokumentum alapján
+4. A modell elemzi a dokumentumot, és annak alapján válaszol
 
-**Egyedi rendszerpromptok**:
+**Egyéni rendszerpromptok**:
 1. Beállítások → Személyre szabás
-2. Állítson be egyedi rendszerpromptot
-3. Létrehoz egy következetes AI személyiséget/viselkedést
+2. Állítson be egyéni rendszerpromptot
+3. Következetes AI-személyiséget hoz létre/viselkedést
 
-**Beszélgetés kezelése**:
-- **Új chat**: Kattintson a "+" gombra új beszélgetés indításához
-- **Chatelőzmények**: Korábbi beszélgetések elérése az oldalsávból
-- **Exportálás**: Chatelőzmények letöltése szöveg/JSON formátumban
+**Beszélgetések kezelése**:
+- **Új csevegés**: Kattintson a „+” gombra új beszélgetés indításához
+- **Csevegési előzmények**: A korábbi beszélgetéseket az oldalsávon érheti el
+- **Exportálás**: A csevegési előzmények letöltése szövegként/JSON
 
 **Modellek összehasonlítása**:
-1. Nyisson meg több böngészőfület ugyanazon az Open WebUI-n
-2. Válasszon különböző modelleket minden fülön
-3. Hasonlítsa össze a válaszokat ugyanarra a kérdésre
+1. Nyisson meg több böngészőlapot ugyanazzal az Open WebUI-val
+2. Válasszon különböző modelleket az egyes lapokon
+3. Hasonlítsa össze az azonos promptokra adott válaszokat
 
 ### Integrációs minták
 
 **Fejlesztési munkafolyamat**:
 ```cmd
 # Terminal 1: Start Foundry Local with development model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Terminal 2: Start Open WebUI for testing
 docker run --rm -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=dev-key \
   ghcr.io/open-webui/open-webui:main
 
 # Terminal 3: Test API directly for debugging
-curl -X POST http://localhost:51211/v1/chat/completions \
+curl -X POST http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -d '{"model":"phi-4-mini","messages":[{"role":"user","content":"test"}]}'
+  -d '{"model":"qwen3-0.6b","messages":[{"role":"user","content":"test"}]}'
 ```
 
-## Éles telepítés
+## Éles környezetbe történő telepítés
 
 ### Biztonságos beállítás
 
@@ -272,7 +272,7 @@ openssl rand -base64 32
 docker run -d \
   --name open-webui-prod \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-prod \
   -e WEBUI_SECRET_KEY=your-secure-key-here \
   -e ENABLE_SIGNUP=False \
@@ -288,7 +288,7 @@ docker run -d \
 docker run -d \
   --name open-webui-team \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-team \
   -e ENABLE_SIGNUP=True \
   -e WEBUI_SECRET_KEY=team-secret-key \
@@ -309,7 +309,7 @@ docker stats open-webui
 docker inspect open-webui | grep -i health
 ```
 
-## Takarítás
+## Tisztítás
 
 ```cmd
 # Stop Open WebUI
@@ -327,26 +327,30 @@ docker rmi ghcr.io/open-webui/open-webui:main
 
 ## Következő lépések
 
-### Fejlesztési ötletek
+### Továbbfejlesztési ötletek
 
-1. **Egyedi modellek**: Adja hozzá saját finomhangolt modelljeit a Foundry Local-hoz
-2. **API integráció**: Csatlakozás külső API-khoz az Open WebUI funkcióin keresztül
-3. **Dokumentumfeldolgozás**: Állítson be fejlett RAG csatornákat
-4. **Multimodális**: Konfiguráljon képelemző modelleket
+1. **Egyéni modellek**: Adja hozzá saját finomhangolt modelljeit a Foundry Localhoz
+2. **API-integráció**: Csatlakozzon külső API-khoz az Open WebUI-funkciókon keresztül
+3. **Dokumentumfeldolgozás**: Állítson be fejlett RAG-folyamatokat
+4. **Multimodális funkciók**: Állítson be látásmodelleket képelemzéshez
 
 ### Méretezési szempontok
 
-- **Terheléselosztás**: Több Foundry Local példány fordított proxy mögött
-- **Modellirányítás**: Különböző modellek különböző felhasználási esetekhez
-- **Erőforrás-kezelés**: GPU memória optimalizálása egyidejű felhasználók számára
-- **Biztonsági mentési stratégia**: Beszélgetési adatok és konfigurációk rendszeres mentése
+- **Terheléselosztás**: Több Foundry Local-példány fordított proxy mögött
+- **Modellútválasztás**: Különböző modellek különböző felhasználási esetekhez
+- **Erőforrás-kezelés**: GPU-memória optimalizálása párhuzamos felhasználók esetén
+- **Biztonsági mentési stratégia**: A beszélgetési adatok és konfigurációk rendszeres biztonsági mentése
 
 ## Hivatkozások
 
-- [Open WebUI Dokumentáció](https://docs.openwebui.com/)
-- [Open WebUI GitHub Repository](https://github.com/open-webui/open-webui)
-- [Foundry Local Dokumentáció](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
-- [Docker Telepítési Útmutató](https://docs.docker.com/get-docker/)
+- [Open WebUI dokumentáció](https://docs.openwebui.com/)
+- [Open WebUI GitHub-adattár](https://github.com/open-webui/open-webui)
+- [Foundry Local dokumentáció](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
+- [Docker telepítési útmutató](https://docs.docker.com/get-docker/)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

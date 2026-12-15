@@ -43,11 +43,11 @@ Ez a műhely többféle hardveres környezetet támogat:
 ## Amire Szükséged Lesz
 
 ### Szoftver Ellenőrzőlista ✅
-- **Python 3.10+** (a kódnyelved)
-- **Ollama** (futtatja az AI modelleket a gépeden)
-- **VS Code** (a szerkesztőd)
-- **Python Kiterjesztés** (okosítja a VS Code-ot)
-- **Git** (a kód beszerzéséhez)
+- **Python 3.11+** (A programozási nyelved)
+- **Ollama** (AI-modelleket futtat a gépeden)
+- **VS Code** (A kódszerkesztőd)
+- **Python-bővítmény** (Okosabbá teszi a VS Code-ot)
+- **Git** (Kód letöltéséhez)
 
 ### Hardver Ellenőrzés 💻
 - **Futni fog?**: 8 GB RAM, 10 GB szabad hely (működik, de lassú lehet)
@@ -58,11 +58,11 @@ Ez a műhely többféle hardveres környezetet támogat:
 
 ### 1. Lépés: Python Feltöltés
 
-Győződj meg róla, hogy Python 3.10 vagy újabb van telepítve:
+Győződj meg róla, hogy a Python 3.11-es vagy újabb verziója van telepítve:
 
 ```bash
 python --version
-# Python 3.10.x vagy újabb verziót kell mutatnia
+# Should show Python 3.11.x or higher
 ```
 
 Nincs Python? Szerezd be a [python.org](https://python.org)-ról — ingyenes!
@@ -107,10 +107,19 @@ Komolyan, készen állsz a varázslatra. Kezdjük az AI csodát!
 Telepítsd az összes szükséges függőséget a műhelyhez:
 
 ```bash
-pip install -r ./Installations/requirements.txt -U
+python -m pip install -r WorkshopForAgentic/code/Installations/requirements.txt
 ```
 
 *Ez telepíti a Microsoft Agent Frameworköt és minden szükséges csomagot. Kávé szünetet javaslunk — az első beállítás eltarthat pár percig! ☕*
+
+A követelmények az Agent Framework
+és az Ollama Python kompatibilis kiadásait rögzítik; a DevUI és az Ollama-integráció előzetes verziójú csomagok.
+Másolja `WorkshopForAgentic/code/.env.example` ide `WorkshopForAgentic/code/.env`
+és állítsa be `OLLAMA_CHAT_MODEL_ID` értékre `qwen3:8b`, amely szerepel az
+[Ollama-modellkönyvtár](https://ollama.com/library/qwen3). A keresési példák
+esetében is szükség van egy Ollama API-kulcsra a `OLLAMA_API_KEY`: a webes keresés egy hosztolt
+szolgáltatás, amely keresési lekérdezéseket küld az Ollamának, annak ellenére, hogy a csevegés helyben fut.
+Soha ne commitolja a kulcsát. Indítsa el az Ollama-kiszolgálót a példák futtatása előtt.
 
 ## Műhely Használati Útmutató
 
@@ -145,5 +154,5 @@ Találtál hibát? Van ötleted? Nyiss egy Issue-t vagy PR-t! Imádjuk a közös
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Jogi nyilatkozat**:
-Ezt a dokumentumot az AI fordító szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével fordítottuk. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítás hibákat vagy pontatlanságokat tartalmazhat. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Kritikus információk esetén professzionális emberi fordítást javaslunk. Nem vállalunk felelősséget a fordítás használatából eredő félreértésekért vagy helytelen értelmezésekért.
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

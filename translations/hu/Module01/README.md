@@ -1,36 +1,38 @@
-# 1. fejezet: Az AI telepítésének átalakítása az Edge számára
+# 01. fejezet: A mesterséges intelligencia peremhálózati telepítésének átalakítása
 
-Az EdgeAI az mesterséges intelligencia telepítésének paradigmaváltását jelenti, amely során az AI képességei a felhőalapú feldolgozásról helyi edge eszközökre kerülnek át. Ez a fejezet bemutatja az alapvető fogalmakat, kulcsfontosságú technológiákat és gyakorlati alkalmazásokat, amelyek meghatározzák az AI megvalósításának ezt az átalakító megközelítését.
+Az EdgeAI paradigmaváltást jelent a mesterséges intelligencia telepítésében: a felhőalapú feldolgozásról a helyi peremeszközökre helyezi át az AI-képességeket. Ez a fejezet bemutatja azokat az alapvető fogalmakat, kulcsfontosságú technológiákat és gyakorlati alkalmazásokat, amelyek meghatározzák az AI megvalósításának ezt az átalakító megközelítését.
 
-## Modul felépítése
+## A modul felépítése
 
 ### [1. szakasz: Az EdgeAI alapjai](./01.EdgeAIFundamentals.md)
-Ez a szakasz megalapozza az alapokat azáltal, hogy összehasonlítja a hagyományos felhőalapú AI-t az edge AI telepítési modellekkel. Megvizsgáljuk azokat a kulcsfontosságú technológiákat, mint például a modell kvantálása, tömörítési optimalizáció és a Kis Nyelvi Modellek (SLM-ek), amelyek leküzdik az edge eszközök számítási korlátait. A beszélgetés hangsúlyozza, hogy ezek az innovációk hogyan biztosítanak fokozott adatvédelmet, rendkívül alacsony késleltetést és megbízható offline feldolgozási képességeket.
+Ez a szakasz a hagyományos, felhőalapú AI és a peremhálózati AI-telepítési modellek összehasonlításával teremti meg az alapokat. Megvizsgáljuk az olyan kulcsfontosságú támogató technológiákat, mint a modellkvantálás, a tömörítés optimalizálása és a kis nyelvi modellek (SLM-ek) amelyek leküzdik a peremeszközök számítási korlátait. A tárgyalás azt hangsúlyozza, hogy ezek az újítások miként biztosítanak fokozott adatvédelmet, rendkívül alacsony késleltetést és megbízható, offline feldolgozási képességeket.
 
-### [2. szakasz: Valós esettanulmányok](./02.RealWorldCaseStudies.md)
-Konkrét példákon keresztül, mint például a Microsoft Phi és Mu modell ökoszisztémái, valamint a Japan Airlines AI jelentési rendszere, ez a szakasz bemutatja az EdgeAI sikeres megvalósításait különböző iparágakban. Ezek az esettanulmányok igazolják az SLM-ek kivételes teljesítményét speciális feladatokban, és szemléltetik az edge telepítési stratégiák gyakorlati előnyeit.
+### [2. szakasz: Esettanulmányok a gyakorlatból](./02.RealWorldCaseStudies.md)
+Konkrét példákon – például a Microsoft Phi és Mu modellökoszisztémáin, valamint a Japan Airlines AI-alapú jelentési rendszerén – keresztül ez a szakasz bemutatja az EdgeAI sikeres megvalósításait különböző iparágakban. Ezek az esettanulmányok igazolják az SLM-ek kiemelkedő teljesítményét a speciális feladatokban, és szemléltetik a peremhálózati telepítési stratégiák gyakorlati előnyeit.
 
 ### [3. szakasz: Gyakorlati megvalósítási útmutató](./03.PracticalImplementationGuide.md)
-Ez a szakasz átfogó környezet-előkészítési iránymutatásokat nyújt a gyakorlati tanuláshoz, beleértve az alapvető fejlesztői eszközöket, hardverkövetelményeket, alapvető modell erőforrásokat és optimalizációs keretrendszereket. Megteremti a technikai alapot, amely szükséges ahhoz, hogy a tanulók saját EdgeAI megoldásokat építsenek és telepítsenek.
+Ez a szakasz átfogó útmutatást nyújt a gyakorlati tanuláshoz szükséges környezet előkészítéséhez: kitér az alapvető fejlesztőeszközökre, a hardverkövetelményekre, az alapvető modell-erőforrásokra és az optimalizálási keretrendszerekre. Megteremti azt a technikai alapot, amelyre a tanulóknak saját EdgeAI-megoldásaik létrehozásához és telepítéséhez szükségük van.
 
-### [4. szakasz: Edge AI telepítési hardverplatformok](./04.EdgeDeployment.md)
-Ez a szakasz bemutatja az edge AI telepítést lehetővé tevő hardver ökoszisztémát, beleértve az Intel, Qualcomm, NVIDIA és Windows AI PC platformokat. Részletes összehasonlításokat nyújt a hardver képességekről, platform-specifikus optimalizációs technikákról és gyakorlati telepítési szempontokról különböző edge számítási forgatókönyvekben.
+### [4. szakasz: Edge AI-telepítési hardverplatformok](./04.EdgeDeployment.md)
+Ez a szakasz bemutatja az Edge AI telepítését lehetővé tevő hardveres ökoszisztémát, az Intel, a Qualcomm és az NVIDIA platformjait, valamint a Windows AI PC-ket is ismertetve. Részletesen összehasonlítja a hardverképességeket, bemutatja a platformspecifikus optimalizálási technikákat, és gyakorlati telepítési szempontokat ismertet a különféle peremhálózati számítástechnikai helyzetekhez.
 
-## Kulcsfontosságú tanulási eredmények
+## A tanulás főbb eredményei
 
-A fejezet végére az olvasók megértik:
-- A felhő és az edge AI architektúrák alapvető különbségeit
-- Az edge telepítéshez szükséges alapvető optimalizációs technikákat
-- Valós alkalmazásokat és sikertörténeteket
-- Gyakorlati készségeket az EdgeAI megoldások megvalósításához
-- Hardverplatform kiválasztását és platform-specifikus optimalizációs megközelítéseket
-- Teljesítményértékelést és telepítési legjobb gyakorlatokat
+A fejezet végére az olvasók megértik a következőket:
+- A felhő- és peremhálózati AI-architektúrák közötti alapvető különbségek
+- A peremhálózati telepítés alapvető optimalizálási technikái
+- Valós alkalmazások és sikertörténetek
+- Az EdgeAI-megoldások megvalósításához szükséges gyakorlati készségek
+- A hardverplatformok kiválasztása és a platformspecifikus optimalizálási megközelítések
+- Teljesítménytesztelés és a telepítés bevált gyakorlatai
 
 ## Jövőbeli következmények
 
-Az EdgeAI kritikus trendként jelenik meg, amely formálja az AI telepítés jövőjét, utat nyitva a decentralizált, hatékony és adatvédelmet biztosító AI rendszerek számára, amelyek képesek függetlenül működni a felhőkapcsolattól, miközben magas teljesítményű szabványokat tartanak fenn.
+Az EdgeAI az AI-telepítés jövőjét alakító, meghatározó trendként jelenik meg. Utat nyit az olyan elosztott, hatékony és adatvédelmet biztosító AI-rendszerek előtt, amelyek a felhőkapcsolattól függetlenül is képesek működni, miközben magas teljesítményszintet tartanak fenn.
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

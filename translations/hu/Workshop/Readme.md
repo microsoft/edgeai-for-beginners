@@ -1,143 +1,143 @@
-# EdgeAI kezdőknek - Workshop
+# EdgeAI kezdőknek – workshop
 
-> **Gyakorlati tanulási útvonal a termelésre kész Edge AI alkalmazások építéséhez**
+> **Gyakorlati tanulási útvonal éles használatra kész Edge AI-alkalmazások készítéséhez**
 >
-> Sajátítsd el a helyi AI telepítést a Microsoft Foundry Local segítségével, az első chat válaszoktól a többügynökös koordinációig, 6 fokozatosan nehezedő szekcióban.
+> Sajátítsd el a helyi AI-telepítést a Microsoft Foundry Local használatával, az első chat completiontől a többügynökös összehangolásig, 6 fokozatos alkalmon keresztül.
 
 ---
 
 ## 🎯 Bevezetés
 
-Üdvözlünk az **EdgeAI kezdőknek Workshopon** – ez egy gyakorlati útmutató intelligens alkalmazások építéséhez, amelyek teljes mértékben helyi hardveren futnak. Ez a workshop elméleti Edge AI koncepciókat alakít át valós készségekké, fokozatosan nehezedő gyakorlatok révén, a Microsoft Foundry Local és Kis Nyelvi Modellek (SLM-ek) használatával.
+Üdvözlünk az **EdgeAI kezdőknek szóló workshopon** – gyakorlati, kézzelfogható útmutatónkon, amely megtanít intelligens alkalmazásokat készíteni, amelyek teljes egészében helyi hardveren futnak. Ez a workshop a Microsoft Foundry Local és a kis nyelvi modellek (SLM-ek).
 
 ### Miért érdemes részt venni ezen a workshopon?
 
-**Az Edge AI forradalma megérkezett**
+**Elérkezett az Edge AI forradalma**
 
-Világszerte szervezetek váltanak a felhőfüggő AI-ról az edge computingra három kulcsfontosságú ok miatt:
+Világszerte a szervezetek három fontos okból térnek át a felhőfüggő AI-ról az élszámítástechnikára:
 
-1. **Adatvédelem és megfelelőség** – Érzékeny adatok helyi feldolgozása felhőbe történő továbbítás nélkül (HIPAA, GDPR, pénzügyi szabályozások)
-2. **Teljesítmény** – Hálózati késleltetés megszüntetése (50-500ms helyi vs 500-2000ms felhő körút)
-3. **Költségkontroll** – API költségek eltávolítása tokenenként és skálázás felhő költségek nélkül
+1. **Adatvédelem és megfelelőség** – Bizalmas adatok helyi feldolgozása felhőbe továbbítás nélkül (HIPAA, GDPR, pénzügyi szabályozások)
+2. **Teljesítmény** – A hálózati késleltetés megszüntetése (50–500 ms helyben, szemben a felhő oda-vissza 500–2000 ms-os késleltetésével)
+3. **Költségszabályozás** – A tokenenkénti API-költségek kiküszöbölése és skálázás felhőköltségek nélkül
 
-**De az Edge AI más**
+**Az Edge AI azonban más**
 
-Az AI helyi futtatása új készségeket igényel:
-- Modellek kiválasztása és optimalizálása erőforrás-korlátokhoz
-- Helyi szolgáltatáskezelés és hardvergyorsítás
-- Prompt tervezés kisebb modellekhez
-- Termelési telepítési minták edge eszközökhöz
+Az AI helyszíni futtatásához új készségekre van szükség:
+- Modellek kiválasztása és optimalizálása az erőforrás-korlátok figyelembevételével
+- Helyi szolgáltatások kezelése és hardveres gyorsítás
+- Prompttervezés kisebb modellekhez
+- Éles telepítési minták peremhálózati eszközökhöz
 
-**Ez a workshop ezeket a készségeket nyújtja**
+**Ezeket a készségeket sajátíthatod el ezen a workshopon**
 
-6 fókuszált szekcióban (~3 óra összesen) haladsz a "Hello World"-től a termelésre kész többügynökös rendszerek telepítéséig – mindezt helyben, a saját gépeden futtatva.
+Hat célzott alkalom során az egyszerű helyi chatpéldától eljutsz a modellek összehasonlításáig, a visszakeresésig és a többügynökös mintákig. A beállításaid és a rendelkezésre álló idő alapján válaszd ki az opcionális gyakorlatokat.
 
 ---
 
 ## 📚 Tanulási célok
 
-A workshop elvégzésével képes leszel:
+A workshop elvégzése után képes leszel:
 
-### Alapvető kompetenciák
-1. **Helyi AI szolgáltatások telepítése és kezelése**
-   - Microsoft Foundry Local telepítése és konfigurálása
-   - Megfelelő modellek kiválasztása edge telepítéshez
-   - Modell életciklusának kezelése (letöltés, betöltés, gyorsítótárazás)
-   - Erőforrás-használat monitorozása és teljesítmény optimalizálása
+### Alapkompetenciák
+1. **Helyi AI-szolgáltatások telepítése és kezelése**
+   - A Microsoft Foundry Local telepítése és konfigurálása
+   - Megfelelő modellek kiválasztása peremhálózati telepítéshez
+   - A modellek életciklusának kezelése (letöltés, betöltés, gyorsítótárazás)
+   - Az erőforrás-használat figyelése és a teljesítmény optimalizálása
 
-2. **AI-alapú alkalmazások építése**
-   - OpenAI-kompatibilis chat válaszok helyi megvalósítása
-   - Hatékony promptok tervezése Kis Nyelvi Modellekhez
-   - Streaming válaszok kezelése a jobb felhasználói élmény érdekében
+2. **AI-alapú alkalmazások készítése**
+   - OpenAI-kompatibilis chat completionök helyi megvalósítása
+   - Hatékony promptok tervezése kis nyelvi modellekhez
+   - Folyamatosan érkező válaszok kezelése a jobb felhasználói élményért
    - Helyi modellek integrálása meglévő alkalmazásokba
 
-3. **RAG (Retrieval Augmented Generation) rendszerek létrehozása**
-   - Szemantikus keresés építése beágyazásokkal
-   - LLM válaszok alapozása domain-specifikus tudásra
-   - RAG minőségének értékelése iparági szabványokkal
-   - Prototípustól a termelésig történő skálázás
+3. **RAG-rendszerek létrehozása (Retrieval Augmented Generation) rendszerek**
+   - Szemantikus keresés készítése beágyazásokkal
+   - LLM-válaszok megalapozása szakterület-specifikus tudással
+   - A RAG minőségének értékelése iparági szabványú mérőszámokkal
+   - Skálázás a prototípustól az éles használatig
 
-4. **Modell teljesítmény optimalizálása**
-   - Több modell benchmarkolása az adott felhasználási esethez
-   - Késleltetés, áteresztőképesség és első token idő mérése
-   - Optimális modellek kiválasztása sebesség/minőség kompromisszumok alapján
-   - SLM és LLM kompromisszumok összehasonlítása valós forgatókönyvekben
+4. **Modellteljesítmény optimalizálása**
+   - Több modell összehasonlító teljesítménymérése a felhasználási esetedhez
+   - Késleltetés, áteresztőképesség és az első tokenig eltelt idő mérése
+   - Optimális modellek kiválasztása sebesség/és minőség közötti kompromisszumok alapján
+   - Az SLM-ek és LLM-ek közötti kompromisszumok összehasonlítása valós helyzetekben
 
-5. **Többügynökös rendszerek koordinálása**
-   - Specializált ügynökök tervezése különböző feladatokhoz
-   - Ügynök memória és kontextuskezelés megvalósítása
-   - Ügynökök koordinálása összetett munkafolyamatokban
+5. **Többügynökös rendszerek összehangolása**
+   - Feladatspecifikus ügynökök megtervezése
+   - Ügynökmemória és kontextuskezelés megvalósítása
+   - Ügynökök összehangolása összetett munkafolyamatokban
    - Kérések intelligens irányítása több modell között
 
-6. **Termelésre kész megoldások telepítése**
+6. **Éles használatra kész megoldások telepítése**
    - Hibakezelés és újrapróbálkozási logika megvalósítása
-   - Tokenhasználat és rendszererőforrások monitorozása
-   - Skálázható architektúrák építése modell-eszköz mintákkal
-   - Migrációs utak tervezése edge-ről hibridre (edge + felhő)
+   - A tokenhasználat és a rendszererőforrások figyelése
+   - Skálázható architektúrák készítése a modell-eszközként mintával
+   - Átállási útvonalak megtervezése a peremhálózattól a hibrid megoldásokig (peremhálózat + felhő)
 
 ---
 
 ## 🎓 Tanulási eredmények
 
-### Amit építeni fogsz
+### Amit elkészítesz
 
-A workshop végére létrehozol:
+A workshop végére a következőket fogod elkészíteni:
 
-| Szekció | Eredmény | Bemutatott készségek |
-|---------|----------|-----------------------|
-| **1** | Chat alkalmazás streaminggel | Szolgáltatás beállítása, alapvető válaszok, streaming UX |
-| **2** | RAG rendszer értékeléssel | Beágyazások, szemantikus keresés, minőségi metrikák |
-| **3** | Többmodell benchmark készlet | Teljesítménymérés, modell összehasonlítás |
-| **4** | SLM vs LLM összehasonlító | Kompromisszum elemzés, optimalizálási stratégiák |
-| **5** | Többügynökös koordinátor | Ügynök tervezés, memória kezelés, koordináció |
-| **6** | Intelligens irányítórendszer | Szándékfelismerés, modell kiválasztás, skálázhatóság |
+| Alkalom | Eredmény | Bemutatott készségek |
+|---------|-------------|---------------------|
+| **1** | Chatalkalmazás folyamatos válaszadással | Szolgáltatás beállítása, alapvető completionök, folyamatos válaszadás UX-e |
+| **2** | RAG-rendszer kiértékeléssel | Beágyazások, szemantikus keresés, minőségi mérőszámok |
+| **3** | Többmodelles teljesítménymérő-csomag | Teljesítménymérés, modellek összehasonlítása |
+| **4** | SLM- és LLM-összehasonlító | Kompromisszumok elemzése, optimalizálási stratégiák |
+| **5** | Többügynökös koordinátor | Ügynöktervezés, memóriakezelés, összehangolás |
+| **6** | Intelligens útválasztási rendszer | Szándékfelismerés, modellválasztás, skálázhatóság |
 
-### Kompetencia mátrix
+### Kompetenciamátrix
 
-| Készségszint | Szekció 1-2 | Szekció 3-4 | Szekció 5-6 |
-|--------------|-------------|-------------|-------------|
-| **Kezdő** | ✅ Beállítás és alapok | ⚠️ Kihívás | ❌ Túl haladó |
-| **Középhaladó** | ✅ Gyors áttekintés | ✅ Alapvető tanulás | ⚠️ Nyújtott célok |
-| **Haladó** | ✅ Könnyedén | ✅ Finomítás | ✅ Termelési minták |
+| Készségszint | 1–2. alkalom | 3–4. alkalom | 5–6. alkalom |
+|-------------|-------------|-------------|-------------|
+| **Kezdő** | ✅ Beállítás és alapok | ⚠️ Kihívást jelenthet | ❌ Túl haladó |
+| **Középhaladó** | ✅ Gyors áttekintés | ✅ Alapvető tananyag | ⚠️ További kihívások |
+| **Haladó** | ✅ Könnyedén teljesíthető | ✅ Finomhangolás | ✅ Éles használati minták |
 
-### Karrierre kész készségek
+### A karrieredben hasznosítható készségek
 
-**A workshop után képes leszel:**
+**A workshop után felkészült leszel arra, hogy:**
 
-✅ **Adatvédelmi szempontból első alkalmazások építése**
-- Egészségügyi alkalmazások, amelyek helyben kezelik a PHI/PII-t
-- Pénzügyi szolgáltatások megfelelőségi követelményekkel
-- Kormányzati rendszerek adat-szuverenitási igényekkel
+✅ **Adatvédelem-központú alkalmazásokat készíts**
+- Egészségügyi alkalmazások, amelyek PHI-adatokat kezelnek/PII-adatok helyben
+- Megfelelőségi követelményeknek megfelelő pénzügyi szolgáltatások
+- Adatszuverenitási igényű kormányzati rendszerek
 
-✅ **Optimalizálás edge környezetekhez**
-- IoT eszközök korlátozott erőforrásokkal
-- Offline-első mobilalkalmazások
-- Alacsony késleltetésű valós idejű rendszerek
+✅ **Peremhálózati környezetekre optimalizálj**
+- Korlátozott erőforrású IoT-eszközök
+- Offline működésre optimalizált mobilalkalmazások
+- Kis késleltetésű, valós idejű rendszerek
 
-✅ **Intelligens architektúrák tervezése**
-- Többügynökös rendszerek összetett munkafolyamatokhoz
-- Hibrid edge-felhő telepítések
-- Költséghatékony AI infrastruktúra
+✅ **Intelligens architektúrákat tervezz**
+- Összetett munkafolyamatokhoz készült többügynökös rendszerek
+- Hibrid peremhálózati és felhőtelepítések
+- Költségoptimalizált AI-infrastruktúra
 
-✅ **Edge AI kezdeményezések vezetése**
-- Edge AI megvalósíthatóságának értékelése projektekhez
+✅ **Vezesd az Edge AI-kezdeményezéseket**
+- Projektek Edge AI-megvalósíthatóságának értékelése
 - Megfelelő modellek és keretrendszerek kiválasztása
-- Skálázható helyi AI megoldások tervezése
+- Skálázható helyi AI-megoldások tervezése
 
 ---
 
-## 🗺️ Workshop felépítése
+## 🗺️ A workshop felépítése
 
-### Szekciók áttekintése (6 szekció × 30 perc = 3 óra)
+### Az alkalmak áttekintése (6 alkalom × 30 perc = 3 óra)
 
-| Szekció | Téma | Fókusz | Időtartam |
-|---------|------|--------|-----------|
-| **1** | Bevezetés a Foundry Local-ba | Telepítés, validálás, első válaszok | 30 perc |
-| **2** | AI megoldások építése RAG segítségével | Prompt tervezés, beágyazások, értékelés | 30 perc |
-| **3** | Nyílt forráskódú modellek | Modell felfedezés, benchmarkolás, kiválasztás | 30 perc |
-| **4** | Legújabb modellek | SLM vs LLM, optimalizálás, keretrendszerek | 30 perc |
-| **5** | AI-alapú ügynökök | Ügynök tervezés, koordináció, memória | 30 perc |
-| **6** | Modellek mint eszközök | Irányítás, láncolás, skálázási stratégiák | 30 perc |
+| Alkalom | Téma | Fókusz | Időtartam |
+|---------|-------|-------|----------|
+| **1** | Kezdő lépések a Foundry Local használatával | Telepítés, ellenőrzés, első completionök | 30 perc |
+| **2** | AI-megoldások készítése RAG-gal | Prompttervezés, beágyazások, kiértékelés | 30 perc |
+| **3** | Nyílt forráskódú modellek | Modellek felfedezése, teljesítménymérés, kiválasztás | 30 perc |
+| **4** | Élvonalbeli modellek | SLM és LLM, optimalizálás, keretrendszerek | 30 perc |
+| **5** | AI-alapú ügynökök | Ügynöktervezés, összehangolás, memória | 30 perc |
+| **6** | Modellek eszközként | Útválasztás, láncolás, skálázási stratégiák | 30 perc |
 
 ---
 
@@ -146,21 +146,21 @@ A workshop végére létrehozol:
 ### Előfeltételek
 
 **Rendszerkövetelmények:**
-- **OS**: Windows 10/11, macOS 11+, vagy Linux (Ubuntu 20.04+)
-- **RAM**: Minimum 8GB, ajánlott 16GB+
-- **Tárhely**: Legalább 10GB szabad hely modellekhez
-- **CPU**: Modern processzor AVX2 támogatással
-- **GPU** (opcionális): CUDA-kompatibilis vagy Qualcomm NPU gyorsításhoz
+- **Operációs rendszer**: Windows 10/11, macOS 11+ vagy Linux (Ubuntu 20.04+)
+- **RAM**: Legalább 8 GB, 16 GB vagy több ajánlott
+- **Tárhely**: Legalább 10 GB szabad hely a modellek számára
+- **CPU**: Modern processzor AVX2-támogatással
+- **GPU** (opcionális): gyorsításhoz CUDA-kompatibilis vagy Qualcomm NPU
 
 **Szoftverkövetelmények:**
-- **Python 3.8+** ([Letöltés](https://www.python.org/downloads/))
-- **Microsoft Foundry Local** ([Telepítési útmutató](../../../Workshop))
+- **Python 3.11+** ([Letöltés](https://www.python.org/downloads/))
+- **Microsoft Foundry Local** ([Telepítési útmutató](#1-install-foundry-local))
 - **Git** ([Letöltés](https://git-scm.com/downloads))
 - **Visual Studio Code** (ajánlott) ([Letöltés](https://code.visualstudio.com/))
 
 ### Beállítás 3 lépésben
 
-#### 1. Foundry Local telepítése
+#### 1. A Foundry Local telepítése
 
 **Windows:**
 ```powershell
@@ -176,29 +176,29 @@ brew install foundrylocal
 **Telepítés ellenőrzése:**
 ```bash
 foundry --version
-foundry service status
+foundry server status
 ```
 
-**Győződj meg róla, hogy az Azure AI Foundry Local fix porttal fut**
+**Ehhez a példához indítsd el a Foundry Local szolgáltatást egy explicit porttal**
 
 ```bash
-# Set FoundryLocal to use port 58123 (default)
-foundry service set --port 58123 --show
+# Choose a port for this example; Foundry Local may otherwise use a dynamic port.
+foundry server start --port 58123
 
 # Or use a different port
-foundry service set --port 58000 --show
+foundry server start --port 58000
 ```
 
-**Ellenőrizd a működést:**
+**Ellenőrizd, hogy működik-e:**
 ```bash
 # Check service status
-foundry service status
+foundry server status
 
 # Test the endpoint
 curl http://127.0.0.1:58123/v1/models
 ```
 **Elérhető modellek keresése**
-A Foundry Local példányban elérhető modellek megtekintéséhez lekérdezheted a modellek végpontját:
+Ha meg szeretnéd nézni, mely modellek érhetők el a Foundry Local-példányodban, lekérdezheted a modellek végpontját:
 
 ```bash
 # cmd/bash/powershell
@@ -215,7 +215,7 @@ powershell -Command "Invoke-RestMethod -Uri 'http://127.0.0.1:58123/v1/models' -
 curl http://127.0.0.1:58123/v1/models
 ```
 
-#### 2. Repository klónozása és függőségek telepítése
+#### 2. A tárház klónozása és a függőségek telepítése
 
 ```bash
 # Clone repository
@@ -235,108 +235,110 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-#### 3. Futtasd az első mintát
+#### 3. Az első példa futtatása
 
 ```bash
 # Start Foundry Local and load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Run the chat bootstrap sample
 cd samples
 python -m session01.chat_bootstrap "What is edge AI?"
 ```
 
-**✅ Siker!** Streaming választ kell látnod az edge AI-ról.
+**✅ Siker!** Folyamatosan érkező választ kell látnod az Edge AI-ról.
 
 ---
 
-## 📦 Workshop erőforrások
+## 📦 Workshop-erőforrások
 
-### Python minták
+### Python-példák
 
-Fokozatos gyakorlati példák, amelyek bemutatják az egyes koncepciókat:
+Fokozatosan felépített gyakorlati példák, amelyek bemutatják az egyes fogalmakat:
 
-| Szekció | Minta | Leírás | Futási idő |
-|---------|-------|--------|------------|
-| 1 | [`chat_bootstrap.py`](../../../Workshop/samples/session01/chat_bootstrap.py) | Alapvető és streaming chat | ~30s |
-| 2 | [`rag_pipeline.py`](../../../Workshop/samples/session02/rag_pipeline.py) | RAG beágyazásokkal | ~45s |
-| 2 | [`rag_eval_ragas.py`](../../../Workshop/samples/session02/rag_eval_ragas.py) | RAG minőségértékelés | ~60s |
-| 3 | [`benchmark_oss_models.py`](../../../Workshop/samples/session03/benchmark_oss_models.py) | Többmodell benchmarkolás | ~2-3m |
-| 4 | [`model_compare.py`](../../../Workshop/samples/session04/model_compare.py) | SLM vs LLM összehasonlítás | ~45s |
-| 5 | [`agents_orchestrator.py`](../../../Workshop/samples/session05/agents_orchestrator.py) | Többügynökös rendszer | ~60s |
-| 6 | [`models_router.py`](../../../Workshop/samples/session06/models_router.py) | Szándék-alapú irányítás | ~45s |
-| 6 | [`models_pipeline.py`](../../../Workshop/samples/session06/models_pipeline.py) | Többlépéses folyamat | ~60s |
+| Alkalom | Példa | Leírás | Futási idő |
+|---------|--------|-------------|----------|
+| 1 | [`chat_bootstrap.py`](../../../Workshop/samples/session01/chat_bootstrap.py) | Alapvető és folyamatos válaszadású chat | ~30 mp |
+| 2 | [`rag_pipeline.py`](../../../Workshop/samples/session02/rag_pipeline.py) | RAG beágyazásokkal | ~45 mp |
+| 2 | [`rag_eval_ragas.py`](../../../Workshop/samples/session02/rag_eval_ragas.py) | RAG-minőség kiértékelése | ~60 mp |
+| 3 | [`benchmark_oss_models.py`](../../../Workshop/samples/session03/benchmark_oss_models.py) | Több modell teljesítményének mérése | ~2–3 perc |
+| 4 | [`model_compare.py`](../../../Workshop/samples/session04/model_compare.py) | SLM és LLM összehasonlítása | ~45 mp |
+| 5 | [`agents_orchestrator.py`](../../../Workshop/samples/session05/agents_orchestrator.py) | Többügynökös rendszer | ~60 mp |
+| 6 | [`models_router.py`](../../../Workshop/samples/session06/models_router.py) | Szándékalapú útválasztás | ~45 mp |
+| 6 | [`models_pipeline.py`](../../../Workshop/samples/session06/models_pipeline.py) | Többlépéses folyamat | ~60 mp |
 
-### Jupyter Notebooks
+### Jupyter-jegyzetfüzetek
 
 Interaktív felfedezés magyarázatokkal és vizualizációkkal:
 
-| Szekció | Notebook | Leírás | Nehézség |
-|---------|----------|--------|----------|
-| 1 | [`session01_chat_bootstrap.ipynb`](./notebooks/session01_chat_bootstrap.ipynb) | Chat alapok és streaming | ⭐ Kezdő |
-| 2 | [`session02_rag_pipeline.ipynb`](./notebooks/session02_rag_pipeline.ipynb) | RAG rendszer építése | ⭐⭐ Középhaladó |
-| 2 | [`session02_rag_eval_ragas.ipynb`](./notebooks/session02_rag_eval_ragas.ipynb) | RAG minőségértékelés | ⭐⭐ Középhaladó |
-| 3 | [`session03_benchmark_oss_models.ipynb`](./notebooks/session03_benchmark_oss_models.ipynb) | Modell benchmarkolás | ⭐⭐ Középhaladó |
-| 4 | [`session04_model_compare.ipynb`](./notebooks/session04_model_compare.ipynb) | Modell összehasonlítás | ⭐⭐ Középhaladó |
-| 5 | [`session05_agents_orchestrator.ipynb`](./notebooks/session05_agents_orchestrator.ipynb) | Ügynök koordináció | ⭐⭐⭐ Haladó |
-| 6 | [`session06_models_router.ipynb`](./notebooks/session06_models_router.ipynb) | Szándék-alapú irányítás | ⭐⭐⭐ Haladó |
-| 6 | [`session06_models_pipeline.ipynb`](./notebooks/session06_models_pipeline.ipynb) | Folyamat koordináció | ⭐⭐⭐ Haladó |
+| Alkalom | Jegyzetfüzet | Leírás | Nehézségi szint |
+|---------|----------|-------------|------------|
+| 1 | [`session01_chat_bootstrap.ipynb`](./notebooks/session01_chat_bootstrap.ipynb) | Alapvető chat és folyamatos válaszadás | ⭐ Kezdő |
+| 2 | [`session02_rag_pipeline.ipynb`](./notebooks/session02_rag_pipeline.ipynb) | RAG-rendszer készítése | ⭐⭐ Középhaladó |
+| 2 | [`session02_rag_eval_ragas.ipynb`](./notebooks/session02_rag_eval_ragas.ipynb) | RAG minőségének kiértékelése | ⭐⭐ Középhaladó |
+| 3 | [`session03_benchmark_oss_models.ipynb`](./notebooks/session03_benchmark_oss_models.ipynb) | Modellek teljesítményének mérése | ⭐⭐ Középhaladó |
+| 4 | [`session04_model_compare.ipynb`](./notebooks/session04_model_compare.ipynb) | Modellek összehasonlítása | ⭐⭐ Középhaladó |
+| 5 | [`session05_agents_orchestrator.ipynb`](./notebooks/session05_agents_orchestrator.ipynb) | Ügynökök összehangolása | ⭐⭐⭐ Haladó |
+| 6 | [`session06_models_router.ipynb`](./notebooks/session06_models_router.ipynb) | Szándékalapú útválasztás | ⭐⭐⭐ Haladó |
+| 6 | [`session06_models_pipeline.ipynb`](./notebooks/session06_models_pipeline.ipynb) | Folyamatok összehangolása | ⭐⭐⭐ Haladó |
 
 ### Dokumentáció
 
 Átfogó útmutatók és referenciák:
 
-| Dokumentum | Leírás | Használat ideje |
-|------------|--------|-----------------|
-| [QUICK_START.md](./QUICK_START.md) | Gyors beállítási útmutató | Kezdéskor |
-| [QUICK_REFERENCE.md](./QUICK_REFERENCE.md) | Parancs és API segédlet | Gyors válaszokhoz |
-| [FOUNDRY_SDK_QUICKREF.md](./FOUNDRY_SDK_QUICKREF.md) | SDK minták és példák | Kódíráskor |
-| [ENV_CONFIGURATION.md](./ENV_CONFIGURATION.md) | Környezeti változók útmutatója | Minták konfigurálásakor |
-| [notebooks/TROUBLESHOOTING.md](./notebooks/TROUBLESHOOTING.md) | Gyakori problémák és megoldások | Hibakereséskor |
+| Dokumentum | Leírás | Mikor használd |
+|----------|-------------|----------|
+| [QUICK_START.md](./QUICK_START.md) | Gyorsított beállítási útmutató | Ha a nulláról indulsz |
+| [QUICK_REFERENCE.md](./QUICK_REFERENCE.md) | Parancs- és API-puskázó | Ha gyors válaszokra van szükséged |
+| [FOUNDRY_SDK_QUICKREF.md](./FOUNDRY_SDK_QUICKREF.md) | SDK-minták és példák | Kódíráshoz |
+| [ENV_CONFIGURATION.md](./ENV_CONFIGURATION.md) | Környezeti változók útmutatója | Példák konfigurálásához |
+| [notebooks/TROUBLESHOOTING.md](./notebooks/TROUBLESHOOTING.md) | Gyakori problémák és megoldásuk | Hibakereséshez |
 
 ---
 
-## 🎓 Tanulási útvonal ajánlások
+## 🎓 Javasolt tanulási útvonalak
 
-### Kezdőknek (3-4 óra)
-1. ✅ 1. szekció: Bevezetés (fókusz a beállításon és alapvető chaten)
-2. ✅ 2. szekció: RAG alapok (értékelés kihagyása kezdetben)
-3. ✅ 3. szekció: Egyszerű benchmarkolás (csak 2 modell)
-4. ⏭️ 4-6. szekció kihagyása egyelőre
-5. 🔄 Térj vissza a 4-6. szekcióhoz az első alkalmazás építése után
+### Kezdőknek (3–4 óra)
+1. ✅ 1. alkalom: Kezdő lépések (összpontosíts a beállításokra és az alapvető chatre)
+2. ✅ 2. alkalom: A RAG alapjai (kezdetben hagyd ki a kiértékelést)
+3. ✅ 3. alkalom: Egyszerű teljesítménymérés (csak 2 modellel)
+4. ⏭️ Egyelőre hagyd ki a 4–6. alkalmat
+5. 🔄 Térj vissza a 4–6. alkalomra, miután elkészítetted az első alkalmazásodat
 
 ### Középhaladó fejlesztőknek (3 óra)
-1. ⚡ 1. szekció: Gyors beállítás ellenőrzés
-2. ✅ 2. szekció: Teljes RAG folyamat értékeléssel
-3. ✅ 3. szekció: Teljes benchmark készlet
-4. ✅ 4. szekció: Modell optimalizálás
-5. ✅ 5-6. szekció: Fókusz az architektúra mintákra
+1. ⚡ 1. alkalom: A beállítás gyors ellenőrzése
+2. ✅ 2. alkalom: Teljes RAG-folyamat kiértékeléssel
+3. ✅ 3. alkalom: Teljes teljesítménymérő-csomag
+4. ✅ 4. alkalom: Modelloptimalizálás
+5. ✅ 5–6. alkalom: Összpontosíts az architekturális mintákra
 
-### Haladó szakembereknek (2-3 óra)
-1. ⚡ 1-3. szekció: Gyors áttekintés és ellenőrzés
-2. ✅ 4. szekció: Optimalizálás mélyrehatóan
-3. ✅ 5. szekció: Többügynökös architektúra
-4. ✅ 6. szekció: Termelési minták és skálázás
-5. 🚀 Kiterjesztés: Egyedi irányítási logika és hibrid telepítések építése
+### Haladó szakembereknek (2–3 óra)
+1. ⚡ 1–3. alkalom: Gyors áttekintés és ellenőrzés
+2. ✅ 4. alkalom: Optimalizálás részletesen
+3. ✅ 5. alkalom: Többügynökös architektúra
+4. ✅ 6. alkalom: Éles használati minták és skálázás
+5. 🚀 Továbbfejlesztés: Készíts egyéni útválasztási logikát és hibrid telepítéseket
 
 ---
 
-## Workshop szekciócsomag (Fókuszált 30 perces laborok)
+## Workshop-alkalmak csomagja (Célzott, 30 perces laborok)
 
-Ha a tömörített 6 szekciós workshop formát követed, használd ezeket a dedikált útmutatókat (mindegyik megfelel és kiegészíti a fentebb bemutatott szélesebb modul dokumentációkat):
+Ha a tömörített, 6 alkalmas workshopformátumot követed, használd ezeket a külön útmutatókat (mindegyik a fenti, átfogóbb moduldokumentáció megfelelő részéhez kapcsolódik, és kiegészíti azt):
 
-| Workshop szekció | Útmutató | Fő fókusz |
-|------------------|----------|-----------|
-| 1 | [Session01-GettingStartedFoundryLocal](./Session01-GettingStartedFoundryLocal.md) | Telepítés, validálás, phi & GPT-OSS-20B futtatása, gyorsítás |
-| 2 | [Session02-BuildAISolutionsRAG](./Session02-BuildAISolutionsRAG.md) | Prompt tervezés, RAG minták, CSV és dokumentum alapozás, migráció |
-| 3 | [Session03-OpenSourceModels](./Session03-OpenSourceModels.md) | Hugging Face integr
-| 6 | [Session06-ModelsAsTools](./Session06-ModelsAsTools.md) | Útvonaltervezés, láncolás, skálázás Azure felé |
+| Workshopalkalom | Útmutató | Fő fókusz |
+|------------------|-------|------------|
+| 1 | [Session01-GettingStartedFoundryLocal](./Session01-GettingStartedFoundryLocal.md) | Telepítés, ellenőrzés, phi és GPT-OSS-20B futtatása, gyorsítás |
+| 2 | [Session02-BuildAISolutionsRAG](./Session02-BuildAISolutionsRAG.md) | Prompttervezés, RAG-minták, CSV- és dokumentumalapú megalapozás, átállás |
+| 3 | [Session03-OpenSourceModels](./Session03-OpenSourceModels.md) | Hugging Face-integráció, teljesítménymérés, modellválasztás |
+| 4 | [Session04-CuttingEdgeModels](./Session04-CuttingEdgeModels.md) | SLM és LLM, WebGPU, Chainlit RAG, ONNX-gyorsítás |
+| 5 | [Session05-AIPoweredAgents](./Session05-AIPoweredAgents.md) | Ügynökszerepek, memória, eszközök, összehangolás |
+| 6 | [Session06-ModelsAsTools](./Session06-ModelsAsTools.md) | Útválasztás, láncolás, skálázási útvonal az Azure-ig |
 
-Minden szekciófájl tartalmazza: összefoglaló, tanulási célok, 30 perces bemutató folyamat, kezdő projekt, ellenőrző lista, hibaelhárítás és hivatkozások a hivatalos Foundry Local Python SDK-hoz.
+Minden munkamenetfájl tartalmazza az absztraktot, a tanulási célokat, a 30 perces bemutató menetét, a kezdő projektet, az ellenőrzőlistát, a hibaelhárítást, valamint hivatkozásokat a hivatalos Foundry Local Python SDK-ra.
 
-### Példa szkriptek
+### Példaszkriptek
 
-Workshop függőségek telepítése (Windows):
+A workshop függőségeinek telepítése (Windows):
 
 ```powershell
 cd Workshop
@@ -354,158 +356,161 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Ha a Foundry Local szolgáltatást másik (Windows) gépen vagy virtuális gépen futtatja macOS-ről, exportálja az endpointot:
+Ha a Foundry Local szolgáltatás egy másik (Windows) gépen vagy virtuális gépen fut macOS-ről, exportáld a végpontot:
 
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
-| Szekció | Szkript(ek) | Leírás |
-|---------|-------------|--------|
-| 1 | `samples/session01/chat_bootstrap.py` | Szolgáltatás indítása és streaming chat |
-| 2 | `samples/session02/rag_pipeline.py` | Minimális RAG (memóriában lévő beágyazásokkal) |
-|   | `samples/session02/rag_eval_ragas.py` | RAG értékelés ragas metrikákkal |
-| 3 | `samples/session03/benchmark_oss_models.py` | Több modell késleltetés és áteresztőképesség benchmark |
-| 4 | `samples/session04/model_compare.py` | SLM vs LLM összehasonlítás (késleltetés és mintakimenet) |
-| 5 | `samples/session05/agents_orchestrator.py` | Két ügynök kutatás → szerkesztői folyamat |
-| 6 | `samples/session06/models_router.py` | Szándék-alapú útvonaltervezés bemutató |
-|   | `samples/session06/models_pipeline.py` | Többlépéses terv/végrehajtás/finomítás lánc |
+| Munkamenet | Szkript(ek) | Leírás |
+|---------|-----------|-------------|
+| 1 | `samples/session01/chat_bootstrap.py` | Szolgáltatás indítása és folyamatos adatfolyamú csevegés |
+| 2 | `samples/session02/rag_pipeline.py` | Minimális RAG (memóriabeli beágyazások) |
+|   | `samples/session02/rag_eval_ragas.py` | RAG-értékelés ragas-metrikákkal |
+| 3 | `samples/session03/benchmark_oss_models.py` | Több modell késleltetésének és átviteli sebességének összehasonlító mérése |
+| 4 | `samples/session04/model_compare.py` | SLM és LLM összehasonlítása (késleltetés és mintakimenet) |
+| 5 | `samples/session05/agents_orchestrator.py` | Kétügynökös kutatási → szerkesztőségi folyamat |
+| 6 | `samples/session06/models_router.py` | Szándékalapú útválasztási bemutató |
+|   | `samples/session06/models_pipeline.py` | Többlépéses terv/végrehajtási/finomítási lánc |
 
-### Környezeti változók (Minden mintához közös)
+### Környezeti változók (A példákban közös)
 
-| Változó | Cél | Példa |
-|---------|-----|-------|
-| `FOUNDRY_LOCAL_ALIAS` | Alapértelmezett egyetlen modell alias egyszerű mintákhoz | `phi-4-mini` |
-| `SLM_ALIAS` / `LLM_ALIAS` | Explicit SLM vs nagyobb modell összehasonlításhoz | `phi-4-mini` / `gpt-oss-20b` |
-| `BENCH_MODELS` | Aliasok listája benchmarkhoz | `qwen2.5-0.5b,mistral-7b` |
-| `BENCH_ROUNDS` | Benchmark ismétlések modellenként | `3` |
-| `BENCH_PROMPT` | Benchmarkhoz használt prompt | `Explain retrieval augmented generation briefly.` |
+| Változó | Rendeltetés | Példa |
+|----------|---------|---------|
+| `FOUNDRY_LOCAL_ALIAS` | Alapértelmezett, egyetlen modellalias az egyszerű példákhoz | `qwen3-0.6b` |
+| `SLM_ALIAS` / `LLM_ALIAS` | Kifejezett SLM és nagyobb modell az összehasonlításhoz | `qwen3-0.6b` / `qwen2.5-7b` |
+| `BENCH_MODELS` | Aliasok vesszővel elválasztott listája az összehasonlító méréshez | `qwen2.5-0.5b,mistral-7b-v0.2` |
+| `BENCH_ROUNDS` | Modellenkénti mérési ismétlések száma | `3` |
+| `BENCH_PROMPT` | Az összehasonlító mérésben használt prompt | `Explain retrieval augmented generation briefly.` |
 | `EMBED_MODEL` | Sentence-transformers beágyazási modell | `sentence-transformers/all-MiniLM-L6-v2` |
-| `RAG_QUESTION` | Tesztkérdés felülírása RAG pipeline-hoz | `Why use RAG with local inference?` |
-| `AGENT_QUESTION` | Ügynök pipeline kérdés felülírása | `Explain why edge AI matters for compliance.` |
-| `AGENT_MODEL_PRIMARY` | Modell alias kutatási ügynökhöz | `phi-4-mini` |
-| `AGENT_MODEL_EDITOR` | Modell alias szerkesztő ügynökhöz (eltérhet) | `gpt-oss-20b` |
-| `SHOW_USAGE` | Ha `1`, nyomtatja a tokenhasználatot befejezésenként | `1` |
-| `RETRY_ON_FAIL` | Ha `1`, egyszer újrapróbálkozik átmeneti chat hibák esetén | `1` |
-| `RETRY_BACKOFF` | Másodpercek várakozás újrapróbálkozás előtt | `1.0` |
+| `RAG_QUESTION` | A RAG-folyamat tesztlekérdezésének felülbírálása | `Why use RAG with local inference?` |
+| `AGENT_QUESTION` | Az ügynökfolyamat lekérdezésének felülbírálása | `Explain why edge AI matters for compliance.` |
+| `AGENT_MODEL_PRIMARY` | A kutatóügynök modellaliasa | `qwen3-0.6b` |
+| `AGENT_MODEL_EDITOR` | A szerkesztőügynök modellaliasa (eltérhet) | `gpt-oss-20b` |
+| `SHOW_USAGE` | Ha `1`, befejezésenként kiírja a tokenhasználatot | `1` |
+| `RETRY_ON_FAIL` | Ha `1`, átmeneti csevegési hibák esetén egyszer újrapróbálkozik | `1` |
+| `RETRY_BACKOFF` | Az újrapróbálkozás előtti várakozás másodpercben | `1.0` |
 
-Ha egy változó nincs beállítva, a szkriptek ésszerű alapértelmezésekre esnek vissza. Egymodelles bemutatókhoz általában csak a `FOUNDRY_LOCAL_ALIAS` szükséges.
+Ha egy változó nincs beállítva, a szkriptek ésszerű alapértelmezett értékeket használnak. Egyetlen modellt bemutató példákhoz általában csak erre van szükség: `FOUNDRY_LOCAL_ALIAS`.
 
 ### Segédmodul
 
-Minden minta megoszt egy `samples/workshop_utils.py` segédprogramot, amely biztosítja:
+Mostantól minden példa közös segédet használ `samples/workshop_utils.py` amely a következőket biztosítja:
 
-* Cache-elt `FoundryLocalManager` + OpenAI kliens létrehozását
-* `chat_once()` segédprogramot opcionális újrapróbálkozással + használati nyomtatással
-* Egyszerű tokenhasználati jelentést (engedélyezés `SHOW_USAGE=1`-el)
+* Gyorsítótárazott `FoundryLocalManager` + OpenAI-ügyfél létrehozása
+* `chat_once()` segéd opcionális újrapróbálkozással és használati adatok kiírásával
+* Egyszerű tokenhasználati jelentés (engedélyezése ezzel: `SHOW_USAGE=1`)
 
-Ez csökkenti a duplikációt és kiemeli a legjobb gyakorlatokat a hatékony helyi modell-orchesztrációhoz.
+Ez csökkenti a kódismétlést, és kiemeli a helyi modellek hatékony összehangolásának bevált módszereit.
 
-## Opcionális fejlesztések (Szekciókon átívelő)
+## Opcionális továbbfejlesztések (Munkameneteken átívelő)
 
-| Téma | Fejlesztés | Szekciók | Környezet / Kapcsoló |
-|------|------------|----------|----------------------|
-| Determinizmus | Fixált hőmérséklet + stabil prompt készletek | 1–6 | Állítsa be `temperature=0`, `top_p=1` |
-| Tokenhasználat láthatósága | Következetes költség/hatékonyság tanítás | 1–6 | `SHOW_USAGE=1` |
-| Első token streamelése | Érzékelt késleltetési metrika | 1,3,4,6 | `BENCH_STREAM=1` (benchmark) |
-| Újrapróbálkozási ellenállás | Átmeneti hidegindítás kezelése | Mind | `RETRY_ON_FAIL=1` + `RETRY_BACKOFF` |
-| Többmodellű ügynökök | Heterogén szerepspecializáció | 5 | `AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR` |
-| Adaptív útvonaltervezés | Szándék + költség heurisztikák | 6 | Router kiterjesztése eszkalációs logikával |
-| Vektormemória | Hosszú távú szemantikai visszaemlékezés | 2,5,6 | FAISS/Chroma beágyazási index integrálása |
-| Nyomkövetés exportálása | Auditálás és értékelés | 2,5,6 | JSON sorok hozzáfűzése lépésenként |
-| Minőségi rubrikák | Kvalitatív nyomon követés | 3–6 | Másodlagos pontozási promt |
-| Gyors tesztek | Workshop előtti gyors validáció | Mind | `python Workshop/tests/smoke.py` |
+| Téma | Továbbfejlesztés | Munkamenetek | Környezeti változó / Kapcsoló |
+|-------|-------------|----------|--------------|
+| Determinizmus | Rögzített hőmérséklet és stabil promptkészletek | 1–6 | Beállítás `temperature=0`, `top_p=1` |
+| A tokenhasználat láthatósága | Következetes költség-/hatékonyságra tanítás | 1–6 | `SHOW_USAGE=1` |
+| Az első token folyamatos adatfolyama | Az észlelt késleltetés mérőszáma | 1,3,4,6 | `BENCH_STREAM=1` (összehasonlító mérés) |
+| Újrapróbálkozási ellenálló képesség | Kezeli az átmeneti, hidegindításból eredő hibákat | Mind | `RETRY_ON_FAIL=1` + `RETRY_BACKOFF` |
+| Többmodelles ügynökök | Különböző szerepkörökre specializálódás | 5 | `AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR` |
+| Adaptív útválasztás | Szándék- és költségalapú heurisztikák | 6 | Az útválasztó továbbfejlesztése eszkalációs logikával |
+| Vektormemória | Hosszú távú szemantikus felidézés | 2,5,6 | FAISS integrálása/Chroma beágyazási index |
+| Nyomkövetési adatok exportálása | Auditálás és értékelés | 2,5,6 | Lépésenkénti JSON-sorok hozzáfűzése |
+| Minőségi értékelési szempontok | Minőségi nyomon követés | 3–6 | Másodlagos pontozási promptok |
+| Füsttesztek | Gyors, workshop előtti ellenőrzés | Mind | `python Workshop/tests/smoke.py` |
 
 ### Determinisztikus gyors kezdés
 
 ```powershell
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 python Workshop\tests\smoke.py
 ```
 
-Várható stabil token szám ismétlődő azonos bemenetek esetén.
+Azonos bemenetek ismételt megadásakor stabil tokenszámokra számíts.
 
-### RAG értékelés (2. szekció)
+### RAG-értékelés (2. munkamenet)
 
-Használja a `rag_eval_ragas.py` szkriptet válasz relevancia, hitelesség és kontextus pontosság kiszámításához egy apró szintetikus adathalmazon:
+Használd a `rag_eval_ragas.py` eszközt a válasz relevanciájának, hűségének és a kontextus pontosságának kiszámításához egy kis méretű, szintetikus adathalmazon:
 
 ```powershell
 cd Workshop/samples
 python -m session02.rag_eval_ragas
 ```
 
-Bővítse egy nagyobb JSONL kérdések, kontextusok és igazságok megadásával, majd konvertálja Hugging Face `Dataset`-re.
+Bővítsd ki egy nagyobb, kérdéseket, kontextusokat és helyes válaszokat tartalmazó JSONL-fájl megadásával, majd alakítsd át Hugging Face- `Dataset`.
 
-## CLI Parancs Pontossági Függelék
+## CLI-parancsok pontosságának függeléke
 
-A workshop szándékosan csak jelenleg dokumentált / stabil Foundry Local CLI parancsokat használ.
+A workshop szándékosan kizárólag a jelenleg dokumentált, / stabil Foundry Local CLI-parancsokat használja.
 
 ### Hivatkozott stabil parancsok
 
-| Kategória | Parancs | Cél |
-|-----------|---------|-----|
-| Alap | `foundry --version` | Telepített verzió megjelenítése |
-| Szolgáltatás | `foundry service start` | Helyi szolgáltatás indítása (ha nem automatikus) |
-| Szolgáltatás | `foundry service status` | Szolgáltatás állapotának megjelenítése |
-| Modellek | `foundry model list` | Katalógus / elérhető modellek listázása |
-| Modellek | `foundry model download <alias>` | Modell súlyok letöltése a cache-be |
-| Modellek | `foundry model run <alias>` | Modell indítása helyben; kombinálható `--prompt`-tal egyetlen futtatáshoz |
-| Modellek | `foundry model unload <alias>` / `foundry model stop <alias>` | Modell eltávolítása a memóriából (ha támogatott) |
-| Cache | `foundry cache list` | Cache-elt (letöltött) modellek listázása |
+| Kategória | Parancs | Rendeltetés |
+|----------|---------|---------|
+| Alapvető | `foundry --version` | Telepített verzió megjelenítése |
+| Szolgáltatás | `foundry server start` | Helyi szolgáltatás indítása (ha nem indul el automatikusan) |
+| Szolgáltatás | `foundry server status` | A szolgáltatás állapotának megjelenítése |
+| Modellek | `foundry model list` | Katalógusban szereplő modellek listázása / elérhető modellek |
+| Modellek | `foundry model download <alias>` | Modell súlyainak letöltése a gyorsítótárba |
+| Modellek | `foundry run <alias>` | Modell futtatása; a CLI szükség esetén letölti |
+| Modellek | `foundry model unload <alias>` | Modell eltávolítása a memóriából |
+| Modellek | `foundry complete <model> "<prompt>"` | Egyszeri prompt küldése |
+| Szolgáltatás | `foundry server stop` | A Foundry Local-kiszolgáló leállítása |
+| Gyorsítótár | `foundry cache remove <alias>` | Gyorsítótárazott modell eltávolítása |
+| Gyorsítótár | `foundry cache list` | Gyorsítótárazott modellek listázása (letöltött) modellek |
 
-### Egyszeri prompt minta
+### Egyszeri prompt mintája
 
-A `model chat` alparancs helyett használja:
+Egy elavult `model chat` alparancs helyett használd ezt:
 
 ```powershell
-foundry model run <alias> --prompt "Your question here"
+foundry complete <alias> "Your question here"
 ```
 
-Ez egyetlen prompt/válasz ciklust hajt végre, majd kilép.
+Ez végrehajt egyetlen prompt-/válaszciklust, majd kilép.
 
-### Eltávolított / Került minták
+### Eltávolított / Kerülendő minták
 
-| Elavult / Nem dokumentált | Helyettesítés / Útmutató |
-|---------------------------|--------------------------|
-| `foundry model chat <model> "..."` | `foundry model run <model> --prompt "..."` |
-| `foundry model list --running` | Használja az egyszerű `foundry model list`-et + legutóbbi aktivitás / naplók |
-| `foundry model list --cached` | `foundry cache list` |
-| `foundry model stats <model>` | Használja a benchmark Python szkriptet + OS eszközöket (Feladatkezelő / `nvidia-smi`) |
+| Elavult / Nem dokumentált | Helyettesítő megoldás / Útmutató |
+|---------------------------|------------------------|
+| `foundry model chat <model> "..."` | `foundry complete <model> "..."` |
+| `foundry model list --running` | Használj egyszerű `foundry model list` |
+| `foundry model list --cached` | Használd a `foundry cache list` |
+| `foundry model stats <model>` | Használd az összehasonlító méréshez készült Python-szkriptet és az operációs rendszer eszközeit (Feladatkezelő / `nvidia-smi`) |
 | `foundry model benchmark ...` | `samples/session03/benchmark_oss_models.py` |
 
-### Benchmarking és Telemetria
+### Összehasonlító mérés és telemetria
 
 - Késleltetés, p95, tokenek/másodperc: `samples/session03/benchmark_oss_models.py`
-- Első token késleltetés (streamelés): állítsa be `BENCH_STREAM=1`-et
-- Erőforrás-használat: OS monitorok (Feladatkezelő, Activity Monitor, `nvidia-smi`).
+- Az első tokenig eltelt idő (adatfolyam esetén): állítsd be ezt: `BENCH_STREAM=1`
+- Erőforrás-használat: operációsrendszer-monitorok (Feladatkezelő, Tevékenységfigyelő, `nvidia-smi`).
 
-Amint új CLI telemetria parancsok stabilizálódnak upstream, minimális szerkesztéssel beépíthetők a szekció markdownokba.
+Amint a CLI telemetriai parancsai stabilizálódnak a projektben, minimális módosításokkal beilleszthetők a munkamenetek Markdown-fájljába.
 
-### Automatikus Lint Guard
+### Automatizált lintelési védelem
 
-Egy automatikus linter megakadályozza az elavult CLI minták visszavezetését a markdown fájlok kódkerítéseibe:
+Egy automatizált lintelő megakadályozza, hogy az elavult CLI-minták ismét megjelenjenek a Markdown-fájlok bekeretezett kódblokkjain belül:
 
 Szkript: `Workshop/scripts/lint_markdown_cli.py`
 
-Elavult minták blokkolása kódkerítéseken belül.
+Az elavult minták használata a kódblokkokon belül tiltott.
 
-Ajánlott helyettesítések:
-| Elavult | Helyettesítés |
-|---------|--------------|
-| `foundry model chat <a> "..."` | `foundry model run <a> --prompt "..."` |
+Javasolt helyettesítő megoldások:
+| Elavult | Helyettesítő megoldás |
+|------------|-------------|
+| `foundry model chat <a> "..."` | `foundry complete <a> "..."` |
 | `model list --running` | `model list` |
 | `model list --cached` | `cache list` |
-| `model stats` | Benchmark szkript + rendszereszközök |
+| `model stats` | Összehasonlító mérési szkript és rendszereszközök |
 | `model benchmark` | `samples/session03/benchmark_oss_models.py` |
 | `model list --available` | `model list` |
 
-Helyi futtatás:
+Futtatás helyben:
 ```powershell
 python Workshop\scripts\lint_markdown_cli.py --verbose
 ```
 
-GitHub Action: `.github/workflows/markdown-cli-lint.yml` minden push és PR esetén fut.
+GitHub-művelet: `.github/workflows/markdown-cli-lint.yml` minden push és PR esetén lefut.
 
 Opcionális pre-commit hook:
 ```bash
@@ -513,41 +518,41 @@ echo "python Workshop/scripts/lint_markdown_cli.py" > .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 ```
 
-## Gyors CLI → SDK Migrációs Táblázat
+## Gyors áttérési táblázat a CLI-ről az SDK-ra
 
-| Feladat | CLI Egysoros | SDK (Python) Egyenértékű | Megjegyzések |
-|---------|--------------|--------------------------|--------------|
-| Modell futtatása egyszer (prompt) | `foundry model run phi-4-mini --prompt "Hello"` | `manager=FoundryLocalManager("phi-4-mini"); client=OpenAI(base_url=manager.endpoint, api_key=manager.api_key or "not-needed"); client.chat.completions.create(model=manager.get_model_info("phi-4-mini").id, messages=[{"role":"user","content":"Hello"}])` | Az SDK automatikusan indítja a szolgáltatást és cache-elést |
-| Modell letöltése (cache) | `foundry model download qwen2.5-0.5b` | `FoundryLocalManager("qwen2.5-0.5b")  # letöltést/betöltést indít` | A Manager a legjobb változatot választja, ha az alias több buildhez is tartozik |
-| Katalógus listázása | `foundry model list` | `# használja a managert minden aliashoz vagy tartson fenn ismert listát` | A CLI aggregál; az SDK jelenleg aliasonkénti inicializálást igényel |
-| Cache-elt modellek listázása | `foundry cache list` | `manager.list_cached_models()` | Manager inicializálás után (bármely alias) |
-| Endpoint URL lekérése | (implicit) | `manager.endpoint` | OpenAI-kompatibilis kliens létrehozásához használható |
-| Modell melegítése | `foundry model run <alias>` majd első prompt | `chat_once(alias, messages=[...])` (segédprogram) | A segédprogramok kezelik a kezdeti hideg késleltetési melegítést |
-| Késleltetés mérése | `python -m session03.benchmark_oss_models` | `import benchmark_oss_models` (vagy új exportáló szkript) | A szkriptet preferálja a következetes metrikák érdekében |
-| Modell leállítása / eltávolítása | `foundry model unload <alias>` | (Nem elérhető – szolgáltatás / folyamat újraindítása) | Általában nem szükséges a workshop folyamathoz |
-| Tokenhasználat lekérése | (kimenet megtekintése) | `resp.usage.total_tokens` | Ha a backend visszaad használati objektumot |
+| Feladat | Egysoros CLI-parancs | SDK (Python) megfelelője | Megjegyzések |
+|------|---------------|-------------------------|-------|
+| Modell egyszeri futtatása (prompt) | `foundry complete qwen3-0.6b "Hello"` | Inicializálás `FoundryLocalManager` ezzel: `Configuration`, használd a `manager.catalog.get_model("qwen3-0.6b")`eszközt a letöltéshez,/majd töltsd be és hívd meg, `manager.start_web_service()`végül használd a következőt: `manager.urls[0] + "/v1"` | SDK 2.5.0 singleton és opcionális webszolgáltatási minta |
+| Letöltés (gyorsítótárba) modell | `foundry model download qwen2.5-0.5b` | `model = manager.catalog.get_model("qwen2.5-0.5b"); model.download()` | A modell feloldása az SDK-katalógusból |
+| Katalógusban szereplő modellek listázása | `foundry model list` | `# use manager for each alias or maintain known list` | A CLI összesíti; az SDK jelenleg aliasok szerint példányosít |
+| Gyorsítótárazott modellek listázása | `foundry cache list` | A letöltött modellek vizsgálatához használd a Foundry Local CLI-t | Az SDK 2.5.0 a modelleket a katalóguson keresztül kezeli |
+| Végpont URL-jének lekérése | (implicit) | `manager.urls[0] + "/v1"` | Az opcionális webszolgáltatás konfigurálása szükséges |
+| Modell bemelegítése | `foundry run <alias>` majd az első prompt | `chat_once(alias, messages=[...])` (segédprogram) | A segédprogramok gondoskodnak a kezdeti hidegindítási késleltetés bemelegítéséről |
+| Késleltetés mérése | `python -m session03.benchmark_oss_models` | `import benchmark_oss_models` (vagy új exportáló szkript) | Az egységes mérőszámok érdekében részesítsd előnyben a szkriptet |
+| Leállítás / modell eltávolítása a memóriából | `foundry model unload <alias>` | (Nincs kitéve – indítsd újra a szolgáltatást / folyamatot) | A workshop menetéhez általában nincs rá szükség |
+| Tokenhasználat lekérése | (kimenet megtekintése) | `resp.usage.total_tokens` | Akkor érhető el, ha a háttérrendszer használati objektumot ad vissza |
 
-## Benchmark Markdown Exportálás
+## Összehasonlító mérés exportálása Markdown-formátumba
 
-Használja a `Workshop/scripts/export_benchmark_markdown.py` szkriptet friss benchmark futtatásához (ugyanaz a logika, mint `samples/session03/benchmark_oss_models.py`), és GitHub-barát Markdown táblázat + nyers JSON kibocsátásához.
+Használd a szkriptet `Workshop/scripts/export_benchmark_markdown.py` új összehasonlító mérés futtatásához (ugyanazzal a logikával, mint a `samples/session03/benchmark_oss_models.py`) és egy GitHub-kompatibilis Markdown-táblázat, valamint a nyers JSON előállításához.
 
 ### Példa
 
 ```powershell
-python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b,mistral-7b" --prompt "Explain retrieval augmented generation briefly." --rounds 3 --output benchmark_report.md
+python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b,mistral-7b-v0.2" --prompt "Explain retrieval augmented generation briefly." --rounds 3 --output benchmark_report.md
 ```
 
-Generált fájlok:
+Létrehozott fájlok:
 | Fájl | Tartalom |
 |------|----------|
-| `benchmark_report.md` | Markdown táblázat + értelmezési tippek |
-| `benchmark_report.json` | Nyers metrikák tömbje (összehasonlításhoz / trendkövetéshez) |
+| `benchmark_report.md` | Markdown-táblázat és értelmezési útmutató |
+| `benchmark_report.json` | Nyers mérőszámokat tartalmazó tömb (összehasonlításhoz / a trendek nyomon követéséhez) |
 
-Állítsa be `BENCH_STREAM=1`-et a környezetben, hogy az első token késleltetést is tartalmazza, ha támogatott.
+Állítsd be a `BENCH_STREAM=1` környezeti változót az első tokenig eltelt idő megjelenítéséhez, ha ez támogatott.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

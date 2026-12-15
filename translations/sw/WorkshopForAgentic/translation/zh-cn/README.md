@@ -140,6 +140,6 @@ Umeona hitilafu? Una mawazo? Tuma Issue au PR! Tunapenda mazingira ya jumuiya. â
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Tangazo la Uhuru**:
-Nyaraka hii imetafsiriwa kwa kutumia huduma ya kutafsiri kwa AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kwamba tafsiri za kiautomatic zinaweza kuwa na makosa au kutoeleweka vizuri. Nyaraka asili katika lugha yake ya asili inapaswa kuchukuliwa kama chanzo cha kisheria. Kwa habari muhimu, tafsiri ya kitaalamu inayotolewa na mtaalamu wa binadamu inapendekezwa. Hatubebei dhima kwa kutoelewana au makosa yoyote yanayotokea kutokana na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

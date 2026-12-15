@@ -1,174 +1,180 @@
-# 4. fejezet: Modellformátum átalakítás és kvantálás - Fejezet áttekintése
+# 04. fejezet: Modellformátum-konverzió és kvantálás – A fejezet áttekintése
 
-Az EdgeAI megjelenése a modellformátum átalakítást és kvantálást alapvető technológiává tette a fejlett gépi tanulási képességek erőforrás-korlátozott eszközökön történő telepítéséhez. Ez az átfogó fejezet teljes útmutatót nyújt a modellek megértéséhez, megvalósításához és optimalizálásához az edge telepítési környezetekben.
+Az EdgeAI megjelenése a modellformátum-konverziót és a kvantálást a kifinomult gépi tanulási képességek korlátozott erőforrású eszközökön való üzembe helyezésének alapvető technológiáivá tette. Ez az átfogó fejezet teljes útmutatót nyújt az éles környezetbe szánt modellek megértéséhez, megvalósításához és optimalizálásához.
 
-## 📚 Fejezet felépítése és tanulási útvonal
+## 📚 A fejezet felépítése és a tanulás útvonala
 
-Ez a fejezet hét egymásra épülő szakaszra van osztva, amelyek egymásra épülve átfogó megértést nyújtanak a modellek optimalizálásáról az edge számítástechnika számára:
+A fejezet hét, egymásra épülő szakaszból áll, amelyek mindegyike az előzőre építve nyújt átfogó ismereteket a modellek peremhálózati számításhoz való optimalizálásáról:
 
 ---
 
-## [1. szakasz: Modellformátum átalakítás és kvantálás alapjai](./01.Introduce.md)
+## [1. szakasz: A modellformátum-konverzió és a kvantálás alapjai](./01.Introduce.md)
 
 ### 🎯 Áttekintés
-Ez az alapvető szakasz elméleti keretet biztosít a modellek optimalizálásához edge számítástechnikai környezetekben, lefedve a kvantálási határokat az 1-bites és 8-bites pontossági szintek között, valamint a kulcsfontosságú formátum átalakítási stratégiákat.
+Ez az alapozó szakasz meghatározza a modellek peremhálózati számítási környezetekben történő optimalizálásának elméleti kereteit, áttekintve az 1 bites és 8 bites pontosság közötti kvantálási határokat és a legfontosabb formátumkonverziós stratégiákat.
 
-**Fő témák:**
-- Pontossági osztályozási keret (ultra-alacsony, alacsony, közepes pontosság)
-- GGUF és ONNX formátum előnyei és felhasználási esetei
-- A kvantálás előnyei az operatív hatékonyság és telepítési rugalmasság szempontjából
-- Teljesítmény-összehasonlítások és memóriahasználati összevetések
+**Fő témakörök:**
+- Pontossági osztályozási keretrendszer (ultraalacsony, alacsony, közepes pontosság)
+- A GGUF és az ONNX formátum előnyei és felhasználási területei
+- A kvantálás előnyei az üzemeltetési hatékonyság és az üzembe helyezési rugalmasság szempontjából
+- Teljesítménytesztek és memóriahasználati összehasonlítások
 
 **Tanulási eredmények:**
 - A kvantálási határok és osztályozások megértése
-- Megfelelő formátum átalakítási technikák azonosítása
-- Fejlett optimalizálási stratégiák elsajátítása edge telepítéshez
+- A megfelelő formátumkonverziós technikák kiválasztása
+- Fejlett optimalizálási stratégiák elsajátítása a peremhálózati üzembe helyezéshez
 
 ---
 
-## [2. szakasz: Llama.cpp megvalósítási útmutató](./02.Llamacpp.md)
+## [2. szakasz: Útmutató a Llama.cpp megvalósításához](./02.Llamacpp.md)
 
 ### 🎯 Áttekintés
-Átfogó útmutató a Llama.cpp megvalósításához, egy erőteljes C++ keretrendszerhez, amely lehetővé teszi a Nagy Nyelvi Modellek hatékony következtetését minimális beállítással különböző hardverkonfigurációkon.
+Átfogó útmutató a Llama.cpp megvalósításához. Ez a hatékony C++-keretrendszer minimális beállítással teszi lehetővé a nagy nyelvi modellek hatékony következtetését különféle hardverkonfigurációkon.
 
-**Fő témák:**
-- Telepítés Windows, macOS és Linux platformokon
-- GGUF formátum átalakítás és különböző kvantálási szintek (Q2_K-tól Q8_0-ig)
-- Hardvergyorsítás CUDA, Metal, OpenCL és Vulkan segítségével
-- Python integráció és termelési telepítési stratégiák
+**Fő témakörök:**
+- Telepítés Windows, macOS és Linux rendszereken
+- GGUF-formátumú konverzió és különféle kvantálási szintek (Q2_K – Q8_0)
+- Hardveres gyorsítás CUDA, Metal, OpenCL és Vulkan használatával
+- Python-integráció és éles környezetbe történő üzembe helyezési stratégiák
 
 **Tanulási eredmények:**
-- Keresztplatform telepítés és forrásból történő építés elsajátítása
-- Modell kvantálási és optimalizálási technikák megvalósítása
-- Modellek telepítése szerver módban REST API integrációval
+- Platformfüggetlen telepítés és forráskódból történő összeállítás elsajátítása
+- Modellkvantálási és -optimalizálási technikák megvalósítása
+- Modellek üzembe helyezése kiszolgáló módban, REST API-integrációval
 
 ---
 
-## [3. szakasz: Microsoft Olive optimalizációs csomag](./03.MicrosoftOlive.md)
+## [3. szakasz: A Microsoft Olive optimalizációs csomagja](./03.MicrosoftOlive.md)
 
 ### 🎯 Áttekintés
-A Microsoft Olive felfedezése, egy hardver-tudatos modelloptimalizáló eszközkészlet, amely több mint 40 beépített optimalizációs komponenst kínál, és vállalati szintű modelltelepítést tesz lehetővé különböző hardverplatformokon.
+A Microsoft Olive bemutatása: egy hardvertudatos modelloptimalizáló eszközkészlet több mint 40 beépített optimalizációs összetevővel, amelyet vállalati szintű modellek különféle hardverplatformokon történő üzembe helyezésére terveztek.
 
-**Fő témák:**
-- Automatikus optimalizáció dinamikus és statikus kvantálással
-- Hardver-tudatos intelligencia CPU, GPU és NPU telepítéshez
-- Népszerű modellek támogatása (Llama, Phi, Qwen, Gemma) azonnal használhatóan
-- Vállalati integráció Azure ML-lel és termelési munkafolyamatokkal
+**Fő témakörök:**
+- Automatikus optimalizálási funkciók dinamikus és statikus kvantálással
+- Hardvertudatos optimalizálás CPU-, GPU- és NPU-alapú üzembe helyezéshez
+- Népszerű modellek támogatása (Llama, Phi, Qwen, Gemma) beépített
+- Vállalati integráció az Azure ML-lel és az éles környezetek munkafolyamataival
 
 **Tanulási eredmények:**
-- Automatikus optimalizáció kihasználása különböző modellarchitektúrákhoz
-- Keresztplatform telepítési stratégiák megvalósítása
-- Vállalati szintű optimalizációs csatornák létrehozása
+- Automatizált optimalizálás alkalmazása különféle modellarchitektúrákhoz
+- Platformok közötti üzembe helyezési stratégiák megvalósítása
+- Vállalati használatra kész optimalizálási folyamatok kialakítása
 
 ---
 
-## [4. szakasz: OpenVINO Toolkit optimalizációs csomag](./04.openvino.md)
+## [4. szakasz: Az OpenVINO eszközkészlet optimalizációs csomagja](./04.openvino.md)
 
 ### 🎯 Áttekintés
-Az Intel OpenVINO eszközkészletének átfogó felfedezése, egy nyílt forráskódú platform, amely lehetővé teszi a teljesítményorientált AI megoldások telepítését felhőben, helyszínen és edge környezetekben fejlett Neural Network Compression Framework (NNCF) képességekkel.
+Az Intel OpenVINO eszközkészletének átfogó bemutatása: ez egy nyílt forráskódú platform nagy teljesítményű AI-megoldások felhőben, helyszíni és peremhálózati környezetekben történő üzembe helyezéséhez, fejlett neurális hálózati tömörítési keretrendszerrel (NNCF) képességekkel.
 
-**Fő témák:**
-- Keresztplatform telepítés hardvergyorsítással (CPU, GPU, VPU, AI gyorsítók)
-- Neural Network Compression Framework (NNCF) fejlett kvantálás és metszés érdekében
-- OpenVINO GenAI nagy nyelvi modellek optimalizálásához és telepítéséhez
-- Vállalati szintű modell szerver képességek és skálázható telepítési stratégiák
+**Fő témakörök:**
+- Platformok közötti üzembe helyezés hardveres gyorsítással (CPU, GPU, VPU, AI-gyorsítók)
+- Neurális Hálózatok Tömörítési Keretrendszere (NNCF) fejlett kvantáláshoz és ritkításhoz
+- Az OpenVINO GenAI használata nagy nyelvi modellek optimalizálására és üzembe helyezésére
+- Vállalati szintű modellszerver-képességek és skálázható üzembehelyezési stratégiák
 
 **Tanulási eredmények:**
-- OpenVINO modell átalakítási és optimalizációs munkafolyamatok elsajátítása
-- Fejlett kvantálási technikák megvalósítása NNCF segítségével
-- Optimalizált modellek telepítése különböző hardverplatformokon Modell Szerverrel
+- Az OpenVINO modellkonverziós és -optimalizálási munkafolyamatainak elsajátítása
+- Fejlett kvantálási technikák megvalósítása az NNCF használatával
+- Optimalizált modellek üzembe helyezése különféle hardverplatformokon a Model Server segítségével
 
 ---
 
-## [5. szakasz: Apple MLX keretrendszer mélyreható elemzése](./05.AppleMLX.md)
+## [5. szakasz: Az Apple MLX-keretrendszer részletes bemutatása](./05.AppleMLX.md)
 
 ### 🎯 Áttekintés
-Az Apple MLX átfogó bemutatása, egy forradalmi keretrendszer, amelyet kifejezetten az Apple Silicon hatékony gépi tanulására terveztek, különös hangsúlyt fektetve a Nagy Nyelvi Modellek képességeire és helyi telepítésére.
+Az Apple MLX átfogó bemutatása. Ezt a forradalmi keretrendszert kifejezetten az Apple Silicon eszközökön történő hatékony gépi tanulásra tervezték, különös tekintettel a nagy nyelvi modellek képességeire és a helyi üzembe helyezésre.
 
-**Fő témák:**
-- Egységes memóriaarchitektúra előnyei és Metal Performance Shaders
+**Fő témakörök:**
+- Az egységesített memóriarchitektúra előnyei és a Metal Performance Shaders
 - LLaMA, Mistral, Phi-3, Qwen és Code Llama modellek támogatása
-- LoRA finomhangolás hatékony modell testreszabáshoz
-- Hugging Face integráció és kvantálási támogatás (4-bites és 8-bites)
+- LoRA finomhangolás a modellek hatékony testreszabásához
+- Hugging Face-integráció és kvantálástámogatás (4 és 8 bites)
 
 **Tanulási eredmények:**
-- Apple Silicon optimalizáció elsajátítása LLM telepítéshez
-- Finomhangolási és modell testreszabási technikák megvalósítása
-- Vállalati AI alkalmazások építése fokozott adatvédelmi funkciókkal
+- Az Apple Silicon optimalizálásának elsajátítása LLM-ek üzembe helyezéséhez
+- Finomhangolási és modell-testreszabási technikák megvalósítása
+- Vállalati AI-alkalmazások fejlesztése fokozott adatvédelmi funkciókkal
 
 ---
 
-## [6. szakasz: Edge AI fejlesztési munkafolyamat szintézise](./06.workflow-synthesis.md)
+## [6. szakasz: Az Edge AI fejlesztési munkafolyamatának összefoglalása](./06.workflow-synthesis.md)
 
 ### 🎯 Áttekintés
-Az összes optimalizációs keretrendszer átfogó szintézise egységes munkafolyamatokba, döntési mátrixokba és legjobb gyakorlatokba a termelésre kész Edge AI telepítéshez különböző platformokon és felhasználási esetekben, beleértve a mobil, asztali és felhő környezeteket.
+Az összes optimalizálási keretrendszer egységes munkafolyamatokba, döntési mátrixokba és bevált gyakorlatokba foglaló átfogó szintézis, amely különféle platformokon és felhasználási területeken – például mobil-, asztali és felhőkörnyezetekben – teszi lehetővé az Edge AI éles környezetben való üzembe helyezését.
 
-**Fő témák:**
-- Egységes munkafolyamat architektúra több optimalizációs keretrendszer integrálásával
-- Keretrendszer kiválasztási döntési fák és teljesítmény kompromisszumok elemzése
-- Termelési készség validálása és átfogó telepítési stratégiák
-- Jövőbiztos stratégiák feltörekvő hardverek és modellarchitektúrák számára
+**Fő témakörök:**
+- Több optimalizálási keretrendszert integráló egységes munkafolyamat-architektúra
+- A keretrendszer kiválasztását segítő döntési fák és a teljesítménybeli kompromisszumok elemzése
+- Az éles környezetre való felkészültség ellenőrzése és átfogó üzembehelyezési stratégiák
+- Jövőálló stratégiák a kialakulóban lévő hardverekhez és modellarchitektúrákhoz
 
 **Tanulási eredmények:**
-- Szisztematikus keretrendszer kiválasztás elsajátítása követelmények és korlátok alapján
-- Termelési szintű Edge AI csatornák megvalósítása átfogó monitorozással
-- Alkalmazkodó munkafolyamatok tervezése, amelyek fejlődnek az új technológiákkal és igényekkel
+- A követelmények és korlátozások alapján történő szisztematikus keretrendszer-választás elsajátítása
+- Éles környezetben használható Edge AI-folyamatok megvalósítása átfogó felügyelettel
+- A feltörekvő technológiákkal és követelményekkel együtt fejlődő, alkalmazkodó munkafolyamatok tervezése
 
 ---
 
-## [7. szakasz: Qualcomm QNN optimalizációs csomag](./07.QualcommQNN.md)
+## [7. szakasz: A Qualcomm QNN optimalizációs csomagja](./07.QualcommQNN.md)
 
 ### 🎯 Áttekintés
-A Qualcomm QNN (Qualcomm Neural Network) átfogó bemutatása, egy egységes AI következtetési keretrendszer, amely a Qualcomm heterogén számítási architektúráját használja, beleértve a Hexagon NPU-t, Adreno GPU-t és Kryo CPU-t, maximális teljesítmény és energiahatékonyság érdekében mobil és edge eszközökön.
+A Qualcomm QNN átfogó bemutatása (Qualcomm Neural Network), egy egységes AI-következtetési keretrendszer, amely a Qualcomm heterogén számítási architektúráját – többek között a Hexagon NPU-t, az Adreno GPU-t és a Kryo CPU-t – használja ki a maximális teljesítmény és energiahatékonyság érdekében mobil- és peremeszközökön.
 
-**Fő témák:**
-- Heterogén számítás egységes hozzáféréssel NPU-hoz, GPU-hoz és CPU-hoz
-- Hardver-tudatos optimalizáció Snapdragon platformokhoz intelligens munkaterhelés elosztással
-- Fejlett kvantálási technikák (INT8, INT16, vegyes pontosság) mobil telepítéshez
-- Energiatakarékos következtetés optimalizálva akkumulátoros eszközökhöz és valós idejű alkalmazásokhoz
+**Fő témakörök:**
+- Heterogén számítás az NPU, GPU és CPU egységes elérésével
+- Hardvertudatos optimalizálás Snapdragon platformokhoz, intelligens munkaterhelés-elosztással
+- Fejlett kvantálási technikák (INT8, INT16, vegyes pontosság) mobil eszközökön történő üzembe helyezéshez
+- Energiahatékony következtetés akkumulátorról működő eszközökhöz és valós idejű alkalmazásokhoz optimalizálva
 
 **Tanulási eredmények:**
-- Qualcomm hardvergyorsítás elsajátítása mobil AI telepítéshez
-- Energiatakarékos optimalizációs stratégiák megvalósítása edge számítástechnikához
-- Termelésre kész modellek telepítése Qualcomm ökoszisztémában optimális teljesítménnyel
+- A Qualcomm hardveres gyorsításának elsajátítása mobil AI üzembe helyezéséhez
+- Energiahatékony optimalizálási stratégiák megvalósítása peremhálózati számításhoz
+- Éles környezetben használható modellek üzembe helyezése a Qualcomm ökoszisztémájában, optimális teljesítménnyel
 
 ---
 
-## 🎯 Fejezet tanulási eredmények
+## 🎯 A fejezet tanulási eredményei
 
-A fejezet elvégzése után az olvasók elérik:
+Az átfogó fejezet elvégzésével az olvasók a következőkre lesznek képesek:
 
 ### **Technikai jártasság**
-- A kvantálási határok és gyakorlati alkalmazások mély megértése
-- Gyakorlati tapasztalat több optimalizációs keretrendszerrel
-- Termelési telepítési készségek edge számítástechnikai környezetekhez
+- A kvantálási határok és gyakorlati alkalmazásaik alapos megértése
+- Gyakorlati tapasztalat több optimalizálási keretrendszer használatában
+- Az éles környezetbe történő üzembe helyezéshez szükséges készségek peremhálózati számítási környezetekben
 
-### **Stratégiai megértés**
-- Hardver-tudatos optimalizációs kiválasztási képességek
-- Tájékozott döntéshozatal teljesítmény kompromisszumokról
-- Vállalati szintű telepítési és monitorozási stratégiák
+### **Stratégiai ismeretek**
+- Hardvertudatos optimalizálási lehetőségek kiválasztásának képessége
+- Megalapozott döntéshozatal a teljesítménybeli kompromisszumokról
+- Vállalati használatra kész üzembehelyezési és felügyeleti stratégiák
 
-### **Teljesítmény összehasonlítások**
+### **Teljesítménytesztek**
 
-| Keretrendszer | Kvantálás | Memóriahasználat | Sebességnövekedés | Felhasználási eset |
-|---------------|-----------|------------------|-------------------|--------------------|
-| Llama.cpp | Q4_K_M | ~4GB | 2-3x | Keresztplatform telepítés |
-| Olive | INT4 | 60-75% csökkenés | 2-6x | Vállalati munkafolyamatok |
-| OpenVINO | INT8/INT4 | 50-75% csökkenés | 2-5x | Intel hardver optimalizáció |
-| QNN | INT8/INT4 | 50-80% csökkenés | 5-15x | Qualcomm mobil/edge |
-| MLX | 4-bites | ~4GB | 2-4x | Apple Silicon optimalizáció |
+| Keretrendszer | Kvantálás | Memóriahasználat | Sebességnövekedés | Felhasználási terület |
+|-----------|-------------|--------------|-------------------|----------|
+| Llama.cpp | Q4_K_M | ~4 GB | 2–3x | Platformok közötti üzembe helyezés |
+| Olive | INT4 | 60–75%-os csökkenés | 2–6x | Vállalati munkafolyamatok |
+| OpenVINO | INT8/INT4 | 50–75%-os csökkenés | 2–5x | Intel-hardver optimalizálása |
+| QNN | INT8/INT4 | 50–80%-os csökkenés | 5–15x | Qualcomm mobil/peremhálózati |
+| MLX | 4 bites | ~4 GB | 2–4x | Apple Silicon optimalizálása |
 
 ## 🚀 Következő lépések és fejlett alkalmazások
 
-Ez a fejezet teljes alapot nyújt:
-- Egyedi modellek fejlesztéséhez specifikus területekhez
-- Kutatáshoz az edge AI optimalizáció területén
-- Kereskedelmi AI alkalmazások fejlesztéséhez
-- Nagy léptékű vállalati edge AI telepítésekhez
+- [Opcionális labor: Kvantált nyelvi modellek futtatása az NXP FRDM-i.MX95-ön](./examples/frdm-imx95/README.md)
+  Futtasson egy kvantált GGUF-modellt az ARM64 CPU-n a llama.cpp segítségével, és próbáljon ki egy
+  külön ONNX-teljesítménytesztet a CPU és a Neutron szolgáltató beállításaival.
 
-A hét szakaszban bemutatott tudás átfogó eszköztárat kínál az edge AI modelloptimalizáció és telepítés gyorsan változó területének navigálásához.
+Ez a fejezet teljes alapot nyújt a következőkhöz:
+- Egyedi modellek fejlesztése meghatározott területekre
+- Kutatás a peremhálózati AI optimalizálásáról
+- Kereskedelmi AI-alkalmazások fejlesztése
+- Nagyméretű, vállalati peremhálózati AI-üzembe helyezések
+
+Ez a hét szakasz olyan átfogó eszköztárat biztosít, amely segít eligazodni a peremhálózati AI-modellek optimalizálásának és üzembe helyezésének gyorsan változó világában.
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

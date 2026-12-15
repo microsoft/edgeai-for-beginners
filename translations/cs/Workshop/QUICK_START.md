@@ -1,26 +1,26 @@
-# Rychlý průvodce workshopem
+# Stručný průvodce workshopem
 
 ## Předpoklady
 
-### 1. Nainstalujte Foundry Local
+### 1. Instalace Foundry Local
 
 Postupujte podle oficiálního průvodce instalací:
 https://github.com/microsoft/Foundry-Local
 
 ```bash
 # Start Foundry Local service
-foundry service start
+foundry server start
 
-# Load a model (phi-4-mini recommended for workshop)
-foundry model run phi-4-mini
+# Load a small CPU-capable model
+foundry run qwen3-0.6b
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
-### 2. Nainstalujte Python závislosti
+### 2. Instalace závislostí Pythonu
 
-Z adresáře Workshop:
+V adresáři Workshop:
 
 ```bash
 # Create virtual environment (recommended)
@@ -36,9 +36,9 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Spuštění ukázek workshopu
+## Spouštění ukázek workshopu
 
-### Sezení 01: Základní chat
+### Lekce 01: Základní chat
 
 ```bash
 cd Workshop/samples
@@ -47,11 +47,11 @@ python -m session01.chat_bootstrap "What are the benefits of local AI?"
 
 **Proměnné prostředí:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 ```
 
-### Sezení 02: RAG Pipeline
+### Lekce 02: RAG pipeline
 
 ```bash
 cd Workshop/samples
@@ -60,21 +60,21 @@ python -m session02.rag_pipeline
 
 **Proměnné prostředí:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set RAG_QUESTION="Why use RAG with local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 ```
 
-### Sezení 02: Hodnocení RAG (Ragas)
+### Lekce 02: Vyhodnocení RAG (Ragas)
 
 ```bash
 cd Workshop/samples
 python -m session02.rag_eval_ragas
 ```
 
-**Poznámka**: Vyžaduje instalaci dalších závislostí přes `requirements.txt`
+**Poznámka**: Vyžaduje instalaci dalších závislostí pomocí `requirements.txt`
 
-### Sezení 03: Benchmarking
+### Lekce 03: Benchmarkování
 
 ```bash
 cd Workshop/samples
@@ -83,15 +83,15 @@ python -m session03.benchmark_oss_models
 
 **Proměnné prostředí:**
 ```bash
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=5
 set BENCH_PROMPT="Explain RAG briefly"
 set BENCH_STREAM=1
 ```
 
-**Výstup**: JSON s metrikami latence, propustnosti a prvního tokenu
+**Výstup**: JSON s metrikami latence, propustnosti a času do prvního tokenu
 
-### Sezení 04: Porovnání modelů
+### Lekce 04: Porovnání modelů
 
 ```bash
 cd Workshop/samples
@@ -100,12 +100,12 @@ python -m session04.model_compare
 
 **Proměnné prostředí:**
 ```bash
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 set COMPARE_PROMPT="List 5 benefits of local AI inference"
 ```
 
-### Sezení 05: Orchestrace více agentů
+### Lekce 05: Orchestrace více agentů
 
 ```bash
 cd Workshop/samples
@@ -114,61 +114,61 @@ python -m session05.agents_orchestrator
 
 **Proměnné prostředí:**
 ```bash
-set AGENT_MODEL_PRIMARY=phi-4-mini
-set AGENT_MODEL_EDITOR=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
+set AGENT_MODEL_EDITOR=qwen3-0.6b
 set AGENT_QUESTION="Explain why edge AI matters for compliance"
 ```
 
-### Sezení 06: Směrování modelů
+### Lekce 06: Směrovač modelů
 
 ```bash
 cd Workshop/samples
 python -m session06.models_router
 ```
 
-**Testuje logiku směrování** s různými záměry (kód, shrnutí, klasifikace)
+**Testuje logiku směrování** s více záměry (kód, shrnutí, klasifikace)
 
-### Sezení 06: Pipeline
+### Lekce 06: Pipeline
 
 ```bash
 python -m session06.models_pipeline
 ```
 
-**Komplexní vícekroková pipeline** s plánováním, provedením a zdokonalením
+**Složitá vícekroková pipeline** s plánováním, prováděním a dolaďováním
 
 ## Skripty
 
-### Export zprávy o benchmarku
+### Exportovat zprávu o benchmarku
 
 ```bash
 cd Workshop/scripts
 python export_benchmark_markdown.py \
-    --models "phi-4-mini,qwen2.5-0.5b" \
+    --models "qwen3-0.6b,qwen2.5-0.5b" \
     --prompt "Explain RAG briefly" \
     --rounds 3 \
     --output benchmark_report.md
 ```
 
-**Výstup**: Tabulka v Markdownu + JSON metriky
+**Výstup**: Tabulka Markdown + metriky JSON
 
-### Kontrola vzorů CLI v Markdownu
+### Vzory příkazového řádku CLI pro kontrolu Markdownu
 
 ```bash
 python lint_markdown_cli.py --verbose
 ```
 
-**Účel**: Detekce zastaralých vzorů CLI v dokumentaci
+**Účel**: Odhalování zastaralých vzorů CLI v dokumentaci
 
 ## Testování
 
-### Rychlé testy
+### Základní testy
 
 ```bash
 cd Workshop
 python -m tests.smoke
 ```
 
-**Testy**: Základní funkčnost klíčových ukázek
+**Testuje**: Základní funkčnost klíčových ukázek
 
 ## Řešení problémů
 
@@ -176,13 +176,13 @@ python -m tests.smoke
 
 ```bash
 # Check status
-foundry service status
+foundry server status
 
 # Start if not running
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
 ### Chyby při importu modulů
@@ -200,10 +200,10 @@ pip install -r requirements.txt
 
 ```bash
 # Check endpoint
-foundry service status
+foundry server status
 
 # Set explicit endpoint if needed
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ```
 
 ### Model nebyl nalezen
@@ -213,74 +213,76 @@ set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
 foundry model list
 
 # Download and run a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
-## Referenční proměnné prostředí
+## Přehled proměnných prostředí
 
 ### Základní konfigurace
-| Proměnná | Výchozí | Popis |
-|----------|---------|-------|
-| `FOUNDRY_LOCAL_ALIAS` | Různé | Alias modelu k použití |
-| `FOUNDRY_LOCAL_ENDPOINT` | Automaticky | Přepsání koncového bodu služby |
-| `SHOW_USAGE` | `0` | Zobrazení statistik využití tokenů |
-| `RETRY_ON_FAIL` | `1` | Povolení logiky opakování |
-| `RETRY_BACKOFF` | `1.0` | Počáteční zpoždění opakování (v sekundách) |
+| Proměnná | Výchozí hodnota | Popis |
+|----------|---------|-------------|
+| `FOUNDRY_LOCAL_ALIAS` | Liší se | Alias modelu, který se má použít |
+| `FOUNDRY_LOCAL_ENDPOINT` | (prázdné) | Připojení k existující službě kompatibilní s OpenAI |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | Volitelná adresa URL pro místní službu SDK |
+| `SHOW_USAGE` | `0` | Zobrazit statistiky využití tokenů |
+| `RETRY_ON_FAIL` | `1` | Povolit logiku opakování pokusů |
+| `RETRY_BACKOFF` | `1.0` | Počáteční prodleva před opakováním (sekundy) |
 
-### Specifické pro sezení
-| Proměnná | Výchozí | Popis |
-|----------|---------|-------|
+### Specifické pro jednotlivé lekce
+| Proměnná | Výchozí hodnota | Popis |
+|----------|---------|-------------|
 | `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Model pro vkládání |
 | `RAG_QUESTION` | Viz ukázka | Testovací otázka RAG |
-| `BENCH_MODELS` | Různé | Modely oddělené čárkou |
-| `BENCH_ROUNDS` | `3` | Iterace benchmarku |
-| `BENCH_PROMPT` | Viz ukázka | Výzva benchmarku |
-| `BENCH_STREAM` | `0` | Měření latence prvního tokenu |
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | Primární model agenta |
-| `AGENT_MODEL_EDITOR` | Primární | Editor model agenta |
-| `SLM_ALIAS` | `phi-4-mini` | Malý jazykový model |
+| `BENCH_MODELS` | Liší se | Modely oddělené čárkami |
+| `BENCH_ROUNDS` | `3` | Počet iterací benchmarku |
+| `BENCH_PROMPT` | Viz ukázka | Prompt benchmarku |
+| `BENCH_STREAM` | `0` | Měřit latenci do prvního tokenu |
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | Model hlavního agenta |
+| `AGENT_MODEL_EDITOR` | Hlavní | Model agenta Editor |
+| `SLM_ALIAS` | `qwen3-0.6b` | Malý jazykový model |
 | `LLM_ALIAS` | `qwen2.5-7b` | Velký jazykový model |
-| `COMPARE_PROMPT` | Viz ukázka | Výzva pro porovnání |
+| `COMPARE_PROMPT` | Viz ukázka | Prompt pro porovnání |
 
 ## Doporučené modely
 
 ### Vývoj a testování
-- **phi-4-mini** - Vyvážená kvalita a rychlost
+- **qwen3-0.6b** - Malý model vhodný pro začátek na CPU
+- **phi-4-mini** - Vyvážený poměr kvality a rychlosti
 - **qwen2.5-0.5b** - Velmi rychlý pro klasifikaci
-- **gemma-2-2b** - Dobrá kvalita, střední rychlost
+- **qwen3-1.7b** - Větší varianta Qwen 3
 
 ### Produkční scénáře
-- **phi-4-mini** - Obecné použití
-- **deepseek-coder-1.3b** - Generování kódu
-- **qwen2.5-7b** - Vysoce kvalitní odpovědi
+- **phi-4-mini** - Univerzální použití
+- **qwen2.5-coder-0.5b** - Generování kódu
+- **qwen2.5-7b** - Kvalitní odpovědi
 
 ## Dokumentace SDK
 
 - **Foundry Local**: https://github.com/microsoft/Foundry-Local
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
+- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
-## Získání pomoci
+## Jak získat pomoc
 
-1. Zkontrolujte stav služby: `foundry service status`
-2. Zobrazte logy: Zkontrolujte logy služby Foundry Local
-3. Projděte dokumentaci SDK: https://github.com/microsoft/Foundry-Local
-4. Projděte ukázkový kód: Všechny ukázky obsahují podrobné komentáře
+1. Zkontrolujte stav služby: `foundry server status`
+2. Zobrazit protokoly: Zkontrolujte protokoly služby Foundry Local
+3. Zkontrolujte dokumentaci SDK: https://github.com/microsoft/Foundry-Local
+4. Projděte si ukázkový kód: Všechny ukázky obsahují podrobné docstringy
 
 ## Další kroky
 
-1. Dokončete všechna sezení workshopu postupně
+1. Postupně dokončete všechny lekce workshopu
 2. Experimentujte s různými modely
-3. Upravte ukázky podle svých potřeb
+3. Upravte ukázky pro své případy použití
 
 ---
 
-**Poslední aktualizace**: 2025-01-08  
+**Naposledy aktualizováno**: 2025-01-08  
 **Verze workshopu**: Nejnovější  
-**SDK**: Foundry Local Python SDK
+**SDK**: Foundry Local Python SDK 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby AI pro překlady [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

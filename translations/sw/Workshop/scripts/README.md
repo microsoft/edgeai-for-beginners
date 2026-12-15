@@ -1,39 +1,39 @@
-# Hati za Warsha
+# Hati za Maandishi za Warsha
 
-Hii saraka ina hati za kiotomatiki na msaada zinazotumika kudumisha ubora na uthabiti katika nyenzo za Warsha.
+Saraka hii ina hati za otomatiki na usaidizi zinazotumika kudumisha ubora na uthabiti katika nyenzo za Warsha.
 
 ## Yaliyomo
 
-| Faili | Kusudi |
+| Faili | Madhumuni |
 |------|---------|
-| `lint_markdown_cli.py` | Hukagua uzio wa nambari ya markdown ili kuzuia mifumo ya amri ya Foundry Local CLI iliyopitwa na wakati. |
-| `export_benchmark_markdown.py` | Inaendesha kipimo cha muda wa modeli nyingi na kutoa ripoti za Markdown + JSON. |
+| `lint_markdown_cli.py` | Hukagua vizuizi vya msimbo vya Markdown ili kuzuia mifumo ya amri ya Foundry Local CLI ambayo imepitwa na wakati. |
+| `export_benchmark_markdown.py` | Huendesha kipimo linganishi cha ucheleweshaji kwa modeli nyingi na kutoa ripoti za Markdown + JSON. |
 
-## 1. Kagua Mifumo ya Markdown CLI
+## 1. Kikagua Miundo ya CLI ya Markdown
 
-`lint_markdown_cli.py` huchunguza faili zote za `.md` zisizo za tafsiri kwa mifumo ya Foundry Local CLI iliyopitwa na wakati **ndani ya uzio wa nambari** (``` ... ```). Maandishi ya maelezo bado yanaweza kutaja amri zilizopitwa na wakati kwa muktadha wa kihistoria.
+`lint_markdown_cli.py` hukagua faili zote zisizo za tafsiri `.md` ili kutafuta miundo ya Foundry Local CLI isiyoruhusiwa **ndani ya vizuizi vya msimbo vilivyowekewa alama** (``` ... ```). Maandishi ya maelezo bado yanaweza kutaja amri zilizopitwa na wakati kwa muktadha wa kihistoria.
 
-### Mifumo Iliyopitwa na Wakati (Imezuiwa Ndani ya Uzio wa Nambari)
+### Miundo Iliyopitwa na Wakati (Inayozuiwa Ndani ya Vizuizi vya Msimbo)
 
-Kagua inazuia mifumo ya CLI iliyopitwa na wakati. Tumia mbadala za kisasa badala yake.
+Kikagua huzuia miundo ya CLI iliyopitwa na wakati. Tumia mbadala za kisasa badala yake.
 
-### Mbadala Unaohitajika
+### Mabadiliko Yanayohitajika
 | Iliyopitwa na Wakati | Tumia Badala Yake |
-|-----------------------|-------------------|
-| `foundry model chat <a> "..."` | `foundry model run <a> --prompt "..."` |
-| `foundry model list --running` | `foundry model list` |
-| `foundry model list --cached` | `foundry cache list` |
-| `foundry model stats` | Hati ya kipimo + zana za mfumo (`Task Manager`, `nvidia-smi`) |
+|------------|-------------|
+| `foundry model chat <a> "..."` | `foundry complete <a> "..."` |
+| `foundry model list` | `foundry model list` |
+| `foundry cache list` | `foundry cache list` |
+| `foundry model stats` | Hati ya kipimo linganishi + zana za mfumo (`Task Manager`, `nvidia-smi`) |
 | `foundry model benchmark` | `samples/session03/benchmark_oss_models.py` |
-| `foundry model list --available` | `foundry model list` |
+| `foundry model list` | `foundry model list` |
 
-### Nambari za Kutoka
-| Nambari | Maana |
-|--------|-------|
+### Misimbo ya Kutoka
+| Msimbo | Maana |
+|------|---------|
 | 0 | Hakuna ukiukaji uliogunduliwa |
-| 1 | Mifumo moja au zaidi iliyopitwa na wakati imepatikana |
+| 1 | Miundo moja au zaidi iliyopitwa na wakati imepatikana |
 
-### Kuendesha Kwa Nje
+### Kuendesha Ndani ya Kompyuta
 Kutoka kwenye mzizi wa hazina (inapendekezwa):
 
 Windows (PowerShell):
@@ -46,49 +46,49 @@ macOS / Linux:
 python Workshop/scripts/lint_markdown_cli.py --verbose
 ```
 
-### Kifaa cha Pre-Commit (Hiari)
+### Hook ya Kabla ya Commit (Si Lazima)
 ```bash
 echo "python Workshop/scripts/lint_markdown_cli.py" > .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 ```
-Hii inazuia ahadi zinazoanzisha mifumo iliyopitwa na wakati.
+Hii huzuia commit zinazoongeza miundo iliyopitwa na wakati.
 
-### Ujumuishaji wa CI
-Mfumo wa kazi wa GitHub Action (`.github/workflows/markdown-cli-lint.yml`) huendesha kagua kwenye kila kushinikiza na ombi la kuvuta kwa matawi ya `main` na `Reactor`. Kazi zilizoshindwa lazima zirekebishwe kabla ya kuunganishwa.
+### Muunganisho wa CI
+Mtiririko wa kazi wa GitHub Action (`.github/workflows/markdown-cli-lint.yml`) huendesha kikagua katika kila push na ombi la kuvuta kwa `main` na `Reactor` matawi. Kazi zinazoshindwa lazima zirekebishwe kabla ya kuunganisha.
 
-### Kuongeza Mifumo Mpya Iliyopitwa na Wakati
+### Kuongeza Miundo Mipya Iliyopitwa na Wakati
 1. Fungua `lint_markdown_cli.py`.
-2. Ongeza jozi `(regex, suggestion)` kwenye orodha ya `DEPRECATED`. Tumia kamba mbichi na ujumuisha mipaka ya neno `\b` inapofaa.
-3. Endesha kagua kwa nje ili kuthibitisha kugundua.
-4. Ahidi na kushinikiza; CI itatekeleza sheria mpya.
+2. Ongeza tuple `(regex, suggestion)` kwenye `DEPRECATED` orodha. Tumia mfuatano ghafi na ujumuishe `\b` mipaka ya maneno inapofaa.
+3. Endesha kikagua ndani ya kompyuta ili kuthibitisha ugunduzi.
+4. Fanya commit na push; CI itatekeleza sheria mpya.
 
 Mfano wa nyongeza:
 ```python
 DEPRECATED.append((r"\\bfoundry\\s+experimental\\s+foo\\b", "Remove experimental foo usage"))
 ```
 
-### Kuruhusu Kutajwa kwa Maelezo
-Kwa sababu uzio wa nambari pekee unatekelezwa, unaweza kuelezea amri zilizopitwa na wakati katika maandishi ya maelezo kwa usalama. Ikiwa *lazima* uonyeshe ndani ya uzio kwa kulinganisha, ongeza uzio wa nambari **bila** alama tatu za nyuma (mfano, weka nafasi au nukuu) au andika upya kwa fomu ya bandia.
+### Kuruhusu Kutaja kwa Ufafanuzi
+Kwa kuwa ni vizuizi vya msimbo vilivyowekewa alama pekee vinavyotekelezwa, unaweza kueleza amri zilizopitwa na wakati kwa usalama katika maandishi ya maelezo. Ikiwa *ni lazima* uzionyeshe ndani ya kizuizi ili kulinganisha, ongeza kizuizi kilichowekewa alama **bila** alama tatu za mkato wa nyuma (kwa mfano, tumia ujongezaji au nukuu) au uandike upya kwa umbo la kubuni.
 
-### Kuruka Faili Maalum (Juu)
-Ikiwa inahitajika, weka mifano ya urithi kwenye faili tofauti nje ya hazina au ubadilishe jina na kiendelezi tofauti wakati wa kuandika. Kuruka kwa makusudi kwa nakala za tafsiri ni kiotomatiki (njia zinazojumuisha `translations`).
+### Kuruka Faili Mahususi (Ya Kina)
+Ikihitajika, weka mifano ya zamani katika faili tofauti nje ya hazina au uipe jina lenye kiendelezi tofauti unapoiandika. Kuruka kimakusudi kwa nakala zilizotafsiriwa hufanyika kiotomatiki (njia zilizo na `translations`).
 
 ### Utatuzi wa Matatizo
 | Tatizo | Sababu | Suluhisho |
-|--------|--------|-----------|
-| Kagua inaonyesha mstari uliosasishwa | Regex pana sana | Punguza muundo na mipaka ya neno ya ziada (`\b`) au nanga |
-| CI inashindwa lakini nje inafaulu | Toleo tofauti la Python au mabadiliko yasiyoshinikizwa | Endesha tena kwa nje, hakikisha mti wa kazi safi, angalia toleo la Python la mfumo wa kazi (3.11) |
-| Haja ya kupita kwa muda | Marekebisho ya dharura | Tumia marekebisho mara moja baada ya; fikiria kutumia tawi la muda na PR ya kufuatilia (epuka kuongeza swichi za kupita) |
+|-------|-------|-----------|
+| Kikagua kimetia alama mstari uliosasisha | Regex ni pana mno | Finya muundo kwa kuongeza mpaka mwingine wa neno (`\b`) au nanga |
+| CI inashindwa lakini ya ndani inapita | Toleo tofauti la Python au mabadiliko ambayo hayajafanyiwa commit | Endesha tena ndani ya kompyuta, hakikisha mti wa kazi ni safi, angalia toleo la Python la mtiririko wa kazi (3.11) |
+| Unahitaji kukwepa kwa muda | Marekebisho ya dharura | Tekeleza marekebisho mara moja baadaye; zingatia kutumia tawi la muda na PR ya ufuatiliaji (epuka kuongeza vitufe vya kukwepa) |
 
 ### Sababu
-Kudumisha nyaraka zinazolingana na uso wa CLI *wa sasa* thabiti huzuia msuguano wa warsha, kuepuka mkanganyiko wa wanafunzi, na kuimarisha kipimo cha utendaji kupitia hati za Python zinazodumishwa badala ya amri za CLI zinazobadilika.
+Kuweka nyaraka zilingane na *ya sasa* muundo thabiti wa CLI huzuia matatizo katika warsha, huepusha mkanganyiko kwa wanafunzi, na huweka kipimo cha utendaji kati katika hati za Python zinazodumishwa badala ya amri ndogo za CLI zinazobadilika bila mpangilio.
 
 ---
-Inadumishwa kama sehemu ya mnyororo wa zana za ubora wa warsha. Kwa maboresho (mfano, mapendekezo ya kurekebisha kiotomatiki au kizazi cha ripoti ya HTML), fungua suala au wasilisha PR.
+Hudumishwa kama sehemu ya msururu wa zana za ubora wa warsha. Kwa maboresho (kwa mfano, mapendekezo ya marekebisho ya kiotomatiki au utengenezaji wa ripoti za HTML), fungua suala au wasilisha PR.
 
-## 2. Hati ya Uthibitishaji wa Mfano
+## 2. Hati ya Uthibitishaji wa Sampuli
 
-`validate_samples.py` inathibitisha faili zote za mfano za Python kwa uhalali wa sintaksia, uagizaji, na uzingatiaji wa mazoea bora.
+`validate_samples.py` huthibitisha faili zote za sampuli za Python kwa sintaksia, uingizaji wa moduli na ufuataji wa mbinu bora.
 
 ### Matumizi
 ```bash
@@ -105,25 +105,25 @@ python scripts/validate_samples.py --verbose
 python scripts/validate_samples.py --summary
 ```
 
-### Kile Inachokagua
+### Inachokagua
 - ✅ Uhalali wa sintaksia ya Python
-- ✅ Uagizaji unaohitajika upo
-- ✅ Utekelezaji wa kushughulikia makosa (hali ya maelezo)
-- ✅ Matumizi ya vidokezo vya aina (hali ya maelezo)
-- ✅ Maelezo ya kazi (hali ya maelezo)
-- ✅ Viungo vya marejeleo ya SDK (hali ya maelezo)
+- ✅ Uingizaji wa moduli unaohitajika upo
+- ✅ Utekelezaji wa ushughulikiaji wa hitilafu (hali ya maelezo ya kina)
+- ✅ Matumizi ya vidokezo vya aina (hali ya maelezo ya kina)
+- ✅ Maelezo ya docstring ya chaguo za kukokotoa (hali ya maelezo ya kina)
+- ✅ Viungo vya marejeo ya SDK (hali ya maelezo ya kina)
 
-### Vigezo vya Mazingira
-- `SKIP_IMPORT_CHECK=1` - Ruka uthibitishaji wa uagizaji
+### Vigeu vya Mazingira
+- `SKIP_IMPORT_CHECK=1` - Ruka uthibitishaji wa uingizaji wa moduli
 - `SKIP_SYNTAX_CHECK=1` - Ruka uthibitishaji wa sintaksia
 
-### Nambari za Kutoka
-- `0` - Sampuli zote zimepita uthibitishaji
+### Misimbo ya Kutoka
+- `0` - Sampuli zote zimefaulu uthibitishaji
 - `1` - Sampuli moja au zaidi zimeshindwa
 
-## 3. Hati ya Mtihani wa Mfano
+## 3. Kichochezi cha Majaribio ya Sampuli
 
-`test_samples.py` inaendesha majaribio ya moshi kwenye sampuli zote ili kuthibitisha zinafanya kazi bila makosa.
+`test_samples.py` huendesha majaribio ya haraka kwenye sampuli zote ili kuthibitisha kuwa zinaendeshwa bila hitilafu.
 
 ### Matumizi
 ```bash
@@ -140,36 +140,36 @@ python scripts/test_samples.py --quick
 python scripts/test_samples.py --verbose
 ```
 
-### Mahitaji ya Awali
-- Huduma ya Foundry Local inayoendesha: `foundry service start`
-- Miundo imepakiwa: `foundry model run phi-4-mini`
-- Mahitaji yamewekwa: `pip install -r requirements.txt`
+### Masharti ya Awali
+- Huduma ya Foundry Local inaendeshwa: `foundry server start`
+- Modeli zimepakiwa: `foundry run phi-4-mini`
+- Vitegemezi vimesakinishwa: `pip install -r requirements.txt`
 
-### Kile Inachojaribu
-- ✅ Mfano unaweza kutekelezwa bila makosa ya wakati wa kukimbia
-- ✅ Pato linalohitajika linazalishwa
-- ✅ Kushughulikia makosa ipasavyo wakati wa kushindwa
+### Inachojaribu
+- ✅ Sampuli inaweza kuendeshwa bila hitilafu za wakati wa utekelezaji
+- ✅ Matokeo yanayohitajika yanatolewa
+- ✅ Ushughulikiaji sahihi wa hitilafu unapotokea kushindwa
 - ✅ Utendaji (muda wa utekelezaji)
 
-### Vigezo vya Mazingira
-- `FOUNDRY_LOCAL_ALIAS=phi-4-mini` - Mfano wa kutumia kwa majaribio
-- `TEST_TIMEOUT=30` - Muda wa kusubiri kwa kila sampuli kwa sekunde
+### Vigeu vya Mazingira
+- `FOUNDRY_LOCAL_ALIAS=phi-4-mini` - Modeli ya kutumia kwa majaribio
+- `TEST_TIMEOUT=30` - Muda wa juu wa kusubiri kwa kila sampuli kwa sekunde
 
-### Kushindwa Kunakotarajiwa
-Baadhi ya majaribio yanaweza kushindwa ikiwa utegemezi wa hiari haujawekwa (mfano, `ragas`, `sentence-transformers`). Weka kwa:
+### Hitilafu Zinazotarajiwa
+Baadhi ya majaribio yanaweza kushindwa ikiwa vitegemezi vya hiari havijasakinishwa (kwa mfano, `ragas`, `sentence-transformers`). Sakinisha kwa kutumia:
 ```bash
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 ```
 
-### Nambari za Kutoka
-- `0` - Majaribio yote yamepita
-- `1` - Majaribio moja au zaidi yameshindwa
+### Misimbo ya Kutoka
+- `0` - Majaribio yote yamefaulu
+- `1` - Jaribio moja au zaidi limeshindwa
 
-## 4. Mzalishaji wa Markdown ya Kipimo
+## 4. Kitoaji cha Markdown cha Vipimo Linganishi
 
 Hati: `export_benchmark_markdown.py`
 
-Inazalisha jedwali la utendaji linaloweza kurudiwa kwa seti ya miundo.
+Huzalisha jedwali la utendaji linaloweza kuzalishwa tena kwa seti ya modeli.
 
 ### Matumizi
 ```powershell
@@ -178,28 +178,30 @@ python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b" --p
 
 ### Matokeo
 | Faili | Maelezo |
-|-------|---------|
-| `benchmark_report.md` | Jedwali la Markdown (wastani, p95, tokeni/sec, tokeni ya kwanza ya hiari) |
-| `benchmark_report.json` | Mfululizo wa vipimo ghafi kwa kulinganisha & historia |
+|------|-------------|
+| `benchmark_report.md` | Jedwali la Markdown (wastani, p95, tokeni/sekunde, tokeni ya kwanza kwa hiari) |
+| `benchmark_report.json` | Safu ghafi ya vipimo kwa ulinganishaji wa tofauti na historia |
 
 ### Chaguo
-| Bendera | Maelezo | Chaguo-msingi |
-|---------|---------|--------------|
-| `--models` | Majina ya modeli yaliyotenganishwa kwa koma | (inayohitajika) |
-| `--prompt` | Swali linalotumika kila raundi | (inayohitajika) |
+| Bendera | Maelezo | Chaguomsingi |
+|------|-------------|---------|
+| `--models` | Majina mafupi ya modeli yaliyotenganishwa kwa koma | (inahitajika) |
+| `--prompt` | Kidokezo kinachotumika kila raundi | (inahitajika) |
 | `--rounds` | Raundi kwa kila modeli | 3 |
-| `--output` | Faili ya pato la Markdown | `benchmark_report.md` |
-| `--json` | Faili ya pato la JSON | `benchmark_report.json` |
-| `--fail-on-empty` | Kutoka isiyo ya sifuri ikiwa vipimo vyote vinashindwa | imezimwa |
+| `--output` | Faili ya matokeo ya Markdown | `benchmark_report.md` |
+| `--json` | Faili ya matokeo ya JSON | `benchmark_report.json` |
+| `--fail-on-empty` | Toka kwa msimbo usio sifuri ikiwa vipimo vyote vya kulinganisha vitashindwa | imezimwa |
 
-Kigezo cha mazingira `BENCH_STREAM=1` kinaongeza kipimo cha muda wa tokeni ya kwanza.
+Kigeu cha mazingira `BENCH_STREAM=1` huongeza kipimo cha ucheleweshaji wa tokeni ya kwanza.
 
 ### Vidokezo
-- Inatumia tena `workshop_utils` kwa kuanzisha modeli na kuhifadhi kwa uthabiti.
-- Ikiwa imeendeshwa kutoka saraka tofauti ya kazi, hati inajaribu njia za kurudi nyuma ili kupata `workshop_utils`.
-- Kwa kulinganisha GPU: endesha mara moja, wezesha kasi kupitia usanidi wa CLI, endesha tena na linganisha JSON.
+- Hutumia tena `workshop_utils` kwa uanzishaji thabiti wa modeli na uhifadhi wa akiba.
+- Ikiendeshwa kutoka saraka tofauti ya kazi, hati hujaribu njia mbadala ili kupata `workshop_utils`.
+- Kwa ulinganishaji wa GPU: endesha mara moja, washa uongezaji kasi kupitia usanidi wa CLI, endesha tena na ulinganishe tofauti za JSON.
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya kiasili inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

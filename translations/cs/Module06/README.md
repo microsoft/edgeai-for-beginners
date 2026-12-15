@@ -1,57 +1,57 @@
-# Kapitola 06: Agentické systémy SLM: Komplexní přehled
+# Kapitola 06: Agentní systémy SLM: komplexní přehled
 
-Oblast umělé inteligence prochází zásadní transformací, kdy se posouváme od jednoduchých chatbotů k sofistikovaným AI agentům poháněným malými jazykovými modely (SLM). Tento komplexní průvodce zkoumá tři klíčové aspekty moderních agentických systémů SLM: základní koncepty a strategie nasazení, schopnosti volání funkcí a revoluční integraci Model Context Protocol (MCP).
+Tato kapitola představuje AI agenty a malé jazykové modely (SLMs) ve třech lekcích: koncepty agentů a zdokumentovanou lokální integraci, volání funkcí a protokol Model Context Protocol (MCP). Příklady rozlišují spustitelný kód v Pythonu od koncepčních srovnání, abyste mohli každé API ověřit podle jeho aktuální dokumentace.
 
-## [Sekce 1: Základy AI agentů a malých jazykových modelů](./01.IntroduceAgent.md)
+## [Část 1: Základy AI agentů a malých jazykových modelů](./01.IntroduceAgent.md)
 
-První sekce vytváří základní porozumění AI agentům a malým jazykovým modelům, přičemž rok 2025 označuje jako rok AI agentů po éře chatbotů v roce 2023 a boomu copilotů v roce 2024. Tato sekce představuje **agentické AI systémy**, které myslí, plánují, používají nástroje a vykonávají úkoly s minimálním lidským zásahem.
+První část představuje koncepty agentů, malé modely a kompromisy spojené s nasazením na okrajových zařízeních. Obsahuje jeden zdokumentovaný příklad v Pythonu, který využívá Microsoft Agent Framework s Foundry Local. Srovnání s jinými běhovými prostředími jsou koncepční, nejde o pokyny k instalaci ani o ověřené ukázky API.
 
-### Klíčové koncepty:
-- **Rámec klasifikace agentů**: Od jednoduchých reflexních agentů po učící se agenty, poskytující komplexní taxonomii pro různé výpočetní scénáře
-- **Základy SLM**: Definování malých jazykových modelů jako modelů s méně než 10 miliardami parametrů, které dokážou provádět praktické inferenční úlohy na spotřebitelských zařízeních
-- **Pokročilé optimalizační strategie**: Pokrytí nasazení ve formátu GGUF, technik kvantizace (Q4_K_M, Q5_K_S, Q8_0) a frameworků optimalizovaných pro edge, jako Llama.cpp a Apple MLX
-- **SLM vs LLM kompromisy**: Ukázka 10-30× snížení nákladů při zachování efektivity pro 70-80 % typických úkolů agentů
+### Probírané klíčové pojmy:
+- **Koncepty agentů**: Jak modely, nástroje a aplikace spolupracují
+- **Základy SLM**: Jak velikost a schopnosti lokálního modelu ovlivňují požadavky na zařízení
+- **Kompromisy při nasazení na okrajových zařízeních**: Aspekty formátů modelů, hardwaru a lokální inference
+- **Zdokumentovaná integrace**: Příklad v Pythonu pro připojení agenta k Foundry Local
 
-Sekce uzavírá praktickými strategiemi nasazení pomocí Ollama, VLLM a edge řešení od Microsoftu, čímž se SLM stávají budoucností nákladově efektivního a soukromí zachovávajícího nasazení agentické AI.
+Lekce popisuje další přístupy k běhovým prostředím na koncepční úrovni. Netvrdí, že samotné lokální zpracování zaručuje soukromí, bezpečnost ani provoz offline.
 
-## [Sekce 2: Volání funkcí v malých jazykových modelech](./02.FunctionCalling.md)
+## [Část 2: Volání funkcí v malých jazykových modelech](./02.FunctionCalling.md)
 
-Druhá sekce se podrobně zabývá **schopnostmi volání funkcí**, mechanismem, který transformuje statické jazykové modely na dynamické AI agenty schopné interakce s reálným světem. Tento technický rozbor pokrývá kompletní workflow od detekce záměru po integraci odpovědí.
+Druhá část se podrobně zabývá **možnostmi volání funkcí**, mechanismem, který mění statické jazykové modely na dynamické AI agenty schopné interakce s reálným světem. Tento podrobný technický rozbor pokrývá celý pracovní postup od detekce záměru až po začlenění odpovědi.
 
 ### Klíčové oblasti implementace:
-- **Systematický workflow**: Detailní průzkum integrace nástrojů, definice funkcí, detekce záměru, generování JSON výstupů a externího provádění
-- **Implementace specifické pro platformy**: Komplexní návody pro Phi-4-mini s Ollama, Qwen3 volání funkcí a integraci Microsoft Foundry Local
-- **Pokročilé příklady**: Systémy spolupráce více agentů, dynamický výběr nástrojů a vzory integrace v podnicích s komplexním zpracováním chyb
-- **Produkční aspekty**: Omezení rychlosti, auditní logování, bezpečnostní opatření a strategie optimalizace výkonu
+- **Systematický pracovní postup**: Podrobný rozbor integrace nástrojů, definice funkcí, detekce záměru, generování výstupu JSON a externího spouštění
+- **Integrace s Foundry Local**: Příklad v Pythonu využívající aktuální SDK a formát požadavku na volání nástrojů kompatibilní s OpenAI
+- **Koncepční vzory**: Příklady vlastních nástrojů, vícekrokových pracovních postupů a ověřování na straně aplikace
+- **Aspekty produkčního nasazení**: Omezování četnosti požadavků, auditní protokolování, bezpečnostní opatření a strategie optimalizace výkonu
 
-Tato sekce poskytuje jak teoretické porozumění, tak praktické vzory implementace, umožňující vývojářům budovat robustní systémy volání funkcí, které zvládnou vše od jednoduchých API volání po komplexní vícekrokové podnikové workflow.
+Lekce rozlišuje mezi spustitelným příkladem s Foundry Local a koncepčními integracemi nebo integracemi hostovanými externě, které vyžadují vlastní aktuální nastavení balíčků a služeb.
 
-## [Sekce 3: Integrace Model Context Protocol (MCP)](./03.IntroduceMCP.md)
+## [Část 3: Model Context Protocol (MCP) Integrace](./03.IntroduceMCP.md)
 
-Poslední sekce představuje **Model Context Protocol (MCP)**, revoluční rámec, který standardizuje, jak jazykové modely interagují s externími nástroji a systémy. Tato sekce ukazuje, jak MCP vytváří most mezi AI modely a reálným světem prostřednictvím dobře definovaných protokolů.
+Závěrečná část představuje **Model Context Protocol (MCP)**, otevřený standard pro propojování aplikací AI s nástroji a daty. Příklady využívají oficiální SDK pro Python `mcp` 2.3.0 a představují přenosy stdio a aktuální Streamable HTTP.
 
-### Hlavní body integrace:
-- **Architektura protokolu**: Vrstvený systémový design pokrývající aplikační vrstvu, klienta LLM, klienta MCP a vrstvu zpracování nástrojů
-- **Podpora více backendů**: Flexibilní implementace podporující jak Ollama (lokální vývoj), tak vLLM (produkční) backendy
-- **Protokoly připojení**: STDIO režim pro přímou komunikaci procesů a SSE režim pro HTTP-based streaming
-- **Reálné aplikace**: Automatizace webu, zpracování dat a příklady integrace API s komplexním zpracováním chyb
+### Hlavní prvky integrace:
+- **Architektura protokolu**: Hostitelé, klienti, servery a nástroje, zdroje a výzvy, které zpřístupňují
+- **Aktuální tok protokolu**: Metadata pro zjišťování, bezstavové požadavky HTTP POST a odpovědi vázané na konkrétní požadavek
+- **Přenosy**: stdio pro místní podprocesy a Streamable HTTP pro síťový přístup; starší stream GET je zastaralý
+- **Zabezpečení**: Ověřování původu, vazba na místní rozhraní, ověřování, nedůvěryhodné výstupy nástrojů a sandboxing
 
-Integrace MCP ukazuje, jak lze SLM rozšířit o externí schopnosti, kompenzovat jejich menší počet parametrů prostřednictvím rozšířené funkcionality a zároveň zachovat výhody lokálního nasazení a efektivního využití zdrojů.
+MCP je nezávislý na velikosti modelu i poskytovateli. Připojení serveru samo o sobě nezaručuje bezpečnost jeho nástrojů; hostitelská aplikace musí ověřovat výstupy a řídit oprávnění.
 
 ## Strategické důsledky
 
-Tyto tři sekce společně představují komplexní rámec pro pochopení a implementaci agentických systémů SLM. Evoluce od základních konceptů přes volání funkcí až po integraci MCP ukazuje jasnou cestu k demokratizovanému nasazení AI, kde:
+Tyto tři části společně navazují od základů agentů přes volání funkcí až po interoperabilitu MCP:
 
-- **Efektivita se setkává s schopnostmi** díky optimalizovaným malým modelům
-- **Nákladová efektivita** umožňuje široké přijetí
-- **Standardizované protokoly** zajišťují interoperabilitu
-- **Lokální nasazení** zachovává soukromí a snižuje latenci
+- **Volba modelu** vyvažuje kvalitu řešení úlohy s omezeními zařízení
+- **Nástroje řízené aplikací** mohou rozšířit schopnosti modelu
+- **MCP** poskytuje společný protokol pro propojování klientů a serverů
+- **Bezpečnostní opatření** zůstávají odpovědností aplikace a serveru
 
-Tento vývoj představuje nejen technologický pokrok, ale také změnu paradigmatu směrem k dostupnějším, efektivnějším a praktičtějším AI systémům, které mohou efektivně fungovat v prostředích s omezenými zdroji a zároveň poskytovat sofistikované agentické schopnosti.
-
-Kombinace SLM s pokročilými strategiemi nasazení, robustním voláním funkcí a standardizovanými protokoly pro integraci nástrojů staví tyto systémy jako základ pro další generaci AI agentů, kteří transformují způsob, jakým interagujeme s umělou inteligencí a těžíme z ní napříč průmysly a aplikacemi.
+Lekce využívají zdokumentovanou lokální integraci, pokud je k dispozici, a jasně označují neověřené vzory kódu jako koncepční. Před úpravou příkladů pro použití v aplikaci ověřte verze balíčků, schopnosti modelu a bezpečnostní chování.
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,4 +1,4 @@
-# Workshop Minták - Gyors Referencia Kártya
+# Műhelyminták – gyorsreferencia-kártya
 
 **Utolsó frissítés**: 2025. október 8.
 
@@ -8,8 +8,8 @@
 
 ```bash
 # 1. Ensure Foundry Local is running
-foundry service status
-foundry model run phi-4-mini
+foundry server status
+foundry run qwen3-0.6b
 
 # 2. Install dependencies
 pip install -r Workshop/requirements.txt
@@ -23,16 +23,16 @@ python -m session01.chat_bootstrap "What is edge AI?"
 
 ## 📂 Minták áttekintése
 
-| Szekció | Minta | Cél | Idő |
-|---------|-------|-----|-----|
-| 01 | `chat_bootstrap.py` | Alap chat + streaming | ~30s |
-| 02 | `rag_pipeline.py` | RAG beágyazásokkal | ~45s |
-| 02 | `rag_eval_ragas.py` | RAG értékelés | ~60s |
-| 03 | `benchmark_oss_models.py` | Modell benchmarking | ~2m |
-| 04 | `model_compare.py` | SLM vs LLM | ~45s |
-| 05 | `agents_orchestrator.py` | Többügynökös rendszer | ~60s |
-| 06 | `models_router.py` | Szándékirányítás | ~45s |
-| 06 | `models_pipeline.py` | Többlépéses folyamat | ~60s |
+| Munkamenet | Minta | Cél | Idő |
+|---------|--------|---------|------|
+| 01 | `chat_bootstrap.py` | Alapvető csevegés + streamelés | ~30 mp |
+| 02 | `rag_pipeline.py` | RAG beágyazásokkal | ~45 mp |
+| 02 | `rag_eval_ragas.py` | RAG-kiértékelés | ~60 mp |
+| 03 | `benchmark_oss_models.py` | Modell-benchmarkolás | ~2 perc |
+| 04 | `model_compare.py` | SLM vs. LLM | ~45 mp |
+| 05 | `agents_orchestrator.py` | Többügynökös rendszer | ~60 mp |
+| 06 | `models_router.py` | Szándékirányítás | ~45 mp |
+| 06 | `models_pipeline.py` | Többlépéses folyamat | ~60 mp |
 
 ---
 
@@ -41,32 +41,35 @@ python -m session01.chat_bootstrap "What is edge AI?"
 ### Alapvető
 ```bash
 # Choose model
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
-# Override endpoint (optional)
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Connect to an existing service (optional)
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
+
+# Or bind the local SDK service to a custom port
+set FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Show token usage
 set SHOW_USAGE=1
 ```
 
-### Szekció-specifikus
+### Munkamenet-specifikus
 ```bash
 # Session 02: RAG
 set RAG_QUESTION="What is local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 
 # Session 03: Benchmarking
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 set BENCH_STREAM=1
 
 # Session 04: Comparison
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 
 # Session 05: Agents
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_QUESTION="Why use edge AI?"
 
 # Session 06: Pipeline
@@ -93,40 +96,40 @@ python scripts/test_samples.py --verbose
 
 ---
 
-## 🐛 Hibakeresés
+## 🐛 Hibaelhárítás
 
 ### Kapcsolódási hiba
 ```bash
 # Check Foundry Local
-foundry service status
+foundry server status
 
 # Start if needed
-foundry service start
-foundry model run phi-4-mini
+foundry server start
+foundry run qwen3-0.6b
 ```
 
 ### Importálási hiba
 ```bash
 # Install missing dependencies
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 
 # Or install all
 pip install -r Workshop/requirements.txt
 ```
 
-### Modell nem található
+### A modell nem található
 ```bash
 # List available models
-foundry model ls
+foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 ```
 
 ### Lassú teljesítmény
 ```bash
 # Use smaller model
-set FOUNDRY_LOCAL_ALIAS=qwen2.5-0.5b
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
 # Reduce benchmark rounds
 set BENCH_ROUNDS=1
@@ -136,7 +139,7 @@ set BENCH_ROUNDS=1
 
 ## 📖 Gyakori minták
 
-### Alap chat
+### Alapvető csevegés
 ```python
 from workshop_utils import chat_once
 
@@ -148,7 +151,7 @@ text, usage = chat_once(
 )
 ```
 
-### Ügyfél lekérése
+### Kliens lekérése
 ```python
 from workshop_utils import get_client
 
@@ -164,11 +167,11 @@ try:
     manager, client, model_id = get_client(alias)
 except Exception as e:
     print(f"[ERROR] Failed: {e}")
-    print("[INFO] Check: foundry service status")
+    print("[INFO] Check: foundry server status")
     sys.exit(1)
 ```
 
-### Streaming
+### Streamelés
 ```python
 stream = client.chat.completions.create(
     model=model_id,
@@ -185,51 +188,52 @@ for chunk in stream:
 
 ## 📊 Modellválasztás
 
-| Modell | Méret | Legjobb felhasználás | Sebesség |
-|--------|-------|----------------------|----------|
-| `qwen2.5-0.5b` | 0.5B | Gyors osztályozás | ⚡⚡⚡ |
-| `qwen2.5-coder-0.5b` | 0.5B | Gyors kódgenerálás | ⚡⚡⚡ |
-| `gemma-2-2b` | 2B | Kreatív írás | ⚡⚡ |
-| `phi-3.5-mini` | 3.5B | Kód, refaktorálás | ⚡⚡ |
-| `phi-4-mini` | 4B | Általános, összegzés | ⚡⚡ |
-| `qwen2.5-7b` | 7B | Komplex érvelés | ⚡ |
+| Modell | Méret | Ideális felhasználás | Sebesség |
+|-------|------|----------|-------|
+| `qwen2.5-0.5b` | 0,5B | Gyors osztályozás | ⚡⚡⚡ |
+| `qwen2.5-coder-0.5b` | 0,5B | Gyors kódgenerálás | ⚡⚡⚡ |
+| `qwen3-1.7b` | 1,7B | Kreatív írás | ⚡⚡ |
+| `phi-3.5-mini` | 3,5B | Kód, refaktorálás | ⚡⚡ |
+| `qwen3-0.6b` | 0,6B | Általános felhasználás, összefoglalás | ⚡⚡⚡ |
+| `phi-4-mini` | 4B | Általános felhasználás, összefoglalás | ⚡⚡ |
+| `qwen2.5-7b` | 7B | Összetett gondolkodás | ⚡ |
 
 ---
 
-## 🔗 Erőforrások
+## 🔗 Források
 
-- **SDK Dokumentáció**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **SDK-dokumentáció**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 - **Gyors referencia**: `Workshop/FOUNDRY_SDK_QUICKREF.md`
 
 ---
 
 ## 💡 Tippek
 
-1. **Ügyfelek gyorsítótárazása**: A `workshop_utils` automatikusan gyorsítótárazza
-2. **Használj kisebb modelleket**: Kezdd a `qwen2.5-0.5b` modellel teszteléshez
-3. **Engedélyezd a használati statisztikát**: Állítsd be `SHOW_USAGE=1` a tokenek nyomon követéséhez
-4. **Batch feldolgozás**: Több promptot dolgozz fel egymás után
-5. **Csökkentsd a max_tokens értéket**: Csökkenti a késleltetést gyors válaszokhoz
+1. **Gyorsítótárazd a klienseket**: `workshop_utils` gyorsítótárat hoz létre neked
+2. **Használj kisebb modelleket**: Kezdd el használni a `qwen3-0.6b` teszteléshez
+3. **Engedélyezd a használati statisztikákat**: Állítsd be `SHOW_USAGE=1` a tokenek nyomon követéséhez
+4. **Kötegelt feldolgozás**: Több prompt egymás utáni feldolgozása
+5. **Csökkentsd a max_tokens**: A gyors válaszok késleltetésének csökkentése érdekében
 
 ---
 
 ## 🎯 Mintafolyamatok
 
-### Minden tesztelése
+### Tesztelj mindent
 ```bash
 python scripts/validate_samples.py
 python scripts/test_samples.py --quick
 ```
 
-### Modellek benchmarkolása
+### Végezz benchmarkot a modelleken
 ```bash
 cd samples
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 python -m session03.benchmark_oss_models
 ```
 
-### RAG folyamat
+### RAG-folyamat
 ```bash
 cd samples
 set RAG_QUESTION="What is RAG?"
@@ -245,18 +249,18 @@ python -m session05.agents_orchestrator
 
 ---
 
-**Gyors segítség**: Futtass bármely mintát `--help` opcióval a `samples` könyvtárból, vagy nézd meg a docstringet:
+**Gyors segítség**: Futtass bármelyik mintát ezzel: `--help` a `samples` könyvtárból, vagy nézd meg a docstringet:
 ```bash
 python -c "import session01.chat_bootstrap; help(session01.chat_bootstrap)"
 ```
 
 ---
 
-**Minden minta frissítve 2025 októberében a Foundry Local SDK legjobb gyakorlataival** ✨
+**Minden minta frissítve 2025 októberében a Foundry Local SDK bevált gyakorlataival** ✨
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Felelősség kizárása**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

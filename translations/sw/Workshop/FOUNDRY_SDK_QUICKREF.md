@@ -1,10 +1,13 @@
-# SDK ya Foundry Local - Muhtasari wa Haraka
+# SDK ya Foundry Local — Mwongozo wa Marejeleo ya Haraka
+
+Mifano inalenga Foundry Local Python SDK 2.5.0. Bidhaa iko katika toleo la jumla (GA), lakini PyPI
+inakiainisha kifurushi hiki cha Python kuwa Alpha; Foundry Local CLI iko katika Preview.
 
 ## Usakinishaji
 
 ```bash
-# Install SDK
-pip install foundry-local-sdk openai
+# Install the pinned Python SDK
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install Foundry Local service
 # Windows
@@ -19,42 +22,49 @@ brew install foundrylocal
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # List models
-foundry model ls
+foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 
 # Get model info
-foundry model info phi-4-mini
+foundry model info qwen3-0.6b
 ```
 
-## Muundo wa Matumizi ya Msingi
+## Muundo wa Msingi wa Matumizi
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
-# Initialize manager (starts service if needed)
-alias = "phi-4-mini"
-manager = FoundryLocalManager(alias)
-
-# Create OpenAI-compatible client
-client = OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+alias = "qwen3-0.6b"
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
 )
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
 
-# Get model ID
-model_id = manager.get_model_info(alias).id
+# Download and load the catalog model.
+model = manager.catalog.get_model(alias)
+if model is None:
+    raise ValueError(f"Model {alias!r} was not found in the catalog")
+model.download()
+model.load()
+model_id = model.id
+
+# Start the optional service before reading its bound endpoint.
+manager.start_web_service()
+client = OpenAI(base_url=f"{manager.urls[0].rstrip('/')}/v1", api_key="none")
 
 # Chat completion
 response = client.chat.completions.create(
@@ -65,7 +75,7 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)
 ```
 
-## Majibu ya Kutiririsha
+## Jibu la Mtiririko
 
 ```python
 stream = client.chat.completions.create(
@@ -79,7 +89,7 @@ for chunk in stream:
         print(chunk.choices[0].delta.content, end="", flush=True)
 ```
 
-## Zana za Warsha (Rahisishwa)
+## Vifaa vya Warsha (Kilichorahisishwa)
 
 ```python
 from workshop_utils import chat_once
@@ -96,7 +106,7 @@ print(text)
 print(f"Tokens used: {usage.total_tokens}")
 ```
 
-## Vigezo vya Mazingira
+## Vigeu vya Mazingira
 
 ```python
 import os
@@ -110,19 +120,23 @@ os.environ['RETRY_ON_FAIL'] = '1'
 # Set retry delay
 os.environ['RETRY_BACKOFF'] = '2.0'
 
-# Custom endpoint
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:8000'
+# Connect to an existing local or remote service
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>'
+
+# Optional: bind the SDK-managed local service to a custom address
+os.environ['FOUNDRY_LOCAL_BIND_URL'] = 'http://127.0.0.1:<port>'
 ```
 
 ## Majina ya Kawaida ya Miundo
 
-| Jina la Alias | Ukubwa | Bora Kwa |
-|---------------|--------|----------|
-| `phi-4-mini` | ~4B | Kawaida, muhtasari |
-| `phi-3.5-mini` | ~3.5B | Nambari, kurekebisha |
+| Jina la utani | Ukubwa | Inafaa zaidi kwa |
+|-------|------|----------|
+| `qwen3-0.6b` | 0.6B | Gumzo dogo linaloweza kutumia CPU |
+| `phi-4-mini` | ~4B | Matumizi ya jumla, ufupishaji |
+| `phi-3.5-mini` | ~3.5B | Msimbo, urekebishaji upya |
 | `qwen2.5-0.5b` | ~0.5B | Uainishaji wa haraka |
-| `qwen2.5-coder-0.5b` | ~0.5B | Uundaji wa nambari |
-| `gemma-2b` | ~2B | Uandishi wa ubunifu |
+| `qwen2.5-coder-0.5b` | ~0.5B | Uzalishaji wa msimbo |
+| `qwen3-1.7b` | 1.7B | Uandishi bunifu |
 
 ## Kushughulikia Makosa
 
@@ -130,49 +144,49 @@ os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:8000'
 from openai import OpenAIError
 
 try:
-    text, usage = chat_once('phi-4-mini', messages=[...])
+    text, usage = chat_once('qwen3-0.6b', messages=[...])
 except RuntimeError as e:
     print(f"Manager initialization failed: {e}")
-    print("Check: foundry service status")
+    print("Check: foundry server status")
 except OpenAIError as e:
     print(f"API call failed: {e}")
-    print("Check: foundry model ls")
+    print("Check: foundry model list")
 except Exception as e:
     print(f"Unexpected error: {e}")
 ```
 
-## Utatuzi wa Shida
+## Utatuzi wa Matatizo
 
 ### Hitilafu ya Muunganisho
 ```bash
 # Check service
-foundry service status
+foundry server status
 
 # Restart
-foundry service stop
-foundry service start
+foundry server stop
+foundry server start
 
 # Test endpoint
-curl http://localhost:55769/health
+curl http://localhost:<port>/v1/models
 ```
 
-### Mfano Haujapatikana
+### Muundo Haujapatikana
 ```bash
 # List available
-foundry model ls
+foundry model list
 
 # Download if needed
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 ```
 
 ### Hitilafu ya Uingizaji
 ```bash
 # Reinstall SDK
 pip uninstall foundry-local-sdk
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 ```
 
-## Juu: Miundo Mingi
+## Mahiri: Miundo Nyingi
 
 ```python
 from workshop_utils import get_client
@@ -197,35 +211,34 @@ for alias, (client, model_id) in clients.items():
 
 ## Vidokezo vya Utendaji
 
-1. **Hifadhi Wateja**: Tumia tena matukio ya `FoundryLocalManager`
-2. **Maombi ya Kundi**: Shughulikia maoni mengi mfululizo
-3. **Rekebisha max_tokens**: Chini = majibu ya haraka
-4. **Pakua Miundo Mapema**: Pakua kabla ya matumizi ya uzalishaji
-5. **Fuatilia Matumizi**: Fuata tokeni kwa kutumia `SHOW_USAGE=1`
+1. **Hifadhi Wateja Kwenye Akiba**: Tumia tena `FoundryLocalManager` instansi
+2. **Maombi ya Kundi**: Chakata vidokezo vingi mfululizo
+3. **Rekebisha max_tokens**: Thamani ya chini = majibu ya haraka zaidi
+4. **Pakia Miundo Mapema**: Pakua kabla ya matumizi ya uzalishaji
+5. **Fuatilia Matumizi**: Fuatilia tokeni kwa kutumia `SHOW_USAGE=1`
 
 ## Rasilimali
 
 - **GitHub**: https://github.com/microsoft/Foundry-Local
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **SDK ya Python**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 - **Discord**: https://aka.ms/foundry-local-discord
 - **Masuala**: https://github.com/microsoft/Foundry-Local/issues
 
 ---
 
-**Kuanza Haraka:**
+**Anza Haraka:**
 ```bash
 # Install everything
 winget install Microsoft.FoundryLocal
-pip install foundry-local-sdk openai
-
-# Start service
-foundry service start
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Test in Python
-python -c "from foundry_local import FoundryLocalManager; from openai import OpenAI; m = FoundryLocalManager('phi-4-mini'); c = OpenAI(base_url=m.endpoint, api_key=m.api_key); r = c.chat.completions.create(model=m.get_model_info('phi-4-mini').id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; from openai import OpenAI; web=Configuration.WebService(urls='http://127.0.0.1:0'); FoundryLocalManager.initialize(Configuration(app_name='workshop', web=web)); m=FoundryLocalManager.instance; model=m.catalog.get_model('qwen3-0.6b'); model.download(); model.load(); m.start_web_service(); c=OpenAI(base_url=m.urls[0]+'/v1', api_key='none'); r=c.chat.completions.create(model=model.id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
 ```
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, inashauriwa kutumia huduma ya tafsiri ya kibinadamu ya kitaalamu. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

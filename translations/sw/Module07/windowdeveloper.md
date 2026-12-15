@@ -1,666 +1,664 @@
-# Mwongozo wa Maendeleo ya AI ya Edge ya Windows
+# Mwongozo wa Uendelezaji wa Edge AI kwenye Windows
 
 ## Utangulizi
 
-Karibu kwenye Maendeleo ya AI ya Edge ya Windows - mwongozo wako kamili wa kujenga programu za akili zinazotumia nguvu ya AI ya kifaa kwa kutumia jukwaa la Windows AI Foundry la Microsoft. Mwongozo huu umeundwa mahsusi kwa watengenezaji wa Windows ambao wanataka kuunganisha uwezo wa hali ya juu wa Edge AI katika programu zao huku wakitumia nguvu kamili ya kasi za vifaa vya Windows.
+Karibu kwenye Uendelezaji wa Edge AI kwenye Windows—mwongozo wako wa kina wa kujenga programu mahiri zinazotumia nguvu za AI inayotekelezwa kwenye kifaa kupitia jukwaa la Microsoft's Windows AI Foundry. Mwongozo huu umeundwa mahususi kwa ajili ya wasanidi wa Windows wanaotaka kujumuisha uwezo wa kisasa wa Edge AI kwenye programu zao huku wakitumia kikamilifu uharakishaji wa maunzi ya Windows.
 
-### Faida ya Windows AI
+### Faida za Windows AI
 
-Windows AI Foundry ni jukwaa linalounganisha, la kuaminika, na salama linalounga mkono mzunguko mzima wa maendeleo ya AI - kutoka uchaguzi wa modeli na usahihishaji hadi uboreshaji na uenezaji kote CPU, GPU, NPU, na usanifu wa wingu mseto. Jukwaa hili linawaruhusu wote maendeleo ya AI kwa kutoa:
+Windows AI Foundry ni jukwaa jumuishi, linalotegemeka na salama linalosaidia mzunguko mzima wa uendelezaji wa AI—kuanzia kuchagua na kurekebisha modeli hadi kuiboresha na kuisambaza kwenye usanifu wa CPU, GPU, NPU na wingu mseto. Jukwaa hili huwezesha uendelezaji wa AI kwa kutoa:
 
-- **Ufafanuzi wa Vifaa**: Uenezaji usio na mshono kwenye siliconi za AMD, Intel, NVIDIA, na Qualcomm
-- **Akili Kifaa Ndani**: AI inayohifadhi faragha inayotekelezwa kabisa kwenye vifaa vya ndani
-- **Utendaji Ulioboreshwa**: Modeli zilizoandaliwa awali kwa usanifu wa vifaa vya Windows
-- **Tayari kwa Sekta**: Usalama wa hali ya juu wa uzalishaji na vipengele vya kufuata sheria
+- **Ufichaji wa Maunzi**: Usambazaji rahisi kwenye silikoni za AMD, Intel, NVIDIA na Qualcomm
+- **Akili ya Kwenye Kifaa**: AI inayolinda faragha na kuendeshwa kabisa kwenye maunzi ya ndani
+- **Utendaji Ulioboreshwa**: Modeli zilizoboreshwa mapema kwa usanidi wa maunzi ya Windows
+- **Tayari kwa Biashara**: Vipengele vya usalama na uzingatiaji vya kiwango cha uzalishaji
 
 ### Windows ML 
-Windows Machine Learning (ML) inawawezesha watengenezaji wa C#, C++, na Python kuendesha modeli za AI za ONNX moja kwa moja kwenye PC za Windows kupitia ONNX Runtime, na usimamizi wa kiotomatiki wa watoa huduma za utekelezaji kwa vifaa tofauti (CPU, GPU, NPU). [ONNX Runtime](https://onnxruntime.ai/docs/) inaweza kutumika na modeli kutoka PyTorch, Tensorflow/Keras, TFLite, scikit-learn, na mifumo mingine.
+Windows Machine Learning (ML) huwezesha wasanidi wa C#, C++, na Python kuendesha modeli za ONNX AI kwenye Kompyuta za Windows kupitia ONNX Runtime, huku usimamizi wa watoa utekelezaji ukifanyika kiotomatiki kwa maunzi tofauti (CPU, GPU, NPU). [ONNX Runtime](https://onnxruntime.ai/docs/) inaweza kutumiwa pamoja na modeli kutoka PyTorch, Tensorflow/Keras, TFLite, scikit-learn, na mifumo mingine.
 
 
-![WindowsML Mchoro unaoonyesha modeli ya ONNX ikipitia Windows ML kisha kufikia NPUs, GPUs, na CPUs.l](https://learn.microsoft.com/en-us/windows/ai/images/winml-diagram.png)
+![WindowsML Mchoro unaoonyesha modeli ya ONNX ikipitia Windows ML na kisha kufikia NPU, GPU na CPU.l](https://learn.microsoft.com/en-us/windows/ai/images/winml-diagram.png)
 
-Windows ML hutoa nakala ya pamoja ya ONNX Runtime kwa Windows yote, pamoja na uwezo wa kupakua watoa huduma za utekelezaji (EPs) kwa mabadiliko ya haraka.
+Windows ML hutoa nakala ya pamoja ya ONNX Runtime katika Windows nzima, pamoja na uwezo wa kupakua watoa utekelezaji kwa nguvu (EP).
 
-### Kwa Nini Windows kwa Edge AI?
+### Kwa nini Windows kwa Edge AI?
 
-**Msaada wa Vifaa wa Ulimwengu Wote**
-Windows ML hutoa uboreshaji wa kiotomatiki wa vifaa kote kwenye mfumo wa Windows, kuhakikisha programu zako za AI zinafanya kazi kwa ufanisi bila kujali usanifu wa silicioni.
+**Usaidizi wa Jumla wa Maunzi**
+Windows ML hutoa uboreshaji wa maunzi kiotomatiki katika mfumo mzima wa Windows, na kuhakikisha programu zako za AI zinafanya kazi vizuri bila kujali usanifu wa silikoni ulio chini yake.
 
-**Muda wa Utekelezaji wa AI uliounganishwa**
-Injini ya utafiti ya Windows ML iliyojengwa ndani huondoa mahitaji magumu ya usanidi, ikiruhusu watengenezaji kuzingatia mantiki ya programu badala ya masuala ya miundombinu.
+**Mazingira Jumuishi ya Uendeshaji wa AI**
+Injini ya uelekezaji ya Windows ML iliyojengewa ndani huondoa hitaji la usanidi changamano, na kuwawezesha wasanidi kuzingatia mantiki ya programu badala ya masuala ya miundombinu.
 
-**Uboreshaji wa Kompyuta ya Copilot+**
-API zilizojengwa mahsusi kwa vifaa vya kizazi kijacho vya Windows vyenye Vitengo vya Usindikaji wa Neva (NPUs) vinavyotoa utendaji wa kipekee kwa kila watt.
+**Uboreshaji kwa Copilot+ PC**
+API zilizoundwa mahsusi kwa vifaa vya Windows vya kizazi kijacho vyenye Vitengo maalumu vya Uchakataji wa Neva (NPU) vinavyotoa utendaji wa kipekee kwa kila wati.
 
-**Ecosystem ya Watengenezaji**
-Zana tajiri ikijumuisha ujumuishaji wa Visual Studio, nyaraka kamili, na mifano ya programu inayoharakisha mizunguko ya maendeleo.
+**Mfumo wa Ikolojia wa Wasanidi**
+Zana nyingi zikiwemo ujumuishaji wa Visual Studio, nyaraka za kina na programu za mfano zinazoharakisha mizunguko ya uendelezaji.
 
 ## Malengo ya Kujifunza
 
-Kwa kumaliza mwongozo huu wa maendeleo ya AI ya Edge ya Windows, utakuwa mtaalamu wa ujuzi muhimu wa kujenga programu za AI zinazotayarika kwa uzalishaji kwenye jukwaa la Windows.
+Kwa kukamilisha mwongozo huu wa uendelezaji wa Edge AI kwenye Windows, utapata ujuzi muhimu wa kujenga programu za AI zilizo tayari kwa uzalishaji kwenye jukwaa la Windows.
 
-### Uwezo wa Kiufundi wa Msingi
+### Uwezo Mkuu wa Kiufundi
 
-**Utaalamu wa Windows AI Foundry**
+**Uelewa wa Windows AI Foundry**
 - Elewa usanifu na vipengele vya jukwaa la Windows AI Foundry
-- Pitia mzunguko mzima wa maendeleo ya AI ndani ya mfumo wa Windows
-- Tekeleza mbinu bora za usalama kwa programu za AI za kifaa
-- Boreshaji programu kwa usanifu tofauti wa vifaa vya Windows
+- Pitia mzunguko mzima wa uendelezaji wa AI katika mfumo wa ikolojia wa Windows
+- Tekeleza mbinu bora za usalama kwa programu za AI za kwenye kifaa
+- Boresha programu kwa usanidi tofauti wa maunzi ya Windows
 
-**Utaalamu wa Muungano wa API**
-- Jifunze API za Windows AI kwa matumizi ya maandishi, picha, na programu zilizo na njia nyingi
-- Tekeleza muungano wa mfano wa lugha wa Phi Silica kwa uzalishaji wa maandishi na hoja
-- Tumia uwezo wa kuona kwa kompyuta kwa kutumia API za usindikaji wa picha zilizo ndani
-- Badilisha modeli zilizopangwa awali kwa kutumia mbinu za LoRA (Low-Rank Adaptation)
+**Utaalamu wa Ujumuishaji wa API**
+- Bobea katika API za Windows AI kwa programu za maandishi, maono na za aina nyingi
+- Tekeleza ujumuishaji wa modeli ya lugha ya Phi Silica kwa uzalishaji wa maandishi na hoja
+- Sambaza uwezo wa kuona kwa kompyuta kwa kutumia API zilizojengewa ndani za uchakataji wa picha
+- Geuza modeli zilizofunzwa mapema ukitumia LoRA (Urekebishaji wa Kiwango cha Chini) mbinu
 
 **Utekelezaji wa Foundry Local**
-- Vinjari, tathmini, na tuma modeli za lugha za chanzo wazi kwa kutumia Foundry Local CLI
-- Elewa uboreshaji wa modeli na upunguzaji kwa ajili ya uenezaji wa eneo
-- Tekeleza uwezo wa AI wa bila mtandao unaofanya kazi bila muunganisho wa intaneti
-- Simamia mizunguko ya maisha na masasisho ya modeli katika mazingira ya uzalishaji
+- Vinjari, tathmini na sambaza modeli za lugha za chanzo huria ukitumia CLI ya Foundry Local
+- Elewa uboreshaji na ukwantishaji wa modeli kwa ajili ya usambazaji wa ndani
+- Tekeleza uwezo wa AI wa nje ya mtandao unaofanya kazi bila muunganisho wa intaneti
+- Simamia mizunguko ya maisha ya modeli na masasisho katika mazingira ya uzalishaji
 
 **Usambazaji wa Windows ML**
-- Leta modeli za ONNX zilizobinafsishwa kwa programu za Windows kwa kutumia Windows ML
-- Tumia kiotomatiki kasi za vifaa kwenye usanifu wa CPU, GPU, na NPU
-- Tekeleza tafsiri ya wakati halisi kwa matumizi bora ya rasilimali
-- Buni programu za AI zinazoweza kupanuka kwa makundi tofauti ya vifaa vya Windows
+- Leta modeli maalumu za ONNX kwenye programu za Windows ukitumia Windows ML
+- Tumia uharakishaji wa maunzi kiotomatiki kwenye usanifu wa CPU, GPU na NPU
+- Tekeleza uelekezaji wa wakati halisi kwa matumizi bora ya rasilimali
+- Sanifu programu za AI zinazoweza kupanuka kwa aina mbalimbali za vifaa vya Windows
 
-### Ujuzi wa Maendeleo ya Programu
+### Ujuzi wa Uendelezaji wa Programu
 
-**Maendeleo ya Windows kwa Majukwaa Mbalimbali**
-- Tengeneza programu zinazoendeshwa na AI kwa kutumia .NET MAUI kwa uenezaji wa ulimwengu wa Windows
-- Unganisha uwezo wa AI katika Win32, UWP, na Programu za Wavuti za Kijumuishi
-- Tekeleza muundo wa UI unaojibadilisha unaolingana na hali za usindikaji wa AI
-- Simamia shughuli za AI zisizo sambamba kwa mifano sahihi ya uzoefu wa mtumiaji
+**Uendelezaji wa Windows wa Mfumo Mtambuka**
+- Jenga programu zinazotumia AI kwa kutumia .NET MAUI ili zisambazwe kote kwenye Windows
+- Jumuisha uwezo wa AI kwenye programu za Win32, UWP na Progressive Web
+- Tekeleza miundo ya UI inayojibadilisha kulingana na hali za uchakataji wa AI
+- Shughulikia shughuli za AI zisizolingana kwa kutumia mifumo inayofaa ya matumizi ya mtumiaji
 
 **Uboreshaji wa Utendaji**
-- Pima na boresha utendaji wa tafsiri ya AI kwa usanifu tofauti za vifaa
-- Tekeleza usimamizi wa kumbukumbu uliofanika kwa modeli kubwa za lugha
-- Buni programu zinazopungua utendaji polepole kulingana na uwezo wa vifaa vilivyopo
-- Tumia mikakati ya kuhifadhi data kwa shughuli za AI zinazotumika mara kwa mara
+- Pima na uboreshe utendaji wa uelekezaji wa AI kwenye usanidi tofauti wa maunzi
+- Tekeleza usimamizi bora wa kumbukumbu kwa modeli kubwa za lugha
+- Sanifu programu zinazoweza kupunguza utendaji vizuri kulingana na uwezo wa maunzi uliopo
+- Tumia mikakati ya akiba kwa shughuli za AI zinazotumiwa mara kwa mara
 
-**Utayari kwa Uzalishaji**
-- Tekeleza usimamizi kamili wa makosa na mbinu za kuepuka matatizo
-- Buni telemetry na ufuatiliaji wa utendaji wa programu za AI
-- Tumia mbinu bora za usalama kwa hifadhi na utekelezaji wa modeli za AI za eneo
-- Panga mikakati ya uenezaji kwa programu za sekta na watumiaji
+**Utayari wa Uzalishaji**
+- Tekeleza ushughulikiaji kamili wa hitilafu na mbinu za kurudia
+- Sanifu telemetry na ufuatiliaji wa utendaji wa programu za AI
+- Tumia mbinu bora za usalama kwa hifadhi na utekelezaji wa modeli za AI za ndani
+- Panga mikakati ya usambazaji kwa programu za biashara na za watumiaji
 
-### Uelewa wa Biashara na Mikakati
+### Uelewa wa Biashara na Mkakati
 
 **Usanifu wa Programu za AI**
-- Buni usanifu mseto unaoboreshwa kati ya usindikaji wa AI wa eneo na wingu
-- Tathmini masuala ya gharama kati ya ukubwa wa modeli, usahihi, na kasi ya tafsiri
-- Panga usanifu wa mtiririko wa data unaoendeleza faragha huku ukiruhusu utambuzi
-- Tekeleza suluhisho za gharama nafuu za AI zinazopanuka kulingana na mahitaji ya watumiaji
+- Sanifu usanifu mseto unaoboresha uchakataji wa AI wa ndani na wa wingu
+- Tathmini maelewano kati ya ukubwa wa modeli, usahihi na kasi ya uelekezaji
+- Panga usanifu wa mtiririko wa data unaodumisha faragha huku ukiwezesha akili
+- Tekeleza suluhisho za AI zenye gharama nafuu zinazopanuka kulingana na mahitaji ya watumiaji
 
-**Upangaji Soko**
-- Elewa faida za ushindani za programu za AI za asili za Windows
-- Tambua matumizi ambapo AI ya kifaa inatoa uzoefu bora kwa watumiaji
-- Tengeneza mikakati ya kuingia sokoni kwa programu za Windows zilizo na AI
-- Panga programu kutumia manufaa ya mfumo wa Windows
+**Nafasi Sokoni**
+- Elewa faida za ushindani za programu za AI asilia za Windows
+- Tambua matumizi ambapo AI ya kwenye kifaa hutoa matumizi bora zaidi kwa mtumiaji
+- Tengeneza mikakati ya kupeleka sokoni programu za Windows zilizoboreshwa kwa AI
+- Weka programu katika nafasi inayotumia faida za mfumo wa ikolojia wa Windows
 
-## Mifano ya AI ya Windows App SDK
+## Sampuli za AI za Windows App SDK
 
-Windows App SDK hutoa mifano kamili inaonyesha muunganiko wa AI kupitia mifumo mingi na mazingira ya uenezaji. Mifano hii ni marejeleo muhimu kwa kuelewa mifano ya maendeleo ya Windows AI.
+Windows App SDK hutoa sampuli za kina zinazoonyesha ujumuishaji wa AI katika mifumo na hali mbalimbali za usambazaji. Sampuli hizi ni marejeleo muhimu ya kuelewa mifumo ya uendelezaji wa Windows AI.
 
-### Mifano ya Windows AI Foundry
+### Sampuli za Windows AI Foundry
 
-| Mfano | Mfumo | Eneo la Kuzingatia | Sifa Muhimu |
+| Sampuli | Mfumo | Eneo Kuu | Vipengele Muhimu |
 |--------|-----------|------------|-------------|
-| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry/cs-winui) | C# WinUI 3 | Muunganiko wa API za Windows AI | Programu ya WinUI kamili inayoonyesha API za Windows AI, uboreshaji wa ARM64, uenezaji wa kifurushi |
+| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry/cs-winui) | C# WinUI 3 | Ujumuishaji wa API za Windows AI | Programu kamili ya WinUI inayoonyesha API za Windows AI, uboreshaji wa ARM64 na usambazaji wa kifurushi |
 
 **Teknolojia Muhimu:**
 - API za Windows AI
 - Mfumo wa WinUI 3
 - Uboreshaji wa jukwaa la ARM64
-- Ulinganifu wa Kompyuta ya Copilot+
-- Uenezaji wa programu zilizofurushwa
+- Uoanifu na Copilot+ PC
+- Usambazaji wa programu zilizofungashwa
 
-**Mahitaji Kabla ya Kuanzia:**
-- Windows 11 na Kompyuta ya Copilot+ inapendekezwa
+**Mahitaji ya Awali:**
+- Windows 11, inapendekezwa Copilot+ PC
 - Visual Studio 2022
-- Mipangilio ya kujenga ARM64
+- Usanidi wa ujenzi wa ARM64
 - Windows App SDK 1.8.1+
 
-### Mifano ya Windows ML
+### Sampuli za Windows ML
 
-#### Mifano ya C++
+#### Sampuli za C++
 
-| Mfano | Aina | Eneo la Kuzingatia | Sifa Muhimu |
+| Sampuli | Aina | Eneo Kuu | Vipengele Muhimu |
 |--------|------|------------|-------------|
-| [CppConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Programu ya Console | Windows ML ya Msingi | Ugunduzi wa EP, chaguzi za mstari wa amri, uundaji modeli |
-| [CppConsoleDesktop.FrameworkDependent](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Programu ya Console | Uenezaji wa Mfumo | Runtime ya pamoja, mwelekeo mdogo wa uenezaji |
-| [CppConsoleDesktop.SelfContained](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Programu ya Console | Uenezaji wa Kujitegemea | Uenezaji huru, haina utegemezi wa runtime |
-| [CppConsoleDll](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | DLL | Matumizi ya Maktaba | WindowsML katika maktaba iliyo sambazwa, usimamizi wa kumbukumbu |
-| [CppResnetBuildDemo](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Demo | Mafunzo ya ResNet | Ubadilishaji wa modeli, uundaji wa EP, mafunzo ya Build 2025 |
+| [CppConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Programu ya Dashibodi | Misingi ya Windows ML | Ugunduzi wa EP, chaguo za mstari wa amri, ukusanyaji wa modeli |
+| [CppConsoleDesktop.FrameworkDependent](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Programu ya Dashibodi | Usambazaji wa Mfumo | Mazingira ya uendeshaji ya pamoja, alama ndogo ya usambazaji |
+| [CppConsoleDesktop.SelfContained](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Programu ya Dashibodi | Usambazaji Unaojitosheleza | Usambazaji wa pekee, bila vitegemezi vya mazingira ya uendeshaji |
+| [CppConsoleDll](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | DLL | Matumizi ya Maktaba | WindowsML katika maktaba ya pamoja, usimamizi wa kumbukumbu |
+| [CppResnetBuildDemo](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Onyesho | Mafunzo ya ResNet | Ugeuzaji wa modeli, ukusanyaji wa EP, mafunzo ya Build 2025 |
 
-#### Mifano ya C#
+#### C# Sampuli
 
-**Programu za Console**
+**Programu za Dashibodi**
 
-| Mfano | Aina | Eneo la Kuzingatia | Sifa Muhimu |
+| Sampuli | Aina | Eneo Kuu | Vipengele Muhimu |
 |--------|------|------------|-------------|
-| [CSharpConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Programu ya Console | Muunganiko wa Msingi wa C# | Matumizi ya mshirika wa pamoja, kiolesura cha mstari wa amri |
-| [ResnetBuildDemoCS](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Demo | Mafunzo ya ResNet | Ubadilishaji wa modeli, uundaji wa EP, mafunzo ya Build 2025 |
+| [CSharpConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Programu ya Dashibodi | Misingi ya C# Ujumuishaji | Matumizi ya kisaidizi cha pamoja, kiolesura cha mstari wa amri |
+| [ResnetBuildDemoCS](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Onyesho | Mafunzo ya ResNet | Ugeuzaji wa modeli, ukusanyaji wa EP, mafunzo ya Build 2025 |
 
 **Programu za GUI**
 
-| Mfano | Mfumo | Eneo la Kuzingatia | Sifa Muhimu |
+| Sampuli | Mfumo | Eneo Kuu | Vipengele Muhimu |
 |--------|-----------|------------|-------------|
-| [cs-wpf](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-wpf) | WPF | GUI ya Desktop | Uainishaji wa picha na kiolesura cha WPF |
-| [cs-winforms](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winforms) | Windows Forms | GUI ya Kawaida | Uainishaji wa picha na Windows Forms |
-| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winui) | WinUI 3 | GUI ya Kisasa | Uainishaji wa picha na kiolesura cha WinUI 3 |
+| [cs-wpf](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-wpf) | WPF | GUI ya Kompyuta ya Mezani | Uainishaji wa picha kupitia kiolesura cha WPF |
+| [cs-winforms](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winforms) | Windows Forms | GUI ya Kawaida | Uainishaji wa picha kupitia Windows Forms |
+| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winui) | WinUI 3 | GUI ya Kisasa | Uainishaji wa picha kupitia kiolesura cha WinUI 3 |
 
-#### Mifano ya Python
+#### Sampuli za Python
 
-| Mfano | Lugha | Eneo la Kuzingatia | Sifa Muhimu |
+| Sampuli | Lugha | Eneo Kuu | Vipengele Muhimu |
 |--------|----------|------------|-------------|
-| [SqueezeNetPython](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/python) | Python | Uainishaji wa Picha | Uunganisho wa WinML Python, usindikaji wa picha kwa kundi |
+| [SqueezeNetPython](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/python) | Python | Uainishaji wa Picha | Vifungamanishi vya WinML vya Python, uchakataji wa picha kwa makundi |
 
-### Mahitaji ya Mfano
+### Mahitaji ya Awali ya Sampuli
 
 **Mahitaji ya Mfumo:**
-- PC ya Windows 11 inaendesha toleo la 24H2 (ujenzi 26100) au juu zaidi
-- Visual Studio 2022 na mizigo ya kazi ya C++ na .NET
-- Windows App SDK 1.8.1 au baadaye
-- Python 3.10-3.13 kwa mifano ya Python kwenye vifaa vya x64 na ARM64
+- Kompyuta ya Windows 11 yenye toleo la 24H2 (build 26100) au toleo jipya zaidi
+- Visual Studio 2022 yenye vipengele vya C++ na .NET
+- Windows App SDK 1.8.1 au toleo jipya zaidi
+- Python 3.10-3.13 kwa sampuli za Python kwenye vifaa vya x64 na ARM64
 
-**Mahususi kwa Windows AI Foundry:**
-- Kompyuta ya Copilot+ inapendekezwa kwa utendaji bora
-- Mipangilio ya kujenga ARM64 kwa mifano ya Windows AI
-- Kitambulisho cha kifurushi kinahitajika (programu zisizo na kifurushi hazitatii tena)
+**Mahitaji Maalumu ya Windows AI Foundry:**
+- Inapendekezwa Copilot+ PC kwa utendaji bora
+- Usanidi wa ujenzi wa ARM64 kwa sampuli za Windows AI
+- Utambulisho wa kifurushi unahitajika (programu zisizofungashwa hazitumiki tena)
 
-### Mtiririko wa Kazi wa Mfano wa Kawaida
+### Mtiririko wa Kawaida wa Sampuli
 
-Mifano mingi ya Windows ML hufuata mfano huu wa kawaida:
+Sampuli nyingi za Windows ML hufuata utaratibu huu wa kawaida:
 
-1. **Anzisha Mazingira** - Tengeneza mazingira ya ONNX Runtime
-2. **Sajili Watoa Huduma za Utekelezaji** - Gundua na sajili viwekaji kasi vya vifaa vinavyopatikana (CPU, GPU, NPU)
-3. **Pakia Modeli** - Pakia modeli ya ONNX, kwa hiari unda kwa vifaa lengwa
-4. **Tayarisha Ingizo** - Badilisha picha/data kuwa muundo wa ingizo wa modeli
-5. **Endesha Tafsiri** - Tekeleza modeli na pata utabiri
-6. **Chakata Matokeo** - Tumia softmax naonyesha utabiri bora
+1. **Anzisha Mazingira** - Unda mazingira ya ONNX Runtime
+2. **Sajili Watoa Utekelezaji** - Gundua na usajili vichapuzi vya maunzi vinavyopatikana (CPU, GPU, NPU)
+3. **Pakia Modeli** - Pakia modeli ya ONNX, ikiwezekana ikusanye kwa maunzi lengwa
+4. **Chakata Ingizo Mapema** - Geuza picha/data kuwa umbizo la ingizo la modeli
+5. **Tekeleza Uelekezaji** - Endesha modeli na upate utabiri
+6. **Chakata Matokeo** - Tumia softmax na uonyeshe utabiri bora zaidi
 
-### Faili za Modeli Zilizotumika
+### Faili za Modeli Zinazotumika
 
-| Modeli | Kusudi | Imekuwemo | Maelezo |
+| Modeli | Madhumuni | Imejumuishwa | Maelezo |
 |-------|---------|----------|-------|
-| SqueezeNet | Uainishaji wa picha nyepesi | ✅ Imekuwemo | Iliyotayarishwa awali, tayari kutumika |
-| ResNet-50 | Uainishaji wa picha wenye usahihi wa juu | ❌ Inahitaji ubadilishaji | Tumia [AI Toolkit](https://code.visualstudio.com/docs/intelligentapps/modelconversion) kwa ubadilishaji |
+| SqueezeNet | Uainishaji mwepesi wa picha | ✅ Imejumuishwa | Imefunzwa mapema, iko tayari kutumika |
+| ResNet-50 | Uainishaji wa picha wenye usahihi wa juu | ❌ Inahitaji ugeuzaji | Tumia [AI Toolkit](https://code.visualstudio.com/docs/intelligentapps/modelconversion) kwa ajili ya ugeuzaji |
 
-### Msaada wa Vifaa
+### Usaidizi wa Maunzi
 
-Mifano yote hugundua moja kwa moja na kutumia vifaa vinavyopatikana:
-- **CPU** - Msaada wa ulimwengu wote kwenye vifaa vyote vya Windows
-- **GPU** - Ugunduzi na uboreshaji wa kiotomatiki wa vifaa vya picha vinavyopatikana
-- **NPU** - Inatumia Vitengo vya Usindikaji Neva kwenye vifaa vinavyounga mkono (Kompyuta za Copilot+)
+Sampuli zote hutambua na kutumia kiotomatiki maunzi yanayopatikana:
+- **CPU** - Usaidizi wa jumla kwenye vifaa vyote vya Windows
+- **GPU** - Utambuzi na uboreshaji wa kiotomatiki kwa maunzi ya michoro yanayopatikana
+- **NPU** - Hutumia Vitengo vya Uchakataji wa Neva kwenye vifaa vinavyotumika (Copilot+ PC)
 
 ## Vipengele vya Jukwaa la Windows AI Foundry
 
 ### 1. API za Windows AI
 
-API za Windows AI hutoa uwezo wa AI tayari kutumia unaotumia modeli za kifaa, zilizoboreshwa kwa ufanisi na utendaji kwenye vifaa vya Kompyuta ya Copilot+ na usanidi mdogo.
+API za Windows AI hutoa uwezo wa AI ulio tayari kutumika unaotumia modeli za kwenye kifaa, zilizoboreshwa kwa ufanisi na utendaji kwenye vifaa vya Copilot+ PC na zinazohitaji usanidi mdogo.
 
-#### Makundi Makuu ya API
+#### Aina Kuu za API
 
-**Mfano wa Lugha wa Phi Silica**
-- Mfano mdogo lakini wenye nguvu wa lugha kwa uzalishaji wa maandishi na hoja
-- Uboreshaji wa tafsiri ya wakati halisi kwa matumizi madogo ya nguvu
-- Msaada wa usahihishaji maalum kwa kutumia mbinu za LoRA
-- Muunganiko na utaftaji wa maana za Windows na upatikanaji wa maarifa
+**Modeli ya Lugha ya Phi Silica**
+- Modeli ndogo lakini yenye nguvu ya lugha kwa uzalishaji wa maandishi na hoja
+- Imeboreshwa kwa uelekezaji wa wakati halisi kwa matumizi madogo ya nishati
+- Usaidizi wa urekebishaji maalumu kwa kutumia mbinu za LoRA
+- Ujumuishaji na utafutaji wa kisemantiki na upatikanaji wa maarifa wa Windows
 
-**API za Kuona kwa Kompyuta**
-- **Utambuzi wa Maandishi (OCR)**: Tenga maandishi kutoka picha kwa usahihi mkubwa
-- **Ukuaji wa Picha kwa Ufanisi**: Ongeza kiwango cha picha kwa kutumia modeli za AI za ndani
-- **Ugawaji wa Picha**: Tambua na tengeneza vitu maalum katika picha
-- **Maelezo ya Picha**: Tengeneza maelezo ya maandishi ya kina kwa maudhui ya kuona
-- **Ufutaji wa Vitu**: Ondoa vitu visivyohitajika kutoka picha kwa uchoraji unaozingatia AI
+**API za Maono ya Kompyuta**
+- **Utambuzi wa Maandishi (OCR)**: Toa maandishi kutoka kwenye picha kwa usahihi wa juu
+- **Ubora wa Juu wa Picha**: Ongeza ukubwa wa picha kwa kutumia modeli za AI za ndani
+- **Ugawaji wa Picha**: Tambua na tenganisha vitu mahususi kwenye picha
+- **Maelezo ya Picha**: Tengeneza maelezo ya kina ya maandishi kuhusu maudhui ya picha
+- **Futa Kitu**: Ondoa vitu visivyotakikana kwenye picha kwa uchoraji upya unaotumia AI
 
-**Uwezo wa Njia Nyingi**
-- **Muunganiko wa Maono-Na-Lugha**: Changanya kuelewa maandishi na picha
-- **Utafutaji wa Maana**: Ruhusu maswali kwa lugha ya asili kwenye maudhui ya media tofauti
-- **Upatikanaji wa Maarifa**: Jenga uzoefu wa utaftaji wa akili kwa data za ndani
+**Uwezo wa Aina Nyingi**
+- **Ujumuishaji wa Maono na Lugha**: Unganisha uelewa wa maandishi na picha
+- **Utafutaji wa Kisemantiki**: Wezesha hoja za lugha asilia kwenye maudhui ya midia nyingi
+- **Upatikanaji wa Maarifa**: Jenga matumizi mahiri ya utafutaji kwa kutumia data ya ndani
 
 ### 2. Foundry Local
 
-Foundry Local huwapa watengenezaji upatikanaji wa haraka kwa modeli za lugha za chanzo huru zenye matumizi tayari kwenye Silikoni ya Windows, ikitoa uwezo wa kuvinjari, kujaribu, kuingiliana, na kueneza modeli katika programu za eneo.
+Foundry Local huwapa wasanidi ufikiaji wa haraka wa modeli za lugha za chanzo huria zilizo tayari kutumika kwenye silikoni za Windows, na uwezo wa kuvinjari, kujaribu, kuingiliana nazo na kuzisambaza kwenye programu za ndani.
 
 #### Programu za Mfano za Foundry Local
 
-Hifadhi ya [Foundry Local](https://github.com/microsoft/Foundry-Local/tree/main/samples) hutoa mifano kamili kwa lugha mbalimbali za programu na mifumo, ikionyesha mifano tofauti ya muunganiko na matumizi.
+Hifadhi ya [Foundry Local](https://github.com/microsoft/Foundry-Local/tree/main/samples) hutoa sampuli za kina katika lugha na mifumo mbalimbali ya programu, zinazoonyesha mifumo mbalimbali ya ujumuishaji na matumizi.
 
-| Mfano | Lugha/Mfumo | Eneo la Kuzingatia | Sifa Muhimu |
+| Sampuli | Lugha/Mfumo | Eneo Kuu | Vipengele Muhimu |
 |--------|-------------------|------------|-------------|
-| [dotNET/rag](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag) | C# / .NET | Utekelezaji wa RAG | Muunganiko wa Semantic Kernel, hifadhi ya vekta ya Qdrant, uundaji wa JINA, ingizo la hati, mazungumzo ya mtiririko |
-| [electron/foundry-chat](https://github.com/microsoft/Foundry-Local/tree/main/samples/electron/foundry-chat) | JavaScript / Electron | Programu ya Mazungumzo ya Desktop | Mazungumzo ya majukwaa mengi, kubadili modeli ya ndani/wingu, muunganiko wa OpenAI SDK, mtiririko wa wakati halisi |
-| [js/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/js/hello-foundry-local) | JavaScript / Node.js | Muunganiko wa Msingi | Matumizi rahisi ya SDK, utangulizi wa modeli, uwezo wa mazungumzo wa msingi |
-| [python/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/python/hello-foundry-local) | Python | Muunganiko wa Msingi | Matumizi ya SDK ya Python, majibu ya mtiririko, API inayolingana na OpenAI |
+| [dotNET/rag](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag) | C# / .NET | Utekelezaji wa RAG | Ujumuishaji wa Semantic Kernel, hifadhi ya vekta ya Qdrant, embedding za JINA, uingizaji wa hati, gumzo la mtiririko |
+| [electron/foundry-chat](https://github.com/microsoft/Foundry-Local/tree/main/samples/electron/foundry-chat) | JavaScript / Electron | Programu ya Gumzo ya Kompyuta ya Mezani | Gumzo la mifumo mbalimbali, kubadilisha modeli ya ndani/na ya wingu, ujumuishaji wa OpenAI SDK, utiririshaji wa wakati halisi |
+| [js/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/js/hello-foundry-local) | JavaScript / Node.js | Ujumuishaji wa Msingi | Matumizi rahisi ya SDK, uanzishaji wa modeli, utendaji wa msingi wa gumzo |
+| [python/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/python/hello-foundry-local) | Python | Ujumuishaji wa Msingi | Matumizi ya Python SDK, majibu ya mtiririko, API inayooana na OpenAI |
+| [rust/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/rust/hello-foundry-local) | Rust | Ujumuishaji wa Mifumo | Matumizi ya SDK ya kiwango cha chini, shughuli zisizosawazishwa, mteja wa HTTP wa reqwest |
 
-| [rust/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/rust/hello-foundry-local) | Rust | Muungano wa Mifumo | Matumizi ya kiwango cha chini cha SDK, operesheni za async, mteja wa HTTP reqwest |
+#### Aina za Sampuli kwa Kesi za Matumizi
 
-#### Aina za Mfano kwa Matumizi
+**RAG (Uzalishaji Ulioongezewa kwa Upataji)**
+- **dotNET/rag**: Utekelezaji kamili wa RAG kwa kutumia Semantic Kernel, hifadhidata ya vekta ya Qdrant na embedding za JINA
+- **Usanifu**: Uingizaji wa hati → Kugawa maandishi vipande → Embedding za vekta → Utafutaji wa ufanano → Majibu yanayozingatia muktadha
+- **Teknolojia**: Microsoft.SemanticKernel, Qdrant.Client, embedding za BERT ONNX, ukamilishaji wa gumzo la mtiririko
 
-**RAG (Uundaji ulioongezwa kwa Kupata)**
-- **dotNET/rag**: Utekelezaji kamili wa RAG ukitumia Semantic Kernel, hifadhidata ya vekta ya Qdrant, na uingizaji wa JINA
-- **Mimdingilio**: Kuingiza nyaraka → Kugawanya maandishi → Uingizaji vekta → Utafutaji wa ufananisho → Majibu yanayojali muktadha
-- **Teknolojia**: Microsoft.SemanticKernel, Qdrant.Client, uingizaji wa BERT ONNX, ukamilisho wa mazungumzo yanayotiririka
+**Programu za Kompyuta ya Mezani**
+- **electron/foundry-chat**: Programu ya gumzo iliyo tayari kwa uzalishaji yenye ubadilishaji wa modeli za ndani/na za wingu
+- **Vipengele**: Kiteuzi cha modeli, majibu ya mtiririko, ushughulikiaji wa hitilafu, usambazaji wa mifumo mbalimbali
+- **Usanifu**: Mchakato mkuu wa Electron, mawasiliano ya IPC, hati salama za preload
 
-**Programu za Desktop**
-- **electron/foundry-chat**: Programu ya mazungumzo tayari kwa matumizi ya uzalishaji na kubadilisha mifano ya ndani/wingu
-- **Sifa**: Mchaguzi wa modeli, majibu yanayotiririka, usimamizi wa makosa, utekelezaji wa majukwaa mbalimbali
-- **Mimdingilio**: Mchakato mkuu wa Electron, mawasiliano ya IPC, skiripti salama za preload
+**Mifano ya Ujumuishaji wa SDK**
+- **JavaScript (Node.js)**: Mwingiliano wa msingi na modeli na majibu ya mtiririko
+- **Python**: Matumizi ya API inayooana na OpenAI yenye utiririshaji usiosawazishwa
+- **Rust**: Ujumuishaji wa kiwango cha chini na reqwest na tokio kwa shughuli zisizosawazishwa
 
-**Mifano ya Muungano wa SDK**
-- **JavaScript (Node.js)**: Mwingiliano wa msingi wa modeli na majibu yanayotiririka
-- **Python**: Matumizi ya API inayolingana na OpenAI na utiririko wa async
-- **Rust**: Muungano wa kiwango cha chini na reqwest na tokio kwa operesheni za async
-
-#### Mahitaji ya Awali kwa Mifano ya Foundry Local
+#### Mahitaji ya Awali kwa Sampuli za Foundry Local
 
 **Mahitaji ya Mfumo:**
-- Windows 11 yenye Foundry Local imewekwa
-- Node.js v16+ kwa mifano ya JavaScript/Electron
-- .NET 8.0+ kwa mifano ya C#
+- Windows 11 yenye Foundry Local iliyosakinishwa
+- Node.js v16+ kwa JavaScript/mifano ya Electron
+- .NET 8.0+ kwa C# mifano
 - Python 3.10+ kwa mifano ya Python
 - Rust 1.70+ kwa mifano ya Rust
 
 **Usakinishaji:**
 ```powershell
-# Sakinisha Foundry Local
+# Install Foundry Local
 winget install Microsoft.FoundryLocal
 
-# Thibitisha usakinishaji
+# Verify installation
 foundry --version
 foundry model list
 ```
 
-#### Maandalizi Maalum ya Mfano
+#### Usanidi Mahususi wa Sampuli
 
-**Mfano wa dotNET RAG:**
+**Sampuli ya dotNET RAG:**
 ```powershell
-# Sakinisha vifurushi vinavyohitajika kupitia NuGet
+# Install required packages via NuGet
 # Microsoft.SemanticKernel.Connectors.Onnx
 # Microsoft.SemanticKernel.Connectors.Qdrant
 # Qdrant.Client
 
-# Anzisha hifadhidata ya vekta ya Qdrant
+# Start Qdrant vector database
 docker run -p 6333:6333 qdrant/qdrant
 
-# Endesha daftari la Jupyter
+# Run Jupyter notebook
 jupyter notebook rag_foundrylocal_demo.ipynb
 ```
 
-**Mfano wa Mazungumzo wa Electron:**
+**Sampuli ya Gumzo ya Electron:**
 ```powershell
-# Weka vigezo vya mazingira kwa ajili ya kurejea kwa mawingu
+# Set environment variables for cloud fallback
 $env:YOUR_API_KEY="your-cloud-api-key"
 $env:YOUR_ENDPOINT="your-cloud-endpoint"
 $env:YOUR_MODEL_NAME="your-cloud-model"
 
-# Sakinisha utegemezi na endesha
+# Install dependencies and run
 npm install
 npm start
 ```
 
-**Mifano ya JavaScript/Python/Rust:**
+**JavaScript/Python/Mifano ya Rust:**
 ```powershell
-# Pakua mfano (mfano na phi-3.5-mini)
-foundry model run phi-3.5-mini
+# Download model (confirmed Windows v2.5.0 small-chat alias)
+foundry run qwen3-0.6b
 
-# Endesha sampuli husika
+# Run respective sample
 node src/app.js          # JavaScript
 python src/app.py        # Python
 cargo run               # Rust
 ```
 
-#### Sifa Muhimu
+#### Vipengele Muhimu
 
-**Katalogi ya Modeli**
-- Mkusanyiko kamili wa modeli wazi zilizoboreshwa tayari
-- Modeli zilizoboreshwa kwa CPU, GPU, na NPU kwa utekelezaji wa papo hapo
-- Msaada kwa familia maarufu za modeli ikiwemo Llama, Mistral, Phi, na modeli maalum za nyanja
+**Katalogi ya Miundo**
+- Mkusanyiko wa kina wa miundo huria iliyoboreshwa mapema
+- Miundo iliyoboreshwa kwa CPU, GPU na NPU kwa ajili ya kusambazwa mara moja
+- Usaidizi kwa familia maarufu za miundo ikiwemo Llama, Mistral, Phi na miundo maalum ya vikoa
 
-**Muungano wa CLI**
-- Kiolesura cha amri kwa usimamizi wa modeli na utekelezaji
-- Mchakato wa kiotomatiki wa uboreshaji na kuhesabu
-- Muungano na mazingira maarufu ya ukuzaji na mistari ya CI/CD
+**Muunganisho wa CLI**
+- Kiolesura cha mstari wa amri cha kusimamia na kusambaza miundo
+- Mitiririko ya kazi ya uboreshaji na upunguzaji wa usahihi kiotomatiki
+- Muunganisho na mazingira maarufu ya uundaji na mabomba ya CI/CD
 
-**Utekelezaji wa Kwenye Eneo**
-- Operesheni kamili ya nje ya mtandao bila utegemezi wa wingu
-- Msaada kwa aina na usanidi za spesho za modeli
-- Huduma bora za modeli kwa uboreshaji wa vifaa kiotomatiki
+**Usambazaji wa Ndani**
+- Uendeshaji kamili bila mtandao, bila kutegemea huduma za wingu
+- Usaidizi wa miundo na usanidi maalum wa miundo
+- Utoaji huduma bora wa miundo kwa uboreshaji wa maunzi kiotomatiki
 
 ### 3. Windows ML
 
-Windows ML hutumikia kama jukwaa kuu la AI na wakati uliounganishwa wa utekelezaji wa inferencia kwenye Windows, kuruhusu watengenezaji kueneza modeli maalum kwa ufanisi kote katika ekosistimu pana ya vifaa vya Windows.
+Windows ML hutumika kama jukwaa kuu la AI na mazingira jumuishi ya uendeshaji wa makisio katika Windows, na huwawezesha wasanidi programu kusambaza miundo maalum kwa ufanisi katika mfumo mpana wa maunzi wa Windows.
 
-#### Faida za Mimdingilio
+#### Manufaa ya Usanifu
 
-**Msaada wa Vifaa vya Ulimwenguni**
-- Uboreshaji wa kiotomatiki kwa silicon za AMD, Intel, NVIDIA, na Qualcomm
-- Msaada kwa utekelezaji wa CPU, GPU, na NPU pamoja na kubadilisha kioo wazi
-- Utoaji wa vifaa utakaondoa kazi za uboreshaji wa mazingira maalum
+**Usaidizi kwa Maunzi Yote**
+- Uboreshaji kiotomatiki kwa silikoni ya AMD, Intel, NVIDIA na Qualcomm
+- Usaidizi wa utekelezaji wa CPU, GPU na NPU kwa ubadilishaji usioonekana kwa mtumiaji
+- Utoaji wa muhtasari wa maunzi unaoondoa kazi ya uboreshaji mahususi kwa jukwaa
 
-**Uwezo wa Modeli**
-- Msaada kwa fomati ya modeli ya ONNX na uongofu wa kiotomatiki kutoka kwa mifumo maarufu
-- Utekelezaji wa modeli maalum wenye utendaji wa daraja la uzalishaji
-- Muungano na usanifu uliopo wa programu za Windows
+**Unyumbufu wa Miundo**
+- Usaidizi wa umbizo la miundo ya ONNX pamoja na ubadilishaji kiotomatiki kutoka kwa mifumo maarufu
+- Usambazaji wa miundo maalum wenye utendaji wa kiwango cha uzalishaji
+- Muunganisho na usanifu uliopo wa programu za Windows
 
-**Muungano wa Biashara**
-- Inalingana na usalama wa Windows na mifumo ya kufuata sheria
-- Msaada kwa zana za usimamizi na utekelezaji wa biashara
-- Muungano na mifumo ya usimamizi na ufuatiliaji wa vifaa vya Windows
+**Muunganisho wa Biashara**
+- Inaoana na mifumo ya usalama na uzingatiaji ya Windows
+- Usaidizi wa zana za usambazaji na usimamizi wa biashara
+- Muunganisho na mifumo ya usimamizi na ufuatiliaji wa vifaa vya Windows
 
-## Mtiririko wa Maendeleo
+## Mtiririko wa Kazi wa Uundaji
 
 ### Awamu ya 1: Usanidi wa Mazingira na Usanidi wa Zana
 
-**Maandalizi ya Mazingira ya Maendeleo**
-1. Weka Visual Studio 2022 na kazi za C++ na .NET
-2. Weka Windows App SDK 1.8.1 au zaidi
+**Maandalizi ya Mazingira ya Uundaji**
+1. Sakinisha Visual Studio 2022 pamoja na mizigo ya kazi ya C++ na .NET
+2. Sakinisha Windows App SDK 1.8.1 au toleo la baadaye
 3. Sanidi zana za CLI za Windows AI Foundry
-4. Weka ugani wa AI Toolkit kwa Visual Studio Code
-5. Anzisha zana za kupima utendaji na ufuatiliaji
-6. Hakikisha usanidi wa kujenga ARM64 kwa uboreshaji wa PC ya Copilot+
+4. Sanidi kiendelezi cha AI Toolkit cha Visual Studio Code
+5. Sanidi zana za kuchanganua utendaji na ufuatiliaji
+6. Hakikisha usanidi wa ujenzi wa ARM64 umewekwa kwa ajili ya uboreshaji wa Copilot+ PC
 
-**Usanidi wa Hifadhidata ya Mifano**
-1. Nakili hifadhidata ya [Windows App SDK Samples repository](https://github.com/microsoft/WindowsAppSDK-Samples)
-2. Nenda `Samples/WindowsAIFoundry/cs-winui` kwa mifano ya API za Windows AI
-3. Nenda `Samples/WindowsML` kwa mifano kamili ya Windows ML
-4. Kagua [mahitaji ya ujenzi](https://learn.microsoft.com/windows/apps/windows-app-sdk/system-requirements) kwa majukwaa unayolenga
+**Usanidi wa Hifadhi ya Sampuli**
+1. Nakili hifadhi ya [hifadhi ya Windows App SDK Samples](https://github.com/microsoft/WindowsAppSDK-Samples)
+2. Nenda kwenye `Samples/WindowsAIFoundry/cs-winui` kwa mifano ya Windows AI API
+3. Nenda kwenye `Samples/WindowsML` kwa mifano ya kina ya Windows ML
+4. Kagua [mahitaji ya ujenzi](https://learn.microsoft.com/windows/apps/windows-app-sdk/system-requirements) ya mifumo unayolenga
 
-**Uchunguzi wa Kwenye Maktaba ya AI Dev**
-- Chunguza programu za mfano na utekelezaji wa rejea
-- Jaribu API za Windows AI kwa maonyesho ya mwingiliano
-- Kagua msimbo wa chanzo kwa mbinu bora na mifumo
-- Tambua mifano inayofaa kwa matumizi yako maalum
+**Kuchunguza AI Dev Gallery**
+- Chunguza programu za sampuli na utekelezaji wa marejeleo
+- Jaribu Windows AI APIs kwa kutumia maonyesho shirikishi
+- Kagua msimbo chanzo ili kuona mbinu na mifumo bora
+- Tambua sampuli zinazofaa kwa matumizi yako mahususi
 
-### Awamu ya 2: Uchaguzi wa Modeli na Muungano
+### Awamu ya 2: Uchaguzi na Muunganisho wa Miundo
 
 **Uchambuzi wa Mahitaji**
-- Eleza mahitaji ya kazi kwa uwezo wa AI
-- Weka vizingiti vya utendaji na malengo ya uboreshaji
+- Fafanua mahitaji ya kiutendaji ya uwezo wa AI
+- Weka vikwazo vya utendaji na malengo ya uboreshaji
 - Tathmini mahitaji ya faragha na usalama
-- Panga usanifu wa utekelezaji na mikakati ya kupanua
+- Panga usanifu wa usambazaji na mikakati ya upanuzi
 
-**Tathmini ya Modeli**
-- Tumia Foundry Local kujaribu modeli wazi kwa matumizi yako
-- Linganisha API za Windows AI na mahitaji maalum ya modeli
-- Tathmini marejesho kati ya ukubwa wa modeli, usahihi, na kasi ya inferencia
-- Tumia mbinu za mfano wa muungano na modeli zilizochaguliwa
+**Tathmini ya Miundo**
+- Tumia Foundry Local kujaribu miundo huria kwa matumizi yako
+- Linganisha Windows AI APIs na mahitaji ya miundo maalum
+- Tathmini uwiano kati ya ukubwa wa modeli, usahihi na kasi ya makisio
+- Tengeneza mifano ya mbinu za kuunganisha miundo iliyochaguliwa
 
-### Awamu ya 3: Maendeleo ya Programu
+### Awamu ya 3: Uundaji wa Programu
 
-**Muungano wa Msingi**
-- Tekeleza muungano wa API za Windows AI na usimamizi mzuri wa makosa
-- Tengeneza interfaces za mtumiaji zinazowezesha mitiririko ya usindikaji wa AI
-- Tekeleza mbinu za kuhifadhi na kuboresha kwasababu ya inferencia ya modeli
-- Ongeza telemetry na ufuatiliaji wa utendakazi wa AI
+**Muunganisho wa Msingi**
+- Tekeleza muunganisho wa Windows AI API pamoja na ushughulikiaji sahihi wa hitilafu
+- Buni violesura vya mtumiaji vinavyowezesha mitiririko ya kazi ya uchakataji wa AI
+- Tekeleza mikakati ya kuhifadhi akiba na uboreshaji wa makisio ya miundo
+- Ongeza telemetry na ufuatiliaji wa utendaji wa shughuli za AI
 
-**Upimaji na Uhakikisho**
-- Jaribu programu kwa usanidi tofauti wa vifaa vya Windows
-- Hakikisha vipimo vya utendaji chini ya hali tofauti za mzigo
-- Tekeleza upimaji wa kiotomatiki kwa uaminifu wa utendaji wa AI
-- Fanya majaribio ya uzoefu wa mtumiaji kwa vipengele vilivyoimarishwa na AI
+**Upimaji na Uthibitishaji**
+- Jaribu programu katika usanidi mbalimbali wa maunzi ya Windows
+- Thibitisha vipimo vya utendaji katika hali mbalimbali za mzigo
+- Tekeleza upimaji wa kiotomatiki ili kuhakikisha kutegemewa kwa utendaji wa AI
+- Fanya majaribio ya uzoefu wa mtumiaji kwa vipengele vilivyoboreshwa na AI
 
-### Awamu ya 4: Uboreshaji na Utekelezaji
+### Awamu ya 4: Uboreshaji na Usambazaji
 
 **Uboreshaji wa Utendaji**
-- Pima utendaji wa programu kwa usanidi wa vifaa unayolenga
-- Boresha matumizi ya kumbukumbu na mbinu za kupakia modeli
-- Tekeleza tabia inayojibadilisha kwa msingi wa uwezo wa vifaa vilivyopo
-- Fanya marekebisho ya uzoefu wa mtumiaji kwa hali tofauti za utendaji
+- Changanua utendaji wa programu katika usanidi wa maunzi unaolengwa
+- Boresha matumizi ya kumbukumbu na mikakati ya kupakia miundo
+- Tekeleza tabia inayojirekebisha kulingana na uwezo wa maunzi uliopo
+- Rekebisha uzoefu wa mtumiaji kwa hali mbalimbali za utendaji
 
-**Utekelezaji wa Uzalishaji**
-- Pakia programu pamoja na utegemezi sahihi wa modeli za AI
-- Tekeleza taratibu za sasisho za modeli na mantiki ya programu
-- Sanidi ufuatiliaji na uchambuzi kwa mazingira ya uzalishaji
-- Panga mikakati ya usambazaji kwa biashara na watumiaji
+**Usambazaji wa Uzalishaji**
+- Fungasha programu pamoja na vitegemezi sahihi vya miundo ya AI
+- Tekeleza mbinu za kusasisha miundo na mantiki ya programu
+- Sanidi ufuatiliaji na uchanganuzi wa mazingira ya uzalishaji
+- Panga mikakati ya utoaji kwa awamu kwa usambazaji wa biashara na watumiaji
 
 ## Mifano ya Utekelezaji wa Kivitendo
 
-### Mfano 1: Programu ya Kusindika Nyaraka kwa Akili
+### Mfano wa 1: Programu Mahiri ya Kuchakata Hati
 
-Tengeneza programu ya Windows inayosindika nyaraka kwa kutumia uwezo mbalimbali wa AI:
-
-**Teknolojia Zinazotumika:**
-- Phi Silica kwa muhtasari wa nyaraka na majibu ya maswali
-- API za OCR kwa kutoa maandishi kutoka kwa nyaraka zilizochanganuliwa
-- API za Maelezo ya Picha kwa uchambuzi wa chati na michoro
-- Modeli maalum za ONNX kwa uainishaji wa nyaraka
-
-**Mbinu ya Utekelezaji:**
-- Tengeneza usanifu wa moduli zilizo na vipengele vya AI vinavyoweza kuunganishwa
-- Tekeleza usindikaji wa async kwa kundi kubwa la nyaraka
-- Ongeza viashiria vya maendeleo na msaada wa kughairi operesheni ndefu
-- Jumuisha uwezo wa nje ya mtandao kwa usindikaji wa nyaraka nyeti
-
-### Mfano 2: Mfumo wa Usimamizi wa Hali ya Bidhaa za Rejareja
-
-Unda mfumo wa hesabu unaotumia AI kwa programu za rejareja:
+Tengeneza programu ya Windows inayochakata hati kwa kutumia uwezo mbalimbali wa AI:
 
 **Teknolojia Zinazotumika:**
-- Ukataji wa Picha kwa utambuzi wa bidhaa
-- Modeli za kuona maalum kwa uainishaji wa chapa na kategoria
-- Utekelezaji wa Foundry Local wa modeli maalum za lugha za rejareja
-- Muungano na mifumo ya POS na hesabu iliyopo
+- Phi Silica kwa ajili ya kufupisha hati na kujibu maswali
+- API za OCR za kutoa maandishi kutoka kwa hati zilizochanganuliwa
+- API za Maelezo ya Picha za kuchanganua chati na michoro
+- Miundo maalum ya ONNX ya kuainisha hati
 
 **Mbinu ya Utekelezaji:**
-- Tengeneza muungano wa kamera kwa ajili ya kuwachambua bidhaa kwa wakati halisi
-- Tekeleza utambuzi wa misimbo ya mstari na utambuzi wa bidhaa kwa macho
-- Ongeza maswali ya hesabu kwa lugha asilia kwa kutumia modeli za lugha za mahali
-- Tengeneza usanifu unaoweza kupanuliwa kwa utekelezaji wa maduka mengi
+- Buni usanifu wa moduli wenye vipengele vya AI vinavyoweza kubadilishwa
+- Tekeleza uchakataji usiosubiri kwa makundi makubwa ya hati
+- Ongeza viashiria vya maendeleo na uwezo wa kughairi shughuli zinazochukua muda mrefu
+- Jumuisha uwezo wa kufanya kazi bila mtandao kwa uchakataji wa hati nyeti
 
-### Mfano 3: Msaidizi wa Nyaraka za Huduma za Afya
+### Mfano wa 2: Mfumo wa Kusimamia Orodha ya Bidhaa Rejareja
 
-Tengeneza chombo cha nyaraka za huduma za afya kinachohifadhi faragha:
+Unda mfumo wa orodha ya bidhaa unaotumia AI kwa programu za rejareja:
 
 **Teknolojia Zinazotumika:**
-- Phi Silica kwa uzalishaji wa vidokezo vya matibabu na msaada wa maamuzi ya kliniki
-- OCR kwa kudadabisha rekodi za matibabu zilizoandikwa kwa mkono
-- Modeli maalum za lugha za matibabu zilizoanzishwa kupitia Windows ML
-- Hifadhi ya vekta ya ndani kwa kupata maarifa ya matibabu
+- Ugawaji wa Picha kwa ajili ya kutambua bidhaa
+- Miundo maalum ya kuona kwa ajili ya kuainisha chapa na kategoria
+- Usambazaji wa miundo maalum ya lugha ya rejareja kupitia Foundry Local
+- Muunganisho na mifumo iliyopo ya POS na orodha ya bidhaa
 
 **Mbinu ya Utekelezaji:**
-- Hakikisha operesheni kamili nje ya mtandao kwa faragha ya mgonjwa
-- Tekeleza uthibitishaji wa istilahi za matibabu na mapendekezo
-- Ongeza uandikishaji wa ukaguzi wa kufuata kanuni
-- Tengeneza muungano na mifumo iliyopo ya Rekodi za Afya za Kielektroniki
+- Tengeneza muunganisho wa kamera kwa ajili ya kuchanganua bidhaa kwa wakati halisi
+- Tekeleza utambuzi wa misimbo pau na bidhaa kwa picha
+- Ongeza maswali ya orodha ya bidhaa kwa lugha ya kawaida ukitumia miundo ya lugha ya ndani
+- Buni usanifu unaoweza kupanuliwa kwa usambazaji katika maduka mengi
+
+### Mfano wa 3: Msaidizi wa Nyaraka za Huduma za Afya
+
+Tengeneza zana ya nyaraka za huduma za afya inayolinda faragha:
+
+**Teknolojia Zinazotumika:**
+- Phi Silica kwa ajili ya kuandaa madokezo ya matibabu na kusaidia maamuzi ya kitabibu
+- OCR ya kuweka rekodi za matibabu zilizoandikwa kwa mkono katika mfumo wa dijitali
+- Miundo maalum ya lugha ya matibabu inayosambazwa kupitia Windows ML
+- Hifadhi ya vekta ya ndani kwa ajili ya kupata maarifa ya matibabu
+
+**Mbinu ya Utekelezaji:**
+- Hakikisha mfumo unafanya kazi kikamilifu bila mtandao ili kulinda faragha ya wagonjwa
+- Tekeleza uthibitishaji na mapendekezo ya istilahi za matibabu
+- Ongeza kumbukumbu za ukaguzi kwa ajili ya uzingatiaji wa kanuni
+- Buni muunganisho na mifumo iliyopo ya Rekodi za Kielektroniki za Afya
 
 ## Mikakati ya Uboreshaji wa Utendaji
 
-### Maendeleo Yanayojali Vifaa
+### Uundaji Unaotambua Maunzi
 
 **Uboreshaji wa NPU**
-- Tengeneza programu zinazotumia uwezo wa NPU kwenye PC za Copilot+
-- Tekeleza kurudi salama kwa GPU/CPU kwenye vifaa visivyo na NPU
-- Boresha aina za modeli kwa uhamasishaji maalum wa NPU
-- Simamia matumizi ya NPU na sifa za joto
+- Buni programu zitakazotumia uwezo wa NPU katika Copilot+ PCs
+- Tekeleza urejeshaji laini kwenda kwa GPU/CPU kwenye vifaa visivyo na NPU
+- Boresha miundo ya modeli kwa ajili ya uharakishaji mahususi wa NPU
+- Fuatilia matumizi ya NPU na sifa za joto
 
 **Usimamizi wa Kumbukumbu**
-- Tekeleza mbinu bora za kupakia modeli na kuhifadhi cache
-- Tumia ramani ya kumbukumbu kwa modeli kubwa kupunguza muda wa kuanza
-- Tengeneza programu zenye uangalifu wa kumbukumbu kwa vifaa vyenye rasilimali chache
-- Tekeleza kuhesabu modeli kwa uboreshaji wa kumbukumbu
+- Tekeleza mikakati bora ya kupakia na kuhifadhi miundo kwenye akiba
+- Tumia upangaji wa kumbukumbu kwa miundo mikubwa ili kupunguza muda wa kuanza
+- Buni programu zinazotumia kumbukumbu kwa uangalifu kwa vifaa vyenye rasilimali chache
+- Tekeleza upunguzaji wa usahihi wa modeli ili kuboresha matumizi ya kumbukumbu
 
 **Ufanisi wa Betri**
-- Boresha operesheni za AI kwa matumizi madogo ya nguvu
-- Tekeleza usindikaji unaojibadilisha kulingana na hali ya betri
-- Tengeneza usindikaji wa nyuma wenye ufanisi kwa operesheni za AI endelevu
-- Tumia zana za kupima nguvu kuboresha matumizi ya nishati
+- Boresha shughuli za AI ili zitumie nishati kidogo
+- Tekeleza uchakataji unaojirekebisha kulingana na hali ya betri
+- Buni uchakataji bora wa chinichini kwa shughuli endelevu za AI
+- Tumia zana za kuchanganua matumizi ya nishati ili kuboresha matumizi yake
 
-### Mambo ya Kuangalia Uwezo wa Kupanua
+### Mazingatio ya Upanuzi
 
-**Multi-Threading**
-- Tengeneza operesheni za AI salama kwa nyuzi kwa usindikaji sambamba
-- Tekeleza usambazaji mzuri wa kazi kote viini vinavyopatikana
-- Tumia mitindo ya async/await kwa operesheni za AI zisizozuia
-- Panga uboreshaji wa hifadhidata ya nyuzi kwa usanidi tofauti wa vifaa
+**Utekelezaji wa Nyuzi Nyingi**
+- Buni shughuli za AI zisizoathiriwa na nyuzi nyingi kwa uchakataji wa wakati mmoja
+- Tekeleza ugawaji bora wa kazi katika viini vilivyopo
+- Tumia async/await kwa shughuli za AI zisizozuia utekelezaji
+- Panga uboreshaji wa kundi la nyuzi kwa usanidi mbalimbali wa maunzi
 
-**Mikakati ya Kuhifadhi Cache**
-- Tekeleza kuhifadhi cache kwa akili kwa operesheni za mara kwa mara za AI
-- Tengeneza mbinu za kufuta cache kwa sasisho za modeli
-- Tumia kuhifadhi cache thabiti kwa operesheni gharama kubwa za awali
-- Tekeleza kuhifadhi cache kwa usambazaji kwa hali za watumiaji wengi
+**Mikakati ya Kuhifadhi Akiba**
+- Tekeleza uhifadhi mahiri wa akiba kwa shughuli za AI zinazotumiwa mara kwa mara
+- Buni mikakati ya kufuta akiba ya zamani modeli zinaposasishwa
+- Tumia uhifadhi endelevu wa akiba kwa shughuli ghali za uchakataji wa awali
+- Tekeleza uhifadhi wa akiba uliosambazwa kwa hali za watumiaji wengi
 
-## Mazoezi Bora ya Usalama na Faragha
+## Mbinu Bora za Usalama na Faragha
 
 ### Ulinzi wa Data
 
-**Usindikaji wa Kwenye Eneo**
-- Hakikisha data nyeti haiondoki kifaa cha eneo la mtumiaji kamwe
-- Tekeleza uhifadhi salama kwa modeli za AI na data za muda mfupi
-- Tumia sifa za usalama za Windows kwa sandboxing ya programu
-- Tumia usimbaji fiche kwa modeli zilizohifadhiwa na matokeo ya usindikaji wa kati
+**Uchakataji wa Ndani**
+- Hakikisha data nyeti haitoki kamwe kwenye kifaa cha ndani
+- Tekeleza hifadhi salama ya miundo ya AI na data ya muda
+- Tumia vipengele vya usalama vya Windows kuweka programu kwenye sandbox
+- Tumia usimbaji fiche kwa miundo iliyohifadhiwa na matokeo ya uchakataji wa kati
 
-**Usalama wa Modeli**
-- Thibitisha uadilifu wa modeli kabla ya kupakia na kutekeleza
-- Tekeleza taratibu za usalama za sasisho za modeli
-- Tumia modeli zilizosainiwa kuzuia mabadiliko yasiyotakikana
-- Tumia udhibiti wa upatikanaji kwa faili za modeli na usanidi
+**Usalama wa Miundo**
+- Thibitisha uadilifu wa modeli kabla ya kuipakia na kuiendesha
+- Tekeleza mbinu salama za kusasisha miundo
+- Tumia miundo iliyotiwa sahihi ili kuzuia kuchezewa
+- Tumia vidhibiti vya ufikiaji kwa faili na usanidi wa miundo
 
-### Mahitaji ya Ufuatiliaji wa Sheria
+### Mazingatio ya Uzingatiaji
 
-**Ulinganifu wa Sheria**
-- Tengeneza programu kukidhi GDPR, HIPAA, na mahitaji mengine ya sheria
-- Tekeleza uandikishaji wa ukaguzi kwa michakato ya maamuzi ya AI
-- Toa sifa za uwazi kwa matokeo yaliyotokana na AI
-- Ruhusu mtumiaji kudhibiti usindikaji wa data za AI
+**Ulinganifu na Kanuni**
+- Buni programu zinazokidhi GDPR, HIPAA na mahitaji mengine ya kanuni
+- Tekeleza kumbukumbu za ukaguzi kwa michakato ya kufanya maamuzi ya AI
+- Toa vipengele vya uwazi kuhusu matokeo yaliyotengenezwa na AI
+- Wezesha watumiaji kudhibiti uchakataji wa data ya AI
 
 **Usalama wa Biashara**
-- Jumuisha na sera za usalama za biashara za Windows
-- Msaada kwa utekelezaji ulioendeshwa na zana za usimamizi wa biashara
-- Tekeleza udhibiti wa upatikanaji wa kazi za AI kulingana na majukumu
-- Toa udhibiti wa usimamizi kwa utendaji wa AI
+- Unganisha na sera za usalama wa biashara za Windows
+- Tumia usambazaji unaosimamiwa kupitia zana za usimamizi wa biashara
+- Tekeleza vidhibiti vya ufikiaji vinavyotegemea majukumu kwa vipengele vya AI
+- Toa vidhibiti vya msimamizi kwa utendaji wa AI
 
-## Utatuzi wa Matatizo na Uvujaji wa Makosa
+## Utatuzi wa Matatizo na Utatuzi wa Hitilafu
 
-### Changamoto za Kawaida za Maendeleo
+### Changamoto za Kawaida za Uundaji
 
-**Masuala ya Usanidi wa Ujenzi**
-- Hakikisha usanidi wa jukwaa wa ARM64 kwa mifano ya API za Windows AI
-- Thibitisha utangamano wa toleo la Windows App SDK (1.8.1+ inahitajika)
-- Angalia kuwa kitambulisho cha kifurushi kimewekwa vizuri (kinahitajika kwa API za Windows AI)
-- Thibitisha kwamba zana za ujenzi zinaunga mkono toleo la mfumo unaolengwa
+**Matatizo ya Usanidi wa Ujenzi**
+- Hakikisha usanidi wa jukwaa la ARM64 kwa sampuli za Windows AI API
+- Thibitisha uoanifu wa toleo la Windows App SDK (Toleo la 1.8.1 au la baadaye linahitajika)
+- Hakikisha utambulisho wa kifurushi umesanidiwa ipasavyo (inahitajika kwa Windows AI APIs)
+- Thibitisha kuwa zana za ujenzi zinaunga mkono toleo la mfumo lengwa
 
-**Masuala ya Kupakia Modeli**
-- Thibitisha utangamano wa modeli za ONNX na Windows ML
-- Angalia uadilifu wa faili ya modeli na mahitaji ya fomati
-- Hakiki mahitaji ya uwezo wa vifaa vya modeli maalum
-- Tatua matatizo ya ugawaji wa kumbukumbu wakati wa kupakia modeli
-- Hakikisha usajili wa mtoa utekelezaji kwa kuhamasisha vifaa
+**Matatizo ya Kupakia Miundo**
+- Thibitisha uoanifu wa modeli ya ONNX na Windows ML
+- Kagua uadilifu wa faili ya modeli na mahitaji ya umbizo
+- Thibitisha mahitaji ya uwezo wa maunzi kwa miundo mahususi
+- Tafuta hitilafu za ugawaji wa kumbukumbu wakati wa kupakia modeli
+- Hakikisha mtoa huduma wa utekelezaji amesajiliwa kwa ajili ya uharakishaji wa maunzi
 
-**Mahitaji ya Hali ya Utekelezaji**
-- **Hali ya Kujitegemea**: Inasaidiwa kikamilifu na ukubwa mkubwa wa utekelezaji
-- **Hali ya Kutegemea Muktadha**: Kiasi kidogo lakini inahitaji runtime ya pamoja
-- **Programu zisizojumuishwa**: Haiziungi mkono tena kwa API za Windows AI
-- Tumia `dotnet run -p:Platform=ARM64 -p:SelfContained=true` kwa utekelezaji wa ARM64 usiojitegemea
+**Mazingatio ya Hali ya Usambazaji**
+- **Hali Inayojitosheleza**: Inaungwa mkono kikamilifu, lakini ukubwa wa usambazaji ni mkubwa zaidi
+- **Hali Inayotegemea Mfumo**: Ukubwa mdogo, lakini inahitaji mazingira ya uendeshaji ya pamoja
+- **Programu Zisizofungashwa**: Hazitumiki tena kwa Windows AI APIs
+- Tumia `dotnet run -p:Platform=ARM64 -p:SelfContained=true` kwa usambazaji wa ARM64 unaojitosheleza
 
 **Matatizo ya Utendaji**
-- Pima utendaji wa programu kwa usanidi tofauti wa vifaa
-- Tambua vizuizi katika mitiririko ya usindikaji wa AI
-- Boresha utayarishaji wa data kabla na baada ya usindikaji
-- Tekeleza ufuatiliaji wa utendaji na tahadhari
+- Changanua utendaji wa programu katika usanidi mbalimbali wa maunzi
+- Tambua vikwazo katika mabomba ya uchakataji wa AI
+- Boresha shughuli za uchakataji wa awali na wa baada ya data
+- Tekeleza ufuatiliaji wa utendaji na arifa
 
-**Madhara ya Muungano**
-- Tatuza matatizo ya muungano wa API kwa usimamizi mzuri wa makosa
-- Thibitisha fomati za data za ingizo na mahitaji ya awali ya usindikaji
-- Jaribu hali za mwisho na hali za makosa kwa kina
-- Tekeleza uandikishaji wa kina kwa uvujaji wa matatizo ya utendaji
+**Matatizo ya Muunganisho**
+- Tatua matatizo ya muunganisho wa API kwa ushughulikiaji sahihi wa hitilafu
+- Thibitisha miundo ya data ya ingizo na mahitaji ya uchakataji wa awali
+- Jaribu hali za kingo na hitilafu kwa kina
+- Tekeleza kumbukumbu za kina ili kutatua matatizo ya uzalishaji
 
-### Zana na Mbinu za Uvujaji wa Makosa
+### Zana na Mbinu za Utatuzi wa Hitilafu
 
-**Muungano wa Visual Studio**
-- Tumia debugger ya AI Toolkit kwa uchambuzi wa utekelezaji wa modeli
-- Tekeleza upimaji wa utendaji kwa operesheni za AI
-- Tatuza operesheni za async za AI na utunzaji sahihi wa makosa
-- Tumia zana za kupima kumbukumbu kwa uboreshaji
+**Muunganisho wa Visual Studio**
+- Tumia kitatuzi cha AI Toolkit kuchanganua utekelezaji wa modeli
+- Tekeleza uchanganuzi wa utendaji kwa shughuli za AI
+- Tatua shughuli za AI zisizosubiri kwa ushughulikiaji sahihi wa vighairi
+- Tumia zana za kuchanganua kumbukumbu kwa ajili ya uboreshaji
 
 **Zana za Windows AI Foundry**
-- Tumia Foundry Local CLI kwa majaribio na uhakikisho wa modeli
-- Tumia zana za upimaji wa API za Windows AI kwa uhakikisho wa muungano
-- Tekeleza uandikishaji maalum kwa ufuatiliaji wa operesheni za AI
-- Tengeneza upimaji wa kiotomatiki kwa uaminifu wa utendaji wa AI
+- Tumia CLI ya Foundry Local kupima na kuthibitisha miundo
+- Tumia zana za kupima Windows AI API ili kuthibitisha muunganisho
+- Tekeleza kumbukumbu maalum kwa ufuatiliaji wa shughuli za AI
+- Unda upimaji wa kiotomatiki ili kuhakikisha kutegemewa kwa utendaji wa AI
 
-## Kuimarisha Programu Zako kwa Ajili ya Baadaye
+## Kufanya Programu Zako Ziwe Tayari kwa Mustakabali
 
-### Teknolojia Zinazojitokeza
+### Teknolojia Zinazoibuka
 
-**Vifaa vya Kizazi Kipya**
-- Tengeneza programu zinazotumia uwezo wa NPU wa baadaye
-- Panga ukuaji wa ukubwa na ugumu wa modeli
-- Tekeleza usanifu unaojibadilisha kwa vifaa vinavyoendelea
-- Angalia algoriti za kuandaa kwa akili za quantum kwa utegemezi wa baadaye
+**Maunzi ya Kizazi Kijacho**
+- Buni programu zitakazotumia uwezo wa NPU wa baadaye
+- Panga kwa ajili ya miundo mikubwa na changamano zaidi
+- Tekeleza usanifu unaojirekebisha kulingana na maunzi yanayobadilika
+- Fikiria algoriti zinazotayarisha uoanifu wa kompyuta za quantum siku zijazo
 
-**Uwezo wa AI wa Juu**
-- Jiandae kwa muungano wa AI wa njia nyingi kwa aina zaidi za data
-- Panga kwa ushirikiano wa AI kwa wakati halisi kati ya vifaa vingi
-- Tengeneza kwa uwezo wa kujifunza kwa pamoja (federated learning)
-- Angalia usanifu mchanganyiko wa kivuli-wingu cha akili (edge-cloud)
+**Uwezo wa Juu wa AI**
+- Jiandae kwa muunganisho wa AI ya aina nyingi katika aina zaidi za data
+- Panga AI shirikishi ya wakati halisi kati ya vifaa vingi
+- Buni kwa ajili ya uwezo wa ujifunzaji ulioshirikishwa
+- Fikiria usanifu mseto wa akili unaochanganya vifaa vya ukingoni na wingu
 
-### Kujifunza Endelevu na Ujibadilishaji
+### Ujifunzaji na Urekebishaji Endelevu
 
-**Sasisho za Modeli**
-- Tekeleza taratibu zisizo na mshono za kusasisha modeli
-- Tengeneza programu zenye uwezo wa kubadilika kwa uwezo wa modeli ulioimarishwa
-- Panga kwa utangamano wa nyuma na modeli zilizopo
-- Tekeleza upimaji wa A/B kwa tathmini ya utendaji wa modeli
+**Masasisho ya Miundo**
+- Tekeleza mbinu zisizokatiza kazi za kusasisha miundo
+- Buni programu zinazoweza kuendana na uwezo bora wa miundo
+- Panga uoanifu wa nyuma na miundo iliyopo
+- Tekeleza upimaji wa/A/B wa kutathmini utendaji wa modeli
 
-**Mabadiliko ya Sifa**
-- Tengeneza usanifu wa moduli unaorejesha uwezo mpya wa AI
-- Panga muungano wa API za Windows AI zinazojitokeza
-- Tekeleza bendera za sifa kwa utekelezaji wa uwezo hatua kwa hatua
-- Tengeneza interfaces za mtumiaji zinazojibadilisha kwa sifa zilizoimarishwa za AI
+**Mabadiliko ya Vipengele**
+- Buni usanifu wa moduli unaoweza kujumuisha uwezo mpya wa AI
+- Panga muunganisho wa Windows AI APIs zinazoibuka
+- Tekeleza alama za vipengele kwa utoaji wa uwezo mpya hatua kwa hatua
+- Buni violesura vya mtumiaji vinavyojirekebisha kwa vipengele bora vya AI
 
 ## Hitimisho
 
-Maendeleo ya Windows Edge AI yanawakilisha muunganiko wa uwezo mkubwa wa AI na jukwaa thabiti, salama, na linaloweza kupanuka la Windows. Kwa kumiliki ekosistimu ya Windows AI Foundry, watengenezaji wanaweza kuunda programu za akili zinazotoa uzoefu bora wa mtumiaji huku zikiweka viwango vya juu vya faragha, usalama, na utendaji.
+Uundaji wa Edge AI katika Windows unawakilisha muunganiko wa uwezo mkubwa wa AI na jukwaa la Windows lililo imara, salama na linaloweza kupanuliwa. Kwa kuifahamu vyema mifumo ikolojia ya Windows AI Foundry, wasanidi programu wanaweza kuunda programu mahiri zinazotoa uzoefu wa kipekee kwa watumiaji huku zikidumisha viwango vya juu zaidi vya faragha, usalama na utendaji.
 
-Mchanganyiko wa API za Windows AI, Foundry Local, na Windows ML hutoa msingi usio na kifani kwa kujenga kizazi kijacho cha programu za akili za Windows. Kadri AI inavyoendelea, jukwaa la Windows linahakikisha programu zako zitapanuka kwa teknolojia zinazoibuka huku zikiendelea kulingana na muingiliano na utendaji katika ekosistimu zinazotofautiana za vifaa vya Windows.
+Mchanganyiko wa Windows AI APIs, Foundry Local na Windows ML hutoa msingi usio na kifani wa kujenga kizazi kijacho cha programu mahiri za Windows. AI inapoendelea kubadilika, jukwaa la Windows huhakikisha kuwa programu zako zitaweza kupanuka kulingana na teknolojia zinazoibuka huku zikidumisha uoanifu na utendaji katika mfumo mbalimbali wa maunzi ya Windows.
 
-Iwapo unajenga programu za watumiaji, suluhisho za biashara, au zana maalum za sekta, maendeleo ya Windows Edge AI yanakuwezesha kuunda uzoefu wa akili, wa haraka, na ulioingizwa kwa kina unaotumia uwezo kamili wa vifaa vya kisasa vya Windows.
+Iwe unaunda programu za watumiaji, suluhisho za biashara au zana mahususi za sekta, uundaji wa Edge AI katika Windows hukuwezesha kuunda uzoefu mahiri, wa kuitikia na uliounganishwa kwa kina unaotumia kikamilifu uwezo wa vifaa vya kisasa vya Windows.
 
-## Rasilimali Zaidi
+## Rasilimali za Ziada
 
-### Nyaraka na Kujifunza
+### Nyaraka na Mafunzo
 - [Nyaraka za Windows AI Foundry](https://learn.microsoft.com/windows/ai/)
-- [Marejeleo ya API za Windows AI](https://learn.microsoft.com/windows/ai/apis/)
-- [Anza kujenga programu kwa API za Windows AI](https://learn.microsoft.com/windows/ai/apis/model-setup)
-- [Kuanzia na Foundry Local](https://learn.microsoft.com/windows/ai/foundry-local/get-started/)
+- [Marejeleo ya Windows AI APIs](https://learn.microsoft.com/windows/ai/apis/)
+- [Anza kujenga programu kwa kutumia Windows AI APIs](https://learn.microsoft.com/windows/ai/apis/model-setup)
+- [Mwongozo wa Kuanza na Foundry Local](https://learn.microsoft.com/windows/ai/foundry-local/get-started/)
 - [Muhtasari wa Windows ML](https://learn.microsoft.com/windows/ai/new-windows-ml/overview/)
-- [Mahitaji ya Mfumo wa Windows App SDK](https://docs.microsoft.com/windows/apps/windows-app-sdk/system-requirements)
-
-- [Mazoea ya Maendeleo ya Windows App SDK](https://docs.microsoft.com/windows/apps/windows-app-sdk/set-up-your-development-environment)
+- [Mahitaji ya Mfumo ya Windows App SDK](https://docs.microsoft.com/windows/apps/windows-app-sdk/system-requirements)
+- [Usanidi wa Mazingira ya Uundaji wa Windows App SDK](https://docs.microsoft.com/windows/apps/windows-app-sdk/set-up-your-development-environment)
 - 
 
-### Hifadhidata za Mifano na Msimbo
-- [Mifano ya Windows App SDK - Windows AI Foundry](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry)
-- [Mifano ya Windows App SDK - Windows ML](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML)
-- [Mifano ya ONNX Runtime Inference](https://github.com/microsoft/onnxruntime-inference-examples)
-- [Hifadhidata ya Mifano ya Windows App SDK](https://github.com/microsoft/WindowsAppSDK-Samples)
+### Hifadhi za Sampuli na Msimbo
+- [Windows App SDK Samples - Windows AI Foundry](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry)
+- [Windows App SDK Samples - Windows ML](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML)
+- [Mifano ya Makisio ya ONNX Runtime](https://github.com/microsoft/onnxruntime-inference-examples)
+- [Hifadhi ya Windows App SDK Samples](https://github.com/microsoft/WindowsAppSDK-Samples)
 
-### Vifaa vya Maendeleo
-- [Kifaa cha AI kwa Visual Studio Code](https://learn.microsoft.com/windows/ai/toolkit/)
-- [Nyumba ya Maendeleo ya AI](https://learn.microsoft.com/windows/ai/ai-dev-gallery/)
-- [Mifano ya Windows AI](https://learn.microsoft.com/windows/ai/samples/)
-- [Vifaa vya Kubadilisha Mfano](https://code.visualstudio.com/docs/intelligentapps/modelconversion)
+### Zana za Uundaji
+- [AI Toolkit ya Visual Studio Code](https://learn.microsoft.com/windows/ai/toolkit/)
+- [AI Dev Gallery](https://learn.microsoft.com/windows/ai/ai-dev-gallery/)
+- [Sampuli za Windows AI](https://learn.microsoft.com/windows/ai/samples/)
+- [Zana za Kubadilisha Miundo](https://code.visualstudio.com/docs/intelligentapps/modelconversion)
 
-### Msaada wa Kiufundi
+### Usaidizi wa Kiufundi
 - [Nyaraka za Windows ML](https://learn.microsoft.com/windows/ai/new-windows-ml/overview)
 - [Nyaraka za ONNX Runtime](https://onnxruntime.ai/docs/)
 - [Nyaraka za Windows App SDK](https://docs.microsoft.com/windows/apps/windows-app-sdk/)
-- [Ripoti Masuala - Mifano ya Windows App SDK](https://github.com/microsoft/WindowsAppSDK-Samples/issues)
+- [Ripoti Matatizo - Windows App SDK Samples](https://github.com/microsoft/WindowsAppSDK-Samples/issues)
 
-### Jamii na Msaada
-- [Jumuiya ya Waendelezaji wa Windows](https://developer.microsoft.com/en-us/windows/)
-- [Bolg ya Windows AI Foundry](https://blogs.windows.com/windowsdeveloper/)
-- [Mafunzo ya AI ya Microsoft Learn](https://learn.microsoft.com/training/browse/?products=windows&subjects=artificial-intelligence)
+### Jumuiya na Usaidizi
+- [Jumuiya ya Wasanidi wa Windows](https://developer.microsoft.com/en-us/windows/)
+- [Blogu ya Windows AI Foundry](https://blogs.windows.com/windowsdeveloper/)
+- [Mafunzo ya AI kwenye Microsoft Learn](https://learn.microsoft.com/training/browse/?products=windows&subjects=artificial-intelligence)
 
 ---
 
-*Mwongozo huu umebuniwa kuendana na mabadiliko ya haraka katika mfumo wa Windows AI. Sasisho la mara kwa mara lina hakikisha ulinganifu na uwezo wa kisasa wa jukwaa pamoja na mbinu bora za maendeleo.*
+*Mwongozo huu umeundwa kubadilika sambamba na ukuaji wa haraka wa mfumo ikolojia wa Windows AI. Masasisho ya mara kwa mara huhakikisha kuwa unaendana na uwezo wa hivi karibuni wa jukwaa na mbinu bora za uundaji.*
 
-[08. Vitendo na Microsoft Foundry Local - Kikokotoo Kamili cha Msaada kwa Waendelezaji](../Module08/README.md)
+[08. Jifunze kwa Vitendo kuhusu Microsoft Foundry Local - Zana Kamili za Wasanidi](../Module08/README.md)
 
 ---
 

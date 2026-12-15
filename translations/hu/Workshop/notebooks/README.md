@@ -1,97 +1,97 @@
-# Műhely Jegyzetfüzetek
+# Workshop-jegyzetfüzetek
 
-> **Interaktív Jupyter Jegyzetfüzetek Gyakorlati Edge MI Tanuláshoz**
+> **Interaktív Jupyter-jegyzetfüzetek a gyakorlati Edge AI-tanuláshoz**
 >
-> Fokozatos, önállóan haladható oktatóanyagok, amelyek az alapvető chat kitöltésektől az előrehaladott többügynökös rendszerekig terjednek a Microsoft Foundry Local és Kis Nyelvi Modellek használatával.
+> Fokozatos, saját tempóban végezhető oktatóanyagok, amelyek az alapvető chatkiegészítésektől a fejlett többügynökös rendszerekig vezetnek a Microsoft Foundry Local és a kis nyelvi modellek használatával.
 
 ---
 
 ## 📖 Bevezetés
 
-Üdvözlünk a **EdgeAI Kezdőknek Műhely Jegyzetfüzetek** gyűjteményben. Ezek az interaktív Jupyter jegyzetfüzetek kézzelfogható tanulási élményt nyújtanak, ahol valós időben írhatsz, futtathatsz és kísérletezhetsz Edge MI kóddal.
+Üdvözlünk az **EdgeAI for Beginners Workshop Notebooks** gyűjteményében. Ezek az interaktív Jupyter-jegyzetfüzetek gyakorlati tanulási élményt nyújtanak, amelynek során valós időben írhatsz, futtathatsz és próbálhatsz ki Edge AI-kódot.
 
-### Miért Jupyter Jegyzetfüzetek?
+### Miért éppen Jupyter-jegyzetfüzetek?
 
 A hagyományos oktatóanyagoktól eltérően ezek a jegyzetfüzetek a következőket kínálják:
 
-- **Interaktív Tanulás**: Kód cellák futtatása és azonnali eredmények megtekintése
-- **Kísérletezés**: Paraméterek módosítása és változások valós idejű megfigyelése
-- **Dokumentáció**: Beépített magyarázatok és markdown cellák, amelyek végigvezetnek a fogalmakon
-- **Reprodukálhatóság**: Teljes működő példák, amelyeket hivatkozhatsz és újra felhasználhatsz
-- **Vizualizáció**: Teljesítménymutatók, beágyazások és eredmények megtekintése inline
+- **Interaktív tanulás**: Futtasd a kódcellákat, és azonnal lásd az eredményeket
+- **Kísérletezés**: Módosítsd a paramétereket, és figyeld meg valós időben a változásokat
+- **Dokumentáció**: A soron belüli magyarázatok és Markdown-cellák végigvezetnek a fogalmakon
+- **Reprodukálhatóság**: Teljes, működő példák, amelyekhez visszanyúlhatsz és amelyeket újra felhasználhatsz
+- **Vizualizáció**: Tekintsd meg a teljesítménymutatókat, a beágyazásokat és az eredményeket a jegyzetfüzetben
 
-### Mi Teszi Különlegessé Ezeket a Jegyzetfüzeteket?
+### Mitől különlegesek ezek a jegyzetfüzetek?
 
-Minden jegyzetfüzetet a **termelésre kész legjobb gyakorlatok** alapján terveztek:
+Minden jegyzetfüzet a következő elvek szerint készült: **éles környezetben is alkalmazható bevált gyakorlatok**:
 
-✅ **Átfogó Hibakezelés** - Fokozatos leépülés és tájékoztató hibaüzenetek  
-✅ **Típus Segédletek & Dokumentáció** - Egyértelmű függvényaláírások és docstringek  
-✅ **Teljesítmény Monitorozás** - Token használat és késleltetés mérése  
-✅ **Moduláris Dizájn** - Újrafelhasználható minták, amelyeket alkalmazhatsz projektjeidben  
-✅ **Fokozatos Komplexitás** - Rendszeresen épít az előző szekciókra
+✅ **Átfogó hibakezelés** – Rugalmas visszaesés és informatív hibaüzenetek  
+✅ **Típusjelzések és dokumentáció** – Átlátható függvényaláírások és docstringek  
+✅ **Teljesítményfigyelés** – Tokenhasználat követése és késleltetésmérés  
+✅ **Moduláris felépítés** – Újra felhasználható minták, amelyeket a saját projektjeidhez igazíthatsz  
+✅ **Fokozatosan növekvő összetettség** – Szisztematikusan épít az előző alkalmak anyagára
 
 ---
 
-## 🎯 Tanulási Célok
+## 🎯 Tanulási célok
 
-### Fő Készségek, Amiket Fejleszteni Fogsz
+### Fejlesztendő alapkészségek
 
-Ezeket a jegyzetfüzeteket végigcsinálva elsajátítod:
+A jegyzetfüzetek feldolgozása során elsajátítod a következőket:
 
-1. **Helyi MI Szolgáltatás Menedzsment**
-   - Microsoft Foundry Local szolgáltatások konfigurálása és kezelése
-   - Az adott hardverhez megfelelő modellek kiválasztása és betöltése
-   - Erőforrások használatának monitorozása és teljesítményoptimalizálás
-   - Szolgáltatás felfedezés és állapotellenőrzés kezelése
+1. **Helyi AI-szolgáltatások kezelése**
+   - A Microsoft Foundry Local szolgáltatások konfigurálása és kezelése
+   - A hardveredhez megfelelő modellek kiválasztása és betöltése
+   - Az erőforrás-használat figyelése és a teljesítmény optimalizálása
+   - A szolgáltatásfelderítés és az állapotellenőrzés kezelése
 
-2. **MI Alkalmazásfejlesztés**
-   - OpenAI-kompatibilis chat kitöltések helyi megvalósítása
-   - Streaming interfészek építése jobb felhasználói élményért
-   - Hatékony promptok tervezése Kis Nyelvi Modellekhez
+2. **AI-alkalmazások fejlesztése**
+   - OpenAI-kompatibilis helyi chatkiegészítések megvalósítása
+   - Streamelő felületek készítése a jobb felhasználói élményért
+   - Hatékony promptok tervezése kis nyelvi modellekhez
    - Helyi modellek integrálása alkalmazásokba
 
-3. **Retrieval Augmented Generation (RAG)**
-   - Szemantikus keresés létrehozása vektor beágyazásokkal
-   - LLM válaszok alapozása domain-specifikus dokumentumokra
-   - RAG minőség értékelése RAGAS metrikákkal
-   - Prototípustól a termelésig skálázás
+3. **Visszakereséssel bővített generálás (RAG)**
+   - Szemantikus keresés létrehozása vektorbeágyazásokkal
+   - Az LLM-válaszok megalapozása szakterület-specifikus dokumentumokban
+   - A RAG minőségének értékelése RAGAS-mérőszámokkal
+   - Skálázás a prototípustól az éles környezetig
 
-4. **Teljesítmény Optimalizálás**
-   - Több modell összehasonlító mérésének megvalósítása rendszerezetten
-   - Késleltetés, áteresztőképesség és első token idő mérése
-   - Kis Nyelvi Modellek vs Nagy Nyelvi Modellek összehasonlítása
-   - Optimális modellek kiválasztása teljesítmény/minőség kompromisszum alapján
+4. **Teljesítményoptimalizálás**
+   - Több modell szisztematikus összehasonlító tesztelése
+   - A késleltetés, az átviteli sebesség és az első tokenig eltelt idő mérése
+   - Kis nyelvi modellek összehasonlítása nagy nyelvi modellekkel
+   - Optimális modellek kiválasztása a teljesítmény és/a minőség közötti kompromisszumok alapján
 
-5. **Többügynökös Orkesztráció**
-   - Különleges ügynökök tervezése különféle feladatokra
-   - Ügynök memória és kontextuskezelés megvalósítása
-   - Több ügynök koordinálása komplex munkafolyamatokban
-   - Koordinátor minták építése ügynök együttműködéshez
+5. **Többügynökös összehangolás**
+   - Feladatspecifikus ügynökök tervezése
+   - Az ügynökök memóriájának és kontextuskezelésének megvalósítása
+   - Több ügynök összehangolása összetett munkafolyamatokban
+   - Koordinátorminták kialakítása az ügynökök együttműködéséhez
 
-6. **Intelligens Modellirányítás**
-   - Szándék felismerés és mintázat illesztés megvalósítása
-   - Lekérdezések automatikus irányítása megfelelő modellekhez
-   - Többlépéses pipeline-ok építése (tervezés → végrehajtás → finomítás)
-   - Skálázható modell mint eszköz architektúrák tervezése
+6. **Intelligens modellirányítás**
+   - Szándékfelismerés és mintázatillesztés megvalósítása
+   - Lekérdezések automatikus irányítása a megfelelő modellekhez
+   - Többlépéses folyamatok kialakítása (tervezés → végrehajtás → finomítás)
+   - Skálázható, eszközként használt modellekre épülő architektúrák tervezése
 
 ---
 
-## 🎓 Tanulási Eredmények
+## 🎓 Tanulási eredmények
 
-### Amit Meg Fogsz Építeni
+### Mit fogsz létrehozni?
 
-| Jegyzetfüzet | Kézbesíthető | Bemutatott készségek | Nehézség |
+| Jegyzetfüzet | Eredmény | Bemutatott készségek | Nehézség |
 |----------|-------------|---------------------|------------|
-| **1. Foglalkozás** | Streaming chat alkalmazás | Szolgáltatás beállítás, alap chat kitöltések, streaming UX | ⭐ Kezdő |
-| **2. Foglalkozás (RAG)** | RAG pipeline értékeléssel | Beágyazások, szemantikus keresés, minőségi mutatók | ⭐⭐ Középhaladó |
-| **2. Foglalkozás (Értékelés)** | RAG minőség értékelő | RAGAS metrikák, rendszerszerű értékelés | ⭐⭐ Középhaladó |
-| **3. Foglalkozás** | Több-modelles benchmark | Teljesítmény mérés, modell összehasonlítás | ⭐⭐ Középhaladó |
-| **4. Foglalkozás** | SLM vs LLM összehasonlító | Kompromisszum elemzés, optimalizálási stratégiák | ⭐⭐⭐ Haladó |
-| **5. Foglalkozás** | Több-ügynökös orkesztrátor | Ügynök tervezés, memória, koordináció | ⭐⭐⭐ Haladó |
-| **6. Foglalkozás (Router)** | Intelligens irányító rendszer | Szándék felismerés, modell kiválasztás | ⭐⭐⭐ Haladó |
-| **6. Foglalkozás (Pipeline)** | Többlépéses pipeline | Tervezés/végrehajtás/finomítás munkafolyamatok | ⭐⭐⭐ Haladó |
+| **01. alkalom** | Streamelést támogató chatalkalmazás | Szolgáltatás beállítása, alapvető kiegészítések, streamelési felhasználói élmény | ⭐ Kezdő |
+| **02. alkalom (RAG)** | RAG-folyamat értékeléssel | Beágyazások, szemantikus keresés, minőségi mérőszámok | ⭐⭐ Középhaladó |
+| **02. alkalom (Értékelés)** | RAG-minőségértékelő | RAGAS-mérőszámok, szisztematikus értékelés | ⭐⭐ Középhaladó |
+| **03. alkalom** | Többmodelles összehasonlító teszt | Teljesítménymérés, modellek összehasonlítása | ⭐⭐ Középhaladó |
+| **04. alkalom** | Kis és nagy nyelvi modellek összehasonlítója | Kompromisszumok elemzése, optimalizálási stratégiák | ⭐⭐⭐ Haladó |
+| **05. alkalom** | Többügynökös koordinátor | Ügynöktervezés, memória, koordináció | ⭐⭐⭐ Haladó |
+| **06. alkalom (Útválasztó)** | Intelligens útválasztási rendszer | Szándékfelismerés, modellválasztás | ⭐⭐⭐ Haladó |
+| **06. alkalom (Folyamat)** | Többlépéses folyamat | Tervezés/végrehajtás/finomítási munkafolyamatok | ⭐⭐⭐ Haladó |
 
-### Kompetencia Fejlődés
+### Kompetenciák fejlődése
 
 ```
 Session 01 ────► Session 02 ────► Session 03 ────► Session 04 ────► Session 05-06
@@ -104,225 +104,224 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 
 ---
 
-## 📅 Műhely Ütemterv
+## 📅 Workshopprogram
 
-### 🚀 Fél Napos Műhely (3,5 óra)
+### 🚀 Félnapos workshop (3,5 óra)
 
-**Tökéletes: Csapatképzésekhez, hackathonokhoz, konferencia műhelyekhez**
+**Ideális: csapatképzésekhez, hackathonokhoz, konferencia-workshopokhoz**
 
-| Időpont | Időtartam | Foglalkozás | Témakörök | Tevékenységek |
+| Időpont | Időtartam | Alkalom | Témák | Tevékenységek |
 |------|----------|---------|--------|------------|
-| **0:00** | 30 perc | Beállítás & Bevezetés | Környezet beállítása, Foundry Local telepítése | Függőségek telepítése, beállítás ellenőrzése |
-| **0:30** | 30 perc | 1. Foglalkozás | Alap chat kitöltések, streaming | Jegyzetfüzet futtatása, promptok módosítása |
-| **1:00** | 45 perc | 2. Foglalkozás | RAG pipeline, beágyazások, értékelés | RAG rendszer építése, lekérdezések tesztelése |
-| **1:45** | 15 perc | Szünet | ☕ Kávé & kérdések | — |
-| **2:00** | 30 perc | 3. Foglalkozás | Több-modeles benchmarking | 3+ modell összehasonlítása |
-| **2:30** | 30 perc | 4. Foglalkozás | SLM vs LLM kompromisszumok | Teljesítmény/minőség elemzés |
-| **3:00** | 30 perc | 5-6. Foglalkozás | Több-ügynökös rendszerek & irányítás | Haladó minták felfedezése |
+| **0:00** | 30 perc | Beállítás és bevezetés | Környezet beállítása, Foundry Local telepítése | Függőségek telepítése, a beállítás ellenőrzése |
+| **0:30** | 30 perc | 01. alkalom | Alapvető chatkiegészítések, streamelés | Jegyzetfüzet futtatása, promptok módosítása |
+| **1:00** | 45 perc | 02. alkalom | RAG-folyamat, beágyazások, értékelés | RAG-rendszer készítése, lekérdezések tesztelése |
+| **1:45** | 15 perc | Szünet | ☕ Kávé és kérdések | — |
+| **2:00** | 30 perc | 03. alkalom | Több modell összehasonlító tesztelése | Legalább 3 modell összehasonlítása |
+| **2:30** | 30 perc | 04. alkalom | Kis és nagy nyelvi modellek közötti kompromisszumok | Teljesítmény elemzése/minőség |
+| **3:00** | 30 perc | 05–06. alkalom | Többügynökös rendszerek és útválasztás | Fejlett minták felfedezése |
 
-**Eredmény**: A résztvevők 6 működő Edge MI alkalmazással és termelésre kész kódmintákkal távoznak.
+**Eredmény**: A résztvevők 6 működő Edge AI-alkalmazással és éles környezetben alkalmazható kódmintákkal távoznak.
 
 ---
 
-### 🎓 Egész Napos Műhely (6 óra)
+### 🎓 Egész napos workshop (6 óra)
 
-**Tökéletes: Mélyreható képzésekhez, bootcamp-ekhez, egyetemi kurzusokhoz**
+**Ideális: elmélyült képzésekhez, intenzív tanfolyamokhoz, egyetemi kurzusokhoz**
 
-| Időpont | Időtartam | Foglalkozás | Témakörök | Tevékenységek |
+| Időpont | Időtartam | Alkalom | Témák | Tevékenységek |
 |------|----------|---------|--------|------------|
-| **0:00** | 45 perc | Beállítás & Elmélet | Környezet beállítása, Edge MI alapok | Telepítés, ellenőrzés, használati esetek megvitatása |
-| **0:45** | 45 perc | 1. Foglalkozás | Chat kitöltések mélyrehatóan | Alap és streaming chat implementálása |
-| **1:30** | 30 perc | Szünet | ☕ Kávé & hálózatépítés | — |
-| **2:00** | 60 perc | 2. Foglalkozás (Mindkettő) | RAG pipeline + RAGAS értékelés | Teljes RAG rendszer építése |
-| **3:00** | 30 perc | Gyakorlati Lab 1 | Egyedi RAG a saját domainodra | Saját dokumentumokra alkalmazás |
+| **0:00** | 45 perc | Beállítás és elmélet | Környezet beállítása, az Edge AI alapjai | Telepítés, ellenőrzés, felhasználási esetek megbeszélése |
+| **0:45** | 45 perc | 01. alkalom | A chatkiegészítések részletes áttekintése | Alapvető és streamelő chat megvalósítása |
+| **1:30** | 30 perc | Szünet | ☕ Kávé és kapcsolatépítés | — |
+| **2:00** | 60 perc | 02. alkalom (Mindkettő) | RAG-folyamat és RAGAS-értékelés | Teljes RAG-rendszer felépítése |
+| **3:00** | 30 perc | 1. gyakorlati labor | Egyedi RAG a saját szakterületedhez | Alkalmazás saját dokumentumokra |
 | **3:30** | 30 perc | Ebéd | 🍽️ | — |
-| **4:00** | 45 perc | 3. Foglalkozás | Benchmarking módszertan | Rendszerszerű modell összehasonlítás |
-| **4:45** | 45 perc | 4. Foglalkozás | Optimalizálási stratégiák | SLM vs LLM elemzés |
-| **5:30** | 60 perc | 5-6. Foglalkozás | Haladó orkesztráció | Több-ügynökös rendszerek, irányítás |
-| **6:30** | 30 perc | Gyakorlati Lab 2 | Egyedi ügynök rendszer építése | Saját orkesztrátor tervezése |
+| **4:00** | 45 perc | 03. alkalom | Összehasonlító tesztelési módszertan | Szisztematikus modell-összehasonlítás |
+| **4:45** | 45 perc | 04. alkalom | Optimalizálási stratégiák | Kis és nagy nyelvi modellek elemzése |
+| **5:30** | 60 perc | 05–06. alkalom | Fejlett összehangolás | Többügynökös rendszerek, útválasztás |
+| **6:30** | 30 perc | 2. gyakorlati labor | Egyedi ügynökrendszer létrehozása | Saját koordinátor megtervezése |
 
-**Eredmény**: Mély Edge MI minták megértése és 2 egyedi projekt.
+**Eredmény**: Az Edge AI-minták mélyreható megértése, valamint 2 egyedi projekt.
 
 ---
 
-### 📚 Önálló Tanulás (2 hét)
+### 📚 Önálló ütemű tanulás (2 hét)
 
-**Tökéletes: Egyéni tanulóknak, online kurzusokhoz, önképzéshez**
+**Ideális: egyéni tanulóknak, online kurzusokhoz, önálló tanuláshoz**
 
 #### 1. hét: Alapok (6 óra)
 
-| Nap | Fókusz | Időtartam | Jegyzetfüzetek | Házi Feladat |
+| Nap | Fókusz | Időtartam | Jegyzetfüzetek | Házi feladat |
 |-----|-------|----------|-----------|----------|
-| **Hétfő** | Beállítás & Alapok | 1,5 óra | 1. Foglalkozás | Promptok módosítása, streaming teszt |
-| **Szerda** | RAG Alapok | 2 óra | 2. Foglalkozás (mindkettő) | Saját dokumentumok hozzáadása |
-| **Péntek** | Benchmarking | 1,5 óra | 3. Foglalkozás | További modellek összehasonlítása |
-| **Szombat** | Áttekintés & Gyakorlás | 1 óra | Az egész 1. hét | Gyakorlatok befejezése, hibakeresés |
+| **Hétfő** | Beállítás és alapok | 1,5 óra | 01. alkalom | Promptok módosítása, streamelés tesztelése |
+| **Szerda** | A RAG alapjai | 2 óra | 02. alkalom (mindkettő) | Saját dokumentumok hozzáadása |
+| **Péntek** | Összehasonlító tesztelés | 1,5 óra | 03. alkalom | További modellek összehasonlítása |
+| **Szombat** | Ismétlés és gyakorlás | 1 óra | Az 1. hét összes anyaga | Feladatok elvégzése, hibakeresés |
 
-#### 2. hét: Haladó (5 óra)
+#### 2. hét: Haladó témák (5 óra)
 
-| Nap | Fókusz | Időtartam | Jegyzetfüzetek | Házi Feladat |
+| Nap | Fókusz | Időtartam | Jegyzetfüzetek | Házi feladat |
 |-----|-------|----------|-----------|----------|
-| **Hétfő** | Optimalizálás | 1,5 óra | 4. Foglalkozás | Kompromisszumok dokumentálása |
-| **Szerda** | Több-ügynökös rendszerek | 2 óra | 5. Foglalkozás | Egyedi ügynökök tervezése |
-| **Péntek** | Intelligens Iránymutatás | 1,5 óra | 6. Foglalkozás (mindkettő) | Iránymutatási logika megépítése |
-| **Szombat** | Záró Projekt | 2 óra | Integráció | Több minta kombinálása |
+| **Hétfő** | Optimalizálás | 1,5 óra | 04. alkalom | A kompromisszumok dokumentálása |
+| **Szerda** | Többügynökös rendszerek | 2 óra | 05. alkalom | Egyedi ügynökök tervezése |
+| **Péntek** | Intelligens útválasztás | 1,5 óra | 06. alkalom (mindkettő) | Útválasztási logika kialakítása |
+| **Szombat** | Záróprojekt | 2 óra | Integráció | Több minta kombinálása |
 
-**Eredmény**: Edge MI minták elsajátítása és portfólió projekt.
+**Eredmény**: Az Edge AI-minták magabiztos alkalmazása és egy portfólióprojekt.
 
 ---
 
-## 📔 Jegyzetfüzet Leírások
+## 📔 A jegyzetfüzetek leírása
 
-### 📘 1. Foglalkozás: Chat Indító
+### 📘 01. alkalom: Chatindítás
 **Fájl**: `session01_chat_bootstrap.ipynb`  
-**Időtartam**: 20-30 perc  
+**Időtartam**: 20–30 perc  
 **Előfeltételek**: Nincs  
 **Nehézség**: ⭐ Kezdő
 
-**Amit Meg Fogsz Tanulni**:
-- Foundry Local Python SDK telepítése és konfigurálása
-- `FoundryLocalManager` használata automatikus szolgáltatás felfedezéshez
-- Alap chat kitöltések megvalósítása OpenAI-kompatibilis API-val
-- Streaming válaszok építése jobb felhasználói élményért
-- Hibák és szolgáltatás elérhetetlenség kezelésének finomhangolása
+**Amit megtanulsz**:
+- A Foundry Local Python SDK telepítése és konfigurálása
+- Használat `FoundryLocalManager` automatikus szolgáltatásfelderítéshez
+- Alapvető chatkiegészítések megvalósítása OpenAI-kompatibilis API-val
+- Streamelő válaszok létrehozása a jobb felhasználói élményért
+- Hibák és a szolgáltatás elérhetetlenségének rugalmas kezelése
 
-**Kulcsfogalmak**: Szolgáltatás kezelés, chat kitöltések, streaming, hibakezelés
+**Kulcsfogalmak**: Szolgáltatáskezelés, chatkiegészítések, streamelés, hibakezelés
 
-**Amit Meg Fogsz Építeni**: Interaktív chat alkalmazás streaming támogatással
+**Amit elkészítesz**: Interaktív chatalkalmazás streamelési támogatással
 
 ---
 
-### 📗 2. Foglalkozás: RAG Pipeline
+### 📗 02. alkalom: RAG-folyamat
 **Fájl**: `session02_rag_pipeline.ipynb`  
-**Időtartam**: 30-45 perc  
-**Előfeltételek**: 1. Foglalkozás  
+**Időtartam**: 30–45 perc  
+**Előfeltételek**: 01. alkalom  
 **Nehézség**: ⭐⭐ Középhaladó
 
-**Amit Meg Fogsz Tanulni**:
-- Retrieval Augmented Generation (RAG) minta megvalósítása
-- Vektor beágyazások létrehozása sentence-transformers segítségével
-- Szemantikus keresés építése koszinusz hasonlósággal
-- LLM válaszok alapozása domain-specifikus dokumentumokra
-- Opcionális függőségek kezelése import őrökön keresztül
+**Amit megtanulsz**:
+- A visszakereséssel bővített generálás megvalósítása (RAG) minta
+- Vektorbeágyazások létrehozása a sentence-transformers használatával
+- Szemantikus keresés kialakítása koszinuszhasonlósággal
+- Az LLM-válaszok megalapozása szakterületi dokumentumokkal
+- Opcionális függőségek kezelése importvédelmekkel
 
-**Kulcsfogalmak**: RAG architektúra, beágyazások, szemantikus keresés, vektorszerűség
+**Kulcsfogalmak**: RAG-architektúra, beágyazások, szemantikus keresés, vektorhasonlóság
 
-**Amit Meg Fogsz Építeni**: Dokumentum-alapú kérdés-válasz rendszert
+**Amit elkészítesz**: Dokumentumokon alapuló kérdés-válasz rendszer
 
 ---
 
-### 📗 2. Foglalkozás: RAG Értékelés RAGAS-szal
+### 📗 02. alkalom: RAG-értékelés RAGAS használatával
 **Fájl**: `session02_rag_eval_ragas.ipynb`  
-**Időtartam**: 30-45 perc  
-**Előfeltételek**: 2. Foglalkozás RAG Pipeline  
+**Időtartam**: 30–45 perc  
+**Előfeltételek**: 02. alkalom: RAG-folyamat  
 **Nehézség**: ⭐⭐ Középhaladó
 
-**Amit Meg Fogsz Tanulni**:
-- Iparági szabvány szerinti mérésekkel RAG minőség értékelése
-- Kontextus relevancia, válasz relevancia, hűség mérés
-- RAGAS keretrendszer használata rendszerszintű értékeléshez
-- RAG minőség problémák azonosítása és javítása
-- Értékelési adatkészletek építése a saját domainodhoz
+**Amit megtanulsz**:
+- A RAG minőségének értékelése iparági szabványnak számító mérőszámokkal
+- A kontextus relevanciájának, a válasz relevanciájának és a hűségnek a mérése
+- A RAGAS-keretrendszer használata szisztematikus értékeléshez
+- A RAG minőségi problémáinak azonosítása és javítása
+- Értékelési adathalmazok létrehozása a saját szakterületedhez
 
-**Kulcsfogalmak**: RAG értékelés, RAGAS metrikák, minőség mérés, rendszerszintű tesztelés
+**Kulcsfogalmak**: RAG-értékelés, RAGAS-mérőszámok, minőségmérés, szisztematikus tesztelés
 
-**Amit Meg Fogsz Építeni**: RAG minőség értékelő keretrendszert
+**Amit elkészítesz**: RAG-minőségértékelési keretrendszer
 
 ---
 
-### 📙 3. Foglalkozás: OSS Modellek Benchmarkolása
+### 📙 03. alkalom: Nyílt forráskódú modellek összehasonlító tesztelése
 **Fájl**: `session03_benchmark_oss_models.ipynb`  
-**Időtartam**: 30-45 perc  
-**Előfeltételek**: 1. Foglalkozás  
+**Időtartam**: 30–45 perc  
+**Előfeltételek**: 01. alkalom  
 **Nehézség**: ⭐⭐ Középhaladó
 
-**Amit Meg Fogsz Tanulni**:
-- Több modell rendszerszerű összehasonlító mérésének megvalósítása
-- Késleltetés, áteresztőképesség, első token idő mérése
-- Finom hibaleépülési viselkedés implementálása modelleknél
-- Teljesítmény összehasonlító elemzés model családok között
-- Benchmark eredmények vizualizálása és elemzése
+**Amit megtanulsz**:
+- Több modell szisztematikus összehasonlító tesztelése
+- A késleltetés, az átviteli sebesség és az első tokenig eltelt idő mérése
+- Rugalmas visszaesés megvalósítása modellekkel kapcsolatos hibák esetén
+- Teljesítmény összehasonlítása különböző modellcsaládok között
+- Az összehasonlító tesztek eredményeinek vizualizálása és elemzése
 
-**Kulcsfogalmak**: Teljesítmény mérés, késleltetés mérése, modell összehasonlítás, statisztikai elemzés
+**Kulcsfogalmak**: Teljesítménytesztelés, késleltetésmérés, modellek összehasonlítása, statisztikai elemzés
 
-**Amit Meg Fogsz Építeni**: Több-modelles benchmark csomagot
+**Amit elkészítesz**: Többmodelles összehasonlító tesztcsomag
 
 ---
 
-### 📙 4. Foglalkozás: Modell Összehasonlítás (SLM vs LLM)
+### 📙 04. alkalom: Modell-összehasonlítás (Kis és nagy nyelvi modellek)
 **Fájl**: `session04_model_compare.ipynb`  
-**Időtartam**: 30-45 perc  
-**Előfeltételek**: 1. és 3. Foglalkozás  
+**Időtartam**: 30–45 perc  
+**Előfeltételek**: 01. és 03. alkalom  
 **Nehézség**: ⭐⭐⭐ Haladó
 
-**Amit Meg Fogsz Tanulni**:
-- Kis Nyelvi Modellek és Nagy Nyelvi Modellek összehasonlítása
-- Teljesítmény és minőség kompromisszum elemzése
-- Edge-kompatibilitási mutatók mérése
-- Optimális modellek kiválasztása üzembe helyezési korlátok alapján
-- Modell kiválasztási döntési kritériumok dokumentálása
+**Amit megtanulsz**:
+- Kis nyelvi modellek összehasonlítása nagy nyelvi modellekkel
+- A teljesítmény és a minőség közötti kompromisszumok elemzése
+- Az eszközön futtathatóság szempontjából fontos mérőszámok mérése
+- Optimális modellek kiválasztása a telepítési korlátok figyelembevételével
+- A modellválasztási szempontok dokumentálása
 
-**Kulcsfogalmak**: Modell választás, kompromisszum elemzés, optimalizálási stratégiák, üzembe helyezési tervezés
+**Kulcsfogalmak**: Modellválasztás, kompromisszumok elemzése, optimalizálási stratégiák, telepítés tervezése
 
-**Amit Meg Fogsz Építeni**: SLM vs LLM összehasonlító keretrendszer
+**Amit elkészítesz**: Kis és nagy nyelvi modellek összehasonlítására szolgáló keretrendszer
 
 ---
 
-### 📕 5. Foglalkozás: Több-Ügynökös Orkesztrátor
+### 📕 05. alkalom: Többügynökös koordinátor
 **Fájl**: `session05_agents_orchestrator.ipynb`  
-**Időtartam**: 45-60 perc  
-**Előfeltételek**: 1-2. Foglalkozás  
+**Időtartam**: 45–60 perc  
+**Előfeltételek**: 01–02. alkalom  
 **Nehézség**: ⭐⭐⭐ Haladó
 
-**Amit Meg Fogsz Tanulni**:
-- Különböző feladatokra specializált ügynökök tervezése
-- Ügynök memória és kontextus kezelés megvalósítása
-- Koordinátor minták építése az ügynök együttműködéshez
-- Ügynök kommunikáció és átadások kezelése
-- Több-ügynökös rendszer teljesítményének monitorozása
+**Amit megtanulsz**:
+- Feladatspecifikus ügynökök tervezése
+- Az ügynökök memóriájának és kontextuskezelésének megvalósítása
+- Koordinátorminták kialakítása az ügynökök együttműködéséhez
+- Az ügynökök közötti kommunikáció és átadás kezelése
+- A többügynökös rendszer teljesítményének figyelése
 
-**Kulcsfogalmak**: Ügynök architektúra, koordinátor minták, memória kezelés, ügynök orkesztráció
+**Kulcsfogalmak**: Ügynökarchitektúra, koordinátorminták, memóriakezelés, ügynökök összehangolása
 
-**Amit Meg Fogsz Építeni**: Több-ügynökös rendszer koordinátorral és szakértőkkel
+**Amit elkészítesz**: Többügynökös rendszer koordinátorral és specializált ügynökökkel
 
 ---
 
-### 📕 6. Foglalkozás: Modell Irányító
+### 📕 06. alkalom: Modellútválasztó
 **Fájl**: `session06_models_router.ipynb`  
-**Időtartam**: 30-45 perc  
-**Előfeltételek**: 1. és 3. Foglalkozás  
+**Időtartam**: 30–45 perc  
+**Előfeltételek**: 01. és 03. alkalom  
 **Nehézség**: ⭐⭐⭐ Haladó
 
-**Amit Meg Fogsz Tanulni**:
-- Szándék felismerés és mintázat illesztés megvalósítása
-- Kulcsszavas alapú modellirányítás építése
-- Lekérdezések automatikus irányítása megfelelő modellekhez
-- Több-modelles regisztrációk konfigurálása
-- Irányítási döntések és teljesítmény monitorozása
+**Amit megtanulsz**:
+- Szándékfelismerés és mintázatillesztés megvalósítása
+- Kulcsszóalapú modellútválasztás kialakítása
+- Lekérdezések automatikus irányítása a megfelelő modellekhez
+- Többmodelles nyilvántartások konfigurálása
+- Az útválasztási döntések és a teljesítmény figyelése
 
-**Kulcsfogalmak**: Szándék felismerés, modellirányítás, mintázat illesztés, intelligens kiválasztás
+**Kulcsfogalmak**: Szándékfelismerés, modellútválasztás, mintázatillesztés, intelligens kiválasztás
 
-**Amit Meg Fogsz Építeni**: Intelligens modellirányító rendszert
+**Amit elkészítesz**: Intelligens modellútválasztó rendszer
 
 ---
 
-### 📕 6. Foglalkozás: Többlépéses Pipeline
+### 📕 06. alkalom: Többlépéses folyamat
 **Fájl**: `session06_models_pipeline.ipynb`  
-**Időtartam**: 30-45 perc  
-**Előfeltételek**: 1. és 6. Router Foglalkozás  
+**Időtartam**: 30–45 perc  
+**Előfeltételek**: 01. alkalom, 06. alkalom: Útválasztó  
 **Nehézség**: ⭐⭐⭐ Haladó
 
-**Amit Meg Fogsz Tanulni**:
-- Többlépéses MI pipeline-ok építése (tervezés → végrehajtás → finomítás)
-- Router integrálása intelligens modell kiválasztáshoz
-- Pipeline hibakezelés és helyreállítás megvalósítása
-- Pipeline teljesítményének és szakaszainak monitorozása
-- Skálázható modell-mint eszköz architektúrák tervezése
+**Amit megtanulsz**:
+- Többlépéses AI-folyamatok kialakítása (tervezés → végrehajtás → finomítás)
+- Útválasztó integrálása az intelligens modellválasztáshoz
+- Folyamathibák kezelése és helyreállítás megvalósítása
+- A folyamat teljesítményének és lépéseinek figyelése
+- Skálázható, eszközként használt modellekre épülő architektúrák tervezése
 
+**Kulcsfogalmak**: Folyamatarchitektúra, többlépcsős feldolgozás, hibakezelés, skálázhatósági minták
 
-**Kulcsfogalmak**: Csővezeték-architektúra, többlépcsős feldolgozás, hibajavítás, skálázhatósági minták
-
-**Amit építesz**: Többlépéses intelligens csővezeték irányítással
+**Amit elkészítesz**: Többlépéses, intelligens útválasztást alkalmazó folyamat
 
 ---
 
@@ -331,20 +330,20 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 ### Előfeltételek
 
 **Rendszerkövetelmények**:
-- **Operációs rendszer**: Windows 10/11, macOS 11+, vagy Linux (Ubuntu 20.04+)
-- **RAM**: Minimum 8GB, javasolt 16GB+
-- **Tárhely**: 10GB+ szabad hely modelleknek
-- **Hardver**: AVX2 támogatású CPU; GPU (CUDA, Qualcomm NPU) opcionális
+- **Operációs rendszer**: Windows 10/11, macOS 11+ vagy Linux (Ubuntu 20.04+)
+- **RAM**: legalább 8 GB, ajánlott 16 GB vagy több
+- **Tárhely**: legalább 10 GB szabad hely a modellek számára
+- **Hardver**: AVX2-t támogató CPU; GPU (CUDA, Qualcomm NPU) opcionális
 
 **Szoftverkövetelmények**:
-- **Python 3.8+** pip-pel
-- **Jupyter Notebook** vagy **VS Code** Jupyter kiterjesztéssel
-- Telepített és konfigurált **Microsoft Foundry Local**
-- **Git** (a tároló klónozásához)
+- **Python 3.11+** pippel
+- **Jupyter Notebook** vagy **VS Code** Jupyter-bővítménnyel
+- **Microsoft Foundry Local** telepítve és konfigurálva
+- **Git** (a repository klónozásához)
 
 ### Telepítési lépések
 
-#### 1. Foundry Local telepítése
+#### 1. A Foundry Local telepítése
 
 **Windows**:
 ```cmd
@@ -357,238 +356,251 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**Telepítés ellenőrzése**:
+**A telepítés ellenőrzése**:
 ```bash
 foundry --version
 ```
 
-#### 2. Python környezet beállítása
+#### 2. A Python-környezet beállítása
 
 ```bash
-# Navigáljon a Workshop könyvtárba
+# Navigate to Workshop directory
 cd Workshop
 
-# Hozzon létre virtuális környezetet
+# Create virtual environment
 python -m venv .venv
 
-# Aktiválja a virtuális környezetet
+# Activate virtual environment
 # Windows
 .venv\Scripts\activate
 # macOS/Linux
 source .venv/bin/activate
 
-# Telepítse a függőségeket
+# Install dependencies
 pip install -r requirements.txt
 ```
 
-#### 3. Foundry Local indítása
+#### 3. A Foundry Local elindítása
 
 ```bash
-# Modell betöltése (szükség esetén automatikus letöltés)
-foundry model run phi-4-mini
+# Load a model (auto-downloads if needed)
+foundry run phi-4-mini
 
-# Ellenőrizze, hogy a szolgáltatás fut-e
-foundry service status
+# Verify service is running
+foundry server status
 ```
 
-#### 4. Jupyter indítása
+#### 4. A Jupyter indítása
 
 ```bash
-# Indítsa el a Jupyter Notebookot
+# Start Jupyter Notebook
 jupyter notebook notebooks/
 
-# Vagy használja a VS Code-ot a Jupyter kiterjesztéssel
+# Or use VS Code with Jupyter extension
 code notebooks/
 ```
 
 ### Gyors ellenőrzés
 
-Futtasd ezt egy Python cellában a beállítás ellenőrzéséhez:
+A beállítás ellenőrzéséhez futtasd ezt egy Python-cellában:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 import openai
 
-# Inicializálja a kezelőt (automatikusan felfedezi a szolgáltatást)
-manager = FoundryLocalManager("phi-4-mini")
+# Initialize SDK and the optional OpenAI-compatible web service.
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
+)
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
 
-# Konfigurálja az OpenAI klienset
+# Resolve and load the catalog model.
+model = manager.catalog.get_model("phi-4-mini")
+if model is None:
+    raise ValueError("Model 'phi-4-mini' was not found in the catalog")
+model.download()
+model.load()
+manager.start_web_service()
+
+# Configure OpenAI client
 client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+    base_url=f"{manager.urls[0].rstrip('/')}/v1",
+    api_key="none"
 )
 
-# Tesztelje a csevegés kiegészítést
+# Test chat completion
 response = client.chat.completions.create(
-    model=manager.get_model_info("phi-4-mini").id,
+    model=model.id,
     messages=[{"role": "user", "content": "Hello!"}]
 )
 
 print(response.choices[0].message.content)
 ```
 
-**Várt eredmény**: Üdvözlő válasz a helyi modelltől.
+**Várt kimenet**: Üdvözlő válasz a helyi modelltől.
 
 ---
 
-## 📝 Workshop legjobb gyakorlatok
+## 📝 A workshop bevált gyakorlatai
 
 ### Oktatóknak
 
-**Workshop előtt**:
-- ✅ Küldj telepítési utasításokat 1 héttel előre
-- ✅ Teszteld az összes jegyzetfüzetet céleszközön
-- ✅ Készíts hibakeresési útmutatót gyakori problémákra
-- ✅ Legyenek tartalék modellek kéznél (phi-3.5-mini, ha phi-4-mini nem működik)
-- ✅ Állíts be közös chat csatornát kérdésekhez
+**A workshop előtt**:
+- ✅ Küldd el a telepítési útmutatót 1 héttel korábban
+- ✅ Teszteld az összes notebookot a célhardveren
+- ✅ Készíts hibaelhárítási útmutatót a gyakori problémákhoz
+- ✅ Készíts elő tartalék modelleket (phi-3.5-mini, ha a phi-4-mini nem működik)
+- ✅ Hozz létre közös csevegőcsatornát a kérdésekhez
 
 **A workshop alatt**:
-- ✅ Kezdj gyors környezeti ellenőrzéssel (5 perc)
-- ✅ Oszd meg azonnal a hibakeresési forrásokat
-- ✅ Bátorítsd a kísérletezést és módosításokat
-- ✅ Használj szüneteket stratégiával (minden 2 szekció után)
-- ✅ Legyenek TÁ-k elérhetők egyéni segítségre
+- ✅ Kezdj egy gyors környezet-ellenőrzéssel (5 perc)
+- ✅ Azonnal oszd meg a hibaelhárítási forrásokat
+- ✅ Bátorítsd a kísérletezést és a módosításokat
+- ✅ Használd ki tudatosan a szüneteket (minden 2. alkalom után)
+- ✅ Legyenek elérhetők oktatási asszisztensek az egyéni segítségnyújtáshoz
 
 **A workshop után**:
-- ✅ Oszd meg a teljes működő jegyzetfüzeteket és megoldásokat
-- ✅ Adj linkeket további forrásokhoz
-- ✅ Készíts visszajelzési felmérést a fejlődéshez
-- ✅ Ajánlj konzultációs időpontokat további kérdésekhez
+- ✅ Oszd meg a teljes, működő notebookokat és megoldásokat
+- ✅ Adj meg további forrásokra mutató hivatkozásokat
+- ✅ Készíts visszajelzési kérdőívet a fejlődés érdekében
+- ✅ Tarts fogadóórát az utólagos kérdések megválaszolására
 
 ### Tanulóknak
 
-**Maximalizáld a tanulásod**:
-- ✅ Készítsd el a beállítást a workshop kezdete előtt
-- ✅ Futtasd le minden kódcellát magad (ne csak olvasd)
-- ✅ Kísérletezz paraméterekkel és promptokkal
-- ✅ Jegyzetelj az észrevételekről és buktatókról
-- ✅ Tegyél fel kérdéseket, ha elakadsz (másoknak is lehet ugyanez a kérdésük)
+**Hozd ki a legtöbbet a tanulásból**:
+- ✅ Fejezd be a beállítást a workshop kezdete előtt
+- ✅ Futtass le minden kódcellát saját magad (ne csak olvasd őket)
+- ✅ Kísérletezz a paraméterekkel és az utasításokkal
+- ✅ Jegyezd fel a felismeréseidet és a buktatókat
+- ✅ Kérdezz, ha elakadsz (valószínűleg másokban is felmerült ugyanez a kérdés)
 
-**Gyakori hibák, amelyeket kerülj**:
-- ❌ Nem sorrendben futtatni a cellákat
-- ❌ Nem figyelni figyelmesen a hibaüzeneteket
-- ❌ Türelmetlenül haladni megértés nélkül
-- ❌ Figyelmen kívül hagyni a markdown magyarázatokat
-- ❌ Nem menteni a módosított jegyzetfüzeteket
+**Gyakori elkerülendő buktatók**:
+- ❌ A cellák végrehajtási sorrendjének kihagyása (futtasd őket sorban)
+- ❌ A hibaüzenetek figyelmes elolvasásának elmulasztása
+- ❌ Átrohanás az anyagon a megértés nélkül
+- ❌ A Markdown-magyarázatok figyelmen kívül hagyása
+- ❌ A módosított notebookok mentésének elmulasztása
 
 **Hibakeresési tippek**:
-1. **Szolgáltatás nem fut**: Ellenőrizd a `foundry service status` parancsot
-2. **Import hibák**: Győződj meg, hogy a virtuális környezet aktív
-3. **Modell nem található**: Futtasd a `foundry model ls` -t a betöltött modellek listázásához
-4. **Lassú teljesítmény**: Ellenőrizd a RAM használatot, zárd be a többi alkalmazást
-5. **Váratlan eredmények**: Indítsd újra a kernelt és futtasd le az összes cellát felülről
+1. **A szolgáltatás nem fut**: Ellenőrizd `foundry server status`
+2. **Importálási hibák**: Ellenőrizd, hogy aktiválva van-e a virtuális környezet
+3. **A modell nem található**: Futtasd `foundry model list` a betöltött modellek listázásához
+4. **Lassú teljesítmény**: Ellenőrizd a RAM-használatot, és zárj be más alkalmazásokat
+5. **Váratlan eredmények**: Indítsd újra a kernelt, majd futtasd az összes cellát az elejétől
 
 ---
 
 ## 🔗 További források
 
-### Workshop anyagok
+### A workshop anyagai
 
-- **[Workshop fő útmutató](../Readme.md)** - Áttekintés, tanulási célok, karrier eredmények
-- **[Python minták](../../../../Workshop/samples)** - Minden szekcióhoz kapcsolódó Python szkriptek
-- **[Szekció útmutatók](../../../../Workshop)** - Részletes markdown útmutatók (Session01-06)
-- **[Szkriptek](../../../../Workshop/scripts)** - Ellenőrző és tesztelő eszközök
-- **[Hibajavítás](./TROUBLESHOOTING.md)** - Gyakori problémák és megoldások
-- **[Gyors kezdés](./quickstart.md)** - Gyorsított kezdő útmutató
+- **[A workshop fő útmutatója](../Readme.md)** - Áttekintés, tanulási célok, karrierlehetőségek
+- **[Python-példák](../../../../Workshop/samples)** - Az egyes alkalmakhoz tartozó Python-szkriptek
+- **[Alkalom-útmutatók](../../../../Workshop)** - Részletes Markdown-útmutatók (Session01-06)
+- **[Szkriptek](../../../../Workshop/scripts)** - Ellenőrzési és tesztelési segédprogramok
+- **[Hibaelhárítás](./TROUBLESHOOTING.md)** - Gyakori problémák és megoldások
+- **[Gyors kezdés](./quickstart.md)** - Gyorsított útmutató az induláshoz
 
 ### Dokumentáció
 
-- **[Foundry Local dokumentáció](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)** - Hivatalos Microsoft dokumentáció
-- **[OpenAI Python SDK](https://github.com/openai/openai-python)** - OpenAI SDK referencia
-- **[Sentence Transformers](https://www.sbert.net/)** - Beágyazó modellek dokumentációja
-- **[RAGAS Framework](https://docs.ragas.io/)** - RAG értékelési metrikák
+- **[Foundry Local dokumentáció](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)** - Hivatalos Microsoft-dokumentáció
+- **[OpenAI Python SDK](https://github.com/openai/openai-python)** - Az OpenAI SDK referenciája
+- **[Sentence Transformers](https://www.sbert.net/)** - Beágyazási modellek dokumentációja
+- **[RAGAS-keretrendszer](https://docs.ragas.io/)** - RAG-értékelési metrikák
 
 ### Közösség
 
-- **[GitHub Beszélgetések](https://github.com/microsoft/edgeai-for-beginners/discussions)** - Kérdések, projektmegosztás
+- **[GitHub-beszélgetések](https://github.com/microsoft/edgeai-for-beginners/discussions)** - Tegyél fel kérdéseket, és oszd meg a projektjeidet
 - **[Azure AI Foundry Discord](https://discord.com/invite/ByRwuEEgH4)** - Valós idejű közösségi támogatás
-- **[Stack Overflow](https://stackoverflow.com/questions/tagged/foundry-local)** - Technikai kérdések-válaszok
+- **[Stack Overflow](https://stackoverflow.com/questions/tagged/foundry-local)** - Technikai kérdések és válaszok
 
 ---
 
-## 🎯 Tanulási út javaslatok
+## 🎯 Ajánlott tanulási útvonalak
 
-### Kezdő tanfolyam (innen indulj)
+### Kezdő útvonal (Kezdd itt)
 
-1. **Szekció 01** - Chat Bootstrap
-2. **Szekció 02** - RAG Pipeline
-3. **Szekció 03** - Modell mérési alapok
+1. **01. alkalom** - Csevegés alapjai
+2. **02. alkalom** - RAG-folyamat
+3. **03. alkalom** - Modellek összehasonlító tesztelése
 
-**Időtartam**: ~2 óra | **Fókusz**: Alapvető minták
-
----
-
-### Haladó közép szint
-
-1. Befejezni a kezdő tanfolyamot
-2. **Szekció 02** - RAG értékelés
-3. **Szekció 04** - Modell összehasonlítás
-
-**Időtartam**: ~4 óra | **Fókusz**: Minőség és optimalizáció
+**Idő**: ~2 óra | **Fókusz**: Alapvető minták
 
 ---
 
-### Haladó tanfolyam (teljes workshop)
+### Középhaladó útvonal
 
-1. Befejezni a haladó közép szintet
-2. **Szekció 05** - Többügynökös kezelő
-3. **Szekció 06** - Modell irányító
-4. **Szekció 06** - Többlépéses csővezeték
+1. Végezd el a kezdő útvonalat
+2. **02. alkalom** - RAG-értékelés
+3. **04. alkalom** - Modellek összehasonlítása
 
-**Időtartam**: ~6 óra | **Fókusz**: Termelési minták
+**Idő**: ~4 óra | **Fókusz**: Minőség és optimalizálás
 
 ---
 
-### Egyedi projekt sáv
+### Haladó útvonal (Teljes workshop)
 
-1. Befejezni a kezdő tanfolyamot (Szekciók 01-03)
-2. Válassz EGY fejlett szekciót a célod alapján:
-   - **RAG alkalmazást építesz?** → Szekció 02 Értékelés
-   - **Teljesítmény optimalizálás?** → Szekció 04 Összehasonlítás
-   - **Összetett munkafolyamatok?** → Szekció 05 Kezelő
-   - **Skálázható architektúrát?** → Szekció 06 Irányító + Csővezeték
+1. Végezd el a középhaladó útvonalat
+2. **05. alkalom** - Többügynökös vezénylő
+3. **06. alkalom** - Modell-útválasztó
+4. **06. alkalom** - Többlépéses folyamat
 
-**Időtartam**: ~3 óra | **Fókusz**: Projekt-specifikus készségek
+**Idő**: ~6 óra | **Fókusz**: Éles környezetre jellemző minták
+
+---
+
+### Egyéni projekt útvonal
+
+1. Végezd el a kezdő útvonalat (01–03. alkalom)
+2. Válassz EGY haladó alkalmat a célod alapján:
+   - **RAG-alkalmazás készítése?** → 02. alkalom: értékelés
+   - **Teljesítmény optimalizálása?** → 04. alkalom: összehasonlítás
+   - **Összetett munkafolyamatok?** → 05. alkalom: vezénylő
+   - **Skálázható architektúra?** → 06. alkalom: útválasztó + folyamat
+
+**Idő**: ~3 óra | **Fókusz**: Projekt-specifikus készségek
 
 ---
 
 ## 📊 Sikermutatók
 
-Kövesd nyomon előrehaladásodat ezekkel a mérföldkövekkel:
+Kövesd a haladásodat ezekkel a mérföldkövekkel:
 
-- [ ] **Beállítás kész** - Foundry Local fut, minden függőség telepítve
-- [ ] **Első chat** - Szekció 01 teljesítve, folyamatos chat működik
-- [ ] **RAG elkészült** - Szekció 02 kész, dokumentum QA rendszer működik
-- [ ] **Modellek mérve** - Szekció 03 kész, teljesítményadatok gyűjtve
-- [ ] **Kompromisszumok elemzve** - Szekció 04 kész, modellválasztási kritériumok dokumentálva
-- [ ] **Ügynökök kezelve** - Szekció 05 kész, többügynökös rendszer működik
-- [ ] **Irányítás megvalósítva** - Szekció 06 kész, intelligens modellválasztás működik
-- [ ] **Egyedi projekt** - Workshop minták alkalmazva saját esethez
+- [ ] **A beállítás kész** - A Foundry Local fut, minden függőség telepítve
+- [ ] **Első csevegés** - Az 01. alkalom befejezve, a folyamatos csevegés működik
+- [ ] **A RAG elkészült** - A 02. alkalom befejezve, a dokumentumokon alapuló kérdés-válasz rendszer működik
+- [ ] **A modellek összehasonlító tesztelése kész** - A 03. alkalom befejezve, a teljesítményadatok összegyűjtve
+- [ ] **Az átváltások elemzése kész** - A 04. alkalom befejezve, a modellválasztási szempontok dokumentálva
+- [ ] **Az ügynökök vezénylése kész** - Az 05. alkalom befejezve, a többügynökös rendszer működik
+- [ ] **Az útválasztás megvalósítva** - A 06. alkalom befejezve, az intelligens modellválasztás működik
+- [ ] **Egyéni projekt** - A workshop mintáinak alkalmazása a saját felhasználási esetedre
 
 ---
 
 ## 🤝 Közreműködés
 
-Találtál hibát vagy van javaslatod? Szívesen fogadjuk a hozzájárulásokat!
+Hibát találtál, vagy van javaslatod? Örömmel fogadjuk a közreműködéseket!
 
-- **Hibák jelentése**: [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues)
-- **Javítási javaslatok**: [GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions)
-- **PR beküldése**: Kövesd a [Hozzájárulási irányelveket](../../AGENTS.md)
+- **Hibák jelentése**: [GitHub-problémák](https://github.com/microsoft/edgeai-for-beginners/issues)
+- **Fejlesztési javaslatok**: [GitHub-beszélgetések](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- **PR-ek beküldése**: Kövesd a [Közreműködési irányelveket](../../AGENTS.md)
 
 ---
 
 ## 📄 Licenc
 
-Ez a workshop a [EdgeAI for Beginners](https://github.com/microsoft/edgeai-for-beginners) tároló része, és az [MIT License](../../../../LICENSE) licenc alatt áll.
+Ez a workshop a [EdgeAI for Beginners](https://github.com/microsoft/edgeai-for-beginners) repository része, és a [MIT License](../../../../LICENSE).
 
 ---
 
-**Készen állsz gyártásra kész Edge AI alkalmazások építésére?**  
-**Kezdd a [Szekció 01: Chat Bootstrap](./session01_chat_bootstrap.ipynb)-pal →**
+**Készen állsz éles környezetben használható Edge AI-alkalmazások készítésére?**  
+**Kezdd ezzel: [01. alkalom: Csevegés alapjai](./session01_chat_bootstrap.ipynb) →**
 
 ---
 
-*Utolsó frissítés: 2025. október 8. | Workshop verzió: 2.0*
+*Utolsó frissítés: 2025. október 8. | Workshop-verzió: 2.0*
 
 ---
 

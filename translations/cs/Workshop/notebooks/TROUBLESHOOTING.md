@@ -1,37 +1,37 @@
-# Workshop Notebooks - Průvodce řešením problémů
+# Sešity Workshopu – průvodce řešením problémů
 
 ## Obsah
 
-- [Běžné problémy a jejich řešení](../../../../Workshop/notebooks)
-- [Specifické problémy pro Session 04](../../../../Workshop/notebooks)
-- [Specifické problémy pro Session 05](../../../../Workshop/notebooks)
-- [Specifické problémy pro Session 06](../../../../Workshop/notebooks)
-- [Problémy specifické pro hardware](../../../../Workshop/notebooks)
-- [Diagnostické příkazy](../../../../Workshop/notebooks)
-- [Jak získat pomoc](../../../../Workshop/notebooks)
+- [Běžné problémy a jejich řešení](#common-issues-and-solutions)
+- [Specifické problémy lekce 04](#session-04-specific-issues)
+- [Specifické problémy lekce 05](#session-05-specific-issues)
+- [Specifické problémy lekce 06](#session-06-specific-issues)
+- [Problémy specifické pro hardware](#hardware-specific-issues)
+- [Diagnostické příkazy](#diagnostic-commands)
+- [Kde získat pomoc](#getting-help)
 
 ---
 
 ## Běžné problémy a jejich řešení
 
-### 🔴 CUDA Out of Memory
+### 🔴 Nedostatek paměti CUDA
 
 **Chybová zpráva:**
 ```
 CUDA failure 2: out of memory
 ```
 
-**Příčina:** GPU nemá dostatek VRAM pro načtení modelu.
+**Příčina:** GPU nemá dostatek VRAM k načtení modelu.
 
 **Řešení:**
 
-#### Možnost 1: Použijte varianty pro CPU (doporučeno)
+#### Možnost 1: Použijte varianty pro CPU (Doporučeno)
 ```python
 # In your notebook, update the CATALOG to use CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
@@ -43,25 +43,25 @@ CATALOG = {
 }
 ```
 
-#### Možnost 3: Vyčistěte paměť GPU
+#### Možnost 3: Uvolněte paměť GPU
 ```bash
 # Close other GPU-intensive applications
 # Check GPU memory usage
 nvidia-smi
 
 # Restart Foundry Local service
-foundry service stop
-foundry service start
+foundry server stop
+foundry server start
 ```
 
 #### Možnost 4: Zvyšte paměť GPU (pokud je to možné)
-- Zavřete záložky v prohlížeči, video editory nebo jiné aplikace využívající GPU
-- Snižte vizuální efekty Windows
-- Použijte dedikované GPU, pokud máte integrované + dedikované
+- Zavřete karty prohlížeče, editory videa a další aplikace využívající GPU
+- Omezte vizuální efekty Windows
+- Použijte dedikované GPU, pokud máte integrovanou i dedikovanou grafickou kartu
 
 ---
 
-### 🔴 APIConnectionError: Connection Error
+### 🔴 APIConnectionError: Chyba připojení
 
 **Chybová zpráva:**
 ```
@@ -69,72 +69,72 @@ APIConnectionError: Connection error
 [Retry 1/2] Setup failed for 'phi-4-mini': APIConnectionError: Connection error.
 ```
 
-**Příčina:** Služba Foundry Local neběží nebo není dostupná.
+**Příčina:** Služba Foundry Local není spuštěná nebo není dostupná.
 
 **Řešení:**
 
 #### Krok 1: Zkontrolujte stav služby
 ```bash
-foundry service status
+foundry server status
 ```
 
-#### Krok 2: Spusťte službu, pokud je zastavena
+#### Krok 2: Spusťte zastavenou službu
 ```bash
-foundry service start
+foundry server start
 ```
 
-#### Krok 3: Ověřte endpoint
+#### Krok 3: Ověřte koncový bod
 ```bash
 # Check what port the service is using
-foundry service status
+foundry server status
 
 # Test with curl (adjust port if different)
-curl http://localhost:59959/health
-curl http://localhost:55769/health
+curl http://localhost:<port>/health
+curl http://localhost:<port>/health
 ```
 
 #### Krok 4: Načtěte požadované modely
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-#### Krok 5: Restartujte kernel notebooku
-Po spuštění služby a načtení modelů restartujte kernel notebooku a znovu spusťte všechny buňky.
+#### Krok 5: Restartujte jádro notebooku
+Po spuštění služby a načtení modelů restartujte jádro notebooku a znovu spusťte všechny buňky.
 
 ---
 
-### 🔴 Model Not Found in Catalog
+### 🔴 Model nebyl nalezen v katalogu
 
 **Chybová zpráva:**
 ```
-ValueError: Model phi-3.5-mini-cpu not found in the catalog.
+ValueError: Model phi-3.5-mini not found in the catalog.
 [ERROR] Model 'phi-4-mini' not found in the catalog
 ```
 
-**Příčina:** Model není stažen nebo načten v Foundry Local.
+**Příčina:** Model není stažený ani načtený ve Foundry Local.
 
 **Řešení:**
 
 #### Možnost 1: Stáhněte a načtěte modely
 ```bash
 # List available models
-foundry model ls
+foundry model list
 
 # Download the model if not present
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
 # Load the model into memory
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
 #### Možnost 2: Použijte režim automatického výběru
-Aktualizujte svůj CATALOG tak, aby používal základní názvy modelů (bez přípony `-cpu`):
+Upravte CATALOG tak, aby používal názvy základních modelů (bez `-cpu` přípony):
 
 ```python
 CATALOG = {
@@ -144,25 +144,25 @@ CATALOG = {
 }
 ```
 
-Foundry Local SDK automaticky vybere nejlepší variantu (CPU, GPU nebo NPU) pro váš hardware.
+Foundry Local SDK automaticky vybere nejvhodnější variantu (CPU, GPU nebo NPU) pro váš hardware.
 
 ---
 
-### 🔴 HttpResponseError: 500 - Failed Loading Model
+### 🔴 HttpResponseError: 500 – Načtení modelu se nezdařilo
 
 **Chybová zpráva:**
 ```
 HttpResponseError: 500 - Failed loading model
 ```
 
-**Příčina:** Soubor modelu je poškozen nebo není kompatibilní s hardwarem.
+**Příčina:** Soubor modelu je poškozený nebo nekompatibilní s hardwarem.
 
 **Řešení:**
 
-#### Znovu stáhněte model
+#### Stáhněte model znovu
 ```bash
 # Remove corrupted model
-foundry model remove phi-3.5-mini
+foundry cache remove phi-3.5-mini
 
 # Download fresh copy
 foundry model download phi-3.5-mini
@@ -171,158 +171,159 @@ foundry model download phi-3.5-mini
 #### Použijte jinou variantu
 ```bash
 # Try CPU variant instead
-foundry model download phi-3.5-mini-cpu
+foundry run phi-3.5-mini
 ```
 
 ---
 
-### 🔴 ImportError: No Module Found
+### 🔴 ImportError: Modul nebyl nalezen
 
 **Chybová zpráva:**
 ```
-ModuleNotFoundError: No module named 'foundry_local'
+ModuleNotFoundError: No module named 'foundry_local_sdk'
 ```
 
-**Příčina:** Balíček foundry-local-sdk není nainstalován.
+**Příčina:** Balíček foundry-local-sdk není nainstalovaný.
 
 **Řešení:**
 
 ```bash
 # Install SDK
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 
 # Verify installation
 pip show foundry-local-sdk
-python -c "from foundry_local import FoundryLocalManager; print('SDK OK')"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; print('SDK OK')"
 ```
 
 ---
 
-### � Pomalejší první požadavek
+### � Pomalý první požadavek
 
-**Příznak:** První dokončení trvá více než 30 sekund, následující požadavky jsou rychlé.
+**Příznak:** První dokončení trvá déle než 30 sekund, další požadavky jsou rychlé.
 
-**Příčina:** Toto je normální chování - služba načítá model do paměti při prvním požadavku.
+**Příčina:** Jde o běžné chování – při prvním požadavku služba načítá model do paměti.
 
 **Řešení:**
 
 #### Předem načtěte modely
 ```bash
-# Download and load all models you'll use before running notebooks
+# Download models you'll use before running notebooks
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+# Load the models you need
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
-#### Nechte službu běžet
+#### Nechte službu spuštěnou
 ```bash
 # Start service manually and leave it running
-foundry service start
+foundry server start
 ```
 
 ---
 
-## Specifické problémy pro Session 04
+## Specifické problémy lekce 04
 
-### Nesprávná konfigurace portu
+### Nesprávné nastavení portu
 
-**Problém:** Notebook se připojuje k nesprávnému portu (55769 vs 59959 vs 57127)
+**Problém:** Notebook používá zastaralý nebo nesprávný koncový bod.
 
 **Řešení:**
 
-1. Zjistěte, který port používá Foundry Local:
+1. Zjistěte, který koncový bod Foundry Local používá:
 ```bash
-foundry service status
-# Note the port number displayed
+foundry server status
+# Use the URL shown in the status output.
 ```
 
-2. Aktualizujte buňku 10 v notebooku:
+2. Upravte buňku 10 v notebooku:
 ```python
-ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:59959/v1')
-# Replace 59959 with your actual port
+ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:<port>/v1')
+# Replace <port> with your actual port
 ```
 
-3. Restartujte kernel a znovu spusťte buňky 6, 8, 10, 12, 16, 20, 22
+3. Restartujte jádro a znovu spusťte buňky 6, 8, 10, 12, 16, 20, 22
 
 ---
 
 ### Nesprávný výběr modelu
 
-**Problém:** Notebook zobrazuje gpt-oss-20b nebo qwen2.5-7b místo qwen2.5-3b
+**Problém:** Notebook zobrazuje gpt-oss-20b nebo qwen2.5-7b místo qwen2.5-1.5b
 
 **Řešení:**
 
-1. Restartujte kernel notebooku (vymaže starý stav proměnných)
-2. Znovu spusťte buňku 10 (nastavení aliasů modelů)
-3. Znovu spusťte buňku 12 (zobrazení konfigurace)
-4. **Ověřte:** Buňka 12 by měla zobrazit `LLM Model: qwen2.5-3b`
+1. Restartujte jádro notebooku (vymaže starý stav proměnných)
+2. Spusťte znovu buňku 10 (Nastavte aliasy modelů)
+3. Spusťte znovu buňku 12 (Zobrazte konfiguraci)
+4. **Ověřte:** buňka 12 by měla zobrazit `LLM Model: qwen2.5-1.5b`
 
 ---
 
 ### Diagnostická buňka selhává
 
-**Problém:** Buňka 16 zobrazuje "❌ Foundry Local service not found!"
+**Problém:** Buňka 16 zobrazuje „❌ Služba Foundry Local nebyla nalezena!"
 
 **Řešení:**
 
-1. Ověřte, že služba běží:
+1. Ověřte, zda je služba spuštěná:
 ```bash
-foundry service status
+foundry server status
 ```
 
-2. Otestujte endpoint ručně:
+2. Ručně otestujte koncový bod:
 ```bash
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
 3. Pokud curl funguje, ale notebook ne:
-   - Restartujte kernel notebooku
-   - Znovu spusťte buňky v pořadí: 6, 8, 10, 12, 14, 16
+   - Restartujte jádro notebooku
+   - Spusťte buňky znovu v tomto pořadí: 6, 8, 10, 12, 14, 16
 
 4. Pokud curl selže:
-   - Spusťte službu: `foundry service start`
-   - Načtěte modely: `foundry model run phi-4-mini` a `foundry model run qwen2.5-3b`
+   - Spusťte službu: `foundry server start`
+   - Načtěte modely: `foundry run phi-4-mini` a `foundry run qwen2.5-1.5b`
 
 ---
 
-### Pre-flight Check selhává
+### Kontrola před spuštěním selhává
 
-**Problém:** Buňka 20 zobrazuje chyby připojení, i když diagnostika prošla
+**Problém:** Buňka 20 zobrazuje chyby připojení, přestože diagnostika proběhla úspěšně
 
 **Řešení:**
 
-1. Zkontrolujte, zda jsou modely načteny:
+1. Zkontrolujte, zda jsou modely načtené:
 ```bash
-foundry model ls
-# Should show phi-4-mini and qwen2.5-3b
+foundry model list
+# Should show phi-4-mini and qwen2.5-1.5b
 ```
 
 2. Pokud modely chybí:
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
-3. Znovu spusťte buňku 20 po načtení modelů
+3. Po načtení modelů spusťte znovu buňku 20
 
 ---
 
-### Porovnání selhává s hodnotami None
+### Porovnání selhává a vrací hodnoty None
 
-**Problém:** Buňka 22 se dokončí, ale zobrazuje latenci jako None
+**Problém:** Buňka 22 se dokončí, ale jako latenci zobrazuje None
 
 **Řešení:**
 
-1. Zkontrolujte, zda pre-flight prošel (buňka 20)
-2. Znovu spusťte buňku 22 - modely se mohou při prvním požadavku zahřívat
-3. Ověřte, že oba modely jsou načteny: `foundry model ls`
+1. Nejprve ověřte, že kontrola před spuštěním proběhla úspěšně (buňka 20)
+2. Spusťte znovu buňku 22 – při prvním požadavku se modely možná musí zahřát
+3. Ověřte, zda jsou načtené oba modely: `foundry model list`
 
 ---
 
-## Specifické problémy pro Session 05
+## Specifické problémy lekce 05
 
 ### Agent používá nesprávný model
 
@@ -337,47 +338,47 @@ print(f"Researcher: {researcher.model_id}")
 print(f"Editor: {editor.model_id}")
 ```
 
-Restartujte kernel, pokud jsou modely nesprávné.
+Pokud jsou modely nesprávné, restartujte jádro.
 
 ---
 
-### Přetečení paměťového kontextu
+### Přetečení kontextu paměti
 
-**Problém:** Odezvy agenta se postupně zhoršují
+**Problém:** Odpovědi agenta se postupem času zhoršují
 
-**Řešení:** Již automaticky řešeno - agenti uchovávají pouze posledních 6 zpráv v paměti.
+**Řešení:** Toto se již řeší automaticky – agenti si v paměti ponechávají pouze posledních 6 zpráv.
 
 ---
 
-## Specifické problémy pro Session 06
+## Specifické problémy lekce 06
 
-### Zmatek mezi modely CPU a GPU
+### Záměna modelu pro CPU a GPU
 
-**Problém:** Zobrazení chyb CUDA při použití výchozí konfigurace
+**Problém:** Při použití výchozí konfigurace dochází k chybám CUDA
 
-**Řešení:** Výchozí konfigurace nyní používá modely pro CPU. Pokud vidíte chyby CUDA:
+**Řešení:** Výchozí konfigurace nyní používá modely pro CPU. Pokud se zobrazují chyby CUDA:
 
 1. Ověřte, že používáte výchozí katalog pro CPU:
 ```python
 # Cell should show CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
-2. Restartujte kernel a znovu spusťte všechny buňky
+2. Restartujte jádro a znovu spusťte všechny buňky
 
 ---
 
-### Detekce záměru nefunguje
+### Rozpoznávání záměru nefunguje
 
-**Problém:** Výzvy jsou směrovány na nesprávné modely
+**Problém:** Výzvy se směrují k nesprávným modelům
 
 **Řešení:**
 
-Otestujte detekci záměru:
+Otestujte rozpoznávání záměru:
 ```python
 # Run the intent detection test cell
 for prompt in test_prompts:
@@ -385,50 +386,50 @@ for prompt in test_prompts:
     print(f"{prompt[:50]}... → {intent}")
 ```
 
-Aktualizujte RULES, pokud je třeba upravit vzory.
+Pokud je potřeba upravit vzory, aktualizujte RULES.
 
 ---
 
 ## Problémy specifické pro hardware
 
-### NVIDIA GPU
+### GPU NVIDIA
 
-**Zkontrolujte stav GPU:**
+**Kontrola stavu GPU:**
 ```bash
 nvidia-smi
 ```
 
 **Běžné problémy:**
-- **Zastaralý ovladač:** Aktualizujte ovladače NVIDIA
-- **Nesoulad verzí CUDA:** Přeinstalujte Foundry Local
-- **Fragmentovaná paměť GPU:** Restartujte systém
+- **Zastaralý ovladač**: Aktualizujte ovladače NVIDIA
+- **Neshoda verze CUDA**: Přeinstalujte Foundry Local
+- **Fragmentovaná paměť GPU**: Restartujte systém
 
-### Qualcomm NPU
+### NPU Qualcomm
 
-**Zkontrolujte stav NPU:**
+**Kontrola stavu NPU:**
 ```bash
 foundry device info
 ```
 
 **Běžné problémy:**
-- **Ovladače NPU nejsou nainstalovány:** Nainstalujte ovladače Qualcomm NPU
-- **Varianta NPU není dostupná:** Použijte variantu pro CPU
-- **Příliš stará verze Windows:** Aktualizujte na nejnovější Windows 11
+- **Ovladače NPU nejsou nainstalované**: Nainstalujte ovladače NPU Qualcomm
+- **Varianta NPU není k dispozici**: Použijte variantu pro CPU
+- **Verze Windows je příliš stará**: Aktualizujte Windows 11 na nejnovější verzi
 
 ### Systémy pouze s CPU
 
 **Doporučené modely:**
 ```python
 CATALOG = {
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','general'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','general'],'priority':2},
 }
 ```
 
 **Tipy pro výkon:**
 - Používejte nejmenší modely
 - Snižte max_tokens
-- Buďte trpěliví při prvním požadavku
+- Při prvním požadavku počítejte s delší dobou čekání
 
 ---
 
@@ -437,10 +438,10 @@ CATALOG = {
 ### Zkontrolujte vše
 ```bash
 # Service status
-foundry service status
+foundry server status
 
 # List models
-foundry model ls
+foundry model list
 
 # Device info
 foundry device info
@@ -449,14 +450,14 @@ foundry device info
 foundry --version
 
 # Health check
-curl http://localhost:55769/health
+curl http://localhost:<port>/health
 ```
 
 ### V Pythonu
 ```python
 # Check SDK import
 try:
-    from foundry_local import FoundryLocalManager
+    from foundry_local_sdk import Configuration, FoundryLocalManager
     print('✓ SDK imported')
 except ImportError as e:
     print(f'✗ SDK import failed: {e}')
@@ -465,7 +466,7 @@ except ImportError as e:
 from openai import OpenAI
 
 try:
-    client = OpenAI(base_url='http://localhost:59959/v1', api_key='test')
+    client = OpenAI(base_url='http://localhost:<port>/v1', api_key='test')
     models = client.models.list()
     print(f'✓ Service reachable, {len(list(models.data))} models available')
 except Exception as e:
@@ -474,94 +475,96 @@ except Exception as e:
 
 ---
 
-## Jak získat pomoc
+## Kde získat pomoc
 
-### 1. Zkontrolujte logy
+### 1. Zkontrolujte protokoly
 ```bash
 # Windows
-foundry service logs
+foundry server logs
 
 # Or check Windows Event Viewer
 # Application Logs -> Microsoft-FoundryLocal
 ```
 
-### 2. GitHub Issues
+### 2. Problémy na GitHubu
 - Vyhledejte existující problémy: https://github.com/microsoft/Foundry-Local/issues
-- Vytvořte nový problém s:
-  - Chybovou zprávou (celý text)
-  - Výstupem `foundry service status`
-  - Výstupem `foundry --version`
-  - Informacemi o GPU/NPU (nvidia-smi, atd.)
-  - Kroky k reprodukci
+- Vytvořte nový problém a uveďte:
+  - Chybovou zprávu (celý text)
+  - Výstup příkazu `foundry server status`
+  - Výstup příkazu `foundry --version`
+  - informace o GPU/NPU (například nvidia-smi.)
+  - Postup k reprodukci problému
 
 ### 3. Dokumentace
-- **Hlavní repozitář:** https://github.com/microsoft/Foundry-Local
-- **Python SDK:** https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- **CLI Reference:** https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
-- **Troubleshooting:** https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-troubleshooting.md
+- **Hlavní úložiště**: https://github.com/microsoft/Foundry-Local
+- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **Referenční příručka CLI**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
+- **Řešení problémů**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-troubleshooting.md
 
 ---
 
 ## Kontrolní seznam rychlých oprav
 
-Když se něco pokazí, zkuste postupně:
+Když se něco pokazí, zkuste postupně následující kroky:
 
-- [ ] Zkontrolujte, zda služba běží: `foundry service status`
-- [ ] Restartujte službu: `foundry service stop && foundry service start`
-- [ ] Ověřte, že model existuje: `foundry model ls | grep phi-4-mini`
-- [ ] Načtěte požadované modely: `foundry model run phi-4-mini`
-- [ ] Zkontrolujte paměť GPU: `nvidia-smi` (pokud NVIDIA)
-- [ ] Vyzkoušejte variantu pro CPU: Použijte `phi-4-mini-cpu` místo `phi-4-mini`
-- [ ] Restartujte kernel notebooku
+- [ ] Zkontrolujte, zda je služba spuštěná: `foundry server status`
+- [ ] Restartujte službu: `foundry server stop && foundry server start`
+- [ ] Ověřte, zda model existuje: `foundry model list | grep phi-4-mini`
+- [ ] Načtěte požadované modely: `foundry run phi-4-mini`
+- [ ] Zkontrolujte paměť GPU: `nvidia-smi` (pokud používáte NVIDIA)
+- [ ] Použijte základní alias podporující CPU, například `qwen3-0.6b`; katalog vybere variantu
+- [ ] Restartujte jádro notebooku
 - [ ] Vymažte výstupy notebooku a znovu spusťte všechny buňky
-- [ ] Přeinstalujte SDK: `pip install --upgrade --force-reinstall foundry-local-sdk`
-- [ ] Restartujte systém (poslední možnost)
+- [ ] Přeinstalujte SDK: `pip install --upgrade --force-reinstall foundry-local-sdk==2.5.0`
+- [ ] Restartujte systém (jako poslední možnost)
 
 ---
 
-## Tipy pro prevenci
+## Tipy, jak problémům předcházet
 
-### Nejlepší postupy
+### Osvědčené postupy
 
 1. **Vždy nejprve zkontrolujte službu:**
    ```bash
-   foundry service status
+   foundry server status
    ```
 
-2. **Používejte varianty pro CPU jako výchozí:**
+2. **Ve výchozím nastavení používejte varianty pro CPU:**
    ```python
    CATALOG = {
-       'phi-4-mini-cpu': {...},
-       'qwen2.5-0.5b-cpu': {...},
+       'qwen3-0.6b': {...},
+       'qwen2.5-0.5b': {...},
    }
    ```
 
-3. **Předem načtěte modely před spuštěním notebooků:**
+3. **Před spuštěním notebooků modely předem načtěte:**
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-3b
+   foundry run phi-4-mini
+   foundry run qwen2.5-1.5b
    ```
 
-4. **Nechte službu běžet:**
-   - Zbytečně nezastavujte/spouštějte službu
-   - Nechte ji běžet na pozadí mezi relacemi
+4. **Nechte službu spuštěnou:**
+   - Zbytečně/nezastavujte ani nespouštějte službu
+   - Mezi jednotlivými relacemi ji nechte běžet na pozadí
 
-5. **Monitorujte zdroje:**
-   - Zkontrolujte paměť GPU před spuštěním
+5. **Sledujte využití prostředků:**
+   - Před spuštěním zkontrolujte paměť GPU
    - Zavřete nepotřebné aplikace využívající GPU
    - Použijte Správce úloh / nvidia-smi
 
 6. **Pravidelně aktualizujte:**
    ```bash
    winget upgrade Microsoft.FoundryLocal
-   pip install --upgrade foundry-local-sdk
+   pip install --upgrade foundry-local-sdk==2.5.0
    ```
 
 ---
 
-**Poslední aktualizace:** 8. října 2025
+**Naposledy aktualizováno:** 8. října 2025
 
 ---
 
-**Upozornění**:  
-Tento dokument byl přeložen pomocí služby AI pro překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Nejsme zodpovědní za jakékoli nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,15 +1,15 @@
-# Foundry Local na Windows a Mac
+# Foundry Local ve Windows a na Macu
 
-Tento průvodce vám pomůže nainstalovat, spustit a integrovat Microsoft Foundry Local na Windows a Mac. Všechny kroky a příkazy jsou ověřeny podle dokumentace Microsoft Learn.
+Tato příručka vám pomůže nainstalovat a spustit Microsoft Foundry Local a integrovat ho ve Windows a na Macu. Všechny kroky a příkazy jsou ověřeny podle dokumentace Microsoft Learn.
 
 - Začínáme: https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started
 - Architektura: https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture
-- Referenční příručka CLI: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
-- Integrace SDK: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
-- Kompilace HF modelů (BYOM): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
-- Windows AI: Lokální vs cloud: https://learn.microsoft.com/windows/ai/cloud-ai#key-decision-factors-for-app-developers
+- Reference CLI: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
+- Integrace sad SDK: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
+- Kompilace modelů HF (BYOM): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
+- Windows AI: místní vs. cloudové: https://learn.microsoft.com/windows/ai/cloud-ai#key-decision-factors-for-app-developers
 
-## 1) Instalace / Aktualizace na Windows
+## 1) Instalace / Aktualizace ve Windows
 
 - Instalace:
 ```cmd
@@ -26,7 +26,7 @@ foundry --version
      
 **Instalace / Mac**
 
-**MacOS**: 
+**macOS**: 
 Otevřete terminál a spusťte následující příkaz:
 ```bash
    brew tap microsoft/foundrylocal
@@ -39,33 +39,35 @@ Otevřete terminál a spusťte následující příkaz:
 ```cmd
 foundry model --help
 foundry model list
-foundry model run gpt-oss-20b
+foundry run qwen3-0.6b
 ```
 - Služba:
 ```cmd
-foundry service --help
-foundry service status
-foundry service ps
+foundry server --help
+foundry server status
+foundry status
 ```
-- Cache:
+- Mezipaměť:
 ```cmd
 foundry cache --help
 foundry cache list
 ```
 
 Poznámky:
-- Služba poskytuje REST API kompatibilní s OpenAI. Port koncového bodu je dynamicky přidělen; použijte `foundry service status` pro jeho zjištění.
-- Pro pohodlí použijte SDK; automaticky zajišťují zjištění koncového bodu, kde je to podporováno.
+- Služba zpřístupňuje REST API kompatibilní s OpenAI. Port koncového bodu se přiděluje dynamicky; použijte `foundry server status` pro jeho zjištění.
+- Pro větší pohodlí používejte sady SDK; tam, kde je to podporováno, automaticky zjistí koncový bod.
+- Ve Windows ve Foundry Local v2.5.0 se alias small-chat `qwen3-0.6b` překládá na `qwen3-0.6b-generic-cpu:4`. Alias použijte s CLI a přeložené ID varianty v požadavcích kompatibilních s OpenAI. Položky katalogu a dostupné varianty závisejí na zařízení, hardwaru a dostupnosti katalogu; zkontrolujte `foundry model list` na cílovém počítači.
+- Viz [poznámky k vydání Foundry Local v2.5.0](https://github.com/microsoft/Foundry-Local/releases/tag/v2.5.0), [rychlé úvody k sadám SDK v2.5.0](https://github.com/microsoft/foundry-local/blob/releases/rel-2.5.0/README.md), a [aktuální referenční příručku k sadám SDK](https://learn.microsoft.com/en-us/azure/foundry-local/reference/reference-sdk-current).
 
-## 3) Zjištění lokálního koncového bodu (Dynamický port)
+## 3) Zjištění místního koncového bodu (Dynamický port)
 
-Foundry Local při každém spuštění služby přiděluje dynamický port:
+Foundry Local při každém spuštění služby přiřadí dynamický port:
 ```cmd
-foundry service status
+foundry server status
 ```
-Použijte hlášený `http://localhost:<PORT>` jako svůj `base_url` s cestami kompatibilními s OpenAI (například `/v1/chat/completions`).
+Použijte uvedený `http://localhost:<PORT>` jako svou `base_url` s cestami kompatibilními s OpenAI (například `/v1/chat/completions`).
 
-## 4) Rychlý test pomocí OpenAI Python SDK
+## 4) Rychlý test pomocí sady OpenAI Python SDK
 
 ```cmd
 set BASE_URL=http://localhost:PORT
@@ -73,57 +75,59 @@ python - <<PY
 from openai import OpenAI
 client = OpenAI(base_url="%BASE_URL%/v1", api_key="")
 resp = client.chat.completions.create(
-    model="gpt-oss-20b",
+    model="qwen3-0.6b-generic-cpu:4",
     messages=[{"role":"user","content":"Say hello from Foundry Local."}],
     max_tokens=64,
 )
 print(resp.choices[0].message.content)
 PY
 ```
-Reference:
-- Integrace SDK: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
+Odkazy:
+- Integrace sad SDK: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
 
-## 5) Vlastní model (Kompilace pomocí Olive)
+## 5) Použití vlastního modelu (Kompilace pomocí Olive)
 
-Pokud potřebujete model, který není v katalogu, zkompilujte jej do ONNX pro Foundry Local pomocí Olive.
+Pokud potřebujete model, který není v katalogu, zkompilujte ho pomocí Olive do formátu ONNX pro Foundry Local.
 
-Vysoká úroveň procesu (podrobné kroky viz dokumentace):
+Základní postup (postup najdete v dokumentaci):
 ```cmd
 foundry cache cd models
 foundry cache list
-foundry model run llama-3.2 --verbose
+foundry run qwen3-0.6b
 ```
 Dokumentace:
 - Kompilace BYOM: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
 
-## 6) Řešení problémů
+## 6) Řešení potíží
 
-- Kontrola stavu služby a logů:
+- Zkontrolujte stav služby a protokoly:
 ```cmd
-foundry service status
-foundry service diag
+foundry server status
+foundry status
 ```
-- Vymazání nebo přesun cache:
+- Vymažte nebo přesuňte mezipaměť:
 ```cmd
 foundry cache list
 foundry cache remove <model>
 foundry cache cd <path>
 ```
-- Aktualizace na nejnovější preview:
+- Aktualizujte na nejnovější preview:
 ```cmd
 winget upgrade --id Microsoft.FoundryLocal
 ```
 
-## 7) Související zkušenosti vývojářů na Windows
+## 7) Související témata prostředí Windows Developer
 
-- Možnosti lokální vs cloudové AI na Windows, včetně Foundry Local a Windows ML:
+- Možnosti místní a cloudové AI ve Windows, včetně Foundry Local a Windows ML:
   https://learn.microsoft.com/windows/ai/cloud-ai#key-decision-factors-for-app-developers
-- AI Toolkit pro VS Code s Foundry Local (použijte `foundry service status` pro získání URL koncového bodu pro chat):
+- Sada nástrojů AI Toolkit pro VS Code s Foundry Local (použijte `foundry server status` k získání adresy URL koncového bodu chatu):
   https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture#key-components
 
-[Další vývojář na Windows](./windowdeveloper.md)
+[Další informace pro vývojáře Windows](./windowdeveloper.md)
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

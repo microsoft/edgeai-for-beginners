@@ -1,57 +1,57 @@
-# Sura ya 06: Mifumo ya Wakala wa SLM: Muhtasari wa Kina
+# Sura ya 06: Mifumo ya Mawakala wa SLM: Muhtasari wa Kina
 
-Mandhari ya akili bandia yanapitia mabadiliko makubwa tunapohama kutoka kwa chatbots rahisi hadi mawakala wa AI wenye uwezo mkubwa wanaotumia Small Language Models (SLMs). Mwongozo huu wa kina unachunguza vipengele vitatu muhimu vya mifumo ya kisasa ya wakala wa SLM: dhana za msingi na mikakati ya utekelezaji, uwezo wa kuita kazi, na ujumuishaji wa Mapinduzi ya Model Context Protocol (MCP).
+Sura hii inatambulisha mawakala wa AI na Modeli Ndogo za Lugha (SLM) kupitia masomo matatu: dhana za mawakala na muunganisho wa ndani ulioandikwa nyaraka, kuita vitendaji, na Itifaki ya Muktadha wa Modeli (MCP). Mifano inatofautisha Python inayoweza kuendeshwa na ulinganisho wa dhana ili uweze kuhakiki kila API kulingana na nyaraka zake za sasa.
 
-## [Sehemu ya 1: Misingi ya Mawakala wa AI na Small Language Models](./01.IntroduceAgent.md)
+## [Sehemu ya 1: Misingi ya Mawakala wa AI na Modeli Ndogo za Lugha](./01.IntroduceAgent.md)
 
-Sehemu ya kwanza inaweka msingi wa uelewa wa mawakala wa AI na Small Language Models, ikitaja mwaka wa 2025 kama mwaka wa mawakala wa AI kufuatia enzi ya chatbots ya 2023 na kuongezeka kwa copilot mwaka wa 2024. Sehemu hii inatambulisha **mifumo ya AI ya wakala** inayofikiria, kuamua, kupanga, kutumia zana, na kutekeleza majukumu kwa usaidizi mdogo wa binadamu.
+Sehemu ya kwanza inatambulisha dhana za mawakala, modeli ndogo, na changamoto za uwekaji kwenye vifaa vya pembeni. Inajumuisha mfano mmoja wa Python wenye nyaraka unaotumia Microsoft Agent Framework pamoja na Foundry Local. Ulinganisho na mazingira mengine ya utekelezaji ni wa dhana tu, si maagizo ya usakinishaji wala mifano ya API iliyothibitishwa.
 
-### Dhana Muhimu Zinazojadiliwa:
-- **Mfumo wa Uainishaji wa Mawakala**: Kutoka kwa mawakala wa reflex rahisi hadi mawakala wa kujifunza, ikitoa uainishaji wa kina kwa hali tofauti za kompyuta
-- **Misingi ya SLM**: Kufafanua Small Language Models kama mifano yenye vigezo chini ya bilioni 10 inayoweza kufanya uchambuzi wa vitendo kwenye vifaa vya watumiaji
-- **Mikakati ya Uboreshaji wa Juu**: Kujadili muundo wa GGUF, mbinu za quantization (Q4_K_M, Q5_K_S, Q8_0), na mifumo iliyoboreshwa kwa vifaa kama Llama.cpp na Apple MLX
-- **Faida na Hasara za SLM dhidi ya LLM**: Kuonyesha kupunguzwa kwa gharama kwa 10-30× na SLMs huku zikidumisha ufanisi kwa 70-80% ya majukumu ya kawaida ya wakala
+### Dhana Muhimu Zinazoshughulikiwa:
+- **Dhana za mawakala**: Jinsi modeli, zana na programu zinavyofanya kazi pamoja
+- **Misingi ya SLM**: Jinsi ukubwa na uwezo wa modeli ya ndani unavyoathiri mahitaji ya kifaa
+- **Changamoto za uwekaji kwenye vifaa vya pembeni**: Mazingatio kuhusu miundo ya modeli, maunzi na uendeshaji wa modeli za ndani
+- **Muunganisho wenye nyaraka**: Mfano wa Python wa kuunganisha wakala na Foundry Local
 
-Sehemu hii inahitimisha kwa mikakati ya utekelezaji wa vitendo kwa kutumia Ollama, VLLM, na suluhisho za Microsoft za vifaa vya ukingo, ikianzisha SLMs kama mustakabali wa utekelezaji wa AI wa wakala wa gharama nafuu na unaohifadhi faragha.
+Somo linaeleza mbinu nyingine za mazingira ya utekelezaji kwa kiwango cha dhana. Halidai kwamba uchakataji wa ndani pekee huhakikisha faragha, usalama au utendakazi bila muunganisho wa intaneti.
 
-## [Sehemu ya 2: Kuita Kazi katika Small Language Models](./02.FunctionCalling.md)
+## [Sehemu ya 2: Kuita Vitendaji katika Modeli Ndogo za Lugha](./02.FunctionCalling.md)
 
-Sehemu ya pili inaingia kwa kina katika **uwezo wa kuita kazi**, utaratibu unaobadilisha mifano ya lugha tuli kuwa mawakala wa AI wenye nguvu wanaoweza kuingiliana na ulimwengu halisi. Uchambuzi huu wa kiufundi unashughulikia mtiririko mzima kutoka kwa kugundua nia hadi ujumuishaji wa majibu.
+Sehemu ya pili inachunguza kwa kina **uwezo wa kuita vitendaji**, utaratibu unaobadilisha modeli tuli za lugha kuwa mawakala mahiri wa AI wanaoweza kuingiliana na ulimwengu halisi. Uchambuzi huu wa kina wa kiufundi unashughulikia mtiririko mzima wa kazi, kuanzia kugundua nia hadi kuunganisha majibu.
 
 ### Maeneo Muhimu ya Utekelezaji:
-- **Mtiririko wa Mfumo**: Uchambuzi wa kina wa ujumuishaji wa zana, ufafanuzi wa kazi, kugundua nia, kizazi cha matokeo ya JSON, na utekelezaji wa nje
-- **Utekelezaji Maalum wa Jukwaa**: Mwongozo wa kina kwa Phi-4-mini na Ollama, kuita kazi kwa Qwen3, na ujumuishaji wa Microsoft Foundry Local
-- **Mifano ya Juu**: Mifumo ya ushirikiano wa mawakala wengi, uteuzi wa zana za nguvu, na mifumo ya ujumuishaji wa biashara yenye utunzaji wa makosa wa kina
-- **Masuala ya Uzalishaji**: Kuweka mipaka ya kiwango, ukaguzi wa kumbukumbu, hatua za usalama, na mikakati ya uboreshaji wa utendaji
+- **Mtiririko wa Kazi wa Kimfumo**: Uchunguzi wa kina wa uunganishaji wa zana, ufafanuzi wa vitendaji, ugunduzi wa nia, utengenezaji wa matokeo ya JSON na utekelezaji wa nje
+- **Muunganisho wa Foundry Local**: Mfano wa Python unaotumia SDK ya sasa na muundo wa ombi la kuita zana unaooana na OpenAI
+- **Miundo ya Dhana**: Mifano ya zana maalum, mtiririko wa kazi wa hatua nyingi na uthibitishaji unaofanywa na programu
+- **Mazingatio ya Uzalishaji**: Udhibiti wa kiwango cha maombi, uwekaji wa kumbukumbu za ukaguzi, hatua za usalama na mikakati ya kuboresha utendaji
 
-Sehemu hii inatoa uelewa wa kinadharia na mifumo ya utekelezaji wa vitendo, ikiruhusu watengenezaji kujenga mifumo thabiti ya kuita kazi inayoweza kushughulikia kila kitu kutoka kwa miito rahisi ya API hadi mtiririko wa kazi wa hatua nyingi wa biashara.
+Somo linatofautisha mfano wa Foundry Local unaoweza kuendeshwa na miunganisho ya dhana au inayopangishwa nje, ambayo huhitaji usanidi wake wa sasa wa vifurushi na huduma.
 
-## [Sehemu ya 3: Ujumuishaji wa Model Context Protocol (MCP)](./03.IntroduceMCP.md)
+## [Sehemu ya 3: Itifaki ya Muktadha wa Modeli (MCP) Muunganisho](./03.IntroduceMCP.md)
 
-Sehemu ya mwisho inatambulisha **Model Context Protocol (MCP)**, mfumo wa mapinduzi unaosawazisha jinsi mifano ya lugha inavyoshirikiana na zana na mifumo ya nje. Sehemu hii inaonyesha jinsi MCP inavyounda daraja kati ya mifano ya AI na ulimwengu halisi kupitia itifaki zilizoainishwa vizuri.
+Sehemu ya mwisho inatambulisha **Itifaki ya Muktadha wa Modeli (MCP)**, kiwango huria cha kuunganisha programu za AI na zana na data. Mifano yake inatumia SDK rasmi ya Python `mcp` 2.3.0 na inashughulikia stdio pamoja na usafirishaji wa sasa wa Streamable HTTP.
 
-### Vipengele vya Ujumuishaji:
-- **Muundo wa Itifaki**: Muundo wa mfumo wa tabaka unaoshughulikia tabaka za programu, mteja wa LLM, mteja wa MCP, na tabaka za usindikaji wa zana
-- **Msaada wa Backend Nyingi**: Utekelezaji rahisi unaounga mkono Ollama (maendeleo ya ndani) na vLLM (uzalishaji)
-- **Itifaki za Muunganisho**: Hali ya STDIO kwa mawasiliano ya moja kwa moja ya mchakato na hali ya SSE kwa utiririshaji wa msingi wa HTTP
-- **Matumizi ya Ulimwengu Halisi**: Mifano ya kiotomatiki ya wavuti, usindikaji wa data, na ujumuishaji wa API na utunzaji wa makosa wa kina
+### Mambo Muhimu ya Muunganisho:
+- **Muundo wa itifaki**: Wapangishaji, wateja, seva, na zana, rasilimali na vidokezo wanavyotoa
+- **Mtiririko wa sasa wa itifaki**: Metadata ya ugunduzi, maombi ya HTTP POST yasiyo na hali, na majibu yanayohusiana na ombi
+- **Usafirishaji**: stdio kwa michakato midogo ya ndani na Streamable HTTP kwa ufikiaji wa mtandao; mkondo wa zamani wa GET ni wa urithi
+- **Usalama**: Uthibitishaji wa Origin, uunganishaji wa ndani, uthibitishaji wa utambulisho, matokeo ya zana zisizoaminika na utenganishaji salama
 
-Ujumuishaji wa MCP unaonyesha jinsi SLMs zinavyoweza kuimarishwa na uwezo wa nje, kufidia idadi yao ndogo ya vigezo kupitia utendaji ulioboreshwa huku zikidumisha faida za utekelezaji wa ndani na ufanisi wa rasilimali.
+MCP haitegemei ukubwa wa modeli wala mtoa huduma. Kuunganisha seva hakufanyi zana zake kuwa salama moja kwa moja; programu mwenyeji lazima ithibitishe matokeo na kudhibiti ruhusa.
 
-## Athari za Kistratejia
+## Athari za Kimkakati
 
-Pamoja, sehemu hizi tatu zinawasilisha mfumo wa kina wa kuelewa na kutekeleza mifumo ya wakala wa SLM. Mageuzi kutoka dhana za msingi kupitia kuita kazi hadi ujumuishaji wa MCP yanaonyesha njia wazi kuelekea utekelezaji wa AI ulio demokrasia ambapo:
+Kwa pamoja, sehemu hizi tatu hujenga uelewa kuanzia misingi ya mawakala, kupitia kuita vitendaji, hadi utangamano wa MCP:
 
-- **Ufanisi unakutana na uwezo** kupitia mifano midogo iliyoboreshwa
-- **Gharama nafuu** inaruhusu kupitishwa kwa wingi
-- **Itifaki zilizosawazishwa** zinahakikisha ushirikiano
-- **Utekelezaji wa ndani** unahifadhi faragha na kupunguza ucheleweshaji
+- **Uchaguzi wa modeli** husawazisha ubora wa kazi na vikwazo vya kifaa
+- **Zana zinazodhibitiwa na programu** zinaweza kupanua uwezo wa modeli
+- **MCP** hutoa itifaki ya pamoja ya kuunganisha wateja na seva
+- **Vidhibiti vya usalama** hubaki kuwa jukumu la programu na seva
 
-Maendeleo haya yanawakilisha si tu maendeleo ya kiteknolojia bali mabadiliko ya dhana kuelekea mifumo ya AI inayopatikana zaidi, yenye ufanisi, na ya vitendo inayoweza kufanya kazi kwa ufanisi katika mazingira yenye rasilimali chache huku ikitoa uwezo wa wakala wa hali ya juu.
-
-Mchanganyiko wa SLMs na mikakati ya juu ya utekelezaji, kuita kazi thabiti, na itifaki za ujumuishaji wa zana zilizosawazishwa unaiweka mifumo hii kama msingi wa kizazi kijacho cha mawakala wa AI ambao watabadilisha jinsi tunavyoshirikiana na kufaidika na akili bandia katika sekta na matumizi mbalimbali.
+Masomo yanatumia muunganisho wa ndani wenye nyaraka pale unapopatikana na kubainisha wazi miundo ya msimbo ambayo haijathibitishwa kuwa ni ya dhana tu. Thibitisha matoleo ya vifurushi, uwezo wa modeli na tabia ya usalama kabla ya kurekebisha mifano ili itumike kwenye programu.
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

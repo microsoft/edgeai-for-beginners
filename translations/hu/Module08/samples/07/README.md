@@ -1,28 +1,29 @@
-# Foundry Local mint API példa
+# Foundry Local API-ként – példa
 
-Ez a példa bemutatja, hogyan használható a Microsoft Foundry Local REST API szolgáltatásként az OpenAI SDK használata nélkül. Közvetlen HTTP integrációs mintákat mutat be a maximális irányítás és testreszabás érdekében.
+Ez a példa a Foundry Local v2 Python SDK-t használja katalógusmodellek betöltésére és az opcionális HTTP-szolgáltatás elindítására, majd közvetlen HTTP-integrációs mintákat mutat be.
 
 ## Áttekintés
 
-A Microsoft hivatalos Foundry Local mintái alapján ez a példa biztosítja:
-- Közvetlen REST API integrációt a FoundryLocalManager-rel
-- Egyedi HTTP kliens implementációt
-- Modellkezelést és állapotfigyelést
-- Streaming és nem-streaming válaszok kezelését
-- Gyártásra kész hibakezelést és újrapróbálkozási logikát
+A Microsoft hivatalos Foundry Local-mintái alapján ez a példa a következőket mutatja be:
+- Közvetlen REST API-integráció a FoundryLocalManager használatával
+- Egyéni HTTP-kliens megvalósítása
+- Modellkezelés és állapotfelügyelet
+- Streaming és nem streaming válaszok kezelése
+- Éles környezetben is használható hibakezelés és újrapróbálkozási logika
 
 ## Előfeltételek
 
-1. **Foundry Local telepítése**
+1. **A Foundry Local telepítése**
    ```powershell
    # Install from GitHub releases
    winget install Microsoft.FoundryLocal
    ```
 
-2. **Python függőségek**
+2. **Python-függőségek**
    ```bash
-   pip install foundry-local-sdk requests asyncio aiohttp
+   pip install foundry-local-sdk==2.5.0 requests aiohttp
    ```
+   Használja a Python 3.11–3.13-as verzióját a megosztott Module08 követelményfájllal.
 
 ## Architektúra
 
@@ -36,57 +37,56 @@ A Microsoft hivatalos Foundry Local mintái alapján ez a példa biztosítja:
 └─────────────────┘    └──────────────────┘    └─────────────────┘
 ```
 
-## Főbb jellemzők
+## Főbb funkciók
 
-### 1. **Közvetlen HTTP integráció**
-- Tiszta REST API hívások SDK függőségek nélkül
-- Egyedi hitelesítés és fejlécek
-- Teljes irányítás a kérés/válasz kezelés felett
+### 1. **Közvetlen HTTP-integráció**
+- Tiszta REST API-hívások SDK-függőségek nélkül
+- Egyéni hitelesítés és fejlécek
+- Teljes körű vezérlés a kérések/és válaszok kezelése felett
 
 ### 2. **Modellkezelés**
-- Dinamikus modell betöltés és eltávolítás
-- Állapotfigyelés és ellenőrzések
-- Teljesítménymetrikák gyűjtése
+- Modellek dinamikus betöltése és eltávolítása
+- Állapotfelügyelet és állapotellenőrzések
+- Teljesítménymutatók gyűjtése
 
-### 3. **Gyártási minták**
-- Újrapróbálkozási mechanizmusok exponenciális visszalépéssel
-- Áramkör-megszakító a hibatűrés érdekében
-- Átfogó naplózás és monitorozás
+### 3. **Éles környezetre jellemző minták**
+- Újrapróbálkozási mechanizmusok exponenciális várakozással
+- Megszakító mechanizmus a hibatűrés érdekében
+- Átfogó naplózás és felügyelet
 
 ### 4. **Rugalmas válaszkezelés**
 - Streaming válaszok valós idejű alkalmazásokhoz
-- Batch feldolgozás nagy áteresztőképességű forgatókönyvekhez
-- Egyedi válaszfeldolgozás és validáció
+- Kötegelt feldolgozás nagy áteresztőképességű helyzetekhez
+- Egyéni válaszfeldolgozás és -érvényesítés
 
 ## Használati példák
 
-### Alapvető API integráció
+### Alapvető API-integráció
 ```python
-from api_client import FoundryAPIClient
+from api_client import CompletionRequest, FoundryAPIClient, ResponseStatus
 
-# Initialize the API client
-client = FoundryAPIClient()
-
-# Simple completion
-response = await client.complete(
-    prompt="Explain quantum computing",
-    model="phi-4-mini",
-    max_tokens=500
-)
-print(response.content)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    response = await client.complete(
+        CompletionRequest(prompt="Explain quantum computing", max_tokens=500)
+    )
+    if response.status != ResponseStatus.SUCCESS:
+        raise RuntimeError(response.error_message)
+    print(response.content)
 ```
 
-### Streaming integráció
+### Streamingintegráció
 ```python
 # Stream responses for real-time applications
-async for chunk in client.stream_complete(
-    prompt="Write a story about AI",
-    model="phi-4-mini"
-):
-    print(chunk.content, end="", flush=True)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    async for chunk in client.stream_complete(
+        CompletionRequest(prompt="Write a story about AI", stream=True)
+    ):
+        if chunk.status != ResponseStatus.SUCCESS:
+            raise RuntimeError(chunk.error_message)
+        print(chunk.content, end="", flush=True)
 ```
 
-### Állapotfigyelés
+### Állapotfelügyelet
 ```python
 # Check service health
 health = await client.health_check()
@@ -95,7 +95,7 @@ print(f"Active Models: {health.loaded_models}")
 print(f"Memory Usage: {health.memory_usage}")
 ```
 
-## Fájlstruktúra
+## Fájlszerkezet
 
 ```
 07/
@@ -113,15 +113,15 @@ print(f"Memory Usage: {health.memory_usage}")
     └── test_integration.py   # Integration tests
 ```
 
-## Microsoft Foundry Local integráció
+## Integráció a Microsoft Foundry Locallal
 
-Ez a példa követi a Microsoft hivatalos mintáit:
+Ez a példa a Foundry Local v2.5.0 Python SDK mintáját követi:
 
-1. **SDK integráció**: A `FoundryLocalManager` használata a szolgáltatás kezeléséhez
-2. **REST végpontok**: Közvetlen hívások a `/v1/chat/completions` és más végpontokhoz
-3. **Hitelesítés**: Megfelelő API kulcskezelés helyi szolgáltatásokhoz
-4. **Modellkezelés**: Katalóguslistázás, letöltés és betöltési minták
-5. **Hibakezelés**: Microsoft által ajánlott hibakódok és válaszok
+1. **SDK-integráció**: Inicializálja a `Configuration` és használja a `FoundryLocalManager` egypéldányos példányt
+2. **REST-végpontok**: Közvetlen hívások a `/v1/chat/completions` és más végpontokhoz
+3. **Hitelesítés**: A helyi szolgáltatás API-kulcsának értékét használja `none`
+4. **Modellkezelés**: Katalóguskeresés, letöltés, betöltés és eltávolítás modellkezelőkön keresztül
+5. **Hibakezelés**: A Microsoft által ajánlott hibakódok és válaszok
 
 ## Első lépések
 
@@ -140,75 +140,71 @@ Ez a példa követi a Microsoft hivatalos mintáit:
    python examples/streaming.py
    ```
 
-4. **Gyártási beállítás**
+4. **Éles környezet beállítása**
    ```bash
    python examples/production.py
    ```
 
 ## Konfiguráció
 
-Környezeti változók testreszabáshoz:
-- `FOUNDRY_MODEL`: Alapértelmezett modell (alapértelmezett: "phi-4-mini")
-- `FOUNDRY_TIMEOUT`: Kérés időkorlátja másodpercben (alapértelmezett: 30)
+Testreszabáshoz használható környezeti változók:
+- `FOUNDRY_MODEL`: Alapértelmezésben használandó modell (alapértelmezett: "qwen3-0.6b")
+- `FOUNDRY_TIMEOUT`: Kérés időtúllépése másodpercben (alapértelmezett: 30)
 - `FOUNDRY_RETRIES`: Újrapróbálkozások száma (alapértelmezett: 3)
 - `FOUNDRY_LOG_LEVEL`: Naplózási szint (alapértelmezett: "INFO")
 
-## Legjobb gyakorlatok
+## Bevált gyakorlatok
 
-1. **Kapcsolatkezelés**: HTTP kapcsolatok újrahasználata a jobb teljesítmény érdekében
-2. **Hibakezelés**: Megfelelő újrapróbálkozási logika implementálása exponenciális visszalépéssel
-3. **Erőforrás-figyelés**: Modell memóriahasználat és teljesítmény nyomon követése
-4. **Biztonság**: Megfelelő hitelesítés használata még helyi szolgáltatások esetén is
-5. **Tesztelés**: Egység- és integrációs tesztek beépítése
+1. **Kapcsolatkezelés**: A jobb teljesítmény érdekében használja újra a HTTP-kapcsolatokat
+2. **Hibakezelés**: Alkalmazzon megfelelő újrapróbálkozási logikát exponenciális várakozással
+3. **Erőforrás-felügyelet**: Kövesse nyomon a modell memóriahasználatát és teljesítményét
+4. **Biztonság**: Használjon megfelelő hitelesítést a helyi szolgáltatások esetében is
+5. **Tesztelés**: Készítsen egység- és integrációs teszteket is
 
-## Hibakeresés
+## Hibaelhárítás
 
 ### Gyakori problémák
 
-**Szolgáltatás nem fut**
+**A szolgáltatás nem válaszol**
 ```bash
-# Check Foundry Local status
-foundry status
-
-# Start if needed
-foundry start
+# The sample starts the optional service and reads its URL from manager.urls.
 ```
 
-**Modell betöltési problémák**
+**Modellbetöltési problémák**
 ```bash
-# List available models
-foundry model list
-
-# Download specific model
-foundry model download phi-4-mini
+# Inspect aliases with manager.catalog.list_models(); the sample downloads the selected alias.
 ```
 
-**Kapcsolati hibák**
-- Ellenőrizze, hogy a Foundry Local a megfelelő porton fut-e
-- Ellenőrizze a tűzfal beállításait
-- Győződjön meg a megfelelő hitelesítési fejlécekről
+**Kapcsolódási hibák**
+- Ellenőrizze, hogy a kiválasztott modellalias létezik-e az SDK katalógusában
+- Ellenőrizze a tűzfalbeállításokat
+- Győződjön meg róla, hogy a hitelesítési fejlécek megfelelőek
 
 ## Teljesítményoptimalizálás
 
-1. **Kapcsolat pooling**: Session objektumok használata több kéréshez
-2. **Aszinkron műveletek**: Az asyncio használata párhuzamos kérésekhez
-3. **Gyorsítótárazás**: Modell válaszok gyorsítótárazása, ahol megfelelő
-4. **Monitorozás**: Válaszidők nyomon követése és időkorlátok beállítása
+1. **Kapcsolatkészletezés**: Több kéréshez használjon munkamenet-objektumokat
+2. **Aszinkron műveletek**: Használja ki az asyncio lehetőségeit párhuzamos kérésekhez
+3. **Gyorsítótárazás**: Szükség esetén tárolja gyorsítótárban a modell válaszait
+4. **Felügyelet**: Kövesse nyomon a válaszidőket, és ennek megfelelően módosítsa az időtúllépéseket
 
 ## Tanulási eredmények
 
-A minta befejezése után megérti:
-- Közvetlen REST API integrációt a Foundry Local-lal
-- Egyedi HTTP kliens implementációs mintákat
-- Gyártásra kész hibakezelést és monitorozást
-- Microsoft Foundry Local szolgáltatás architektúráját
-- Teljesítményoptimalizálási technikákat helyi AI szolgáltatásokhoz
+A példa elvégzése után meg fogja érteni a következőket:
+- Közvetlen REST API-integráció a Foundry Locallal
+- Egyéni HTTP-kliens-megvalósítási minták
+- Éles környezetben is használható hibakezelés és felügyelet
+- A Microsoft Foundry Local szolgáltatásarchitektúrája
+- Helyi MI-szolgáltatások teljesítményoptimalizálási technikái
 
 ## Következő lépések
 
-- Fedezze fel a 08-as mintát: Windows 11 Chat alkalmazás
-- Próbálja ki a 09-es mintát: Többügynökös orkestráció
-- Tanulja meg a 10-es mintát: Foundry Local mint eszközök integrációja
+- Tekintse meg a 08. példát: Csevegőalkalmazás Windows 11-re
+- Próbálja ki a 09. példát: Többügynökös összehangolás
+- Ismerje meg a 10. példát: Foundry Local integráció eszközökként
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,460 +1,445 @@
-# Modul 08: Gyakorlati munka a Microsoft Foundry Local-lal - Teljes fejlesztői eszköztár
+# 08. modul: Gyakorlati munka a Microsoft Foundry Local használatával – teljes fejlesztői eszköztár
 
 ## Áttekintés
 
-A [Microsoft Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) az él AI fejlesztés következő generációját képviseli, amely erőteljes eszközöket biztosít a fejlesztőknek AI alkalmazások helyi fejlesztésére, telepítésére és skálázására, miközben zökkenőmentes integrációt tesz lehetővé az Azure AI Foundry-val. Ez a modul átfogó lefedést nyújt a Foundry Localról a telepítéstől az előrehaladott ügynökfejlesztésig.
+[Microsoft Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) az élenjáró edge AI-fejlesztést képviseli: hatékony eszközöket biztosít a fejlesztőknek, amelyekkel helyben építhetnek, telepíthetnek és méretezhetnek AI-alkalmazásokat, miközben zökkenőmentesen integrálódnak az Azure AI Foundryval. Ez a modul átfogó áttekintést nyújt a Foundry Localról, a telepítéstől a fejlett ügynökfejlesztésig.
 
 **Fő technológiák:**
 - Microsoft Foundry Local CLI és SDK
-- Azure AI Foundry integráció
-- Eszközön történő modell következtetés
-- Helyi modell gyorsítótárazás és optimalizáció
+- Azure AI Foundry-integráció
+- Eszközön végzett modellkövetkeztetés
+- Helyi modellgyorsítótárazás és -optimalizálás
 - Ügynökalapú architektúrák
 
 ## Tanulási célok
 
-Ennek a modulnak a teljesítésével:
+A modul elvégzésével a következőkre leszel képes:
 
-- **Elsajátítod a Foundry Localt**: Telepítés, konfigurálás és optimalizálás Windows 11 fejlesztéshez
-- **Különböző modellek telepítése**: Phi, qwen, deepseek és GPT modellek helyi futtatása CLI parancsokkal
-- **Termelési megoldások építése**: AI alkalmazások létrehozása fejlett prompt tervezéssel és adat integrációval
-- **Nyílt forráskódú ökoszisztéma kihasználása**: Hugging Face modellek és közösségi hozzájárulások integrálása
-- **AI ügynökök fejlesztése**: Intelligens ügynökök építése groundinggel és összehangolási képességekkel
-- **Vállalati minták megvalósítása**: Moduláris, skálázható AI megoldások létrehozása termelési telepítésre
+- **A Foundry Local magabiztos használata**: Telepítés, konfigurálás és optimalizálás Windows 11-es fejlesztéshez
+- **Változatos modellek üzembe helyezése**: Phi-, qwen-, deepseek- és GPT-modellek helyi futtatása CLI-parancsokkal
+- **Éles környezetre kész megoldások létrehozása**: AI-alkalmazások létrehozása fejlett prompttervezéssel és adatintegrációval
+- **Nyílt forráskódú ökoszisztéma kihasználása**: Hugging Face-modellek és közösségi hozzájárulások integrálása
+- **AI-ügynökök fejlesztése**: Intelligens ügynökök építése megalapozási és vezénylési képességekkel
+- **Vállalati minták alkalmazása**: Moduláris, skálázható AI-megoldások létrehozása éles környezetben történő üzembe helyezéshez
 
-## Ülés felépítése
+## A foglalkozások felépítése
 
-### [1: Foundry Local kezdő lépések](./01.FoundryLocalSetup.md)
-**Fókusz**: Telepítés, CLI beállítás, modell telepítés, hardver optimalizáció
+### [1: Ismerkedés a Foundry Locallal](./01.FoundryLocalSetup.md)
+**Fókusz**: Telepítés, CLI beállítása, modellek üzembe helyezése és hardveroptimalizálás
 
-**Fő témák**: Teljes telepítés • CLI parancsok • Modell gyorsítótárazás • Hardver gyorsítás • Több modell egyidejű telepítése
+**Fő témák**: Teljes telepítés • CLI-parancsok • Modellgyorsítótárazás • Hardveres gyorsítás • Többmodellű üzembe helyezés
 
-**Minta**: [REST Chat Gyorsindítás](./samples/01/README.md) • [OpenAI SDK integráció](./samples/02/README.md) • [Modell felfedezés és benchmark](./samples/03/README.md)
+**Példa**: [REST Chat – gyors kezdés](./samples/01/README.md) • [OpenAI SDK-integráció](./samples/02/README.md) • [Modelfelderítés és -teljesítménymérés](./samples/03/README.md)
 
-**Időtartam**: 2-3 óra | **Szint**: Kezdő
-
----
-
-### [2: AI megoldások építése az Azure AI Foundry-val](./02.AzureAIFoundryIntegration.md)
-**Fókusz**: Fejlett prompt tervezés, adat integráció, és felhőkapcsolat
-
-**Fő témák**: Prompt tervezés • Adat integráció • Azure munkafolyamatok • Teljesítmény optimalizálás • Figyelés
-
-**Minta**: [Chainlit RAG alkalmazás](./samples/04/README.md)
-
-**Időtartam**: 2-3 óra | **Szint**: Középhaladó
+**Időtartam**: 2–3 óra | **Szint**: Kezdő
 
 ---
 
-### [3: Nyílt forráskódú modellek Foundry Localon](./03.OpenSourceModels.md)
-**Fókusz**: Hugging Face integráció, BYOM stratégiák, és közösségi modellek
+### [2: AI-megoldások építése az Azure AI Foundryval](./02.AzureAIFoundryIntegration.md)
+**Fókusz**: Fejlett prompttervezés, adatintegráció és felhőkapcsolat
 
-**Fő témák**: HuggingFace integráció • Saját modell behozatala • Model Mondays betekintők • Közösségi hozzájárulások • Modell kiválasztás
+**Fő témák**: Prompttervezés • Adatintegráció • Azure-munkafolyamatok • Teljesítményoptimalizálás • Monitorozás
 
-**Minta**: [Többügynökös összehangolás](./samples/05/README.md)
+**Példa**: [Chainlit RAG-alkalmazás](./samples/04/README.md)
 
-**Időtartam**: 2-3 óra | **Szint**: Középhaladó
-
----
-
-### [4: Vágóél Modellek felfedezése](./04.CuttingEdgeModels.md)
-**Fókusz**: LLM-ek vs SLM-ek, EdgeAI megvalósítás, és fejlett demók
-
-**Fő témák**: Modell összehasonlítás • Edge vs felhő következtetés • Phi + ONNX Runtime • Chainlit RAG alkalmazás • WebGPU optimalizáció
-
-**Minta**: [Modellek eszközként router](./samples/06/README.md)
-
-**Időtartam**: 3-4 óra | **Szint**: Haladó
+**Időtartam**: 2–3 óra | **Szint**: Középhaladó
 
 ---
 
-### [5: Gyors AI-vezérelt ügynökök építése](./05.AIPoweredAgents.md)
-**Fókusz**: Ügynök architektúrák, rendszer promptok, grounding és összehangolás
+### [3: Nyílt forráskódú modellek a Foundry Localban](./03.OpenSourceModels.md)
+**Fókusz**: Hugging Face-integráció, BYOM-stratégiák és közösségi modellek
 
-**Fő témák**: Ügynök tervezési minták • Rendszer prompt tervezés • Grounding technikák • Többügynökös rendszerek • Termelési telepítés
+**Fő témák**: HuggingFace-integráció • Saját modell használata • A Model Mondays tanulságai • Közösségi hozzájárulások • Modellválasztás
 
-**Minta**: [Többügynökös összehangolás](./samples/05/README.md) • [Fejlett többügynökös rendszer](./samples/09/README.md)
+**Példa**: [Többügynökös vezénylés](./samples/05/README.md)
 
-**Időtartam**: 3-4 óra | **Szint**: Haladó
-
----
-
-### [6: Foundry Local - Modellek eszközként](./06.ModelsAsTools.md)
-**Fókusz**: Moduláris AI megoldások, vállalati skálázás, és termelési minták
-
-**Fő témák**: Modellek eszközként • Eszközön telepítés • SDK/API integráció • Vállalati architektúrák • Skálázási stratégiák
-
-**Minta**: [Modellek eszközként router](./samples/06/README.md) • [Foundry Tools Framework](./samples/10/README.md)
-
-**Időtartam**: 3-4 óra | **Szint**: Szakértő
+**Időtartam**: 2–3 óra | **Szint**: Középhaladó
 
 ---
 
-### [7: Közvetlen API Integrációs Minták](./samples/07/README.md)
-**Fókusz**: Tiszta REST API integráció SDK függőségek nélkül a maximális kontroll érdekében
+### [4: A legmodernebb modellek felfedezése](./04.CuttingEdgeModels.md)
+**Fókusz**: LLM-ek és SLM-ek, EdgeAI-megvalósítás és fejlett bemutatók
 
-**Fő témák**: HTTP kliens megvalósítás • Egyedi hitelesítés • Modell egészség ellenőrzés • Streaming válaszok • Hibakezelés termelésben
+**Fő témák**: Modellek összehasonlítása • Edge- és felhőalapú következtetés • Phi + ONNX Runtime • Chainlit RAG-alkalmazás • WebGPU-optimalizálás
 
-**Minta**: [Közvetlen API kliens](./samples/07/README.md)
+**Példa**: [Models-as-Tools útválasztó](./samples/06/README.md)
 
-**Időtartam**: 2-3 óra | **Szint**: Középhaladó
-
----
-
-### [8: Windows 11 natív csevegőalkalmazás](./samples/08/README.md)
-**Fókusz**: Modern natív csevegőalkalmazások építése Foundry Local integrációval
-
-**Fő témák**: Electron fejlesztés • Fluent Design Rendszer • Natív Windows integráció • Valós idejű streaming • Csevegő felület tervezés
-
-**Minta**: [Windows 11 csevegőalkalmazás](./samples/08/README.md)
-
-**Időtartam**: 3-4 óra | **Szint**: Haladó
+**Időtartam**: 3–4 óra | **Szint**: Haladó
 
 ---
 
-### [9: Fejlett többügynökös összehangolás](./samples/09/README.md)
-**Fókusz**: Összetett ügynök koordináció, speciális feladatdelegálás, és együttműködő AI munkafolyamatok
+### [5: AI-alapú ügynökök gyors létrehozása](./05.AIPoweredAgents.md)
+**Fókusz**: Ügynökarchitektúrák, rendszerpromptok, megalapozás és vezénylés
 
-**Fő témák**: Intelligens ügynök koordináció • Funkcióhívási minták • Ügynökök közötti kommunikáció • Munkafolyamat irányítás • Minőségbiztosítási mechanizmusok
+**Fő témák**: Ügynöktervezési minták • Rendszerpromptok tervezése • Megalapozási technikák • Többügynökös rendszerek • Éles környezetben történő üzembe helyezés
 
-**Minta**: [Fejlett többügynökös rendszer](./samples/09/README.md)
+**Példa**: [Többügynökös vezénylés](./samples/05/README.md) • [Fejlett többügynökös rendszer](./samples/09/README.md)
 
-**Időtartam**: 4-5 óra | **Szint**: Szakértő
+**Időtartam**: 3–4 óra | **Szint**: Haladó
 
 ---
 
-### [10: Foundry Local eszköz keretrendszerként](./samples/10/README.md)
-**Fókusz**: Eszköz-előnyös architektúra a Foundry Local meglévő alkalmazásokba és keretrendszerekbe való integrálásához
+### [6: Foundry Local – modellek eszközként](./06.ModelsAsTools.md)
+**Fókusz**: Moduláris AI-megoldások, vállalati méretezés és éles környezetre szabott minták
 
-**Fő témák**: LangChain integráció • Semantic Kernel funkciók • REST API keretrendszerek • CLI eszközök • Jupyter integráció • Termelési telepítési minták
+**Fő témák**: Modellek eszközként • Eszközön történő üzembe helyezés • SDK/API-integráció • Vállalati architektúrák • Méretezési stratégiák
 
-**Minta**: [Foundry Tools Framework](./samples/10/README.md)
+**Példa**: [Models-as-Tools útválasztó](./samples/06/README.md) • [Foundry-eszközök keretrendszere](./samples/10/README.md)
 
-**Időtartam**: 4-5 óra | **Szint**: Szakértő
+**Időtartam**: 3–4 óra | **Szint**: Szakértő
+
+---
+
+### [7: Közvetlen API-integrációs minták](./samples/07/README.md)
+**Fókusz**: Tiszta REST API-integráció SDK-függőségek nélkül, a maximális irányítás érdekében
+
+**Fő témák**: HTTP-kliens megvalósítása • Egyéni hitelesítés • Modellállapot monitorozása • Folyamatos válaszok • Éles környezeti hibakezelés
+
+**Példa**: [Közvetlen API-kliens](./samples/07/README.md)
+
+**Időtartam**: 2–3 óra | **Szint**: Középhaladó
+
+---
+
+### [8: Windows 11-es natív csevegőalkalmazás](./samples/08/README.md)
+**Fókusz**: Modern natív csevegőalkalmazások készítése Foundry Local-integrációval
+
+**Fő témák**: Electron-fejlesztés • Fluent Design System • Natív Windows-integráció • Valós idejű adatfolyam • Csevegőfelület tervezése
+
+**Példa**: [Windows 11-es csevegőalkalmazás](./samples/08/README.md)
+
+**Időtartam**: 3–4 óra | **Szint**: Haladó
+
+---
+
+### [9: Fejlett többügynökös vezénylés](./samples/09/README.md)
+**Fókusz**: Kifinomult ügynökkoordináció, speciális feladatdelegálás és együttműködő AI-munkafolyamatok
+
+**Fő témák**: Intelligens ügynökkoordináció • Függvényhívási minták • Ügynökök közötti kommunikáció • Munkafolyamat-vezénylés • Minőségbiztosítási mechanizmusok
+
+**Példa**: [Fejlett többügynökös rendszer](./samples/09/README.md)
+
+**Időtartam**: 4–5 óra | **Szint**: Szakértő
+
+---
+
+### [10: A Foundry Local eszközkeretrendszerként](./samples/10/README.md)
+**Fókusz**: Eszközközpontú architektúra a Foundry Local meglévő alkalmazásokba és keretrendszerekbe történő integrálásához
+
+**Fő témák**: LangChain-integráció • Semantic Kernel-függvények • REST API-keretrendszerek • CLI-eszközök • Jupyter-integráció • Éles környezeti üzembehelyezési minták
+
+**Példa**: [Foundry-eszközök keretrendszere](./samples/10/README.md)
+
+**Időtartam**: 4–5 óra | **Szint**: Szakértő
 
 ## Előfeltételek
 
+A Foundry Local alapértelmezés szerint dinamikus portot használ. A v2-t használó Python-példák
+SDK-ja elindítja a választható HTTP-szolgáltatást, és annak URL-jét innen olvassa be `manager.urls`; külső
+klienseknek szükségük lehet a következő által megjelenített portra: `foundry server status`.
+
 ### Rendszerkövetelmények
 - **Operációs rendszer**: Windows 11 (22H2 vagy újabb)
-- **Memória**: 16GB RAM (nagyobb modellekhez 32GB ajánlott)
-- **Tároló**: 50GB szabad hely modell gyorsítótárazáshoz
-- **Hardver**: NPU-támogatott eszköz ajánlott (Copilot+ PC), GPU opcionális
-- **Hálózat**: Nagysebességű internet az első modell letöltéséhez
+- **Memória**: 16 GB RAM (Nagyobb modellekhez 32 GB ajánlott)
+- **Tárhely**: 50 GB szabad hely a modellek gyorsítótárazásához
+- **Hardver**: NPU-val rendelkező eszköz ajánlott (Copilot+ PC), a GPU választható
+- **Hálózat**: Nagy sebességű internetkapcsolat a kezdeti modellletöltésekhez
 
 ### Fejlesztői környezet
-- Visual Studio Code AI Toolkit kiterjesztéssel
-- Python 3.10+ és pip
+- Visual Studio Code AI Toolkit-bővítménnyel
+- Python 3.11–3.13 és pip (kompatibilis a Module08 közös követelményeivel)
 - Git verziókezeléshez
 - PowerShell vagy Parancssor
-- Azure CLI (opcionális a felhő integrációhoz)
+- Azure CLI (felhőintegrációhoz választható)
 
-### Tudáselőfeltételek
-- AI/ML alapfogalmak ismerete
-- Parancssoros ismeretek
-- Python programozási alapok
-- REST API fogalmak
-- Promptolás és modell következtetés alapjai
+### Előzetes ismeretek
+- A mesterséges intelligencia alapjainak ismerete/ML-fogalmak
+- Parancssori alapismeretek
+- A Python programozás alapjai
+- REST API-k alapfogalmai
+- A promptolás és a modellkövetkeztetés alapvető ismerete
 
-## Modul idővonal
+## A modul időbeosztása
 
-**Összes becsült idő**: 30-38 óra
+**A szakaszok becsült összideje**: Mind a tíz szakasz becsült időtartamát összeadva 28–38 óra. Több szakasz ugyanazokat a példákat használja, ezért ez az összeg nem az összes egyedi példa egyszeri elvégzéséhez szükséges időt jelzi.
 
-| Ülés | Fókuszterület | Minták | Idő | Nehézség |
+| Foglalkozás | Fókuszterület | Példák | Idő | Nehézség |
 |---------|------------|---------|------|------------|
-|  1 | Beállítások és alapok | 01, 02, 03 | 2-3 óra | Kezdő |
-|  2 | AI megoldások | 04 | 2-3 óra | Középhaladó |
-|  3 | Nyílt forrás | 05 | 2-3 óra | Középhaladó |
-|  4 | Fejlett modellek | 06 | 3-4 óra | Haladó |
-|  5 | AI ügynökök | 05, 09 | 3-4 óra | Haladó |
-|  6 | Vállalati eszközök | 06, 10 | 3-4 óra | Szakértő |
-|  7 | Közvetlen API integráció | 07 | 2-3 óra | Középhaladó |
-|  8 | Windows 11 csevegőalkalmazás | 08 | 3-4 óra | Haladó |
-|  9 | Fejlett többügynökös rendszer | 09 | 4-5 óra | Szakértő |
-| 10 | Eszköz keretrendszer | 10 | 4-5 óra | Szakértő |
+|  1 | Beállítás és alapok | 01, 02, 03 | 2–3 óra | Kezdő |
+|  2 | AI-megoldások | 04 | 2–3 óra | Középhaladó |
+|  3 | Nyílt forráskód | 05 | 2–3 óra | Középhaladó |
+|  4 | Fejlett modellek | 06 | 3–4 óra | Haladó |
+|  5 | AI-ügynökök | 05, 09 | 3–4 óra | Haladó |
+|  6 | Vállalati eszközök | 06, 10 | 3–4 óra | Szakértő |
+|  7 | Közvetlen API-integráció | 07 | 2–3 óra | Középhaladó |
+|  8 | Windows 11-es csevegőalkalmazás | 08 | 3–4 óra | Haladó |
+|  9 | Fejlett többügynökös rendszer | 09 | 4–5 óra | Szakértő |
+| 10 | Eszközkeretrendszer | 10 | 4–5 óra | Szakértő |
 
-## Fő források
+## Fontos források
 
 **Hivatalos dokumentáció:**
-- [Microsoft Foundry Local GitHub](https://github.com/microsoft/Foundry-Local) - Forráskód és hivatalos minták
-- [Azure AI Foundry dokumentáció](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/) - Teljes telepítési és használati útmutató
-- [Model Mondays sorozat](https://aka.ms/model-mondays) - Heti modell kiemelések és oktatóanyagok
+- [Microsoft Foundry Local a GitHubon](https://github.com/microsoft/Foundry-Local) – Forráskód és hivatalos példák
+- [Azure AI Foundry dokumentáció](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/) – Teljes telepítési és használati útmutató
+- [Model Mondays sorozat](https://aka.ms/model-mondays) – Heti modellbemutatók és oktatóanyagok
 
 **Közösség és támogatás:**
-- [Foundry Local viták](https://github.com/microsoft/Foundry-Local/discussions) - Közösségi kérdések és funkció kérések
-- [Microsoft AI fejlesztői közösség](https://techcommunity.microsoft.com/category/artificialintelligence) - Legfrissebb hírek és legjobb gyakorlatok
+- [Foundry Local-beszélgetések](https://github.com/microsoft/Foundry-Local/discussions) – Közösségi kérdések és válaszok, valamint funkcióigénylések
+- [Microsoft AI Developer Community](https://techcommunity.microsoft.com/category/artificialintelligence) – Legfrissebb hírek és bevált gyakorlatok
 
 ## Tanulási eredmények
 
-A modul teljesítése után képes leszel:
+A modul elvégzése után képes leszel a következőkre:
 
-### Műszaki jártasság
-- **Telepíteni és kezelni**: Foundry Local telepítéseket fejlesztési és termelési környezetekben
-- **Modelleket integrálni**: Zökkenőmentesen dolgozni különféle model családokkal, beleértve Microsoft, Hugging Face és közösségi forrásokat
-- **Alkalmazásokat építeni**: Termelésre kész AI alkalmazások létrehozása fejlett funkciókkal és optimalizációkkal
-- **Ügynököket fejleszteni**: Kifinomult AI ügynököket megvalósítani grounding, érvelés és eszköz integrációval
+### Technikai jártasság
+- **Üzembe helyezés és felügyelet**: Foundry Local-telepítések fejlesztői és éles környezetekben
+- **Modellek integrálása**: Különböző modellcsaládok zökkenőmentes használata a Microsofttól, a Hugging Face-től és a közösségi forrásokból
+- **Alkalmazások készítése**: Éles használatra kész AI-alkalmazások létrehozása fejlett funkciókkal és optimalizálásokkal
+- **Ügynökök fejlesztése**: Kifinomult AI-ügynökök megvalósítása megalapozással, következtetéssel és eszközintegrációval
 
-### Stratégiai megértés
-- **Architektúra döntések**: Megfontolt választások helyi vs felhőben történő telepítés között
-- **Teljesítmény optimalizálás**: Következtetési teljesítmény optimalizálása különböző hardver konfigurációkon
-- **Vállalati skálázás**: Alkalmazásokat tervezni, amelyek helyi prototípusoktól vállalati telepítésekig skálázhatók
-- **Adatvédelem és biztonság**: Adatvédelmet biztosító AI megoldásokat megvalósítani helyi következtetéssel
+### Stratégiai ismeretek
+- **Architekturális döntések**: Megalapozott döntések a helyi és a felhőalapú üzembe helyezés között
+- **Teljesítményoptimalizálás**: A következtetés teljesítményének optimalizálása különböző hardverkonfigurációkon
+- **Vállalati méretezés**: Helyi prototípusoktól a vállalati üzembe helyezésig skálázható alkalmazások tervezése
+- **Adatvédelem és biztonság**: Adatvédelmet biztosító AI-megoldások megvalósítása helyi következtetéssel
 
 ### Innovációs képességek
-- **Gyors prototípus készítés**: Gyorsan építeni és tesztelni AI alkalmazás koncepciókat mind a 10 mintaminta alapján
-- **Közösségi integráció**: Nyílt forrású modelleket használni és hozzájárulni az ökoszisztémához
-- **Fejlett minták**: Élvonalbeli AI mintákat megvalósítani, beleértve RAG, ügynökök és eszköz integrációt
-- **Keretrendszer szakértelem**: Szakértői szintű integráció LangChain, Semantic Kernel, Chainlit és Electron eszközökkel
-- **Termelési telepítés**: Skálázható AI megoldásokat telepíteni helyi prototípusoktól vállalati rendszerekig
-- **Jövőálló fejlesztés**: Alkalmazásokat építeni, amelyek készen állnak az új AI technológiákra és mintákra
+- **Gyors prototípuskészítés**: AI-alkalmazások ötleteinek gyors megvalósítása és tesztelése mind a 10 példaminta alapján
+- **Közösségi integráció**: Nyílt forráskódú modellek használata és hozzájárulás az ökoszisztémához
+- **Fejlett minták**: Élenjáró AI-minták, köztük a RAG, az ügynökök és az eszközintegráció megvalósítása
+- **Keretrendszerek magabiztos használata**: Szakértői szintű integráció a LangChainnel, a Semantic Kernellel, a Chainlittel és az Electronnal
+- **Üzembe helyezés éles környezetben**: Skálázható AI-megoldások telepítése a helyi prototípusoktól a vállalati rendszerekig
+- **Jövőálló fejlesztés**: Újonnan megjelenő AI-technológiákra és mintákra felkészített alkalmazások létrehozása
 
-## Kezdés
+## Első lépések
 
-1. **Környezet beállítása**: Biztosítani Windows 11 rendszert ajánlott hardverrel (lásd Előfeltételek)
-2. **Foundry Local telepítése**: Kövesd az 1. ülés lépéseit a teljes telepítéshez és konfigurációhoz
-3. **Mintapélda 01 futtatása**: Kezdj az alap REST API integrációval a beállítás ellenőrzéséhez
-4. **Minták végigvezetése**: Teljesítsd a 01-10 mintákat, hogy átfogó jártasságot szerezz
+1. **Környezet beállítása**: Győződj meg arról, hogy Windows 11-et és az ajánlott hardvert használod (lásd az Előfeltételek részt)
+2. **Foundry Local telepítése**: A teljes telepítéshez és konfiguráláshoz kövesd az 1. foglalkozást
+3. **Az 01. példa futtatása**: A beállítás ellenőrzéséhez kezdd az alapvető REST API-integrációval
+4. **Haladás a példákban**: A teljes jártasság megszerzéséhez végezd el a 01–10. példákat
 
-## Siker mutatók
+## Sikermutatók
 
-Kövesd a haladásodat a 10 átfogó mintán keresztül:
+Kövesd nyomon a haladásodat mind a 10 átfogó példán keresztül:
 
-### Alapfokú szint (Minták 01-03)
-- [ ] Sikeresen telepíteni és konfigurálni a Foundry Localt
-- [ ] REST API integráció befejezése (Minta 01)
-- [ ] OpenAI SDK kompatibilitás megvalósítása (Minta 02)
-- [ ] Modell felfedezés és benchmarking elvégzése (Minta 03)
+### Alapszint (01–03. példák)
+- [ ] A Foundry Local sikeres telepítése és konfigurálása
+- [ ] REST API-integráció megvalósítása (01. példa)
+- [ ] OpenAI SDK-kompatibilitás megvalósítása (02. példa)
+- [ ] Modelfelderítés és -teljesítménymérés végrehajtása (03. példa)
 
-### Alkalmazási szint (Minták 04-06)
-- [ ] Legalább 4 különböző modell család telepítése és futtatása
-- [ ] Funkcionális RAG csevegőalkalmazás építése (Minta 04)
-- [ ] Többügynökös összehangolási rendszer létrehozása (Minta 05)
-- [ ] Intelligens modell irányítás megvalósítása (Minta 06)
+### Alkalmazásszint (04–06. példák)
+- [ ] Legalább 4 különböző modellcsalád üzembe helyezése és futtatása
+- [ ] Működő RAG-alapú csevegőalkalmazás készítése (04. példa)
+- [ ] Többügynökös vezénylőrendszer létrehozása (05. példa)
+- [ ] Intelligens modellútválasztás megvalósítása (06. példa)
 
-### Fejlett integrációs szint (Minták 07-10)
-- [ ] Termelésre kész API kliens építése (Minta 07)
-- [ ] Windows 11 natív csevegőalkalmazás fejlesztése (Minta 08)
-- [ ] Fejlett többügynökös rendszer implementálása (Minta 09)
-- [ ] Átfogó eszköz keretrendszer létrehozása (Minta 10)
+### Haladó integrációs szint (07–10. példák)
+- [ ] Éles használatra kész API-kliens készítése (07. példa)
+- [ ] Windows 11-es natív csevegőalkalmazás fejlesztése (08. példa)
+- [ ] Fejlett többügynökös rendszer megvalósítása (09. példa)
+- [ ] Átfogó eszközkeretrendszer létrehozása (10. példa)
 
-### Jártassági mutatók
-- [ ] Sikeres futtatás minden 10 mintán hibák nélkül
-- [ ] Legalább 3 minta testreszabása specifikus felhasználási esetekhez
-- [ ] 2+ minta telepítése termelés-szerű környezetekben
-- [ ] Fejlesztések vagy bővítések hozzájárulása a mintakódhoz
-- [ ] Foundry Local minták integrálása személyes/professzionális projektekbe
+### A jártasság mutatói
+- [ ] Mind a 10 példa hibamentes futtatása
+- [ ] Legalább 3 példa testreszabása konkrét felhasználási esetekhez
+- [ ] Legalább 2 példa üzembe helyezése az éles környezetet utánzó környezetekben
+- [ ] A példakód fejlesztése vagy bővítése
+- [ ] A Foundry Local mintáinak beépítése személyes/és szakmai projektekbe
 
-## Gyors kezdési útmutató - Mind a 10 minta
+## Gyors útmutató – mind a 10 példa
 
-### Környezet beállítása (kötelező minden mintához)
+### Környezet beállítása (Minden példához szükséges)
 
 ```powershell
-# 1. Klónozd és navigálj a Module08 mappába
+# 1. Clone and navigate to Module08
 cd Module08
 
-# 2. Hozz létre Python virtuális környezetet
+# 2. Create Python virtual environment
 py -m venv .venv
 .\.venv\Scripts\activate
 
-# 3. Telepítsd az alapvető függőségeket
+# 3. Install base dependencies
 pip install -r requirements.txt
 
-# 4. Telepítsd a Foundry Local-t (ha még nincs telepítve)
+# 4. Install Foundry Local (if not already installed)
 winget install Microsoft.FoundryLocal
 
-# 5. Ellenőrizd a Foundry Local telepítését
+# 5. Verify Foundry Local and its catalog
 foundry --version
-foundry model list
+foundry model ls
 ```
 
-### Alap Foundation minták (01-06)
+### Alapozó példák (01-06)
 
-**Minta 01: REST Chat Gyorsindítás**
+**01. példa: REST Chat – gyors kezdés**
 ```powershell
-# Foundry helyi szolgáltatás indítása
-foundry model run phi-4-mini
-
-# REST chat demó futtatása
+# The SDK downloads/loads its catalog model and starts the optional HTTP service.
 python samples/01/chat_quickstart.py
 ```
 
-**Minta 02: OpenAI SDK integráció**
+**02. példa: OpenAI SDK-integráció**
 ```powershell
-# Győződjön meg róla, hogy a modell fut
-foundry status
-
-# Futtassa az SDK demót
+# Run SDK demo
 python samples/02/sdk_quickstart.py
 ```
 
-**Minta 03: Modell felfedezés és benchmarking**
+**03. példa: Modelfelderítés és -teljesítménymérés**
 ```powershell
-# Futtass átfogó modellesztést
+# Run comprehensive model testing
 samples/03/list_and_bench.cmd
 
-# Vagy futtass egyéni komponenseket
-foundry model list --available
-foundry model download qwen2.5-0.5b
-foundry model benchmark phi-4-mini
+# Or run individual components
+foundry model ls
+foundry run qwen2.5-0.5b
+python Workshop/samples/session03/benchmark_oss_models.py
 ```
 
-**Minta 04: Chainlit RAG alkalmazás**
+**04. példa: Chainlit RAG-alkalmazás**
 ```powershell
-# Chainlit függőségek telepítése
-pip install chainlit langchain chromadb
-
-# RAG chat alkalmazás indítása
+# Start RAG chat application
 chainlit run samples/04/app.py -w
-# Böngésző megnyitása a http://localhost:8000 címen
+# Opens browser at http://localhost:<port>
 ```
 
-**Minta 05: Többügynökös összehangolás**
+**05. példa: Többügynökös vezénylés**
 ```powershell
-# Ügynök koordinátor demó futtatása
+# Run agent coordinator demo
 python -m samples.05.agents.coordinator
 
-# Specifikus ügynök példák futtatása
+# Run specific agent examples
 python samples/05/examples/specialists_demo.py
 ```
 
-**Minta 06: Modellek eszközként router**
+**06. példa: Models-as-Tools útválasztó**
 ```powershell
-# Környezet beállítása
-set BASE_URL=http://localhost:8000
-set GENERAL_MODEL=phi-4-mini
-set CODE_MODEL=qwen2.5-7b
+# Optional catalog alias overrides
+set GENERAL_MODEL=qwen3-0.6b
+set CODE_MODEL=qwen2.5-0.5b
 
-# Intelligens útválasztó futtatása
+# Run intelligent router
 python samples/06/router.py "Analyze this Python code for performance issues"
 ```
 
-### Fejlett integrációs minták (07-10)
+### Fejlett integrációs példák (07-10)
 
-**Minta 07: Közvetlen API kliens**
+**07. példa: Közvetlen API-kliens**
 ```powershell
-# Navigáljon a minta könyvtárba
+# Navigate to sample directory
 cd samples/07
 
-# Telepítse a további függőségeket
+# Install additional dependencies
 pip install -r requirements.txt
 
-# Futtassa az alap API példákat
+# Run basic API examples
 python examples/basic_usage.py
 
-# Próbálja ki az adatfolyam-válaszokat
+# Try streaming responses
 python examples/streaming.py
 
-# Tesztelje a gyártási mintákat
+# Test production patterns
 python examples/production.py
 ```
 
-**Minta 08: Windows 11 csevegőalkalmazás**
+**08. példa: Windows 11-es csevegőalkalmazás**
 ```powershell
-# Navigálás a minta könyvtárba
+# Navigate to sample directory
 cd samples/08
 
-# Node.js függőségek telepítése
+# Install Node.js dependencies
 npm install
 
-# Electron alkalmazás indítása
+# Start Electron application
 npm start
 
-# Vagy építés éles környezethez
+# Or build for production
 npm run build
 ```
 
-**Minta 09: Fejlett többügynökös rendszer**
+**09. példa: Fejlett többügynökös rendszer**
 ```powershell
-# Navigálás a mintakönyvtárba
+# Navigate to sample directory
 cd samples/09
 
-# Ügynök rendszerfüggőségeinek telepítése
+# Install agent system dependencies
 pip install -r requirements.txt
 
-# Alapvető koordinációs példa futtatása
+# Run basic coordination example
 python examples/basic_coordination.py
 
-# Összetett munkafolyamat kipróbálása
+# Try complex workflow
 python examples/complex_workflow.py
 
-# Interaktív ügynök demó
+# Interactive agent demo
 python examples/interactive_demo.py
 ```
 
-**Minta 10: Foundry eszköz keretrendszer**
+**10. minta: Foundry Tools Framework**
 ```powershell
-# Navigáljon a minta könyvtárba
+# Navigate to sample directory
 cd samples/10
 
-# Telepítse a keretrendszer függőségeit
+# Install framework dependencies
 pip install -r requirements.txt
 
-# Futtassa az alapvető eszközök bemutatóját
+# Run basic tools demo
 python examples/basic_tools.py
 
-# Indítsa el a REST API szervert
+# Start REST API server
 python examples/rest_api_server.py
-# Az API elérhető a http://localhost:8080 címen
+# API available at http://localhost:8080
 
-# Próbálja ki a CLI alkalmazást
+# Try CLI application
 python examples/cli_application.py --help
 
-# Indítsa el a Jupyter jegyzetfüzetet
+# Launch Jupyter notebook
 jupyter notebook examples/jupyter_notebook.ipynb
 
-# Tesztelje a LangChain integrációt
+# Test LangChain integration
 python examples/langchain_demo.py
 ```
 
-### Gyakori problémák elhárítása
+### Gyakori problémák hibaelhárítása
 
 **Foundry Local kapcsolódási hibák**
 ```powershell
-# Szolgáltatás állapotának ellenőrzése
-foundry status
+# Check service status
+foundry model ls
 
-# Újraindítás szükség esetén
+# Restart if needed
 foundry restart
 
-# Végpont elérhetőségének ellenőrzése
-curl http://localhost:5273/v1/models
+# Verify endpoint accessibility
+curl http://localhost:<port>/v1/models
 ```
 
-**Modell betöltési problémák**
+**Modellbetöltési problémák**
 ```powershell
-# Ellenőrizze az elérhető modelleket
-foundry model list --cached
-
-# Töltse le a hiányzó modelleket
-foundry model download phi-4-mini
-foundry model download qwen2.5-0.5b
-
-# Szükség esetén kényszerített újratöltés
-foundry model unload --all
-foundry model run phi-4-mini
+# Inspect catalog aliases with `foundry model ls`; Python SDK samples download
+# and load their selected models through their catalog model handles.
 ```
 
 **Függőségi problémák**
 ```powershell
-# Pip frissítése és újratelepítése
+# Upgrade pip and reinstall
 python -m pip install --upgrade pip
 pip install -r requirements.txt --force-reinstall
 
-# Node.js példákhoz
+# For Node.js samples
 npm cache clean --force
 npm install
 ```
 
-## Összefoglaló
+## Összefoglalás
 
+Ez a modul a peremhálózati MI-fejlesztés élvonalát képviseli: a Microsoft vállalati szintű eszközeit a nyílt forráskódú ökoszisztéma rugalmasságával és innovációjával ötvözi. Ha elsajátítod a Foundry Local használatát mind a 10 átfogó mintán keresztül, az MI-alkalmazások fejlesztésének élvonalába kerülsz.
 
-Ez a modul az élvonalbeli edge AI fejlesztést képviseli, ötvözve a Microsoft vállalati szintű eszközeit az open-source ökoszisztéma rugalmasságával és innovációjával. A Foundry Local mind a 10 átfogó mintájának elsajátításával az AI alkalmazásfejlesztés élvonalában helyezkedhetsz el.
+**Teljes tanulási útvonal:**
+- **Alapok** (01–03. minta): API-integráció és modellkezelés
+- **Alkalmazások** (04–06. minta): RAG, ügynökök és intelligens útválasztás 
+- **Haladó szint** (07–10. minta): éles környezetbe szánt keretrendszerek és vállalati integráció
 
-**Teljes tanulási út:**
-- **Alapok** (01-03 minta): API integráció és modellkezelés
-- **Alkalmazások** (04-06 minta): RAG, ügynökök és intelligens útválasztás
-- **Fejlett** (07-10 minta): Termelési keretrendszerek és vállalati integráció
-
-Az Azure OpenAI integrációhoz (2. alkalom) lásd az egyes minták README fájljait a szükséges környezeti változók és API verzió beállítások miatt.
+Az Azure OpenAI-integrációval kapcsolatban (2. munkamenet), a szükséges környezeti változókról és API-verzióbeállításokról az egyes minták README-fájljaiban tájékozódhatsz.
 
 ---
 

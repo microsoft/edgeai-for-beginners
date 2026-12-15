@@ -1,17 +1,21 @@
-# Msaada
+# Usaidizi
 
-## Jinsi ya kuripoti matatizo na kupata msaada  
+## Jinsi ya kuwasilisha masuala na kupata usaidizi  
 
-Mradi huu unatumia GitHub Issues kufuatilia hitilafu na maombi ya vipengele. Tafadhali tafuta masuala yaliyopo kabla ya kuripoti masuala mapya ili kuepuka kurudia. Kwa masuala mapya, ripoti hitilafu yako au ombi la kipengele kama suala jipya.
+Mradi huu hutumia GitHub Issues kufuatilia hitilafu na maombi ya vipengele vipya. Tafadhali tafuta masuala yaliyopo 
+kabla ya kuwasilisha masuala mapya ili kuepuka marudio. Kwa masuala mapya, wasilisha hitilafu yako au 
+ombi la kipengele kipya kama Issue mpya.
 
-Kwa msaada na maswali kuhusu kutumia mradi huu, tafadhali:
-- Angalia [Azure AI Foundry Discord](https://discord.com/invite/ByRwuEEgH4) ambapo wataalamu na watengenezaji wengine hukutana
+Kwa usaidizi na maswali kuhusu jinsi ya kutumia mradi huu, tafadhali:
+- Angalia [Azure AI Foundry Discord](https://discord.com/invite/ByRwuEEgH4) ambapo wataalamu na watengenezaji wenzako hukutana
 
-## Sera ya Msaada ya Microsoft  
+## Sera ya Usaidizi ya Microsoft  
 
-Msaada kwa mradi wa Model Context Protocol (MCP) kwa Kompyuta unapatikana tu kupitia rasilimali zilizoorodheshwa hapo juu.
+Usaidizi wa mradi wa Model Context Protocol (MCP) kwa wanaoanza unapatikana tu kupitia nyenzo zilizoorodheshwa hapo juu.
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

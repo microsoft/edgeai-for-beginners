@@ -1,210 +1,211 @@
-# Utangulizi wa Edge AI kwa Anayeanza
+# Utangulizi wa Edge AI kwa Wanaoanza
 
 ![Utangulizi wa Edge AI](../../translated_images/sw/cover.eb18d1b9605d754b.webp)
 
-Karibu katika safari yako ya kuelewa **Edge Artificial Intelligence** – mbinu ya mapinduzi inayoweka nguvu za AI moja kwa moja pale data inapotengenezwa na maamuzi yanapohitajika kufanyika. Utangulizi huu utaweka msingi wa kuelewa kwa nini Edge AI ni mustakabali wa kompyuta yenye akili na jinsi unavyoweza kuimudu.
+Karibu katika safari yako ya kujifunza **Akili Bandia ya Edge** – mbinu ya kimapinduzi inayoleta uwezo wa AI moja kwa moja mahali data inapotengenezwa na maamuzi yanapohitaji kufanywa. Utangulizi huu utaweka msingi wa kuelewa kwa nini Edge AI inawakilisha mustakabali wa kompyuta mahiri na jinsi unavyoweza kumudu utekelezaji wake.
 
 ## Edge AI ni Nini?
 
-Edge AI inawakilisha mabadiliko makubwa kutoka kwa usindikaji wa AI unaotegemea wingu hadi **akili ya ndani ya kifaa**. Badala ya kutuma data kwenye seva za mbali, Edge AI inachakata taarifa moja kwa moja kwenye vifaa vya ukingo – kama vile simu za mkononi, vihisi vya IoT, vifaa vya viwandani, magari yanayojiendesha, na mifumo iliyopachikwa.
+Edge AI inawakilisha mabadiliko ya msingi kutoka kwa uchakataji wa AI wa kawaida unaotegemea wingu hadi **akili ya ndani kwenye kifaa**. Badala ya kutuma data kwa seva za mbali, Edge AI huchakata taarifa moja kwa moja kwenye vifaa vya edge – simu mahiri, vihisi vya IoT, vifaa vya viwandani, magari yanayojiendesha na mifumo iliyopachikwa.
 
-### Mtazamo wa Edge AI
+### Mkabala wa Edge AI
 
 ```
 Traditional AI:     Device → Cloud → Processing → Response → Device
 Edge AI:           Device → Local Processing → Immediate Response
 ```
 
-Mabadiliko haya yanaondoa hitaji la kutuma data kwenye wingu, na hivyo kuwezesha:
-- **Majibu ya papo hapo** (latency ya chini ya millisekunde)
-- **Faragha iliyoboreshwa** (data haiondoki kwenye kifaa)
-- **Uendeshaji wa kuaminika** (hufanya kazi bila muunganisho wa intaneti)
-- **Gharama zilizopunguzwa** (matumizi madogo ya bandwidth na wingu)
+Programu inapotekeleza uelekezaji wa modeli (inference) ndani ya kifaa badala ya kuita huduma ya wingu, inaweza kuepuka safari hiyo ya kwenda na kurudi kwenye mtandao:
+- **Muda mdogo wa kusubiri** modeli na data inayohitajika zinapopatikana ndani ya kifaa; muda halisi wa majibu hutegemea kifaa na mzigo wa kazi
+- **Udhibiti zaidi wa data** kwa sababu programu inaweza kuichakata ndani ya kifaa badala ya kuituma kwenye huduma ya wingu
+- **Uendeshaji bila mtandao** wakati programu, modeli na vitegemezi vyake havihitaji muunganisho wa mtandao
+- **Uhamishaji mdogo wa data** na uwezekano wa kupunguza matumizi ya kompyuta ya wingu, huku ukizingatia gharama za vifaa vya ndani, nishati na matengenezo
 
 ## Kwa Nini Edge AI ni Muhimu Sasa
 
-### Mchanganyiko wa Ubunifu
+### Mchanganyiko Kamili wa Ubunifu
 
-Mwelekeo wa kiteknolojia umeungana kufanya Edge AI isiwe tu yawezekana, bali muhimu:
+Mitindo mitatu ya kiteknolojia imeungana na kufanya Edge AI isiwezekane tu, bali pia kuwa muhimu:
 
-1. **Mapinduzi ya Vifaa**: Chipset za kisasa (Apple Silicon, Qualcomm Snapdragon, NVIDIA Jetson) sasa zina uwezo wa AI katika vifurushi vidogo na vyenye ufanisi wa nishati.
-2. **Uboreshaji wa Miundo**: Miundo midogo ya lugha (SLMs) kama Phi-4, Gemma, na Mistral hutoa 80-90% ya utendaji wa miundo mikubwa kwa ukubwa wa 10-20%.
-3. **Mahitaji ya Ulimwengu Halisi**: Sekta zinahitaji AI ya papo hapo, ya faragha, na ya kuaminika ambayo suluhisho za wingu haziwezi kutoa.
+1. **Mapinduzi ya Vifaa**: Chipset za kisasa (Apple Silicon, Qualcomm Snapdragon, NVIDIA Jetson) sasa hujumuisha uharakishaji wa AI katika vifurushi vidogo vinavyotumia nishati kwa ufanisi
+2. **Uboreshaji wa Modeli**: Modeli Ndogo za Lugha (SLM) zinaweza kupunguza mahitaji ya upelekaji, lakini ubora na matumizi ya rasilimali hutegemea modeli, kazi, vifaa na mbinu ya uboreshaji
+3. **Mahitaji ya Ulimwengu Halisi**: Viwanda vinahitaji AI ya papo hapo, ya faragha na inayotegemeka ambayo suluhisho za wingu haziwezi kutoa
 
 ### Vichocheo Muhimu vya Biashara
 
-**Faragha na Uzingatiaji**
-- Afya: Data ya mgonjwa lazima ibaki kwenye eneo (uzingatiaji wa HIPAA)
-- Fedha: Usindikaji wa miamala unahitaji uhuru wa data
-- Uzalishaji: Michakato ya kipekee inahitaji ulinzi dhidi ya kufichuliwa
+**Faragha na Uzingatiaji wa Kanuni**
+- Huduma za afya: Linda taarifa za wagonjwa na ufuate masharti yanayotumika kwa shirika na upelekaji husika
+- Fedha: Tekeleza masharti ya usimamizi na mahali pa kuhifadhi data katika uchakataji wa miamala
+- Utengenezaji: Linda data ya shughuli na taarifa za umiliki dhidi ya ufikiaji usioidhinishwa
 
 **Mahitaji ya Utendaji**
-- Magari yanayojiendesha: Maamuzi muhimu kwa maisha ndani ya millisekunde
-- Uendeshaji wa viwanda: Udhibiti wa ubora wa wakati halisi na ufuatiliaji wa usalama
-- Michezo na AR/VR: Uzoefu wa kuzama unahitaji latency isiyoonekana
+- Magari yanayojiendesha: Maamuzi muhimu kwa usalama wa maisha ndani ya milisekunde
+- Uendeshaji otomatiki wa viwandani: Udhibiti wa ubora wa wakati halisi na ufuatiliaji wa usalama
+- Michezo na Uhalisia Pepe/VR: Matukio ya kuzama ndani ya mazingira yanahitaji kutokuwepo kabisa kwa ucheleweshaji unaotambulika
 
 **Ufanisi wa Kiuchumi**
-- Mawasiliano: Usindikaji wa mamilioni ya vihisi vya IoT kwa ndani
-- Rejareja: Uchambuzi wa ndani ya duka bila gharama kubwa za bandwidth
-- Miji ya kisasa: Akili iliyosambazwa kwenye maelfu ya vifaa
+- Mawasiliano: Uchakataji wa mamilioni ya usomaji wa vihisi vya IoT ndani ya kifaa
+- Rejareja: Uchanganuzi wa dukani bila gharama kubwa za kipimo data
+- Miji mahiri: Akili iliyosambazwa katika maelfu ya vifaa
 
-## Sekta Zinazobadilishwa na Edge AI
+## Viwanda Vilivyobadilishwa na Edge AI
 
-### 🏭 **Uzalishaji na Viwanda 4.0**
-- **Matengenezo ya Kutarajia**: Miundo ya AI kwenye vifaa vya viwandani inatabiri hitilafu kabla hazijatokea
-- **Udhibiti wa Ubora**: Kugundua kasoro kwa wakati halisi kwenye mistari ya uzalishaji
-- **Ufuatiliaji wa Usalama**: Kugundua hatari na kujibu mara moja
-- **Usimamizi wa Ugavi**: Usimamizi wa hesabu wenye akili katika kila hatua
+### 🏭 **Utengenezaji na Viwanda 4.0**
+- **Matengenezo ya Kutabiri**: Modeli za AI kwenye vifaa vya viwandani hutabiri hitilafu kabla hazijatokea
+- **Udhibiti wa Ubora**: Ugunduzi wa kasoro wa wakati halisi kwenye mistari ya uzalishaji
+- **Ufuatiliaji wa Usalama**: Ugunduzi na hatua za haraka dhidi ya hatari
+- **Mnyororo wa Ugavi**: Usimamizi mahiri wa hesabu ya bidhaa katika kila kituo
 
-**Athari Halisi**: Siemens hutumia Edge AI kwa matengenezo ya kutarajia, kupunguza muda wa kusimama kwa 30-50% na gharama za matengenezo kwa 25%.
+**Mfano wa matumizi**: Modeli ya ndani inaweza kuchanganua data ya vihisi vya vifaa na kusaidia kuashiria hali ambazo timu ya matengenezo inapaswa kuchunguza.
 
-### 🏥 **Afya na Vifaa vya Matibabu**
-- **Upigaji Picha wa Uchunguzi**: Uchambuzi wa X-ray na MRI unaoendeshwa na AI katika eneo la huduma
-- **Ufuatiliaji wa Wagonjwa**: Tathmini ya afya inayoendelea kupitia vifaa vya kuvaa
-- **Msaada wa Upasuaji**: Mwongozo wa wakati halisi wakati wa taratibu
-- **Ugunduzi wa Dawa**: Usindikaji wa ndani wa masimulizi ya molekuli
+### 🏥 **Huduma za Afya na Vifaa vya Matibabu**
+- **Upigaji Picha wa Uchunguzi**: Uchanganuzi wa X-ray na MRI unaotumia AI mahali pa kutolea huduma
+- **Ufuatiliaji wa Wagonjwa**: Tathmini endelevu ya afya kupitia vifaa vinavyovaliwa
+- **Usaidizi wa Upasuaji**: Mwongozo wa wakati halisi wakati wa taratibu za matibabu
+- **Ugunduzi wa Dawa**: Uchakataji wa ndani wa miigo ya molekuli
 
-**Athari Halisi**: Suluhisho za Edge AI za Philips huwezesha radiolojia kugundua hali kwa kasi ya 40% huku zikidumisha usahihi wa 99%.
+**Mfano wa matumizi**: Mchakato wa upigaji picha unaweza kutumia modeli karibu na kifaa ili kusaidia kupanga picha kwa ajili ya mapitio ya kitabibu. Matumizi yoyote ya kitabibu yanahitaji uthibitishaji na usimamizi unaofaa.
 
-### 🚗 **Mifumo ya Kujitegemea na Usafiri**
-- **Magari Yanayojiendesha**: Maamuzi ya haraka kwa urambazaji na usalama
-- **Usimamizi wa Trafiki**: Udhibiti wa akili wa makutano na uboreshaji wa mtiririko
-- **Uendeshaji wa Magari**: Uboreshaji wa njia kwa wakati halisi na ufuatiliaji wa afya ya magari
-- **Usafirishaji**: Roboti za ghala zinazojitegemea na mifumo ya utoaji
+### 🚗 **Mifumo Inayojiendesha na Usafiri**
+- **Magari Yanayojiendesha**: Kufanya maamuzi ya urambazaji na usalama ndani ya muda mfupi sana
+- **Usimamizi wa Trafiki**: Udhibiti mahiri wa makutano na uboreshaji wa mtiririko
+- **Uendeshaji wa Meli za Magari**: Uboreshaji wa njia wa wakati halisi na ufuatiliaji wa hali ya magari
+- **Usafirishaji**: Roboti zinazojiendesha za maghala na mifumo ya uwasilishaji
 
-**Athari Halisi**: Mfumo wa Tesla wa Kujendesha Kikamilifu huchakata data ya vihisi kwa ndani, kufanya maamuzi zaidi ya 40 kwa sekunde kwa urambazaji salama wa kujitegemea.
+**Mfano wa matumizi**: Gari linaweza kuchakata data ya vihisi ndani yake ili kusaidia urambazaji na vipengele vya usaidizi kwa dereva. Mifumo muhimu kwa usalama inahitaji uthibitishaji mkali.
 
-### 🏙️ **Miji ya Kisasa na Miundombinu**
-- **Usalama wa Umma**: Kugundua vitisho kwa wakati halisi na kujibu dharura
-- **Usimamizi wa Nishati**: Uboreshaji wa gridi ya nishati na ujumuishaji wa nishati mbadala
-- **Ufuatiliaji wa Mazingira**: Ufuatiliaji wa ubora wa hewa, kelele, na hali ya hewa
-- **Mipango ya Mijini**: Uchambuzi wa mtiririko wa trafiki na uboreshaji wa miundombinu
+### 🏙️ **Miji na Miundombinu Mahiri**
+- **Usalama wa Umma**: Ugunduzi wa vitisho wa wakati halisi na mwitikio wa dharura
+- **Usimamizi wa Nishati**: Uboreshaji wa gridi mahiri na ujumuishaji wa nishati jadidifu
+- **Ufuatiliaji wa Mazingira**: Ubora wa hewa, uchafuzi wa kelele na ufuatiliaji wa hali ya hewa
+- **Mipango Miji**: Uchanganuzi wa mtiririko wa trafiki na uboreshaji wa miundombinu
 
-**Athari Halisi**: Mpango wa mji wa kisasa wa Singapore hutumia zaidi ya vihisi 100,000 vya Edge AI kwa usimamizi wa trafiki, kupunguza muda wa safari kwa 25%.
+**Mfano wa matumizi**: Mfumo wa trafiki unaweza kuchakata data ya kamera au vihisi ndani ya kifaa na kushiriki tu taarifa zinazohitajika kwa usimamizi wa trafiki.
 
 ### 📱 **Teknolojia ya Watumiaji na Simu**
-- **AI ya Simu za Mkononi**: Picha zilizoboreshwa, wasaidizi wa sauti, na ubinafsishaji
-- **Nyumba Mahiri**: Uendeshaji wa akili na mifumo ya usalama
-- **Vifaa vya Kuvaa**: Ufuatiliaji wa afya na uboreshaji wa mazoezi
-- **Michezo**: Uboreshaji wa picha kwa wakati halisi na uboreshaji wa uchezaji
+- **AI ya Simu Mahiri**: Upigaji picha ulioboreshwa, visaidizi vya sauti na ubinafsishaji
+- **Nyumba Mahiri**: Mifumo ya otomatiki na usalama mahiri
+- **Vifaa Vinavyovaliwa**: Ufuatiliaji wa afya na uboreshaji wa mazoezi ya viungo
+- **Michezo ya Video**: Uboreshaji wa michoro na uchezaji wa mchezo wa wakati halisi
 
-**Athari Halisi**: Injini ya Neural ya Apple huchakata operesheni trilioni 15.8 kwa sekunde kwa ndani, kuwezesha vipengele kama tafsiri ya lugha kwa wakati halisi na upigaji picha wa kompyuta.
+**Mfano wa matumizi**: Simu na kompyuta binafsi zinaweza kutumia modeli za picha na lugha ndani ya kifaa kwa vipengele kama vile uboreshaji wa picha au tafsiri.
 
-## Miundo Midogo ya Lugha: Injini ya Edge AI
+## Modeli Ndogo za Lugha: Injini ya Edge AI
 
-### Miundo Midogo ya Lugha (SLMs) ni Nini?
+### Modeli Ndogo za Lugha ni Nini (SLM)?
 
-SLMs ni **toleo lililobanwa na lililoboreshwa** la miundo mikubwa ya lugha, iliyoundwa mahsusi kwa ajili ya matumizi ya ukingo:
+Modeli Ndogo za Lugha (SLM) ni modeli za lugha zilizoundwa au kurekebishwa ili kutumia rasilimali chache kuliko modeli nyingi kubwa za lugha. Ukubwa na uwezo wake hutofautiana kulingana na modeli:
 
-- **Phi-4**: Vigezo bilioni 14, imeboreshwa kwa hoja na kizazi cha msimbo
-- **Gemma 2B/7B**: Miundo ya Google yenye ufanisi kwa kazi mbalimbali za NLP
-- **Mistral-7B**: Muundo wa utendaji wa juu na leseni rafiki kwa biashara
-- **Qwen Series**: Miundo ya lugha nyingi ya Alibaba iliyoboreshwa kwa matumizi ya simu
+- **Phi-4**: Mwanachama wa familia ya modeli yenye vigezo bilioni 14, iliyoundwa kwa kazi za kufikiri na lugha
+- **Gemma 3**: Familia ya modeli za Google, yenye ukubwa na uwezo tofauti katika matoleo yake
+- **Mistral**: Familia ya modeli za lugha; angalia leseni ya modeli uliyochagua na mahitaji ya upelekaji
+- **Qwen**: Familia ya modeli za lugha nyingi, ambayo uwezo na leseni zake hutofautiana kulingana na toleo
 
 ### Faida za SLM
 
-| Uwezo | Miundo Mikubwa ya Lugha | Miundo Midogo ya Lugha |
+| Uwezo | Modeli Kubwa za Lugha | Modeli Ndogo za Lugha |
 |------------|----------------------|----------------------|
-| **Ukubwa** | Vigezo bilioni 70-405 | Vigezo bilioni 1-14 |
-| **Kumbukumbu** | RAM GB 40-200 | RAM GB 2-16 |
-| **Kasi ya Utoaji** | Sekunde 2-10 | Millisekunde 50-500 |
-| **Utekelezaji** | Seva za hali ya juu | Simu za mkononi, vifaa vilivyopachikwa |
-| **Gharama** | Maelfu ya dola kwa mwezi | Gharama ya vifaa mara moja |
-| **Faragha** | Data hutumwa kwenye wingu | Usindikaji hubaki wa ndani |
+| **Ukubwa** | Mara nyingi ni kubwa, lakini hutofautiana kulingana na modeli | Mara nyingi ni ndogo, lakini hutofautiana kulingana na modeli |
+| **Kumbukumbu** | Hutegemea modeli, muktadha na usanidi wa utoaji huduma | Hutegemea modeli, ukwantishaji, muktadha na mazingira ya utekelezaji |
+| **Kasi ya Uelekezaji** | Ipime kwa modeli na mzigo wa kazi husika | Ipime kwenye kifaa lengwa na mzigo wa kazi husika |
+| **Upelekaji** | Kwa kawaida hupangishwa kwenye seva | Inaweza kuendeshwa kwenye kompyuta binafsi, simu au vifaa vilivyopachikwa vinavyokidhi mahitaji yake |
+| **Gharama** | Inaweza kujumuisha gharama zinazoendelea za upangishaji na matumizi | Huepusha baadhi ya gharama za uelekezaji wa wingu, lakini bado hutumia vifaa na nishati za ndani |
+| **Faragha** | Ushughulikiaji wa data hutegemea huduma na usanidi | Uchakataji wa ndani unaweza kuhifadhi data kwenye kifaa ikiwa programu imesanidiwa hivyo |
 
-### Uhalisia wa Utendaji
+### Uhakiki wa Utendaji Halisi
 
-SLMs za kisasa zina uwezo wa kushangaza:
-- **90% ya utendaji wa GPT-3.5** katika kazi nyingi
-- **Mazungumzo ya wakati halisi**
-- **Kizazi cha msimbo na urekebishaji wa hitilafu**
-- **Tafsiri ya lugha nyingi**
-- **Uchambuzi wa nyaraka na muhtasari**
+SLM zinaweza kufanya kazi muhimu kwenye vifaa vyenye rasilimali chache, lakini hakuna kipimo kimoja cha utendaji kinachotumika kwa modeli na kazi zote. Linganisha modeli zinazowezekana kwa kutumia maelekezo yanayowakilisha matumizi halisi, na upime muda wa kusubiri, ubora na matumizi ya rasilimali kwenye vifaa unavyopanga kutumia.
+
+Kulingana na modeli na mazingira ya utekelezaji, programu za SLM zinaweza kusaidia mazungumzo, usaidizi wa uandishi wa msimbo, tafsiri na ufupishaji wa hati.
 
 ## Malengo ya Kujifunza
 
-Kwa kukamilisha kozi hii ya EdgeAI kwa Anayeanza, utaweza:
+Ukimaliza kozi hii ya EdgeAI kwa Wanaoanza, utaweza:
 
 ### 🎯 **Maarifa ya Msingi**
-- Kuelewa vichocheo vya kiufundi na kibiashara vya kupitishwa kwa Edge AI
-- Kulinganisha usanifu wa AI wa ukingo dhidi ya wingu na matumizi yao yanayofaa
-- Kutambua sifa na uwezo wa familia tofauti za SLM
-- Kuchambua mahitaji ya vifaa kwa ajili ya utekelezaji wa Edge AI
+- Kuelewa vichocheo vya kiufundi na kibiashara vinavyochochea matumizi ya Edge AI
+- Kulinganisha usanifu wa AI ya edge na ya wingu, pamoja na matumizi yanayofaa kwa kila mojawapo
+- Kutambua sifa na uwezo wa familia mbalimbali za SLM
+- Kuchanganua mahitaji ya vifaa kwa ajili ya upelekaji wa edge AI
 
 ### 🛠️ **Ujuzi wa Kiufundi**
-- Kutekeleza SLMs kwenye majukwaa mbalimbali (Windows, simu, vifaa vilivyopachikwa, mseto wa wingu-ukingo)
-- Kuboresha miundo kwa vikwazo vya ukingo kwa kutumia mbinu kama quantization, pruning, na compression
-- Kutekeleza programu za Edge AI zilizo tayari kwa uzalishaji na ufuatiliaji na upanuzi
-- Kujenga mifumo ya mawakala wengi na mifumo ya kuita kazi kwa ajili ya kazi ngumu
+- Kusambaza SLM kwenye mifumo mbalimbali (Windows, vifaa vya simu, mifumo iliyopachikwa, mseto wa wingu na edge)
+- Kuboresha modeli kwa ajili ya vikwazo vya edge kwa kutumia ukwantishaji, upogoaji na ukandamizaji
+- Kutekeleza programu za Edge AI zilizo tayari kwa matumizi ya uzalishaji zenye ufuatiliaji na upanuzi
+- Kujenga mifumo ya mawakala wengi na mifumo ya kuita vitendaji kwa ajili ya michakato changamano
 
-### 🏗️ **Utekelezaji wa Kivitendo**
-- Kuunda programu za mazungumzo na ubadilishaji wa miundo ya ndani na usimamizi wa mazungumzo
-- Kuendeleza mifumo ya RAG (Retrieval-Augmented Generation) na usindikaji wa nyaraka za ndani
-- Kujenga router za miundo zinazochagua kwa akili kati ya miundo ya AI maalum
-- Kubuni mifumo ya API yenye utiririshaji, ufuatiliaji wa afya, na usimamizi wa hitilafu
+### 🏗️ **Utekelezaji wa Vitendo**
+- Kuunda programu za mazungumzo zenye ubadilishaji wa modeli za ndani na usimamizi wa mazungumzo
+- Kutengeneza mifumo ya RAG (Uzalishaji Ulioboreshwa kwa Urejeshaji) yenye uchakataji wa hati za ndani
+- Kujenga vipanga modeli vinavyochagua kwa akili kati ya modeli maalumu za AI
+- Kubuni mifumo ya API yenye utiririshaji, ufuatiliaji wa hali na ushughulikiaji wa hitilafu
 
-### 🚀 **Utekelezaji wa Uzalishaji**
-- Kuanzisha mabomba ya SLMOps kwa ajili ya toleo la miundo, majaribio, na utekelezaji
-- Kutekeleza mbinu bora za usalama kwa programu za Edge AI
-- Kubuni usanifu unaoweza kupanuka unaosawazisha usindikaji wa ukingo na wingu
-- Kuunda mikakati ya ufuatiliaji na matengenezo kwa mifumo ya Edge AI ya uzalishaji
+### 🚀 **Upelekaji wa Matumizi ya Uzalishaji**
+- Kuanzisha mifumo ya SLMOps ya kuweka matoleo ya modeli, kupima na kusambaza
+- Kutekeleza mbinu bora za usalama kwa programu za edge AI
+- Kubuni usanifu unaoweza kupanuka unaosawazisha uchakataji wa edge na wingu
+- Kuunda mikakati ya ufuatiliaji na matengenezo kwa mifumo ya edge AI inayotumika katika uzalishaji
 
 ## Matokeo ya Kujifunza
 
-Baada ya kukamilisha kozi, utaweza:
+Baada ya kumaliza kozi, utakuwa na uwezo wa:
 
-### **Ustadi wa Kiufundi**
-✅ **Kutumia suluhisho za Edge AI zilizo tayari kwa uzalishaji** kwenye Windows, simu, na majukwaa yaliyopachikwa  
-✅ **Kuboresha miundo ya AI kwa vikwazo vya ukingo** kufanikisha upunguzaji wa ukubwa kwa 75% huku ukihifadhi 85% ya utendaji  
-✅ **Kujenga mifumo ya mawakala wenye akili** na upangaji wa miundo mingi  
-✅ **Kubuni usanifu wa mseto wa ukingo-wingu unaoweza kupanuka** kwa programu za biashara
+### **Umahiri wa Kiufundi**
+✅ **Kusambaza suluhisho za Edge AI zilizo tayari kwa matumizi ya uzalishaji** kwenye mifumo ya Windows, vifaa vya simu na mifumo iliyopachikwa  
+✅ **Kutathmini uboreshaji wa modeli kwa vikwazo vya edge**, ikiwemo athari zake kwa ukubwa, muda wa kusubiri na ubora wa kazi
+✅ **Kujenga mifumo ya mawakala mahiri** yenye uwezo wa kuita vitendaji na kupanga modeli nyingi kwa pamoja  
+✅ **Kuunda usanifu mseto unaoweza kupanuka wa edge na wingu** kwa programu za biashara
 
-### **Matumizi ya Kisekta**
-✅ **Kubuni suluhisho za viwandani** kwa matengenezo ya kutarajia na udhibiti wa ubora  
-✅ **Kuendeleza programu za afya** na usindikaji wa data ya mgonjwa unaozingatia faragha  
-✅ **Kujenga mifumo ya magari** kwa maamuzi ya wakati halisi na usalama  
-✅ **Kuunda miundombinu ya miji ya kisasa** kwa trafiki, usalama, na ufuatiliaji wa mazingira
+### **Matumizi ya Kiwandani**
+✅ **Kubuni suluhisho za utengenezaji** kwa matengenezo ya kutabiri na udhibiti wa ubora  
+✅ **Kutengeneza programu za huduma za afya** zinazochakata data za wagonjwa kwa kuzingatia kanuni za faragha  
+✅ **Kujenga mifumo ya magari** kwa ajili ya kufanya maamuzi ya wakati halisi na usalama  
+✅ **Kuunda miundombinu ya miji mahiri** kwa ajili ya ufuatiliaji wa trafiki, usalama na mazingira
 
 ### **Maendeleo ya Kazi**
-✅ **Mtaalamu wa Suluhisho za EdgeAI**: Kubuni mikakati kamili ya Edge AI  
-✅ **Mhandisi wa ML (Utaalamu wa Ukingo)**: Kuboresha na kutekeleza miundo kwa mazingira ya ukingo  
-✅ **Msanidi wa IoT AI**: Kuunda mifumo ya IoT yenye akili na usindikaji wa ndani  
-✅ **Msanidi wa AI ya Simu**: Kujenga programu za simu zenye nguvu za AI na utoaji wa ndani
+✅ **Mbunifu wa Suluhisho za EdgeAI**: Kubuni mikakati kamili ya edge AI  
+✅ **Mhandisi wa ML (Utaalamu wa Edge)**: Kuboresha na kusambaza modeli kwa mazingira ya edge  
+✅ **Msanidi wa AI ya IoT**: Kuunda mifumo mahiri ya IoT yenye uchakataji wa ndani  
+✅ **Msanidi wa AI ya Simu**: Kuunda programu za simu zinazotumia AI na uelekezaji wa ndani
 
 ## Muundo wa Kozi
 
-Kozi hii inafuata **mbinu ya ustadi wa maendeleo**:
+Kozi hii inafuata **mkabala wa hatua kwa hatua wa kufikia umahiri**:
 
-### **Awamu ya 1: Msingi** (Moduli 01-02)
-Jenga uelewa wa dhana na chunguza familia za miundo
+### **Awamu ya 1: Misingi** (Moduli 01-02)
+Jenga uelewa wa dhana na uchunguze familia za modeli
 
 ### **Awamu ya 2: Utekelezaji** (Moduli 03-04) 
-Jifunze mbinu za utekelezaji na uboreshaji
+Pata umahiri katika mbinu za usambazaji na uboreshaji
 
-### **Awamu ya 3: Uzalishaji** (Moduli 05-06)
-Jifunze SLMOps na mifumo ya mawakala wa hali ya juu
+### **Awamu ya 3: Matumizi ya Uzalishaji** (Moduli 05-06)
+Jifunze SLMOps na mifumo ya hali ya juu ya mawakala
 
-### **Awamu ya 4: Utaalamu** (Moduli 07-08)
-Utekelezaji maalum wa jukwaa na sampuli za kina
+### **Awamu ya 4: Utaalamu Maalumu** (Moduli 07-08)
+Utekelezaji mahususi kwa kila jukwaa na mifano kamili
 
-## Viashiria vya Mafanikio
+## Vipimo vya Mafanikio
 
-Fuatilia maendeleo yako kwa matokeo haya dhahiri:
+Fuatilia maendeleo yako kwa kutumia matokeo haya mahususi:
 
-- **Miradi ya Kwingineko**: Programu 10+ zilizo tayari kwa uzalishaji zinazovuka sekta mbalimbali
-- **Viashiria vya Utendaji**: Miundo inayoendesha kwa <500ms wakati wa utoaji kwenye vifaa vya ukingo
-- **Malengo ya Utekelezaji**: Programu zinazoendesha kwenye Windows, simu, na majukwaa yaliyopachikwa
-- **Uwezo wa Biashara**: Suluhisho zenye ufuatiliaji, upanuzi, na mifumo ya usalama
+- **Miradi ya Kwingineko**: Kamilisha na uweke kumbukumbu za programu moja au zaidi za mfano
+- **Vigezo vya Utendaji**: Pima muda wa kusubiri wa modeli na matumizi ya rasilimali kwenye kifaa chako cha edge ulichochagua
+- **Majukwaa Lengwa ya Upelekaji**: Programu zinazoendeshwa kwenye mifumo ya Windows, vifaa vya simu na mifumo iliyopachikwa
+- **Utayari kwa Biashara**: Suluhisho zenye mifumo ya ufuatiliaji, upanuzi na usalama
 
-## Kuanza
+## Anza
 
-Uko tayari kubadilisha uelewa wako wa utekelezaji wa AI? Safari yako inaanza na **[Moduli 01: Misingi ya EdgeAI](./Module01/README.md)**, ambapo utachunguza misingi ya kiteknolojia inayowezesha Edge AI na kuchunguza masomo ya kesi halisi kutoka kwa viongozi wa sekta.
+Uko tayari kubadili uelewa wako wa usambazaji wa AI? Safari yako inaanza na **[Moduli 01: Misingi ya EdgeAI](./Module01/README.md)**, ambapo utachunguza misingi ya kiufundi inayowezesha Edge AI na kuchunguza mifano ya matumizi halisi kutoka kwa viongozi wa sekta.
 
 **Hatua Inayofuata**: [📚 Moduli 01 - Misingi ya EdgeAI →](./Module01/README.md)
 
 ---
 
-**Mustakabali wa AI ni wa ndani, wa papo hapo, na wa faragha. Jifunze Edge AI ili kujenga kizazi kijacho cha programu zenye akili.**
+**Mustakabali wa AI ni wa ndani, wa papo hapo na wa faragha. Pata umahiri wa Edge AI ili kujenga kizazi kijacho cha programu mahiri.**
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

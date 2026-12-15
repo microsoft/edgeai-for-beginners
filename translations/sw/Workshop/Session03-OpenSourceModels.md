@@ -27,7 +27,7 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 macOS / Linux:
@@ -35,14 +35,13 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 Wakati wa kulinganisha kutoka macOS dhidi ya huduma ya mwenyeji ya Windows, weka:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-
 
 ## Mtiririko wa Demo (Dakika 30)
 
@@ -53,25 +52,23 @@ export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
 foundry model list
 
 # Download a set of comparison targets
-foundry model download mistral-7b
-foundry model download gemma-2-2b
+foundry model download mistral-7b-v0.2
+foundry model download qwen3-1.7b
 foundry model download qwen2.5-0.5b
 
 # Verify cache
 foundry cache list
 ```
 
-
 ### 2. Endesha & Uchunguzi wa Haraka (Dakika 5)
 
 ```powershell
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-0.5b --prompt "List three benefits of local inference."
+foundry run qwen2.5-0.5b
+foundry complete qwen2.5-0.5b "List three benefits of local inference."
 
-foundry model run mistral-7b
-foundry model run mistral-7b --prompt "Explain retrieval augmented generation in one paragraph."
+foundry run mistral-7b-v0.2
+foundry complete mistral-7b-v0.2 "Explain retrieval augmented generation in one paragraph."
 ```
-
 
 ### 3. Script ya Benchmark (Dakika 8)
 
@@ -89,14 +86,14 @@ from openai import OpenAI
 
 MODELS = [
     "qwen2.5-0.5b",
-    "gemma-2-2b",
-    "mistral-7b",
+    "qwen3-1.7b",
+    "mistral-7b-v0.2",
 ]
 
 PROMPT = "Explain the principle of retrieval augmented generation in 2 sentences."
 ROUNDS = 3
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def run_round(model: str):
     start = time.time()
@@ -145,7 +142,6 @@ Endesha:
 python samples/03-oss-models/benchmark_models.py
 ```
 
-
 ### 4. Linganishwa Utendaji (Dakika 5)
 
 Jadili faida na hasara: muda wa kupakia, matumizi ya kumbukumbu (angalia Task Manager / `nvidia-smi` / monitor ya rasilimali ya OS), ubora wa matokeo dhidi ya kasi. Tumia script ya Python ya benchmark (Kikao cha 3) kwa latency & throughput; rudia baada ya kuwezesha kasi ya GPU.
@@ -166,8 +162,8 @@ Boresha sampuli iliyopo kwa:
 
 ```powershell
 foundry cache list
-foundry model run qwen2.5-0.5b
-curl http://localhost:5273/v1/models
+foundry run qwen2.5-0.5b
+curl http://localhost:<port>/v1/models
 ```
 
 Miundo yote inayolengwa inapaswa kuonekana na kujibu ombi la mazungumzo ya uchunguzi.
@@ -179,11 +175,9 @@ Miundo yote inayolengwa inapaswa kuonekana na kujibu ombi la mazungumzo ya uchun
 | `samples/session03/benchmark_oss_models.py` / `notebooks/session03_benchmark_oss_models.ipynb` | Timu ya jukwaa la ukingo ikichagua SLM chaguo-msingi kwa muhtasari wa kifaa kilichojengwa | Tengeneza kulinganisha latency + p95 + tokeni/sec kati ya miundo inayofaa | Kigezo cha `PROMPT` cha ndani + orodha ya mazingira `BENCH_MODELS` |
 
 ### Simulizi ya Hali
-
 Timu ya uhandisi wa bidhaa inapaswa kuchagua muundo wa muhtasari mwepesi wa chaguo-msingi kwa kipengele cha maelezo ya mkutano wa nje ya mtandao. Wanakimbia benchmark za kudhibitiwa za kimaamuzi (joto=0) kwenye seti ya maelezo ya kudumu (angalia mfano hapa chini) na kukusanya vipimo vya latency + throughput na bila kasi ya GPU.
 
 ### Mfano wa Seti ya Maelezo ya JSON (inayoweza kupanuliwa)
-
 ```json
 [
     "Explain the principle of retrieval augmented generation in 2 sentences.",
@@ -225,10 +219,10 @@ https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 ## Utatuzi wa Matatizo
 
 | Tatizo | Sababu | Suluhisho |
-|--------|--------|-----------|
-| OOM kwenye mistral-7b | RAM/GPU haitoshi | Zima miundo mingine; jaribu toleo dogo |
-| Jibu la kwanza polepole | Kupakia baridi | Weka joto kwa maelezo mepesi ya mara kwa mara |
-| Kupakua kunakwama | Kutokuwa na utulivu wa mtandao | Jaribu tena; pakua mapema wakati wa saa za chini |
+|-------|-------|-----|
+| OOM kwenye mistral-7b-v0.2 | RAM haitoshi/GPU | Simamisha modeli nyingine; jaribu toleo dogo zaidi |
+| Jibu la kwanza ni la polepole | Upakiaji wa kwanza | Iache modeli ikiwa tayari kwa kutumia kidokezo chepesi mara kwa mara |
+| Upakuaji unasimama | Kutokuwa thabiti kwa mtandao | Jaribu tena; pakua mapema wakati wa matumizi machache |
 
 ## Marejeleo
 
@@ -264,7 +258,6 @@ with open("benchmark_report.md", "w") as f:
                 f.write(f"|{row['alias']}|{row['latency_avg']:.2f}|{row['latency_p95']:.2f}|{(row.get('tokens_per_sec_avg') or 0):.1f}|\n")
 ```
 
-
 #### Mfano wa Seti ya Maelezo ya Kimaamuzi
 
 ```json
@@ -280,6 +273,6 @@ Rudia orodha tuli badala ya maelezo ya nasibu kwa vipimo vinavyoweza kulinganish
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

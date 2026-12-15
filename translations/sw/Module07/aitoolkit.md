@@ -10,7 +10,7 @@ Mwongozo huu utakufundisha dhana muhimu, zana, na mbinu bora za kutumia Zana ya 
 
 ## Muhtasari
 
-Zana ya AI kwa Visual Studio Code ni nyongeza yenye nguvu inayorahisisha maendeleo ya mawakala na uundaji wa programu za AI. Zana hii hutoa uwezo kamili wa kuchunguza, kutathmini, na kuongeza modeli za AI kutoka kwa watoa huduma wengi — ikijumuisha Anthropic, OpenAI, GitHub, Google — huku ikisaidia utekelezaji wa modeli wa eneo la karibu ukitumia ONNX na Ollama.
+AI Toolkit for Visual Studio Code ni kiendelezi chenye nguvu kinachorahisisha uundaji wa mawakala na uundaji wa programu za AI. Zana hii hutoa uwezo kamili wa kuchunguza, kutathmini na kusambaza modeli za AI kutoka kwa watoa huduma kama vile Microsoft Foundry Models, Anthropic, OpenAI na Google, huku ikisaidia kuendesha modeli kwenye kifaa cha ndani kwa kutumia ONNX na Ollama.
 
 Kinachofanya Zana ya AI kuwa tofauti ni mtazamo wake kamili wa mzunguko mzima wa maendeleo ya AI. Tofauti na zana za kawaida za maendeleo ya AI zinazojikita kwa vipengele moja, Zana ya AI hutoa mazingira yaliyojumuishwa ambayo yanashughulikia ugunduzi wa modeli, majaribio, maendeleo ya wakala, tathmini, na upakuaji — yote ndani ya mazingira ya VS Code uliyoyafahamu.
 
@@ -53,10 +53,10 @@ Mwisho wa mwongozo huu, utaweza:
 ## Vipengele Muhimu vya Maendeleo ya AI ya Edge
 
 ### 1. Katalogi ya Modeli na Ugunduzi
-- **Msaada wa Watoa Mbalimbali**: Angalia na upate modeli za AI kutoka Anthropic, OpenAI, GitHub, Google, na watoa wengine
-- **Ujumuishaji wa Modeli za Ndani**: Ugunduzi rahisi wa modeli za ONNX na Ollama kwa ueneaji wa edge
-- **Modeli za GitHub**: Ujumuishaji wa moja kwa moja na huduma ya kuhifadhi modeli ya GitHub kwa upatikanaji rahisi
-- **Ulinganishi wa Modeli**: Linganisha modeli pembeni kwa pembeni kupata usawa bora wa vikwazo vya kifaa cha edge
+- **Usaidizi wa Watoa Huduma Wengi**: Vinjari na ufikie modeli za AI kutoka Microsoft Foundry Models, Anthropic, OpenAI, Google na watoa huduma wengine
+- **Ujumuishaji wa Modeli za Ndani**: Ugunduzi uliorahisishwa wa modeli za ONNX na Ollama kwa ajili ya usambazaji kwenye vifaa vya pembeni
+- **Microsoft Foundry Models**: Unganisha kwenye modeli zilizowekwa kwa kutumia endpoint ya mradi wa Foundry na ufunguo wa API au uthibitishaji wa Microsoft Entra
+- **Ulinganisho wa Modeli**: Linganisha modeli bega kwa bega ili kupata uwiano bora kwa kuzingatia vikwazo vya vifaa vya pembeni
 
 ### 2. Tambarare Isiyoshirikiana
 - **Mazingira ya Mtihani wa Kihisia**: Jaribu haraka uwezo wa modeli katika mazingira yaliyodhibitiwa
@@ -190,11 +190,11 @@ Sakinisha nyongeza ya Zana ya AI moja kwa moja kutoka Marketplace ya Visual Stud
 - **Zana za Kuongeza Kasi Vifaa**: CUDA, OpenVINO, au viongezi vya jukwaa mahususi
 
 ### Usanidi wa Awali
-1. **Uamishaji wa Nyongeza**: Fungua VS Code na hakikisha Zana ya AI inaonekana katika Ukanda wa Shughuli
-2. **Usanidi wa Watoa Modeli**: Sanidi upatikanaji kwa GitHub, OpenAI, Anthropic, au watoa wengine wa modeli
-3. **Mazingira ya Ndani**: Sanidi mazingira ya Python na sakinisha vifurushi vinavyohitajika
-4. **Kuongeza Kasi Vifaa**: Sanidi kuendesha kwa GPU/NPU ikiwa zinapatikana
-5. **Ujumuishaji wa MCP**: Weka seva za Model Context Protocol kama zinahitajika
+1. **Uwezeshaji wa Kiendelezi**: Fungua VS Code na uthibitishe kuwa AI Toolkit inaonekana kwenye Upau wa Shughuli
+2. **Usanidi wa Mtoa Huduma wa Modeli**: Sanidi ufikiaji wa Microsoft Foundry Models, OpenAI, Anthropic au watoa huduma wengine wa modeli
+3. **Mazingira ya Ndani**: Sanidi mazingira ya Python na usakinishe vifurushi vinavyohitajika
+4. **Uharakishaji wa Vifaa**: Sanidi GPU/uharakishaji wa NPU ikiwa unapatikana
+5. **Muunganisho wa MCP**: Sanidi seva za Model Context Protocol ikihitajika
 
 ### Orodha ya Ukaguzi kwa Usanidi wa Kwanza
 - [ ] Zana ya AI imewekwa na kuamshwa
@@ -208,27 +208,64 @@ Sakinisha nyongeza ya Zana ya AI moja kwa moja kutoka Marketplace ya Visual Stud
 
 ### Mwongozo wa Kuanzia Haraka
 
-Tunapendekeza kuanza na modeli zilizoandaliwa na GitHub kwa uzoefu mzuri zaidi:
+Microsoft Foundry Models ndiyo njia inayopendekezwa ya kutumia modeli za wingu katika mwongozo huu. GitHub Models ilisitishwa tarehe 30 Julai 2026, kwa hiyo playground yake, katalogi na API ya inference hazipatikani tena. Badala yake, tumia endpoint ya mradi wa Foundry na ufunguo wa API au uthibitishaji wa Microsoft Entra.
 
-1. **Usakinishaji**: Fuata [mwongozo wa usakinishaji](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) kuweka Zana ya AI kwa kifaa chako
-2. **Ugunduzi wa Modeli**: Kutoka kwa mti wa nyongeza, chagua **CATALOG > Models** kuchunguza modeli zinazopatikana
-3. **Modeli za GitHub**: Anza na modeli zilizoandaliwa na GitHub kwa ujumuishaji mzuri
-4. **Jaribio katika Tambarare**: Kutoka kwa kadi yoyote ya modeli, chagua **Try in Playground** kuanza majaribio ya uwezo wa modeli
+1. **Usakinishaji**: Fuata [mwongozo wa usakinishaji](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) ili kusanidi AI Toolkit kwa kifaa chako
+2. **Ugunduzi wa Modeli**: Kutoka kwenye mwonekano wa mti wa viendelezi, chagua **KATALOGI > Modeli** ili kuchunguza modeli zinazopatikana
+3. **Unganisha kwenye Foundry**: Katika mwonekano wa Gumzo, chagua **Dhibiti Miundo ya Lugha**, chagua **Ongeza Modeli** > **Azure**, na uweke endpoint ya mradi wa Foundry na ufunguo wa API kama ilivyoelezwa katika mwongozo wa uhamishaji.
+4. **Majaribio ya Playground**: Kutoka kwenye kadi yoyote ya modeli, chagua **Jaribu katika Playground** ili kuanza kujaribu uwezo wa modeli
+
+Endpoint ya mradi wa Foundry na endpoint ya rasilimali inayooana na OpenAI ni URL tofauti. Endpoint ya mradi huwa na umbo la `https://<resource>.services.ai.azure.com/api/projects/<project>` na hutumiwa pamoja na SDK ya mradi wa Foundry. SDK ya OpenAI badala yake huunganishwa na `https://<resource>.openai.azure.com/openai/v1/`.
+
+Kwa mfano, SDK ya mradi wa Foundry inaweza kutumia uthibitishaji wa Microsoft Entra:
+
+```python
+import os
+from azure.ai.projects import AIProjectClient
+from azure.identity import DefaultAzureCredential
+
+project = AIProjectClient(
+    endpoint=os.environ["PROJECT_ENDPOINT"],
+    credential=DefaultAzureCredential(),
+)
+openai = project.get_openai_client()
+```
+
+Kwa programu zinazotumia OpenAI SDK moja kwa moja, weka `model` kuwa jina la deployment. Weka `AZURE_INFERENCE_CREDENTIAL` kuwa ufunguo wa API wa Foundry, au tumia mtoa tokeni wa Microsoft Entra badala yake.
+
+**Sera ya ukaguzi wa usambazaji:** Ukaguzi huu unahitaji muda wa angalau miezi minane uliosalia kuanzia Desemba 12, 2026. Sambaza tu modeli halisi ya GA ya Microsoft Foundry/toleo/ofa/eneo ikiwa ushahidi rasmi wa mzunguko wa maisha unaonyesha kuwa haitasitishwa kabla ya Agosti 12, 2027. Angalia ratiba ya sasa ya [ratiba ya kustaafu kwa modeli za Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) na [upatikanaji wa eneo](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability). Tarehe ya kustaafu iliyo baada ya tarehe ya mwisho haithibitishi kuwa tarehe ya kuondolewa kwenye huduma ni ya baadaye. Ikiwa vyanzo havithibitishi muda unaohitajika uliosalia, acha usambazaji kama kishikilia nafasi na usidai kuwa unatii sera.
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://<resource>.openai.azure.com/openai/v1/",
+    api_key=os.environ["AZURE_INFERENCE_CREDENTIAL"],
+)
+
+response = client.chat.completions.create(
+    model="<deployment-name>",
+    messages=[{"role": "user", "content": "Hello!"}],
+)
+print(response.choices[0].message.content)
+```
+
+Hii hudumisha mtiririko wa kazi uliozoeleka wa OpenAI SDK: endpoint ya rasilimali hutambua rasilimali ya Foundry, kigezo cha mazingira hutoa ufunguo, na `model` hutaja deployment. Kwa maelezo ya uhamishaji, angalia [Hamisha kutoka GitHub Models hadi Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models), [Anza kutumia Microsoft Foundry SDK](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code), na [Hamisha hadi OpenAI SDK](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration).
 
 ### Maendeleo ya AI ya Edge Hatua kwa Hatua
 
 #### Hatua 1: Ugunduzi na Uteuzi wa Modeli
-1. Fungua mtazamo wa Zana ya AI katika Ukanda wa Shughuli wa VS Code
-2. Pitia Katalogi ya Modeli kwa modeli zinazofaa kwa ueneaji wa edge
-3. Chuja kwa mtoa huduma (GitHub, ONNX, Ollama) kulingana na mahitaji yako ya edge
-4. Tumia **Try in Playground** kujaribu uwezo wa modeli mara moja
+1. Fungua mwonekano wa AI Toolkit katika Upau wa Shughuli wa VS Code
+2. Vinjari Katalogi ya Modeli ili kupata modeli zinazofaa kwa uwekaji wa edge
+3. Chuja kulingana na mtoa huduma (Microsoft Foundry Models, ONNX, Ollama) kulingana na mahitaji yako ya edge
+4. Tumia **Jaribu katika Playground** ili kujaribu uwezo wa modeli mara moja
 
 #### Hatua 2: Maendeleo ya Wakala
 1. Tumia **Mjenzi wa Maelekezo (Wakala)** kutengeneza mawakala wa AI walioboreshwa kwa edge
 2. Tengeneza maelekezo ya kuanzia kwa kutumia maelezo ya lugha asilia
 3. Rudia na boresha maelekezo kulingana na majibu ya modeli
 4. Jumuisha zana za MCP kwa uwezo wa wakala ulioboresha
-
 
 #### Hatua ya 3: Upimaji na Tathmini
 1. Tumia **Endesha Kwa Wingi** kujaribu maelekezo mengi kwenye mifano iliyochaguliwa
@@ -260,8 +297,9 @@ Nyaraka: Mwongozo na mafunzo kusaidia watumiaji kuelewa sifa za AI Toolkit na ji
 Masharti ya awali
 
 - Visual Studio Code
-- AI Toolkit kwa Visual Studio Code
-- Token ya ufikiaji binafsi wa GitHub bora (PAT)
+- AI Toolkit for Visual Studio Code
+- Ncha ya mwisho ya mradi wa Microsoft Foundry
+- Ufunguo wa API wa Foundry au uthibitishaji wa Microsoft Entra
 - Foundry Local
 
 ## Mbinu Bora za Maendeleo ya AI ya Mwisho
@@ -359,10 +397,15 @@ Masharti ya awali
 ## Rasilimali na Hatua Zijazo
 
 ### Nyaraka Rasmi
-- [Nyaraka za Mjenzi wa AI Toolkit](https://aka.ms/AIToolkit/doc)
-- [Mwongozo wa Usanidi na Kufunga](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)
-- [Nyaraka za VS Code Intelligent Apps](https://code.visualstudio.com/docs/intelligentapps)
-- [Nyaraka za Itifaki ya Muktadha wa Mfano (MCP)](https://modelcontextprotocol.io/)
+- [Nyaraka za Wasanidi Programu za AI Toolkit](https://aka.ms/AIToolkit/doc)
+- [Mwongozo wa Usakinishaji na Kuweka](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)
+- [Nyaraka za Programu Mahiri za VS Code](https://code.visualstudio.com/docs/intelligentapps)
+- [Hamia kutoka GitHub Models hadi Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models)
+- [Endpointi za Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/endpoints)
+- [Ratiba ya kusitishwa kwa Microsoft Foundry model](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule)
+- [Hamia kutoka Azure AI Inference SDK hadi OpenAI SDK](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration)
+- [Anza kutumia Microsoft Foundry SDK](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code)
+- [Itifaki ya Muktadha wa Modeli (MCP) Nyaraka](https://modelcontextprotocol.io/)
 
 ### Jamii na Msaada
 - [Hifadhi za AI Toolkit GitHub](https://github.com/microsoft/vscode-ai-toolkit)
@@ -390,7 +433,7 @@ Masharti ya awali
 
 ## Hitimisho
 
-AI Toolkit kwa Visual Studio Code ni jukwaa kamili kwa maendeleo ya kisasa ya AI, likitoa uwezo wa kubuni wakala kwa urahisi ambao ni muhimu hasa kwa programu za AI za Mwisho. Kwa mkusanyiko wake mpana wa mifano inayounga mkono watoa huduma kama Anthropic, OpenAI, GitHub, na Google, pamoja na utekelezaji wa ndani kupitia ONNX na Ollama, zana hii inatoa kubadilika inavyohitajika kwa matukio tofauti ya usambazaji wa mwisho.
+AI Toolkit for Visual Studio Code ni jukwaa kamili la uundaji wa AI wa kisasa, linalotoa uwezo uliorahisishwa wa kutengeneza mawakala ambao ni muhimu hasa kwa programu za AI ya Edge. Ikiwa na katalogi ya modeli zinazotumia watoa huduma kama Microsoft Foundry Models, Anthropic, OpenAI na Google, pamoja na utekelezaji wa ndani kupitia ONNX na Ollama, zana hii inatoa unyumbufu unaohitajika kwa hali mbalimbali za usambazaji wa Edge.
 
 Nguvu ya zana hii iko katika mbinu yake iliyojumuishwa—kuanzia ugunduzi wa mfano na majaribio kwenye Playground hadi maendeleo ya wakala wa hali ya juu kwa Prompt Builder, uwezo wa tathmini kamili, na ushirikiano usio na mshono na zana ya MCP. Kwa watengenezaji wa AI wa Mwisho, hii ina maana ya kuunda haraka na kujaribu mawakala wa AI kabla ya usambazaji wa mwisho, kwa uwezo wa kurudia haraka na kuboresha kwa mazingira yenye vikwazo vya rasilimali.
 

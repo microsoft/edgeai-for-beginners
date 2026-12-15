@@ -1,31 +1,31 @@
-# Sezení 5: Rychlá tvorba agentů s umělou inteligencí pomocí Foundry Local
+# Lekce 5: Rychlá tvorba agentů s umělou inteligencí pomocí Foundry Local
 
 ## Abstrakt
 
-Navrhněte a koordinujte AI agenty s více rolemi pomocí runtime prostředí Foundry Local, které zajišťuje nízkou latenci a ochranu soukromí. Definujete role agentů, strategie paměti, vzory volání nástrojů a grafy provádění. Sezení představí vzory pro strukturování, které můžete rozšířit pomocí Chainlit nebo LangGraph. Startovací projekt rozšiřuje existující vzor architektury agentů o perzistenci paměti a hodnotící háčky.
+Navrhněte a koordinujte víceagentní systémy s různými rolemi s využitím runtime Foundry Local s nízkou latencí a ochranou soukromí. Definujete role agentů, strategie správy paměti, způsoby volání nástrojů a grafy vykonávání. Lekce představuje vzory pro vytvoření základní struktury, které můžete rozšířit pomocí Chainlit nebo LangGraph. Výchozí projekt rozšiřuje stávající ukázkovou architekturu agentů o trvalé ukládání paměti a háčky pro vyhodnocování.
 
-## Cíle učení
+## Cíle vzdělávání
 
-- **Definovat role**: Systémové výzvy a hranice schopností
-- **Implementovat paměť**: Krátkodobou (konverzace), dlouhodobou (vektor / soubor), dočasné poznámkové bloky
-- **Strukturovat pracovní postupy**: Sekvenční, větvené a paralelní kroky agentů
-- **Integrovat nástroje**: Lehký vzor volání funkcí nástrojů
-- **Hodnotit**: Základní sledování + hodnocení výsledků podle kritérií
+- **Definovat role**: Systémové prompty a hranice schopností
+- **Implementovat paměť**: Krátkodobá (konverzace), dlouhodobá (vektorová / souborová), dočasné pracovní poznámky
+- **Vytvořit základ pracovních postupů**: Sekvenční, větvené a paralelní kroky agentů
+- **Integrovat nástroje**: Odlehčený vzor volání funkčních nástrojů
+- **Vyhodnocovat**: Základní trasování a bodování výsledků podle kritérií
 
 ## Předpoklady
 
-- Dokončené sezení 1–4
+- Dokončené lekce 1–4
 - Python s `foundry-local-sdk`, `openai`, volitelně `chainlit`
-- Lokální modely spuštěné (alespoň `phi-4-mini`)
+- Spuštěné místní modely (alespoň `qwen3-0.6b`)
 
-### Ukázka prostředí pro různé platformy
+### Ukázka prostředí napříč platformami
 
 Windows:
 ```powershell
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 macOS:
@@ -33,18 +33,17 @@ macOS:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-Pokud spouštíte agenty z macOS na vzdálené hostitelské službě Windows:
+Pokud spouštíte agenty z macOS vůči vzdálené službě hostované ve Windows:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
+## Průběh ukázky (30 min)
 
-## Průběh ukázky (30 minut)
-
-### 1. Definování rolí agentů a paměti (7 minut)
+### 1. Definování rolí agentů a paměti (7 min)
 
 Vytvořte `samples/05-agents/agents_core.py`:
 
@@ -56,7 +55,7 @@ from dataclasses import dataclass, field
 from typing import List, Dict, Any, Callable
 import time, json
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 @dataclass
 class AgentMessage:
@@ -80,7 +79,7 @@ class Agent:
         msgs += [ {"role": m.role, "content": m.content} for m in recent ]
         return msgs
 
-    def act(self, user_input: str, model: str = "phi-4-mini", temperature: float=0.4):
+    def act(self, user_input: str, model: str = "qwen3-0.6b", temperature: float=0.4):
         self.remember("user", user_input)
         resp = client.chat.completions.create(
             model=model,
@@ -112,15 +111,13 @@ if __name__ == "__main__":
     demo()
 ```
 
-
-### 2. Vzor strukturování CLI (3 minuty)
+### 2. Vzor vytvoření základní struktury pomocí CLI (3 min)
 
 ```powershell
 python samples/05-agents/agents_core.py
 ```
 
-
-### 3. Přidání volání nástrojů (7 minut)
+### 3. Přidání volání nástrojů (7 min)
 
 Rozšiřte pomocí `samples/05-agents/tools.py`:
 
@@ -141,9 +138,9 @@ TOOLS = {
 }
 ```
 
-Upravte `agents_core.py`, aby umožňoval jednoduchou syntaxi nástrojů: uživatel napíše `#tool:get_time` a agent rozšíří výstup nástroje do kontextu před generováním.
+Upravte `agents_core.py` tak, aby umožňoval jednoduchou syntaxi nástrojů: uživatel napíše `#tool:get_time` a agent před generováním rozšíří výstup nástroje do kontextu.
 
-### 4. Koordinovaný pracovní postup (6 minut)
+### 4. Koordinovaný pracovní postup (6 min)
 
 Vytvořte `samples/05-agents/orchestrator.py`:
 
@@ -152,7 +149,7 @@ from agents_core import researcher, writer, Agent
 from tools import TOOLS
 from openai import OpenAI
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def inject_tools(agent: Agent, user_input: str) -> str:
     if user_input.startswith('#tool:'):
@@ -175,34 +172,33 @@ if __name__ == '__main__':
         print(f"== {k.upper()} ==\n{v}\n")
 ```
 
-
-### 5. Startovací projekt: Rozšíření `05-agent-architecture` (7 minut)
+### 5. Výchozí projekt: Rozšíření `05-agent-architecture` (7 min)
 
 Přidejte:
-1. Vrstvu perzistentní paměti (např. přidávání konverzací do JSON řádků)
-2. Jednoduché hodnotící kritérium: faktualita / jasnost / styl
-3. Volitelný front-end Chainlit (dvě záložky: konverzace a sledování)
+1. Vrstva trvalé paměti (např. připojování konverzací ve formátu JSON Lines)
+2. Jednoduchá hodnoticí kritéria: faktická správnost / srozumitelnost / zástupné prvky stylu
+3. Volitelné rozhraní Chainlit (dvě karty: konverzace a trasování)
 4. Volitelný stavový automat ve stylu LangGraph (pokud přidáte závislost) pro rozhodování o větvení
 
-## Kontrolní seznam validace
+## Kontrolní seznam ověření
 
 ```powershell
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 python samples/05-agents/orchestrator.py
 ```
 
-Očekávejte strukturovaný výstup pipeline s poznámkou o injekci nástroje.
+Očekávejte strukturovaný výstup pipeline s poznámkou o vložení nástroje.
 
-## Přehled strategií paměti
+## Přehled strategií správy paměti
 
 | Vrstva | Účel | Příklad |
-|--------|------|---------|
-| Krátkodobá | Kontinuita dialogu | Posledních N zpráv |
-| Epizodická | Připomenutí sezení | JSON pro každé sezení |
-| Sémantická | Dlouhodobé vyhledávání | Vektorový úložiště souhrnů |
-| Poznámkový blok | Kroky uvažování | Inline řetězec myšlenek (soukromý) |
+|-------|---------|---------|
+| Krátkodobá | Návaznost dialogu | Posledních N zpráv |
+| Epizodická | Vybavení relace | JSON pro každou relaci |
+| Sémantická | Dlouhodobé vyhledávání | Vektorové úložiště souhrnů |
+| Pracovní poznámky | Kroky uvažování | Vložený řetězec myšlenek (soukromý) |
 
-## Hodnotící háčky (konceptuální)
+## Háčky pro vyhodnocování (Koncepční)
 
 ```python
 evaluation = {
@@ -214,16 +210,15 @@ evaluation = {
 }
 ```
 
-
 ## Řešení problémů
 
 | Problém | Příčina | Řešení |
-|---------|---------|--------|
-| Opakující se odpovědi | Příliš velké/malé okno kontextu | Upravte parametr okna paměti |
-| Nástroj nebyl spuštěn | Nesprávná syntaxe | Použijte formát `#tool:tool_name` |
-| Pomalá koordinace | Více studených modelů | Předehřejte modely pomocí úvodních výzev |
+|-------|------|------------|
+| Opakující se odpovědi | Příliš velké kontextové okno/malé | Upravte parametr okna paměti |
+| Nástroj nebyl vyvolán | Nesprávná syntaxe | Použijte `#tool:tool_name` formát |
+| Pomalá koordinace | Více modelů se studeným startem | Předběžné zahřívací prompty |
 
-## Odkazy
+## Reference
 
 - Foundry Local SDK: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 - LangGraph (volitelný koncept): https://github.com/langchain-ai/langgraph
@@ -231,29 +226,28 @@ evaluation = {
 
 ---
 
-**Délka sezení**: 30 minut  
+**Délka lekce**: 30 min  
 **Obtížnost**: Pokročilá
 
 ## Ukázkový scénář a mapování workshopu
 
-| Skript workshopu | Scénář | Cíl | Ukázkový výzva |
-|------------------|--------|-----|----------------|
-| `samples/session05/agents_orchestrator.py` / `notebooks/session05_agents_orchestrator.ipynb` | Bot pro výzkum znalostí vytvářející přehledy vhodné pro vedení | Pipeline dvou agentů (výzkum → redakční úprava) s volitelnými odlišnými modely | Vysvětlete, proč je důležité okrajové inferenční zpracování pro dodržování předpisů. |
-| (Rozšířený) koncept `tools.py` | Přidání nástrojů pro odhad času a tokenů | Ukázka lehkého vzoru volání nástrojů | #tool:get_time |
+| Scénář workshopu | Scénář | Cíl | Ukázkový prompt |
+|-----------------|----------|-----------|----------------|
+| `samples/session05/agents_orchestrator.py` / `notebooks/session05_agents_orchestrator.ipynb` | Bot pro výzkum znalostí vytvářející souhrny vhodné pro vedoucí pracovníky | Pipeline se dvěma agenty (výzkum → redakční úpravy) s možností použití různých modelů | Vysvětlete, proč je odvozování na okraji sítě důležité z hlediska souladu s předpisy. |
+| (Rozšířený) `tools.py` koncept | Přidání nástrojů pro odhad času a počtu tokenů | Ukázka odlehčeného vzoru volání nástrojů | #nástroj:get_time |
 
-### Narativ scénáře
-Tým pro dokumentaci dodržování předpisů potřebuje rychlé interní přehledy získané z lokálních znalostí bez odesílání návrhů na cloudové služby. Agent výzkumník shromažďuje stručné faktické body; editor agent upravuje text pro jasnost a srozumitelnost pro vedení. Lze přiřadit odlišné aliasy modelů pro optimalizaci latence (rychlý SLM) vs stylistické úpravy (větší model pouze v případě potřeby).
+### Popis scénáře
+Tým pro dokumentaci souladu s předpisy potřebuje rychle vytvářet interní stručné podklady z místních znalostí, aniž by odesílal koncepty do cloudových služeb. Výzkumný agent shromažďuje stručné faktické body; redakční agent je přeformuluje tak, aby byly srozumitelné vedoucím pracovníkům. Pro optimalizaci latence lze přiřadit různé aliasy modelů (rychlý SLM) oproti stylistickému vylepšení (větší model pouze v případě potřeby).
 
-### Ukázkové prostředí s více modely
+### Příklad prostředí s více modely
 ```powershell
 cd Workshop/samples
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_MODEL_EDITOR=gpt-oss-20b
 python -m session05.agents_orchestrator
 ```
 
-
-### Struktura sledování (volitelné)
+### Struktura trasování (Volitelné)
 ```json
 {
     "step": 1,
@@ -261,28 +255,28 @@ python -m session05.agents_orchestrator
     "latency_ms": 412.3,
     "tokens_in": 22,
     "tokens_out": 168,
-    "model": "phi-4-mini"
+    "model": "qwen3-0.6b"
 }
 ```
 
-Uložte každý krok do souboru JSONL pro pozdější hodnocení podle kritérií.
+Každý krok ukládejte do souboru JSONL pro pozdější bodování podle kritérií.
 
 ### Volitelná vylepšení
 
 | Téma | Vylepšení | Přínos | Náčrt implementace |
-|------|-----------|--------|--------------------|
-| Role s více modely | Odlišné modely pro agenty (`AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR`) | Specializace a rychlost | Vyberte aliasy prostředí, volejte `chat_once` s aliasem pro každou roli |
-| Strukturované sledování | JSON sledování každého aktu (nástroj, vstup, latence, tokeny) | Ladění a hodnocení | Přidejte slovník do seznamu; na konci zapište `.jsonl` |
-| Perzistence paměti | Znovunačitatelný kontext dialogu | Kontinuita sezení | Uložte `Agent.memory` do `sessions/<ts>.json` |
-| Registr nástrojů | Dynamické objevování nástrojů | Rozšiřitelnost | Udržujte slovník `TOOLS` a prozkoumávejte názvy/popisy |
-| Opakování a zpětné odložení | Robustní dlouhé řetězce | Snížení přechodných chyb | Obalte `act` try/except + exponenciální zpětné odložení |
-| Hodnocení podle kritérií | Automatické kvalitativní štítky | Sledování zlepšení | Sekundární průchod modelu: "Ohodnoťte jasnost 1-5" |
-| Vektorová paměť | Sémantické vyhledávání | Bohatý dlouhodobý kontext | Vložte souhrny, vyhledejte top-k do systémové zprávy |
-| Streamované odpovědi | Rychlejší vnímaná odezva | Zlepšení UX | Použijte streamování, jakmile bude dostupné, a průběžně odesílejte částečné tokeny |
-| Deterministické testy | Kontrola regresí | Stabilní CI | Spusťte s `temperature=0`, pevnými semeny výzev |
-| Paralelní větvení | Rychlejší průzkum | Průchodnost | Použijte `concurrent.futures` pro nezávislé kroky agentů |
+|-------|------------|---------|-----------------------|
+| Role více modelů | Různé modely pro jednotlivé agenty (`AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR`) | Specializace a rychlost | Vyberte alias z proměnných prostředí, zavolejte `chat_once` s aliasem pro danou roli |
+| Strukturované trasování | Trasování každé akce ve formátu JSON(nástroj, vstup, latence, tokeny) | Ladění a vyhodnocování | Připojte slovník k seznamu; na konci jej zapište `.jsonl` na konci |
+| Trvalé ukládání paměti | Znovu načitatelný kontext dialogu | Návaznost relace | Uložte `Agent.memory` do `sessions/<ts>.json` |
+| Registr nástrojů | Dynamické vyhledávání nástrojů | Rozšiřitelnost | Udržujte `TOOLS` slovník a zjišťujte názvy/popis |
+| Opakování pokusů a exponenciální prodleva | Odolné dlouhé řetězce | Omezení přechodných selhání | Obalte `act` pomocí try/except a exponenciální prodlevy |
+| Bodování podle kritérií | Automatizované kvalitativní štítky | Sledování zlepšení | Druhý průchod s promptem pro model: „Ohodnoť srozumitelnost od 1 do 5“ |
+| Vektorová paměť | Sémantické vybavování | Bohatý dlouhodobý kontext | Vložte souhrny a načtěte top-k výsledků do systémové zprávy |
+| Streamované odpovědi | Rychlejší subjektivně vnímaná odezva | Vylepšení uživatelského prostředí | Jakmile bude streamování dostupné, použijte ho a průběžně odesílejte dílčí tokeny |
+| Deterministické testy | Kontrola regresí | Stabilní CI | Spusťte s `temperature=0`, pevně nastavenými počátečními hodnotami promptu |
+| Paralelní větvení | Rychlejší průzkum | Propustnost | Použijte `concurrent.futures` pro nezávislé kroky agentů |
 
-#### Příklad záznamu sledování
+#### Příklad záznamu trasování
 
 ```python
 trace.append({
@@ -294,17 +288,18 @@ trace.append({
 })
 ```
 
-
-#### Jednoduchá hodnotící výzva
+#### Jednoduchý hodnoticí prompt
 
 ```python
 score_prompt = f"Rate clarity (1-5) ONLY as a number for this answer:\n{answer}"
 rating, _ = chat_once(PRIMARY_ALIAS, messages=[{"role":"user","content":score_prompt}], max_tokens=4, temperature=0)
 ```
 
-Uložte páry (`odpověď`, `hodnocení`) pro vytvoření historického grafu kvality.
+Ukládejte (`answer`, `rating`) dvojice k sestavení historického grafu kvality.
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby AI pro překlady [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
