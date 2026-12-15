@@ -1,17 +1,21 @@
-# Bem-vindo ao Chainlit! 🚀🤖
+# Boas-vindas ao Chainlit! 🚀🤖
 
-Olá, Desenvolvedor! 👋 Estamos empolgados por ter você conosco. Chainlit é uma ferramenta poderosa projetada para ajudar você a prototipar, depurar e compartilhar aplicações construídas com base em LLMs.
+Olá, desenvolvedor! 👋 Estamos muito felizes em ter você conosco. O Chainlit é uma ferramenta poderosa criada para ajudar você a prototipar, depurar e compartilhar aplicações desenvolvidas com LLMs.
 
-## Links Úteis 🔗
+## Links úteis 🔗
 
-- **Documentação:** Comece com nossa abrangente [Documentação do Chainlit](https://docs.chainlit.io) 📚
-- **Comunidade no Discord:** Junte-se à nossa amigável [Comunidade no Discord do Chainlit](https://discord.gg/k73SQ3FyUh) para fazer perguntas, compartilhar seus projetos e se conectar com outros desenvolvedores! 💬
+- **Documentação:** Comece com nossa documentação completa [Documentação do Chainlit](https://docs.chainlit.io) 📚
+- **Comunidade no Discord:** Participe da nossa comunidade [Discord do Chainlit](https://discord.gg/k73SQ3FyUh) para tirar dúvidas, compartilhar seus projetos e se conectar com outros desenvolvedores! 💬
 
-Estamos ansiosos para ver o que você vai criar com o Chainlit! Feliz codificação! 💻😊
+Mal podemos esperar para ver o que você vai criar com o Chainlit! Boa programação! 💻😊
 
 ## Tela de boas-vindas
 
-Para modificar a tela de boas-vindas, edite o arquivo `chainlit.md` na raiz do seu projeto. Se você não quiser uma tela de boas-vindas, basta deixar este arquivo vazio.
+Para modificar a tela de boas-vindas, edite o `chainlit.md` arquivo na raiz do seu projeto. Se não quiser uma tela de boas-vindas, basta deixar este arquivo vazio.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

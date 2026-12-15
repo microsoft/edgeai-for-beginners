@@ -27,7 +27,7 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 macOS / Linux:
@@ -35,14 +35,13 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 Ao realizar benchmarks no macOS contra um serviço host em Windows, configure:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-
 
 ## Fluxo da Demonstração (30 min)
 
@@ -53,25 +52,23 @@ export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
 foundry model list
 
 # Download a set of comparison targets
-foundry model download mistral-7b
-foundry model download gemma-2-2b
+foundry model download mistral-7b-v0.2
+foundry model download qwen3-1.7b
 foundry model download qwen2.5-0.5b
 
 # Verify cache
 foundry cache list
 ```
 
-
 ### 2. Executar e Testar Rapidamente (5 min)
 
 ```powershell
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-0.5b --prompt "List three benefits of local inference."
+foundry run qwen2.5-0.5b
+foundry complete qwen2.5-0.5b "List three benefits of local inference."
 
-foundry model run mistral-7b
-foundry model run mistral-7b --prompt "Explain retrieval augmented generation in one paragraph."
+foundry run mistral-7b-v0.2
+foundry complete mistral-7b-v0.2 "Explain retrieval augmented generation in one paragraph."
 ```
-
 
 ### 3. Script de Benchmark (8 min)
 
@@ -89,14 +86,14 @@ from openai import OpenAI
 
 MODELS = [
     "qwen2.5-0.5b",
-    "gemma-2-2b",
-    "mistral-7b",
+    "qwen3-1.7b",
+    "mistral-7b-v0.2",
 ]
 
 PROMPT = "Explain the principle of retrieval augmented generation in 2 sentences."
 ROUNDS = 3
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def run_round(model: str):
     start = time.time()
@@ -166,8 +163,8 @@ Melhore o exemplo existente ao:
 
 ```powershell
 foundry cache list
-foundry model run qwen2.5-0.5b
-curl http://localhost:5273/v1/models
+foundry run qwen2.5-0.5b
+curl http://localhost:<port>/v1/models
 ```
 
 Todos os modelos-alvo devem aparecer e responder a uma solicitação de chat de teste.
@@ -225,10 +222,10 @@ https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 ## Resolução de Problemas
 
 | Problema | Causa | Solução |
-|----------|-------|---------|
-| OOM no mistral-7b | RAM/GPU insuficiente | Pare outros modelos; tente uma variante menor |
-| Resposta inicial lenta | Carregamento frio | Mantenha aquecido com um prompt leve periódico |
-| Falhas no download | Instabilidade na rede | Tente novamente; pré-carregue em horários de menor tráfego |
+|-------|-------|-----|
+| Erro de falta de memória no mistral-7b-v0.2 | RAM insuficiente/GPU insuficiente | Pare outros modelos; experimente uma variante mais pequena |
+| Primeira resposta lenta | Carregamento a frio | Mantenha o modelo carregado com um pedido leve periódico |
+| Transferência bloqueada | Instabilidade da rede | Tente novamente; faça a pré-transferência fora das horas de ponta |
 
 ## Referências
 
@@ -280,6 +277,6 @@ Itere a lista estática em vez de prompts aleatórios para métricas comparávei
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se uma tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -27,7 +27,7 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 macOS / Linux:
@@ -35,14 +35,13 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 macOS ਤੋਂ Windows ਹੋਸਟ ਸੇਵਾ ਵਿਰੁੱਧ ਬੈਂਚਮਾਰਕਿੰਗ ਕਰਦੇ ਸਮੇਂ ਸੈਟ ਕਰੋ:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-
 
 ## ਡੈਮੋ ਫਲੋ (30 ਮਿੰਟ)
 
@@ -53,25 +52,23 @@ export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
 foundry model list
 
 # Download a set of comparison targets
-foundry model download mistral-7b
-foundry model download gemma-2-2b
+foundry model download mistral-7b-v0.2
+foundry model download qwen3-1.7b
 foundry model download qwen2.5-0.5b
 
 # Verify cache
 foundry cache list
 ```
 
-
 ### 2. ਚਲਾਓ ਅਤੇ ਤੁਰੰਤ ਜਾਂਚ ਕਰੋ (5 ਮਿੰਟ)
 
 ```powershell
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-0.5b --prompt "List three benefits of local inference."
+foundry run qwen2.5-0.5b
+foundry complete qwen2.5-0.5b "List three benefits of local inference."
 
-foundry model run mistral-7b
-foundry model run mistral-7b --prompt "Explain retrieval augmented generation in one paragraph."
+foundry run mistral-7b-v0.2
+foundry complete mistral-7b-v0.2 "Explain retrieval augmented generation in one paragraph."
 ```
-
 
 ### 3. ਬੈਂਚਮਾਰਕ ਸਕ੍ਰਿਪਟ (8 ਮਿੰਟ)
 
@@ -89,14 +86,14 @@ from openai import OpenAI
 
 MODELS = [
     "qwen2.5-0.5b",
-    "gemma-2-2b",
-    "mistral-7b",
+    "qwen3-1.7b",
+    "mistral-7b-v0.2",
 ]
 
 PROMPT = "Explain the principle of retrieval augmented generation in 2 sentences."
 ROUNDS = 3
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def run_round(model: str):
     start = time.time()
@@ -166,8 +163,8 @@ python samples/03-oss-models/benchmark_models.py
 
 ```powershell
 foundry cache list
-foundry model run qwen2.5-0.5b
-curl http://localhost:5273/v1/models
+foundry run qwen2.5-0.5b
+curl http://localhost:<port>/v1/models
 ```
 
 ਸਾਰੇ ਟਾਰਗੇਟ ਮਾਡਲ ਦਿਖਾਈ ਦੇਣੇ ਚਾਹੀਦੇ ਹਨ ਅਤੇ ਇੱਕ ਪ੍ਰੋਬ ਚੈਟ ਬੇਨਤੀ ਦਾ ਜਵਾਬ ਦੇਣ ਦੇ ਯੋਗ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ।
@@ -226,9 +223,9 @@ https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
 | ਸਮੱਸਿਆ | ਕਾਰਨ | ਹੱਲ |
 |-------|-------|-----|
-| mistral-7b 'ਤੇ OOM | ਅਪਰਯਾਪਤ RAM/GPU | ਹੋਰ ਮਾਡਲਾਂ ਨੂੰ ਰੋਕੋ; ਛੋਟੇ ਵੈਰੀਐਂਟ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ |
-| ਪਹਿਲਾ ਜਵਾਬ ਧੀਮਾ | ਠੰਡਾ ਲੋਡ | ਇੱਕ ਪੀਰੀਓਡਿਕ ਹਲਕਾ ਪ੍ਰੋਮਪਟ ਨਾਲ ਗਰਮ ਰੱਖੋ |
-| ਡਾਊਨਲੋਡ ਰੁਕ ਜਾਂਦਾ ਹੈ | ਨੈਟਵਰਕ ਅਸਥਿਰਤਾ | ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ; ਆਫ-ਪੀਕ ਦੌਰਾਨ ਪ੍ਰੀਫੈਚ ਕਰੋ |
+| mistral-7b-v0.2 ਵਿੱਚ ਮੈਮੋਰੀ ਖ਼ਤਮ ਹੋਣਾ (OOM) | ਨਾਕਾਫ਼ੀ RAM/GPU | ਹੋਰ ਮਾਡਲ ਬੰਦ ਕਰੋ; ਛੋਟਾ ਰੂਪ ਅਜ਼ਮਾਓ |
+| ਪਹਿਲਾ ਜਵਾਬ ਹੌਲੀ ਆਉਣਾ | ਠੰਢਾ ਲੋਡ | ਸਮੇਂ-ਸਮੇਂ ’ਤੇ ਹਲਕਾ ਪ੍ਰੋਂਪਟ ਭੇਜ ਕੇ ਇਸਨੂੰ ਗਰਮ ਰੱਖੋ |
+| ਡਾਊਨਲੋਡ ਰੁਕ ਜਾਂਦਾ ਹੈ | ਨੈੱਟਵਰਕ ਅਸਥਿਰਤਾ | ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ; ਘੱਟ ਵਿਅਸਤ ਸਮੇਂ ਪਹਿਲਾਂ ਹੀ ਡਾਊਨਲੋਡ ਕਰੋ |
 
 ## ਸੰਦਰਭ
 
@@ -279,6 +276,6 @@ with open("benchmark_report.md", "w") as f:
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ਅਸਵੀਕਰਤੀ**:  
-ਇਹ ਦਸਤਾਵੇਜ਼ AI ਅਨੁਵਾਦ ਸੇਵਾ [Co-op Translator](https://github.com/Azure/co-op-translator) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਅਨੁਵਾਦ ਕੀਤਾ ਗਿਆ ਹੈ। ਜਦੋਂ ਕਿ ਅਸੀਂ ਸਹੀ ਹੋਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰਦੇ ਹਾਂ, ਕਿਰਪਾ ਕਰਕੇ ਧਿਆਨ ਦਿਓ ਕਿ ਸਵੈਚਾਲਿਤ ਅਨੁਵਾਦਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਜਾਂ ਅਸੁੱਤੀਆਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਇਸ ਦੀ ਮੂਲ ਭਾਸ਼ਾ ਵਿੱਚ ਮੂਲ ਦਸਤਾਵੇਜ਼ ਨੂੰ ਅਧਿਕਾਰਤ ਸਰੋਤ ਮੰਨਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਮਹੱਤਵਪੂਰਨ ਜਾਣਕਾਰੀ ਲਈ, ਪੇਸ਼ੇਵਰ ਮਨੁੱਖੀ ਅਨੁਵਾਦ ਦੀ ਸਿਫਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਇਸ ਅਨੁਵਾਦ ਦੀ ਵਰਤੋਂ ਤੋਂ ਪੈਦਾ ਹੋਣ ਵਾਲੇ ਕਿਸੇ ਵੀ ਗਲਤਫਹਿਮੀ ਜਾਂ ਗਲਤ ਵਿਆਖਿਆ ਲਈ ਅਸੀਂ ਜ਼ਿੰਮੇਵਾਰ ਨਹੀਂ ਹਾਂ।
+**ਅਸਵੀਕਾਰੋਪਣ**:
+ਇਸ ਦਸਤਾਵੇਜ਼ ਦਾ ਅਨੁਵਾਦ ਏਆਈ ਅਨੁਵਾਦ ਸੇਵਾ [Co-op Translator](https://github.com/Azure/co-op-translator) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਕੀਤਾ ਗਿਆ ਹੈ। ਜਦੋਂ ਕਿ ਅਸੀਂ ਸਹੀਤਾਵਾਂ ਲਈ ਯਤਨਸ਼ੀਲ ਹਾਂ, ਕਿਰਪਾ ਕਰਕੇ ਧਿਆਨ ਰੱਖੋ ਕਿ ਸਵੈਚਾਲਿਤ ਅਨੁਵਾਦਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਜਾਂ ਅਸਮੱਤਿਆਵਾਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਮੂਲ ਦਸਤਾਵੇਜ਼ ਆਪਣੀ ਮੂਲ ਭਾਸ਼ਾ ਵਿੱਚ ਅਧਿਕਾਰਕ ਸਰੋਤ ਮੰਨਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਜਰੂਰੀ ਜਾਣਕਾਰੀ ਲਈ, ਪੇਸ਼ੇਵਰ ਮਨੁੱਖੀ ਅਨੁਵਾਦ ਦੀ ਸਿਫ਼ਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਅਸੀਂ ਇਸ ਅਨੁਵਾਦ ਦੇ ਉਪਯੋਗ ਤੋਂ ਪੈਦਾ ਹੋਣ ਵਾਲੀਆਂ ਕਿਸੇ ਵੀ ਗਲਤਫਹਿਮੀਆਂ ਜਾਂ ਗਲਤ ਵਿਆਖਿਆਵਾਂ ਲਈ ਜਵਾਬਦੇਹ ਨਹੀਂ ਹਾਂ।
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

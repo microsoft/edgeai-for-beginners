@@ -1,164 +1,164 @@
-# EdgeAI para Iniciantes - Workshop
+# EdgeAI para principiantes - Workshop
 
-> **Caminho de Aprendizagem Prático para Construir Aplicações de IA na Edge Prontas para Produção**
+> **Percurso de aprendizagem prático para criar aplicações Edge AI prontas para produção**
 >
-> Domine a implementação de IA local com o Microsoft Foundry Local, desde a primeira conclusão de chat até a orquestração de múltiplos agentes em 6 sessões progressivas.
+> Domine a implementação local de IA com o Microsoft Foundry Local, desde a primeira conclusão de chat até à orquestração multiagente, em 6 sessões progressivas.
 
 ---
 
 ## 🎯 Introdução
 
-Bem-vindo ao **Workshop EdgeAI para Iniciantes** - o seu guia prático e prático para construir aplicações inteligentes que funcionam inteiramente em hardware local. Este workshop transforma conceitos teóricos de IA na Edge em habilidades do mundo real através de exercícios progressivamente desafiadores usando o Microsoft Foundry Local e Modelos de Linguagem Pequenos (SLMs).
+Bem-vindo ao **Workshop EdgeAI para principiantes** - o seu guia prático e aplicado para criar aplicações inteligentes que são executadas inteiramente em hardware local. Este workshop transforma conceitos teóricos de Edge AI em competências do mundo real através de exercícios progressivamente mais desafiantes, usando o Microsoft Foundry Local e Small Language Models (SLMs).
 
-### Por que este Workshop?
+### Porquê este workshop?
 
-**A Revolução da IA na Edge Chegou**
+**A revolução da Edge AI já chegou**
 
-Organizações em todo o mundo estão a mudar de IA dependente da cloud para computação na edge por três razões críticas:
+Organizações de todo o mundo estão a passar de uma IA dependente da cloud para a computação de periferia por três motivos fundamentais:
 
-1. **Privacidade e Conformidade** - Processar dados sensíveis localmente sem transmissão para a cloud (HIPAA, GDPR, regulamentos financeiros)
-2. **Desempenho** - Eliminar a latência de rede (50-500ms local vs 500-2000ms ida e volta na cloud)
-3. **Controlo de Custos** - Remover custos por token de APIs e escalar sem despesas de cloud
+1. **Privacidade e conformidade** - Processe dados sensíveis localmente, sem os transmitir para a cloud (HIPAA, RGPD, regulamentação financeira)
+2. **Desempenho** - Elimine a latência da rede (50–500 ms localmente vs. 500–2000 ms de ida e volta pela cloud)
+3. **Controlo de custos** - Elimine os custos de API por token e expanda sem despesas de cloud
 
-**Mas a IA na Edge é Diferente**
+**Mas a Edge AI é diferente**
 
 Executar IA no local requer novas competências:
-- Seleção e otimização de modelos para restrições de recursos
-- Gestão de serviços locais e aceleração de hardware
-- Engenharia de prompts para modelos menores
-- Padrões de implementação em produção para dispositivos na edge
+- Seleção e otimização de modelos tendo em conta as limitações dos recursos
+- Gestão de serviços locais e aceleração por hardware
+- Engenharia de prompts para modelos mais pequenos
+- Padrões de implementação em produção para dispositivos de periferia
 
-**Este Workshop Fornece Essas Competências**
+**Este workshop proporciona essas competências**
 
-Em 6 sessões focadas (~3 horas no total), você irá progredir de "Hello World" para a implementação de sistemas multi-agentes prontos para produção - tudo a funcionar localmente no seu computador.
+Ao longo de seis sessões focadas, irá passar de um exemplo básico de chat local para a comparação de modelos, a recuperação e os padrões multiagente. Escolha exercícios opcionais de acordo com a sua configuração e o tempo disponível.
 
 ---
 
-## 📚 Objetivos de Aprendizagem
+## 📚 Objetivos de aprendizagem
 
-Ao concluir este workshop, você será capaz de:
+Ao concluir este workshop, será capaz de:
 
-### Competências Principais
-1. **Implementar e Gerir Serviços de IA Locais**
+### Competências fundamentais
+1. **Implementar e gerir serviços de IA locais**
    - Instalar e configurar o Microsoft Foundry Local
-   - Selecionar modelos apropriados para implementação na edge
-   - Gerir o ciclo de vida dos modelos (download, carregamento, cache)
-   - Monitorizar o uso de recursos e otimizar o desempenho
+   - Selecionar modelos adequados para implementação na periferia
+   - Gerir o ciclo de vida dos modelos (transferir, carregar, colocar em cache)
+   - Monitorizar a utilização de recursos e otimizar o desempenho
 
-2. **Construir Aplicações com IA**
-   - Implementar conclusões de chat compatíveis com OpenAI localmente
-   - Projetar prompts eficazes para Modelos de Linguagem Pequenos
-   - Gerir respostas em streaming para uma melhor experiência do utilizador
+2. **Criar aplicações baseadas em IA**
+   - Implementar localmente conclusões de chat compatíveis com OpenAI
+   - Criar prompts eficazes para Small Language Models
+   - Tratar respostas em fluxo para melhorar a experiência do utilizador
    - Integrar modelos locais em aplicações existentes
 
-3. **Criar Sistemas RAG (Geração Aumentada por Recuperação)**
-   - Construir pesquisa semântica com embeddings
-   - Basear respostas de LLM em conhecimento específico do domínio
-   - Avaliar a qualidade do RAG com métricas padrão da indústria
-   - Escalar de protótipo para produção
+3. **Criar sistemas RAG (Geração aumentada por recuperação) (RAG)**
+   - Criar pesquisa semântica com embeddings
+   - Fundamentar respostas de LLM em conhecimentos específicos do domínio
+   - Avaliar a qualidade de RAG com métricas padrão da indústria
+   - Passar do protótipo à produção
 
-4. **Otimizar o Desempenho de Modelos**
-   - Avaliar vários modelos para o seu caso de uso
-   - Medir latência, throughput e tempo do primeiro token
-   - Selecionar modelos ótimos com base em compromissos entre velocidade/qualidade
+4. **Otimizar o desempenho dos modelos**
+   - Avaliar vários modelos para o seu caso de utilização
+   - Medir a latência, o débito e o tempo até ao primeiro token
+   - Selecionar modelos ideais com base na velocidade/e na qualidade
    - Comparar compromissos entre SLM e LLM em cenários reais
 
-5. **Orquestrar Sistemas Multi-Agentes**
-   - Projetar agentes especializados para diferentes tarefas
-   - Implementar memória de agentes e gestão de contexto
+5. **Orquestrar sistemas multiagente**
+   - Conceber agentes especializados para diferentes tarefas
+   - Implementar memória dos agentes e gestão do contexto
    - Coordenar agentes em fluxos de trabalho complexos
    - Encaminhar pedidos de forma inteligente entre vários modelos
 
-6. **Implementar Soluções Prontas para Produção**
-   - Implementar lógica de tratamento de erros e tentativas
-   - Monitorizar o uso de tokens e recursos do sistema
-   - Construir arquiteturas escaláveis com padrões de modelo-como-ferramentas
-   - Planear caminhos de migração da edge para híbrido (edge + cloud)
+6. **Implementar soluções prontas para produção**
+   - Implementar tratamento de erros e lógica de repetição
+   - Monitorizar a utilização de tokens e os recursos do sistema
+   - Criar arquiteturas escaláveis com padrões de modelos como ferramentas
+   - Planear percursos de migração da periferia para soluções híbridas (periferia + cloud)
 
 ---
 
-## 🎓 Resultados de Aprendizagem
+## 🎓 Resultados de aprendizagem
 
-### O Que Você Vai Construir
+### O que irá criar
 
-Ao final deste workshop, você terá criado:
+No final deste workshop, terá criado:
 
-| Sessão | Entregável | Competências Demonstradas |
-|--------|------------|---------------------------|
-| **1** | Aplicação de chat com streaming | Configuração do serviço, conclusões básicas, UX de streaming |
+| Sessão | Resultado | Competências demonstradas |
+|---------|-------------|---------------------|
+| **1** | Aplicação de chat com fluxo de respostas | Configuração do serviço, conclusões básicas, experiência de utilização em fluxo |
 | **2** | Sistema RAG com avaliação | Embeddings, pesquisa semântica, métricas de qualidade |
-| **3** | Suite de benchmark multi-modelo | Medição de desempenho, comparação de modelos |
-| **4** | Comparador SLM vs LLM | Análise de compromissos, estratégias de otimização |
-| **5** | Orquestrador multi-agente | Design de agentes, gestão de memória, coordenação |
-| **6** | Sistema de encaminhamento inteligente | Deteção de intenção, seleção de modelos, escalabilidade |
+| **3** | Conjunto de avaliação multi-modelo | Medição de desempenho, comparação de modelos |
+| **4** | Comparador de SLM e LLM | Análise de compromissos, estratégias de otimização |
+| **5** | Orquestrador multiagente | Conceção de agentes, gestão de memória, coordenação |
+| **6** | Sistema de encaminhamento inteligente | Deteção de intenções, seleção de modelos, escalabilidade |
 
-### Matriz de Competências
+### Matriz de competências
 
-| Nível de Competência | Sessão 1-2 | Sessão 3-4 | Sessão 5-6 |
-|-----------------------|------------|------------|------------|
-| **Iniciante** | ✅ Configuração e básicos | ⚠️ Desafiador | ❌ Muito avançado |
-| **Intermediário** | ✅ Revisão rápida | ✅ Aprendizagem principal | ⚠️ Objetivos desafiadores |
-| **Avançado** | ✅ Fácil de acompanhar | ✅ Refinamento | ✅ Padrões de produção |
+| Nível de competência | Sessões 1–2 | Sessões 3–4 | Sessões 5–6 |
+|-------------|-------------|-------------|-------------|
+| **Principiante** | ✅ Configuração e conceitos básicos | ⚠️ Desafiante | ❌ Demasiado avançado |
+| **Intermédio** | ✅ Revisão rápida | ✅ Aprendizagem principal | ⚠️ Objetivos ambiciosos |
+| **Avançado** | ✅ Percorrer rapidamente | ✅ Aperfeiçoamento | ✅ Padrões de produção |
 
-### Competências para a Carreira
+### Competências prontas para a carreira
 
-**Após este workshop, você estará preparado para:**
+**Após este workshop, estará preparado para:**
 
-✅ **Construir Aplicações com Foco em Privacidade**
-- Aplicações de saúde que processam PHI/PII localmente
+✅ **Criar aplicações que privilegiam a privacidade**
+- Aplicações de saúde que processam informações de saúde protegidas/informações de identificação pessoal localmente
 - Serviços financeiros com requisitos de conformidade
-- Sistemas governamentais com necessidades de soberania de dados
+- Sistemas governamentais que requerem soberania dos dados
 
-✅ **Otimizar para Ambientes na Edge**
+✅ **Otimizar para ambientes de periferia**
 - Dispositivos IoT com recursos limitados
-- Aplicações móveis offline-first
-- Sistemas em tempo real de baixa latência
+- Aplicações móveis concebidas para funcionar offline
+- Sistemas em tempo real com baixa latência
 
-✅ **Projetar Arquiteturas Inteligentes**
-- Sistemas multi-agentes para fluxos de trabalho complexos
-- Implementações híbridas edge-cloud
-- Infraestrutura de IA otimizada para custos
+✅ **Conceber arquiteturas inteligentes**
+- Sistemas multiagente para fluxos de trabalho complexos
+- Implementações híbridas na periferia e na cloud
+- Infraestrutura de IA com custos otimizados
 
-✅ **Liderar Iniciativas de IA na Edge**
-- Avaliar a viabilidade de IA na Edge para projetos
-- Selecionar modelos e frameworks apropriados
-- Arquitetar soluções de IA locais escaláveis
-
----
-
-## 🗺️ Estrutura do Workshop
-
-### Visão Geral das Sessões (6 Sessões × 30 Minutos = 3 Horas)
-
-| Sessão | Tópico | Foco | Duração |
-|--------|--------|------|---------|
-| **1** | Começando com o Foundry Local | Instalar, validar, primeiras conclusões | 30 min |
-| **2** | Construindo Soluções de IA com RAG | Engenharia de prompts, embeddings, avaliação | 30 min |
-| **3** | Modelos Open Source | Descoberta de modelos, benchmarking, seleção | 30 min |
-| **4** | Modelos de Ponta | SLM vs LLM, otimização, frameworks | 30 min |
-| **5** | Agentes com IA | Design de agentes, orquestração, memória | 30 min |
-| **6** | Modelos como Ferramentas | Encaminhamento, encadeamento, estratégias de escalabilidade | 30 min |
+✅ **Liderar iniciativas de Edge AI**
+- Avaliar a viabilidade da Edge AI para projetos
+- Selecionar modelos e frameworks adequados
+- Arquitetar soluções de IA locais e escaláveis
 
 ---
 
-## 🚀 Início Rápido
+## 🗺️ Estrutura do workshop
+
+### Visão geral das sessões (6 sessões × 30 minutos = 3 horas)
+
+| Sessão | Tema | Foco | Duração |
+|---------|-------|-------|----------|
+| **1** | Introdução ao Foundry Local | Instalação, validação, primeiras conclusões | 30 min |
+| **2** | Criar soluções de IA com RAG | Engenharia de prompts, embeddings, avaliação | 30 min |
+| **3** | Modelos de código aberto | Descoberta, avaliação comparativa e seleção de modelos | 30 min |
+| **4** | Modelos de ponta | SLM vs. LLM, otimização, frameworks | 30 min |
+| **5** | Agentes baseados em IA | Conceção de agentes, orquestração, memória | 30 min |
+| **6** | Modelos como ferramentas | Encaminhamento, encadeamento, estratégias de escalabilidade | 30 min |
+
+---
+
+## 🚀 Início rápido
 
 ### Pré-requisitos
 
-**Requisitos do Sistema:**
-- **SO**: Windows 10/11, macOS 11+ ou Linux (Ubuntu 20.04+)
-- **RAM**: Mínimo de 8GB, recomendado 16GB+
-- **Armazenamento**: 10GB+ de espaço livre para modelos
-- **CPU**: Processador moderno com suporte AVX2
-- **GPU** (opcional): Compatível com CUDA ou Qualcomm NPU para aceleração
+**Requisitos do sistema:**
+- **Sistema operativo**: Windows 10/11, macOS 11+ ou Linux (Ubuntu 20.04+)
+- **RAM**: 8 GB no mínimo; recomenda-se 16 GB ou mais
+- **Armazenamento**: 10 GB ou mais de espaço livre para os modelos
+- **CPU**: Processador moderno com suporte para AVX2
+- **GPU** (opcional): compatível com CUDA ou NPU Qualcomm para aceleração
 
-**Requisitos de Software:**
-- **Python 3.8+** ([Download](https://www.python.org/downloads/))
-- **Microsoft Foundry Local** ([Guia de Instalação](../../../Workshop))
-- **Git** ([Download](https://git-scm.com/downloads))
-- **Visual Studio Code** (recomendado) ([Download](https://code.visualstudio.com/))
+**Requisitos de software:**
+- **Python 3.11+** ([Transferir](https://www.python.org/downloads/))
+- **Microsoft Foundry Local** ([Guia de instalação](#1-install-foundry-local))
+- **Git** ([Transferir](https://git-scm.com/downloads))
+- **Visual Studio Code** (recomendado) ([Transferir](https://code.visualstudio.com/))
 
-### Configuração em 3 Passos
+### Configuração em 3 passos
 
 #### 1. Instalar o Foundry Local
 
@@ -173,39 +173,39 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**Verificar Instalação:**
+**Verificar a instalação:**
 ```bash
 foundry --version
-foundry service status
+foundry server status
 ```
 
-**Certifique-se de que o Azure AI Foundry Local está a funcionar com uma porta fixa**
+**Inicie o Foundry Local para este exemplo com uma porta explícita**
 
 ```bash
-# Set FoundryLocal to use port 58123 (default)
-foundry service set --port 58123 --show
+# Choose a port for this example; Foundry Local may otherwise use a dynamic port.
+foundry server start --port 58123
 
 # Or use a different port
-foundry service set --port 58000 --show
+foundry server start --port 58000
 ```
 
 **Verificar se está a funcionar:**
 ```bash
 # Check service status
-foundry service status
+foundry server status
 
 # Test the endpoint
 curl http://127.0.0.1:58123/v1/models
 ```
-**Encontrar Modelos Disponíveis**
-Para ver quais modelos estão disponíveis na sua instância do Foundry Local, pode consultar o endpoint de modelos:
+**Localizar modelos disponíveis**
+Para ver que modelos estão disponíveis na sua instância do Foundry Local, pode consultar o ponto final dos modelos:
 
 ```bash
 # cmd/bash/powershell
 foundry model list
 ```
 
-Usando o Endpoint Web 
+Utilizar o ponto final Web 
 
 ```bash
 # Windows PowerShell
@@ -215,7 +215,7 @@ powershell -Command "Invoke-RestMethod -Uri 'http://127.0.0.1:58123/v1/models' -
 curl http://127.0.0.1:58123/v1/models
 ```
 
-#### 2. Clonar o Repositório e Instalar Dependências
+#### 2. Clonar o repositório e instalar as dependências
 
 ```bash
 # Clone repository
@@ -235,110 +235,110 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-#### 3. Executar o Seu Primeiro Exemplo
+#### 3. Executar o primeiro exemplo
 
 ```bash
 # Start Foundry Local and load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Run the chat bootstrap sample
 cd samples
 python -m session01.chat_bootstrap "What is edge AI?"
 ```
 
-**✅ Sucesso!** Você deverá ver uma resposta em streaming sobre IA na edge.
+**✅ Sucesso!** Deverá ver uma resposta em fluxo sobre Edge AI.
 
 ---
 
-## 📦 Recursos do Workshop
+## 📦 Recursos do workshop
 
 ### Exemplos em Python
 
-Exemplos práticos progressivos demonstrando cada conceito:
+Exemplos práticos progressivos que demonstram cada conceito:
 
-| Sessão | Exemplo | Descrição | Tempo de Execução |
-|--------|---------|-----------|-------------------|
-| 1 | [`chat_bootstrap.py`](../../../Workshop/samples/session01/chat_bootstrap.py) | Chat básico e streaming | ~30s |
-| 2 | [`rag_pipeline.py`](../../../Workshop/samples/session02/rag_pipeline.py) | RAG com embeddings | ~45s |
-| 2 | [`rag_eval_ragas.py`](../../../Workshop/samples/session02/rag_eval_ragas.py) | Avaliação de qualidade RAG | ~60s |
-| 3 | [`benchmark_oss_models.py`](../../../Workshop/samples/session03/benchmark_oss_models.py) | Benchmarking multi-modelo | ~2-3m |
-| 4 | [`model_compare.py`](../../../Workshop/samples/session04/model_compare.py) | Comparação SLM vs LLM | ~45s |
-| 5 | [`agents_orchestrator.py`](../../../Workshop/samples/session05/agents_orchestrator.py) | Sistema multi-agente | ~60s |
-| 6 | [`models_router.py`](../../../Workshop/samples/session06/models_router.py) | Encaminhamento baseado em intenção | ~45s |
-| 6 | [`models_pipeline.py`](../../../Workshop/samples/session06/models_pipeline.py) | Pipeline multi-etapas | ~60s |
+| Sessão | Exemplo | Descrição | Tempo de execução |
+|---------|--------|-------------|----------|
+| 1 | [`chat_bootstrap.py`](../../../Workshop/samples/session01/chat_bootstrap.py) | Chat básico e em fluxo | ~30 s |
+| 2 | [`rag_pipeline.py`](../../../Workshop/samples/session02/rag_pipeline.py) | RAG com embeddings | ~45 s |
+| 2 | [`rag_eval_ragas.py`](../../../Workshop/samples/session02/rag_eval_ragas.py) | Avaliação da qualidade de RAG | ~60 s |
+| 3 | [`benchmark_oss_models.py`](../../../Workshop/samples/session03/benchmark_oss_models.py) | Avaliação comparativa de vários modelos | ~2–3 min |
+| 4 | [`model_compare.py`](../../../Workshop/samples/session04/model_compare.py) | Comparação entre SLM e LLM | ~45 s |
+| 5 | [`agents_orchestrator.py`](../../../Workshop/samples/session05/agents_orchestrator.py) | Sistema multiagente | ~60 s |
+| 6 | [`models_router.py`](../../../Workshop/samples/session06/models_router.py) | Encaminhamento baseado em intenções | ~45 s |
+| 6 | [`models_pipeline.py`](../../../Workshop/samples/session06/models_pipeline.py) | Pipeline com várias etapas | ~60 s |
 
 ### Notebooks Jupyter
 
 Exploração interativa com explicações e visualizações:
 
 | Sessão | Notebook | Descrição | Dificuldade |
-|--------|----------|-----------|-------------|
-| 1 | [`session01_chat_bootstrap.ipynb`](./notebooks/session01_chat_bootstrap.ipynb) | Básicos do chat e streaming | ⭐ Iniciante |
-| 2 | [`session02_rag_pipeline.ipynb`](./notebooks/session02_rag_pipeline.ipynb) | Construir sistema RAG | ⭐⭐ Intermediário |
-| 2 | [`session02_rag_eval_ragas.ipynb`](./notebooks/session02_rag_eval_ragas.ipynb) | Avaliar qualidade RAG | ⭐⭐ Intermediário |
-| 3 | [`session03_benchmark_oss_models.ipynb`](./notebooks/session03_benchmark_oss_models.ipynb) | Benchmarking de modelos | ⭐⭐ Intermediário |
-| 4 | [`session04_model_compare.ipynb`](./notebooks/session04_model_compare.ipynb) | Comparação de modelos | ⭐⭐ Intermediário |
+|---------|----------|-------------|------------|
+| 1 | [`session01_chat_bootstrap.ipynb`](./notebooks/session01_chat_bootstrap.ipynb) | Conceitos básicos de chat e fluxo | ⭐ Principiante |
+| 2 | [`session02_rag_pipeline.ipynb`](./notebooks/session02_rag_pipeline.ipynb) | Criar um sistema RAG | ⭐⭐ Intermédio |
+| 2 | [`session02_rag_eval_ragas.ipynb`](./notebooks/session02_rag_eval_ragas.ipynb) | Avaliar a qualidade de RAG | ⭐⭐ Intermédio |
+| 3 | [`session03_benchmark_oss_models.ipynb`](./notebooks/session03_benchmark_oss_models.ipynb) | Avaliação comparativa de modelos | ⭐⭐ Intermédio |
+| 4 | [`session04_model_compare.ipynb`](./notebooks/session04_model_compare.ipynb) | Comparação de modelos | ⭐⭐ Intermédio |
 | 5 | [`session05_agents_orchestrator.ipynb`](./notebooks/session05_agents_orchestrator.ipynb) | Orquestração de agentes | ⭐⭐⭐ Avançado |
-| 6 | [`session06_models_router.ipynb`](./notebooks/session06_models_router.ipynb) | Encaminhamento por intenção | ⭐⭐⭐ Avançado |
-| 6 | [`session06_models_pipeline.ipynb`](./notebooks/session06_models_pipeline.ipynb) | Orquestração de pipeline | ⭐⭐⭐ Avançado |
+| 6 | [`session06_models_router.ipynb`](./notebooks/session06_models_router.ipynb) | Encaminhamento por intenções | ⭐⭐⭐ Avançado |
+| 6 | [`session06_models_pipeline.ipynb`](./notebooks/session06_models_pipeline.ipynb) | Orquestração de pipelines | ⭐⭐⭐ Avançado |
 
 ### Documentação
 
-Guias abrangentes e referências:
+Guias e referências abrangentes:
 
-| Documento | Descrição | Quando Usar |
-|-----------|-----------|-------------|
-| [QUICK_START.md](./QUICK_START.md) | Guia de configuração rápida | Começando do zero |
-| [QUICK_REFERENCE.md](./QUICK_REFERENCE.md) | Resumo de comandos e APIs | Precisa de respostas rápidas |
-| [FOUNDRY_SDK_QUICKREF.md](./FOUNDRY_SDK_QUICKREF.md) | Padrões e exemplos do SDK | Escrevendo código |
-| [ENV_CONFIGURATION.md](./ENV_CONFIGURATION.md) | Guia de variáveis de ambiente | Configurando exemplos |
-| [notebooks/TROUBLESHOOTING.md](./notebooks/TROUBLESHOOTING.md) | Problemas comuns e soluções | Depurando problemas |
+| Documento | Descrição | Utilizar quando |
+|----------|-------------|----------|
+| [QUICK_START.md](./QUICK_START.md) | Guia de configuração rápida | Começar do zero |
+| [QUICK_REFERENCE.md](./QUICK_REFERENCE.md) | Folha de consulta rápida de comandos e API | Precisar de respostas rápidas |
+| [FOUNDRY_SDK_QUICKREF.md](./FOUNDRY_SDK_QUICKREF.md) | Padrões e exemplos do SDK | Escrever código |
+| [ENV_CONFIGURATION.md](./ENV_CONFIGURATION.md) | Guia das variáveis de ambiente | Configurar exemplos |
+| [notebooks/TROUBLESHOOTING.md](./notebooks/TROUBLESHOOTING.md) | Problemas comuns e respetivas soluções | Resolver problemas |
 
 ---
 
-## 🎓 Recomendações de Caminho de Aprendizagem
+## 🎓 Recomendações para o percurso de aprendizagem
 
-### Para Iniciantes (3-4 horas)
-1. ✅ Sessão 1: Introdução (foco na configuração e chat básico)
-2. ✅ Sessão 2: Básicos do RAG (pule a avaliação inicialmente)
-3. ✅ Sessão 3: Benchmarking simples (apenas 2 modelos)
-4. ⏭️ Pule as Sessões 4-6 por enquanto
-5. 🔄 Retorne às Sessões 4-6 após construir a primeira aplicação
+### Para principiantes (3–4 horas)
+1. ✅ Sessão 1: Introdução (focar-se na configuração e no chat básico)
+2. ✅ Sessão 2: Conceitos básicos de RAG (ignorar inicialmente a avaliação)
+3. ✅ Sessão 3: Avaliação comparativa simples (apenas 2 modelos)
+4. ⏭️ Ignorar as sessões 4–6 por agora
+5. 🔄 Voltar às sessões 4–6 depois de criar a primeira aplicação
 
-### Para Desenvolvedores Intermediários (3 horas)
+### Para programadores intermédios (3 horas)
 1. ⚡ Sessão 1: Validação rápida da configuração
-2. ✅ Sessão 2: Pipeline completo de RAG com avaliação
-3. ✅ Sessão 3: Suite completa de benchmarking
+2. ✅ Sessão 2: Pipeline RAG completo com avaliação
+3. ✅ Sessão 3: Conjunto completo de avaliação comparativa
 4. ✅ Sessão 4: Otimização de modelos
-5. ✅ Sessões 5-6: Foco em padrões de arquitetura
+5. ✅ Sessões 5–6: Foco nos padrões de arquitetura
 
-### Para Praticantes Avançados (2-3 horas)
-1. ⚡ Sessões 1-3: Revisão rápida e validação
-2. ✅ Sessão 4: Mergulho profundo na otimização
-3. ✅ Sessão 5: Arquitetura multi-agente
+### Para profissionais avançados (2–3 horas)
+1. ⚡ Sessões 1–3: Revisão e validação rápidas
+2. ✅ Sessão 4: Análise aprofundada da otimização
+3. ✅ Sessão 5: Arquitetura multiagente
 4. ✅ Sessão 6: Padrões de produção e escalabilidade
-5. 🚀 Extensão: Construir lógica de encaminhamento personalizada e implementações híbridas
+5. 🚀 Ir mais longe: criar lógica de encaminhamento personalizada e implementações híbridas
 
 ---
 
-## Pacote de Sessões do Workshop (Laboratórios Focados de 30 Minutos)
+## Pacote de sessões do workshop (Laboratórios focados de 30 minutos)
 
-Se estiver a seguir o formato condensado de 6 sessões do workshop, use estes guias dedicados (cada um mapeia e complementa os módulos mais amplos acima):
+Se estiver a seguir o formato condensado do workshop de 6 sessões, utilize estes guias dedicados (cada um corresponde à documentação mais abrangente dos módulos acima e complementa-a):
 
-| Sessão do Workshop | Guia | Foco Principal |
-|--------------------|------|----------------|
-| 1 | [Session01-GettingStartedFoundryLocal](./Session01-GettingStartedFoundryLocal.md) | Instalar, validar, executar phi & GPT-OSS-20B, aceleração |
-| 2 | [Session02-BuildAISolutionsRAG](./Session02-BuildAISolutionsRAG.md) | Engenharia de prompts, padrões RAG, grounding de CSV & documentos, migração |
-| 3 | [Session03-OpenSourceModels](./Session03-OpenSourceModels.md) | Integração com Hugging Face, benchmarking, seleção de modelos |
-| 4 | [Session04-CuttingEdgeModels](./Session04-CuttingEdgeModels.md) | SLM vs LLM, WebGPU, Chainlit RAG, aceleração ONNX |
-| 5 | [Session05-AIPoweredAgents](./Session05-AIPoweredAgents.md) | Papéis de agentes, memória, ferramentas, orquestração |
-| 6 | [Session06-ModelsAsTools](./Session06-ModelsAsTools.md) | Roteamento, encadeamento, escalabilidade com Azure |
+| Sessão do workshop | Guia | Foco principal |
+|------------------|-------|------------|
+| 1 | [Session01-GettingStartedFoundryLocal](./Session01-GettingStartedFoundryLocal.md) | Instalar, validar, executar phi e GPT-OSS-20B, aceleração |
+| 2 | [Session02-BuildAISolutionsRAG](./Session02-BuildAISolutionsRAG.md) | Engenharia de prompts, padrões RAG, fundamentação em CSV e documentos, migração |
+| 3 | [Session03-OpenSourceModels](./Session03-OpenSourceModels.md) | Integração com Hugging Face, avaliação comparativa, seleção de modelos |
+| 4 | [Session04-CuttingEdgeModels](./Session04-CuttingEdgeModels.md) | SLM vs. LLM, WebGPU, RAG com Chainlit, aceleração ONNX |
+| 5 | [Session05-AIPoweredAgents](./Session05-AIPoweredAgents.md) | Funções dos agentes, memória, ferramentas, orquestração |
+| 6 | [Session06-ModelsAsTools](./Session06-ModelsAsTools.md) | Encaminhamento, encadeamento, percurso de escalabilidade para Azure |
 
-Cada ficheiro de sessão inclui: resumo, objetivos de aprendizagem, fluxo de demonstração de 30 minutos, projeto inicial, lista de verificação de validação, resolução de problemas e referências ao SDK oficial Foundry Local Python.
+Cada ficheiro de sessão inclui: resumo, objetivos de aprendizagem, fluxo de demonstração de 30 minutos, projeto inicial, lista de verificação de validação, resolução de problemas e referências ao SDK oficial Foundry Local para Python.
 
-### Scripts de Exemplo
+### Scripts de exemplo
 
-Instalar dependências do workshop (Windows):
+Instalar as dependências do workshop (Windows):
 
 ```powershell
 cd Workshop
@@ -356,158 +356,161 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Se estiver a executar o serviço Foundry Local numa máquina ou VM diferente (Windows) a partir de macOS, exporte o endpoint:
+Se executar o serviço Foundry Local numa máquina ou VM (Windows) diferente do macOS, exporte o endpoint:
 
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
 | Sessão | Script(s) | Descrição |
-|--------|-----------|-----------|
-| 1 | `samples/session01/chat_bootstrap.py` | Serviço inicial e chat em streaming |
-| 2 | `samples/session02/rag_pipeline.py` | RAG mínimo (embeddings em memória) |
-|   | `samples/session02/rag_eval_ragas.py` | Avaliação RAG com métricas ragas |
-| 3 | `samples/session03/benchmark_oss_models.py` | Benchmark de latência e throughput multi-modelo |
-| 4 | `samples/session04/model_compare.py` | Comparação SLM vs LLM (latência e saída de exemplo) |
-| 5 | `samples/session05/agents_orchestrator.py` | Pipeline de pesquisa de dois agentes → editorial |
-| 6 | `samples/session06/models_router.py` | Demonstração de roteamento baseado em intenção |
-|   | `samples/session06/models_pipeline.py` | Encadeamento de planeamento/execução/refinamento em múltiplos passos |
+|---------|-----------|-------------|
+| 1 | `samples/session01/chat_bootstrap.py` | Inicialização do serviço e chat em fluxo |
+| 2 | `samples/session02/rag_pipeline.py` | RAG mínimo (incorporações em memória) |
+|   | `samples/session02/rag_eval_ragas.py` | Avaliação de RAG com métricas ragas |
+| 3 | `samples/session03/benchmark_oss_models.py` | Comparação de latência e débito entre vários modelos |
+| 4 | `samples/session04/model_compare.py` | Comparação entre SLM e LLM (latência e exemplo de saída) |
+| 5 | `samples/session05/agents_orchestrator.py` | Fluxo de pesquisa com dois agentes → edição |
+| 6 | `samples/session06/models_router.py` | Demonstração de encaminhamento baseado na intenção |
+|   | `samples/session06/models_pipeline.py` | Plano em várias etapas/executar/cadeia de aperfeiçoamento |
 
-### Variáveis de Ambiente (Comuns Entre Exemplos)
+### Variáveis de ambiente (Comuns a todos os exemplos)
 
 | Variável | Finalidade | Exemplo |
-|----------|------------|---------|
-| `FOUNDRY_LOCAL_ALIAS` | Alias padrão de modelo único para exemplos básicos | `phi-4-mini` |
-| `SLM_ALIAS` / `LLM_ALIAS` | SLM explícito vs modelo maior para comparação | `phi-4-mini` / `gpt-oss-20b` |
-| `BENCH_MODELS` | Lista de aliases para benchmark | `qwen2.5-0.5b,mistral-7b` |
-| `BENCH_ROUNDS` | Repetições de benchmark por modelo | `3` |
-| `BENCH_PROMPT` | Prompt usado no benchmark | `Explain retrieval augmented generation briefly.` |
-| `EMBED_MODEL` | Modelo de embeddings sentence-transformers | `sentence-transformers/all-MiniLM-L6-v2` |
-| `RAG_QUESTION` | Substituir consulta de teste para pipeline RAG | `Why use RAG with local inference?` |
-| `AGENT_QUESTION` | Substituir consulta para pipeline de agentes | `Explain why edge AI matters for compliance.` |
-| `AGENT_MODEL_PRIMARY` | Alias de modelo para agente de pesquisa | `phi-4-mini` |
-| `AGENT_MODEL_EDITOR` | Alias de modelo para agente editor (pode ser diferente) | `gpt-oss-20b` |
-| `SHOW_USAGE` | Quando `1`, imprime uso de tokens por conclusão | `1` |
-| `RETRY_ON_FAIL` | Quando `1`, tenta novamente em caso de erros transitórios no chat | `1` |
-| `RETRY_BACKOFF` | Segundos de espera antes de tentar novamente | `1.0` |
+|----------|---------|---------|
+| `FOUNDRY_LOCAL_ALIAS` | Alias predefinido de modelo único para exemplos básicos | `qwen3-0.6b` |
+| `SLM_ALIAS` / `LLM_ALIAS` | SLM explícito vs. modelo maior para comparação | `qwen3-0.6b` / `qwen2.5-7b` |
+| `BENCH_MODELS` | Lista de aliases separados por vírgulas para comparar | `qwen2.5-0.5b,mistral-7b-v0.2` |
+| `BENCH_ROUNDS` | Repetições da comparação de desempenho por modelo | `3` |
+| `BENCH_PROMPT` | Pedido usado na comparação de desempenho | `Explain retrieval augmented generation briefly.` |
+| `EMBED_MODEL` | Modelo de incorporação sentence-transformers | `sentence-transformers/all-MiniLM-L6-v2` |
+| `RAG_QUESTION` | Substituir a consulta de teste para o fluxo RAG | `Why use RAG with local inference?` |
+| `AGENT_QUESTION` | Substituir a consulta para o fluxo de agentes | `Explain why edge AI matters for compliance.` |
+| `AGENT_MODEL_PRIMARY` | Alias do modelo para o agente de pesquisa | `qwen3-0.6b` |
+| `AGENT_MODEL_EDITOR` | Alias do modelo para o agente editor (pode ser diferente) | `gpt-oss-20b` |
+| `SHOW_USAGE` | Quando `1`, apresenta o uso de tokens por conclusão | `1` |
+| `RETRY_ON_FAIL` | Quando `1`, tenta novamente uma vez em caso de erros transitórios de chat | `1` |
+| `RETRY_BACKOFF` | Segundos a aguardar antes de tentar novamente | `1.0` |
 
-Se uma variável não estiver definida, os scripts utilizam valores padrão sensatos. Para demonstrações de modelo único, normalmente só precisa de `FOUNDRY_LOCAL_ALIAS`.
+Se uma variável não estiver definida, os scripts recorrem a valores predefinidos sensatos. Para demonstrações com um único modelo, normalmente só precisa de `FOUNDRY_LOCAL_ALIAS`.
 
-### Módulo Utilitário
+### Módulo de utilitários
 
-Todos os exemplos agora partilham um helper `samples/workshop_utils.py` que fornece:
+Todos os exemplos partilham agora um auxiliar `samples/workshop_utils.py` que fornece:
 
-* Criação de cliente OpenAI + `FoundryLocalManager` com cache
-* Helper `chat_once()` com opção de retry + impressão de uso
-* Relatório simples de uso de tokens (ativado via `SHOW_USAGE=1`)
+* Em cache `FoundryLocalManager` + criação do cliente OpenAI
+* `chat_once()` auxiliar com opção de nova tentativa e apresentação do uso
+* Relatórios simples do uso de tokens (ativar através de `SHOW_USAGE=1`)
 
-Isto reduz duplicação e destaca boas práticas para orquestração eficiente de modelos locais.
+Isto reduz a duplicação e destaca as melhores práticas para uma orquestração eficiente de modelos locais.
 
-## Melhorias Opcionais (Entre Sessões)
+## Melhorias opcionais (transversais às sessões)
 
-| Tema | Melhoria | Sessões | Env / Alternância |
-|------|----------|---------|-------------------|
-| Determinismo | Temperatura fixa + conjuntos de prompts estáveis | 1–6 | Definir `temperature=0`, `top_p=1` |
-| Visibilidade de Uso de Tokens | Ensino consistente de custo/eficiência | 1–6 | `SHOW_USAGE=1` |
-| Primeiro Token em Streaming | Métrica de latência percebida | 1,3,4,6 | `BENCH_STREAM=1` (benchmark) |
-| Resiliência a Retries | Lida com inicialização fria transitória | Todas | `RETRY_ON_FAIL=1` + `RETRY_BACKOFF` |
-| Agentes Multi-Modelo | Especialização de papéis heterogêneos | 5 | `AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR` |
-| Roteamento Adaptativo | Heurísticas de intenção + custo | 6 | Expandir roteador com lógica de escalonamento |
-| Memória Vetorial | Recall semântico de longo prazo | 2,5,6 | Integrar índice de embeddings FAISS/Chroma |
-| Exportação de Traços | Auditoria e avaliação | 2,5,6 | Adicionar linhas JSON por etapa |
-| Rubricas de Qualidade | Acompanhamento qualitativo | 3–6 | Prompts de pontuação secundária |
-| Testes de Fumaça | Validação rápida pré-workshop | Todas | `python Workshop/tests/smoke.py` |
+| Tema | Melhoria | Sessões | Variável de ambiente / Alternância |
+|-------|-------------|----------|--------------|
+| Determinismo | Temperatura fixa e conjuntos de pedidos estáveis | 1–6 | Definir `temperature=0`, `top_p=1` |
+| Visibilidade do uso de tokens | Ensino consistente da relação custo-/eficiência | 1–6 | `SHOW_USAGE=1` |
+| Primeiro token em fluxo | Métrica de latência percebida | 1,3,4,6 | `BENCH_STREAM=1` (comparação de desempenho) |
+| Resiliência a novas tentativas | Lida com arranques a frio transitórios | Todas | `RETRY_ON_FAIL=1` + `RETRY_BACKOFF` |
+| Agentes com vários modelos | Especialização de funções heterogéneas | 5 | `AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR` |
+| Encaminhamento adaptativo | Heurísticas de intenção e custo | 6 | Alargar o router com lógica de escalonamento |
+| Memória vetorial | Recuperação semântica a longo prazo | 2,5,6 | Integrar FAISS/Índice de incorporações Chroma |
+| Exportação de rastos | Auditoria e avaliação | 2,5,6 | Acrescentar linhas JSON em cada etapa |
+| Critérios de qualidade | Acompanhamento qualitativo | 3–6 | Pedidos de avaliação secundária |
+| Testes de fumo | Validação rápida antes do workshop | Todas | `python Workshop/tests/smoke.py` |
 
-### Início Rápido Determinístico
+### Início rápido determinístico
 
 ```powershell
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 python Workshop\tests\smoke.py
 ```
 
-Espere contagens de tokens estáveis em entradas idênticas repetidas.
+Espere contagens de tokens estáveis entre entradas idênticas repetidas.
 
-### Avaliação RAG (Sessão 2)
+### Avaliação de RAG (Sessão 2)
 
-Use `rag_eval_ragas.py` para calcular relevância da resposta, fidelidade e precisão do contexto num pequeno conjunto de dados sintético:
+Utilize `rag_eval_ragas.py` para calcular a relevância da resposta, a fidelidade e a precisão do contexto num pequeno conjunto de dados sintético:
 
 ```powershell
 cd Workshop/samples
 python -m session02.rag_eval_ragas
 ```
 
-Expanda fornecendo um JSONL maior de perguntas, contextos e verdades base, depois convertendo para um `Dataset` do Hugging Face.
+Expanda fornecendo um ficheiro JSONL maior com perguntas, contextos e respostas de referência e, em seguida, converta-o num conjunto de dados Hugging Face `Dataset`.
 
-## Apêndice de Precisão de Comandos CLI
+## Apêndice sobre a precisão dos comandos da CLI
 
-O workshop utiliza deliberadamente apenas comandos CLI Foundry Local atualmente documentados/estáveis.
+O workshop utiliza deliberadamente apenas comandos da CLI do Foundry Local / estáveis e atualmente documentados.
 
-### Comandos Estáveis Referenciados
+### Comandos estáveis referenciados
 
 | Categoria | Comando | Finalidade |
-|-----------|---------|------------|
-| Core | `foundry --version` | Mostrar versão instalada |
-| Serviço | `foundry service start` | Iniciar serviço local (se não automático) |
-| Serviço | `foundry service status` | Mostrar estado do serviço |
-| Modelos | `foundry model list` | Listar catálogo / modelos disponíveis |
-| Modelos | `foundry model download <alias>` | Transferir pesos do modelo para cache |
-| Modelos | `foundry model run <alias>` | Lançar (carregar) um modelo localmente; combinar com `--prompt` para execução única |
-| Modelos | `foundry model unload <alias>` / `foundry model stop <alias>` | Descarregar um modelo da memória (se suportado) |
-| Cache | `foundry cache list` | Listar modelos em cache (transferidos) |
+|----------|---------|---------|
+| Núcleo | `foundry --version` | Apresentar a versão instalada |
+| Serviço | `foundry server start` | Iniciar o serviço local (se não arrancar automaticamente) |
+| Serviço | `foundry server status` | Apresentar o estado do serviço |
+| Modelos | `foundry model list` | Listar o catálogo / modelos disponíveis |
+| Modelos | `foundry model download <alias>` | Transferir os pesos do modelo para a cache |
+| Modelos | `foundry run <alias>` | Executar um modelo; a CLI transfere-o, se necessário |
+| Modelos | `foundry model unload <alias>` | Descarregar um modelo da memória |
+| Modelos | `foundry complete <model> "<prompt>"` | Enviar um pedido único |
+| Serviço | `foundry server stop` | Parar o servidor Foundry Local |
+| Cache | `foundry cache remove <alias>` | Remover um modelo em cache |
+| Cache | `foundry cache list` | Listar os modelos em cache (transferidos) modelos |
 
-### Padrão de Prompt Único
+### Padrão de pedido único
 
-Em vez de um subcomando `model chat` obsoleto, use:
+Em vez de um subcomando `model chat` obsoleto, utilize:
 
 ```powershell
-foundry model run <alias> --prompt "Your question here"
+foundry complete <alias> "Your question here"
 ```
 
-Isto executa um ciclo único de prompt/resposta e depois sai.
+Isto executa um ciclo único de pedido/e resposta e, em seguida, termina.
 
-### Padrões Removidos / Evitados
+### Padrões removidos / a evitar
 
-| Obsoleto / Não Documentado | Substituição / Orientação |
-|----------------------------|--------------------------|
-| `foundry model chat <model> "..."` | `foundry model run <model> --prompt "..."` |
-| `foundry model list --running` | Use `foundry model list` simples + atividade recente / logs |
-| `foundry model list --cached` | `foundry cache list` |
-| `foundry model stats <model>` | Use script de benchmark Python + ferramentas do sistema (Task Manager / `nvidia-smi`) |
+| Obsoleto / Não documentado | Substituição / Orientações |
+|---------------------------|------------------------|
+| `foundry model chat <model> "..."` | `foundry complete <model> "..."` |
+| `foundry model list --running` | Utilize texto simples `foundry model list` |
+| `foundry model list --cached` | Utilize `foundry cache list` |
+| `foundry model stats <model>` | Utilize o script Python de comparação de desempenho e as ferramentas do sistema operativo (Gestor de Tarefas / `nvidia-smi`) |
 | `foundry model benchmark ...` | `samples/session03/benchmark_oss_models.py` |
 
-### Benchmarking & Telemetria
+### Comparação de desempenho e telemetria
 
-- Latência, p95, tokens/segundo: `samples/session03/benchmark_oss_models.py`
-- Latência do primeiro token (streaming): definir `BENCH_STREAM=1`
-- Uso de recursos: monitores do sistema (Task Manager, Activity Monitor, `nvidia-smi`).
+- Latência, p95, tokens/por segundo: `samples/session03/benchmark_oss_models.py`
+- Latência até ao primeiro token (em fluxo): defina `BENCH_STREAM=1`
+- Utilização de recursos: monitores do sistema operativo (Gestor de Tarefas, Monitor de Atividade, `nvidia-smi`).
 
-À medida que novos comandos de telemetria CLI estabilizam, podem ser incorporados com edições mínimas nos markdowns das sessões.
+À medida que os comandos de telemetria da CLI se estabilizarem a montante, poderão ser integrados com alterações mínimas aos ficheiros Markdown das sessões.
 
-### Linter Automático de CLI
+### Verificação automática de lint
 
-Um linter automatizado previne a reintrodução de padrões CLI obsoletos dentro de blocos de código cercados em ficheiros markdown:
+Um verificador automático impede a reintrodução de padrões obsoletos da CLI em blocos de código delimitados nos ficheiros Markdown:
 
 Script: `Workshop/scripts/lint_markdown_cli.py`
 
-Padrões obsoletos são bloqueados dentro de blocos de código.
+Os padrões obsoletos são bloqueados dentro dos blocos de código.
 
 Substituições recomendadas:
 | Obsoleto | Substituição |
-|----------|-------------|
-| `foundry model chat <a> "..."` | `foundry model run <a> --prompt "..."` |
+|------------|-------------|
+| `foundry model chat <a> "..."` | `foundry complete <a> "..."` |
 | `model list --running` | `model list` |
 | `model list --cached` | `cache list` |
-| `model stats` | Script de benchmark + ferramentas do sistema |
+| `model stats` | Script de comparação de desempenho + ferramentas do sistema |
 | `model benchmark` | `samples/session03/benchmark_oss_models.py` |
 | `model list --available` | `model list` |
 
-Executar localmente:
+Execute localmente:
 ```powershell
 python Workshop\scripts\lint_markdown_cli.py --verbose
 ```
 
-GitHub Action: `.github/workflows/markdown-cli-lint.yml` executa em cada push & PR.
+Ação do GitHub: `.github/workflows/markdown-cli-lint.yml` é executada em cada push e PR.
 
 Hook opcional de pré-commit:
 ```bash
@@ -515,41 +518,41 @@ echo "python Workshop/scripts/lint_markdown_cli.py" > .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 ```
 
-## Tabela Rápida de Migração CLI → SDK
+## Tabela de migração rápida da CLI para o SDK
 
-| Tarefa | Comando CLI Único | Equivalente SDK (Python) | Notas |
-|--------|-------------------|--------------------------|-------|
-| Executar um modelo uma vez (prompt) | `foundry model run phi-4-mini --prompt "Hello"` | `manager=FoundryLocalManager("phi-4-mini"); client=OpenAI(base_url=manager.endpoint, api_key=manager.api_key or "not-needed"); client.chat.completions.create(model=manager.get_model_info("phi-4-mini").id, messages=[{"role":"user","content":"Hello"}])` | SDK inicializa serviço e cache automaticamente |
-| Transferir (cache) modelo | `foundry model download qwen2.5-0.5b` | `FoundryLocalManager("qwen2.5-0.5b")  # triggers download/load` | Manager escolhe melhor variante se alias mapear para múltiplas builds |
-| Listar catálogo | `foundry model list` | `# use manager for each alias or maintain known list` | CLI agrega; SDK atualmente por instância de alias |
-| Listar modelos em cache | `foundry cache list` | `manager.list_cached_models()` | Após inicialização do manager (qualquer alias) |
-| Obter URL do endpoint | (implícito) | `manager.endpoint` | Usado para criar cliente compatível com OpenAI |
-| Aquecer um modelo | `foundry model run <alias>` e depois primeiro prompt | `chat_once(alias, messages=[...])` (utilitário) | Utilitários lidam com aquecimento inicial de latência fria |
-| Medir latência | `python -m session03.benchmark_oss_models` | `import benchmark_oss_models` (ou novo script exportador) | Prefira script para métricas consistentes |
-| Parar / descarregar modelo | `foundry model unload <alias>` | (Não exposto – reiniciar serviço/processo) | Normalmente não necessário para fluxo de workshop |
-| Recuperar uso de tokens | (ver saída) | `resp.usage.total_tokens` | Fornecido se backend retornar objeto de uso |
+| Tarefa | Comando único da CLI | SDK (Python) equivalente | Notas |
+|------|---------------|-------------------------|-------|
+| Executar um modelo uma vez (pedido) | `foundry complete qwen3-0.6b "Hello"` | Inicialize `FoundryLocalManager` com `Configuration`, utilize `manager.catalog.get_model("qwen3-0.6b")`, transfira/carregue-o, invoque `manager.start_web_service()`e, em seguida, utilize `manager.urls[0] + "/v1"` | Padrão singleton do SDK 2.5.0 e padrão opcional de serviço Web |
+| Transferir (para a cache) modelo | `foundry model download qwen2.5-0.5b` | `model = manager.catalog.get_model("qwen2.5-0.5b"); model.download()` | Obter o modelo do catálogo do SDK |
+| Listar o catálogo | `foundry model list` | `# use manager for each alias or maintain known list` | A CLI agrega os resultados; no SDK, a instanciação é atualmente feita por alias |
+| Listar modelos em cache | `foundry cache list` | Utilize a CLI do Foundry Local para inspecionar os modelos transferidos | O SDK 2.5.0 gere modelos através do catálogo |
+| Obter o URL do endpoint | (implícito) | `manager.urls[0] + "/v1"` | Requer a configuração do serviço Web opcional |
+| Pré-aquecer um modelo | `foundry run <alias>` e, em seguida, o primeiro pedido | `chat_once(alias, messages=[...])` (utilitário) | Os utilitários tratam do aquecimento inicial para reduzir a latência de arranque a frio |
+| Medir a latência | `python -m session03.benchmark_oss_models` | `import benchmark_oss_models` (ou um novo script de exportação) | Prefira um script para obter métricas consistentes |
+| Parar / descarregar o modelo | `foundry model unload <alias>` | (Não disponibilizado – reiniciar o serviço / processo) | Normalmente, não é necessário no fluxo do workshop |
+| Obter o uso de tokens | (ver a saída) | `resp.usage.total_tokens` | Disponível se o backend devolver um objeto de uso |
 
-## Exportação de Markdown de Benchmark
+## Exportação Markdown da comparação de desempenho
 
-Use o script `Workshop/scripts/export_benchmark_markdown.py` para executar um benchmark fresco (mesma lógica que `samples/session03/benchmark_oss_models.py`) e emitir uma tabela Markdown amigável para GitHub mais JSON bruto.
+Utilize o script `Workshop/scripts/export_benchmark_markdown.py` para executar uma nova comparação de desempenho (com a mesma lógica que `samples/session03/benchmark_oss_models.py`) e gerar uma tabela Markdown compatível com o GitHub, bem como JSON bruto.
 
 ### Exemplo
 
 ```powershell
-python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b,mistral-7b" --prompt "Explain retrieval augmented generation briefly." --rounds 3 --output benchmark_report.md
+python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b,mistral-7b-v0.2" --prompt "Explain retrieval augmented generation briefly." --rounds 3 --output benchmark_report.md
 ```
 
 Ficheiros gerados:
 | Ficheiro | Conteúdo |
-|----------|----------|
-| `benchmark_report.md` | Tabela Markdown + dicas de interpretação |
-| `benchmark_report.json` | Array de métricas bruto (para comparação / acompanhamento de tendências) |
+|------|----------|
+| `benchmark_report.md` | Tabela Markdown + sugestões de interpretação |
+| `benchmark_report.json` | Matriz de métricas brutas (para comparação de diferenças / acompanhamento de tendências) |
 
-Defina `BENCH_STREAM=1` no ambiente para incluir latência do primeiro token, se suportado.
+Defina `BENCH_STREAM=1` no ambiente para incluir a latência até ao primeiro token, se suportada.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Aviso**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se uma tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

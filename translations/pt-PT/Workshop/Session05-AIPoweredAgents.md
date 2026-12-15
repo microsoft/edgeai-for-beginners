@@ -1,31 +1,31 @@
-# Sessão 5: Crie Agentes com IA de Forma Rápida com Foundry Local
+# Sessão 5: Crie rapidamente agentes com IA com o Foundry Local
 
 ## Resumo
 
-Projete e orquestre agentes de IA com múltiplos papéis utilizando o runtime de baixa latência e preservação de privacidade do Foundry Local. Você definirá papéis dos agentes, estratégias de memória, padrões de invocação de ferramentas e gráficos de execução. A sessão apresenta padrões de estruturação que podem ser estendidos com Chainlit ou LangGraph. O projeto inicial amplia o exemplo de arquitetura de agentes existente para adicionar persistência de memória e ganchos de avaliação.
+Conceba e orquestre agentes de IA com várias funções, utilizando o runtime de baixa latência e que preserva a privacidade do Foundry Local. Defina funções dos agentes, estratégias de memória, padrões de invocação de ferramentas e grafos de execução. A sessão apresenta padrões de estruturação que pode expandir com Chainlit ou LangGraph. O projeto inicial expande o exemplo de arquitetura de agentes existente, acrescentando persistência de memória e mecanismos de avaliação.
 
-## Objetivos de Aprendizagem
+## Objetivos de aprendizagem
 
-- **Definir Papéis**: Prompts do sistema e limites de capacidade
-- **Implementar Memória**: Curto prazo (conversação), longo prazo (vetor/arquivo), blocos de notas temporários
-- **Estruturar Fluxos de Trabalho**: Passos sequenciais, ramificados e paralelos dos agentes
-- **Integrar Ferramentas**: Padrão leve de chamada de funções como ferramentas
-- **Avaliar**: Rastreamento básico + pontuação de resultados baseada em critérios
+- **Definir funções**: Prompts de sistema e limites de capacidades
+- **Implementar memória**: Curto prazo (da conversa), longo prazo (vetorial / em ficheiro), blocos de notas temporários
+- **Estruturar fluxos de trabalho**: Etapas sequenciais, ramificadas e paralelas dos agentes
+- **Integrar ferramentas**: Padrão leve de chamada de funções como ferramentas
+- **Avaliar**: Pontuação básica de resultados com rastreio e critérios de avaliação
 
 ## Pré-requisitos
 
 - Sessões 1–4 concluídas
-- Python com `foundry-local-sdk`, `openai`, opcional `chainlit`
-- Modelos locais em execução (pelo menos `phi-4-mini`)
+- Python com `foundry-local-sdk`, `openai`, opcionalmente `chainlit`
+- Modelos locais em execução (pelo menos `qwen3-0.6b`)
 
-### Trecho de Ambiente Multiplataforma
+### Excerto de ambiente multiplataforma
 
 Windows:
 ```powershell
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 macOS:
@@ -33,20 +33,19 @@ macOS:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-Se executar agentes no macOS contra um serviço remoto em Windows:
+Se estiver a executar agentes a partir do macOS, ligados a um serviço anfitrião remoto do Windows:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
+## Fluxo da demonstração (30 min)
 
-## Fluxo de Demonstração (30 min)
+### 1. Definir funções dos agentes e memória (7 min)
 
-### 1. Definir Papéis e Memória dos Agentes (7 min)
-
-Crie `samples/05-agents/agents_core.py`:
+Criar `samples/05-agents/agents_core.py`:
 
 ```python
 #!/usr/bin/env python3
@@ -56,7 +55,7 @@ from dataclasses import dataclass, field
 from typing import List, Dict, Any, Callable
 import time, json
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 @dataclass
 class AgentMessage:
@@ -80,7 +79,7 @@ class Agent:
         msgs += [ {"role": m.role, "content": m.content} for m in recent ]
         return msgs
 
-    def act(self, user_input: str, model: str = "phi-4-mini", temperature: float=0.4):
+    def act(self, user_input: str, model: str = "qwen3-0.6b", temperature: float=0.4):
         self.remember("user", user_input)
         resp = client.chat.completions.create(
             model=model,
@@ -112,17 +111,15 @@ if __name__ == "__main__":
     demo()
 ```
 
-
-### 2. Padrão de Estruturação CLI (3 min)
+### 2. Padrão de estruturação da CLI (3 min)
 
 ```powershell
 python samples/05-agents/agents_core.py
 ```
 
+### 3. Adicionar invocação de ferramentas (7 min)
 
-### 3. Adicionar Invocação de Ferramentas (7 min)
-
-Estenda com `samples/05-agents/tools.py`:
+Expandir com `samples/05-agents/tools.py`:
 
 ```python
 from datetime import datetime
@@ -141,18 +138,18 @@ TOOLS = {
 }
 ```
 
-Modifique `agents_core.py` para permitir uma sintaxe simples de ferramentas: o utilizador escreve `#tool:get_time` e o agente expande a saída da ferramenta no contexto antes da geração.
+Modificar `agents_core.py` para permitir uma sintaxe simples de ferramentas: o utilizador escreve `#tool:get_time` e o agente expande o resultado da ferramenta para o contexto antes da geração.
 
-### 4. Fluxo de Trabalho Orquestrado (6 min)
+### 4. Fluxo de trabalho orquestrado (6 min)
 
-Crie `samples/05-agents/orchestrator.py`:
+Criar `samples/05-agents/orchestrator.py`:
 
 ```python
 from agents_core import researcher, writer, Agent
 from tools import TOOLS
 from openai import OpenAI
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def inject_tools(agent: Agent, user_input: str) -> str:
     if user_input.startswith('#tool:'):
@@ -175,34 +172,33 @@ if __name__ == '__main__':
         print(f"== {k.upper()} ==\n{v}\n")
 ```
 
+### 5. Projeto inicial: Expandir `05-agent-architecture` (7 min)
 
-### 5. Projeto Inicial: Estender `05-agent-architecture` (7 min)
+Adicionar:
+1. Camada de memória persistente (por exemplo, acrescentar conversas a um ficheiro JSON Lines)
+2. Critérios simples de avaliação: exatidão factual / clareza / marcadores de posição para o estilo
+3. Interface Chainlit opcional (dois separadores: conversa e rastreios)
+4. Máquina de estados ao estilo LangGraph opcional (se adicionar uma dependência) para decisões de ramificação
 
-Adicione:
-1. Camada de memória persistente (por exemplo, anexação de linhas JSON de conversas)
-2. Rubrica de avaliação simples: placeholders de factualidade / clareza / estilo
-3. Front-end opcional com Chainlit (duas abas: conversação e rastreamentos)
-4. Máquina de estados no estilo LangGraph opcional (se adicionar dependência) para decisões ramificadas
-
-## Lista de Verificação de Validação
+## Lista de verificação da validação
 
 ```powershell
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 python samples/05-agents/orchestrator.py
 ```
 
-Espere uma saída de pipeline estruturada com nota de injeção de ferramenta.
+Espera-se um resultado estruturado do pipeline com uma nota sobre a injeção da ferramenta.
 
-## Visão Geral das Estratégias de Memória
+## Descrição geral das estratégias de memória
 
-| Camada       | Propósito             | Exemplo               |
-|--------------|-----------------------|-----------------------|
-| Curto prazo  | Continuidade do diálogo | Últimas N mensagens   |
-| Episódica    | Recordação da sessão  | JSON por sessão       |
-| Semântica    | Recuperação de longo prazo | Armazenamento vetorial de resumos |
-| Bloco de notas | Passos de raciocínio | Cadeia de pensamento inline (privado) |
+| Camada | Finalidade | Exemplo |
+|-------|---------|---------|
+| Curto prazo | Continuidade do diálogo | Últimas N mensagens |
+| Episódica | Recordação da sessão | JSON por sessão |
+| Semântica | Recuperação a longo prazo | Arquivo vetorial de resumos |
+| Bloco de notas | Etapas de raciocínio | Cadeia de pensamento em linha (privada) |
 
-## Ganchos de Avaliação (Conceito)
+## Mecanismos de avaliação (Conceptual)
 
 ```python
 evaluation = {
@@ -214,49 +210,44 @@ evaluation = {
 }
 ```
 
+## Resolução de problemas
 
-## Resolução de Problemas
-
-| Problema            | Causa                     | Solução                        |
-|---------------------|---------------------------|--------------------------------|
-| Respostas repetitivas | Janela de contexto muito grande/pequena | Ajustar parâmetro da janela de memória |
-| Ferramenta não invocada | Sintaxe incorreta       | Usar formato `#tool:tool_name` |
-| Orquestração lenta  | Múltiplos modelos frios   | Executar prompts de aquecimento previamente |
+| Problema | Causa | Solução |
+|-------|------|------------|
+| Respostas repetitivas | Janela de contexto demasiado grande/pequena | Ajustar o parâmetro da janela de memória |
+| Ferramenta não invocada | Sintaxe incorreta | Utilizar o formato `#tool:tool_name` format |
+| Orquestração lenta | Vários modelos com arranque a frio | Executar prompts de aquecimento previamente |
 
 ## Referências
 
-- Foundry Local SDK: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- SDK do Foundry Local: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 - LangGraph (conceito opcional): https://github.com/langchain-ai/langgraph
 - Chainlit: https://docs.chainlit.io
 
 ---
 
-**Duração da Sessão**: 30 min  
-**Dificuldade**: Avançado
+**Duração da sessão**: 30 min  
+**Dificuldade**: Avançada
 
-## Cenário de Exemplo e Mapeamento do Workshop
+## Cenário de exemplo e correspondência com o workshop
 
-| Script do Workshop | Cenário | Objetivo | Exemplo de Prompt |
-|--------------------|---------|----------|-------------------|
-| `samples/session05/agents_orchestrator.py` / `notebooks/session05_agents_orchestrator.ipynb` | Bot de pesquisa de conhecimento que produz resumos para executivos | Pipeline de dois agentes (pesquisa → refinamento editorial) com modelos distintos opcionais | Explique por que a inferência local é importante para conformidade. |
-| (Estendido) conceito `tools.py` | Adicionar ferramentas de estimativa de tempo e tokens | Demonstrar padrão leve de invocação de ferramentas | #tool:get_time |
+| Guião do workshop | Cenário | Objetivo | Prompt de exemplo |
+|-----------------|----------|-----------|----------------|
+| `samples/session05/agents_orchestrator.py` / `notebooks/session05_agents_orchestrator.ipynb` | Bot de investigação de conhecimento que produz resumos adequados a executivos | Pipeline de dois agentes (investigação → revisão editorial) com modelos distintos opcionais | Explique por que motivo a inferência na periferia é importante para a conformidade. |
+| (Expandido) `tools.py` conceito | Adicionar ferramentas de estimativa de tempo e tokens | Demonstrar um padrão leve de invocação de ferramentas | #ferramenta:get_time |
 
-### Narrativa do Cenário
+### Narrativa do cenário
+A equipa de documentação de conformidade precisa de resumos internos rápidos, baseados em conhecimento local, sem enviar rascunhos para serviços na nuvem. Um agente investigador reúne tópicos factuais concisos; um agente editor reescreve-os com clareza para executivos. Podem ser atribuídos aliases de modelo distintos para otimizar a latência (SLM rápido) em vez de aperfeiçoamento estilístico (modelo maior apenas quando necessário).
 
-A equipa de documentação de conformidade precisa de resumos internos rápidos, baseados em conhecimento local, sem enviar rascunhos para serviços na nuvem. Um agente pesquisador reúne pontos factuais concisos; um agente editor reescreve para clareza executiva. Aliases de modelos distintos podem ser atribuídos para otimizar latência (SLM rápido) versus refinamento estilístico (modelo maior apenas quando necessário).
-
-### Exemplo de Ambiente Multi-Modelo
-
+### Exemplo de ambiente multimodelo
 ```powershell
 cd Workshop/samples
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_MODEL_EDITOR=gpt-oss-20b
 python -m session05.agents_orchestrator
 ```
 
-
-### Estrutura de Rastreamento (Opcional)
-
+### Estrutura do rastreio (Opcional)
 ```json
 {
     "step": 1,
@@ -264,28 +255,28 @@ python -m session05.agents_orchestrator
     "latency_ms": 412.3,
     "tokens_in": 22,
     "tokens_out": 168,
-    "model": "phi-4-mini"
+    "model": "qwen3-0.6b"
 }
 ```
 
-Persista cada etapa em um arquivo JSONL para posterior pontuação baseada em rubrica.
+Persistir cada etapa num ficheiro JSONL para posterior avaliação segundo os critérios definidos.
 
-### Melhorias Opcionais
+### Melhorias opcionais
 
-| Tema              | Melhoria                  | Benefício              | Esboço de Implementação       |
-|-------------------|---------------------------|------------------------|--------------------------------|
-| Papéis Multi-Modelo | Modelos distintos por agente (`AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR`) | Especialização e velocidade | Selecionar variáveis de ambiente de alias, chamar `chat_once` com alias por papel |
-| Rastreamentos Estruturados | Rastreamento JSON de cada ato (ferramenta, entrada, latência, tokens) | Depuração e avaliação | Anexar dict a uma lista; escrever `.jsonl` no final |
-| Persistência de Memória | Contexto de diálogo recarregável | Continuidade da sessão | Exportar `Agent.memory` para `sessions/<ts>.json` |
-| Registro de Ferramentas | Descoberta dinâmica de ferramentas | Extensibilidade | Manter dict `TOOLS` e inspecionar nomes/descrições |
-| Retry e Backoff | Cadeias longas robustas | Reduzir falhas transitórias | Envolver `act` com try/except + backoff exponencial |
-| Pontuação de Rubrica | Etiquetas qualitativas automatizadas | Acompanhar melhorias | Passagem secundária solicitando ao modelo: "Avalie clareza de 1-5" |
-| Memória Vetorial | Recuperação semântica | Contexto rico de longo prazo | Incorporar resumos, recuperar top-k na mensagem do sistema |
-| Respostas em Streaming | Resposta percebida mais rápida | Melhoria de UX | Usar streaming quando disponível e liberar tokens parciais |
-| Testes Determinísticos | Controle de regressão | CI estável | Executar com `temperature=0`, seeds de prompt fixos |
-| Ramificação Paralela | Exploração mais rápida | Maior throughput | Usar `concurrent.futures` para passos independentes dos agentes |
+| Tema | Melhoria | Benefício | Esboço da implementação |
+|-------|------------|---------|-----------------------|
+| Funções multimodelo | Modelos distintos por agente (`AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR`) | Especialização e rapidez | Selecionar variáveis de ambiente de alias, chamar `chat_once` com um alias por função |
+| Rastreios estruturados | Rastreio JSON de cada ação(ferramenta, entrada, latência, tokens) | Depuração e avaliação | Acrescentar o dicionário a uma lista; escrever `.jsonl` no final |
+| Persistência da memória | Contexto de diálogo recarregável | Continuidade da sessão | Despejar `Agent.memory` para `sessions/<ts>.json` |
+| Registo de ferramentas | Descoberta dinâmica de ferramentas | Extensibilidade | Manter `TOOLS` dicionário e inspecionar nomes/descrições |
+| Repetição e espera progressiva | Cadeias longas robustas | Reduzir falhas transitórias | Envolver `act` com try/except e espera exponencial |
+| Pontuação segundo critérios | Etiquetas qualitativas automatizadas | Acompanhar melhorias | Segunda passagem que pede ao modelo: «Avalie a clareza de 1 a 5» |
+| Memória vetorial | Recordação semântica | Contexto rico a longo prazo | Incorporar resumos e recuperar os k principais para a mensagem de sistema |
+| Respostas em fluxo contínuo | Resposta aparentemente mais rápida | Melhoria da experiência do utilizador | Utilizar o fluxo contínuo quando estiver disponível e apresentar os tokens parciais |
+| Testes determinísticos | Controlo de regressões | CI estável | Executar com `temperature=0`, sementes de prompt fixas |
+| Ramificação paralela | Exploração mais rápida | Débito de processamento | Utilizar `concurrent.futures` para etapas independentes dos agentes |
 
-#### Exemplo de Registro de Rastreamento
+#### Exemplo de registo de rastreio
 
 ```python
 trace.append({
@@ -297,17 +288,18 @@ trace.append({
 })
 ```
 
-
-#### Prompt de Avaliação Simples
+#### Prompt de avaliação simples
 
 ```python
 score_prompt = f"Rate clarity (1-5) ONLY as a number for this answer:\n{answer}"
 rating, _ = chat_once(PRIMARY_ALIAS, messages=[{"role":"user","content":score_prompt}], max_tokens=4, temperature=0)
 ```
 
-Persista pares (`resposta`, `avaliação`) para construir um gráfico histórico de qualidade.
+Persistir (`answer`, `rating`) pares para criar um gráfico histórico de qualidade.
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se uma tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,265 +1,265 @@
-# Guia de Desenvolvimento de IA na Borda para Windows
+# Guia de desenvolvimento de IA de borda no Windows
 
 ## Introdução
 
-Bem-vindo ao Desenvolvimento de IA na Borda para Windows - seu guia completo para criar aplicativos inteligentes que aproveitam o poder da IA local usando a plataforma Windows AI Foundry da Microsoft. Este guia foi projetado especificamente para desenvolvedores do Windows que desejam integrar recursos avançados de IA na borda em seus aplicativos, aproveitando ao máximo a aceleração de hardware do Windows.
+Boas-vindas ao desenvolvimento de IA de borda no Windows — seu guia completo para criar aplicativos inteligentes que aproveitam o poder da IA no dispositivo usando a plataforma Windows AI Foundry da Microsoft. Este guia foi desenvolvido especificamente para desenvolvedores do Windows que desejam integrar recursos avançados de IA de borda aos seus aplicativos, aproveitando todo o espectro de aceleração de hardware do Windows.
 
-### A Vantagem da IA no Windows
+### A vantagem da IA no Windows
 
-O Windows AI Foundry representa uma plataforma unificada, confiável e segura que suporta todo o ciclo de vida do desenvolvedor de IA - desde a seleção e ajuste de modelos até a otimização e implantação em arquiteturas de CPU, GPU, NPU e nuvem híbrida. Esta plataforma democratiza o desenvolvimento de IA ao oferecer:
+O Windows AI Foundry representa uma plataforma unificada, confiável e segura que oferece suporte a todo o ciclo de vida do desenvolvedor de IA — da seleção e do ajuste fino de modelos à otimização e implantação em arquiteturas de CPU, GPU, NPU e nuvem híbrida. Essa plataforma democratiza o desenvolvimento de IA ao oferecer:
 
-- **Abstração de Hardware**: Implantação simplificada em silício AMD, Intel, NVIDIA e Qualcomm
-- **Inteligência Local**: IA que preserva a privacidade e opera inteiramente no hardware local
-- **Desempenho Otimizado**: Modelos pré-otimizados para configurações de hardware do Windows
-- **Pronto para Empresas**: Recursos de segurança e conformidade de nível de produção
+- **Abstração de hardware**: Implantação integrada em chips da AMD, Intel, NVIDIA e Qualcomm
+- **Inteligência no dispositivo**: IA que preserva a privacidade e é executada inteiramente no hardware local
+- **Desempenho otimizado**: Modelos pré-otimizados para configurações de hardware do Windows
+- **Pronto para empresas**: Recursos de segurança e conformidade de nível empresarial
 
 ### Windows ML 
-O Windows Machine Learning (ML) permite que desenvolvedores em C#, C++ e Python executem modelos de IA ONNX localmente em PCs com Windows via ONNX Runtime, com gerenciamento automático de provedores de execução para diferentes hardwares (CPUs, GPUs, NPUs). [ONNX Runtime](https://onnxruntime.ai/docs/) pode ser usado com modelos de PyTorch, Tensorflow/Keras, TFLite, scikit-learn e outros frameworks.
+Windows Machine Learning (ML) permite que desenvolvedores de C#, C++ e Python executem modelos de IA ONNX localmente em PCs com Windows por meio do ONNX Runtime, com gerenciamento automático de provedores de execução para diferentes hardwares (CPUs, GPUs e NPUs). [ONNX Runtime](https://onnxruntime.ai/docs/) pode ser usado com modelos do PyTorch, Tensorflow/Keras, TFLite, scikit-learn e outras estruturas.
 
 
-![WindowsML Um diagrama ilustrando um modelo ONNX passando pelo Windows ML para então alcançar NPUs, GPUs e CPUs.](https://learn.microsoft.com/en-us/windows/ai/images/winml-diagram.png)
+![WindowsML Um diagrama que ilustra um modelo ONNX passando pelo Windows ML para, em seguida, chegar a NPUs, GPUs e CPUs.](https://learn.microsoft.com/en-us/windows/ai/images/winml-diagram.png)
 
-O Windows ML fornece uma cópia compartilhada do ONNX Runtime em todo o Windows, além da capacidade de baixar dinamicamente provedores de execução (EPs).
+O Windows ML fornece uma cópia compartilhada do ONNX Runtime em todo o Windows, além da possibilidade de baixar provedores de execução dinamicamente (EPs).
 
-### Por que Windows para IA na Borda?
+### Por que escolher o Windows para IA de borda?
 
-**Suporte Universal a Hardware**
-O Windows ML oferece otimização automática de hardware em todo o ecossistema do Windows, garantindo que seus aplicativos de IA tenham desempenho ideal, independentemente da arquitetura de silício subjacente.
+**Suporte universal a hardware**
+O Windows ML oferece otimização automática de hardware em todo o ecossistema Windows, garantindo o desempenho ideal dos seus aplicativos de IA, independentemente da arquitetura de silício subjacente.
 
-**Runtime de IA Integrado**
-O mecanismo de inferência integrado do Windows ML elimina requisitos complexos de configuração, permitindo que os desenvolvedores se concentrem na lógica do aplicativo em vez de preocupações com infraestrutura.
+**Runtime de IA integrado**
+O mecanismo de inferência integrado do Windows ML elimina requisitos complexos de configuração, permitindo que os desenvolvedores se concentrem na lógica do aplicativo, em vez de se preocuparem com a infraestrutura.
 
-**Otimização para Copilot+ PC**
-APIs projetadas especificamente para dispositivos Windows de próxima geração com Unidades de Processamento Neural (NPUs) dedicadas, oferecendo desempenho excepcional por watt.
+**Otimização para PCs Copilot+**
+APIs desenvolvidas especificamente para dispositivos Windows de última geração com Unidades de Processamento Neural dedicadas (NPUs) que oferecem desempenho excepcional por watt.
 
-**Ecossistema de Desenvolvedores**
-Ferramentas avançadas, incluindo integração com o Visual Studio, documentação abrangente e aplicativos de exemplo que aceleram os ciclos de desenvolvimento.
+**Ecossistema de desenvolvedores**
+Ferramentas abrangentes, incluindo integração com o Visual Studio, documentação completa e aplicativos de exemplo que aceleram os ciclos de desenvolvimento.
 
-## Objetivos de Aprendizado
+## Objetivos de aprendizagem
 
-Ao concluir este guia de desenvolvimento de IA na borda para Windows, você dominará as habilidades essenciais para criar aplicativos de IA prontos para produção na plataforma Windows.
+Ao concluir este guia de desenvolvimento de IA de borda no Windows, você dominará as habilidades essenciais para criar aplicativos de IA prontos para produção na plataforma Windows.
 
-### Competências Técnicas Essenciais
+### Competências técnicas essenciais
 
 **Domínio do Windows AI Foundry**
 - Compreender a arquitetura e os componentes da plataforma Windows AI Foundry
-- Navegar pelo ciclo de vida completo do desenvolvimento de IA dentro do ecossistema Windows
-- Implementar práticas recomendadas de segurança para aplicativos de IA local
+- Percorrer todo o ciclo de desenvolvimento de IA no ecossistema Windows
+- Implementar as práticas recomendadas de segurança para aplicativos de IA no dispositivo
 - Otimizar aplicativos para diferentes configurações de hardware do Windows
 
-**Expertise em Integração de APIs**
+**Especialização em integração de APIs**
 - Dominar as APIs de IA do Windows para aplicativos de texto, visão e multimodais
-- Implementar integração com o modelo de linguagem Phi Silica para geração de texto e raciocínio
-- Implantar recursos de visão computacional usando APIs de processamento de imagem integradas
-- Personalizar modelos pré-treinados usando técnicas LoRA (Low-Rank Adaptation)
+- Implementar a integração do modelo de linguagem Phi Silica para geração de texto e raciocínio
+- Implantar recursos de visão computacional usando APIs integradas de processamento de imagens
+- Personalizar modelos pré-treinados usando LoRA (Adaptação de Baixa Ordem) técnicas
 
-**Implementação Local do Foundry**
-- Navegar, avaliar e implantar modelos de linguagem de código aberto usando o Foundry Local CLI
-- Compreender a otimização e quantização de modelos para implantação local
-- Implementar capacidades de IA offline que funcionam sem conectividade com a internet
+**Implementação do Foundry Local**
+- Pesquisar, avaliar e implantar modelos de linguagem de código aberto usando a CLI do Foundry Local
+- Compreender a otimização e a quantização de modelos para implantação local
+- Implementar recursos de IA offline que funcionem sem conexão com a internet
 - Gerenciar ciclos de vida e atualizações de modelos em ambientes de produção
 
 **Implantação do Windows ML**
-- Trazer modelos ONNX personalizados para aplicativos Windows usando o Windows ML
+- Integrar modelos ONNX personalizados a aplicativos do Windows usando o Windows ML
 - Aproveitar a aceleração automática de hardware em arquiteturas de CPU, GPU e NPU
 - Implementar inferência em tempo real com utilização ideal de recursos
 - Projetar aplicativos de IA escaláveis para diversas categorias de dispositivos Windows
 
-### Habilidades de Desenvolvimento de Aplicativos
+### Habilidades de desenvolvimento de aplicativos
 
-**Desenvolvimento Multiplataforma no Windows**
-- Criar aplicativos com IA usando .NET MAUI para implantação universal no Windows
-- Integrar capacidades de IA em Win32, UWP e Aplicativos Progressivos para Web
-- Implementar designs de interface responsivos que se adaptam aos estados de processamento de IA
-- Lidar com operações assíncronas de IA com padrões adequados de experiência do usuário
+**Desenvolvimento multiplataforma para Windows**
+- Criar aplicativos com tecnologia de IA usando o .NET MAUI para implantação universal no Windows
+- Integrar recursos de IA a aplicativos Win32, UWP e Progressive Web Applications
+- Implementar designs de interface responsivos que se adaptem aos estados de processamento de IA
+- Lidar com operações assíncronas de IA seguindo padrões adequados de experiência do usuário
 
-**Otimização de Desempenho**
-- Perfilar e otimizar o desempenho de inferência de IA em diferentes configurações de hardware
+**Otimização de desempenho**
+- Analisar e otimizar o desempenho da inferência de IA em diferentes configurações de hardware
 - Implementar gerenciamento eficiente de memória para modelos de linguagem grandes
-- Projetar aplicativos que se ajustem graciosamente com base nas capacidades de hardware disponíveis
-- Aplicar estratégias de cache para operações de IA frequentemente usadas
+- Projetar aplicativos que se adaptem adequadamente às capacidades de hardware disponíveis
+- Aplicar estratégias de cache para operações de IA usadas com frequência
 
-**Prontidão para Produção**
-- Implementar tratamento abrangente de erros e mecanismos de fallback
-- Projetar telemetria e monitoramento para desempenho de aplicativos de IA
-- Aplicar práticas recomendadas de segurança para armazenamento e execução de modelos de IA locais
+**Prontidão para produção**
+- Implementar tratamento abrangente de erros e mecanismos de contingência
+- Projetar telemetria e monitoramento do desempenho de aplicativos de IA
+- Aplicar práticas recomendadas de segurança para armazenamento e execução local de modelos de IA
 - Planejar estratégias de implantação para aplicativos empresariais e de consumo
 
-### Compreensão Estratégica e de Negócios
+### Entendimento de negócios e estratégia
 
-**Arquitetura de Aplicativos de IA**
-- Projetar arquiteturas híbridas que otimizam entre processamento de IA local e na nuvem
-- Avaliar trade-offs entre tamanho do modelo, precisão e velocidade de inferência
-- Planejar arquiteturas de fluxo de dados que mantenham a privacidade enquanto habilitam inteligência
-- Implementar soluções de IA econômicas que escalem com a demanda dos usuários
+**Arquitetura de aplicativos de IA**
+- Projetar arquiteturas híbridas que otimizem o processamento de IA local e na nuvem
+- Avaliar as compensações entre tamanho do modelo, precisão e velocidade de inferência
+- Planejar arquiteturas de fluxo de dados que preservem a privacidade e possibilitem inteligência
+- Implementar soluções de IA econômicas e escaláveis conforme a demanda dos usuários
 
-**Posicionamento no Mercado**
-- Compreender as vantagens competitivas de aplicativos de IA nativos do Windows
-- Identificar casos de uso onde a IA local oferece experiências superiores ao usuário
-- Desenvolver estratégias de entrada no mercado para aplicativos do Windows aprimorados com IA
+**Posicionamento de mercado**
+- Compreender as vantagens competitivas dos aplicativos de IA nativos do Windows
+- Identificar casos de uso em que a IA no dispositivo proporciona experiências superiores
+- Desenvolver estratégias de entrada no mercado para aplicativos do Windows aprimorados por IA
 - Posicionar aplicativos para aproveitar os benefícios do ecossistema Windows
 
-## Exemplos de IA no Windows App SDK
+## Exemplos de IA do Windows App SDK
 
-O Windows App SDK fornece exemplos abrangentes que demonstram a integração de IA em vários frameworks e cenários de implantação. Esses exemplos são referências essenciais para entender os padrões de desenvolvimento de IA no Windows.
+O Windows App SDK oferece exemplos abrangentes que demonstram a integração de IA em várias estruturas e cenários de implantação. Esses exemplos são referências essenciais para compreender os padrões de desenvolvimento de IA no Windows.
 
 ### Exemplos do Windows AI Foundry
 
-| Exemplo | Framework | Área de Foco | Principais Recursos |
-|---------|-----------|--------------|---------------------|
-| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry/cs-winui) | C# WinUI 3 | Integração com APIs de IA do Windows | Aplicativo completo WinUI demonstrando APIs de IA do Windows, otimização para ARM64, implantação empacotada |
+| Exemplo | Estrutura | Área de foco | Principais recursos |
+|--------|-----------|------------|-------------|
+| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry/cs-winui) | C# WinUI 3 | Integração com APIs de IA do Windows | Aplicativo WinUI completo que demonstra APIs de IA do Windows, otimização para ARM64 e implantação empacotada |
 
-**Principais Tecnologias:**
+**Tecnologias principais:**
 - APIs de IA do Windows
-- Framework WinUI 3
-- Otimização para plataforma ARM64
-- Compatibilidade com Copilot+ PC
+- Estrutura WinUI 3
+- Otimização da plataforma ARM64
+- Compatibilidade com PCs Copilot+
 - Implantação de aplicativos empacotados
 
 **Pré-requisitos:**
-- Windows 11 com Copilot+ PC recomendado
+- Windows 11; recomenda-se um PC Copilot+
 - Visual Studio 2022
-- Configuração de build ARM64
-- Windows App SDK 1.8.1+
+- Configuração de compilação ARM64
+- Windows App SDK 1.8.1 ou posterior
 
 ### Exemplos do Windows ML
 
 #### Exemplos em C++
 
-| Exemplo | Tipo | Área de Foco | Principais Recursos |
-|---------|------|--------------|---------------------|
-| [CppConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Aplicativo de Console | Windows ML Básico | Descoberta de EP, opções de linha de comando, compilação de modelo |
-| [CppConsoleDesktop.FrameworkDependent](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Aplicativo de Console | Implantação com Framework | Runtime compartilhado, menor pegada de implantação |
-| [CppConsoleDesktop.SelfContained](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Aplicativo de Console | Implantação Autônoma | Implantação independente, sem dependências de runtime |
-| [CppConsoleDll](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | DLL | Uso de Biblioteca | WindowsML em biblioteca compartilhada, gerenciamento de memória |
-| [CppResnetBuildDemo](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Demo | Tutorial ResNet | Conversão de modelo, compilação de EP, tutorial Build 2025 |
+| Exemplo | Tipo | Área de foco | Principais recursos |
+|--------|------|------------|-------------|
+| [CppConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Aplicativo de console | Windows ML básico | Detecção de EP, opções de linha de comando, compilação de modelos |
+| [CppConsoleDesktop.FrameworkDependent](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Aplicativo de console | Implantação dependente da estrutura | Runtime compartilhado, menor espaço ocupado pela implantação |
+| [CppConsoleDesktop.SelfContained](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Aplicativo de console | Implantação autocontida | Implantação independente, sem dependências de runtime |
+| [CppConsoleDll](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | DLL | Uso da biblioteca | WindowsML em biblioteca compartilhada, gerenciamento de memória |
+| [CppResnetBuildDemo](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Demonstração | Tutorial do ResNet | Conversão de modelos, compilação de EP, tutorial do Build 2025 |
 
-#### Exemplos em C#
+#### Exemplos em C# Aplicativos de console
 
-**Aplicativos de Console**
+**Aplicativos de console**
 
-| Exemplo | Tipo | Área de Foco | Principais Recursos |
-|---------|------|--------------|---------------------|
-| [CSharpConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Aplicativo de Console | Integração Básica em C# | Uso de helpers compartilhados, interface de linha de comando |
-| [ResnetBuildDemoCS](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Demo | Tutorial ResNet | Conversão de modelo, compilação de EP, tutorial Build 2025 |
+| Exemplo | Tipo | Área de foco | Principais recursos |
+|--------|------|------------|-------------|
+| [CSharpConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Aplicativo de console | Integração básica com C# Integração | Uso de auxiliares compartilhados, interface de linha de comando |
+| [ResnetBuildDemoCS](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Demonstração | Tutorial do ResNet | Conversão de modelos, compilação de EP, tutorial do Build 2025 |
 
-**Aplicativos GUI**
+**Aplicativos com interface gráfica**
 
-| Exemplo | Framework | Área de Foco | Principais Recursos |
-|---------|-----------|--------------|---------------------|
-| [cs-wpf](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-wpf) | WPF | GUI para Desktop | Classificação de imagens com interface WPF |
-| [cs-winforms](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winforms) | Windows Forms | GUI Tradicional | Classificação de imagens com Windows Forms |
-| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winui) | WinUI 3 | GUI Moderna | Classificação de imagens com interface WinUI 3 |
+| Exemplo | Estrutura | Área de foco | Principais recursos |
+|--------|-----------|------------|-------------|
+| [cs-wpf](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-wpf) | WPF | Interface gráfica para desktop | Classificação de imagens com interface WPF |
+| [cs-winforms](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winforms) | Windows Forms | Interface gráfica tradicional | Classificação de imagens com Windows Forms |
+| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winui) | WinUI 3 | Interface gráfica moderna | Classificação de imagens com interface WinUI 3 |
 
 #### Exemplos em Python
 
-| Exemplo | Linguagem | Área de Foco | Principais Recursos |
-|---------|-----------|--------------|---------------------|
-| [SqueezeNetPython](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/python) | Python | Classificação de Imagens | Bindings do WinML para Python, processamento em lote de imagens |
+| Exemplo | Linguagem | Área de foco | Principais recursos |
+|--------|----------|------------|-------------|
+| [SqueezeNetPython](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/python) | Python | Classificação de imagens | Vinculações do WinML para Python, processamento de imagens em lote |
 
-### Pré-requisitos dos Exemplos
+### Pré-requisitos dos exemplos
 
-**Requisitos de Sistema:**
-- PC com Windows 11 executando versão 24H2 (build 26100) ou superior
-- Visual Studio 2022 com workloads de C++ e .NET
+**Requisitos do sistema:**
+- PC com Windows 11 versão 24H2 (build 26100) ou posterior
+- Visual Studio 2022 com cargas de trabalho de C++ e .NET
 - Windows App SDK 1.8.1 ou posterior
-- Python 3.10-3.13 para exemplos em Python em dispositivos x64 e ARM64
+- Python 3.10 a 3.13 para exemplos em Python em dispositivos x64 e ARM64
 
-**Específico para Windows AI Foundry:**
-- Copilot+ PC recomendado para desempenho ideal
-- Configuração de build ARM64 para exemplos de IA no Windows
-- Identidade de pacote necessária (aplicativos não empacotados não são mais suportados)
+**Requisitos específicos do Windows AI Foundry:**
+- Recomenda-se um PC Copilot+ para obter o melhor desempenho
+- Configuração de compilação ARM64 para exemplos de IA do Windows
+- É necessária uma identidade de pacote (aplicativos não empacotados não são mais compatíveis)
 
-### Fluxo Comum dos Exemplos
+### Fluxo de trabalho comum dos exemplos
 
 A maioria dos exemplos do Windows ML segue este padrão:
 
-1. **Inicializar Ambiente** - Criar ambiente do ONNX Runtime
-2. **Registrar Provedores de Execução** - Descobrir e registrar aceleradores de hardware disponíveis (CPU, GPU, NPU)
-3. **Carregar Modelo** - Carregar modelo ONNX, opcionalmente compilar para hardware alvo
-4. **Pré-processar Entrada** - Converter imagens/dados para formato de entrada do modelo
-5. **Executar Inferência** - Executar modelo e obter previsões
-6. **Processar Resultados** - Aplicar softmax e exibir as principais previsões
+1. **Inicializar o ambiente** - Criar o ambiente do ONNX Runtime
+2. **Registrar provedores de execução** - Detectar e registrar os aceleradores de hardware disponíveis (CPU, GPU, NPU)
+3. **Carregar o modelo** - Carregar o modelo ONNX e, opcionalmente, compilá-lo para o hardware de destino
+4. **Pré-processar a entrada** - Converter imagens/em dados no formato de entrada do modelo
+5. **Executar a inferência** - Executar o modelo e obter previsões
+6. **Processar os resultados** - Aplicar softmax e exibir as principais previsões
 
-### Arquivos de Modelo Utilizados
+### Arquivos de modelo usados
 
-| Modelo | Propósito | Incluído | Observações |
-|--------|-----------|----------|------------|
+| Modelo | Finalidade | Incluído | Observações |
+|-------|---------|----------|-------|
 | SqueezeNet | Classificação de imagens leve | ✅ Incluído | Pré-treinado, pronto para uso |
-| ResNet-50 | Classificação de imagens de alta precisão | ❌ Requer conversão | Use [AI Toolkit](https://code.visualstudio.com/docs/intelligentapps/modelconversion) para conversão |
+| ResNet-50 | Classificação de imagens de alta precisão | ❌ Requer conversão | Use o [AI Toolkit](https://code.visualstudio.com/docs/intelligentapps/modelconversion) para conversão |
 
-### Suporte a Hardware
+### Suporte a hardware
 
 Todos os exemplos detectam e utilizam automaticamente o hardware disponível:
 - **CPU** - Suporte universal em todos os dispositivos Windows
-- **GPU** - Detecção automática e otimização para hardware gráfico disponível
-- **NPU** - Aproveita Unidades de Processamento Neural em dispositivos suportados (Copilot+ PCs)
+- **GPU** - Detecção automática e otimização para o hardware gráfico disponível
+- **NPU** - Aproveita as Unidades de Processamento Neural nos dispositivos compatíveis (PCs Copilot+)
 
-## Componentes da Plataforma Windows AI Foundry
+## Componentes da plataforma Windows AI Foundry
 
 ### 1. APIs de IA do Windows
 
-As APIs de IA do Windows fornecem capacidades de IA prontas para uso, alimentadas por modelos locais, otimizadas para eficiência e desempenho em dispositivos Copilot+ PC com configuração mínima necessária.
+As APIs de IA do Windows oferecem recursos de IA prontos para uso, com tecnologia de modelos no dispositivo, otimizados para eficiência e desempenho em PCs Copilot+, com configuração mínima.
 
-#### Categorias Principais de API
+#### Categorias principais de APIs
 
-**Modelo de Linguagem Phi Silica**
+**Modelo de linguagem Phi Silica**
 - Modelo de linguagem pequeno, mas poderoso, para geração de texto e raciocínio
 - Otimizado para inferência em tempo real com consumo mínimo de energia
-- Suporte para ajuste personalizado usando técnicas LoRA
-- Integração com busca semântica e recuperação de conhecimento no Windows
+- Suporte a ajuste fino personalizado usando técnicas LoRA
+- Integração com a pesquisa semântica e a recuperação de conhecimento do Windows
 
-**APIs de Visão Computacional**
-- **Reconhecimento de Texto (OCR)**: Extrair texto de imagens com alta precisão
-- **Super Resolução de Imagem**: Ampliar imagens usando modelos de IA locais
-- **Segmentação de Imagem**: Identificar e isolar objetos específicos em imagens
-- **Descrição de Imagem**: Gerar descrições detalhadas de conteúdo visual
-- **Remoção de Objetos**: Eliminar objetos indesejados de imagens com preenchimento inteligente por IA
+**APIs de visão computacional**
+- **Reconhecimento de texto (OCR)**: Extrai texto de imagens com alta precisão
+- **Super-resolução de imagem**: Aumenta a resolução de imagens usando modelos locais de IA
+- **Segmentação de imagens**: Identifica e isola objetos específicos em imagens
+- **Descrição de imagens**: Gera descrições textuais detalhadas de conteúdo visual
+- **Remoção de objetos**: Remove objetos indesejados de imagens usando preenchimento inteligente com IA
 
-**Capacidades Multimodais**
-- **Integração Visão-Linguagem**: Combinar compreensão de texto e imagem
-- **Busca Semântica**: Permitir consultas em linguagem natural em conteúdo multimídia
-- **Recuperação de Conhecimento**: Construir experiências de busca inteligentes com dados locais
+**Recursos multimodais**
+- **Integração de visão e linguagem**: Combina a compreensão de texto e imagens
+- **Pesquisa semântica**: Permite consultas em linguagem natural em conteúdo multimídia
+- **Recuperação de conhecimento**: Cria experiências de pesquisa inteligentes com dados locais
 
 ### 2. Foundry Local
 
-O Foundry Local oferece aos desenvolvedores acesso rápido a modelos de linguagem de código aberto prontos para uso no Windows Silicon, permitindo navegar, testar, interagir e implantar modelos em aplicativos locais.
+O Foundry Local oferece aos desenvolvedores acesso rápido a modelos de linguagem de código aberto prontos para uso no silício do Windows, permitindo pesquisar, testar, interagir e implantar modelos em aplicativos locais.
 
-#### Aplicativos de Exemplo do Foundry Local
+#### Aplicativos de exemplo do Foundry Local
 
-O [repositório Foundry Local](https://github.com/microsoft/Foundry-Local/tree/main/samples) fornece exemplos abrangentes em várias linguagens de programação e frameworks, demonstrando diversos padrões de integração e casos de uso.
+O [repositório do Foundry Local](https://github.com/microsoft/Foundry-Local/tree/main/samples) oferece exemplos abrangentes em várias linguagens de programação e estruturas, demonstrando diferentes padrões de integração e casos de uso.
 
-| Exemplo | Linguagem/Framework | Área de Foco | Principais Recursos |
-|---------|---------------------|--------------|---------------------|
-| [dotNET/rag](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag) | C# / .NET | Implementação RAG | Integração com Kernel Semântico, armazenamento vetorial Qdrant, embeddings JINA, ingestão de documentos, chat em tempo real |
-| [electron/foundry-chat](https://github.com/microsoft/Foundry-Local/tree/main/samples/electron/foundry-chat) | JavaScript / Electron | Aplicativo de Chat para Desktop | Chat multiplataforma, alternância entre modelo local/nuvem, integração com SDK OpenAI, streaming em tempo real |
-| [js/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/js/hello-foundry-local) | JavaScript / Node.js | Integração Básica | Uso simples do SDK, inicialização de modelo, funcionalidade básica de chat |
-| [python/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/python/hello-foundry-local) | Python | Integração Básica | Uso do SDK Python, respostas em streaming, API compatível com OpenAI |
-| [rust/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/rust/hello-foundry-local) | Rust | Integração de Sistemas | Uso de SDK de baixo nível, operações assíncronas, cliente HTTP reqwest |
+| Exemplo | Linguagem/Estrutura | Área de foco | Principais recursos |
+|--------|-------------------|------------|-------------|
+| [dotNET/rag](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag) | C# / .NET | Implementação de RAG | Integração com Semantic Kernel, armazenamento vetorial Qdrant, embeddings JINA, ingestão de documentos, chat em fluxo contínuo |
+| [electron/foundry-chat](https://github.com/microsoft/Foundry-Local/tree/main/samples/electron/foundry-chat) | JavaScript / Electron | Aplicativo de chat para desktop | Chat multiplataforma, alternância entre modelos locais e/na nuvem, integração com o SDK da OpenAI, fluxo em tempo real |
+| [js/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/js/hello-foundry-local) | JavaScript / Node.js | Integração básica | Uso simples do SDK, inicialização de modelos, funcionalidade básica de chat |
+| [python/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/python/hello-foundry-local) | Python | Integração básica | Uso do SDK do Python, respostas em fluxo contínuo, API compatível com OpenAI |
+| [rust/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/rust/hello-foundry-local) | Rust | Integração de sistemas | Uso de SDK de baixo nível, operações assíncronas, cliente HTTP reqwest |
 
-#### Categorias de Exemplos por Caso de Uso
+#### Categorias de exemplos por caso de uso
 
 **RAG (Geração Aumentada por Recuperação)**
 - **dotNET/rag**: Implementação completa de RAG usando Semantic Kernel, banco de dados vetorial Qdrant e embeddings JINA
-- **Arquitetura**: Ingestão de documentos → Fragmentação de texto → Embeddings vetoriais → Busca por similaridade → Respostas com contexto
-- **Tecnologias**: Microsoft.SemanticKernel, Qdrant.Client, embeddings BERT ONNX, conclusão de chat em streaming
+- **Arquitetura**: Ingestão de documentos → Divisão do texto em segmentos → Embeddings vetoriais → Pesquisa por similaridade → Respostas sensíveis ao contexto
+- **Tecnologias**: Microsoft.SemanticKernel, Qdrant.Client, embeddings BERT ONNX, conclusão de chat em fluxo contínuo
 
-**Aplicações Desktop**
-- **electron/foundry-chat**: Aplicativo de chat pronto para produção com alternância entre modelos locais/nuvem
-- **Funcionalidades**: Seletor de modelos, respostas em streaming, tratamento de erros, implantação multiplataforma
-- **Arquitetura**: Processo principal do Electron, comunicação IPC, scripts de pré-carregamento seguros
+**Aplicativos para desktop**
+- **electron/foundry-chat**: Aplicativo de chat pronto para produção, com alternância entre modelos locais e/na nuvem
+- **Recursos**: Seletor de modelos, respostas em fluxo contínuo, tratamento de erros, implantação multiplataforma
+- **Arquitetura**: Processo principal do Electron, comunicação IPC, scripts preload seguros
 
-**Exemplos de Integração com SDK**
-- **JavaScript (Node.js)**: Interação básica com modelos e respostas em streaming
-- **Python**: Uso de API compatível com OpenAI com streaming assíncrono
+**Exemplos de integração do SDK**
+- **JavaScript (Node.js)**: Interação básica com modelos e respostas em fluxo contínuo
+- **Python**: Uso da API compatível com OpenAI com fluxo assíncrono
 - **Rust**: Integração de baixo nível com reqwest e tokio para operações assíncronas
 
-#### Pré-requisitos para Exemplos do Foundry Local
+#### Pré-requisitos dos exemplos do Foundry Local
 
-**Requisitos do Sistema:**
-- Windows 11 com Foundry Local instalado
-- Node.js v16+ para exemplos em JavaScript/Electron
-- .NET 8.0+ para exemplos em C#
+**Requisitos do sistema:**
+- Windows 11 com o Foundry Local instalado
+- Node.js v16+ para JavaScript/exemplos de Electron
+- .NET 8.0+ para exemplos em C# exemplos
 - Python 3.10+ para exemplos em Python
 - Rust 1.70+ para exemplos em Rust
 
@@ -273,9 +273,9 @@ foundry --version
 foundry model list
 ```
 
-#### Configuração Específica de Exemplos
+#### Configuração específica dos exemplos
 
-**Exemplo RAG em dotNET:**
+**Exemplo dotNET RAG:**
 ```powershell
 # Install required packages via NuGet
 # Microsoft.SemanticKernel.Connectors.Onnx
@@ -289,7 +289,7 @@ docker run -p 6333:6333 qdrant/qdrant
 jupyter notebook rag_foundrylocal_demo.ipynb
 ```
 
-**Exemplo de Chat em Electron:**
+**Exemplo de chat com Electron:**
 ```powershell
 # Set environment variables for cloud fallback
 $env:YOUR_API_KEY="your-cloud-api-key"
@@ -301,10 +301,10 @@ npm install
 npm start
 ```
 
-**Exemplos em JavaScript/Python/Rust:**
+**JavaScript/Python/Exemplos em Rust:**
 ```powershell
-# Download model (example with phi-3.5-mini)
-foundry model run phi-3.5-mini
+# Download model (confirmed Windows v2.5.0 small-chat alias)
+foundry run qwen3-0.6b
 
 # Run respective sample
 node src/app.js          # JavaScript
@@ -312,355 +312,357 @@ python src/app.py        # Python
 cargo run               # Rust
 ```
 
-#### Principais Funcionalidades
+#### Principais recursos
 
-**Catálogo de Modelos**
-- Coleção abrangente de modelos open-source pré-otimizados
-- Modelos otimizados para CPUs, GPUs e NPUs para implantação imediata
-- Suporte para famílias de modelos populares, incluindo Llama, Mistral, Phi e modelos especializados por domínio
+**Catálogo de modelos**
+- Coleção abrangente de modelos de código aberto pré-otimizados
+- Modelos otimizados para CPUs, GPUs e NPUs, prontos para implantação imediata
+- Suporte a famílias de modelos populares, incluindo Llama, Mistral, Phi e modelos especializados por domínio
 
 **Integração com CLI**
 - Interface de linha de comando para gerenciamento e implantação de modelos
 - Fluxos de trabalho automatizados de otimização e quantização
-- Integração com ambientes de desenvolvimento populares e pipelines CI/CD
+- Integração com ambientes de desenvolvimento populares e pipelines de CI/CD
 
-**Implantação Local**
-- Operação completamente offline sem dependências de nuvem
-- Suporte para formatos e configurações de modelos personalizados
-- Servidor de modelos eficiente com otimização automática de hardware
+**Implantação local**
+- Operação totalmente offline, sem dependências de nuvem
+- Suporte a formatos e configurações de modelo personalizados
+- Serviço eficiente de modelos com otimização automática para o hardware
 
 ### 3. Windows ML
 
-O Windows ML serve como a plataforma central de IA e runtime de inferência integrado no Windows, permitindo que desenvolvedores implantem modelos personalizados de forma eficiente em todo o ecossistema de hardware do Windows.
+O Windows ML funciona como a plataforma central de IA e o runtime integrado de inferência no Windows, permitindo que os desenvolvedores implantem modelos personalizados com eficiência em todo o amplo ecossistema de hardware do Windows.
 
-#### Benefícios da Arquitetura
+#### Benefícios da arquitetura
 
-**Suporte Universal a Hardware**
-- Otimização automática para silício AMD, Intel, NVIDIA e Qualcomm
-- Suporte para execução em CPU, GPU e NPU com alternância transparente
-- Abstração de hardware que elimina trabalho de otimização específico de plataforma
+**Suporte universal a hardware**
+- Otimização automática para silício da AMD, Intel, NVIDIA e Qualcomm
+- Suporte à execução em CPU, GPU e NPU, com alternância transparente
+- Abstração de hardware que elimina o trabalho de otimização específico para cada plataforma
 
-**Flexibilidade de Modelos**
-- Suporte ao formato de modelo ONNX com conversão automática de frameworks populares
+**Flexibilidade de modelos**
+- Suporte ao formato de modelo ONNX com conversão automática a partir de frameworks populares
 - Implantação de modelos personalizados com desempenho de nível de produção
-- Integração com arquiteturas de aplicativos existentes no Windows
+- Integração com arquiteturas de aplicativos Windows existentes
 
-**Integração Empresarial**
-- Compatível com frameworks de segurança e conformidade do Windows
-- Suporte para ferramentas de implantação e gerenciamento empresarial
-- Integração com sistemas de monitoramento e gerenciamento de dispositivos Windows
+**Integração empresarial**
+- Compatibilidade com frameworks de segurança e conformidade do Windows
+- Suporte a ferramentas empresariais de implantação e gerenciamento
+- Integração com sistemas de gerenciamento e monitoramento de dispositivos Windows
 
-## Fluxo de Trabalho de Desenvolvimento
+## Fluxo de trabalho de desenvolvimento
 
-### Fase 1: Configuração do Ambiente e Ferramentas
+### Fase 1: configuração do ambiente e das ferramentas
 
-**Preparação do Ambiente de Desenvolvimento**
-1. Instale o Visual Studio 2022 com workloads de C++ e .NET
+**Preparação do ambiente de desenvolvimento**
+1. Instale o Visual Studio 2022 com as cargas de trabalho de C++ e .NET
 2. Instale o Windows App SDK 1.8.1 ou posterior
-3. Configure as ferramentas CLI do Windows AI Foundry
-4. Configure a extensão AI Toolkit para o Visual Studio Code
-5. Estabeleça ferramentas de monitoramento e perfil de desempenho
-6. Certifique-se da configuração de build ARM64 para otimização em PCs Copilot+
+3. Configure as ferramentas de CLI do Windows AI Foundry
+4. Configure a extensão AI Toolkit para Visual Studio Code
+5. Implemente ferramentas de criação de perfil e monitoramento de desempenho
+6. Garanta a configuração de compilação ARM64 para otimização em Copilot+ PCs
 
-**Configuração do Repositório de Exemplos**
-1. Clone o [repositório de exemplos do Windows App SDK](https://github.com/microsoft/WindowsAppSDK-Samples)
-2. Navegue até `Samples/WindowsAIFoundry/cs-winui` para exemplos de API de IA do Windows
-3. Navegue até `Samples/WindowsML` para exemplos abrangentes de Windows ML
-4. Revise os [requisitos de build](https://learn.microsoft.com/windows/apps/windows-app-sdk/system-requirements) para suas plataformas alvo
+**Configuração do repositório de exemplos**
+1. Clone o [repositório Windows App SDK Samples](https://github.com/microsoft/WindowsAppSDK-Samples)
+2. Acesse `Samples/WindowsAIFoundry/cs-winui` para ver exemplos da API do Windows AI
+3. Acesse `Samples/WindowsML` para ver exemplos abrangentes do Windows ML
+4. Consulte os [requisitos de compilação](https://learn.microsoft.com/windows/apps/windows-app-sdk/system-requirements) para as plataformas de destino
 
-**Exploração da Galeria de Desenvolvimento de IA**
+**Exploração da AI Dev Gallery**
 - Explore aplicativos de exemplo e implementações de referência
-- Teste APIs de IA do Windows com demonstrações interativas
-- Revise o código-fonte para melhores práticas e padrões
+- Teste as APIs do Windows AI com demonstrações interativas
+- Consulte o código-fonte para conhecer as práticas recomendadas e os padrões
 - Identifique exemplos relevantes para seu caso de uso específico
 
-### Fase 2: Seleção e Integração de Modelos
+### Fase 2: seleção e integração de modelos
 
-**Análise de Requisitos**
-- Defina requisitos funcionais para capacidades de IA
+**Análise de requisitos**
+- Defina os requisitos funcionais para os recursos de IA
 - Estabeleça restrições de desempenho e metas de otimização
-- Avalie requisitos de privacidade e segurança
-- Planeje arquitetura de implantação e estratégias de escalabilidade
+- Avalie os requisitos de privacidade e segurança
+- Planeje a arquitetura de implantação e as estratégias de escalabilidade
 
-**Avaliação de Modelos**
-- Use o Foundry Local para testar modelos open-source para seu caso de uso
-- Compare APIs de IA do Windows com requisitos de modelos personalizados
-- Avalie trade-offs entre tamanho do modelo, precisão e velocidade de inferência
-- Prototipe abordagens de integração com modelos selecionados
+**Avaliação de modelos**
+- Use o Foundry Local para testar modelos de código aberto para seu caso de uso
+- Compare as APIs do Windows AI com os requisitos de modelos personalizados
+- Avalie as compensações entre tamanho do modelo, precisão e velocidade de inferência
+- Crie protótipos de abordagens de integração com os modelos selecionados
 
-### Fase 3: Desenvolvimento de Aplicativos
+### Fase 3: desenvolvimento de aplicativos
 
-**Integração Central**
-- Implemente integração com APIs de IA do Windows com tratamento adequado de erros
+**Integração principal**
+- Implemente a integração com as APIs do Windows AI com o tratamento de erros adequado
 - Projete interfaces de usuário que acomodem fluxos de trabalho de processamento de IA
-- Implemente estratégias de cache e otimização para inferência de modelos
-- Adicione telemetria e monitoramento para desempenho de operações de IA
+- Implemente estratégias de cache e otimização para a inferência de modelos
+- Adicione telemetria e monitoramento do desempenho das operações de IA
 
-**Testes e Validação**
-- Teste aplicativos em diferentes configurações de hardware do Windows
-- Valide métricas de desempenho sob várias condições de carga
-- Implemente testes automatizados para confiabilidade de funcionalidades de IA
+**Testes e validação**
+- Teste os aplicativos em diferentes configurações de hardware do Windows
+- Valide as métricas de desempenho sob diversas condições de carga
+- Implemente testes automatizados para garantir a confiabilidade das funcionalidades de IA
 - Realize testes de experiência do usuário com recursos aprimorados por IA
 
-### Fase 4: Otimização e Implantação
+### Fase 4: otimização e implantação
 
-**Otimização de Desempenho**
-- Perfis de desempenho de aplicativos em configurações de hardware alvo
-- Otimize o uso de memória e estratégias de carregamento de modelos
-- Implemente comportamento adaptativo com base nas capacidades de hardware disponíveis
+**Otimização de desempenho**
+- Analise o desempenho do aplicativo em todas as configurações de hardware de destino
+- Otimize o uso de memória e as estratégias de carregamento de modelos
+- Implemente comportamentos adaptáveis com base nos recursos de hardware disponíveis
 - Ajuste a experiência do usuário para diferentes cenários de desempenho
 
-**Implantação em Produção**
-- Empacote aplicativos com dependências adequadas de modelos de IA
-- Implemente mecanismos de atualização para modelos e lógica de aplicativos
+**Implantação em produção**
+- Empacote os aplicativos com as dependências corretas dos modelos de IA
+- Implemente mecanismos de atualização para modelos e lógica do aplicativo
 - Configure monitoramento e análise para ambientes de produção
 - Planeje estratégias de lançamento para implantações empresariais e de consumo
 
-## Exemplos de Implementação Prática
+## Exemplos práticos de implementação
 
-### Exemplo 1: Aplicativo Inteligente de Processamento de Documentos
+### Exemplo 1: aplicativo inteligente de processamento de documentos
 
-Crie um aplicativo Windows que processa documentos usando múltiplas capacidades de IA:
+Crie um aplicativo Windows que processe documentos usando vários recursos de IA:
 
-**Tecnologias Utilizadas:**
-- Phi Silica para sumarização de documentos e respostas a perguntas
-- APIs de OCR para extração de texto de documentos escaneados
-- APIs de Descrição de Imagens para análise de gráficos e diagramas
+**Tecnologias utilizadas:**
+- Phi Silica para resumir documentos e responder a perguntas
+- APIs de OCR para extrair texto de documentos digitalizados
+- APIs de descrição de imagens para analisar gráficos e diagramas
 - Modelos ONNX personalizados para classificação de documentos
 
-**Abordagem de Implementação:**
-- Projete arquitetura modular com componentes de IA plugáveis
+**Abordagem de implementação:**
+- Projete uma arquitetura modular com componentes de IA conectáveis
 - Implemente processamento assíncrono para grandes lotes de documentos
 - Adicione indicadores de progresso e suporte a cancelamento para operações de longa duração
-- Inclua capacidade offline para processamento de documentos sensíveis
+- Inclua recursos offline para o processamento de documentos confidenciais
 
-### Exemplo 2: Sistema de Gerenciamento de Inventário para Varejo
+### Exemplo 2: sistema de gerenciamento de estoque no varejo
 
-Crie um sistema de inventário com IA para aplicações de varejo:
+Crie um sistema de estoque com IA para aplicativos de varejo:
 
-**Tecnologias Utilizadas:**
-- Segmentação de Imagens para identificação de produtos
+**Tecnologias utilizadas:**
+- Segmentação de imagens para identificação de produtos
 - Modelos de visão personalizados para classificação de marcas e categorias
-- Implantação local de modelos de linguagem especializados para varejo
-- Integração com sistemas existentes de POS e inventário
+- Implantação no Foundry Local de modelos de linguagem especializados em varejo
+- Integração com sistemas de ponto de venda e de estoque existentes
 
-**Abordagem de Implementação:**
-- Construa integração com câmeras para escaneamento de produtos em tempo real
-- Implemente reconhecimento de produtos por código de barras e visual
-- Adicione consultas de inventário em linguagem natural usando modelos locais
-- Projete arquitetura escalável para implantação em múltiplas lojas
+**Abordagem de implementação:**
+- Desenvolva integração com câmeras para a leitura de produtos em tempo real
+- Implemente reconhecimento de produtos por código de barras e por imagem
+- Adicione consultas de estoque em linguagem natural usando modelos de linguagem locais
+- Projete uma arquitetura escalável para implantação em várias lojas
 
-### Exemplo 3: Assistente de Documentação em Saúde
+### Exemplo 3: assistente de documentação para a área da saúde
 
-Desenvolva uma ferramenta de documentação em saúde que preserva a privacidade:
+Desenvolva uma ferramenta de documentação para a área da saúde que proteja a privacidade:
 
-**Tecnologias Utilizadas:**
-- Phi Silica para geração de notas médicas e suporte à decisão clínica
-- OCR para digitalização de registros médicos manuscritos
-- Modelos de linguagem médica personalizados implantados via Windows ML
+**Tecnologias utilizadas:**
+- Phi Silica para geração de anotações médicas e apoio à decisão clínica
+- OCR para digitalizar prontuários médicos manuscritos
+- Modelos de linguagem médica personalizados implantados por meio do Windows ML
 - Armazenamento vetorial local para recuperação de conhecimento médico
 
-**Abordagem de Implementação:**
-- Garanta operação completamente offline para privacidade do paciente
-- Implemente validação e sugestão de terminologia médica
+**Abordagem de implementação:**
+- Garanta operação totalmente offline para proteger a privacidade dos pacientes
+- Implemente validação e sugestões de terminologia médica
 - Adicione registro de auditoria para conformidade regulatória
-- Projete integração com sistemas existentes de prontuário eletrônico
+- Projete a integração com sistemas de prontuário eletrônico existentes
 
-## Estratégias de Otimização de Desempenho
+## Estratégias de otimização de desempenho
 
-### Desenvolvimento Consciente de Hardware
+### Desenvolvimento com foco no hardware
 
 **Otimização para NPU**
-- Projete aplicativos para aproveitar capacidades de NPU em PCs Copilot+
-- Implemente fallback para GPU/CPU em dispositivos sem NPU
-- Otimize formatos de modelos para aceleração específica de NPU
-- Monitore utilização de NPU e características térmicas
+- Projete aplicativos que aproveitem os recursos de NPU em Copilot+ PCs
+- Implemente fallback gradual para GPU/CPU em dispositivos sem NPU
+- Otimize os formatos de modelo para aceleração específica de NPU
+- Monitore a utilização da NPU e as características térmicas
 
-**Gerenciamento de Memória**
+**Gerenciamento de memória**
 - Implemente estratégias eficientes de carregamento e cache de modelos
-- Use mapeamento de memória para modelos grandes para reduzir tempo de inicialização
-- Projete aplicativos conscientes de memória para dispositivos com recursos limitados
-- Implemente quantização de modelos para otimização de memória
+- Use mapeamento de memória para modelos grandes para reduzir o tempo de inicialização
+- Projete aplicativos que economizem memória para dispositivos com recursos limitados
+- Implemente quantização de modelos para otimizar o uso de memória
 
-**Eficiência de Bateria**
-- Otimize operações de IA para consumo mínimo de energia
-- Implemente processamento adaptativo com base no status da bateria
+**Eficiência da bateria**
+- Otimize as operações de IA para consumir o mínimo de energia
+- Implemente processamento adaptável com base no status da bateria
 - Projete processamento em segundo plano eficiente para operações contínuas de IA
-- Use ferramentas de perfil de energia para otimizar o uso de energia
+- Use ferramentas de análise de consumo de energia para otimizar o uso energético
 
-### Considerações de Escalabilidade
+### Considerações sobre escalabilidade
 
 **Multithreading**
-- Projete operações de IA seguras para threads para processamento concorrente
-- Implemente distribuição eficiente de trabalho entre núcleos disponíveis
+- Projete operações de IA seguras para threads e compatíveis com processamento simultâneo
+- Implemente distribuição eficiente de trabalho entre os núcleos disponíveis
 - Use padrões async/await para operações de IA não bloqueantes
-- Planeje otimização de pools de threads para diferentes configurações de hardware
+- Planeje a otimização do pool de threads para diferentes configurações de hardware
 
-**Estratégias de Cache**
-- Implemente cache inteligente para operações de IA frequentemente usadas
+**Estratégias de cache**
+- Implemente cache inteligente para operações de IA usadas com frequência
 - Projete estratégias de invalidação de cache para atualizações de modelos
-- Use cache persistente para operações de pré-processamento caras
-- Implemente cache distribuído para cenários multiusuário
+- Use cache persistente para operações de pré-processamento dispendiosas
+- Implemente cache distribuído para cenários com vários usuários
 
-## Melhores Práticas de Segurança e Privacidade
+## Práticas recomendadas de segurança e privacidade
 
-### Proteção de Dados
+### Proteção de dados
 
-**Processamento Local**
-- Garanta que dados sensíveis nunca saiam do dispositivo local
+**Processamento local**
+- Garanta que dados confidenciais nunca saiam do dispositivo local
 - Implemente armazenamento seguro para modelos de IA e dados temporários
-- Use recursos de segurança do Windows para sandboxing de aplicativos
-- Aplique criptografia para modelos armazenados e resultados de processamento intermediário
+- Use os recursos de segurança do Windows para isolar aplicativos em sandbox
+- Aplique criptografia aos modelos armazenados e aos resultados intermediários do processamento
 
-**Segurança de Modelos**
+**Segurança de modelos**
 - Valide a integridade dos modelos antes de carregá-los e executá-los
 - Implemente mecanismos seguros de atualização de modelos
-- Use modelos assinados para prevenir adulterações
-- Aplique controles de acesso para arquivos de modelos e configurações
+- Use modelos assinados para evitar adulterações
+- Aplique controles de acesso aos arquivos de modelo e às configurações
 
-### Considerações de Conformidade
+### Considerações sobre conformidade
 
-**Alinhamento Regulatório**
-- Projete aplicativos para atender requisitos como GDPR, HIPAA e outros
-- Implemente registro de auditoria para processos de tomada de decisão de IA
-- Forneça recursos de transparência para resultados gerados por IA
-- Permita controle do usuário sobre o processamento de dados por IA
+**Alinhamento regulatório**
+- Projete aplicativos para atender aos requisitos do GDPR, HIPAA e outras normas regulatórias
+- Implemente registros de auditoria para processos de tomada de decisão por IA
+- Ofereça recursos de transparência para resultados gerados por IA
+- Permita que os usuários controlem o processamento de dados por IA
 
-**Segurança Empresarial**
-- Integre com políticas de segurança empresarial do Windows
-- Suporte implantação gerenciada por ferramentas de gerenciamento empresarial
-- Implemente controles de acesso baseados em funções para recursos de IA
-- Forneça controles administrativos para funcionalidades de IA
+**Segurança empresarial**
+- Integre com as políticas de segurança empresarial do Windows
+- Ofereça suporte à implantação gerenciada por meio de ferramentas de gerenciamento empresarial
+- Implemente controles de acesso baseados em função para recursos de IA
+- Ofereça controles administrativos para funcionalidades de IA
 
-## Solução de Problemas e Depuração
+## Solução de problemas e depuração
 
-### Desafios Comuns de Desenvolvimento
+### Desafios comuns de desenvolvimento
 
-**Problemas de Configuração de Build**
-- Certifique-se da configuração de plataforma ARM64 para exemplos de APIs de IA do Windows
-- Verifique a compatibilidade da versão do Windows App SDK (1.8.1+ necessário)
-- Confirme que a identidade do pacote está configurada corretamente (necessária para APIs de IA do Windows)
-- Valide que as ferramentas de build suportam a versão do framework alvo
+**Problemas de configuração de compilação**
+- Garanta a configuração da plataforma ARM64 para exemplos das APIs do Windows AI
+- Verifique a compatibilidade da versão do Windows App SDK (Requer a versão 1.8.1 ou posterior)
+- Verifique se a identidade do pacote está configurada corretamente (necessária para as APIs do Windows AI)
+- Valide se as ferramentas de compilação oferecem suporte à versão da estrutura de destino
 
-**Problemas de Carregamento de Modelos**
-- Valide a compatibilidade de modelos ONNX com o Windows ML
+**Problemas ao carregar modelos**
+- Valide a compatibilidade do modelo ONNX com o Windows ML
 - Verifique a integridade do arquivo de modelo e os requisitos de formato
-- Confirme os requisitos de capacidade de hardware para modelos específicos
+- Verifique os requisitos de recursos de hardware para modelos específicos
 - Depure problemas de alocação de memória durante o carregamento de modelos
-- Certifique-se do registro do provedor de execução para aceleração de hardware
+- Garanta o registro do provedor de execução para aceleração de hardware
 
-**Considerações sobre Modos de Implantação**
-- **Modo Autônomo**: Totalmente suportado com tamanho maior de implantação
-- **Modo Dependente de Framework**: Pegada menor, mas requer runtime compartilhado
-- **Aplicativos Não Empacotados**: Não mais suportados para APIs de IA do Windows
-- Use `dotnet run -p:Platform=ARM64 -p:SelfContained=true` para implantação autônoma ARM64
+**Considerações sobre o modo de implantação**
+- **Modo autocontido**: Totalmente compatível, mas com um tamanho de implantação maior
+- **Modo dependente de framework**: Menor espaço ocupado, mas requer um runtime compartilhado
+- **Aplicativos não empacotados**: Não são mais compatíveis com as APIs do Windows AI
+- Use `dotnet run -p:Platform=ARM64 -p:SelfContained=true` para implantação autocontida em ARM64
 
-**Problemas de Desempenho**
-- Perfis de desempenho de aplicativos em diferentes configurações de hardware
-- Identifique gargalos em pipelines de processamento de IA
-- Otimize operações de pré-processamento e pós-processamento de dados
+**Problemas de desempenho**
+- Analise o desempenho do aplicativo em diferentes configurações de hardware
+- Identifique gargalos nos pipelines de processamento de IA
+- Otimize as operações de pré-processamento e pós-processamento de dados
 - Implemente monitoramento de desempenho e alertas
 
-**Dificuldades de Integração**
-- Depure problemas de integração de API com tratamento adequado de erros
-- Valide formatos de dados de entrada e requisitos de pré-processamento
-- Teste casos extremos e condições de erro de forma abrangente
-- Implemente registro abrangente para depuração de problemas em produção
+**Dificuldades de integração**
+- Depure problemas de integração de API com o tratamento de erros adequado
+- Valide os formatos dos dados de entrada e os requisitos de pré-processamento
+- Teste minuciosamente casos extremos e condições de erro
+- Implemente registros abrangentes para depurar problemas em produção
 
-### Ferramentas e Técnicas de Depuração
+### Ferramentas e técnicas de depuração
 
-**Integração com Visual Studio**
-- Use o depurador AI Toolkit para análise de execução de modelos
-- Implemente perfil de desempenho para operações de IA
-- Depure operações assíncronas de IA com tratamento adequado de exceções
-- Use ferramentas de perfil de memória para otimização
+**Integração com o Visual Studio**
+- Use o depurador do AI Toolkit para analisar a execução de modelos
+- Implemente análise de desempenho para operações de IA
+- Depure operações assíncronas de IA com o tratamento adequado de exceções
+- Use ferramentas de análise de memória para otimização
 
 **Ferramentas do Windows AI Foundry**
-- Aproveite o CLI do Foundry Local para teste e validação de modelos
-- Use ferramentas de teste de APIs de IA do Windows para verificação de integração
-- Implemente registro personalizado para monitoramento de operações de IA
-- Crie testes automatizados para confiabilidade de funcionalidades de IA
+- Aproveite a CLI do Foundry Local para testar e validar modelos
+- Use ferramentas de teste das APIs do Windows AI para verificar a integração
+- Implemente registros personalizados para monitorar operações de IA
+- Crie testes automatizados para garantir a confiabilidade das funcionalidades de IA
 
-## Preparando Seus Aplicativos para o Futuro
+## Preparando seus aplicativos para o futuro
 
-### Tecnologias Emergentes
+### Tecnologias emergentes
 
-**Hardware de Próxima Geração**
-- Projete aplicativos para aproveitar capacidades futuras de NPU
-- Planeje para tamanhos e complexidade maiores de modelos
-- Implemente arquiteturas adaptativas para hardware em evolução
-- Considere algoritmos prontos para computação quântica para compatibilidade futura
+**Hardware de próxima geração**
+- Projete aplicativos para aproveitar os recursos futuros de NPU
+- Planeje o aumento do tamanho e da complexidade dos modelos
+- Implemente arquiteturas adaptáveis à evolução do hardware
+- Considere algoritmos preparados para computação quântica para garantir compatibilidade futura
 
-**Capacidades Avançadas de IA**
-- Prepare-se para integração multimodal de IA em mais tipos de dados
-- Planeje para colaboração em tempo real entre múltiplos dispositivos
-- Projete para capacidades de aprendizado federado
-- Considere arquiteturas híbridas de inteligência entre borda e nuvem
+**Recursos avançados de IA**
+- Prepare-se para integrar IA multimodal a mais tipos de dados
+- Planeje a colaboração de IA em tempo real entre vários dispositivos
+- Projete soluções com recursos de aprendizado federado
+- Considere arquiteturas híbridas de inteligência de borda e nuvem
 
-### Aprendizado Contínuo e Adaptação
+### Aprendizado e adaptação contínuos
 
-**Atualizações de Modelos**
-- Implemente mecanismos de atualização de modelos sem interrupções
-- Projete aplicativos para se adaptar a capacidades aprimoradas de modelos
-- Planeje para compatibilidade retroativa com modelos existentes
-- Implemente testes A/B para avaliação de desempenho de modelos
+**Atualizações de modelos**
+- Implemente mecanismos contínuos de atualização de modelos
+- Projete aplicativos que se adaptem a recursos aprimorados dos modelos
+- Planeje a compatibilidade retroativa com modelos existentes
+- Implemente testes/A/B para avaliar o desempenho dos modelos
 
-**Evolução de Funcionalidades**
-- Projete arquiteturas modulares que acomodem novas capacidades de IA
-- Planeje para integração de APIs de IA emergentes do Windows
-- Implemente flags de funcionalidades para lançamento gradual de capacidades
-- Projete interfaces de usuário que se adaptem a recursos aprimorados de IA
+**Evolução de recursos**
+- Projete arquiteturas modulares que acomodem novos recursos de IA
+- Planeje a integração de APIs emergentes do Windows AI
+- Implemente sinalizadores de recursos para disponibilizar funcionalidades gradualmente
+- Projete interfaces de usuário que se adaptem a recursos de IA aprimorados
 
 ## Conclusão
 
-O desenvolvimento de IA na borda com Windows representa a convergência de capacidades poderosas de IA com a plataforma robusta, segura e escalável do Windows. Ao dominar o ecossistema do Windows AI Foundry, os desenvolvedores podem criar aplicativos inteligentes que oferecem experiências excepcionais aos usuários enquanto mantêm os mais altos padrões de privacidade, segurança e desempenho.
+O desenvolvimento de IA de borda no Windows representa a convergência de poderosos recursos de IA com a plataforma Windows robusta, segura e escalável. Ao dominar o ecossistema Windows AI Foundry, os desenvolvedores podem criar aplicativos inteligentes que oferecem experiências excepcionais aos usuários, mantendo os mais altos padrões de privacidade, segurança e desempenho.
 
-A combinação de APIs de IA do Windows, Foundry Local e Windows ML fornece uma base incomparável para construir a próxima geração de aplicativos inteligentes para Windows. À medida que a IA continua a evoluir, a plataforma Windows garante que seus aplicativos escalarão com tecnologias emergentes enquanto mantêm compatibilidade e desempenho em todo o diversificado ecossistema de hardware do Windows.
+A combinação das APIs do Windows AI, do Foundry Local e do Windows ML oferece uma base incomparável para criar a próxima geração de aplicativos inteligentes para Windows. À medida que a IA continua evoluindo, a plataforma Windows garante que seus aplicativos acompanhem as tecnologias emergentes, mantendo a compatibilidade e o desempenho em todo o diversificado ecossistema de hardware do Windows.
 
-Seja construindo aplicativos para consumidores, soluções empresariais ou ferramentas especializadas para indústrias, o desenvolvimento de IA na borda com Windows capacita você a criar experiências inteligentes, responsivas e profundamente integradas que aproveitam todo o potencial dos dispositivos modernos com Windows.
+Seja para criar aplicativos de consumo, soluções empresariais ou ferramentas especializadas para setores específicos, o desenvolvimento de IA de borda no Windows permite criar experiências inteligentes, responsivas e profundamente integradas, que aproveitam todo o potencial dos dispositivos Windows modernos.
 
-## Recursos Adicionais
+## Recursos adicionais
 
-### Documentação e Aprendizado
+### Documentação e aprendizado
 - [Documentação do Windows AI Foundry](https://learn.microsoft.com/windows/ai/)
-- [Referência de APIs de IA do Windows](https://learn.microsoft.com/windows/ai/apis/)
-- [Comece a construir um aplicativo com APIs de IA do Windows](https://learn.microsoft.com/windows/ai/apis/model-setup)
+- [Referência das APIs do Windows AI](https://learn.microsoft.com/windows/ai/apis/)
+- [Introdução à criação de um aplicativo com as APIs do Windows AI](https://learn.microsoft.com/windows/ai/apis/model-setup)
 - [Introdução ao Foundry Local](https://learn.microsoft.com/windows/ai/foundry-local/get-started/)
-- [Visão Geral do Windows ML](https://learn.microsoft.com/windows/ai/new-windows-ml/overview/)
-- [Requisitos de Sistema do Windows App SDK](https://docs.microsoft.com/windows/apps/windows-app-sdk/system-requirements)
-- [Configuração do Ambiente de Desenvolvimento do Windows App SDK](https://docs.microsoft.com/windows/apps/windows-app-sdk/set-up-your-development-environment)
+- [Visão geral do Windows ML](https://learn.microsoft.com/windows/ai/new-windows-ml/overview/)
+- [Requisitos de sistema do Windows App SDK](https://docs.microsoft.com/windows/apps/windows-app-sdk/system-requirements)
+- [Configuração do ambiente de desenvolvimento do Windows App SDK](https://docs.microsoft.com/windows/apps/windows-app-sdk/set-up-your-development-environment)
 - 
 
-### Repositórios de Exemplos e Código
-- [Exemplos do Windows App SDK - Windows AI Foundry](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry)
-- [Exemplos do Windows App SDK - Windows ML](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML)
-- [Exemplos de Inferência do ONNX Runtime](https://github.com/microsoft/onnxruntime-inference-examples)
-- [Repositório de Exemplos do Windows App SDK](https://github.com/microsoft/WindowsAppSDK-Samples)
+### Repositórios de exemplos e código
+- [Windows App SDK Samples - Windows AI Foundry](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry)
+- [Windows App SDK Samples - Windows ML](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML)
+- [Exemplos de inferência do ONNX Runtime](https://github.com/microsoft/onnxruntime-inference-examples)
+- [Repositório Windows App SDK Samples](https://github.com/microsoft/WindowsAppSDK-Samples)
 
-### Ferramentas de Desenvolvimento
-- [Toolkit de IA para Visual Studio Code](https://learn.microsoft.com/windows/ai/toolkit/)
-- [Galeria de Desenvolvimento de IA](https://learn.microsoft.com/windows/ai/ai-dev-gallery/)
-- [Exemplos de IA no Windows](https://learn.microsoft.com/windows/ai/samples/)
-- [Ferramentas de Conversão de Modelos](https://code.visualstudio.com/docs/intelligentapps/modelconversion)
+### Ferramentas de desenvolvimento
+- [AI Toolkit para Visual Studio Code](https://learn.microsoft.com/windows/ai/toolkit/)
+- [AI Dev Gallery](https://learn.microsoft.com/windows/ai/ai-dev-gallery/)
+- [Exemplos do Windows AI](https://learn.microsoft.com/windows/ai/samples/)
+- [Ferramentas de conversão de modelos](https://code.visualstudio.com/docs/intelligentapps/modelconversion)
 
-### Suporte Técnico
+### Suporte técnico
 - [Documentação do Windows ML](https://learn.microsoft.com/windows/ai/new-windows-ml/overview)
 - [Documentação do ONNX Runtime](https://onnxruntime.ai/docs/)
 - [Documentação do Windows App SDK](https://docs.microsoft.com/windows/apps/windows-app-sdk/)
-- [Relatar Problemas - Exemplos do Windows App SDK](https://github.com/microsoft/WindowsAppSDK-Samples/issues)
+- [Relatar problemas - Windows App SDK Samples](https://github.com/microsoft/WindowsAppSDK-Samples/issues)
 
-### Comunidade e Suporte
-- [Comunidade de Desenvolvedores do Windows](https://developer.microsoft.com/en-us/windows/)
+### Comunidade e suporte
+- [Comunidade de desenvolvedores do Windows](https://developer.microsoft.com/en-us/windows/)
 - [Blog do Windows AI Foundry](https://blogs.windows.com/windowsdeveloper/)
-- [Treinamento de IA no Microsoft Learn](https://learn.microsoft.com/training/browse/?products=windows&subjects=artificial-intelligence)
+- [Treinamento de IA do Microsoft Learn](https://learn.microsoft.com/training/browse/?products=windows&subjects=artificial-intelligence)
 
 ---
 
-*Este guia foi projetado para evoluir junto com o ecossistema de IA do Windows, que avança rapidamente. Atualizações regulares garantem alinhamento com as capacidades mais recentes da plataforma e as melhores práticas de desenvolvimento.*
+*Este guia foi projetado para evoluir junto com o ecossistema Windows AI, que avança rapidamente. Atualizações regulares garantem o alinhamento com os recursos mais recentes da plataforma e as práticas recomendadas de desenvolvimento.*
 
-[08. Prática com o Microsoft Foundry Local - Kit Completo para Desenvolvedores](../Module08/README.md)
+[08. Guia prático do Microsoft Foundry Local - kit de ferramentas completo para desenvolvedores](../Module08/README.md)
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, é importante estar ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte oficial. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações equivocadas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

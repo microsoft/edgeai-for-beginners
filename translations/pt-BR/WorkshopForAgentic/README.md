@@ -43,11 +43,11 @@ Esta oficina suporta vários ambientes de hardware:
 ## O Que Você Vai Precisar
 
 ### Checklist de Software ✅
-- **Python 3.10+** (Sua linguagem de programação)
+- **Python 3.11+** (Sua linguagem de programação)
 - **Ollama** (Executa modelos de IA na sua máquina)
 - **VS Code** (Seu editor de código)
-- **Extensão Python** (Deixa o VS Code mais inteligente)
-- **Git** (Para pegar o código)
+- **Python Extension** (Torna o VS Code mais inteligente)
+- **Git** (Para baixar código)
 
 ### Checklist de Hardware 💻
 - **Posso rodar isso?**: 8GB de RAM, 10GB de espaço livre (funciona, mas pode ser lento)
@@ -58,11 +58,11 @@ Esta oficina suporta vários ambientes de hardware:
 
 ### Passo 1: Potencializando com Python
 
-Certifique-se de que tem Python 3.10 ou superior:
+Certifique-se de ter o Python 3.11 ou mais recente:
 
 ```bash
 python --version
-# Deve mostrar Python 3.10.x ou superior
+# Should show Python 3.11.x or higher
 ```
 
 Sem Python? Baixe em [python.org](https://python.org) — é grátis!
@@ -107,10 +107,19 @@ Sério, agora é só mandar ver. Vamos criar magia com IA!
 Instale todas as dependências necessárias para a oficina:
 
 ```bash
-pip install -r ./Installations/requirements.txt -U
+python -m pip install -r WorkshopForAgentic/code/Installations/requirements.txt
 ```
 
 *Isso vai instalar o Microsoft Agent Framework e todos os pacotes necessários. Pegue um café — a primeira configuração pode levar alguns minutos! ☕*
+
+Execute este comando a partir da raiz do repositório. As dependências fixam versões compatíveis do Agent Framework
+e do pacote Python do Ollama; DevUI e a integração do Ollama são pacotes de prévia.
+Copie `WorkshopForAgentic/code/.env.example` para `WorkshopForAgentic/code/.env`
+e defina `OLLAMA_CHAT_MODEL_ID` como `qwen3:8b`, listado na
+[biblioteca de modelos do Ollama](https://ollama.com/library/qwen3). Os exemplos de pesquisa
+também precisam de uma chave de API do Ollama em `OLLAMA_API_KEY`: a pesquisa na web é um serviço hospedado
+e envia consultas de pesquisa ao Ollama, embora o chat seja executado localmente.
+Nunca faça commit da sua chave. Inicie o servidor do Ollama antes de executar os exemplos.
 
 ## Instruções da Oficina
 
@@ -144,6 +153,6 @@ Encontrou um bug? Tem uma ideia? Abra uma Issue ou PR! Amamos o clima da comunid
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, alertamos que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional feita por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações equivocadas decorrentes do uso desta tradução.
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

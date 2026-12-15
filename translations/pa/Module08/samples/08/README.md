@@ -1,454 +1,222 @@
-# Windows 11 ਚੈਟ ਸੈਂਪਲ - Foundry Local
+# Windows 11 ਚੈਟ ਨਮੂਨਾ - Foundry Local
 
-Windows 11 ਲਈ ਇੱਕ ਆਧੁਨਿਕ ਚੈਟ ਐਪਲੀਕੇਸ਼ਨ ਜੋ Microsoft Foundry Local ਨੂੰ ਸੁੰਦਰ ਨੈਟਿਵ ਇੰਟਰਫੇਸ ਨਾਲ ਜੋੜਦਾ ਹੈ। ਇਹ Electron ਨਾਲ ਬਣਾਇਆ ਗਿਆ ਹੈ ਅਤੇ Microsoft ਦੇ ਅਧਿਕਾਰਕ Foundry Local ਪੈਟਰਨਾਂ ਦੀ ਪਾਲਣਾ ਕਰਦਾ ਹੈ।
+ਇਹ Electron ਨਮੂਨਾ ਤੁਹਾਡੇ ਕੰਪਿਊਟਰ 'ਤੇ ਚੱਲ ਰਹੇ ਮਾਡਲ ਲਈ ਇੱਕ ਛੋਟਾ ਡੈਸਕਟਾਪ ਚੈਟ ਇੰਟਰਫੇਸ ਦਿੰਦਾ ਹੈ
+। Electron ਵੈੱਬ ਇੰਟਰਫੇਸ ਨੂੰ ਡੈਸਕਟਾਪ ਐਪਲੀਕੇਸ਼ਨ ਨਾਲ ਜੋੜਦਾ ਹੈ।
+ਮਾਡਲ ਲੋਡ ਕਰਨ, ਚੈਟ ਬੇਨਤੀਆਂ ਅਤੇ ਇੰਟਰਫੇਸ ਤੇ ਮੁੱਖ ਐਪਲੀਕੇਸ਼ਨ ਪ੍ਰਕਿਰਿਆ ਵਿਚਕਾਰ ਸੀਮਿਤ ਬ੍ਰਿਜ ਦੀ ਪੜਚੋਲ ਕਰਨ ਲਈ ਇੱਥੋਂ ਸ਼ੁਰੂ ਕਰੋ।
+।
 
-## ਝਲਕ
+ਇਹ ਨਮੂਨਾ Foundry Local JavaScript SDK ਦੀ ਵਰਤੋਂ ਕਰਦਾ ਹੈ **2.5.0**. ਇਹ SDK ਦੀ ਵਿਕਲਪਿਕ
+ਸਥਾਨਕ HTTP ਸੇਵਾ ਸ਼ੁਰੂ ਕਰਦਾ ਹੈ ਅਤੇ OpenAI-ਅਨੁਕੂਲ ਬੇਨਤੀਆਂ ਭੇਜਦਾ ਹੈ, ਜਿਸ ਵਿੱਚ **ਹੱਲ ਕੀਤਾ ਗਿਆ ਮਾਡਲ
+ID**, ਹੁੰਦਾ ਹੈ, ਕੈਟਾਲਾਗ ਦਾ ਉਪਨਾਮ ਨਹੀਂ। ਇਹ ਕਲਾਉਡ ਮਾਡਲ ਦੀ ਵਰਤੋਂ ਨਹੀਂ ਕਰਦਾ ਅਤੇ ਨਾ ਹੀ ਕਲਾਉਡ ਕੁੰਜੀ ਦੀ ਲੋੜ ਹੈ।
 
-ਇਹ ਸੈਂਪਲ ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ ਕਿਵੇਂ ਇੱਕ ਉਤਪਾਦਨ-ਤਿਆਰ ਚੈਟ ਐਪਲੀਕੇਸ਼ਨ ਬਣਾਈ ਜਾ ਸਕਦੀ ਹੈ ਜੋ Foundry Local ਰਾਹੀਂ ਸਥਾਨਕ AI ਮਾਡਲਾਂ ਦੀ ਵਰਤੋਂ ਕਰਦੀ ਹੈ, ਉਪਭੋਗਤਾਵਾਂ ਨੂੰ ਗੁਪਤਤਾ-ਕੇਂਦਰਤ AI ਗੱਲਬਾਤਾਂ ਪ੍ਰਦਾਨ ਕਰਦੀ ਹੈ ਬਿਨਾਂ ਕਲਾਉਡ ਨਿਰਭਰਤਾ ਦੇ।
+## ਪੂਰਵ-ਲੋੜਾਂ
 
-## ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ
+ਘੱਟੋ-ਘੱਟ 8 GB RAM ਅਤੇ 10 GB ਖਾਲੀ
+ਸਟੋਰੇਜ ਵਾਲੇ x64 ਜਾਂ ARM64 ਹਾਰਡਵੇਅਰ 'ਤੇ Windows 11 ਵਰਤੋ। ਵੱਡੇ ਮਾਡਲਾਂ ਲਈ ਵਧੇਰੇ ਮੈਮੋਰੀ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ। ਨਿਰਭਰਤਾਵਾਂ ਸਥਾਪਤ ਕਰਨ ਅਤੇ ਮਾਡਲ ਡਾਊਨਲੋਡ ਕਰਨ ਲਈ
+ਇੰਟਰਨੈੱਟ ਪਹੁੰਚ ਚਾਹੀਦੀ ਹੈ; ਜਵਾਬ ਸਥਾਨਕ ਤੌਰ 'ਤੇ ਤਿਆਰ ਕੀਤੇ ਜਾਂਦੇ ਹਨ।
 
-### 🎨 **Windows 11 ਨੈਟਿਵ ਡਿਜ਼ਾਈਨ**
-- Fluent Design System ਦਾ ਇੰਟੀਗ੍ਰੇਸ਼ਨ
-- Mica ਮਟੀਰੀਅਲ ਪ੍ਰਭਾਵ ਅਤੇ ਪਾਰਦਰਸ਼ਤਾ
-- ਨੈਟਿਵ Windows 11 ਥੀਮਿੰਗ ਸਹਾਇਤਾ
-- ਸਾਰੇ ਸਕ੍ਰੀਨ ਆਕਾਰਾਂ ਲਈ ਪ੍ਰਤੀਕ੍ਰਿਆਸ਼ੀਲ ਲੇਆਉਟ
-- ਡਾਰਕ/ਲਾਈਟ ਮੋਡ ਆਟੋਮੈਟਿਕ ਸਵਿੱਚਿੰਗ
+ਇਸ ਨਾਲ [Node.js 26 LTS](https://nodejs.org/en/download) ਅਤੇ npm **11.21.3 ਜਾਂ ਇਸ ਤੋਂ ਨਵਾਂ**,
+ਅਤੇ Git ਸਥਾਪਤ ਕਰੋ। ਹੇਠਾਂ ਦਿੱਤੀਆਂ ਜਾਂਚਾਂ ਲਈ Node.js 26.15.0 ਅਤੇ npm 11.21.3 ਵਰਤੇ ਗਏ ਸਨ। ਪੈਕੇਜ
+Node.js 22.12 ਜਾਂ ਇਸ ਤੋਂ ਨਵੇਂ ਸੰਸਕਰਣ ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ, ਪਰ ਜੀਵਨ-ਚੱਕਰ ਤੋਂ ਬਾਹਰ ਹੋਏ ਰੀਲੀਜ਼ ਦੀ ਬਜਾਏ ਸਮਰਥਿਤ LTS ਰੀਲੀਜ਼ ਵਰਤੋ।
+Electron ਪ੍ਰੋਜੈਕਟ ਦੀ ਨਿਰਭਰਤਾ ਹੈ, ਇਸ ਲਈ ਤੁਹਾਨੂੰ Electron ਦੀ ਗਲੋਬਲ
+ਇੰਸਟਾਲੇਸ਼ਨ ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ।
 
-### 🤖 **AI ਮਾਡਲ ਇੰਟੀਗ੍ਰੇਸ਼ਨ**
-- Foundry Local ਸੇਵਾ ਇੰਟੀਗ੍ਰੇਸ਼ਨ
-- ਕਈ ਮਾਡਲਾਂ ਦੀ ਸਹਾਇਤਾ ਨਾਲ ਹੌਟ-ਸਵੈਪਿੰਗ
-- ਰੀਅਲ-ਟਾਈਮ ਸਟ੍ਰੀਮਿੰਗ ਜਵਾਬ
-- ਸਥਾਨਕ ਅਤੇ ਕਲਾਉਡ ਮਾਡਲ ਸਵਿੱਚਿੰਗ
-- ਮਾਡਲ ਹੈਲਥ ਮਾਨੀਟਰਿੰਗ ਅਤੇ ਸਥਿਤੀ
+ਵਿਕਲਪਿਕ ਕਮਾਂਡ-ਲਾਈਨ ਕੈਟਾਲਾਗ ਜਾਂਚਾਂ ਲਈ, Foundry Local ਨੂੰ **2.5.0**
+ਇੱਥੇ ਦਿੱਤੀਆਂ ਹਦਾਇਤਾਂ ਦੀ ਵਰਤੋਂ ਕਰਕੇ [Foundry Local](https://foundrylocal.ai).
+ਸਥਾਪਤ ਕਰੋ। ਐਪਲੀਕੇਸ਼ਨ ਆਪਣਾ SDK ਮੈਨੇਜਰ ਵਰਤਦੀ ਹੈ; ਵੱਖਰਾ CLI ਸਰਵਰ ਸ਼ੁਰੂ ਕਰਨ ਨਾਲ
+ਐਪਲੀਕੇਸ਼ਨ ਦਾ ਐਂਡਪੌਇੰਟ ਕੌਂਫਿਗਰ ਨਹੀਂ ਹੁੰਦਾ।
 
-### 💬 **ਚੈਟ ਅਨੁਭਵ**
-- ਰੀਅਲ-ਟਾਈਮ ਟਾਈਪਿੰਗ ਇੰਡਿਕੇਟਰ
-- ਸੁਨੇਹਾ ਇਤਿਹਾਸ ਸਥਿਰਤਾ
-- ਚੈਟ ਗੱਲਬਾਤਾਂ ਨੂੰ ਐਕਸਪੋਰਟ ਕਰੋ
-- ਕਸਟਮ ਸਿਸਟਮ ਪ੍ਰੋਮਪਟ
-- ਗੱਲਬਾਤ ਦੀ ਸ਼ਾਖਾ ਅਤੇ ਪ੍ਰਬੰਧਨ
+## ਸੈੱਟਅੱਪ ਅਤੇ ਚਲਾਉਣਾ
 
-### ⚡ **ਪ੍ਰਦਰਸ਼ਨ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ**
-- ਲੇਜ਼ੀ ਲੋਡਿੰਗ ਅਤੇ ਵਰਚੁਅਲਾਈਜ਼ੇਸ਼ਨ
-- ਲੰਬੀਆਂ ਗੱਲਬਾਤਾਂ ਲਈ ਅਨੁਕੂਲ ਰੇਂਡਰਿੰਗ
-- ਬੈਕਗ੍ਰਾਊਂਡ ਮਾਡਲ ਪ੍ਰੀਲੋਡਿੰਗ
-- ਕੁਸ਼ਲ ਮੈਮਰੀ ਪ੍ਰਬੰਧਨ
-- ਸਮੂਥ ਐਨੀਮੇਸ਼ਨ ਅਤੇ ਟ੍ਰਾਂਜ਼ੀਸ਼ਨ
+ਆਪਣੇ ਕਲੋਨ ਕੀਤੇ ਰਿਪੋਜ਼ਟਰੀ ਵਿੱਚ PowerShell ਖੋਲ੍ਹੋ, ਫਿਰ ਨਮੂਨਾ ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ ਜਾਓ।
+ਅਗਲੀਆਂ ਕਮਾਂਡਾਂ ਇਸ ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ ਹੀ ਚਲਾਓ ਤਾਂ ਜੋ ਉਹ ਨਮੂਨੇ ਦੇ ਮੈਨੀਫੈਸਟ ਦੀ ਵਰਤੋਂ ਕਰਨ।
 
-## ਆਰਚਿਟੈਕਚਰ
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    Windows 11 Chat App                     │
-├─────────────────┬─────────────────┬─────────────────────────┤
-│   Electron UI   │   IPC Bridge    │    Foundry Manager      │
-│                 │                 │                         │
-│ • Fluent Design │ • Secure Comms  │ • Model Loading         │
-│ • Chat Interface│ • Event Routing │ • Health Monitoring     │
-│ • Settings      │ • State Sync    │ • Performance Tracking │
-│ • Themes        │ • Error Handler │ • Resource Management   │
-└─────────────────┴─────────────────┴─────────────────────────┘
-                           │
-                           ▼
-┌─────────────────────────────────────────────────────────────┐
-│               Microsoft Foundry Local Service               │
-│                                                             │
-│ • Local Model Hosting    • OpenAI API Compatibility        │
-│ • Real-time Inference    • Model Catalog Management        │
-│ • Streaming Responses    • Health & Status Monitoring      │
-└─────────────────────────────────────────────────────────────┘
-```
-
-## ਪੂਰਵ ਸ਼ਰਤਾਂ
-
-### ਸਿਸਟਮ ਦੀਆਂ ਲੋੜਾਂ
-- **OS**: Windows 11 (22H2 ਜਾਂ ਇਸ ਤੋਂ ਬਾਅਦ ਦੀ ਸਿਫਾਰਸ਼ ਕੀਤੀ ਗਈ ਹੈ)
-- **RAM**: ਘੱਟੋ-ਘੱਟ 8GB, ਵੱਡੇ ਮਾਡਲਾਂ ਲਈ 16GB+ ਦੀ ਸਿਫਾਰਸ਼ ਕੀਤੀ ਗਈ ਹੈ
-- **Storage**: ਮਾਡਲਾਂ ਲਈ 10GB+ ਖਾਲੀ ਜਗ੍ਹਾ
-- **GPU**: ਵਿਕਲਪਿਕ ਪਰ ਤੇਜ਼ ਇੰਫਰੈਂਸ ਲਈ ਸਿਫਾਰਸ਼ ਕੀਤੀ ਗਈ
-
-### ਸਾਫਟਵੇਅਰ Dependencies
-- **Node.js**: v18.0.0 ਜਾਂ ਇਸ ਤੋਂ ਬਾਅਦ
-- **Foundry Local**: Microsoft ਤੋਂ ਨਵਾਂ ਵਰਜਨ
-- **Git**: ਕਲੋਨਿੰਗ ਅਤੇ ਵਿਕਾਸ ਲਈ
-
-## ਇੰਸਟਾਲੇਸ਼ਨ
-
-### 1. Foundry Local ਇੰਸਟਾਲ ਕਰੋ
 ```powershell
-# Download from GitHub releases and install
-winget install Microsoft.FoundryLocal
-
-# Verify installation
-foundry --version
-```
-
-### 2. ਕਲੋਨ ਅਤੇ ਸੈਟਅੱਪ
-```bash
-# Navigate to sample directory
-cd Module08/samples/08
-
-# Install dependencies
-npm install
-
-# Install Electron if not global
-npm install -g electron
-```
-
-### 3. ਵਾਤਾਵਰਣ ਕਨਫਿਗਰ ਕਰੋ
-```powershell
-# Optional: Set cloud model credentials for hybrid mode
-$env:AZURE_OPENAI_KEY="your-api-key"
-$env:AZURE_OPENAI_ENDPOINT="your-endpoint"
-$env:AZURE_OPENAI_MODEL="gpt-4"
-```
-
-### 4. ਐਪਲੀਕੇਸ਼ਨ ਚਲਾਓ
-```bash
-# Development mode
+cd Module08\samples\08
+npm ci
 npm start
-
-# Production build
-npm run build
-npm run dist
 ```
 
-## ਪ੍ਰੋਜੈਕਟ ਸਟ੍ਰਕਚਰ
+`npm ci` ਵਿੱਚ ਦਿੱਤੇ ਸਟੀਕ ਨਿਰਭਰਤਾ ਸੰਸਕਰਣ ਸਥਾਪਤ ਕਰਦਾ ਹੈ `package-lock.json`.
+ਮੈਨੀਫੈਸਟ ਵਿੱਚ ਹਾਲੀਆ npm ਰੀਲੀਜ਼ਾਂ ਲਈ ਸਮੀਖਿਆ ਕੀਤੀ Foundry Local ਨੇਟਿਵ-ਇੰਸਟਾਲ ਸਕ੍ਰਿਪਟ ਦੀ ਮਨਜ਼ੂਰੀ ਵੀ ਦਰਜ ਹੈ।
+ਇਹ ਨਮੂਨਾ NSIS ਇੰਸਟਾਲਰ ਅਤੇ ਪੋਰਟੇਬਲ ਐਗਜ਼ਿਕਿਊਟੇਬਲ ਬਣਾਉਂਦਾ ਹੈ, ਇਸ ਲਈ ਇਸਨੂੰ electron-builder ਦੇ Squirrel ਇੰਸਟਾਲਰ ਪੈਕੇਜਾਂ ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ।
+।
+ਨਮੂਨੇ ਦੀ `.npmrc` ਸੈੱਟ ਕਰਦੀ ਹੈ `legacy-peer-deps=true`, ਜਿਸ ਨਾਲ npm ਉਹ ਨਾ-ਵਰਤੇ ਗਏ ਪੀਅਰ ਪੈਕੇਜ ਆਪਣੇ ਆਪ ਸਥਾਪਤ ਨਹੀਂ ਕਰਦਾ।
+npm ਕਮਾਂਡਾਂ ਇਸ ਡਾਇਰੈਕਟਰੀ ਤੋਂ ਚਲਾਓ
+ਤਾਂ ਜੋ npm ਉਹ ਸੈਟਿੰਗ ਵਰਤੇ।
 
-```
+ਪਹਿਲੀ ਵਾਰ ਚਲਾਉਣ 'ਤੇ ਇਹ ਡਾਊਨਲੋਡ ਕਰਕੇ ਲੋਡ ਕਰਦਾ ਹੈ `qwen3-0.6b` ਵਿੰਡੋ ਖੋਲ੍ਹਣ ਤੋਂ ਪਹਿਲਾਂ।
+ਇਸ ਵਿੱਚ ਕਈ ਮਿੰਟ ਲੱਗ ਸਕਦੇ ਹਨ। ਕੈਟਾਲਾਗ ਵਿੱਚ ਉਪਲਬਧਤਾ ਤੁਹਾਡੇ ਹਾਰਡਵੇਅਰ 'ਤੇ ਨਿਰਭਰ ਕਰਦੀ ਹੈ
+ਅਤੇ ਬਦਲ ਸਕਦੀ ਹੈ; ਸੂਚੀ ਵਿੱਚ ਸਥਾਨਕ ਮਾਡਲ ਹੋਣਾ ਕਿਸੇ ਕਲਾਉਡ ਜੀਵਨ-ਚੱਕਰ
+ਜਾਂ ਬੰਦ ਕੀਤੇ ਜਾਣ ਦੀ ਨੀਤੀ ਦੀ ਗਾਰੰਟੀ ਨਹੀਂ ਹੈ।
+
+ਮਾਡਲ ਬਦਲਣ ਲਈ **ਸਥਾਨਕ ਮਾਡਲ** ਅਤੇ **ਮਾਡਲ ਲੋਡ ਕਰੋ** ਚੁਣੋ। ਸਵਾਲ ਦਰਜ ਕਰੋ ਅਤੇ
+ਚੁਣੋ **ਸੁਨੇਹਾ ਭੇਜੋ**. ਜਵਾਬ ਤਿਆਰ ਹੋਣ 'ਤੇ ਦਿਖਾਈ ਦਿੰਦੇ ਹਨ (ਇਹ ਇੰਟਰਫੇਸ
+ਟੋਕਨ ਸਟ੍ਰੀਮ ਨਹੀਂ ਕਰਦਾ). **ਨਵੀਂ ਗੱਲਬਾਤ** ਮੌਜੂਦਾ ਚੈਟ ਸੰਦਰਭ ਸਾਫ਼ ਕਰਦਾ ਹੈ।
+ਮਾਡਲ ਬਦਲਣ ਨਾਲ ਨਵੀਂ ਗੱਲਬਾਤ ਵੀ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ।
+
+### ਨਿਰਭਰਤਾ ਸੰਸਕਰਣ
+
+ਲੌਕਫਾਈਲ ਹੇਠਾਂ ਦਿੱਤੇ ਜਾਂਚੇ ਹੋਏ ਸੰਸਕਰਣ ਦਰਜ ਕਰਦੀ ਹੈ (13 ਦਸੰਬਰ 2026 ਨੂੰ ਜਾਂਚੇ ਗਏ).
+ਮੈਨੀਫੈਸਟ ਵਿੱਚ Electron ਅਤੇ OpenAI ਲਈ caret ਰੇਂਜਾਂ ਹਨ, ਜਿਸ ਨਾਲ ਲੌਕਫਾਈਲ ਨੂੰ ਜਾਣ-ਬੁੱਝ ਕੇ ਅੱਪਡੇਟ ਕਰਨ 'ਤੇ
+ਉਸੇ ਮੁੱਖ ਸੰਸਕਰਣ ਦੇ ਅੰਦਰ ਅੱਪਡੇਟ ਦੀ ਇਜਾਜ਼ਤ ਮਿਲਦੀ ਹੈ। `npm ci`
+ਜਾਂਚੇ ਹੋਏ ਸੰਸਕਰਣਾਂ ਦੀ ਵਰਤੋਂ ਜਾਰੀ ਰੱਖਦਾ ਹੈ।
+
+| ਪੈਕੇਜ | ਜਾਂਚਿਆ ਸੰਸਕਰਣ | ਜਾਂਚਿਆ ਗਿਆ ਨਵੀਨਤਮ GA ਰੀਲੀਜ਼ |
+| --- | --- | --- |
+| [Electron](https://github.com/electron/electron/releases) | 45.6.1 | 45.7.0 |
+| [OpenAI JavaScript SDK](https://github.com/openai/openai-node/releases) | 7.71.0 | 7.74.0 |
+| [Foundry Local SDK](https://github.com/microsoft/Foundry-Local/releases/tag/v2.5.0) | 2.5.0 | 2.5.0 |
+| [electron-store](https://www.npmjs.com/package/electron-store) | 12.0.0 | 12.0.0 |
+| [electron-window-state](https://www.npmjs.com/package/electron-window-state) | 5.0.3 | 5.0.3 |
+| [electron-builder](https://github.com/electron-userland/electron-builder/releases) | 26.18.1 | 26.18.1 |
+
+ਨਵੀਨਤਮ GA Electron 45.7.0 ਅਤੇ OpenAI 7.74.0 ਰੀਲੀਜ਼ਾਂ ਦੀ ਇਸ ਨਮੂਨੇ ਨਾਲ ਹਾਲੇ
+ਜਾਂਚ ਨਹੀਂ ਕੀਤੀ ਗਈ। ਕਿਸੇ ਪ੍ਰੀਵਿਊ ਪੈਕੇਜ ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ। ਐਪ
+Node.js ਦੇ ਬਿਲਟ-ਇਨ `crypto.randomUUID()` ਦੀ ਵਰਤੋਂ ਕਰਦੀ ਹੈ, ਵੱਖਰੀ UUID ਨਿਰਭਰਤਾ ਦੀ ਨਹੀਂ।
+
+## ਨਮੂਨੇ ਦੇ ਹਿੱਸੇ ਕਿਵੇਂ ਇਕੱਠੇ ਕੰਮ ਕਰਦੇ ਹਨ
+
+ਰੇਂਡਰਰ ਉਹ ਵੈੱਬ ਪੇਜ ਹੈ ਜੋ Electron ਦੇ ਅੰਦਰ ਦਿਖਾਈ ਦਿੰਦਾ ਹੈ। ਇਹ Node.js ਜਾਂ
+ਮਾਡਲ ਤੱਕ ਸਿੱਧੀ ਪਹੁੰਚ ਨਹੀਂ ਕਰ ਸਕਦਾ। ਪ੍ਰੀਲੋਡ ਸਕ੍ਰਿਪਟ ਇੰਟਰ-ਪ੍ਰੋਸੈਸ
+ਸੰਚਾਰ (IPC) ਲਈ ਥੋੜ੍ਹੇ ਜਿਹੇ ਤਰੀਕੇ ਉਪਲਬਧ ਕਰਦੀ ਹੈ, ਤਾਂ ਜੋ ਪੇਜ ਮਾਡਲ ਲੋਡ ਕਰਨ ਅਤੇ ਚੈਟ ਲਈ ਬੇਨਤੀ ਕਰ ਸਕੇ।
+
+```text
 08/
-├── README.md                 # This documentation
-├── package.json             # Project dependencies and scripts
-├── electron.js              # Main Electron process
-├── preload.js              # Secure preload script
-├── src/
-│   ├── index.html          # Main application UI
-│   ├── styles/
-│   │   ├── fluent.css      # Windows 11 Fluent Design
-│   │   ├── chat.css        # Chat interface styles
-│   │   └── themes.css      # Light/Dark theme support
-│   ├── scripts/
-│   │   ├── app.js          # Main application logic
-│   │   ├── chat.js         # Chat functionality
-│   │   ├── models.js       # Model management
-│   │   ├── settings.js     # Settings and preferences
-│   │   └── utils.js        # Utility functions
-│   └── assets/
-│       ├── icons/          # Application icons
-│       ├── sounds/         # Notification sounds
-│       └── images/         # UI images and illustrations
-├── foundry/
-│   ├── manager.js          # Foundry Local integration
-│   └── health.js           # Health monitoring
-└── build/
-    ├── icon.ico            # Windows application icon
-    └── installer.nsi       # NSIS installer script
+|-- README.md
+|-- .npmrc                      Skips unused Squirrel peer packages
+|-- package.json
+|-- package-lock.json           Exact dependency versions and integrity hashes
+|-- electron.js                 Main process, SDK manager, chat and local storage
+|-- preload.js                  Restricted IPC bridge
+|-- src/
+|   |-- index.html              Chat form and model selector
+|   |-- styles.css              System-font light/dark styling
+|   `-- app.js                  Renderer events and conversation context
+|-- scripts/
+|   `-- smoke.cjs               Isolated Electron and native SDK startup check
+`-- __tests__/
+    |-- external-links.test.js  External-link policy regression tests
+    `-- setup.test.js           Setup and preload contract checks
 ```
 
-## ਮੁੱਖ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਦੀ ਵਿਸਥਾਰ
+SDK ਕੈਟਾਲਾਗ ਉਪਨਾਮ ਹੱਲ ਕਰਦਾ ਹੈ, ਚੁਣੇ ਮਾਡਲ ਨੂੰ ਡਾਊਨਲੋਡ ਅਤੇ ਲੋਡ ਕਰਦਾ ਹੈ, ਅਤੇ ਆਪਣੀ ਅੰਦਰੂਨੀ ਵੈੱਬ ਸੇਵਾ
+ਸ਼ੁਰੂ ਕਰਦਾ ਹੈ। ਮੁੱਖ ਪ੍ਰਕਿਰਿਆ ਇਸਨੂੰ `model.id` OpenAI ਕਲਾਇੰਟ ਨੂੰ ਦਿੰਦੀ ਹੈ।
+ਮਾਡਲ ਹੈਂਡਲ ਮੁੱਖ ਪ੍ਰਕਿਰਿਆ ਵਿੱਚ ਰਹਿੰਦੇ ਹਨ; ਸਿਰਫ਼ ਸੀਰੀਅਲਾਈਜ਼ ਕੀਤੀ ਜਾ ਸਕਣ ਵਾਲੀ ਮਾਡਲ
+ਜਾਣਕਾਰੀ ਹੀ IPC ਬ੍ਰਿਜ ਪਾਰ ਕਰਦੀ ਹੈ।
 
-### Windows 11 ਇੰਟੀਗ੍ਰੇਸ਼ਨ
+OpenAI SDK ਹਾਲੇ ਵੀ `chat.completions.create()`ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ, ਜੋ Foundry
+Local ਦੇ `/v1/chat/completions` ਐਂਡਪੌਇੰਟ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਹੈ। ਕਲਾਇੰਟ ਅੱਪਡੇਟ ਕਰਨ ਲਈ
+ਇਸ ਨਮੂਨੇ ਨੂੰ ਕਲਾਉਡ API ਵੱਲ ਬਦਲਣ ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ। `electron-store` ਹੁਣ ES ਮੋਡੀਊਲ
+ਡਿਫਾਲਟ ਐਕਸਪੋਰਟ ਦਿੰਦਾ ਹੈ, ਜਿਸਨੂੰ CommonJS ਮੁੱਖ ਪ੍ਰਕਿਰਿਆ ਵਿੱਚ `.default` ਵਜੋਂ ਐਕਸੈੱਸ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।
 
-**Fluent Design System**
-- Mica ਬੈਕਗ੍ਰਾਊਂਡ ਮਟੀਰੀਅਲ
-- Acrylic ਪਾਰਦਰਸ਼ਤਾ ਪ੍ਰਭਾਵ
-- ਗੋਲ ਕੋਨੇ ਅਤੇ ਆਧੁਨਿਕ ਸਪੇਸਿੰਗ
-- ਨੈਟਿਵ Windows 11 ਰੰਗ ਪੈਲੇਟ
-- ਪਹੁੰਚਯੋਗਤਾ ਲਈ ਸੈਮੈਂਟਿਕ ਰੰਗ ਟੋਕਨ
+## ਵਿਕਾਸ ਅਤੇ ਪੈਕੇਜਿੰਗ
 
-**ਨੈਟਿਵ Windows ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ**
-- ਹਾਲੀਆ ਚੈਟਾਂ ਲਈ ਜੰਪ ਲਿਸਟ ਇੰਟੀਗ੍ਰੇਸ਼ਨ
-- ਨਵੇਂ ਸੁਨੇਹਿਆਂ ਲਈ Windows ਨੋਟੀਫਿਕੇਸ਼ਨ
-- ਮਾਡਲ ਓਪਰੇਸ਼ਨਾਂ ਲਈ ਟਾਸਕਬਾਰ ਪ੍ਰਗਤੀ
-- ਸਿਸਟਮ ਟ੍ਰੇ ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਨਾਲ ਤੇਜ਼ ਕਾਰਵਾਈ
-- Windows Hello ਪ੍ਰਮਾਣਿਕਤਾ ਸਹਾਇਤਾ
+Electron ਦੇ ਡਿਵੈਲਪਰ ਟੂਲ ਖੋਲ੍ਹਣ ਲਈ ਵਿਕਾਸ ਮੋਡ ਵਰਤੋ। ਯੂਨਿਟ ਟੈਸਟ Node.js ਦੇ
+ਬਿਲਟ-ਇਨ ਟੈਸਟ ਰਨਰ ਦੀ ਵਰਤੋਂ ਕਰਦੇ ਹਨ ਅਤੇ ਵੱਖਰੇ ਟੈਸਟ ਫਰੇਮਵਰਕ ਦੀ ਲੋੜ ਨਹੀਂ ਹੁੰਦੀ।
 
-### AI ਮਾਡਲ ਪ੍ਰਬੰਧਨ
-
-**ਸਥਾਨਕ ਮਾਡਲ**
-```javascript
-// Automatic model discovery and loading
-const models = await foundryManager.discoverModels();
-await foundryManager.loadModel('phi-4-mini');
-
-// Model health monitoring
-const health = await foundryManager.checkHealth();
-console.log(`Model Status: ${health.status}`);
-console.log(`Memory Usage: ${health.memoryUsage}MB`);
-```
-
-**ਹਾਈਬ੍ਰਿਡ ਕਲਾਉਡ/ਸਥਾਨਕ ਸਹਾਇਤਾ**
-```javascript
-// Seamless switching between local and cloud models
-if (useCloudModel) {
-    await chatManager.switchToCloud('gpt-4');
-} else {
-    await chatManager.switchToLocal('phi-4-mini');
-}
-```
-
-### ਚੈਟ ਇੰਟਰਫੇਸ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ
-
-**ਰੀਅਲ-ਟਾਈਮ ਸਟ੍ਰੀਮਿੰਗ**
-- ਟੋਕਨ-ਦਰ-ਟੋਕਨ ਜਵਾਬ ਡਿਸਪਲੇਅ
-- ਸਮੂਥ ਟਾਈਪਿੰਗ ਐਨੀਮੇਸ਼ਨ
-- ਰੀਕਵੇਸਟ ਰੱਦ ਕਰਨ ਯੋਗ
-- ਟਾਈਪਿੰਗ ਇੰਡਿਕੇਟਰ ਅਤੇ ਸਥਿਤੀ
-
-**ਗੱਲਬਾਤ ਪ੍ਰਬੰਧਨ**
-- ਸਥਿਰ ਚੈਟ ਇਤਿਹਾਸ
-- ਗੱਲਬਾਤ ਐਕਸਪੋਰਟ/ਇੰਪੋਰਟ
-- ਸੁਨੇਹਾ ਖੋਜ ਅਤੇ ਫਿਲਟਰਿੰਗ
-- ਗੱਲਬਾਤ ਦੀ ਸ਼ਾਖਾ
-- ਹਰ ਗੱਲਬਾਤ ਲਈ ਕਸਟਮ ਸਿਸਟਮ ਪ੍ਰੋਮਪਟ
-
-**ਪਹੁੰਚਯੋਗਤਾ**
-- ਪੂਰੀ ਕੀਬੋਰਡ ਨੈਵੀਗੇਸ਼ਨ
-- ਸਕ੍ਰੀਨ ਰੀਡਰ ਅਨੁਕੂਲਤਾ
-- ਹਾਈ ਕਾਂਟ੍ਰਾਸਟ ਮੋਡ ਸਹਾਇਤਾ
-- ਕਸਟਮਾਈਜ਼ੇਬਲ ਫੋਂਟ ਆਕਾਰ
-- ਵੌਇਸ ਇਨਪੁਟ ਇੰਟੀਗ੍ਰੇਸ਼ਨ
-
-## ਵਰਤੋਂ ਦੇ ਉਦਾਹਰਨ
-
-### ਬੁਨਿਆਦੀ ਚੈਟ ਇੰਟੀਗ੍ਰੇਸ਼ਨ
-```javascript
-// Initialize the chat system
-const chat = new ChatManager({
-    foundryEndpoint: 'http://localhost:5273',
-    defaultModel: 'phi-4-mini',
-    streaming: true
-});
-
-// Send a message
-const response = await chat.sendMessage({
-    content: 'Explain quantum computing',
-    model: 'phi-4-mini',
-    systemPrompt: 'You are a helpful physics teacher.'
-});
-
-// Handle streaming responses
-chat.on('chunk', (chunk) => {
-    appendMessageChunk(chunk.content);
-});
-```
-
-### ਮਾਡਲ ਪ੍ਰਬੰਧਨ
-```javascript
-// Load a new model
-await modelManager.loadModel('qwen2.5-coder-0.5b', {
-    showProgress: true,
-    autoStart: true
-});
-
-// Monitor model performance
-modelManager.on('performance', (metrics) => {
-    updatePerformanceUI(metrics);
-});
-
-// Switch models mid-conversation
-await chat.switchModel('phi-4-mini', {
-    preserveContext: true
-});
-```
-
-### ਸੈਟਿੰਗਸ ਅਤੇ ਕਸਟਮਾਈਜ਼ੇਸ਼ਨ
-```javascript
-// Configure chat behavior
-const settings = {
-    theme: 'system', // auto, light, dark
-    model: 'phi-4-mini',
-    streaming: true,
-    maxTokens: 1000,
-    temperature: 0.7,
-    systemPrompt: 'You are a helpful assistant.'
-};
-
-await settingsManager.updateSettings(settings);
-```
-
-## ਕਨਫਿਗਰੇਸ਼ਨ ਵਿਕਲਪ
-
-### ਐਪਲੀਕੇਸ਼ਨ ਸੈਟਿੰਗਸ
-- **ਥੀਮ**: ਆਟੋ, ਲਾਈਟ, ਡਾਰਕ ਮੋਡ
-- **ਮਾਡਲ**: ਡਿਫਾਲਟ ਮਾਡਲ ਚੋਣ
-- **ਪ੍ਰਦਰਸ਼ਨ**: ਇੰਫਰੈਂਸ ਸੈਟਿੰਗਸ
-- **ਗੁਪਤਤਾ**: ਡਾਟਾ ਰਿਟੇਨਸ਼ਨ ਨੀਤੀਆਂ
-- **ਨੋਟੀਫਿਕੇਸ਼ਨ**: ਸੁਨੇਹਾ ਚੇਤਾਵਨੀ
-- **ਸ਼ਾਰਟਕਟ**: ਕੀਬੋਰਡ ਸ਼ਾਰਟਕਟ
-
-### ਚੈਟ ਸੈਟਿੰਗਸ
-- **ਸਟ੍ਰੀਮਿੰਗ**: ਰੀਅਲ-ਟਾਈਮ ਜਵਾਬ ਚਾਲੂ/ਬੰਦ ਕਰੋ
-- **ਕੰਟੈਕਸਟ ਲੰਬਾਈ**: ਗੱਲਬਾਤ ਦੀ ਯਾਦ
-- **ਟੈਂਪਰੇਚਰ**: ਜਵਾਬ ਦੀ ਰਚਨਾਤਮਕਤਾ
-- **ਮੈਕਸ ਟੋਕਨ**: ਜਵਾਬ ਦੀ ਲੰਬਾਈ ਦੀ ਸੀਮਾ
-- **ਸਿਸਟਮ ਪ੍ਰੋਮਪਟ**: ਡਿਫਾਲਟ ਸਹਾਇਕ ਵਿਹਾਰ
-
-### ਮਾਡਲ ਸੈਟਿੰਗਸ
-- **ਆਟੋ-ਡਾਊਨਲੋਡ**: ਆਟੋਮੈਟਿਕ ਮਾਡਲ ਅਪਡੇਟ
-- **ਕੈਸ਼ ਸਾਈਜ਼**: ਸਥਾਨਕ ਮਾਡਲ ਸਟੋਰੇਜ ਸੀਮਾਵਾਂ
-- **ਪ੍ਰਦਰਸ਼ਨ ਮੋਡ**: CPU ਵਿਰੁੱਧ GPU ਪਸੰਦ
-- **ਹੈਲਥ ਚੈਕਸ**: ਮਾਨੀਟਰਿੰਗ ਅੰਤਰਾਲ
-
-## ਵਿਕਾਸ
-
-### ਸਰੋਤ ਤੋਂ ਬਣਾਉਣਾ
-```bash
-# Install development dependencies
-npm install
-
-# Run in development mode
+```powershell
 npm run dev
+npm test
+npm run test:smoke
+```
 
-# Build for production
-npm run build
+ਸਮੋਕ ਟੈਸਟ ਅਸਥਾਈ ਸੈਟਿੰਗਜ਼ ਪ੍ਰੋਫ਼ਾਈਲ ਨਾਲ ਅਸਲ ਐਪਲੀਕੇਸ਼ਨ ਖੋਲ੍ਹਦਾ ਹੈ,
+ਨੇਟਿਵ SDK ਲੋਡ ਕਰਦਾ ਹੈ, ਕੈਟਾਲਾਗ ਅਤੇ ਪ੍ਰੀਲੋਡ ਬ੍ਰਿਜ ਦੀ ਜਾਂਚ ਕਰਦਾ ਹੈ, ਅਤੇ ਬੰਦ ਹੋ ਜਾਂਦਾ ਹੈ। ਇਹ
+ਮਾਡਲ ਡਾਊਨਲੋਡ ਜਾਂ ਜਵਾਬ ਤਿਆਰ ਨਹੀਂ ਕਰਦਾ, ਅਤੇ ਤੁਹਾਡੀਆਂ ਸੰਭਾਲੀਆਂ ਚੈਟਾਂ ਨੂੰ
+ਬਦਲਦਾ ਨਹੀਂ। ਯੂਨਿਟ ਟੈਸਟ ਇੱਕ ਸਥਾਨਕ ਟੈਸਟ ਸਰਵਰ ਨੂੰ ਅਸਲ OpenAI SDK ਬੇਨਤੀ ਵੀ ਭੇਜਦੇ ਹਨ;
+ਇਹ ਜਾਂਚ ਮਾਡਲ-ਇਨਫ਼ਰੈਂਸ ਟੈਸਟ ਨਹੀਂ ਹੈ। ਕੋਈ ਕੌਂਫਿਗਰ ਕੀਤਾ
+JavaScript ਲਿੰਟ ਕਮਾਂਡ ਨਹੀਂ ਹੈ।
 
-# Create installer
+Windows ਟਾਰਗਿਟਾਂ ਲਈ Windows 'ਤੇ ਹੀ ਬਿਲਡ ਕਰੋ ਅਤੇ ਉਹੀ ਆਰਕੀਟੈਕਚਰ ਵਰਤੋ ਜੋ
+ਉਸ ਮਸ਼ੀਨ ਦਾ ਹੈ ਜਿੱਥੇ ਤੁਸੀਂ ਨਿਰਭਰਤਾਵਾਂ ਸਥਾਪਤ ਕੀਤੀਆਂ ਹਨ (x64 ਮਸ਼ੀਨ 'ਤੇ x64, ARM64 ਮਸ਼ੀਨ 'ਤੇ ARM64). SDK ਦਾ
+ਇੰਸਟਾਲ ਕਦਮ ਉਸ ਮਸ਼ੀਨ ਲਈ ਨੇਟਿਵ ਲਾਇਬ੍ਰੇਰੀਆਂ ਤਿਆਰ ਕਰਦਾ ਹੈ; ਇਸ ਦੀ ਡਾਇਰੈਕਟਰੀ
+`node_modules` ਕਿਸੇ ਹੋਰ ਆਰਕੀਟੈਕਚਰ ਲਈ ਦੁਬਾਰਾ ਨਾ ਵਰਤੋ। ਡਿਫਾਲਟ Electron ਆਈਕਨ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ;
+ਕਸਟਮ ਆਈਕਨ ਜਾਂ ਇੰਸਟਾਲਰ ਐਸੈੱਟਾਂ ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ। ਇਸ ਨਮੂਨੇ ਲਈ Electron ਦਾ ਐਪਲੀਕੇਸ਼ਨ ਆਰਕਾਈਵ
+(ASAR) ਬੰਦ ਹੈ, ਤਾਂ ਜੋ SDK ਦੇ ਨੇਟਿਵ ਲਾਇਬ੍ਰੇਰੀ ਪਾਥ ਡਿਸਕ ਉੱਤੇ ਮੌਜੂਦ
+ਅਸਲ ਫ਼ਾਈਲਾਂ ਵੱਲ ਇਸ਼ਾਰਾ ਕਰਨ।
+
+```powershell
+# Create an unpacked application in dist/
+npm run pack
+
+# Create Windows installers and a portable executable in dist/
 npm run dist
 ```
 
-### ਡੀਬੱਗਿੰਗ
-```bash
-# Enable debug mode
-set DEBUG=foundry-chat:*
-npm start
+ਇੰਸਟਾਲਰ ਆਉਟਪੁੱਟ ਸਾਈਨ ਨਹੀਂ ਕੀਤੀ ਗਈ ਹੈ ਅਤੇ ਇਸ ਸਿੱਖਿਆਤਮਕ ਨਮੂਨੇ ਵਿੱਚ ਅੱਪਡੇਟ
+ਪ੍ਰਕਾਸ਼ਨ ਸੇਵਾ ਜਾਂ ਆਟੋਮੈਟਿਕ ਅੱਪਡੇਟਰ ਨਿਰਭਰਤਾ ਨਹੀਂ ਹੈ। ਇਹ
+ਉਤਪਾਦਨ ਲਈ ਤਿਆਰ ਐਪਲੀਕੇਸ਼ਨ ਨਹੀਂ ਹੈ।
 
-# View developer tools
-# Press F12 in the application
-```
+Windows 11 x64 'ਤੇ ਸਾਫ਼ ਇੰਸਟਾਲੇਸ਼ਨ, ਸਾਰੇ 10 ਯੂਨਿਟ/API ਟੈਸਟ, Electron ਸਮੋਕ
+ਟੈਸਟ, ਨੇਟਿਵ HTTP `/v1/models` ਐਂਡਪੌਇੰਟ, ਅਨਪੈਕ ਕੀਤਾ ਬਿਲਡ ਅਤੇ NSIS
+ਅਤੇ ਪੋਰਟੇਬਲ ਪੈਕੇਜਿੰਗ ਪਾਸ ਹੋਏ। ਹੇਠਾਂ ਦੱਸੇ ਬਿਲਡ-ਟੂਲ ਨਿਰਭਰਤਾ ਅੱਪਡੇਟ ਤੋਂ ਬਾਅਦ,
+ਸਾਫ਼ ਇੰਸਟਾਲੇਸ਼ਨ, ਯੂਨਿਟ/API ਟੈਸਟ, ਸਮੋਕ ਟੈਸਟ, ਅਨਪੈਕ ਕੀਤਾ
+ਬਿਲਡ ਅਤੇ NSIS ਤੇ ਪੋਰਟੇਬਲ ਪੈਕੇਜਿੰਗ ਦੁਬਾਰਾ ਪਾਸ ਹੋਏ। ਅਨਪੈਕ ਕੀਤੇ ਬਿਲਡ
+ਵਿੱਚ ਅੱਪਡੇਟ ਤੋਂ ਪਹਿਲਾਂ ਵਾਲੀਆਂ ਹੀ ਫ਼ਾਈਲਾਂ ਸਨ। ਮਾਡਲ ਡਾਊਨਲੋਡ ਅਤੇ ਚੈਟ
+ਇਨਫ਼ਰੈਂਸ, ਬਣਾਏ ਐਗਜ਼ਿਕਿਊਟੇਬਲ ਦੀ ਇੰਸਟਾਲੇਸ਼ਨ ਅਤੇ ARM64 ਕਾਰਵਾਈ ਦੀ
+ਜਾਂਚ ਨਹੀਂ ਕੀਤੀ ਗਈ ਹੈ।
 
-### ਟੈਸਟਿੰਗ
-```bash
-# Run unit tests
-npm test
+### ਬਿਲਡ-ਟੂਲ ਨਿਰਭਰਤਾ ਓਵਰਰਾਈਡ
 
-# Run integration tests
-npm run test:integration
+electron-builder 26.18.1, ਜੋ ਨਵੀਨਤਮ ਸਥਿਰ ਰੀਲੀਜ਼ ਹੈ, ਅਜਿਹੇ ਸੰਸਕਰਣਾਂ 'ਤੇ ਨਿਰਭਰ ਕਰਦਾ ਹੈ
+`tar`, `glob` ਅਤੇ `minimatch` ਜਿਨ੍ਹਾਂ ਬਾਰੇ ਸੁਰੱਖਿਆ ਸਲਾਹਾਂ ਜਾਰੀ ਹਨ। ਇਹ ਪੈਕੇਜ ਸਿਰਫ਼
+ਬਿਲਡ ਟੂਲਾਂ ਵੱਲੋਂ ਵਰਤੇ ਜਾਂਦੇ ਹਨ, ਚੱਲ ਰਹੀ ਐਪਲੀਕੇਸ਼ਨ ਵੱਲੋਂ ਨਹੀਂ। `overrides` ਫ਼ੀਲਡ
+ਵਿੱਚ `package.json` ਬਿਲਡਰ ਨੂੰ ਉਹਨਾਂ ਨਵੇਂ ਸੰਸਕਰਣਾਂ 'ਤੇ ਲੈ ਜਾਂਦੀ ਹੈ ਜੋ electron-builder ਦਾ
+ਅਗਲਾ ਮੁੱਖ ਸੰਸਕਰਣ ਪਹਿਲਾਂ ਹੀ ਵਰਤਦਾ ਹੈ:
 
-# Run end-to-end tests
-npm run test:e2e
-```
+| ਓਵਰਰਾਈਡ | ਅਸਰ |
+| --- | --- |
+| `@electron/asar` `^4.3.4` | ਦੀ ਥਾਂ `glob` 7 ਨਾਲ `glob` 14.0.6 ਜਾਂ ਇਸ ਤੋਂ ਨਵਾਂ ਵਰਤਦਾ ਹੈ |
+| `@electron/universal` `^3.0.6` | ASAR 4 ਵਰਤਦਾ ਹੈ; ਸਿਰਫ਼ macOS ਯੂਨੀਵਰਸਲ ਬਿਲਡਾਂ ਲਈ ਲੋੜੀਂਦਾ ਹੈ |
+| `minimatch` `^11.0.8` ਲਈ `app-builder-lib` | ਬਿਲਡਰ ਦੇ `minimatch` 10 |
+| `tar` `^8.0.2` ਦੀ ਥਾਂ ਵਰਤਦਾ ਹੈ `app-builder-lib` | ਬਿਲਡਰ ਡਾਊਨਲੋਡ ਕੀਤੇ ਬਿਲਡ ਟੂਲਾਂ ਨੂੰ `tar` |
 
-## ਪ੍ਰਦਰਸ਼ਨ ਅਨੁਕੂਲਤਾ
+ਐਕਸਟ੍ਰੈਕਟ ਕਰਦਾ ਹੈ। `node-gyp` ਐਂਟਰੀ `node-gyp` ਨੂੰ `tar` 7 'ਤੇ ਰੱਖਦੀ ਹੈ। node-gyp 12.4.0, ਜਿਸਨੂੰ
+`@electron/rebuild` 4.2.1 ਵਰਤਦਾ ਹੈ, `tar` 8.
+ਨਾਲ Node.js ਹੈਡਰ ਡਾਊਨਲੋਡ ਨਹੀਂ ਕਰ ਸਕਦਾ। node-gyp 13.2.0 `tar` 8 ਲਈ ਸਮਰਥਨ ਜੋੜਦਾ ਹੈ। ਜਦੋਂ ਇਹ ਸੰਸਕਰਣ ਉਪਲਬਧ ਹੋਵੇ, ਇੱਕ
+`node-gyp` `^13.2.0` ਓਵਰਰਾਈਡ ਜੋੜੋ, `tar` 7 ਐਂਟਰੀ ਹਟਾਓ ਅਤੇ
+`engines.node` ਰੇਂਜ ਨੂੰ node-gyp 13 ਨਾਲ ਮੇਲ ਖਾਣ ਲਈ ਵਧਾਓ। (`^22.22.2 || ^24.15.0 || >=26.0.0`).
+ਇਹ ਨਮੂਨਾ ਪਹਿਲਾਂ ਤੋਂ ਬਣੀਆਂ ਨੇਟਿਵ ਲਾਇਬ੍ਰੇਰੀਆਂ ਵਰਤਦਾ ਹੈ, ਇਸ ਲਈ ਪੈਕੇਜਿੰਗ ਦੌਰਾਨ node-gyp ਨਹੀਂ ਚੱਲਦਾ।
 
-### ਮੈਮਰੀ ਪ੍ਰਬੰਧਨ
-- ਸੁਨੇਹਾ ਵਰਚੁਅਲਾਈਜ਼ੇਸ਼ਨ ਦੀ ਕੁਸ਼ਲਤਾ
-- ਆਟੋਮੈਟਿਕ ਗਾਰਬੇਜ ਕਲੇਕਸ਼ਨ
-- ਮਾਡਲ ਮੈਮਰੀ ਮਾਨੀਟਰਿੰਗ
-- ਬੰਦ ਕਰਨ 'ਤੇ ਸਰੋਤ ਸਾਫ਼
+ਨਿਰਭਰਤਾਵਾਂ ਦੀਆਂ ਸੁਰੱਖਿਆ ਸਲਾਹਾਂ ਜਾਂਚਣ ਲਈ `npm audit` ਚਲਾਓ। 13 ਦਸੰਬਰ 2026 ਨੂੰ, ਪੂਰੀ
+ਆਡਿਟ ਨੇ **1 ਉੱਚ** ਗੰਭੀਰਤਾ ਵਾਲੀ ਖੋਜ ਰਿਪੋਰਟ ਕੀਤੀ: `tar` 7.5.24, ਜਿਸਦੀ ਵਰਤੋਂ ਸਿਰਫ਼ `node-gyp`
+ਵੱਲੋਂ `@electron/rebuild`. `npm audit --omit=dev` ਕੀਤੀ ਜਾਂਦੀ ਹੈ, ਨੇ **ਜ਼ੀਰੋ**. ਰਿਪੋਰਟ ਕੀਤੀਆਂ।
+ਨੂੰ ਅੰਨ੍ਹੇਵਾਹ ਨਾ `npm audit fix --force` ਚਲਾਓ: ਇਸ ਨਾਲ ਜਾਂਚੀ ਹੋਈ ਟੂਲਚੇਨ ਬਦਲ ਸਕਦੀ ਹੈ।
 
-### ਰੇਂਡਰਿੰਗ ਅਨੁਕੂਲਤਾ
-- ਲੰਬੀਆਂ ਗੱਲਬਾਤਾਂ ਲਈ ਵਰਚੁਅਲ ਸਕ੍ਰੋਲਿੰਗ
-- ਸੁਨੇਹਾ ਇਤਿਹਾਸ ਦੀ ਲੇਜ਼ੀ ਲੋਡਿੰਗ
-- React/DOM ਅਪਡੇਟਾਂ ਦੀ ਅਨੁਕੂਲਤਾ
-- GPU-ਐਕਸਲੇਰੇਟਡ ਐਨੀਮੇਸ਼ਨ
+## ਸਮੱਸਿਆ-ਨਿਵਾਰਣ ਅਤੇ ਡਾਟਾ ਸਟੋਰੇਜ
 
-### ਨੈਟਵਰਕ ਅਨੁਕੂਲਤਾ
-- ਕਨੈਕਸ਼ਨ ਪੂਲਿੰਗ
-- ਰੀਕਵੇਸਟ ਬੈਚਿੰਗ
-- ਆਟੋਮੈਟਿਕ ਰੀਟ੍ਰਾਈ ਲੌਜਿਕ
-- ਆਫਲਾਈਨ ਮੋਡ ਸਹਾਇਤਾ
+ਜੇ ਸ਼ੁਰੂਆਤ ਅਸਫਲ ਹੋਵੇ, ਤਾਂ ਐਪਲੀਕੇਸ਼ਨ ਗਲਤੀ ਡਾਇਲਾਗ ਦਿਖਾਉਂਦੀ ਹੈ। ਸੁਨੇਹਾ,
+ਉਪਲਬਧ ਡਿਸਕ ਥਾਂ, ਪਹਿਲੀ ਵਾਰ ਡਾਊਨਲੋਡ ਲਈ ਨੈੱਟਵਰਕ ਪਹੁੰਚ ਅਤੇ ਮਾਡਲ
+ਕੈਟਾਲਾਗ ਜਾਂਚੋ। ਤੁਸੀਂ ਉਪਲਬਧ ਉਪਨਾਮਾਂ ਦੀ ਜਾਂਚ `foundry model list` ਨਾਲ ਕਰ ਸਕਦੇ ਹੋ
+ਜੇ ਵਿਕਲਪਿਕ CLI ਸਥਾਪਤ ਹੈ। ਜੇ ਡਿਫਾਲਟ ਉਪਨਾਮ ਉਪਲਬਧ ਨਾ ਹੋਵੇ, ਤਾਂ
+`model` ਪਹਿਲੀ ਵਾਰ ਚਲਾਉਣ ਤੋਂ ਪਹਿਲਾਂ `electron.js` ਵਿੱਚ ਡਿਫਾਲਟ ਬਦਲੋ।
 
-## ਸੁਰੱਖਿਆ ਵਿਚਾਰ
+ਸੈਟਿੰਗਾਂ ਅਤੇ ਗੱਲਬਾਤ ਦਾ ਇਤਿਹਾਸ `electron-store` ਵੱਲੋਂ Electron ਦੀ
+ਪ੍ਰਤੀ-ਯੂਜ਼ਰ ਐਪਲੀਕੇਸ਼ਨ ਡਾਟਾ ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ ਸੰਭਾਲੇ ਜਾਂਦੇ ਹਨ। ਇਹ ਸਟੋਰੇਜ **ਇਨਕ੍ਰਿਪਟ ਕੀਤੀ ਹੋਈ ਨਹੀਂ ਹੈ।**. ਐਪਲੀਕੇਸ਼ਨ ਬੰਦ ਕਰਨ ਨਾਲ
+ਮੌਜੂਦਾ ਮਾਡਲ ਅਨਲੋਡ ਹੋ ਜਾਂਦਾ ਹੈ ਅਤੇ ਇਸਦਾ SDK ਮੈਨੇਜਰ ਬੰਦ ਹੋ ਜਾਂਦਾ ਹੈ।
+ਇਸ ਸਿੱਖਿਆਤਮਕ ਨਮੂਨੇ ਵਿੱਚ ਸੰਵੇਦਨਸ਼ੀਲ ਜਾਣਕਾਰੀ ਨਾ ਦਰਜ ਕਰੋ।
 
-### ਡਾਟਾ ਗੁਪਤਤਾ
-- ਸਥਾਨਕ-ਪਹਿਲਾਂ ਆਰਚਿਟੈਕਚਰ
-- ਕੋਈ ਕਲਾਉਡ ਡਾਟਾ ਟ੍ਰਾਂਸਮਿਸ਼ਨ (ਸਥਾਨਕ ਮੋਡ)
-- ਗੱਲਬਾਤ ਸਟੋਰੇਜ ਨੂੰ ਇਨਕ੍ਰਿਪਟ ਕੀਤਾ
-- ਸੁਰੱਖਿਅਤ ਪ੍ਰਮਾਣ ਪੱਤਰ ਪ੍ਰਬੰਧਨ
+ਜੇ ਤੁਸੀਂ ਪਹਿਲਾਂ ਪੁਰਾਣਾ ਸੰਸਕਰਣ ਚਲਾਇਆ ਹੈ, ਤਾਂ ਸਰੋਤ ਵਿੱਚ ਡਿਫਾਲਟ ਬਦਲਣ ਨਾਲ
+ਸੰਭਾਲੀ ਹੋਈ ਮਾਡਲ ਚੋਣ ਨਹੀਂ ਬਦਲਦੀ। ਐਪਲੀਕੇਸ਼ਨ ਬੰਦ ਹੋਣ 'ਤੇ, ਬੈਕਅੱਪ ਲਓ ਅਤੇ ਇਸਦੀ
+ਨੂੰ `config.json` ਜਾਂ `Foundry Local Chat` ਫੋਲਡਰ ਵਿੱਚੋਂ
+`foundry-local-chat-windows11` ਦੇ ਅਧੀਨ `%APPDATA%` ਹਟਾ ਕੇ ਸੈਟਿੰਗਾਂ
+ਅਤੇ ਇਤਿਹਾਸ ਰੀਸੈੱਟ ਕਰੋ। ਸਹੀ ਫੋਲਡਰ ਨਾਮ ਇਸ ਗੱਲ 'ਤੇ ਨਿਰਭਰ ਕਰਦਾ ਹੈ ਕਿ Electron ਕਿਵੇਂ ਚਲਾਇਆ ਗਿਆ ਸੀ।
 
-### ਐਪਲੀਕੇਸ਼ਨ ਸੁਰੱਖਿਆ
-- ਸੈਂਡਬਾਕਸਡ ਰੇਂਡਰਰ ਪ੍ਰੋਸੈਸ
-- Content Security Policy (CSP)
-- ਕੋਈ ਰਿਮੋਟ ਕੋਡ ਐਗਜ਼ਿਕਿਊਸ਼ਨ ਨਹੀਂ
-- ਸੁਰੱਖਿਅਤ IPC ਸੰਚਾਰ
+ਕਲਾਉਡ 'ਤੇ ਬਦਲਣਾ, ਗੱਲਬਾਤ ਐਕਸਪੋਰਟ, Mica ਪ੍ਰਭਾਵ, ਆਟੋਮੈਟਿਕ ਅੱਪਡੇਟ ਅਤੇ
+ਐਂਡ-ਟੂ-ਐਂਡ ਟੈਸਟ ਇਸ ਨਮੂਨੇ ਵਿੱਚ ਲਾਗੂ ਜਾਂ ਕੌਂਫਿਗਰ ਨਹੀਂ ਕੀਤੇ ਗਏ ਹਨ। ਇਸਦੀ
+Content Security Policy ਰੇਂਡਰਰ ਦੇ ਨੈੱਟਵਰਕ ਕਨੈਕਸ਼ਨ ਰੋਕਦੀ ਹੈ; ਮਾਡਲ ਬੇਨਤੀਆਂ
+ਸਿਰਫ਼ ਮੁੱਖ ਪ੍ਰਕਿਰਿਆ ਵੱਲੋਂ ਭੇਜੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।
 
-## ਸਮੱਸਿਆ ਹੱਲ
+## ਹੋਰ ਸਿੱਖਣਾ ਜਾਰੀ ਰੱਖੋ
 
-### ਆਮ ਸਮੱਸਿਆਵਾਂ
-
-**Foundry Local ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਰਿਹਾ**
-```powershell
-# Check service status
-foundry status
-
-# Restart service
-foundry restart
-
-# Check logs
-foundry logs
-```
-
-**ਮਾਡਲ ਲੋਡ ਕਰਨ ਦੀਆਂ ਗਲਤੀਆਂ**
-- ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਕਾਫ਼ੀ ਡਿਸਕ ਸਪੇਸ ਹੈ
-- ਡਾਊਨਲੋਡ ਲਈ ਇੰਟਰਨੈਟ ਕਨੈਕਸ਼ਨ ਚੈੱਕ ਕਰੋ
-- GPU ਡਰਾਈਵਰ ਅਪਡੇਟ ਕੀਤੇ ਹਨ ਜਾਂ ਨਹੀਂ
-- ਵੱਖਰੇ ਮਾਡਲ ਵੈਰੀਐਂਟਸ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ
-
-**ਪ੍ਰਦਰਸ਼ਨ ਸਮੱਸਿਆਵਾਂ**
-- ਸਿਸਟਮ ਸਰੋਤਾਂ ਦੀ ਮਾਨੀਟਰਿੰਗ ਕਰੋ
-- ਮਾਡਲ ਸੈਟਿੰਗਸ ਨੂੰ ਅਨੁਕੂਲ ਕਰੋ
-- ਹਾਰਡਵੇਅਰ ਐਕਸਲੇਰੇਸ਼ਨ ਚਾਲੂ ਕਰੋ
-- ਹੋਰ ਸਰੋਤ-ਗ੍ਰਾਹਕ ਐਪਲੀਕੇਸ਼ਨ ਬੰਦ ਕਰੋ
-
-### ਡੀਬੱਗ ਮੋਡ
-ਵਾਤਾਵਰਣ ਵੈਰੀਏਬਲ ਸੈਟ ਕਰਕੇ ਡੀਬੱਗ ਲੌਗਿੰਗ ਚਾਲੂ ਕਰੋ:
-```powershell
-$env:DEBUG="foundry:*"
-$env:FOUNDRY_LOG_LEVEL="debug"
-```
-
-## ਯੋਗਦਾਨ
-
-### ਵਿਕਾਸ ਸੈਟਅੱਪ
-1. ਰਿਪੋਜ਼ਟਰੀ ਨੂੰ ਫੋਰਕ ਕਰੋ
-2. ਇੱਕ ਫੀਚਰ ਬ੍ਰਾਂਚ ਬਣਾਓ
-3. Dependencies ਇੰਸਟਾਲ ਕਰੋ: `npm install`
-4. ਬਦਲਾਅ ਕਰੋ ਅਤੇ ਟੈਸਟ ਕਰੋ
-5. ਇੱਕ ਪੁਲ ਰਿਕਵੇਸਟ ਸਬਮਿਟ ਕਰੋ
-
-### ਕੋਡ ਸ਼ੈਲੀ
-- ESLint ਕਨਫਿਗਰੇਸ਼ਨ ਪ੍ਰਦਾਨ ਕੀਤਾ ਗਿਆ
-- Prettier ਕੋਡ ਫਾਰਮੈਟਿੰਗ ਲਈ
-- TypeScript ਟਾਈਪ ਸੇਫਟੀ ਲਈ
-- JSDoc ਟਿੱਪਣੀਆਂ ਦਸਤਾਵੇਜ਼ ਲਈ
-
-## ਸਿੱਖਣ ਦੇ ਨਤੀਜੇ
-
-ਇਹ ਸੈਂਪਲ ਪੂਰਾ ਕਰਨ ਤੋਂ ਬਾਅਦ, ਤੁਸੀਂ ਸਮਝ ਜਾਵੋਗੇ:
-
-1. **Windows 11 ਨੈਟਿਵ ਵਿਕਾਸ**
-   - Fluent Design System ਦੀ ਅਮਲਵਾਰੀ
-   - ਨੈਟਿਵ Windows ਇੰਟੀਗ੍ਰੇਸ਼ਨ
-   - Electron ਸੁਰੱਖਿਆ ਦੇ ਸ੍ਰੇਸ਼ਠ ਅਭਿਆਸ
-
-2. **AI ਮਾਡਲ ਇੰਟੀਗ੍ਰੇਸ਼ਨ**
-   - Foundry Local ਸੇਵਾ ਆਰਚਿਟੈਕਚਰ
-   - ਮਾਡਲ ਲਾਈਫਸਾਈਕਲ ਪ੍ਰਬੰਧਨ
-   - ਪ੍ਰਦਰਸ਼ਨ ਮਾਨੀਟਰਿੰਗ ਅਤੇ ਅਨੁਕੂਲਤਾ
-
-3. **ਰੀਅਲ-ਟਾਈਮ ਚੈਟ ਸਿਸਟਮ**
-   - ਸਟ੍ਰੀਮਿੰਗ ਜਵਾਬ ਸੰਭਾਲ
-   - ਗੱਲਬਾਤ ਦੀ ਸਥਿਤੀ ਪ੍ਰਬੰਧਨ
-   - ਉਪਭੋਗਤਾ ਅਨੁਭਵ ਪੈਟਰਨ
-
-4. **ਉਤਪਾਦਨ ਐਪਲੀਕੇਸ਼ਨ ਵਿਕਾਸ**
-   - ਗਲਤੀ ਸੰਭਾਲ ਅਤੇ ਬਹਾਲੀ
-   - ਪ੍ਰਦਰਸ਼ਨ ਅਨੁਕੂਲਤਾ
-   - ਸੁਰੱਖਿਆ ਵਿਚਾਰ
-   - ਟੈਸਟਿੰਗ ਰਣਨੀਤੀਆਂ
-
-## ਅਗਲੇ ਕਦਮ
-
-- **ਸੈਂਪਲ 09**: ਮਲਟੀ-ਏਜੰਟ ਓਰਕੇਸਟ੍ਰੇਸ਼ਨ ਸਿਸਟਮ
-- **ਸੈਂਪਲ 10**: Foundry Local ਨੂੰ ਟੂਲਜ਼ ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਵਜੋਂ
-- **ਉੱਚਤ ਵਿਸ਼ੇ**: ਕਸਟਮ ਮਾਡਲ ਫਾਈਨ-ਟਿਊਨਿੰਗ
-- **ਡਿਪਲੌਇਮੈਂਟ**: ਇੰਟਰਪ੍ਰਾਈਜ਼ ਡਿਪਲੌਇਮੈਂਟ ਪੈਟਰਨ
-
-## ਲਾਇਸੰਸ
-
-ਇਹ ਸੈਂਪਲ Microsoft Foundry Local ਪ੍ਰੋਜੈਕਟ ਦੇ ਸਮਾਨ ਲਾਇਸੰਸ ਦੀ ਪਾਲਣਾ ਕਰਦਾ ਹੈ।
+ਹੇਠਾਂ ਦਿੱਤੇ [ਨਮੂਨਾ 09](../09/README.md) ਨੂੰ ਵੇਖੋ, ਜੋ ਮਲਟੀ-ਏਜੰਟ ਔਰਕੇਸਟ੍ਰੇਸ਼ਨ ਲਈ ਹੈ, ਜਾਂ
+[ਨਮੂਨਾ 10](../10/README.md) ਨੂੰ, ਜੋ ਟੂਲ ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਲਈ ਹੈ। SDK API ਲਈ ਵੇਖੋ
+[Foundry Local JavaScript SDK v2 ਦਸਤਾਵੇਜ਼](https://github.com/microsoft/Foundry-Local/tree/v2.5.0/sdk_v2/js).
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ਅਸਵੀਕਾਰੋਪਣ**:
+ਇਸ ਦਸਤਾਵੇਜ਼ ਦਾ ਅਨੁਵਾਦ ਏਆਈ ਅਨੁਵਾਦ ਸੇਵਾ [Co-op Translator](https://github.com/Azure/co-op-translator) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਕੀਤਾ ਗਿਆ ਹੈ। ਜਦੋਂ ਕਿ ਅਸੀਂ ਸਹੀਤਾਵਾਂ ਲਈ ਯਤਨਸ਼ੀਲ ਹਾਂ, ਕਿਰਪਾ ਕਰਕੇ ਧਿਆਨ ਰੱਖੋ ਕਿ ਸਵੈਚਾਲਿਤ ਅਨੁਵਾਦਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਜਾਂ ਅਸਮੱਤਿਆਵਾਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਮੂਲ ਦਸਤਾਵੇਜ਼ ਆਪਣੀ ਮੂਲ ਭਾਸ਼ਾ ਵਿੱਚ ਅਧਿਕਾਰਕ ਸਰੋਤ ਮੰਨਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਜਰੂਰੀ ਜਾਣਕਾਰੀ ਲਈ, ਪੇਸ਼ੇਵਰ ਮਨੁੱਖੀ ਅਨੁਵਾਦ ਦੀ ਸਿਫ਼ਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਅਸੀਂ ਇਸ ਅਨੁਵਾਦ ਦੇ ਉਪਯੋਗ ਤੋਂ ਪੈਦਾ ਹੋਣ ਵਾਲੀਆਂ ਕਿਸੇ ਵੀ ਗਲਤਫਹਿਮੀਆਂ ਜਾਂ ਗਲਤ ਵਿਆਖਿਆਵਾਂ ਲਈ ਜਵਾਬਦੇਹ ਨਹੀਂ ਹਾਂ।
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

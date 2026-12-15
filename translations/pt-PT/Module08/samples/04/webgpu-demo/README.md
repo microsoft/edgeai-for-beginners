@@ -1,25 +1,25 @@
-# Demonstração WebGPU + ONNX Runtime
+# Demonstração de WebGPU + ONNX Runtime
 
-Esta demonstração mostra como executar modelos de IA diretamente no navegador utilizando WebGPU para aceleração de hardware e ONNX Runtime Web.
+Esta demonstração mostra como executar modelos de IA diretamente no browser, utilizando WebGPU para aceleração por hardware e ONNX Runtime Web.
 
-## O Que Esta Demonstração Apresenta
+## O que esta demonstração mostra
 
-- **IA no navegador**: Executa modelos inteiramente no navegador
-- **Aceleração com WebGPU**: Inferência acelerada por hardware, quando disponível
+- **IA no browser**: Executar modelos inteiramente no browser
+- **Aceleração WebGPU**: Inferência acelerada por hardware, quando disponível
 - **Privacidade em primeiro lugar**: Nenhum dado sai do seu dispositivo
-- **Sem instalação**: Funciona em qualquer navegador compatível
-- **Fallback automático**: Recorre ao CPU se o WebGPU não estiver disponível
+- **Sem instalação**: Funciona em qualquer browser compatível
+- **Alternativa automática**: Utiliza a CPU como alternativa se o WebGPU não estiver disponível
 
 ## Requisitos
 
-**Compatibilidade do Navegador:**
+**Compatibilidade com browsers:**
 - Chrome/Edge 113+ com WebGPU ativado
-- Verificar status do WebGPU: `chrome://gpu`
-- Ativar WebGPU: `chrome://flags/#enable-unsafe-webgpu`
+- Verificar o estado do WebGPU: `chrome://gpu`
+- Ativar o WebGPU: `chrome://flags/#enable-unsafe-webgpu`
 
-## Executando a Demonstração
+## Executar a demonstração
 
-### Opção 1: Servidor Local (Recomendado)
+### Opção 1: Servidor local (Recomendado)
 
 ```cmd
 # Navigate to the demo directory
@@ -31,83 +31,87 @@ python -m http.server 5173
 # Open browser to http://localhost:5173
 ```
 
-### Opção 2: Servidor Live do VS Code
+### Opção 2: Live Server do VS Code
 
-1. Instale a extensão "Live Server" no VS Code
-2. Clique com o botão direito em `index.html` → "Open with Live Server"
-3. A demonstração abrirá automaticamente no navegador
+1. Instale a extensão «Live Server» no VS Code
+2. Clique com o botão direito `index.html` → «Abrir com o Live Server»
+3. A demonstração abre automaticamente no browser
 
-## O Que Você Verá
+## O que verá
 
-1. **Detecção de WebGPU**: Verifica a compatibilidade do navegador
-2. **Carregamento do Modelo**: Faz o download e inicializa o classificador MNIST
-3. **Execução de Inferência**: Realiza a previsão em dados de exemplo
-4. **Métricas de Desempenho**: Exibe o tempo de carregamento e a velocidade de inferência
-5. **Exibição de Resultados**: Confiança da previsão e saídas brutas
+1. **Deteção do WebGPU**: Verifica a compatibilidade do browser
+2. **Carregamento do modelo**: Transfere e inicializa o classificador MNIST
+3. **Execução da inferência**: Executa uma previsão com dados de exemplo
+4. **Métricas de desempenho**: Apresenta o tempo de carregamento e a velocidade de inferência
+5. **Apresentação dos resultados**: Confiança da previsão e resultados em bruto
 
-## Desempenho Esperado
+## Desempenho esperado
 
-| Provedor de Execução | Carregamento do Modelo | Inferência | Observações |
-|-----------------------|------------------------|------------|-------------|
-| **WebGPU**           | ~2-5s                 | ~10-50ms   | Acelerado por hardware |
-| **CPU (WASM)**       | ~2-5s                 | ~50-200ms  | Fallback por software |
+| Fornecedor de execução | Carregamento do modelo | Inferência | Notas |
+|-------------------|------------|-----------|-------|
+| **WebGPU** | ~2–5 s | ~10–50 ms | Acelerado por hardware |
+| **CPU (WASM)** | ~2–5 s | ~50–200 ms | Alternativa por software |
 
-## Resolução de Problemas
+## Resolução de problemas
 
-**WebGPU Não Disponível:**
-- Atualize para Chrome/Edge 113+
-- Ative o WebGPU em `chrome://flags`
-- Verifique se os drivers da GPU estão atualizados
-- A demonstração recorrerá automaticamente ao CPU
+**WebGPU não disponível:**
+- Atualize para o Chrome/Edge 113+
+- Ative o WebGPU no `chrome://flags`
+- Verifique se os controladores da GPU estão atualizados
+- A demonstração utilizará automaticamente a CPU como alternativa
 
-**Erros de Carregamento:**
-- Certifique-se de que está servindo via HTTP (não file://)
-- Verifique a conexão de rede para o download do modelo
-- Confirme que o CORS não está bloqueando o modelo ONNX
+**Erros de carregamento:**
+- Certifique-se de que está a servir através de HTTP (e não de file://)
+- Verifique a ligação à rede para transferir o modelo
+- Verifique se o CORS não está a bloquear o modelo ONNX
 
-**Problemas de Desempenho:**
-- WebGPU oferece um aumento significativo de velocidade em relação ao CPU
-- A primeira execução pode ser mais lenta devido ao download do modelo
-- Execuções subsequentes utilizam o cache do navegador
+**Problemas de desempenho:**
+- O WebGPU proporciona um aumento significativo da velocidade em relação à CPU
+- A primeira execução poderá ser mais lenta devido à transferência do modelo
+- As execuções seguintes utilizam a cache do browser
 
-## Integração com Foundry Local
+## Integração com o Foundry Local
 
-Esta demonstração WebGPU complementa o Foundry Local ao mostrar:
+Esta demonstração de WebGPU complementa o Foundry Local, mostrando:
 
-- **Inferência no lado do cliente** para máxima privacidade
-- **Capacidades offline** quando a internet não está disponível  
-- **Implementação na borda** para ambientes com recursos limitados
-- **Arquiteturas híbridas** combinando inferência local e no servidor
+- **Inferência do lado do cliente** para máxima privacidade
+- **Capacidades offline** quando não há acesso à Internet  
+- **Implementação na periferia da rede** para ambientes com recursos limitados
+- **Arquiteturas híbridas** que combinam inferência local e no servidor
 
-Para aplicações em produção, considere:
-- Usar Foundry Local para inferência no servidor
-- Usar WebGPU para pré-processamento/pós-processamento no cliente
-- Implementar roteamento inteligente entre inferência local/remota
+Para aplicações de produção, considere:
+- Utilizar o Foundry Local para inferência do lado do servidor
+- Utilizar o WebGPU para pré-processamento do lado do cliente/pós-processamento
+- Implementar encaminhamento inteligente entre inferência local/e remota
 
-## Detalhes Técnicos
+## Detalhes técnicos
 
-**Modelo Utilizado:**
-- Classificador de dígitos MNIST (formato ONNX)
-- Entrada: Imagens em escala de cinza 28x28
-- Saída: Distribuição de probabilidade de 10 classes
-- Tamanho: ~500KB (download rápido)
+**Modelo utilizado:**
+- Classificador de dígitos MNIST (Formato ONNX)
+- Entrada: imagens em escala de cinzentos de 28x28
+- Saída: distribuição de probabilidades em 10 classes
+- Tamanho: ~500 KB (transferência rápida)
 
 **ONNX Runtime Web:**
-- Provedor de execução WebGPU para aceleração por GPU
-- Provedor de execução WASM para fallback no CPU
-- Otimização automática e otimização de gráficos
+- Fornecedor de execução WebGPU para aceleração por GPU
+- Fornecedor de execução WASM como alternativa por CPU
+- Otimização automática e otimização do grafo
 
-**APIs do Navegador:**
+**APIs do browser:**
 - WebGPU para acesso ao hardware
 - Web Workers para processamento em segundo plano (melhoria futura)
 - WebAssembly para computação eficiente
 
-## Próximos Passos
+## Próximos passos
 
 - Experimente com modelos ONNX personalizados
-- Implemente upload de imagens reais e classificação
-- Adicione inferência em streaming para modelos maiores
-- Integre com entrada de câmara/microfone
+- Implemente o carregamento e a classificação de imagens reais
+- Adicione inferência em fluxo para modelos maiores
+- Integre com a câmara/e o microfone
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
