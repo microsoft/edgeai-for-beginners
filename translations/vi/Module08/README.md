@@ -1,46 +1,46 @@
-# Module 08: Thực hành với Microsoft Foundry Local - Bộ công cụ hoàn chỉnh dành cho nhà phát triển
+# Mô-đun 08: Thực hành với Microsoft Foundry Local - Bộ công cụ dành cho nhà phát triển hoàn chỉnh
 
 ## Tổng quan
 
-[Microsoft Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) đại diện cho thế hệ tiếp theo của phát triển AI tại thiết bị, cung cấp cho các nhà phát triển các công cụ mạnh mẽ để xây dựng, triển khai và mở rộng ứng dụng AI tại chỗ, đồng thời duy trì tích hợp liền mạch với Azure AI Foundry. Module này cung cấp hướng dẫn toàn diện về Foundry Local từ cài đặt đến phát triển tác nhân nâng cao.
+[Microsoft Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) đại diện cho thế hệ phát triển AI biên tiếp theo, cung cấp cho nhà phát triển các công cụ mạnh mẽ để xây dựng, triển khai và mở rộng ứng dụng AI cục bộ, đồng thời duy trì khả năng tích hợp liền mạch với Azure AI Foundry. Mô-đun này trình bày toàn diện về Foundry Local, từ cài đặt đến phát triển tác tử nâng cao.
 
-**Công nghệ chính:**
-- Microsoft Foundry Local CLI và SDK
+**Các công nghệ chính:**
+- CLI và SDK của Microsoft Foundry Local
 - Tích hợp Azure AI Foundry
 - Suy luận mô hình trên thiết bị
-- Bộ nhớ đệm và tối ưu hóa mô hình tại chỗ
-- Kiến trúc dựa trên tác nhân
+- Lưu vào bộ nhớ đệm và tối ưu hóa mô hình cục bộ
+- Kiến trúc dựa trên tác tử
 
 ## Mục tiêu học tập
 
-Khi hoàn thành module này, bạn sẽ:
+Sau khi hoàn thành mô-đun này, bạn sẽ có thể:
 
-- **Thành thạo Foundry Local**: Cài đặt, cấu hình và tối ưu hóa cho phát triển trên Windows 11
-- **Triển khai nhiều mô hình**: Chạy các mô hình phi, qwen, deepseek và GPT tại chỗ bằng lệnh CLI
-- **Xây dựng giải pháp sản xuất**: Tạo ứng dụng AI với kỹ thuật nhắc nâng cao và tích hợp dữ liệu
+- **Thành thạo Foundry Local**: Cài đặt, cấu hình và tối ưu hóa cho hoạt động phát triển trên Windows 11
+- **Triển khai nhiều mô hình đa dạng**: Chạy cục bộ các mô hình phi, qwen, deepseek và GPT bằng lệnh CLI
+- **Xây dựng giải pháp sẵn sàng cho môi trường thực tế**: Tạo ứng dụng AI với kỹ thuật thiết kế lời nhắc nâng cao và tích hợp dữ liệu
 - **Tận dụng hệ sinh thái mã nguồn mở**: Tích hợp các mô hình Hugging Face và đóng góp từ cộng đồng
-- **Phát triển tác nhân AI**: Xây dựng các tác nhân thông minh với khả năng định hướng và điều phối
-- **Áp dụng các mẫu doanh nghiệp**: Tạo giải pháp AI mô-đun, có khả năng mở rộng để triển khai sản xuất
+- **Phát triển tác tử AI**: Xây dựng tác tử thông minh có khả năng neo dữ liệu và điều phối
+- **Triển khai các mô hình mẫu dành cho doanh nghiệp**: Tạo giải pháp AI mô-đun, có khả năng mở rộng để triển khai trong môi trường thực tế
 
 ## Cấu trúc buổi học
 
 ### [1: Bắt đầu với Foundry Local](./01.FoundryLocalSetup.md)
 **Trọng tâm**: Cài đặt, thiết lập CLI, triển khai mô hình và tối ưu hóa phần cứng
 
-**Chủ đề chính**: Cài đặt hoàn chỉnh • Lệnh CLI • Bộ nhớ đệm mô hình • Tăng tốc phần cứng • Triển khai nhiều mô hình
+**Chủ đề chính**: Cài đặt đầy đủ • Lệnh CLI • Lưu mô hình vào bộ nhớ đệm • Tăng tốc phần cứng • Triển khai nhiều mô hình
 
-**Mẫu**: [REST Chat Quickstart](./samples/01/README.md) • [Tích hợp OpenAI SDK](./samples/02/README.md) • [Khám phá & Đánh giá mô hình](./samples/03/README.md)
+**Ví dụ mẫu**: [Hướng dẫn nhanh về REST Chat](./samples/01/README.md) • [Tích hợp OpenAI SDK](./samples/02/README.md) • [Khám phá và đo hiệu năng mô hình](./samples/03/README.md)
 
 **Thời lượng**: 2-3 giờ | **Cấp độ**: Người mới bắt đầu
 
 ---
 
 ### [2: Xây dựng giải pháp AI với Azure AI Foundry](./02.AzureAIFoundryIntegration.md)
-**Trọng tâm**: Kỹ thuật nhắc nâng cao, tích hợp dữ liệu và kết nối đám mây
+**Trọng tâm**: Thiết kế lời nhắc nâng cao, tích hợp dữ liệu và kết nối đám mây
 
-**Chủ đề chính**: Kỹ thuật nhắc • Tích hợp dữ liệu • Quy trình Azure • Tối ưu hóa hiệu suất • Giám sát
+**Chủ đề chính**: Thiết kế lời nhắc • Tích hợp dữ liệu • Quy trình Azure • Tối ưu hóa hiệu năng • Giám sát
 
-**Mẫu**: [Ứng dụng Chainlit RAG](./samples/04/README.md)
+**Ví dụ mẫu**: [Ứng dụng RAG với Chainlit](./samples/04/README.md)
 
 **Thời lượng**: 2-3 giờ | **Cấp độ**: Trung cấp
 
@@ -49,203 +49,207 @@ Khi hoàn thành module này, bạn sẽ:
 ### [3: Mô hình mã nguồn mở với Foundry Local](./03.OpenSourceModels.md)
 **Trọng tâm**: Tích hợp Hugging Face, chiến lược BYOM và mô hình cộng đồng
 
-**Chủ đề chính**: Tích hợp HuggingFace • Mang mô hình của riêng bạn • Thông tin từ Model Mondays • Đóng góp cộng đồng • Lựa chọn mô hình
+**Chủ đề chính**: Tích hợp HuggingFace • Mang mô hình của riêng bạn • Thông tin chuyên sâu từ Model Mondays • Đóng góp cộng đồng • Lựa chọn mô hình
 
-**Mẫu**: [Điều phối đa tác nhân](./samples/05/README.md)
+**Ví dụ mẫu**: [Điều phối nhiều tác tử](./samples/05/README.md)
 
 **Thời lượng**: 2-3 giờ | **Cấp độ**: Trung cấp
 
 ---
 
-### [4: Khám phá mô hình tiên tiến](./04.CuttingEdgeModels.md)
-**Trọng tâm**: LLMs vs SLMs, triển khai EdgeAI và các bản demo nâng cao
+### [4: Khám phá các mô hình tiên tiến](./04.CuttingEdgeModels.md)
+**Trọng tâm**: LLM so với SLM, triển khai EdgeAI và bản minh họa nâng cao
 
-**Chủ đề chính**: So sánh mô hình • Suy luận tại thiết bị vs đám mây • Phi + ONNX Runtime • Ứng dụng Chainlit RAG • Tối ưu hóa WebGPU
+**Chủ đề chính**: So sánh mô hình • Suy luận biên so với đám mây • Phi + ONNX Runtime • Ứng dụng RAG với Chainlit • Tối ưu hóa WebGPU
 
-**Mẫu**: [Router Mô hình như Công cụ](./samples/06/README.md)
-
-**Thời lượng**: 3-4 giờ | **Cấp độ**: Nâng cao
-
----
-
-### [5: Xây dựng tác nhân AI nhanh chóng](./05.AIPoweredAgents.md)
-**Trọng tâm**: Kiến trúc tác nhân, nhắc hệ thống, định hướng và điều phối
-
-**Chủ đề chính**: Mẫu thiết kế tác nhân • Kỹ thuật nhắc hệ thống • Kỹ thuật định hướng • Hệ thống đa tác nhân • Triển khai sản xuất
-
-**Mẫu**: [Điều phối đa tác nhân](./samples/05/README.md) • [Hệ thống đa tác nhân nâng cao](./samples/09/README.md)
+**Ví dụ mẫu**: [Bộ định tuyến Models-as-Tools](./samples/06/README.md)
 
 **Thời lượng**: 3-4 giờ | **Cấp độ**: Nâng cao
 
 ---
 
-### [6: Foundry Local - Mô hình như Công cụ](./06.ModelsAsTools.md)
-**Trọng tâm**: Giải pháp AI mô-đun, mở rộng doanh nghiệp và mẫu sản xuất
+### [5: Xây dựng tác tử tích hợp AI nhanh chóng](./05.AIPoweredAgents.md)
+**Trọng tâm**: Kiến trúc tác tử, lời nhắc hệ thống, neo dữ liệu và điều phối
 
-**Chủ đề chính**: Mô hình như công cụ • Triển khai tại thiết bị • Tích hợp SDK/API • Kiến trúc doanh nghiệp • Chiến lược mở rộng
+**Chủ đề chính**: Mẫu thiết kế tác tử • Thiết kế lời nhắc hệ thống • Kỹ thuật neo dữ liệu • Hệ thống nhiều tác tử • Triển khai trong môi trường thực tế
 
-**Mẫu**: [Router Mô hình như Công cụ](./samples/06/README.md) • [Khung công cụ Foundry](./samples/10/README.md)
+**Ví dụ mẫu**: [Điều phối nhiều tác tử](./samples/05/README.md) • [Hệ thống nhiều tác tử nâng cao](./samples/09/README.md)
+
+**Thời lượng**: 3-4 giờ | **Cấp độ**: Nâng cao
+
+---
+
+### [6: Foundry Local - Mô hình làm công cụ](./06.ModelsAsTools.md)
+**Trọng tâm**: Giải pháp AI mô-đun, mở rộng quy mô doanh nghiệp và các mẫu triển khai thực tế
+
+**Chủ đề chính**: Mô hình làm công cụ • Triển khai trên thiết bị • SDK/Tích hợp API • Kiến trúc doanh nghiệp • Chiến lược mở rộng quy mô
+
+**Ví dụ mẫu**: [Bộ định tuyến Models-as-Tools](./samples/06/README.md) • [Khung công cụ Foundry](./samples/10/README.md)
 
 **Thời lượng**: 3-4 giờ | **Cấp độ**: Chuyên gia
 
 ---
 
-### [7: Mẫu tích hợp API trực tiếp](./samples/07/README.md)
-**Trọng tâm**: Tích hợp API REST thuần túy không phụ thuộc SDK để kiểm soát tối đa
+### [7: Các mẫu tích hợp API trực tiếp](./samples/07/README.md)
+**Trọng tâm**: Tích hợp API REST thuần túy, không phụ thuộc SDK để kiểm soát tối đa
 
-**Chủ đề chính**: Triển khai HTTP client • Xác thực tùy chỉnh • Giám sát sức khỏe mô hình • Phản hồi streaming • Xử lý lỗi sản xuất
+**Chủ đề chính**: Triển khai máy khách HTTP • Xác thực tùy chỉnh • Giám sát tình trạng mô hình • Phản hồi truyền trực tuyến • Xử lý lỗi trong môi trường thực tế
 
-**Mẫu**: [API Client trực tiếp](./samples/07/README.md)
+**Ví dụ mẫu**: [Máy khách API trực tiếp](./samples/07/README.md)
 
 **Thời lượng**: 2-3 giờ | **Cấp độ**: Trung cấp
 
 ---
 
-### [8: Ứng dụng chat gốc Windows 11](./samples/08/README.md)
-**Trọng tâm**: Xây dựng ứng dụng chat gốc hiện đại với tích hợp Foundry Local
+### [8: Ứng dụng trò chuyện gốc trên Windows 11](./samples/08/README.md)
+**Trọng tâm**: Xây dựng ứng dụng trò chuyện gốc hiện đại có tích hợp Foundry Local
 
-**Chủ đề chính**: Phát triển Electron • Hệ thống thiết kế Fluent • Tích hợp gốc Windows • Streaming thời gian thực • Thiết kế giao diện chat
+**Chủ đề chính**: Phát triển Electron • Fluent Design System • Tích hợp gốc Windows • Truyền trực tuyến theo thời gian thực • Thiết kế giao diện trò chuyện
 
-**Mẫu**: [Ứng dụng chat Windows 11](./samples/08/README.md)
+**Ví dụ mẫu**: [Ứng dụng trò chuyện Windows 11](./samples/08/README.md)
 
 **Thời lượng**: 3-4 giờ | **Cấp độ**: Nâng cao
 
 ---
 
-### [9: Điều phối đa tác nhân nâng cao](./samples/09/README.md)
-**Trọng tâm**: Phối hợp tác nhân phức tạp, phân công nhiệm vụ chuyên biệt và quy trình làm việc AI hợp tác
+### [9: Điều phối nhiều tác tử nâng cao](./samples/09/README.md)
+**Trọng tâm**: Phối hợp tác tử tinh vi, phân công nhiệm vụ chuyên biệt và quy trình AI cộng tác
 
-**Chủ đề chính**: Phối hợp tác nhân thông minh • Mẫu gọi hàm • Giao tiếp giữa các tác nhân • Điều phối quy trình làm việc • Cơ chế đảm bảo chất lượng
+**Chủ đề chính**: Phối hợp tác tử thông minh • Mẫu gọi hàm • Giao tiếp giữa các tác tử • Điều phối quy trình • Cơ chế đảm bảo chất lượng
 
-**Mẫu**: [Hệ thống đa tác nhân nâng cao](./samples/09/README.md)
+**Ví dụ mẫu**: [Hệ thống nhiều tác tử nâng cao](./samples/09/README.md)
 
 **Thời lượng**: 4-5 giờ | **Cấp độ**: Chuyên gia
 
 ---
 
-### [10: Foundry Local như Khung công cụ](./samples/10/README.md)
+### [10: Foundry Local làm khung công cụ](./samples/10/README.md)
 **Trọng tâm**: Kiến trúc ưu tiên công cụ để tích hợp Foundry Local vào các ứng dụng và khung hiện có
 
-**Chủ đề chính**: Tích hợp LangChain • Chức năng Semantic Kernel • Khung API REST • Công cụ CLI • Tích hợp Jupyter • Mẫu triển khai sản xuất
+**Chủ đề chính**: Tích hợp LangChain • Hàm Semantic Kernel • Khung API REST • Công cụ CLI • Tích hợp Jupyter • Mẫu triển khai trong môi trường thực tế
 
-**Mẫu**: [Khung công cụ Foundry](./samples/10/README.md)
+**Ví dụ mẫu**: [Khung công cụ Foundry](./samples/10/README.md)
 
 **Thời lượng**: 4-5 giờ | **Cấp độ**: Chuyên gia
 
-## Yêu cầu trước
+## Điều kiện tiên quyết
+
+Theo mặc định, Foundry Local gán một cổng động. Các ví dụ Python sử dụng
+SDK v2 sẽ khởi chạy dịch vụ HTTP tùy chọn và đọc URL của dịch vụ từ `manager.urls`; các ứng dụng bên ngoài
+có thể cần cổng được hiển thị bởi `foundry server status`.
 
 ### Yêu cầu hệ thống
-- **Hệ điều hành**: Windows 11 (22H2 hoặc mới hơn)
-- **Bộ nhớ**: RAM 16GB (khuyến nghị 32GB cho các mô hình lớn hơn)
-- **Dung lượng lưu trữ**: 50GB trống để lưu trữ mô hình
-- **Phần cứng**: Thiết bị hỗ trợ NPU được khuyến nghị (Copilot+ PC), GPU tùy chọn
-- **Mạng**: Internet tốc độ cao để tải mô hình ban đầu
+- **Hệ điều hành**: Windows 11 (22H2 trở lên)
+- **Bộ nhớ**: RAM 16GB (Khuyến nghị 32GB cho các mô hình lớn hơn)
+- **Dung lượng lưu trữ**: Còn trống 50GB để lưu mô hình vào bộ nhớ đệm
+- **Phần cứng**: Khuyến nghị thiết bị có NPU (Copilot+ PC), GPU không bắt buộc
+- **Mạng**: Kết nối internet tốc độ cao để tải mô hình lần đầu
 
 ### Môi trường phát triển
-- Visual Studio Code với tiện ích mở rộng AI Toolkit
-- Python 3.10+ và pip
-- Git để kiểm soát phiên bản
+- Visual Studio Code với phần mở rộng AI Toolkit
+- Python 3.11–3.13 và pip (tương thích với các yêu cầu dùng chung của Module08)
+- Git để quản lý phiên bản
 - PowerShell hoặc Command Prompt
-- Azure CLI (tùy chọn cho tích hợp đám mây)
+- Azure CLI (không bắt buộc, dùng cho tích hợp đám mây)
 
-### Kiến thức yêu cầu
-- Hiểu cơ bản về các khái niệm AI/ML
+### Kiến thức tiên quyết
+- Hiểu biết cơ bản về AI/các khái niệm ML
 - Quen thuộc với dòng lệnh
 - Kiến thức cơ bản về lập trình Python
-- Khái niệm REST API
-- Kiến thức cơ bản về nhắc và suy luận mô hình
+- Các khái niệm về REST API
+- Kiến thức cơ bản về tạo lời nhắc và suy luận mô hình
 
-## Lộ trình module
+## Tiến trình mô-đun
 
-**Thời gian ước tính tổng cộng**: 30-38 giờ
+**Tổng thời lượng ước tính các phần**: 28-38 giờ nếu cộng thời lượng ước tính của cả mười phần. Một số phần dùng lại cùng ví dụ mẫu, vì vậy tổng thời lượng này không thể hiện thời gian cần thiết để hoàn thành mỗi ví dụ mẫu duy nhất một lần.
 
-| Buổi học | Khu vực trọng tâm | Mẫu | Thời gian | Độ phức tạp |
-|----------|-------------------|------|-----------|-------------|
-|  1 | Cài đặt & Cơ bản | 01, 02, 03 | 2-3 giờ | Người mới bắt đầu |
+| Buổi | Trọng tâm | Ví dụ mẫu | Thời gian | Độ phức tạp |
+|---------|------------|---------|------|------------|
+|  1 | Thiết lập và kiến thức cơ bản | 01, 02, 03 | 2-3 giờ | Người mới bắt đầu |
 |  2 | Giải pháp AI | 04 | 2-3 giờ | Trung cấp |
 |  3 | Mã nguồn mở | 05 | 2-3 giờ | Trung cấp |
 |  4 | Mô hình nâng cao | 06 | 3-4 giờ | Nâng cao |
-|  5 | Tác nhân AI | 05, 09 | 3-4 giờ | Nâng cao |
+|  5 | Tác tử AI | 05, 09 | 3-4 giờ | Nâng cao |
 |  6 | Công cụ doanh nghiệp | 06, 10 | 3-4 giờ | Chuyên gia |
 |  7 | Tích hợp API trực tiếp | 07 | 2-3 giờ | Trung cấp |
-|  8 | Ứng dụng chat Windows 11 | 08 | 3-4 giờ | Nâng cao |
-|  9 | Điều phối đa tác nhân nâng cao | 09 | 4-5 giờ | Chuyên gia |
+|  8 | Ứng dụng trò chuyện Windows 11 | 08 | 3-4 giờ | Nâng cao |
+|  9 | Nhiều tác tử nâng cao | 09 | 4-5 giờ | Chuyên gia |
 | 10 | Khung công cụ | 10 | 4-5 giờ | Chuyên gia |
 
 ## Tài nguyên chính
 
 **Tài liệu chính thức:**
-- [Microsoft Foundry Local GitHub](https://github.com/microsoft/Foundry-Local) - Mã nguồn và mẫu chính thức
+- [GitHub Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - Mã nguồn và ví dụ mẫu chính thức
 - [Tài liệu Azure AI Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/) - Hướng dẫn cài đặt và sử dụng đầy đủ
-- [Series Model Mondays](https://aka.ms/model-mondays) - Điểm nổi bật và hướng dẫn mô hình hàng tuần
+- [Loạt bài Model Mondays](https://aka.ms/model-mondays) - Điểm nổi bật về mô hình và hướng dẫn hằng tuần
 
-**Cộng đồng & Hỗ trợ:**
-- [Thảo luận Foundry Local](https://github.com/microsoft/Foundry-Local/discussions) - Hỏi đáp cộng đồng và yêu cầu tính năng
-- [Cộng đồng nhà phát triển AI Microsoft](https://techcommunity.microsoft.com/category/artificialintelligence) - Tin tức mới nhất và thực tiễn tốt nhất
+**Cộng đồng và hỗ trợ:**
+- [Thảo luận về Foundry Local](https://github.com/microsoft/Foundry-Local/discussions) - Hỏi đáp cộng đồng và yêu cầu tính năng
+- [Cộng đồng nhà phát triển Microsoft AI](https://techcommunity.microsoft.com/category/artificialintelligence) - Tin tức mới nhất và các phương pháp hay nhất
 
 ## Kết quả học tập
 
-Khi hoàn thành module này, bạn sẽ có khả năng:
+Sau khi hoàn thành mô-đun này, bạn sẽ có thể:
 
-### Thành thạo kỹ thuật
-- **Triển khai và quản lý**: Cài đặt Foundry Local trên các môi trường phát triển và sản xuất
-- **Tích hợp mô hình**: Làm việc liền mạch với các dòng mô hình đa dạng từ Microsoft, Hugging Face và nguồn cộng đồng
-- **Xây dựng ứng dụng**: Tạo ứng dụng AI sẵn sàng sản xuất với các tính năng và tối ưu hóa nâng cao
-- **Phát triển tác nhân**: Triển khai các tác nhân AI phức tạp với định hướng, lý luận và tích hợp công cụ
+### Nắm vững kỹ thuật
+- **Triển khai và quản lý**: các bản cài đặt Foundry Local trong môi trường phát triển và sản xuất
+- **Tích hợp mô hình**: Làm việc liền mạch với nhiều dòng mô hình khác nhau từ Microsoft, Hugging Face và cộng đồng
+- **Xây dựng ứng dụng**: Tạo ứng dụng AI sẵn sàng cho môi trường thực tế với các tính năng và tối ưu hóa nâng cao
+- **Phát triển tác tử**: Triển khai các tác tử AI tinh vi với khả năng neo dữ liệu, suy luận và tích hợp công cụ
 
 ### Hiểu biết chiến lược
-- **Quyết định kiến trúc**: Đưa ra lựa chọn thông minh giữa triển khai tại thiết bị và đám mây
-- **Tối ưu hóa hiệu suất**: Tối ưu hóa hiệu suất suy luận trên các cấu hình phần cứng khác nhau
-- **Mở rộng doanh nghiệp**: Thiết kế ứng dụng có khả năng mở rộng từ nguyên mẫu tại thiết bị đến triển khai doanh nghiệp
-- **Bảo mật và quyền riêng tư**: Triển khai giải pháp AI bảo vệ quyền riêng tư với suy luận tại thiết bị
+- **Quyết định kiến trúc**: Đưa ra lựa chọn sáng suốt giữa triển khai cục bộ và trên đám mây
+- **Tối ưu hóa hiệu năng**: Tối ưu hóa hiệu năng suy luận trên nhiều cấu hình phần cứng khác nhau
+- **Mở rộng quy mô doanh nghiệp**: Thiết kế ứng dụng có thể mở rộng từ nguyên mẫu cục bộ đến triển khai cấp doanh nghiệp
+- **Quyền riêng tư và bảo mật**: Triển khai giải pháp AI bảo vệ quyền riêng tư bằng suy luận cục bộ
 
-### Khả năng đổi mới
-- **Tạo nguyên mẫu nhanh**: Nhanh chóng xây dựng và kiểm tra ý tưởng ứng dụng AI trên tất cả 10 mẫu
-- **Tích hợp cộng đồng**: Tận dụng các mô hình mã nguồn mở và đóng góp vào hệ sinh thái
-- **Mẫu nâng cao**: Triển khai các mẫu AI tiên tiến bao gồm RAG, tác nhân và tích hợp công cụ
-- **Thành thạo khung công cụ**: Tích hợp chuyên sâu với LangChain, Semantic Kernel, Chainlit và Electron
-- **Triển khai sản xuất**: Triển khai giải pháp AI có khả năng mở rộng từ nguyên mẫu tại thiết bị đến hệ thống doanh nghiệp
+### Năng lực đổi mới
+- **Tạo nguyên mẫu nhanh**: Nhanh chóng xây dựng và thử nghiệm các ý tưởng ứng dụng AI theo cả 10 mẫu ví dụ
+- **Tích hợp cộng đồng**: Tận dụng mô hình mã nguồn mở và đóng góp cho hệ sinh thái
+- **Mẫu nâng cao**: Triển khai các mẫu AI tiên tiến, bao gồm RAG, tác tử và tích hợp công cụ
+- **Thành thạo khung**: Tích hợp ở cấp chuyên gia với LangChain, Semantic Kernel, Chainlit và Electron
+- **Triển khai trong môi trường thực tế**: Triển khai giải pháp AI có khả năng mở rộng, từ nguyên mẫu cục bộ đến hệ thống doanh nghiệp
 - **Phát triển sẵn sàng cho tương lai**: Xây dựng ứng dụng sẵn sàng cho các công nghệ và mẫu AI mới nổi
 
 ## Bắt đầu
 
-1. **Thiết lập môi trường**: Đảm bảo Windows 11 với phần cứng được khuyến nghị (xem Yêu cầu trước)
-2. **Cài đặt Foundry Local**: Làm theo Buổi học 1 để cài đặt và cấu hình hoàn chỉnh
-3. **Chạy Mẫu 01**: Bắt đầu với tích hợp API REST cơ bản để xác minh thiết lập
-4. **Tiến bộ qua các mẫu**: Hoàn thành các mẫu 01-10 để thành thạo toàn diện
+1. **Thiết lập môi trường**: Đảm bảo có Windows 11 với phần cứng được khuyến nghị (xem Điều kiện tiên quyết)
+2. **Cài đặt Foundry Local**: Làm theo Buổi 1 để hoàn tất cài đặt và cấu hình
+3. **Chạy Ví dụ mẫu 01**: Bắt đầu với tích hợp REST API cơ bản để xác minh thiết lập
+4. **Tiến hành qua các ví dụ mẫu**: Hoàn thành các ví dụ mẫu 01-10 để nắm vững toàn diện
 
 ## Chỉ số thành công
 
-Theo dõi tiến trình của bạn qua tất cả 10 mẫu toàn diện:
+Theo dõi tiến trình của bạn qua cả 10 ví dụ mẫu toàn diện:
 
-### Cấp độ cơ bản (Mẫu 01-03)
+### Cấp độ nền tảng (Ví dụ mẫu 01-03)
 - [ ] Cài đặt và cấu hình Foundry Local thành công
-- [ ] Hoàn thành tích hợp API REST (Mẫu 01)
-- [ ] Triển khai tương thích OpenAI SDK (Mẫu 02)
-- [ ] Thực hiện khám phá và đánh giá mô hình (Mẫu 03)
+- [ ] Hoàn thành tích hợp REST API (Ví dụ mẫu 01)
+- [ ] Triển khai khả năng tương thích với OpenAI SDK (Ví dụ mẫu 02)
+- [ ] Khám phá và đo hiệu năng mô hình (Ví dụ mẫu 03)
 
-### Cấp độ ứng dụng (Mẫu 04-06)
+### Cấp độ ứng dụng (Ví dụ mẫu 04-06)
 - [ ] Triển khai và chạy ít nhất 4 dòng mô hình khác nhau
-- [ ] Xây dựng ứng dụng chat RAG hoạt động (Mẫu 04)
-- [ ] Tạo hệ thống điều phối đa tác nhân (Mẫu 05)
-- [ ] Triển khai định tuyến mô hình thông minh (Mẫu 06)
+- [ ] Xây dựng ứng dụng trò chuyện RAG hoạt động đầy đủ (Ví dụ mẫu 04)
+- [ ] Tạo hệ thống điều phối nhiều tác tử (Ví dụ mẫu 05)
+- [ ] Triển khai định tuyến mô hình thông minh (Ví dụ mẫu 06)
 
-### Cấp độ tích hợp nâng cao (Mẫu 07-10)
-- [ ] Xây dựng API client sẵn sàng sản xuất (Mẫu 07)
-- [ ] Phát triển ứng dụng chat gốc Windows 11 (Mẫu 08)
-- [ ] Triển khai hệ thống đa tác nhân nâng cao (Mẫu 09)
-- [ ] Tạo khung công cụ toàn diện (Mẫu 10)
+### Cấp độ tích hợp nâng cao (Ví dụ mẫu 07-10)
+- [ ] Xây dựng máy khách API sẵn sàng cho môi trường thực tế (Ví dụ mẫu 07)
+- [ ] Phát triển ứng dụng trò chuyện gốc trên Windows 11 (Ví dụ mẫu 08)
+- [ ] Triển khai hệ thống nhiều tác tử nâng cao (Ví dụ mẫu 09)
+- [ ] Tạo khung công cụ toàn diện (Ví dụ mẫu 10)
 
-### Chỉ số thành thạo
-- [ ] Chạy thành công tất cả 10 mẫu mà không gặp lỗi
-- [ ] Tùy chỉnh ít nhất 3 mẫu cho các trường hợp sử dụng cụ thể
-- [ ] Triển khai 2+ mẫu trong môi trường giống sản xuất
-- [ ] Đóng góp cải tiến hoặc mở rộng mã mẫu
-- [ ] Tích hợp các mẫu Foundry Local vào dự án cá nhân/chuyên nghiệp
+### Dấu hiệu thành thạo
+- [ ] Chạy thành công cả 10 ví dụ mẫu mà không gặp lỗi
+- [ ] Tùy chỉnh ít nhất 3 ví dụ mẫu cho các trường hợp sử dụng cụ thể
+- [ ] Triển khai hơn 2 ví dụ mẫu trong môi trường gần giống thực tế
+- [ ] Đóng góp cải tiến hoặc phần mở rộng cho mã ví dụ mẫu
+- [ ] Tích hợp các mẫu Foundry Local vào các dự án/cá nhân và chuyên môn
 
-## Hướng dẫn bắt đầu nhanh - Tất cả 10 mẫu
+## Hướng dẫn bắt đầu nhanh - Cả 10 ví dụ mẫu
 
-### Thiết lập môi trường (Yêu cầu cho tất cả mẫu)
+### Thiết lập môi trường (Bắt buộc cho tất cả ví dụ mẫu)
 
 ```powershell
 # 1. Clone and navigate to Module08
@@ -261,53 +265,44 @@ pip install -r requirements.txt
 # 4. Install Foundry Local (if not already installed)
 winget install Microsoft.FoundryLocal
 
-# 5. Verify Foundry Local installation
+# 5. Verify Foundry Local and its catalog
 foundry --version
-foundry model list
+foundry model ls
 ```
 
-### Mẫu cơ bản (01-06)
+### Các ví dụ mẫu nền tảng cốt lõi (01-06)
 
-**Mẫu 01: REST Chat Quickstart**
+**Ví dụ mẫu 01: Hướng dẫn nhanh về REST Chat**
 ```powershell
-# Start Foundry Local service
-foundry model run phi-4-mini
-
-# Run REST chat demo
+# The SDK downloads/loads its catalog model and starts the optional HTTP service.
 python samples/01/chat_quickstart.py
 ```
 
-**Mẫu 02: Tích hợp OpenAI SDK**
+**Ví dụ mẫu 02: Tích hợp OpenAI SDK**
 ```powershell
-# Ensure model is running
-foundry status
-
 # Run SDK demo
 python samples/02/sdk_quickstart.py
 ```
 
-**Mẫu 03: Khám phá & Đánh giá mô hình**
+**Ví dụ mẫu 03: Khám phá và đo hiệu năng mô hình**
 ```powershell
 # Run comprehensive model testing
 samples/03/list_and_bench.cmd
 
 # Or run individual components
-foundry model list --available
-foundry model download qwen2.5-0.5b
-foundry model benchmark phi-4-mini
+foundry model ls
+foundry run qwen2.5-0.5b
+python Workshop/samples/session03/benchmark_oss_models.py
 ```
 
-**Mẫu 04: Ứng dụng Chainlit RAG**
+**Ví dụ mẫu 04: Ứng dụng RAG với Chainlit**
 ```powershell
-# Install Chainlit dependencies
-pip install chainlit langchain chromadb
-
 # Start RAG chat application
 chainlit run samples/04/app.py -w
-# Opens browser at http://localhost:8000
+# Opens browser at http://localhost:<port>
 ```
 
-**Mẫu 05: Điều phối đa tác nhân**
+**Ví dụ mẫu 05: Điều phối nhiều tác tử**
 ```powershell
 # Run agent coordinator demo
 python -m samples.05.agents.coordinator
@@ -316,20 +311,19 @@ python -m samples.05.agents.coordinator
 python samples/05/examples/specialists_demo.py
 ```
 
-**Mẫu 06: Router Mô hình như Công cụ**
+**Ví dụ mẫu 06: Bộ định tuyến Models-as-Tools**
 ```powershell
-# Configure environment
-set BASE_URL=http://localhost:8000
-set GENERAL_MODEL=phi-4-mini
-set CODE_MODEL=qwen2.5-7b
+# Optional catalog alias overrides
+set GENERAL_MODEL=qwen3-0.6b
+set CODE_MODEL=qwen2.5-0.5b
 
 # Run intelligent router
 python samples/06/router.py "Analyze this Python code for performance issues"
 ```
 
-### Mẫu tích hợp nâng cao (07-10)
+### Các ví dụ mẫu tích hợp nâng cao (07-10)
 
-**Mẫu 07: API Client trực tiếp**
+**Ví dụ mẫu 07: Máy khách API trực tiếp**
 ```powershell
 # Navigate to sample directory
 cd samples/07
@@ -347,7 +341,7 @@ python examples/streaming.py
 python examples/production.py
 ```
 
-**Mẫu 08: Ứng dụng chat Windows 11**
+**Ví dụ mẫu 08: Ứng dụng trò chuyện Windows 11**
 ```powershell
 # Navigate to sample directory
 cd samples/08
@@ -362,7 +356,7 @@ npm start
 npm run build
 ```
 
-**Mẫu 09: Hệ thống đa tác nhân nâng cao**
+**Ví dụ mẫu 09: Hệ thống nhiều tác tử nâng cao**
 ```powershell
 # Navigate to sample directory
 cd samples/09
@@ -405,35 +399,27 @@ jupyter notebook examples/jupyter_notebook.ipynb
 python examples/langchain_demo.py
 ```
 
-### Xử lý sự cố thường gặp
+### Khắc phục các sự cố thường gặp
 
 **Lỗi kết nối Foundry Local**
 ```powershell
 # Check service status
-foundry status
+foundry model ls
 
 # Restart if needed
 foundry restart
 
 # Verify endpoint accessibility
-curl http://localhost:5273/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
-**Vấn đề tải mô hình**
+**Sự cố tải mô hình**
 ```powershell
-# Check available models
-foundry model list --cached
-
-# Download missing models
-foundry model download phi-4-mini
-foundry model download qwen2.5-0.5b
-
-# Force reload if needed
-foundry model unload --all
-foundry model run phi-4-mini
+# Inspect catalog aliases with `foundry model ls`; Python SDK samples download
+# and load their selected models through their catalog model handles.
 ```
 
-**Vấn đề phụ thuộc**
+**Sự cố về phần phụ thuộc**
 ```powershell
 # Upgrade pip and reinstall
 python -m pip install --upgrade pip
@@ -445,16 +431,19 @@ npm install
 ```
 
 ## Tóm tắt
-Module này đại diện cho bước tiến mới nhất trong phát triển AI biên, kết hợp các công cụ cấp doanh nghiệp của Microsoft với sự linh hoạt và sáng tạo của hệ sinh thái mã nguồn mở. Bằng cách nắm vững Foundry Local thông qua toàn bộ 10 mẫu chi tiết, bạn sẽ đứng ở vị trí tiên phong trong phát triển ứng dụng AI.
+
+Mô-đun này đại diện cho bước tiến tiên phong trong lĩnh vực phát triển AI biên, kết hợp các công cụ cấp doanh nghiệp của Microsoft với tính linh hoạt và sự đổi mới của hệ sinh thái mã nguồn mở. Bằng cách thành thạo Foundry Local qua cả 10 mẫu toàn diện, bạn sẽ đi đầu trong lĩnh vực phát triển ứng dụng AI.
 
 **Lộ trình học tập hoàn chỉnh:**
-- **Nền tảng** (Mẫu 01-03): Tích hợp API và quản lý mô hình
-- **Ứng dụng** (Mẫu 04-06): RAG, tác nhân, và định tuyến thông minh
-- **Nâng cao** (Mẫu 07-10): Khung sản xuất và tích hợp doanh nghiệp
+- **Nền tảng** (Mẫu 01-03): tích hợp API và quản lý mô hình
+- **Ứng dụng** (Mẫu 04-06): RAG, tác tử và định tuyến thông minh 
+- **Nâng cao** (Mẫu 07-10): khung sản xuất và tích hợp doanh nghiệp
 
-Đối với tích hợp Azure OpenAI (Phiên 2), hãy xem các tệp README của từng mẫu để biết các biến môi trường cần thiết và cài đặt phiên bản API.
+Để tích hợp Azure OpenAI (Buổi 2), hãy xem các tệp README riêng của từng mẫu để biết các biến môi trường bắt buộc và cài đặt phiên bản API.
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,10 +1,10 @@
-# Multi-Agent Orchestration System - Foundry Local
+# Systeem voor orkestratie van meerdere agents - Foundry Local
 
-Een geavanceerd multi-agent systeem aangedreven door Microsoft Foundry Local, dat intelligente coördinatie tussen agents, gespecialiseerde taakdelegatie en samenwerkingspatronen voor probleemoplossing demonstreert.
+Een geavanceerd systeem met meerdere agents, aangestuurd door Microsoft Foundry Local, dat intelligente coördinatie van agents, gespecialiseerde taakdelegatie en patronen voor gezamenlijke probleemoplossing demonstreert.
 
 ## Overzicht
 
-Deze voorbeeldtoepassing laat zien hoe je complexe AI-agentensystemen kunt bouwen met Foundry Local, waarbij gebruik wordt gemaakt van Microsoft's officiële patronen voor functieaanroepen, agentenorkestratie en samenwerkingsgerichte AI-workflows.
+Dit voorbeeld laat zien hoe u geavanceerde AI-agentsystemen bouwt met Foundry Local, met implementaties van de officiële patronen van Microsoft voor functieaanroepen, agentorkestratie en gezamenlijke AI-workflows.
 
 ## Architectuur
 
@@ -31,62 +31,59 @@ Deze voorbeeldtoepassing laat zien hoe je complexe AI-agentensystemen kunt bouwe
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-## Belangrijke Kenmerken
+## Belangrijkste functies
 
-### 🤖 **Intelligente Coördinatie tussen Agents**
-- Dynamische taakanalyse en selectie van agents
-- Automatische verdeling van werkbelasting
+### 🤖 **Intelligente coördinatie van agents**
+- Dynamische taakanalyse en agentselectie
+- Automatische verdeling van de werklast
 - Aggregatie en synthese van resultaten
 - Communicatieprotocollen tussen agents
 
-### 🔧 **Gespecialiseerde Agenttypes**
-- **Code Expert**: Programmeren, debuggen, code review
-- **Data Analyst**: Dataverwerking, visualisatie, inzichten
-- **Research Assistant**: Informatie verzamelen, samenvatten
-- **Writing Specialist**: Contentcreatie, redigeren, documentatie
-- **Problem Solver**: Complexe redenering, besluitvorming
+### 🔧 **Gespecialiseerde agenttypen**
+- **Code-expert**: Programmeren, fouten opsporen, code beoordelen
+- **Data-analist**: Gegevens verwerken, visualiseren en inzichten verkrijgen
+- **Onderzoeksassistent**: Informatie verzamelen en samenvatten
+- **Schrijfspecialist**: Inhoud creëren, bewerken en documenteren
+- **Probleemoplosser**: Complex redeneren, beslissingen nemen
 
-### ⚡ **Geavanceerde Functieaanroepen**
-- Microsoft Foundry Local functieaanroep-patronen
-- Type-veilige tooldefinities
-- Automatische validatie van parameters
+### ⚡ **Geavanceerde functieaanroepen**
+- Patronen voor functieaanroepen van Microsoft Foundry Local
+- Typeveilige tooldefinities
+- Automatische parametervalidatie
 - Foutafhandeling en herstel
-- Tool chaining en compositie
+- Tools aan elkaar koppelen en combineren
 
-### 🎯 **Slimme Taakroutering**
+### 🎯 **Slimme taakroutering**
 - Intentieclassificatie en -analyse
-- Matchen van agentcapaciteiten
-- Load balancing en optimalisatie
-- Fallback en redundantiebeheer
+- Agents afstemmen op mogelijkheden
+- Taakverdeling en optimalisatie
+- Afhandeling van terugvalopties en redundantie
 
 ## Vereisten
 
-### Systeemeisen
-- **Python**: 3.9+ met ondersteuning voor asyncio
-- **Geheugen**: 16GB+ aanbevolen voor meerdere agents
-- **Opslag**: 15GB+ voor meerdere modellen
-- **CPU/GPU**: Multi-core processor, GPU aanbevolen
+### Systeemvereisten
+- **Python**: 3.11–3.13 met ondersteuning voor asyncio
+- **Geheugen**: 16 GB of meer aanbevolen voor meerdere agents
+- **Opslag**: 15 GB of meer voor meerdere modellen
+- **CPU/GPU**: Processor met meerdere kernen; GPU aanbevolen
 
 ### Afhankelijkheden
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
-### Foundry Local Setup
+### Foundry Local instellen
 ```powershell
 # Install and verify Foundry Local
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# Download recommended models for agents
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# The SDK resolves, downloads, and loads each selected catalog alias when the sample starts.
 ```
 
-## Snel Starten
+## Snel aan de slag
 
-### 1. Basis Multi-Agent Workflow
+### 1. Eenvoudige workflow met meerdere agents
 ```python
 from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 
@@ -94,8 +91,8 @@ from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 orchestrator = AgentOrchestrator()
 
 # Add specialized agents
-await orchestrator.add_agent(CodeAgent("phi-4-mini"))
-await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
+await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
+await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
 
 # Execute a complex task
 result = await orchestrator.execute_task(
@@ -105,7 +102,7 @@ result = await orchestrator.execute_task(
 print(result.summary)
 ```
 
-### 2. Eigen Agent Maken
+### 2. Aangepaste agent maken
 ```python
 from agentic_system import BaseAgent, tool
 
@@ -129,7 +126,7 @@ agent = DataAnalystAgent("qwen2.5-0.5b")
 result = await agent.analyze_dataset("sales_data.csv", "trend_analysis")
 ```
 
-### 3. Integratie van Functieaanroepen
+### 3. Integratie van functieaanroepen
 ```python
 # Define tools following Microsoft patterns
 tools = [
@@ -208,9 +205,9 @@ orchestrator.register_tools(tools)
     └── test_integration.py    # Integration tests
 ```
 
-## Diepgaande Analyse van Agenttypes
+## Agenttypen in detail
 
-### 1. Code Expert Agent
+### 1. Code-expertagent
 ```python
 class CodeAgent(BaseAgent):
     """Expert in programming, debugging, and code review."""
@@ -233,7 +230,7 @@ class CodeAgent(BaseAgent):
         """Perform comprehensive code review."""
 ```
 
-### 2. Research Assistant Agent
+### 2. Onderzoeksassistent-agent
 ```python
 class ResearchAgent(BaseAgent):
     """Specialized in information gathering and analysis."""
@@ -256,7 +253,7 @@ class ResearchAgent(BaseAgent):
         """Verify factual claims."""
 ```
 
-### 3. Data Analysis Agent
+### 3. Agent voor gegevensanalyse
 ```python
 class DataAgent(BaseAgent):
     """Expert in data processing and analysis."""
@@ -281,7 +278,7 @@ class DataAgent(BaseAgent):
 
 ## Orkestratiepatronen
 
-### 1. Sequentiële Workflow
+### 1. Sequentiële workflow
 ```python
 # Define a sequential workflow
 workflow = orchestrator.create_workflow("sequential")
@@ -293,7 +290,7 @@ workflow.add_step("test", CodeAgent, "create_tests")
 result = await workflow.execute("Build a REST API for user management")
 ```
 
-### 2. Parallelle Uitvoering
+### 2. Parallelle uitvoering
 ```python
 # Execute tasks in parallel
 parallel_tasks = [
@@ -306,7 +303,7 @@ results = await orchestrator.execute_parallel(parallel_tasks)
 synthesized = await orchestrator.synthesize_results(results)
 ```
 
-### 3. Dynamische Agentselectie
+### 3. Dynamische agentselectie
 ```python
 # Automatic agent selection based on task analysis
 task = "Create a machine learning model to predict customer churn"
@@ -318,9 +315,9 @@ selected_agents = await orchestrator.analyze_task_requirements(task)
 result = await orchestrator.execute_with_agents(task, selected_agents)
 ```
 
-## Integratie van Functieaanroepen
+## Integratie van functieaanroepen
 
-### Microsoft Foundry Local Patronen
+### Patronen van Microsoft Foundry Local
 ```python
 # Define tools following Microsoft's function calling schema
 def define_foundry_tools():
@@ -355,27 +352,39 @@ def define_foundry_tools():
     ]
 
 # Integration with Foundry Local
+from foundry_local_sdk import Configuration, FoundryLocalManager
+
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-09"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+
 async def setup_function_calling():
     tools = define_foundry_tools()
     
-    # Configure Foundry Local for function calling
-    client = openai.OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
+    # Use the resolved variant ID for OpenAI-compatible requests.
+    client = openai.AsyncOpenAI(
+        base_url=f"{manager.urls[0]}/v1",
+        api_key="none"
     )
     
     # Use tools in conversation
     response = await client.chat.completions.create(
-        model=manager.get_model_info("phi-4-mini").id,
+        model=model.id,
         messages=[
             {"role": "user", "content": "Analyze this Python code for quality issues"}
         ],
         tools=[{"type": "function", "function": tool} for tool in tools],
         tool_choice="auto"
     )
+    await client.close()
+
+# After all calls finish: manager.stop_web_service(); model.unload(); manager.close()
 ```
 
-## Geavanceerde Coördinatiefuncties
+## Geavanceerde coördinatiefuncties
 
 ### 1. Contextbeheer
 ```python
@@ -392,7 +401,7 @@ class ContextManager:
         """Update global orchestrator state."""
 ```
 
-### 2. Synthese van Resultaten
+### 2. Resultaatsynthese
 ```python
 class ResultMerger:
     """Intelligently merge results from multiple agents."""
@@ -407,7 +416,7 @@ class ResultMerger:
         """Create comprehensive summary."""
 ```
 
-### 3. Kwaliteitscontrole
+### 3. Kwaliteitsborging
 ```python
 class QualityController:
     """Ensures output quality and consistency."""
@@ -424,20 +433,20 @@ class QualityController:
 
 ## Prestatieoptimalisatie
 
-### 1. Model Load Balancing
+### 1. Taakverdeling over modellen
 ```python
 # Distribute models across agents for optimal resource usage
 model_allocation = {
-    "code_tasks": "phi-4-mini",
-    "research_tasks": "qwen2.5-coder-0.5b", 
+    "code_tasks": "qwen3-0.6b",
+    "research_tasks": "qwen2.5-0.5b",
     "analysis_tasks": "phi-3.5-mini",
-    "general_tasks": "phi-4-mini"
+    "general_tasks": "qwen3-0.6b"
 }
 
 orchestrator.configure_model_allocation(model_allocation)
 ```
 
-### 2. Caching en Geheugen
+### 2. Caching en geheugen
 ```python
 # Implement intelligent caching
 cache_config = {
@@ -450,7 +459,7 @@ cache_config = {
 orchestrator.configure_caching(cache_config)
 ```
 
-### 3. Gelijktijdige Uitvoering
+### 3. Gelijktijdige uitvoering
 ```python
 # Optimize for parallel processing
 concurrency_config = {
@@ -463,17 +472,17 @@ concurrency_config = {
 orchestrator.configure_concurrency(concurrency_config)
 ```
 
-## Gebruik Voorbeelden
+## Gebruiksvoorbeelden
 
-### Voorbeeld 1: Softwareontwikkelingsworkflow
+### Voorbeeld 1: workflow voor softwareontwikkeling
 ```python
 async def software_development_workflow():
     """Complete software development using multiple agents."""
     
     # Initialize orchestrator with specialized agents
     orchestrator = AgentOrchestrator()
-    await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
-    await orchestrator.add_agent(CodeAgent("phi-4-mini"))
+    await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
+    await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
     await orchestrator.add_agent(DataAgent("phi-3.5-mini"))
     
     # Define the development task
@@ -495,7 +504,7 @@ async def software_development_workflow():
     return result
 ```
 
-### Voorbeeld 2: Onderzoek en Analyse
+### Voorbeeld 2: onderzoek en analyse
 ```python
 async def comprehensive_research():
     """Multi-agent research coordination."""
@@ -522,7 +531,7 @@ async def comprehensive_research():
     return final_report
 ```
 
-### Voorbeeld 3: Probleemoplossingssessie
+### Voorbeeld 3: sessie voor probleemoplossing
 ```python
 async def collaborative_problem_solving():
     """Multi-agent collaborative problem solving."""
@@ -555,20 +564,20 @@ async def collaborative_problem_solving():
     return action_plan
 ```
 
-## Configuratie en Aanpassing
+## Configuratie en aanpassing
 
 ### Agentconfiguratie
 ```python
 # Configure individual agents
 agent_configs = {
     "CodeAgent": {
-        "model": "phi-4-mini",
+        "model": "qwen3-0.6b",
         "temperature": 0.3,
         "max_tokens": 2000,
         "specialization_level": "expert"
     },
     "ResearchAgent": {
-        "model": "qwen2.5-coder-0.5b",
+        "model": "qwen2.5-0.5b",
         "temperature": 0.7,
         "max_tokens": 1500,
         "research_depth": "comprehensive"
@@ -578,7 +587,7 @@ agent_configs = {
 orchestrator.configure_agents(agent_configs)
 ```
 
-### Workflow Aanpassing
+### Workflow aanpassen
 ```python
 # Custom workflow definitions
 custom_workflows = {
@@ -601,7 +610,7 @@ custom_workflows = {
 orchestrator.register_workflows(custom_workflows)
 ```
 
-## Monitoring en Analyse
+## Monitoring en analyse
 
 ### Prestatiebewaking
 ```python
@@ -613,7 +622,7 @@ print(f"Success Rate: {metrics.success_rate}%")
 print(f"Agent Utilization: {metrics.agent_utilization}")
 ```
 
-### Kwaliteitsmetingen
+### Kwaliteitsstatistieken
 ```python
 # Track output quality
 quality_report = await orchestrator.generate_quality_report()
@@ -624,46 +633,50 @@ print(f"Completeness: {quality_report.completeness_score}")
 
 ## Leerresultaten
 
-Na het voltooien van deze voorbeeldtoepassing begrijp je:
+Na het voltooien van dit voorbeeld begrijpt u:
 
-1. **Architectuur van Multi-Agent Systemen**
+1. **Architectuur van systemen met meerdere agents**
    - Patronen voor agentcoördinatie
    - Strategieën voor taakverdeling
    - Technieken voor resultaatsynthese
    - Contextbeheer tussen agents
 
-2. **Microsoft Foundry Local Integratie**
+2. **Integratie met Microsoft Foundry Local**
    - Implementatie van functieaanroepen
    - Patronen voor toolintegratie
    - Orkestratie van meerdere modellen
    - Prestatieoptimalisatie
 
-3. **Geavanceerde AI-Orkestratie**
+3. **Geavanceerde AI-orkestratie**
    - Workflowontwerp en -uitvoering
-   - Mechanismen voor kwaliteitscontrole
+   - Mechanismen voor kwaliteitsborging
    - Foutafhandeling en herstel
-   - Schaalbaarheidsaspecten
+   - Overwegingen voor schaalbaarheid
 
-4. **Ontwerp van Productiesystemen**
+4. **Ontwerp van productiesystemen**
    - Monitoring en analyse
    - Configuratiebeheer
-   - Beste praktijken voor beveiliging
-   - Prestatieafstemming
+   - Aanbevolen beveiligingsprocedures
+   - Prestaties afstemmen
 
-## Volgende Stappen
+## Volgende stappen
 
-- **Voorbeeld 10**: Foundry Local als Tools Integratie
-- **Geavanceerde Onderwerpen**: Eigen agentontwikkeling
-- **Schaalbaarheid**: Gedistribueerde agentsystemen
+- **Voorbeeld 10**: Foundry Local als toolsintegratie
+- **Geavanceerde onderwerpen**: Aangepaste agents ontwikkelen
+- **Opschalen**: Gedistribueerde agentsystemen
 - **Integratie**: Integratie in bedrijfsworkflows
 
 ## Bijdragen
 
-Zie de richtlijnen van de hoofdrepository voor instructies over bijdragen.
+Raadpleeg de richtlijnen in de hoofdrepository voor instructies over bijdragen.
 
 ## Licentie
 
-Deze voorbeeldtoepassing volgt dezelfde licentie als het Microsoft Foundry Local project.
+Voor dit voorbeeld geldt dezelfde licentie als voor het Microsoft Foundry Local-project.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

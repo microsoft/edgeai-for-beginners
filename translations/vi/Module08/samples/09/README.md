@@ -1,12 +1,12 @@
-# Hệ Thống Điều Phối Đa Tác Nhân - Foundry Local
+# Hệ thống điều phối đa tác tử - Foundry Local
 
-Một hệ thống đa tác nhân tiên tiến được hỗ trợ bởi Microsoft Foundry Local, thể hiện khả năng phối hợp tác nhân thông minh, phân công nhiệm vụ chuyên biệt và các mô hình giải quyết vấn đề hợp tác.
+Một hệ thống đa tác tử nâng cao được hỗ trợ bởi Microsoft Foundry Local, minh họa khả năng phối hợp tác tử thông minh, phân công nhiệm vụ chuyên biệt và các mô hình giải quyết vấn đề cộng tác.
 
-## Tổng Quan
+## Tổng quan
 
-Mẫu này trình bày cách xây dựng hệ thống AI tác nhân phức tạp sử dụng Foundry Local, triển khai các mô hình chính thức của Microsoft về gọi hàm, điều phối tác nhân và quy trình làm việc AI hợp tác.
+Mẫu này giới thiệu cách xây dựng các hệ thống tác tử AI tinh vi bằng Foundry Local, triển khai các mô hình chính thức của Microsoft về gọi hàm, điều phối tác tử và quy trình làm việc AI cộng tác.
 
-## Kiến Trúc
+## Kiến trúc
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -31,62 +31,59 @@ Mẫu này trình bày cách xây dựng hệ thống AI tác nhân phức tạp
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-## Các Tính Năng Chính
+## Các tính năng chính
 
-### 🤖 **Phối Hợp Tác Nhân Thông Minh**
-- Phân tích nhiệm vụ động và lựa chọn tác nhân
-- Phân phối khối lượng công việc tự động
-- Tổng hợp và tổng kết kết quả
-- Giao thức liên lạc giữa các tác nhân
+### 🤖 **Điều phối tác tử thông minh**
+- Phân tích nhiệm vụ và lựa chọn tác tử linh hoạt
+- Tự động phân phối khối lượng công việc
+- Tổng hợp và kết hợp kết quả
+- Giao thức giao tiếp giữa các tác tử
 
-### 🔧 **Các Loại Tác Nhân Chuyên Biệt**
-- **Chuyên Gia Mã Code**: Lập trình, gỡ lỗi, đánh giá mã
-- **Nhà Phân Tích Dữ Liệu**: Xử lý dữ liệu, trực quan hóa, phân tích
-- **Trợ Lý Nghiên Cứu**: Thu thập thông tin, tóm tắt
-- **Chuyên Gia Viết Lách**: Tạo nội dung, chỉnh sửa, tài liệu hóa
-- **Người Giải Quyết Vấn Đề**: Lý luận phức tạp, ra quyết định
+### 🔧 **Các loại tác tử chuyên biệt**
+- **Chuyên gia lập trình**: Lập trình, gỡ lỗi, đánh giá mã
+- **Nhà phân tích dữ liệu**: Xử lý dữ liệu, trực quan hóa, phân tích chuyên sâu
+- **Trợ lý nghiên cứu**: Thu thập thông tin, tóm tắt
+- **Chuyên gia biên soạn**: Tạo nội dung, biên tập, viết tài liệu
+- **Chuyên gia giải quyết vấn đề**: Lập luận phức tạp, ra quyết định
 
-### ⚡ **Gọi Hàm Nâng Cao**
-- Mô hình gọi hàm của Microsoft Foundry Local
-- Định nghĩa công cụ an toàn kiểu
-- Xác thực tham số tự động
+### ⚡ **Gọi hàm nâng cao**
+- Các mô hình gọi hàm của Microsoft Foundry Local
+- Định nghĩa công cụ an toàn về kiểu
+- Tự động xác thực tham số
 - Xử lý lỗi và khôi phục
-- Kết hợp và liên kết công cụ
+- Kết nối và kết hợp công cụ
 
-### 🎯 **Định Tuyến Nhiệm Vụ Thông Minh**
+### 🎯 **Định tuyến nhiệm vụ thông minh**
 - Phân loại và phân tích ý định
-- Khớp khả năng của tác nhân
+- Đối sánh năng lực tác tử
 - Cân bằng tải và tối ưu hóa
-- Xử lý dự phòng và tính dư thừa
+- Xử lý phương án dự phòng và tính dư thừa
 
-## Yêu Cầu
+## Điều kiện tiên quyết
 
-### Yêu Cầu Hệ Thống
-- **Python**: 3.9+ với hỗ trợ asyncio
-- **Bộ Nhớ**: Khuyến nghị 16GB+ cho nhiều tác nhân
-- **Lưu Trữ**: 15GB+ cho nhiều mô hình
-- **CPU/GPU**: Bộ xử lý đa lõi, khuyến nghị GPU
+### Yêu cầu hệ thống
+- **Python**: 3.11–3.13 có hỗ trợ asyncio
+- **Bộ nhớ**: Khuyến nghị 16GB+ khi chạy nhiều tác tử
+- **Dung lượng lưu trữ**: 15GB+ cho nhiều mô hình
+- **CPU/GPU**: Bộ xử lý đa lõi, khuyến nghị có GPU
 
-### Phụ Thuộc
+### Các phần phụ thuộc
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
-### Cài Đặt Foundry Local
+### Thiết lập Foundry Local
 ```powershell
 # Install and verify Foundry Local
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# Download recommended models for agents
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# The SDK resolves, downloads, and loads each selected catalog alias when the sample starts.
 ```
 
-## Bắt Đầu Nhanh
+## Bắt đầu nhanh
 
-### 1. Quy Trình Làm Việc Đa Tác Nhân Cơ Bản
+### 1. Quy trình làm việc đa tác tử cơ bản
 ```python
 from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 
@@ -94,8 +91,8 @@ from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 orchestrator = AgentOrchestrator()
 
 # Add specialized agents
-await orchestrator.add_agent(CodeAgent("phi-4-mini"))
-await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
+await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
+await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
 
 # Execute a complex task
 result = await orchestrator.execute_task(
@@ -105,7 +102,7 @@ result = await orchestrator.execute_task(
 print(result.summary)
 ```
 
-### 2. Tạo Tác Nhân Tùy Chỉnh
+### 2. Tạo tác tử tùy chỉnh
 ```python
 from agentic_system import BaseAgent, tool
 
@@ -129,7 +126,7 @@ agent = DataAnalystAgent("qwen2.5-0.5b")
 result = await agent.analyze_dataset("sales_data.csv", "trend_analysis")
 ```
 
-### 3. Tích Hợp Gọi Hàm
+### 3. Tích hợp gọi hàm
 ```python
 # Define tools following Microsoft patterns
 tools = [
@@ -155,7 +152,7 @@ tools = [
 orchestrator.register_tools(tools)
 ```
 
-## Cấu Trúc Dự Án
+## Cấu trúc dự án
 
 ```
 09/
@@ -208,9 +205,9 @@ orchestrator.register_tools(tools)
     └── test_integration.py    # Integration tests
 ```
 
-## Phân Tích Sâu Các Loại Tác Nhân
+## Tìm hiểu sâu về các loại tác tử
 
-### 1. Tác Nhân Chuyên Gia Mã Code
+### 1. Tác tử chuyên gia lập trình
 ```python
 class CodeAgent(BaseAgent):
     """Expert in programming, debugging, and code review."""
@@ -233,7 +230,7 @@ class CodeAgent(BaseAgent):
         """Perform comprehensive code review."""
 ```
 
-### 2. Tác Nhân Trợ Lý Nghiên Cứu
+### 2. Tác tử trợ lý nghiên cứu
 ```python
 class ResearchAgent(BaseAgent):
     """Specialized in information gathering and analysis."""
@@ -256,7 +253,7 @@ class ResearchAgent(BaseAgent):
         """Verify factual claims."""
 ```
 
-### 3. Tác Nhân Phân Tích Dữ Liệu
+### 3. Tác tử phân tích dữ liệu
 ```python
 class DataAgent(BaseAgent):
     """Expert in data processing and analysis."""
@@ -279,9 +276,9 @@ class DataAgent(BaseAgent):
         """Perform statistical tests."""
 ```
 
-## Mô Hình Điều Phối
+## Các mô hình điều phối
 
-### 1. Quy Trình Làm Việc Tuần Tự
+### 1. Quy trình tuần tự
 ```python
 # Define a sequential workflow
 workflow = orchestrator.create_workflow("sequential")
@@ -293,7 +290,7 @@ workflow.add_step("test", CodeAgent, "create_tests")
 result = await workflow.execute("Build a REST API for user management")
 ```
 
-### 2. Thực Thi Song Song
+### 2. Thực thi song song
 ```python
 # Execute tasks in parallel
 parallel_tasks = [
@@ -306,7 +303,7 @@ results = await orchestrator.execute_parallel(parallel_tasks)
 synthesized = await orchestrator.synthesize_results(results)
 ```
 
-### 3. Lựa Chọn Tác Nhân Động
+### 3. Lựa chọn tác tử linh hoạt
 ```python
 # Automatic agent selection based on task analysis
 task = "Create a machine learning model to predict customer churn"
@@ -318,9 +315,9 @@ selected_agents = await orchestrator.analyze_task_requirements(task)
 result = await orchestrator.execute_with_agents(task, selected_agents)
 ```
 
-## Tích Hợp Gọi Hàm
+## Tích hợp gọi hàm
 
-### Mô Hình Microsoft Foundry Local
+### Các mô hình của Microsoft Foundry Local
 ```python
 # Define tools following Microsoft's function calling schema
 def define_foundry_tools():
@@ -355,29 +352,41 @@ def define_foundry_tools():
     ]
 
 # Integration with Foundry Local
+from foundry_local_sdk import Configuration, FoundryLocalManager
+
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-09"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+
 async def setup_function_calling():
     tools = define_foundry_tools()
     
-    # Configure Foundry Local for function calling
-    client = openai.OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
+    # Use the resolved variant ID for OpenAI-compatible requests.
+    client = openai.AsyncOpenAI(
+        base_url=f"{manager.urls[0]}/v1",
+        api_key="none"
     )
     
     # Use tools in conversation
     response = await client.chat.completions.create(
-        model=manager.get_model_info("phi-4-mini").id,
+        model=model.id,
         messages=[
             {"role": "user", "content": "Analyze this Python code for quality issues"}
         ],
         tools=[{"type": "function", "function": tool} for tool in tools],
         tool_choice="auto"
     )
+    await client.close()
+
+# After all calls finish: manager.stop_web_service(); model.unload(); manager.close()
 ```
 
-## Các Tính Năng Điều Phối Nâng Cao
+## Tính năng điều phối nâng cao
 
-### 1. Quản Lý Ngữ Cảnh
+### 1. Quản lý ngữ cảnh
 ```python
 class ContextManager:
     """Manages shared context across agents."""
@@ -392,7 +401,7 @@ class ContextManager:
         """Update global orchestrator state."""
 ```
 
-### 2. Tổng Hợp Kết Quả
+### 2. Tổng hợp kết quả
 ```python
 class ResultMerger:
     """Intelligently merge results from multiple agents."""
@@ -407,7 +416,7 @@ class ResultMerger:
         """Create comprehensive summary."""
 ```
 
-### 3. Đảm Bảo Chất Lượng
+### 3. Đảm bảo chất lượng
 ```python
 class QualityController:
     """Ensures output quality and consistency."""
@@ -422,22 +431,22 @@ class QualityController:
         """Ensure consistent outputs."""
 ```
 
-## Tối Ưu Hiệu Suất
+## Tối ưu hóa hiệu năng
 
-### 1. Cân Bằng Tải Mô Hình
+### 1. Cân bằng tải mô hình
 ```python
 # Distribute models across agents for optimal resource usage
 model_allocation = {
-    "code_tasks": "phi-4-mini",
-    "research_tasks": "qwen2.5-coder-0.5b", 
+    "code_tasks": "qwen3-0.6b",
+    "research_tasks": "qwen2.5-0.5b",
     "analysis_tasks": "phi-3.5-mini",
-    "general_tasks": "phi-4-mini"
+    "general_tasks": "qwen3-0.6b"
 }
 
 orchestrator.configure_model_allocation(model_allocation)
 ```
 
-### 2. Bộ Nhớ Đệm và Bộ Nhớ
+### 2. Bộ nhớ đệm và bộ nhớ
 ```python
 # Implement intelligent caching
 cache_config = {
@@ -450,7 +459,7 @@ cache_config = {
 orchestrator.configure_caching(cache_config)
 ```
 
-### 3. Thực Thi Đồng Thời
+### 3. Thực thi đồng thời
 ```python
 # Optimize for parallel processing
 concurrency_config = {
@@ -463,17 +472,17 @@ concurrency_config = {
 orchestrator.configure_concurrency(concurrency_config)
 ```
 
-## Ví Dụ Sử Dụng
+## Ví dụ sử dụng
 
-### Ví Dụ 1: Quy Trình Phát Triển Phần Mềm
+### Ví dụ 1: Quy trình phát triển phần mềm
 ```python
 async def software_development_workflow():
     """Complete software development using multiple agents."""
     
     # Initialize orchestrator with specialized agents
     orchestrator = AgentOrchestrator()
-    await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
-    await orchestrator.add_agent(CodeAgent("phi-4-mini"))
+    await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
+    await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
     await orchestrator.add_agent(DataAgent("phi-3.5-mini"))
     
     # Define the development task
@@ -495,7 +504,7 @@ async def software_development_workflow():
     return result
 ```
 
-### Ví Dụ 2: Nghiên Cứu và Phân Tích
+### Ví dụ 2: Nghiên cứu và phân tích
 ```python
 async def comprehensive_research():
     """Multi-agent research coordination."""
@@ -522,7 +531,7 @@ async def comprehensive_research():
     return final_report
 ```
 
-### Ví Dụ 3: Phiên Giải Quyết Vấn Đề
+### Ví dụ 3: Phiên giải quyết vấn đề
 ```python
 async def collaborative_problem_solving():
     """Multi-agent collaborative problem solving."""
@@ -555,20 +564,20 @@ async def collaborative_problem_solving():
     return action_plan
 ```
 
-## Cấu Hình và Tùy Chỉnh
+## Cấu hình và tùy chỉnh
 
-### Cấu Hình Tác Nhân
+### Cấu hình tác tử
 ```python
 # Configure individual agents
 agent_configs = {
     "CodeAgent": {
-        "model": "phi-4-mini",
+        "model": "qwen3-0.6b",
         "temperature": 0.3,
         "max_tokens": 2000,
         "specialization_level": "expert"
     },
     "ResearchAgent": {
-        "model": "qwen2.5-coder-0.5b",
+        "model": "qwen2.5-0.5b",
         "temperature": 0.7,
         "max_tokens": 1500,
         "research_depth": "comprehensive"
@@ -578,7 +587,7 @@ agent_configs = {
 orchestrator.configure_agents(agent_configs)
 ```
 
-### Tùy Chỉnh Quy Trình Làm Việc
+### Tùy chỉnh quy trình làm việc
 ```python
 # Custom workflow definitions
 custom_workflows = {
@@ -601,9 +610,9 @@ custom_workflows = {
 orchestrator.register_workflows(custom_workflows)
 ```
 
-## Giám Sát và Phân Tích
+## Giám sát và phân tích
 
-### Theo Dõi Hiệu Suất
+### Theo dõi hiệu năng
 ```python
 # Monitor orchestrator performance
 metrics = await orchestrator.get_performance_metrics()
@@ -613,7 +622,7 @@ print(f"Success Rate: {metrics.success_rate}%")
 print(f"Agent Utilization: {metrics.agent_utilization}")
 ```
 
-### Chỉ Số Chất Lượng
+### Chỉ số chất lượng
 ```python
 # Track output quality
 quality_report = await orchestrator.generate_quality_report()
@@ -622,48 +631,52 @@ print(f"Factual Accuracy: {quality_report.accuracy_score}")
 print(f"Completeness: {quality_report.completeness_score}")
 ```
 
-## Kết Quả Học Tập
+## Kiến thức thu được
 
-Sau khi hoàn thành mẫu này, bạn sẽ hiểu:
+Sau khi hoàn thành mẫu này, bạn sẽ hiểu về:
 
-1. **Kiến Trúc Hệ Thống Đa Tác Nhân**
-   - Mô hình phối hợp tác nhân
-   - Chiến lược phân phối nhiệm vụ
-   - Kỹ thuật tổng hợp kết quả
-   - Quản lý ngữ cảnh giữa các tác nhân
+1. **Kiến trúc hệ thống đa tác tử**
+   - Các mô hình điều phối tác tử
+   - Các chiến lược phân phối nhiệm vụ
+   - Các kỹ thuật tổng hợp kết quả
+   - Quản lý ngữ cảnh giữa các tác tử
 
-2. **Tích Hợp Microsoft Foundry Local**
+2. **Tích hợp Microsoft Foundry Local**
    - Triển khai gọi hàm
-   - Mô hình tích hợp công cụ
-   - Điều phối đa mô hình
-   - Tối ưu hóa hiệu suất
+   - Các mô hình tích hợp công cụ
+   - Điều phối nhiều mô hình
+   - Tối ưu hóa hiệu năng
 
-3. **Điều Phối AI Nâng Cao**
+3. **Điều phối AI nâng cao**
    - Thiết kế và thực thi quy trình làm việc
    - Cơ chế đảm bảo chất lượng
    - Xử lý lỗi và khôi phục
-   - Cân nhắc về khả năng mở rộng
+   - Các vấn đề cần cân nhắc về khả năng mở rộng
 
-4. **Thiết Kế Hệ Thống Sản Xuất**
+4. **Thiết kế hệ thống sản xuất**
    - Giám sát và phân tích
    - Quản lý cấu hình
-   - Thực hành bảo mật tốt nhất
-   - Tinh chỉnh hiệu suất
+   - Các phương pháp bảo mật tốt nhất
+   - Tinh chỉnh hiệu năng
 
-## Các Bước Tiếp Theo
+## Các bước tiếp theo
 
-- **Mẫu 10**: Foundry Local như Tích Hợp Công Cụ
-- **Chủ Đề Nâng Cao**: Phát triển tác nhân tùy chỉnh
-- **Mở Rộng**: Hệ thống tác nhân phân tán
-- **Tích Hợp**: Tích hợp quy trình làm việc doanh nghiệp
+- **Mẫu 10**: Tích hợp Foundry Local dưới dạng công cụ
+- **Chủ đề nâng cao**: Phát triển tác tử tùy chỉnh
+- **Mở rộng quy mô**: Hệ thống tác tử phân tán
+- **Tích hợp**: Tích hợp quy trình làm việc doanh nghiệp
 
-## Đóng Góp
+## Đóng góp
 
-Xem hướng dẫn trong kho chính để biết cách đóng góp.
+Xem hướng dẫn đóng góp trong kho lưu trữ chính.
 
-## Giấy Phép
+## Giấy phép
 
-Mẫu này tuân theo giấy phép giống như dự án Microsoft Foundry Local.
+Mẫu này tuân theo cùng giấy phép với dự án Microsoft Foundry Local.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

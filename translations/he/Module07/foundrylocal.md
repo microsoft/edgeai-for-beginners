@@ -1,13 +1,13 @@
-# Foundry Local ב-Windows ו-Mac
+# Foundry Local ב-Windows וב-Mac
 
-מדריך זה עוזר לך להתקין, להפעיל ולשלב את Microsoft Foundry Local ב-Windows ו-Mac. כל השלבים והפקודות מאומתים מול מסמכי Microsoft Learn.
+המדריך הזה יעזור לכם להתקין, להפעיל ולשלב את Microsoft Foundry Local ב-Windows וב-Mac. כל השלבים והפקודות אומתו מול התיעוד של Microsoft Learn.
 
-- התחל: https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started
+- תחילת העבודה: https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started
 - ארכיטקטורה: https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture
-- התייחסות ל-CLI: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
-- שילוב SDKs: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
-- הידור דגמי HF (BYOM): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
-- AI ב-Windows: מקומי מול ענן: https://learn.microsoft.com/windows/ai/cloud-ai#key-decision-factors-for-app-developers
+- הפניה ל-CLI: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
+- שילוב ערכות SDK: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
+- הידור מודלי HF (הביאו מודל משלכם): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
+- Windows AI: מקומי לעומת ענן: https://learn.microsoft.com/windows/ai/cloud-ai#key-decision-factors-for-app-developers
 
 ## 1) התקנה / שדרוג ב-Windows
 
@@ -26,26 +26,26 @@ foundry --version
      
 **התקנה / Mac**
 
-**MacOS**: 
-פתח מסוף והרץ את הפקודה הבאה:
+**macOS**: 
+פתחו מסוף והפעילו את הפקודה הבאה:
 ```bash
    brew tap microsoft/foundrylocal
    brew install foundrylocal
 ```
 
-## 2) יסודות CLI (שלוש קטגוריות)
+## 2) יסודות ה-CLI (שלוש קטגוריות)
 
-- דגם:
+- מודל:
 ```cmd
 foundry model --help
 foundry model list
-foundry model run gpt-oss-20b
+foundry run qwen3-0.6b
 ```
 - שירות:
 ```cmd
-foundry service --help
-foundry service status
-foundry service ps
+foundry server --help
+foundry server status
+foundry status
 ```
 - מטמון:
 ```cmd
@@ -54,18 +54,20 @@ foundry cache list
 ```
 
 הערות:
-- השירות חושף API REST תואם OpenAI. פורט הקצה מוקצה דינמית; השתמש ב`foundry service status` כדי לגלות אותו.
-- השתמש ב-SDK לנוחות; הם מטפלים באיתור נקודת הקצה באופן אוטומטי במערכות הנתמכות.
+- השירות חושף REST API שתואם ל-OpenAI. היציאה של נקודת הקצה מוקצית באופן דינמי; השתמשו ב- `foundry server status` כדי לגלות אותה.
+- השתמשו בערכות ה-SDK לנוחות; במקומות שבהם הדבר נתמך, הן מאתרות את נקודת הקצה באופן אוטומטי.
+- ב-Windows Foundry Local v2.5.0, הכינוי small-chat `qwen3-0.6b` מתורגם ל- `qwen3-0.6b-generic-cpu:4`. השתמשו בכינוי עם ה-CLI ובמזהה הווריאנט שנפתר בבקשות תואמות OpenAI. ערכי הקטלוג והווריאנטים הזמינים לשימוש תלויים במכשיר, בחומרה ובזמינות הקטלוג; בדקו את `foundry model list` במחשב היעד.
+- ראו את [הערות המהדורה של Foundry Local v2.5.0](https://github.com/microsoft/Foundry-Local/releases/tag/v2.5.0), [מדריכי התחלה מהירה של ערכות ה-SDK עבור v2.5.0](https://github.com/microsoft/foundry-local/blob/releases/rel-2.5.0/README.md), וכן את [ההפניה העדכנית של ערכת ה-SDK](https://learn.microsoft.com/en-us/azure/foundry-local/reference/reference-sdk-current).
 
-## 3) גלה את נקודת הקצה המקומית (פורט דינמי)
+## 3) איתור נקודת הקצה המקומית (יציאה דינמית)
 
-Foundry Local מקצה פורט דינמי בכל פעם שהשירות מתחיל:
+Foundry Local מקצה יציאה דינמית בכל פעם שהשירות מופעל:
 ```cmd
-foundry service status
+foundry server status
 ```
-השתמש בכתובת המדווחת `http://localhost:<PORT>` כ-`base_url` עם נתיבי OpenAI תואמים (למשל, `/v1/chat/completions`).
+השתמשו בערך שדווח עבור `http://localhost:<PORT>` בתור ה- `base_url` עם נתיבים תואמי OpenAI (לדוגמה, `/v1/chat/completions`).
 
-## 4) בדיקה מהירה דרך OpenAI Python SDK
+## 4) בדיקה מהירה באמצעות ערכת ה-SDK של OpenAI ל-Python
 
 ```cmd
 set BASE_URL=http://localhost:PORT
@@ -73,55 +75,55 @@ python - <<PY
 from openai import OpenAI
 client = OpenAI(base_url="%BASE_URL%/v1", api_key="")
 resp = client.chat.completions.create(
-    model="gpt-oss-20b",
+    model="qwen3-0.6b-generic-cpu:4",
     messages=[{"role":"user","content":"Say hello from Foundry Local."}],
     max_tokens=64,
 )
 print(resp.choices[0].message.content)
 PY
 ```
-הפניות:
-- שילוב SDK: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
+מקורות:
+- שילוב ערכות SDK: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
 
-## 5) הבא את הדגם שלך (הידור עם Olive)
+## 5) הביאו מודל משלכם (הידור באמצעות Olive)
 
-אם אתה צריך דגם שלא נמצא בקטלוג, המדר אותו ל-ONNX עבור Foundry Local באמצעות Olive.
+אם אתם זקוקים למודל שאינו בקטלוג, הידרו אותו ל-ONNX עבור Foundry Local באמצעות Olive.
 
-תהליך כללי (ראה מסמכים לפרטים):
+תהליך כללי (עיינו בתיעוד לשלבים):
 ```cmd
 foundry cache cd models
 foundry cache list
-foundry model run llama-3.2 --verbose
+foundry run qwen3-0.6b
 ```
-מסמכים:
-- הידור BYOM: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
+תיעוד:
+- הידור מודל משלכם: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
 
-## 6) פתרון תקלות
+## 6) פתרון בעיות
 
-- בדוק את סטטוס השירות והלוגים:
+- בדקו את מצב השירות ואת היומנים:
 ```cmd
-foundry service status
-foundry service diag
+foundry server status
+foundry status
 ```
-- נקה או הזז את המטמון:
+- נקו או העבירו את המטמון:
 ```cmd
 foundry cache list
 foundry cache remove <model>
 foundry cache cd <path>
 ```
-- עדכן לגרסת התצוגה המקדימה האחרונה:
+- עדכנו לגרסת התצוגה המקדימה העדכנית ביותר:
 ```cmd
 winget upgrade --id Microsoft.FoundryLocal
 ```
 
-## 7) חוויית פיתוח קשורה ב-Windows
+## 7) חוויית המפתחים ב-Windows — נושאים קשורים
 
-- אפשרויות AI מקומי מול ענן ב-Windows, כולל Foundry Local ו-Windows ML:
+- אפשרויות לבינה מלאכותית מקומית לעומת ענן ב-Windows, כולל Foundry Local ו-Windows ML:
   https://learn.microsoft.com/windows/ai/cloud-ai#key-decision-factors-for-app-developers
-- ערכת כלים VS Code AI עם Foundry Local (השתמש ב`foundry service status` לקבלת URL נקודת הצ'אט):
+- ערכת הכלים לבינה מלאכותית של VS Code עם Foundry Local (השתמשו ב- `foundry server status` כדי לקבל את כתובת ה-URL של נקודת הקצה לשיחה):
   https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture#key-components
 
-[מפתח Windows הבא](./windowdeveloper.md)
+[הבא: מפתחי Windows](./windowdeveloper.md)
 
 ---
 

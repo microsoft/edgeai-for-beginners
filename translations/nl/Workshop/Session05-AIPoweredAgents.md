@@ -1,31 +1,31 @@
-# Sessie 5: Bouw snel AI-aangedreven agenten met Foundry Local
+# Sessie 5: Bouw snel AI-agents met Foundry Local
 
 ## Samenvatting
 
-Ontwerp en orkestreer multi-role AI-agenten met behulp van Foundry Local’s low-latency, privacy-preserving runtime. Je definieert agentrollen, geheugenstrategieën, tool-aanroeppatronen en uitvoeringsgrafieken. De sessie introduceert scaffolding-patronen die je kunt uitbreiden met Chainlit of LangGraph. Het starterproject breidt de bestaande agentarchitectuur uit met geheugenpersistentie en evaluatiehooks.
+Ontwerp en orkestreer AI-agents met meerdere rollen met behulp van de runtime van Foundry Local, die een lage latentie en privacybescherming biedt. Je definieert agentrollen, geheugenstrategieën, patronen voor toolaanroepen en uitvoeringsgrafieken. In deze sessie maak je kennis met sjabloonpatronen die je kunt uitbreiden met Chainlit of LangGraph. Het startproject breidt het bestaande voorbeeld van de agentarchitectuur uit met persistente opslag van geheugen en evaluatiehaken.
 
 ## Leerdoelen
 
-- **Definieer Rollen**: Systeemprompts & capaciteitsgrenzen
-- **Implementeer Geheugen**: Kortetermijn (gesprek), langetermijn (vector / bestand), tijdelijke notitieblokken
-- **Scaffold Workflows**: Sequentiële, vertakkende en parallelle agentstappen
-- **Integreer Tools**: Lichtgewicht functie-aanroep patroon
-- **Evalueer**: Basis trace + rubric-driven uitkomstbeoordeling
+- **Rollen definiëren**: Systeemprompts en grenzen aan mogelijkheden
+- **Geheugen implementeren**: Korte termijn (gesprek), lange termijn (vector / bestand), tijdelijke kladblokken
+- **Workflows opzetten**: Sequentiële, vertakkende en parallelle agentstappen
+- **Tools integreren**: Lichtgewicht patroon voor het aanroepen van functietools
+- **Evalueren**: Basistrace plus op een beoordelingsrubriek gebaseerde score voor resultaten
 
 ## Vereisten
 
-- Sessies 1–4 voltooid
+- Sessies 1–4 afgerond
 - Python met `foundry-local-sdk`, `openai`, optioneel `chainlit`
-- Lokale modellen actief (minimaal `phi-4-mini`)
+- Lokale modellen actief (minstens `qwen3-0.6b`)
 
-### Cross-platform omgeving snippet
+### Omgevingsfragment voor meerdere platforms
 
 Windows:
 ```powershell
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 macOS:
@@ -33,18 +33,17 @@ macOS:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-Als je agenten uitvoert vanaf macOS tegen een externe Windows-hostservice:
+Als je agents vanaf macOS uitvoert tegen een externe Windows-hostservice:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
+## Demoverloop (30 min)
 
-## Demo Flow (30 min)
-
-### 1. Definieer Agentrollen & Geheugen (7 min)
+### 1. Agentrollen en geheugen definiëren (7 min)
 
 Maak `samples/05-agents/agents_core.py`:
 
@@ -56,7 +55,7 @@ from dataclasses import dataclass, field
 from typing import List, Dict, Any, Callable
 import time, json
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 @dataclass
 class AgentMessage:
@@ -80,7 +79,7 @@ class Agent:
         msgs += [ {"role": m.role, "content": m.content} for m in recent ]
         return msgs
 
-    def act(self, user_input: str, model: str = "phi-4-mini", temperature: float=0.4):
+    def act(self, user_input: str, model: str = "qwen3-0.6b", temperature: float=0.4):
         self.remember("user", user_input)
         resp = client.chat.completions.create(
             model=model,
@@ -112,15 +111,13 @@ if __name__ == "__main__":
     demo()
 ```
 
-
-### 2. CLI Scaffolding Patroon (3 min)
+### 2. CLI-patroon voor het opzetten van een structuur (3 min)
 
 ```powershell
 python samples/05-agents/agents_core.py
 ```
 
-
-### 3. Voeg Tool-aanroep toe (7 min)
+### 3. Toolaanroepen toevoegen (7 min)
 
 Breid uit met `samples/05-agents/tools.py`:
 
@@ -141,10 +138,9 @@ TOOLS = {
 }
 ```
 
+Pas `agents_core.py` aan om een eenvoudige toolsyntaxis mogelijk te maken: de gebruiker schrijft `#tool:get_time` en de agent voegt de tooluitvoer toe aan de context voordat die de tekst genereert.
 
-Pas `agents_core.py` aan om eenvoudige toolsyntax mogelijk te maken: gebruiker schrijft `#tool:get_time` en agent voegt tooloutput toe aan de context vóór generatie.
-
-### 4. Georkestreerde Workflow (6 min)
+### 4. Georkestreerde workflow (6 min)
 
 Maak `samples/05-agents/orchestrator.py`:
 
@@ -153,7 +149,7 @@ from agents_core import researcher, writer, Agent
 from tools import TOOLS
 from openai import OpenAI
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def inject_tools(agent: Agent, user_input: str) -> str:
     if user_input.startswith('#tool:'):
@@ -176,34 +172,33 @@ if __name__ == '__main__':
         print(f"== {k.upper()} ==\n{v}\n")
 ```
 
-
-### 5. Starterproject: Breid `05-agent-architecture` uit (7 min)
+### 5. Startproject: uitbreiden `05-agent-architecture` (7 min)
 
 Voeg toe:
-1. Persistent geheugenlaag (bijv. JSON-lijnen toevoegen van gesprekken)
-2. Eenvoudige evaluatierubric: placeholders voor feitelijkheid / duidelijkheid / stijl
-3. Optionele Chainlit front-end (twee tabbladen: gesprek & traces)
-4. Optionele LangGraph-stijl toestandsmachine (indien afhankelijkheid toegevoegd) voor vertakkingsbeslissingen
+1. Persistente geheugenlaag (bijvoorbeeld gesprekken toevoegen aan een JSON-regelbestand)
+2. Eenvoudige evaluatierubriek: feitelijkheid / duidelijkheid / stijlplaceholders
+3. Optionele Chainlit-front-end (twee tabbladen: gesprek en traces)
+4. Optionele LangGraph-achtige toestandsmachine (als je een afhankelijkheid toevoegt) voor vertakkingsbeslissingen
 
-## Validatie Checklist
+## Validatiechecklist
 
 ```powershell
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 python samples/05-agents/orchestrator.py
 ```
 
-Verwacht gestructureerde pijplijnoutput met toolinjectienotitie.
+Verwacht gestructureerde pijplijnuitvoer met een melding over toolinjectie.
 
-## Overzicht Geheugenstrategieën
+## Overzicht van geheugenstrategieën
 
-| Laag       | Doel               | Voorbeeld            |
-|------------|--------------------|----------------------|
-| Kortetermijn | Gesprekscontinuïteit | Laatste N berichten  |
-| Episodisch  | Sessieherinnering  | JSON per sessie      |
-| Semantisch  | Langetermijnopslag | Vectoropslag van samenvattingen |
-| Scratchpad  | Redeneerstappen    | Inline chain-of-thought (privé) |
+| Laag | Doel | Voorbeeld |
+|-------|---------|---------|
+| Korte termijn | Dialoogcontinuïteit | Laatste N berichten |
+| Episodisch | Sessies ophalen | JSON per sessie |
+| Semantisch | Ophalen op lange termijn | Vectorstore met samenvattingen |
+| Kladblok | Redeneringsstappen | Inline-ketenvanredenering (privé) |
 
-## Evaluatiehooks (Conceptueel)
+## Evaluatiehaken (Conceptueel)
 
 ```python
 evaluation = {
@@ -215,16 +210,15 @@ evaluation = {
 }
 ```
 
-
 ## Probleemoplossing
 
-| Probleem            | Oorzaak                  | Oplossing                     |
-|---------------------|--------------------------|--------------------------------|
-| Herhalende antwoorden | Contextvenster te groot/klein | Pas geheugenvensterparameter aan |
-| Tool niet aangeroepen | Verkeerde syntax         | Gebruik `#tool:tool_name` formaat |
-| Trage orkestratie    | Meerdere koude modellen  | Voer warmup prompts vooraf uit |
+| Probleem | Oorzaak | Oplossing |
+|-------|------|------------|
+| Herhalende antwoorden | Contextvenster te groot/klein | Stel de geheugenvensterparameter af |
+| Tool niet aangeroepen | Verkeerde syntaxis | Gebruik de `#tool:tool_name` indeling |
+| Trage orkestratie | Meerdere koude modellen | Voer vooraf opwarmprompts uit |
 
-## Referenties
+## Naslagbronnen
 
 - Foundry Local SDK: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 - LangGraph (optioneel concept): https://github.com/langchain-ai/langgraph
@@ -233,28 +227,27 @@ evaluation = {
 ---
 
 **Sessieduur**: 30 min  
-**Moeilijkheidsgraad**: Geavanceerd
+**Moeilijkheidsgraad**: Gevorderd
 
-## Voorbeeldscenario & Workshop Mapping
+## Voorbeeldscenario en workshopindeling
 
-| Workshop Script | Scenario | Doelstelling | Voorbeeldprompt |
-|-----------------|----------|--------------|-----------------|
-| `samples/session05/agents_orchestrator.py` / `notebooks/session05_agents_orchestrator.ipynb` | Kennisonderzoeksbot die executive-vriendelijke samenvattingen produceert | Twee-agentenpijplijn (onderzoek → redactionele verfijning) met optioneel verschillende modellen | Leg uit waarom edge inference belangrijk is voor compliance. |
-| (Uitgebreid) `tools.py` concept | Voeg tijd- & tokenramingtools toe | Demonstreer lichtgewicht tool-aanroep patroon | #tool:get_time |
+| Workshopscript | Scenario | Doelstelling | Voorbeeldprompt |
+|-----------------|----------|-----------|----------------|
+| `samples/session05/agents_orchestrator.py` / `notebooks/session05_agents_orchestrator.ipynb` | Bot voor kennisonderzoek die samenvattingen voor leidinggevenden maakt | Pijplijn met twee agents (onderzoek → redactionele verfijning) met optioneel verschillende modellen | Leg uit waarom inferentie aan de edge belangrijk is voor compliance. |
+| (Uitgebreid) `tools.py` concept | Tools voor tijds- en tokenschating toevoegen | Lichtgewicht patroon voor toolaanroepen demonstreren | #tool:get_time |
 
-### Scenario Narratief
-Het compliance documentatieteam heeft snelle interne samenvattingen nodig, afkomstig van lokale kennis, zonder concepten naar cloudservices te sturen. Een onderzoeker-agent verzamelt beknopte feitelijke punten; een redacteur-agent herschrijft voor executive duidelijkheid. Verschillende modelaliassen kunnen worden toegewezen om latentie te optimaliseren (snelle SLM) versus stilistische verfijning (groter model alleen indien nodig).
+### Scenarionarratief
+Het team voor compliancedocumentatie heeft behoefte aan snelle interne samenvattingen op basis van lokale kennis, zonder concepten naar clouddiensten te sturen. Een onderzoeksagent verzamelt beknopte feitelijke opsommingen; een redacteuragent herschrijft deze zodat ze voor leidinggevenden duidelijk zijn. Er kunnen verschillende modelaliassen worden toegewezen om de latentie te optimaliseren (snel SLM) tegenover stilistische verfijning (alleen een groter model wanneer nodig).
 
-### Voorbeeld Multi-Model Omgeving
+### Voorbeeldomgeving met meerdere modellen
 ```powershell
 cd Workshop/samples
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_MODEL_EDITOR=gpt-oss-20b
 python -m session05.agents_orchestrator
 ```
 
-
-### Trace Structuur (Optioneel)
+### Tracestructuur (Optioneel)
 ```json
 {
     "step": 1,
@@ -262,28 +255,28 @@ python -m session05.agents_orchestrator
     "latency_ms": 412.3,
     "tokens_in": 22,
     "tokens_out": 168,
-    "model": "phi-4-mini"
+    "model": "qwen3-0.6b"
 }
 ```
 
-Bewaar elke stap in een JSONL-bestand voor latere rubric scoring.
+Sla elke stap op in een JSONL-bestand om later te beoordelen aan de hand van een rubric.
 
-### Optionele Verbeteringen
+### Optionele uitbreidingen
 
-| Thema              | Verbetering              | Voordeel               | Implementatieschets         |
-|--------------------|--------------------------|------------------------|-----------------------------|
-| Multi-Model Rollen | Verschillende modellen per agent (`AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR`) | Specialisatie & snelheid | Selecteer alias omgevingsvariabelen, roep `chat_once` aan met per-rol alias |
-| Gestructureerde Traces | JSON trace van elke act(tool,input,latency,tokens) | Debug & evaluatie        | Voeg dict toe aan een lijst; schrijf `.jsonl` aan het einde |
-| Geheugenpersistentie | Herlaadbare dialoogcontext | Sessiecontinuïteit     | Dump `Agent.memory` naar `sessions/<ts>.json` |
-| Toolregister        | Dynamische toolontdekking | Uitbreidbaarheid       | Beheer `TOOLS` dict & inspecteer namen/beschrijvingen |
-| Retry & Backoff     | Robuuste lange ketens    | Verminder tijdelijke fouten | Omhul `act` met try/except + exponentiële backoff |
-| Rubric Scoring      | Geautomatiseerde kwalitatieve labels | Volg verbeteringen       | Secundaire pass prompting model: "Beoordeel duidelijkheid 1-5" |
-| Vectorgeheugen      | Semantische herinnering  | Rijke langetermijncontext | Embed samenvattingen, haal top-k op in systeembericht |
-| Streaming Antwoorden | Snellere waargenomen respons | UX-verbetering          | Gebruik streaming zodra beschikbaar en flush gedeeltelijke tokens |
-| Deterministische Tests | Regressiecontrole      | Stabiele CI            | Voer uit met `temperature=0`, vaste prompt seeds |
-| Parallel Vertakken  | Snellere verkenning     | Doorvoer               | Gebruik `concurrent.futures` voor onafhankelijke agentstappen |
+| Thema | Uitbreiding | Voordeel | Schets van de implementatie |
+|-------|------------|---------|-----------------------|
+| Rollen met meerdere modellen | Verschillende modellen per agent (`AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR`) | Specialisatie en snelheid | Selecteer aliasomgevingsvariabelen, roep aan `chat_once` met een alias per rol |
+| Gestructureerde traces | JSON-trace van elke bewerking(tool,invoer,latentie,tokens) | Foutopsporing en evaluatie | Voeg een dict toe aan een lijst; schrijf deze weg `.jsonl` aan het einde |
+| Persistente geheugenopslag | Opnieuw laadbare dialoogcontext | Sessiecontinuïteit | Schrijf `Agent.memory` naar `sessions/<ts>.json` |
+| Toolregister | Dynamische tooldetectie | Uitbreidbaarheid | Onderhoud `TOOLS` dict en inspecteer namen/beschrijving |
+| Opnieuw proberen en back-off | Robuuste lange ketens | Minder tijdelijke fouten | Wikkel `act` in een try/except plus exponentiële back-off |
+| Beoordeling met rubric | Geautomatiseerde kwalitatieve labels | Verbeteringen bijhouden | Secundaire prompt voor het model: "Beoordeel de duidelijkheid van 1 tot 5" |
+| Vectorgeheugen | Semantisch terughalen | Rijke langetermijncontext | Maak embeddings van samenvattingen en haal de top-k op in het systeembericht |
+| Gestreamde antwoorden | Sneller ervaren antwoord | Verbeterde UX | Gebruik streaming zodra dit beschikbaar is en verstuur gedeeltelijke tokens direct |
+| Deterministische tests | Regressiecontrole | Stabiele CI | Voer uit met `temperature=0`, vaste promptseeds |
+| Parallelle vertakkingen | Snellere verkenning | Doorvoer | Gebruik `concurrent.futures` voor onafhankelijke agentstappen |
 
-#### Trace Record Voorbeeld
+#### Voorbeeld van een tracerecord
 
 ```python
 trace.append({
@@ -295,17 +288,18 @@ trace.append({
 })
 ```
 
-
-#### Eenvoudige Evaluatieprompt
+#### Eenvoudige evaluatieprompt
 
 ```python
 score_prompt = f"Rate clarity (1-5) ONLY as a number for this answer:\n{answer}"
 rating, _ = chat_once(PRIMARY_ALIAS, messages=[{"role":"user","content":score_prompt}], max_tokens=4, temperature=0)
 ```
 
-Bewaar (`answer`, `rating`) paren om een historische kwaliteitsgrafiek op te bouwen.
+Sla (`answer`, `rating`) paren op om een historische kwaliteitstrend op te bouwen.
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

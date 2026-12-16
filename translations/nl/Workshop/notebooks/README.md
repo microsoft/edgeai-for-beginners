@@ -1,34 +1,34 @@
-# Workshop Notebooks
+# Workshopnotitieboeken
 
-> **Interactieve Jupyter Notebooks voor Praktisch Leren over Edge AI**
+> **Interactieve Jupyter-notitieboeken voor praktijkgericht leren over Edge AI**
 >
-> Stapsgewijze, zelfgestuurde tutorials die beginnen bij eenvoudige chatcompleties en doorgaan naar geavanceerde multi-agent systemen met Microsoft Foundry Local en Small Language Models.
+> Stapsgewijze tutorials in je eigen tempo, van eenvoudige chatvoltooiingen tot geavanceerde systemen met meerdere agents, met Microsoft Foundry Local en kleine taalmodellen.
 
 ---
 
-## 📖 Introductie
+## 📖 Inleiding
 
-Welkom bij de collectie **EdgeAI voor Beginners Workshop Notebooks**. Deze interactieve Jupyter-notebooks bieden een praktische leerervaring waarin je Edge AI-code schrijft, uitvoert en experimenteert in real-time.
+Welkom bij de verzameling **Workshopnotitieboeken EdgeAI voor beginners** . Deze interactieve Jupyter-notitieboeken bieden een praktijkgerichte leerervaring waarin je in realtime code voor Edge AI schrijft, uitvoert en ermee experimenteert.
 
-### Waarom Jupyter Notebooks?
+### Waarom Jupyter-notitieboeken?
 
-In tegenstelling tot traditionele tutorials bieden deze notebooks:
+In tegenstelling tot traditionele tutorials bieden deze notitieboeken:
 
-- **Interactief Leren**: Voer codecellen uit en zie directe resultaten
-- **Experimenteren**: Pas parameters aan en observeer veranderingen in real-time
-- **Documentatie**: Inline uitleg en markdown-cellen begeleiden je door concepten
-- **Reproduceerbaarheid**: Volledige werkende voorbeelden die je kunt raadplegen en hergebruiken
-- **Visualisatie**: Bekijk prestatiedata, embeddings en resultaten direct in de notebook
+- **Interactief leren**: Voer codecellen uit en zie direct de resultaten
+- **Experimenteren**: Wijzig parameters en bekijk de veranderingen in realtime
+- **Documentatie**: Inline-uitleg en Markdown-cellen begeleiden je door de concepten
+- **Reproduceerbaarheid**: Complete werkende voorbeelden die je kunt raadplegen en hergebruiken
+- **Visualisatie**: Bekijk prestatiestatistieken, embeddings en resultaten inline
 
-### Wat Maakt Deze Notebooks Uniek?
+### Wat maakt deze notitieboeken bijzonder?
 
-Elke notebook is ontworpen volgens **productieklaar best practices**:
+Elk notitieboek is ontworpen volgens **productierijpe best practices**:
 
-✅ **Uitgebreide Foutafhandeling** - Soepele degradatie en informatieve foutmeldingen  
-✅ **Type Hints & Documentatie** - Duidelijke functiesignaturen en docstrings  
-✅ **Prestatiemonitoring** - Tokengebruik en latentie meten  
-✅ **Modulair Ontwerp** - Herbruikbare patronen die je kunt aanpassen aan je projecten  
-✅ **Progressieve Complexiteit** - Systematisch voortbouwen op eerdere sessies  
+✅ **Uitgebreide foutafhandeling** - Elegante terugvalopties en informatieve foutmeldingen  
+✅ **Typehints en documentatie** - Duidelijke functiehandtekeningen en docstrings  
+✅ **Prestatiemonitoring** - Registratie van tokengebruik en metingen van latentie  
+✅ **Modulair ontwerp** - Herbruikbare patronen die je aan je projecten kunt aanpassen  
+✅ **Geleidelijk toenemende complexiteit** - Bouwt stapsgewijs voort op eerdere sessies
 
 ---
 
@@ -36,62 +36,62 @@ Elke notebook is ontworpen volgens **productieklaar best practices**:
 
 ### Kernvaardigheden die je ontwikkelt
 
-Door deze notebooks te doorlopen, beheers je:
+Door deze notitieboeken te doorlopen, leer je het volgende beheersen:
 
-1. **Beheer van Lokale AI-diensten**
-   - Configureren en beheren van Microsoft Foundry Local-diensten
-   - Geschikte modellen selecteren en laden voor je hardware
-   - Resourcegebruik monitoren en prestaties optimaliseren
-   - Omgaan met serviceontdekking en gezondheidschecks
+1. **Beheer van lokale AI-services**
+   - Configureer en beheer Microsoft Foundry Local-services
+   - Selecteer en laad geschikte modellen voor je hardware
+   - Monitor het resourcegebruik en optimaliseer de prestaties
+   - Behandel servicedetectie en statuscontroles
 
 2. **Ontwikkeling van AI-toepassingen**
-   - Lokale OpenAI-compatibele chatcompleties implementeren
-   - Streaminginterfaces bouwen voor een betere gebruikerservaring
-   - Effectieve prompts ontwerpen voor Small Language Models
-   - Lokale modellen integreren in toepassingen
+   - Implementeer lokaal chatvoltooiingen die compatibel zijn met OpenAI
+   - Bouw streaminginterfaces voor een betere gebruikerservaring
+   - Ontwerp effectieve prompts voor kleine taalmodellen
+   - Integreer lokale modellen in toepassingen
 
-3. **Retrieval Augmented Generation (RAG)**
-   - Semantisch zoeken creëren met vector embeddings
-   - LLM-antwoorden baseren op domeinspecifieke documenten
-   - RAG-kwaliteit evalueren met RAGAS-metrics
-   - Schalen van prototype naar productie
+3. **Retrieval-augmented generation (RAG)**
+   - Maak semantisch zoeken met vector-embeddings
+   - Baseer antwoorden van LLM's op domeinspecifieke documenten
+   - Evalueer de RAG-kwaliteit met RAGAS-statistieken
+   - Schaal op van prototype naar productie
 
 4. **Prestatieoptimalisatie**
-   - Systematisch meerdere modellen benchmarken
-   - Latentie, doorvoer en eerste-token tijd meten
-   - Small Language Models vergelijken met Large Language Models
-   - Optimale modellen selecteren op basis van prestatie/kwaliteitsafwegingen
+   - Benchmark meerdere modellen op systematische wijze
+   - Meet latentie, doorvoer en tijd tot het eerste token
+   - Vergelijk kleine taalmodellen met grote taalmodellen
+   - Selecteer optimale modellen op basis van prestaties/afwegingen rond kwaliteit
 
-5. **Multi-Agent Orchestratie**
-   - Gespecialiseerde agents ontwerpen voor verschillende taken
-   - Agentgeheugen en contextbeheer implementeren
-   - Meerdere agents coördineren in complexe workflows
-   - Coördinatorpatronen bouwen voor samenwerking tussen agents
+5. **Orkestratie van meerdere agents**
+   - Ontwerp gespecialiseerde agents voor verschillende taken
+   - Implementeer agentgeheugen en contextbeheer
+   - Coördineer meerdere agents in complexe workflows
+   - Bouw coördinatorpatronen voor samenwerking tussen agents
 
-6. **Intelligente Modelroutering**
-   - Intentiedetectie en patroonherkenning implementeren
-   - Vragen automatisch naar geschikte modellen routeren
-   - Multi-step pipelines bouwen (plannen → uitvoeren → verfijnen)
-   - Schaalbare model-als-tools architecturen ontwerpen
+6. **Intelligente modelroutering**
+   - Implementeer intentiedetectie en patroonherkenning
+   - Stuur query's automatisch naar geschikte modellen
+   - Bouw meerstapspijplijnen (plannen → uitvoeren → verfijnen)
+   - Ontwerp schaalbare architecturen waarin modellen als tools fungeren
 
 ---
 
 ## 🎓 Leerresultaten
 
-### Wat Je Bouwt
+### Wat je gaat bouwen
 
-| Notebook | Resultaat | Vaardigheden Gedemonstreerd | Moeilijkheid |
-|----------|-----------|----------------------------|--------------|
-| **Sessie 01** | Chat-app met streaming | Service setup, basiscompleties, streaming UX | ⭐ Beginner |
-| **Sessie 02 (RAG)** | RAG-pipeline met evaluatie | Embeddings, semantisch zoeken, kwaliteitsmetrics | ⭐⭐ Intermediate |
-| **Sessie 02 (Eval)** | RAG-kwaliteitevaluator | RAGAS-metrics, systematische evaluatie | ⭐⭐ Intermediate |
-| **Sessie 03** | Multi-model benchmark | Prestatiemeting, modelvergelijking | ⭐⭐ Intermediate |
-| **Sessie 04** | SLM vs LLM-vergelijker | Afweginganalyse, optimalisatiestrategieën | ⭐⭐⭐ Geavanceerd |
-| **Sessie 05** | Multi-agent orchestrator | Agentontwerp, geheugen, coördinatie | ⭐⭐⭐ Geavanceerd |
-| **Sessie 06 (Router)** | Intelligente routeringssysteem | Intentiedetectie, modelselectie | ⭐⭐⭐ Geavanceerd |
-| **Sessie 06 (Pipeline)** | Multi-step pipeline | Plannen/uitvoeren/verfijnen workflows | ⭐⭐⭐ Geavanceerd |
+| Notitieboek | Op te leveren resultaat | Aangetoonde vaardigheden | Moeilijkheidsgraad |
+|----------|-------------|---------------------|------------|
+| **Sessie 01** | Chatapp met streaming | Serviceconfiguratie, basisvoltooiingen, streaming-UX | ⭐ Beginner |
+| **Sessie 02 (RAG)** | RAG-pijplijn met evaluatie | Embeddings, semantisch zoeken, kwaliteitsstatistieken | ⭐⭐ Gemiddeld |
+| **Sessie 02 (Evaluatie)** | RAG-kwaliteitsbeoordelaar | RAGAS-statistieken, systematische evaluatie | ⭐⭐ Gemiddeld |
+| **Sessie 03** | Benchmark voor meerdere modellen | Prestatiemeting, modelvergelijking | ⭐⭐ Gemiddeld |
+| **Sessie 04** | Vergelijker voor kleine en grote taalmodellen | Analyse van afwegingen, optimalisatiestrategieën | ⭐⭐⭐ Gevorderd |
+| **Sessie 05** | Orchestrator voor meerdere agents | Agentontwerp, geheugen, coördinatie | ⭐⭐⭐ Gevorderd |
+| **Sessie 06 (Router)** | Intelligent routeringssysteem | Intentiedetectie, modelselectie | ⭐⭐⭐ Gevorderd |
+| **Sessie 06 (Pijplijn)** | Meerstapspijplijn | Plannen/uitvoeren/workflows verfijnen | ⭐⭐⭐ Gevorderd |
 
-### Competentievoortgang
+### Competentieontwikkeling
 
 ```
 Session 01 ────► Session 02 ────► Session 03 ────► Session 04 ────► Session 05-06
@@ -104,186 +104,186 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 
 ---
 
-## 📅 Workshopplanning
+## 📅 Workshopschema
 
-### 🚀 Halve Dag Workshop (3,5 uur)
+### 🚀 Workshop van een halve dag (3,5 uur)
 
-**Perfect voor: Teamtrainingssessies, hackathons, conferentieworkshops**
+**Ideaal voor: trainingssessies voor teams, hackathons, workshops op conferenties**
 
 | Tijd | Duur | Sessie | Onderwerpen | Activiteiten |
-|------|------|--------|-------------|--------------|
-| **0:00** | 30 min | Setup & Intro | Omgevingssetup, Foundry Local installatie | Afhankelijkheden installeren, setup verifiëren |
-| **0:30** | 30 min | Sessie 01 | Basis chatcompleties, streaming | Notebook uitvoeren, prompts aanpassen |
-| **1:00** | 45 min | Sessie 02 | RAG-pipeline, embeddings, evaluatie | RAG-systeem bouwen, queries testen |
-| **1:45** | 15 min | Pauze | ☕ Koffie & vragen | — |
-| **2:00** | 30 min | Sessie 03 | Multi-model benchmarking | Vergelijk 3+ modellen |
-| **2:30** | 30 min | Sessie 04 | SLM vs LLM afwegingen | Analyseer prestatie/kwaliteit |
-| **3:00** | 30 min | Sessie 05-06 | Multi-agent systemen & routering | Verken geavanceerde patronen |
+|------|----------|---------|--------|------------|
+| **0:00** | 30 min | Installatie en introductie | Omgeving instellen, Foundry Local installeren | Afhankelijkheden installeren, installatie controleren |
+| **0:30** | 30 min | Sessie 01 | Eenvoudige chatvoltooiingen, streaming | Notitieboek uitvoeren, prompts aanpassen |
+| **1:00** | 45 min | Sessie 02 | RAG-pijplijn, embeddings, evaluatie | RAG-systeem bouwen, query's testen |
+| **1:45** | 15 min | Pauze | ☕ Koffie en vragen | — |
+| **2:00** | 30 min | Sessie 03 | Benchmarking van meerdere modellen | Vergelijk 3 of meer modellen |
+| **2:30** | 30 min | Sessie 04 | Afwegingen tussen kleine en grote taalmodellen | Prestaties analyseren/kwaliteit |
+| **3:00** | 30 min | Sessie 05-06 | Systemen met meerdere agents en routering | Geavanceerde patronen verkennen |
 
-**Resultaat**: Deelnemers verlaten de workshop met 6 werkende Edge AI-toepassingen en productieklare codepatronen.
+**Resultaat**: Deelnemers vertrekken met 6 werkende Edge AI-toepassingen en productierijpe codepatronen.
 
 ---
 
-### 🎓 Volledige Dag Workshop (6 uur)
+### 🎓 Workshop van een hele dag (6 uur)
 
-**Perfect voor: Diepgaande training, bootcamps, universitaire cursussen**
+**Ideaal voor: diepgaande trainingen, bootcamps, universitaire cursussen**
 
 | Tijd | Duur | Sessie | Onderwerpen | Activiteiten |
-|------|------|--------|-------------|--------------|
-| **0:00** | 45 min | Setup & Theorie | Omgevingssetup, Edge AI basisprincipes | Installeren, verifiëren, use cases bespreken |
-| **0:45** | 45 min | Sessie 01 | Chatcompleties diepgaand | Basis- & streamingchat implementeren |
-| **1:30** | 30 min | Pauze | ☕ Koffie & netwerken | — |
-| **2:00** | 60 min | Sessie 02 (Beide) | RAG-pipeline + RAGAS evaluatie | Volledig RAG-systeem bouwen |
-| **3:00** | 30 min | Praktijklab 1 | Aangepaste RAG voor jouw domein | Toepassen op eigen documenten |
+|------|----------|---------|--------|------------|
+| **0:00** | 45 min | Installatie en theorie | Omgeving instellen, grondbeginselen van Edge AI | Installeren, controleren, toepassingsgebieden bespreken |
+| **0:45** | 45 min | Sessie 01 | Diepgaande verkenning van chatvoltooiingen | Eenvoudige chat en streamingchat implementeren |
+| **1:30** | 30 min | Pauze | ☕ Koffie en netwerken | — |
+| **2:00** | 60 min | Sessie 02 (Beide) | RAG-pijplijn en RAGAS-evaluatie | Compleet RAG-systeem bouwen |
+| **3:00** | 30 min | Praktijklab 1 | Aangepaste RAG voor je domein | Toepassen op eigen documenten |
 | **3:30** | 30 min | Lunch | 🍽️ | — |
-| **4:00** | 45 min | Sessie 03 | Benchmarkmethodologie | Systematische modelvergelijking |
-| **4:45** | 45 min | Sessie 04 | Optimalisatiestrategieën | SLM vs LLM analyse |
-| **5:30** | 60 min | Sessie 05-06 | Geavanceerde orkestratie | Multi-agent systemen, routering |
+| **4:00** | 45 min | Sessie 03 | Methodologie voor benchmarking | Systematische modelvergelijking |
+| **4:45** | 45 min | Sessie 04 | Optimalisatiestrategieën | Analyse van kleine versus grote taalmodellen |
+| **5:30** | 60 min | Sessie 05-06 | Geavanceerde orkestratie | Systemen met meerdere agents, routering |
 | **6:30** | 30 min | Praktijklab 2 | Aangepast agentsysteem bouwen | Ontwerp je eigen orchestrator |
 
-**Resultaat**: Diepgaand begrip van Edge AI-patronen plus 2 aangepaste projecten.
+**Resultaat**: Diepgaand inzicht in Edge AI-patronen en 2 eigen projecten.
 
 ---
 
-### 📚 Zelfgestuurd Leren (2 weken)
+### 📚 Leren in eigen tempo (2 weken)
 
-**Perfect voor: Individuele leerlingen, online cursussen, zelfstudie**
+**Ideaal voor: individuele cursisten, online cursussen, zelfstudie**
 
-#### Week 1: Basisprincipes (6 uur)
+#### Week 1: Grondbeginselen (6 uur)
 
-| Dag | Focus | Duur | Notebooks | Huiswerk |
-|-----|-------|------|-----------|----------|
-| **Ma** | Setup & Basis | 1,5 uur | Sessie 01 | Prompts aanpassen, streaming testen |
-| **Wo** | RAG Basisprincipes | 2 uur | Sessie 02 (beide) | Eigen documenten toevoegen |
-| **Vr** | Benchmarking | 1,5 uur | Sessie 03 | Extra modellen vergelijken |
-| **Za** | Herziening & Oefening | 1 uur | Alle Week 1 | Oefeningen voltooien, debuggen |
+| Dag | Focus | Duur | Notitieboeken | Huiswerk |
+|-----|-------|----------|-----------|----------|
+| **Ma** | Installatie en basisbeginselen | 1,5 uur | Sessie 01 | Pas prompts aan, test streaming |
+| **Wo** | Grondbeginselen van RAG | 2 uur | Sessie 02 (beide) | Voeg je eigen documenten toe |
+| **Vr** | Benchmarking | 1,5 uur | Sessie 03 | Vergelijk extra modellen |
+| **Za** | Herhaling en oefenen | 1 uur | Alle sessies van week 1 | Maak oefeningen af, los fouten op |
 
 #### Week 2: Geavanceerd (5 uur)
 
-| Dag | Focus | Duur | Notebooks | Huiswerk |
-|-----|-------|------|-----------|----------|
-| **Ma** | Optimalisatie | 1,5 uur | Sessie 04 | Afwegingen documenteren |
-| **Wo** | Multi-Agent Systemen | 2 uur | Sessie 05 | Aangepaste agents ontwerpen |
-| **Vr** | Intelligente Routering | 1,5 uur | Sessie 06 (beide) | Routeringslogica bouwen |
-| **Za** | Eindproject | 2 uur | Integratie | Meerdere patronen combineren |
+| Dag | Focus | Duur | Notitieboeken | Huiswerk |
+|-----|-------|----------|-----------|----------|
+| **Ma** | Optimalisatie | 1,5 uur | Sessie 04 | Leg afwegingen vast |
+| **Wo** | Systemen met meerdere agents | 2 uur | Sessie 05 | Ontwerp aangepaste agents |
+| **Vr** | Intelligente routering | 1,5 uur | Sessie 06 (beide) | Bouw routeringslogica |
+| **Za** | Eindproject | 2 uur | Integratie | Combineer meerdere patronen |
 
-**Resultaat**: Beheersing van Edge AI-patronen plus portfolio-project.
+**Resultaat**: Beheersing van Edge AI-patronen en een portfolio-project.
 
 ---
 
-## 📔 Notebookbeschrijvingen
+## 📔 Beschrijvingen van de notitieboeken
 
-### 📘 Sessie 01: Chat Bootstrap
+### 📘 Sessie 01: Chat opstarten
 **Bestand**: `session01_chat_bootstrap.ipynb`  
 **Duur**: 20-30 minuten  
 **Vereisten**: Geen  
-**Moeilijkheid**: ⭐ Beginner
+**Moeilijkheidsgraad**: ⭐ Beginner
 
-**Wat Je Leert**:
-- Foundry Local Python SDK installeren en configureren
-- `FoundryLocalManager` gebruiken voor automatische serviceontdekking
-- Basis chatcompleties implementeren met OpenAI-compatibele API
-- Streamingantwoorden bouwen voor een betere gebruikerservaring
-- Fouten en onbeschikbaarheid van diensten soepel afhandelen
+**Wat je leert**:
+- Installeer en configureer de Foundry Local Python-SDK
+- Gebruik `FoundryLocalManager` voor automatische servicedetectie
+- Implementeer eenvoudige chatvoltooiingen met de OpenAI-compatibele API
+- Bouw streamingreacties voor een betere gebruikerservaring
+- Behandel fouten en onbeschikbaarheid van services op een nette manier
 
-**Belangrijke Concepten**: Servicebeheer, chatcompleties, streaming, foutafhandeling
+**Belangrijke concepten**: Servicebeheer, chatvoltooiingen, streaming, foutafhandeling
 
-**Wat Je Bouwt**: Interactieve chatapplicatie met streamingondersteuning
+**Wat je gaat bouwen**: Interactieve chattoepassing met ondersteuning voor streaming
 
 ---
 
-### 📗 Sessie 02: RAG Pipeline
+### 📗 Sessie 02: RAG-pijplijn
 **Bestand**: `session02_rag_pipeline.ipynb`  
 **Duur**: 30-45 minuten  
 **Vereisten**: Sessie 01  
-**Moeilijkheid**: ⭐⭐ Intermediate
+**Moeilijkheidsgraad**: ⭐⭐ Gemiddeld
 
-**Wat Je Leert**:
-- Retrieval Augmented Generation (RAG)-patroon implementeren
-- Vector embeddings maken met sentence-transformers
-- Semantisch zoeken bouwen met cosinusgelijkenis
-- LLM-antwoorden baseren op domeindocumenten
-- Optionele afhankelijkheden afhandelen met import guards
+**Wat je leert**:
+- Retrieval-augmented generation implementeren (RAG) patroon
+- Vector-embeddings maken met sentence-transformers
+- Semantisch zoeken met cosinusovereenkomst bouwen
+- Antwoorden van LLM's baseren op domeindocumenten
+- Optionele afhankelijkheden afhandelen met importcontroles
 
-**Belangrijke Concepten**: RAG-architectuur, embeddings, semantisch zoeken, vectorgelijkenis
+**Belangrijke concepten**: RAG-architectuur, embeddings, semantisch zoeken, vectorovereenkomst
 
-**Wat Je Bouwt**: Document-gebaseerd vraag-en-antwoord systeem
+**Wat je gaat bouwen**: Vraag-en-antwoordsysteem gebaseerd op documenten
 
 ---
 
-### 📗 Sessie 02: RAG Evaluatie met RAGAS
+### 📗 Sessie 02: RAG-evaluatie met RAGAS
 **Bestand**: `session02_rag_eval_ragas.ipynb`  
 **Duur**: 30-45 minuten  
-**Vereisten**: Sessie 02 RAG Pipeline  
-**Moeilijkheid**: ⭐⭐ Intermediate
+**Vereisten**: Sessie 02 RAG-pijplijn  
+**Moeilijkheidsgraad**: ⭐⭐ Gemiddeld
 
-**Wat Je Leert**:
-- RAG-kwaliteit evalueren met industriestandaard metrics
-- Contextrelevantie, antwoordrelevantie, betrouwbaarheid meten
-- RAGAS-framework gebruiken voor systematische evaluatie
-- RAG-kwaliteitsproblemen identificeren en oplossen
-- Evaluatiedatasets bouwen voor jouw domein
+**Wat je leert**:
+- RAG-kwaliteit evalueren met industriestandaardstatistieken
+- Relevantie van context en antwoorden en getrouwheid meten
+- Het RAGAS-framework gebruiken voor systematische evaluatie
+- RAG-kwaliteitsproblemen opsporen en oplossen
+- Evaluatiedatasets voor je domein samenstellen
 
-**Belangrijke Concepten**: RAG-evaluatie, RAGAS-metrics, kwaliteitsmeting, systematisch testen
+**Belangrijke concepten**: RAG-evaluatie, RAGAS-statistieken, kwaliteitsmeting, systematisch testen
 
-**Wat Je Bouwt**: RAG-kwaliteitevaluatieframework
+**Wat je gaat bouwen**: Framework voor RAG-kwaliteitsevaluatie
 
 ---
 
-### 📙 Sessie 03: Benchmark OSS Modellen
+### 📙 Sessie 03: OSS-modellen benchmarken
 **Bestand**: `session03_benchmark_oss_models.ipynb`  
 **Duur**: 30-45 minuten  
 **Vereisten**: Sessie 01  
-**Moeilijkheid**: ⭐⭐ Intermediate
+**Moeilijkheidsgraad**: ⭐⭐ Gemiddeld
 
-**Wat Je Leert**:
-- Systematisch meerdere modellen benchmarken
-- Latentie, doorvoer, eerste-token tijd meten
-- Soepele degradatie implementeren bij modelfouten
-- Prestaties vergelijken tussen modelfamilies
+**Wat je leert**:
+- Meerdere modellen systematisch benchmarken
+- Latentie, doorvoer en tijd tot het eerste token meten
+- Elegante terugvalopties implementeren voor modelstoringen
+- Prestaties van verschillende modelfamilies vergelijken
 - Benchmarkresultaten visualiseren en analyseren
 
-**Belangrijke Concepten**: Prestatiebenchmarking, latentiemeting, modelvergelijking, statistische analyse
+**Belangrijke concepten**: Prestatiebenchmarking, latentiemeting, modelvergelijking, statistische analyse
 
-**Wat Je Bouwt**: Multi-model benchmarkingsuite
+**Wat je gaat bouwen**: Suite voor benchmarking van meerdere modellen
 
 ---
 
-### 📙 Sessie 04: Modelvergelijking (SLM vs LLM)
+### 📙 Sessie 04: Modellen vergelijken (Kleine versus grote taalmodellen)
 **Bestand**: `session04_model_compare.ipynb`  
 **Duur**: 30-45 minuten  
 **Vereisten**: Sessies 01, 03  
-**Moeilijkheid**: ⭐⭐⭐ Geavanceerd
+**Moeilijkheidsgraad**: ⭐⭐⭐ Gevorderd
 
-**Wat Je Leert**:
-- Small Language Models vergelijken met Large Language Models
-- Prestatie versus kwaliteit afwegingen analyseren
-- Edge-geschiktheidsmetrics meten
-- Optimale modellen selecteren voor implementatiebeperkingen
-- Beslissingscriteria documenteren voor modelselectie
+**Wat je leert**:
+- Kleine taalmodellen vergelijken met grote taalmodellen
+- Afwegingen tussen prestaties en kwaliteit analyseren
+- Statistieken voor geschiktheid voor edge-apparaten meten
+- Optimale modellen selecteren op basis van implementatiebeperkingen
+- Beslissingscriteria voor modelselectie documenteren
 
-**Belangrijke Concepten**: Modelselectie, afweginganalyse, optimalisatiestrategieën, implementatieplanning
+**Belangrijke concepten**: Modelselectie, analyse van afwegingen, optimalisatiestrategieën, implementatieplanning
 
-**Wat Je Bouwt**: SLM vs LLM vergelijkingsframework
+**Wat je gaat bouwen**: Framework voor vergelijking van kleine en grote taalmodellen
 
 ---
 
-### 📕 Sessie 05: Multi-Agent Orchestrator
+### 📕 Sessie 05: Orchestrator voor meerdere agents
 **Bestand**: `session05_agents_orchestrator.ipynb`  
 **Duur**: 45-60 minuten  
 **Vereisten**: Sessies 01-02  
-**Moeilijkheid**: ⭐⭐⭐ Geavanceerd
+**Moeilijkheidsgraad**: ⭐⭐⭐ Gevorderd
 
-**Wat Je Leert**:
-- Gespecialiseerde agents ontwerpen voor verschillende taken
+**Wat je leert**:
+- Gespecialiseerde agents voor verschillende taken ontwerpen
 - Agentgeheugen en contextbeheer implementeren
-- Coördinatorpatronen bouwen voor samenwerking tussen agents
-- Agentcommunicatie en overdrachten afhandelen
-- Prestaties van multi-agent systemen monitoren
+- Coördinatorpatronen voor samenwerking tussen agents bouwen
+- Communicatie en overdracht tussen agents afhandelen
+- De prestaties van systemen met meerdere agents monitoren
 
-**Belangrijke Concepten**: Agentarchitectuur, coördinatorpatronen, geheugenbeheer, agentorkestratie
+**Belangrijke concepten**: Agentarchitectuur, coördinatorpatronen, geheugenbeheer, agentorkestratie
 
-**Wat Je Bouwt**: Multi-agent systeem met coördinator en specialisten
+**Wat je gaat bouwen**: Systeem met meerdere agents, een coördinator en gespecialiseerde agents
 
 ---
 
@@ -291,37 +291,37 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 **Bestand**: `session06_models_router.ipynb`  
 **Duur**: 30-45 minuten  
 **Vereisten**: Sessies 01, 03  
-**Moeilijkheid**: ⭐⭐⭐ Geavanceerd
+**Moeilijkheidsgraad**: ⭐⭐⭐ Gevorderd
 
-**Wat Je Leert**:
+**Wat je leert**:
 - Intentiedetectie en patroonherkenning implementeren
-- Keyword-gebaseerde modelroutering bouwen
-- Vragen automatisch naar geschikte modellen routeren
-- Multi-model registers configureren
+- Modelroutering op basis van trefwoorden bouwen
+- Query's automatisch naar geschikte modellen routeren
+- Registers voor meerdere modellen configureren
 - Routeringsbeslissingen en prestaties monitoren
 
-**Belangrijke Concepten**: Intentiedetectie, modelroutering, patroonherkenning, intelligente selectie
+**Belangrijke concepten**: Intentiedetectie, modelroutering, patroonherkenning, intelligente selectie
 
-**Wat Je Bouwt**: Intelligente modelrouteringssysteem
+**Wat je gaat bouwen**: Intelligent modelrouteringssysteem
 
 ---
 
-### 📕 Sessie 06: Multi-Step Pipeline
+### 📕 Sessie 06: Meerstapspijplijn
 **Bestand**: `session06_models_pipeline.ipynb`  
 **Duur**: 30-45 minuten  
 **Vereisten**: Sessies 01, 06 Router  
-**Moeilijkheid**: ⭐⭐⭐ Geavanceerd
+**Moeilijkheidsgraad**: ⭐⭐⭐ Gevorderd
 
-**Wat Je Leert**:
-- Multi-step AI-pipelines bouwen (plannen → uitvoeren → verfijnen)
-- Router integreren voor intelligente modelselectie
-- Pipeline foutafhandeling en herstel implementeren
-- Pipeline prestaties en stadia monitoren
-- Ontwerp schaalbare model-als-tools architecturen
+**Wat je leert**:
+- Meerstaps-AI-pijplijnen bouwen (plannen → uitvoeren → verfijnen)
+- Een router integreren voor intelligente modelselectie
+- Foutafhandeling en herstel in pijplijnen implementeren
+- Prestaties en fasen van pijplijnen monitoren
+- Schaalbare architecturen ontwerpen waarin modellen als tools fungeren
 
-**Belangrijke Concepten**: Pipeline-architectuur, meerstapsverwerking, foutherstel, schaalbaarheidsmodellen
+**Belangrijke concepten**: Pijplijnarchitectuur, verwerking in meerdere fasen, foutherstel, schaalbaarheidspatronen
 
-**Wat je gaat bouwen**: Meerstaps intelligente pipeline met routering
+**Wat je gaat bouwen**: Intelligente meerstapspijplijn met routering
 
 ---
 
@@ -330,20 +330,20 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 ### Vereisten
 
 **Systeemvereisten**:
-- **OS**: Windows 10/11, macOS 11+ of Linux (Ubuntu 20.04+)
-- **RAM**: Minimaal 8GB, aanbevolen 16GB+
-- **Opslag**: Minimaal 10GB vrije ruimte voor modellen
+- **Besturingssysteem**: Windows 10/11, macOS 11+ of Linux (Ubuntu 20.04+)
+- **RAM**: minimaal 8 GB, 16 GB+ aanbevolen
+- **Opslag**: 10 GB+ vrije ruimte voor modellen
 - **Hardware**: CPU met AVX2; GPU (CUDA, Qualcomm NPU) optioneel
 
 **Softwarevereisten**:
-- **Python 3.8+** met pip
+- **Python 3.11+** met pip
 - **Jupyter Notebook** of **VS Code** met Jupyter-extensie
 - **Microsoft Foundry Local** geïnstalleerd en geconfigureerd
-- **Git** (voor het klonen van de repository)
+- **Git** (om de repository te klonen)
 
 ### Installatiestappen
 
-#### 1. Installeer Foundry Local
+#### 1. Foundry Local installeren
 
 **Windows**:
 ```cmd
@@ -356,12 +356,12 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**Installatie verifiëren**:
+**Installatie controleren**:
 ```bash
 foundry --version
 ```
 
-#### 2. Stel Python-omgeving in
+#### 2. Python-omgeving instellen
 
 ```bash
 # Navigate to Workshop directory
@@ -380,17 +380,17 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-#### 3. Start Foundry Local
+#### 3. Foundry Local starten
 
 ```bash
 # Load a model (auto-downloads if needed)
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
-#### 4. Start Jupyter
+#### 4. Jupyter starten
 
 ```bash
 # Start Jupyter Notebook
@@ -400,190 +400,203 @@ jupyter notebook notebooks/
 code notebooks/
 ```
 
-### Snelle verificatie
+### Snelle controle
 
-Voer dit uit in een Python-cel om de installatie te verifiëren:
+Voer dit uit in een Python-cel om de installatie te controleren:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 import openai
 
-# Initialize manager (auto-discovers service)
-manager = FoundryLocalManager("phi-4-mini")
+# Initialize SDK and the optional OpenAI-compatible web service.
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
+)
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
+
+# Resolve and load the catalog model.
+model = manager.catalog.get_model("phi-4-mini")
+if model is None:
+    raise ValueError("Model 'phi-4-mini' was not found in the catalog")
+model.download()
+model.load()
+manager.start_web_service()
 
 # Configure OpenAI client
 client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+    base_url=f"{manager.urls[0].rstrip('/')}/v1",
+    api_key="none"
 )
 
 # Test chat completion
 response = client.chat.completions.create(
-    model=manager.get_model_info("phi-4-mini").id,
+    model=model.id,
     messages=[{"role": "user", "content": "Hello!"}]
 )
 
 print(response.choices[0].message.content)
 ```
 
-**Verwachte Uitvoer**: Een begroetingsreactie van het lokale model.
+**Verwachte uitvoer**: Een begroetingsreactie van het lokale model.
 
 ---
 
-## 📝 Workshop Best Practices
+## 📝 Aanbevolen werkwijzen voor workshops
 
-### Voor Instructeurs
+### Voor docenten
 
-**Voor de Workshop**:
-- ✅ Stuur installatie-instructies 1 week van tevoren
+**Vóór de workshop**:
+- ✅ Verstuur de installatie-instructies 1 week van tevoren
 - ✅ Test alle notebooks op de doelhardware
-- ✅ Bereid een gids voor probleemoplossing voor veelvoorkomende problemen
-- ✅ Zorg voor reservekopieën van modellen (phi-3.5-mini als phi-4-mini faalt)
-- ✅ Stel een gedeeld chatkanaal in voor vragen
+- ✅ Bereid een gids voor probleemoplossing voor veelvoorkomende problemen voor
+- ✅ Zorg voor back-upmodellen (phi-3.5-mini als phi-4-mini niet werkt)
+- ✅ Richt een gedeeld chatkanaal in voor vragen
 
-**Tijdens de Workshop**:
+**Tijdens de workshop**:
 - ✅ Begin met een snelle controle van de omgeving (5 minuten)
-- ✅ Deel direct bronnen voor probleemoplossing
-- ✅ Moedig experimenten en aanpassingen aan
-- ✅ Gebruik pauzes strategisch (na elke 2 sessies)
-- ✅ Zorg dat TAs beschikbaar zijn voor 1-op-1 hulp
+- ✅ Deel meteen hulpmiddelen voor probleemoplossing
+- ✅ Moedig experimenteren en aanpassingen aan
+- ✅ Plan pauzes strategisch in (na elke 2 sessies)
+- ✅ Zorg dat assistenten beschikbaar zijn voor individuele hulp
 
-**Na de Workshop**:
+**Na de workshop**:
 - ✅ Deel complete werkende notebooks en oplossingen
 - ✅ Geef links naar aanvullende bronnen
-- ✅ Maak een feedbackenquête voor verbeteringen
+- ✅ Maak een enquête om feedback te verzamelen en verbeteringen aan te brengen
 - ✅ Bied spreekuren aan voor vervolgvragen
 
-### Voor Deelnemers
+### Voor cursisten
 
 **Haal het meeste uit je leerervaring**:
-- ✅ Voltooi de installatie vóór de start van de workshop
-- ✅ Voer elke codecel zelf uit (lees niet alleen)
+- ✅ Rond de installatie af voordat de workshop begint
+- ✅ Voer elke codecel zelf uit (lees ze niet alleen)
 - ✅ Experimenteer met parameters en prompts
-- ✅ Maak aantekeningen over inzichten en valkuilen
+- ✅ Noteer inzichten en aandachtspunten
 - ✅ Stel vragen als je vastloopt (anderen hebben waarschijnlijk dezelfde vraag)
 
 **Veelvoorkomende valkuilen om te vermijden**:
-- ❌ Cellen niet in volgorde uitvoeren (voer ze sequentieel uit)
+- ❌ De uitvoervolgorde van cellen overslaan (voer ze in volgorde uit)
 - ❌ Foutmeldingen niet zorgvuldig lezen
-- ❌ Te snel doorgaan zonder te begrijpen
+- ❌ Erdoorheen haasten zonder het te begrijpen
 - ❌ Markdown-uitleg negeren
 - ❌ Je aangepaste notebooks niet opslaan
 
-**Tips voor probleemoplossing**:
-1. **Service niet actief**: Controleer `foundry service status`
+**Tips voor foutopsporing**:
+1. **Service is niet actief**: Controleer `foundry server status`
 2. **Importfouten**: Controleer of de virtuele omgeving is geactiveerd
-3. **Model niet gevonden**: Voer `foundry model ls` uit om geladen modellen te bekijken
-4. **Trage prestaties**: Controleer RAM-gebruik, sluit andere applicaties
-5. **Onverwachte resultaten**: Herstart de kernel en voer alle cellen opnieuw uit vanaf bovenaan
+3. **Model niet gevonden**: Voer uit `foundry model list` om de geladen modellen weer te geven
+4. **Trage prestaties**: Controleer het RAM-gebruik en sluit andere toepassingen
+5. **Onverwachte resultaten**: Start de kernel opnieuw en voer alle cellen vanaf het begin uit
 
 ---
 
-## 🔗 Aanvullende Bronnen
+## 🔗 Aanvullende bronnen
 
-### Workshopmaterialen
+### Workshopmateriaal
 
-- **[Workshop Hoofdgids](../Readme.md)** - Overzicht, leerdoelen, carrièremogelijkheden
-- **[Python Voorbeelden](../../../../Workshop/samples)** - Bijbehorende Python-scripts voor elke sessie
-- **[Sessiegidsen](../../../../Workshop)** - Gedetailleerde markdown-gidsen (Session01-06)
-- **[Scripts](../../../../Workshop/scripts)** - Validatie- en testhulpmiddelen
+- **[Hoofdgids van de workshop](../Readme.md)** - Overzicht, leerdoelen en loopbaanresultaten
+- **[Python-voorbeelden](../../../../Workshop/samples)** - Bijbehorende Python-scripts voor elke sessie
+- **[Sessiehandleidingen](../../../../Workshop)** - Gedetailleerde Markdown-handleidingen (Session01-06)
+- **[Scripts](../../../../Workshop/scripts)** - Hulpmiddelen voor validatie en testen
 - **[Probleemoplossing](./TROUBLESHOOTING.md)** - Veelvoorkomende problemen en oplossingen
-- **[Snelle Start](./quickstart.md)** - Snelle gids om te beginnen
+- **[Snel aan de slag](./quickstart.md)** - Gids om snel aan de slag te gaan
 
 ### Documentatie
 
-- **[Foundry Local Docs](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)** - Officiële Microsoft-documentatie
-- **[OpenAI Python SDK](https://github.com/openai/openai-python)** - OpenAI SDK-referentie
-- **[Sentence Transformers](https://www.sbert.net/)** - Documentatie over embedding-modellen
-- **[RAGAS Framework](https://docs.ragas.io/)** - RAG-evaluatiemetrics
+- **[Foundry Local-documentatie](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)** - Officiële Microsoft-documentatie
+- **[OpenAI Python SDK](https://github.com/openai/openai-python)** - Naslaginformatie voor de OpenAI SDK
+- **[Sentence Transformers](https://www.sbert.net/)** - Documentatie over embeddingmodellen
+- **[RAGAS Framework](https://docs.ragas.io/)** - Metrieken voor RAG-evaluatie
 
 ### Community
 
-- **[GitHub Discussies](https://github.com/microsoft/edgeai-for-beginners/discussions)** - Stel vragen, deel projecten
-- **[Azure AI Foundry Discord](https://discord.com/invite/ByRwuEEgH4)** - Real-time communityondersteuning
-- **[Stack Overflow](https://stackoverflow.com/questions/tagged/foundry-local)** - Technische Q&A
+- **[GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions)** - Stel vragen en deel projecten
+- **[Azure AI Foundry Discord](https://discord.com/invite/ByRwuEEgH4)** - Realtime ondersteuning vanuit de community
+- **[Stack Overflow](https://stackoverflow.com/questions/tagged/foundry-local)** - Technische vragen en antwoorden
 
 ---
 
-## 🎯 Aanbevolen Leerpad
+## 🎯 Aanbevolen leertrajecten
 
-### Beginnersniveau (Start hier)
+### Traject voor beginners (Begin hier)
 
-1. **Sessie 01** - Chat Bootstrap
-2. **Sessie 02** - RAG Pipeline
-3. **Sessie 03** - Benchmark Modellen
+1. **Sessie 01** - Chat opzetten
+2. **Sessie 02** - RAG-pijplijn
+3. **Sessie 03** - Modellen benchmarken
 
-**Tijd**: ~2 uur | **Focus**: Basispatronen
-
----
-
-### Gemiddeld Niveau
-
-1. Voltooi Beginnersniveau
-2. **Sessie 02** - RAG Evaluatie
-3. **Sessie 04** - Modelvergelijking
-
-**Tijd**: ~4 uur | **Focus**: Kwaliteit en optimalisatie
+**Duur**: ~2 uur | **Focus**: Fundamentele patronen
 
 ---
 
-### Gevorderd Niveau (Volledige Workshop)
+### Traject voor halfgevorderden
 
-1. Voltooi Gemiddeld Niveau
-2. **Sessie 05** - Multi-Agent Orchestrator
+1. Voltooi het traject voor beginners
+2. **Sessie 02** - RAG-evaluatie
+3. **Sessie 04** - Modellen vergelijken
+
+**Duur**: ~4 uur | **Focus**: Kwaliteit en optimalisatie
+
+---
+
+### Gevorderd traject (Volledige workshop)
+
+1. Voltooi het traject voor halfgevorderden
+2. **Sessie 05** - Orchestrator voor meerdere agents
 3. **Sessie 06** - Modelrouter
-4. **Sessie 06** - Meerstaps Pipeline
+4. **Sessie 06** - Pijplijn met meerdere stappen
 
-**Tijd**: ~6 uur | **Focus**: Productiepatronen
+**Duur**: ~6 uur | **Focus**: Productiepatronen
 
 ---
 
-### Aangepast Projectniveau
+### Traject voor een eigen project
 
-1. Voltooi Beginnersniveau (Sessies 01-03)
+1. Voltooi het traject voor beginners (Sessies 01-03)
 2. Kies ÉÉN gevorderde sessie op basis van je doel:
-   - **RAG-app bouwen?** → Sessie 02 Evaluatie
+   - **Een RAG-app bouwen?** → Sessie 02 Evaluatie
    - **Prestaties optimaliseren?** → Sessie 04 Vergelijking
    - **Complexe workflows?** → Sessie 05 Orchestrator
-   - **Schaalbare architectuur?** → Sessie 06 Router + Pipeline
+   - **Schaalbare architectuur?** → Sessie 06 Router + pijplijn
 
-**Tijd**: ~3 uur | **Focus**: Projectspecifieke vaardigheden
+**Duur**: ~3 uur | **Focus**: Projectspecifieke vaardigheden
 
 ---
 
-## 📊 Succesmetrics
+## 📊 Succescriteria
 
-Volg je voortgang met deze mijlpalen:
+Houd je voortgang bij aan de hand van deze mijlpalen:
 
-- [ ] **Installatie Voltooid** - Foundry Local actief, alle afhankelijkheden geïnstalleerd
-- [ ] **Eerste Chat** - Sessie 01 voltooid, streaming chat werkt
-- [ ] **RAG Gebouwd** - Sessie 02 voltooid, document QA-systeem functioneel
-- [ ] **Modellen Gebenchmarkt** - Sessie 03 voltooid, prestatiedata verzameld
-- [ ] **Afwegingen Geanalyseerd** - Sessie 04 voltooid, modelselectiecriteria gedocumenteerd
-- [ ] **Agents Georkestreerd** - Sessie 05 voltooid, multi-agent systeem werkt
-- [ ] **Routering Geïmplementeerd** - Sessie 06 voltooid, intelligente modelselectie functioneel
-- [ ] **Aangepast Project** - Workshoppatronen toegepast op je eigen use case
+- [ ] **Installatie voltooid** - Foundry Local actief, alle afhankelijkheden geïnstalleerd
+- [ ] **Eerste chat** - Sessie 01 voltooid, streamingchat werkt
+- [ ] **RAG gebouwd** - Sessie 02 voltooid, systeem voor documentvragen en antwoorden werkt
+- [ ] **Modellen gebenchmarkt** - Sessie 03 voltooid, prestatiegegevens verzameld
+- [ ] **Afwegingen geanalyseerd** - Sessie 04 voltooid, criteria voor modelselectie vastgelegd
+- [ ] **Agents georkestreerd** - Sessie 05 voltooid, systeem met meerdere agents werkt
+- [ ] **Routering geïmplementeerd** - Sessie 06 voltooid, intelligente modelselectie werkt
+- [ ] **Eigen project** - Pas de patronen uit de workshop toe op je eigen toepassing
 
 ---
 
 ## 🤝 Bijdragen
 
-Een probleem gevonden of een suggestie? We verwelkomen bijdragen!
+Een probleem gevonden of een suggestie? Bijdragen zijn welkom!
 
-- **Problemen Melden**: [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues)
-- **Verbeteringen Voorstellen**: [GitHub Discussies](https://github.com/microsoft/edgeai-for-beginners/discussions)
-- **PRs Indienen**: Volg [Bijdrageregels](../../AGENTS.md)
+- **Problemen melden**: [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues)
+- **Verbeteringen voorstellen**: [GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- **Pull requests indienen**: Volg de [Richtlijnen voor bijdragen](../../AGENTS.md)
 
 ---
 
 ## 📄 Licentie
 
-Deze workshop maakt deel uit van de [EdgeAI for Beginners](https://github.com/microsoft/edgeai-for-beginners) repository en valt onder de [MIT Licentie](../../../../LICENSE).
+Deze workshop maakt deel uit van de [EdgeAI for Beginners](https://github.com/microsoft/edgeai-for-beginners) repository en is gelicentieerd onder de [MIT-licentie](../../../../LICENSE).
 
 ---
 
 **Klaar om productieklare Edge AI-toepassingen te bouwen?**  
-**Begin met [Sessie 01: Chat Bootstrap](./session01_chat_bootstrap.ipynb) →**
+**Begin met [Sessie 01: Chat opzetten](./session01_chat_bootstrap.ipynb) →**
 
 ---
 
@@ -591,5 +604,7 @@ Deze workshop maakt deel uit van de [EdgeAI for Beginners](https://github.com/mi
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

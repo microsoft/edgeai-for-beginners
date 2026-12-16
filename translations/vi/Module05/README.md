@@ -1,91 +1,93 @@
-# Chương 05: SLMOps - Hướng Dẫn Toàn Diện Về Vận Hành Mô Hình Ngôn Ngữ Nhỏ
+# Chương 05: SLMOps - Hướng dẫn toàn diện về vận hành mô hình ngôn ngữ nhỏ
 
-## Tổng Quan
+## Tổng quan
 
-SLMOps (Vận hành Mô hình Ngôn ngữ Nhỏ) đại diện cho một cách tiếp cận đột phá trong triển khai AI, ưu tiên hiệu quả, tiết kiệm chi phí và khả năng tính toán tại biên. Hướng dẫn toàn diện này bao gồm toàn bộ vòng đời của vận hành SLM, từ việc hiểu các khái niệm cơ bản đến triển khai sẵn sàng cho sản xuất.
+SLMOps (Vận hành mô hình ngôn ngữ nhỏ) đại diện cho một phương pháp mang tính cách mạng trong triển khai AI, ưu tiên hiệu quả, tiết kiệm chi phí và khả năng điện toán biên. Hướng dẫn toàn diện này trình bày toàn bộ vòng đời vận hành SLM, từ việc tìm hiểu các khái niệm cơ bản đến triển khai sẵn sàng cho môi trường sản xuất.
 
 ---
 
-## [Phần 1: Giới Thiệu Về SLMOps](./01.IntroduceSLMOps.md)
+## [Phần 1: Giới thiệu về SLMOps](./01.IntroduceSLMOps.md)
 
-**Cách mạng hóa Vận hành AI tại Biên**
+**Cách mạng hóa hoạt động AI ở biên**
 
-Chương nền tảng này giới thiệu sự chuyển đổi từ các vận hành AI truyền thống quy mô lớn sang Vận hành Mô hình Ngôn ngữ Nhỏ (SLMOps). Bạn sẽ khám phá cách SLMOps giải quyết các thách thức quan trọng trong việc triển khai AI ở quy mô lớn, đồng thời duy trì hiệu quả chi phí và tuân thủ quyền riêng tư.
+Chương nền tảng này giới thiệu sự chuyển đổi mô hình từ hoạt động AI quy mô lớn truyền thống sang vận hành mô hình ngôn ngữ nhỏ (SLMOps). Bạn sẽ khám phá cách SLMOps giải quyết những thách thức then chốt khi triển khai AI trên quy mô lớn, đồng thời duy trì hiệu quả chi phí và tuân thủ quyền riêng tư.
 
-**Những Điều Bạn Sẽ Học:**
+**Bạn sẽ học được:**
 - Sự xuất hiện và tầm quan trọng của SLMOps trong chiến lược AI hiện đại
-- Cách SLMs thu hẹp khoảng cách giữa hiệu suất và hiệu quả tài nguyên
-- Các nguyên tắc vận hành cốt lõi bao gồm quản lý tài nguyên thông minh và kiến trúc ưu tiên quyền riêng tư
-- Các thách thức triển khai thực tế và giải pháp của chúng
+- Cách SLM thu hẹp khoảng cách giữa hiệu năng và hiệu quả sử dụng tài nguyên
+- Các nguyên tắc vận hành cốt lõi, bao gồm quản lý tài nguyên thông minh và kiến trúc ưu tiên quyền riêng tư
+- Thách thức triển khai trong thực tế và giải pháp
 - Tác động chiến lược đến doanh nghiệp và lợi thế cạnh tranh
 
-**Điểm Mấu Chốt:** SLMOps dân chủ hóa việc triển khai AI bằng cách làm cho các khả năng xử lý ngôn ngữ tiên tiến trở nên dễ tiếp cận với các tổ chức có cơ sở hạ tầng kỹ thuật hạn chế, cho phép chu kỳ phát triển nhanh hơn và chi phí vận hành dễ dự đoán hơn.
+**Điểm chính cần ghi nhớ:** SLMOps dân chủ hóa việc triển khai AI bằng cách giúp các tổ chức có hạ tầng kỹ thuật hạn chế tiếp cận được các năng lực xử lý ngôn ngữ tiên tiến, qua đó cho phép rút ngắn chu kỳ phát triển và dự đoán chi phí vận hành chính xác hơn.
 
 ---
 
-## [Phần 2: Chưng Cất Mô Hình - Từ Lý Thuyết Đến Thực Tiễn](./02.SLMOps-Distillation.md)
+## [Phần 2: Chưng cất mô hình - Từ lý thuyết đến thực hành](./02.SLMOps-Distillation.md)
 
-**Tạo Mô Hình Hiệu Quả Thông Qua Chuyển Giao Kiến Thức**
+**Tạo mô hình hiệu quả thông qua chuyển giao tri thức**
 
-Chưng cất mô hình là kỹ thuật nền tảng để tạo ra các mô hình nhỏ hơn, hiệu quả hơn mà vẫn giữ được hiệu suất của các mô hình lớn hơn. Chương này cung cấp hướng dẫn toàn diện về việc triển khai quy trình chưng cất, chuyển giao kiến thức từ các mô hình giáo viên lớn sang các mô hình học sinh nhỏ gọn.
+Chưng cất mô hình là kỹ thuật nền tảng để tạo ra các mô hình nhỏ hơn, hiệu quả hơn nhưng vẫn giữ được hiệu năng của các mô hình lớn hơn. Chương này cung cấp hướng dẫn toàn diện về cách triển khai quy trình chưng cất để chuyển giao tri thức từ các mô hình giáo viên lớn sang các mô hình học sinh gọn nhẹ.
 
-**Những Điều Bạn Sẽ Học:**
-- Các khái niệm cơ bản và lợi ích của chưng cất mô hình
+**Bạn sẽ học được:**
+- Các khái niệm nền tảng và lợi ích của chưng cất mô hình
 - Quy trình chưng cất hai giai đoạn: tạo dữ liệu tổng hợp và huấn luyện mô hình học sinh
-- Chiến lược triển khai thực tế sử dụng các mô hình tiên tiến như DeepSeek V3 và Phi-4-mini
-- Quy trình chưng cất trên Azure ML với các ví dụ thực hành
-- Các phương pháp tốt nhất để điều chỉnh siêu tham số và chiến lược đánh giá
-- Các nghiên cứu thực tế cho thấy cải thiện đáng kể về chi phí và hiệu suất
+- Các chiến lược triển khai thực tiễn bằng những mô hình tiên tiến như DeepSeek V3 và Phi-4-mini
+- Quy trình chưng cất trên Azure ML cùng các ví dụ thực hành
+- Các phương pháp tốt nhất để tinh chỉnh siêu tham số và chiến lược đánh giá
+- Các nghiên cứu tình huống thực tế cho thấy mức cải thiện đáng kể về chi phí và hiệu năng
 
-**Điểm Mấu Chốt:** Chưng cất mô hình giúp các tổ chức giảm 85% thời gian suy luận và 95% yêu cầu bộ nhớ trong khi giữ được 92% độ chính xác của mô hình gốc, làm cho các khả năng AI tiên tiến có thể triển khai thực tế.
+**Điểm chính cần ghi nhớ:** Chưng cất mô hình giúp các tổ chức giảm 85% thời gian suy luận và giảm 95% nhu cầu bộ nhớ, đồng thời giữ lại 92% độ chính xác của mô hình ban đầu, nhờ đó có thể triển khai các năng lực AI tiên tiến trong thực tế.
 
 ---
 
-## [Phần 3: Tinh Chỉnh - Tùy Chỉnh Mô Hình Cho Nhiệm Vụ Cụ Thể](./03.SLMOps-Finetuing.md)
+## [Phần 3: Tinh chỉnh - Tùy chỉnh mô hình cho các tác vụ cụ thể](./03.SLMOps-Finetuing.md)
 
-**Biến Đổi Mô Hình Được Huấn Luyện Sẵn Thành Giải Pháp Chuyên Biệt**
+**Điều chỉnh mô hình được huấn luyện trước theo yêu cầu riêng của bạn**
 
-Tinh chỉnh biến đổi các mô hình đa dụng thành các giải pháp chuyên biệt phù hợp với các trường hợp sử dụng và lĩnh vực cụ thể của bạn. Chương này bao gồm mọi thứ từ điều chỉnh tham số cơ bản đến các kỹ thuật tiên tiến như LoRA và QLoRA để tùy chỉnh mô hình hiệu quả.
+Tinh chỉnh biến các mô hình đa dụng thành giải pháp chuyên biệt phù hợp với các trường hợp sử dụng và lĩnh vực cụ thể của bạn. Chương này trình bày mọi khía cạnh, từ điều chỉnh tham số cơ bản đến các kỹ thuật nâng cao như LoRA và QLoRA để tùy chỉnh mô hình hiệu quả.
 
-**Những Điều Bạn Sẽ Học:**
+**Bạn sẽ học được:**
 - Tổng quan toàn diện về các phương pháp tinh chỉnh và ứng dụng của chúng
-- Các loại tinh chỉnh khác nhau: tinh chỉnh toàn bộ, tinh chỉnh hiệu quả tham số (PEFT), và các phương pháp theo nhiệm vụ cụ thể
-- Triển khai thực hành sử dụng Microsoft Olive với các ví dụ thực tế
-- Các kỹ thuật tiên tiến bao gồm huấn luyện đa bộ điều hợp và tối ưu hóa siêu tham số
-- Các phương pháp tốt nhất cho việc chuẩn bị dữ liệu, cấu hình huấn luyện, và quản lý tài nguyên
-- Các thách thức phổ biến và giải pháp đã được chứng minh cho các dự án tinh chỉnh thành công
+- Các loại tinh chỉnh khác nhau: tinh chỉnh toàn phần, tinh chỉnh tiết kiệm tham số (PEFT), và các phương pháp dành riêng cho tác vụ
+- Triển khai thực hành bằng Microsoft Olive cùng các ví dụ cụ thể
+- Các kỹ thuật nâng cao, bao gồm huấn luyện nhiều bộ điều hợp và tối ưu hóa siêu tham số
+- Các phương pháp tốt nhất về chuẩn bị dữ liệu, cấu hình huấn luyện và quản lý tài nguyên
+- Những thách thức thường gặp và giải pháp đã được chứng minh cho các dự án tinh chỉnh thành công
 
-**Điểm Mấu Chốt:** Tinh chỉnh với các công cụ như Microsoft Olive giúp các tổ chức tùy chỉnh hiệu quả các mô hình được huấn luyện sẵn theo nhu cầu cụ thể, đồng thời tối ưu hóa hiệu suất và hạn chế tài nguyên, làm cho AI tiên tiến trở nên dễ tiếp cận trong nhiều ứng dụng.
-
----
-
-## [Phần 4: Triển Khai - Thực Hiện Mô Hình Sẵn Sàng Sản Xuất](./04.SLMOps.Deployment.md)
-
-**Đưa Mô Hình Đã Tinh Chỉnh Vào Sản Xuất Với Foundry Local**
-
-Chương cuối tập trung vào giai đoạn triển khai quan trọng, bao gồm chuyển đổi mô hình, lượng tử hóa, và cấu hình sản xuất. Bạn sẽ học cách triển khai các mô hình đã tinh chỉnh và lượng tử hóa bằng Foundry Local để tối ưu hóa hiệu suất và sử dụng tài nguyên.
-
-**Những Điều Bạn Sẽ Học:**
-- Quy trình thiết lập môi trường hoàn chỉnh và cài đặt công cụ
-- Kỹ thuật chuyển đổi và lượng tử hóa mô hình cho các kịch bản triển khai khác nhau
-- Cấu hình triển khai Foundry Local với các tối ưu hóa cụ thể cho mô hình
-- Phương pháp đo lường hiệu suất và xác thực chất lượng
-- Xử lý các vấn đề triển khai phổ biến và chiến lược tối ưu hóa
-- Các phương pháp tốt nhất cho giám sát và bảo trì sản xuất
-
-**Điểm Mấu Chốt:** Cấu hình triển khai đúng cách với các kỹ thuật lượng tử hóa có thể giảm kích thước mô hình lên đến 75% trong khi vẫn duy trì chất lượng mô hình chấp nhận được, cho phép triển khai sản xuất hiệu quả trên nhiều cấu hình phần cứng.
+**Điểm chính cần ghi nhớ:** Tinh chỉnh bằng các công cụ như Microsoft Olive giúp các tổ chức điều chỉnh hiệu quả mô hình được huấn luyện trước theo nhu cầu cụ thể, đồng thời tối ưu hóa hiệu năng và các giới hạn về tài nguyên, qua đó giúp nhiều ứng dụng khác nhau tiếp cận được AI hiện đại nhất.
 
 ---
 
-## Bắt Đầu
+## [Phần 4: Triển khai - Đưa mô hình vào môi trường sản xuất](./04.SLMOps.Deployment.md)
 
-Hướng dẫn này được thiết kế để đưa bạn qua toàn bộ hành trình SLMOps, từ việc hiểu các khái niệm cơ bản đến triển khai sẵn sàng cho sản xuất. Mỗi chương xây dựng dựa trên chương trước, cung cấp cả kiến thức lý thuyết và kỹ năng triển khai thực tế.
+**Đưa mô hình đã tinh chỉnh vào môi trường sản xuất với Foundry Local**
 
-Dù bạn là nhà khoa học dữ liệu muốn tối ưu hóa triển khai mô hình, kỹ sư DevOps thực hiện vận hành AI, hay lãnh đạo kỹ thuật đánh giá SLMOps cho tổ chức của mình, hướng dẫn toàn diện này cung cấp kiến thức và công cụ cần thiết để triển khai thành công Vận hành Mô hình Ngôn ngữ Nhỏ.
+Chương cuối tập trung vào giai đoạn triển khai then chốt, trình bày việc chuyển đổi mô hình, lượng tử hóa và cấu hình môi trường sản xuất. Bạn sẽ học cách triển khai các mô hình đã tinh chỉnh và lượng tử hóa bằng Foundry Local để đạt hiệu năng và mức sử dụng tài nguyên tối ưu.
 
-**Sẵn sàng bắt đầu chưa?** Hãy bắt đầu với Chương 1 để hiểu các nguyên tắc cơ bản của SLMOps và xây dựng nền tảng cho các kỹ thuật triển khai tiên tiến được đề cập trong các chương tiếp theo.
+**Bạn sẽ học được:**
+- Quy trình thiết lập môi trường và cài đặt công cụ đầy đủ
+- Các kỹ thuật chuyển đổi và lượng tử hóa mô hình cho những kịch bản triển khai khác nhau
+- Cấu hình triển khai Foundry Local với các tối ưu hóa riêng cho từng mô hình
+- Phương pháp đo điểm chuẩn hiệu năng và xác thực chất lượng
+- Khắc phục các sự cố triển khai thường gặp và chiến lược tối ưu hóa
+- Các phương pháp tốt nhất về giám sát và bảo trì môi trường sản xuất
+
+**Điểm chính cần ghi nhớ:** Cấu hình triển khai phù hợp cùng các kỹ thuật lượng tử hóa có thể giảm kích thước đến 75% mà vẫn duy trì chất lượng mô hình ở mức chấp nhận được, cho phép triển khai hiệu quả trong môi trường sản xuất trên nhiều cấu hình phần cứng khác nhau.
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp từ con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+## Bắt đầu
+
+Hướng dẫn này sẽ đưa bạn qua toàn bộ hành trình SLMOps, từ việc tìm hiểu các khái niệm nền tảng đến triển khai sẵn sàng cho môi trường sản xuất. Mỗi chương được xây dựng dựa trên chương trước, cung cấp cả kiến thức lý thuyết lẫn kỹ năng triển khai thực tiễn.
+
+Dù bạn là nhà khoa học dữ liệu muốn tối ưu hóa việc triển khai mô hình, kỹ sư DevOps triển khai hoạt động AI hay lãnh đạo kỹ thuật đang đánh giá SLMOps cho tổ chức của mình, hướng dẫn toàn diện này đều cung cấp kiến thức và công cụ cần thiết để triển khai thành công hoạt động vận hành mô hình ngôn ngữ nhỏ.
+
+**Sẵn sàng bắt đầu?** Hãy bắt đầu với Chương 1 để tìm hiểu các nguyên tắc nền tảng của SLMOps và xây dựng nền tảng cho những kỹ thuật triển khai nâng cao được trình bày trong các chương tiếp theo.
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

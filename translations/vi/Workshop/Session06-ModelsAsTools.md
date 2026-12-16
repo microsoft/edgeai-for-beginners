@@ -14,8 +14,8 @@ Xem mô hình như các công cụ có thể kết hợp bên trong lớp vận 
 
 ## Yêu cầu trước
 
-- Hoàn thành các buổi 1–5
-- Nhiều mô hình cục bộ được lưu cache (vd: `phi-4-mini`, `deepseek-coder-1.3b`, `qwen2.5-0.5b`)
+- Đã hoàn thành phiên 1–5
+- Nhiều mô hình cục bộ đã được lưu vào bộ nhớ đệm (ví dụ `phi-4-mini`, `qwen2.5-coder-0.5b`, `qwen2.5-0.5b`)
 
 ### Đoạn mã môi trường đa nền tảng
 
@@ -24,7 +24,7 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 macOS / Linux:
@@ -32,12 +32,12 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 Truy cập dịch vụ Remote/VM từ macOS:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
 ## Luồng demo (30 phút)
@@ -52,7 +52,7 @@ CATALOG = {
     "capabilities": ["general", "reasoning", "summarize"],
     "priority": 2
   },
-  "deepseek-coder-1.3b": {
+  "qwen2.5-coder-0.5b": {
     "capabilities": ["code", "refactor", "explain_code"],
     "priority": 1
   },
@@ -74,7 +74,7 @@ from openai import OpenAI
 from models_catalog import CATALOG
 import re
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 INTENT_RULES = [
   (re.compile(r"code|function|refactor|bug|optimi", re.I), "code"),
@@ -89,26 +89,39 @@ def detect_intent(prompt: str) -> str:
     return "general"
 
 def select_model(intent: str) -> str:
-    # Chấm điểm danh mục: ưu tiên khớp năng lực trước, sau đó ưu tiên
+    # Score catalog: capability match first, then priority
     scored = []
     for name, meta in CATALOG.items():
         caps = meta["capabilities"]
         match = intent in caps
         scored.append((name, match, meta["priority"]))
-    # Sắp xếp: khớp True trước, sau đó giá trị ưu tiên thấp nhất
+    # Sort: match True first, then lowest priority value
     scored.sort(key=lambda t: (not t[1], t[2]))
     return scored[0][0]
 
 def run(prompt: str):
     intent = detect_intent(prompt)
     model = select_model(intent)
+    messages = [{"role": "user", "content": prompt}]
+    max_tokens = 400
+    if "qwen3" in model.casefold():
+        # Ask Qwen3 for a direct answer and leave room for visible text.
+        messages[0]["content"] += "\n/no_think"
+        max_tokens = max(max_tokens, 512)
+
     resp = client.chat.completions.create(
         model=model,
-        messages=[{"role": "user", "content": prompt}],
-        max_tokens=400,
+        messages=messages,
+        max_tokens=max_tokens,
         temperature=0.5
     )
-    return {"intent": intent, "model": model, "output": resp.choices[0].message.content}
+    choice = resp.choices[0]
+    output = choice.message.content or ""
+    if choice.finish_reason == "length":
+        print("[WARN] The response may be incomplete because it reached its output limit.")
+    elif not output.strip():
+        print("[WARN] The model returned no visible answer.")
+    return {"intent": intent, "model": model, "output": output}
 
 if __name__ == "__main__":
     tests = [
@@ -131,7 +144,7 @@ Tạo `samples/06-tools/pipeline.py`:
 from openai import OpenAI
 from router import detect_intent, select_model
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def chat(model, content, temp=0.4):
     r = client.chat.completions.create(
@@ -184,8 +197,8 @@ Các cải tiến:
 ## Danh sách kiểm tra xác thực
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run deepseek-coder-1.3b
+foundry run phi-4-mini
+foundry run qwen2.5-coder-0.5b
 python samples/06-tools/router.py
 python samples/06-tools/pipeline.py
 ```
@@ -194,11 +207,11 @@ Dự kiến lựa chọn mô hình dựa trên ý định và đầu ra cuối c
 
 ## Khắc phục sự cố
 
-| Vấn đề | Nguyên nhân | Sửa lỗi |
+| Vấn đề | Nguyên nhân | Cách khắc phục |
 |---------|-------|-----|
-| Tất cả nhiệm vụ định tuyến đến cùng một mô hình | Quy tắc yếu | Mở rộng tập regex INTENT_RULES |
-| Pipeline thất bại giữa chừng | Mô hình chưa được tải | Chạy `foundry model run <model>` |
-| Đầu ra kém kết dính | Thiếu bước tinh chỉnh | Thêm bước tóm tắt/xác thực |
+| Tất cả tác vụ được định tuyến đến cùng một mô hình | Quy tắc yếu | Bổ sung INTENT_RULES bộ quy tắc regex |
+| Quy trình thất bại giữa chừng | Mô hình chưa được tải | Chạy `foundry run <model>` |
+| Độ mạch lạc của đầu ra thấp | Không có giai đoạn tinh chỉnh | Thêm bước tóm tắt/xác thực |
 
 ## Tham khảo
 
@@ -225,7 +238,7 @@ Một công cụ tăng năng suất kỹ thuật nhận nhiệm vụ đa dạng:
 ```python
 CATALOG = {
     "phi-4-mini": {"capabilities": ["general", "summarize"], "priority": 2},
-    "deepseek-coder-1.3b": {"capabilities": ["code", "refactor"], "priority": 1},
+    "qwen2.5-coder-0.5b": {"capabilities": ["code", "refactor"], "priority": 1},
     "qwen2.5-0.5b": {"capabilities": ["classification", "fast"], "priority": 3}
 }
 ```

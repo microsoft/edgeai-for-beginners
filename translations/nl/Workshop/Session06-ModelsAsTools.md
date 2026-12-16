@@ -1,30 +1,30 @@
-# Sessie 6: Foundry Local – Modellen als Tools
+# Sessie 6: Foundry Local – modellen als tools
 
 ## Samenvatting
 
-Behandel modellen als samenstelbare tools binnen een lokale AI-operatielaag. Deze sessie laat zien hoe je meerdere gespecialiseerde SLM/LLM-aanroepen kunt koppelen, taken selectief kunt routeren en een uniforme SDK-interface kunt aanbieden aan applicaties. Je gaat een lichte modelrouter + taakplanner bouwen, deze integreren in een app-script en de schaalbaarheid naar Azure AI Foundry voor productieomgevingen schetsen.
+Behandel modellen als combineerbare tools binnen een lokale AI-werkingslaag. In deze sessie zie je hoe je meerdere gespecialiseerde SLM's aan elkaar koppelt/en LLM-aanroepen doet, taken selectief routeert en applicaties één uniforme SDK-interface biedt. Je bouwt een lichtgewicht modelrouter en taakplanner, integreert deze in een appscript en schetst het schaalpad naar Azure AI Foundry voor productieworkloads.
 
 ## Leerdoelen
 
-- **Conceptualiseer** modellen als atomische tools met gedefinieerde mogelijkheden
-- **Routeer** verzoeken op basis van intentie / heuristische scoring
-- **Koppel** outputs over meerstaps taken (decomponeren → oplossen → verfijnen)
-- **Integreer** een uniforme client-API voor downstream applicaties
-- **Schaal** ontwerp naar de cloud (zelfde OpenAI-compatibele contract)
+- **Conceptualiseer** modellen als atomaire tools met gedeclareerde mogelijkheden
+- **Routeer** aanvragen op basis van intentie / heuristische scoring
+- **Koppel** uitvoer aan elkaar voor taken met meerdere stappen (opsplitsen → oplossen → verfijnen)
+- **Integreer** een uniforme client-API voor downstreamapplicaties
+- **Schaal** het ontwerp op naar de cloud (hetzelfde OpenAI-compatibele contract)
 
 ## Vereisten
 
-- Sessies 1–5 voltooid
-- Meerdere lokale modellen in cache (bijv. `phi-4-mini`, `deepseek-coder-1.3b`, `qwen2.5-0.5b`)
+- Sessies 1–5 afgerond
+- Meerdere lokale modellen in de cache (bijv. `phi-4-mini`, `qwen2.5-coder-0.5b`, `qwen2.5-0.5b`)
 
-### Cross-platform omgevingsfragment
+### Omgevingsfragment voor meerdere platforms
 
 Windows PowerShell:
 ```powershell
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 macOS / Linux:
@@ -32,16 +32,15 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-Toegang tot Remote/VM-service vanaf macOS:
+Externe/toegang tot de VM-service vanaf macOS:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
-
-## Demo Flow (30 min)
+## Demoverloop (30 min)
 
 ### 1. Declaratie van toolmogelijkheden (5 min)
 
@@ -53,7 +52,7 @@ CATALOG = {
     "capabilities": ["general", "reasoning", "summarize"],
     "priority": 2
   },
-  "deepseek-coder-1.3b": {
+  "qwen2.5-coder-0.5b": {
     "capabilities": ["code", "refactor", "explain_code"],
     "priority": 1
   },
@@ -64,8 +63,7 @@ CATALOG = {
 }
 ```
 
-
-### 2. Intentiedetectie & routering (8 min)
+### 2. Intentiedetectie en routering (8 min)
 
 Maak `samples/06-tools/router.py`:
 
@@ -76,7 +74,7 @@ from openai import OpenAI
 from models_catalog import CATALOG
 import re
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 INTENT_RULES = [
   (re.compile(r"code|function|refactor|bug|optimi", re.I), "code"),
@@ -104,13 +102,26 @@ def select_model(intent: str) -> str:
 def run(prompt: str):
     intent = detect_intent(prompt)
     model = select_model(intent)
+    messages = [{"role": "user", "content": prompt}]
+    max_tokens = 400
+    if "qwen3" in model.casefold():
+        # Ask Qwen3 for a direct answer and leave room for visible text.
+        messages[0]["content"] += "\n/no_think"
+        max_tokens = max(max_tokens, 512)
+
     resp = client.chat.completions.create(
         model=model,
-        messages=[{"role": "user", "content": prompt}],
-        max_tokens=400,
+        messages=messages,
+        max_tokens=max_tokens,
         temperature=0.5
     )
-    return {"intent": intent, "model": model, "output": resp.choices[0].message.content}
+    choice = resp.choices[0]
+    output = choice.message.content or ""
+    if choice.finish_reason == "length":
+        print("[WARN] The response may be incomplete because it reached its output limit.")
+    elif not output.strip():
+        print("[WARN] The model returned no visible answer.")
+    return {"intent": intent, "model": model, "output": output}
 
 if __name__ == "__main__":
     tests = [
@@ -123,8 +134,7 @@ if __name__ == "__main__":
         print(f"Prompt: {t}\nModel: {r['model']} (intent={r['intent']})\nOutput: {r['output'][:160]}...\n")
 ```
 
-
-### 3. Meerstaps taakketening (7 min)
+### 3. Taken met meerdere stappen aan elkaar koppelen (7 min)
 
 Maak `samples/06-tools/pipeline.py`:
 
@@ -134,7 +144,7 @@ Maak `samples/06-tools/pipeline.py`:
 from openai import OpenAI
 from router import detect_intent, select_model
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def chat(model, content, temp=0.4):
     r = client.chat.completions.create(
@@ -166,74 +176,72 @@ if __name__ == '__main__':
     print("FINAL:\n", result['final'][:400])
 ```
 
-
-### 4. Starterproject: Pas `06-models-as-tools` aan (5 min)
+### 4. Startproject: pas aan `06-models-as-tools` (5 min)
 
 Verbeteringen:
-- Voeg ondersteuning voor streaming tokens toe (progressieve UI-update)
-- Voeg vertrouwensscore toe: lexicale overlap of prompt-rubriek
-- Exporteer trace JSON (intentie → model → latentie → tokengebruik)
-- Implementeer cache-hergebruik voor herhaalde substappen
+- Voeg ondersteuning voor gestreamde tokens toe (progressieve update van de gebruikersinterface)
+- Voeg betrouwbaarheidsscores toe: lexicale overlap of prompt-rubriek
+- Exporteer trace als JSON (intentie → model → latentie → tokengebruik)
+- Implementeer hergebruik van cache voor herhaalde deelstappen
 
 ### 5. Schaalpad naar Azure (5 min)
 
-| Laag | Lokaal (Foundry) | Cloud (Azure AI Foundry) | Transitiestrategie |
-|------|------------------|--------------------------|---------------------|
-| Routering | Heuristische Python | Duurzame microservice | Containeriseer & implementeer API |
-| Modellen | SLM's in cache | Beheerde implementaties | Map lokale namen naar implementatie-ID's |
-| Observatie | CLI-statistieken/handmatig | Centrale logging & metrics | Voeg gestructureerde trace-evenementen toe |
-| Beveiliging | Alleen lokale host | Azure-authenticatie / netwerk | Introduceer key vault voor geheimen |
-| Kosten | Apparaatbronnen | Verbruiksfacturering | Voeg budgetbewaking toe |
+| Laag | Lokaal (Foundry) | Cloud (Azure AI Foundry) | Migratiestrategie |
+|-------|-----------------|--------------------------|---------------------|
+| Routering | Heuristiek in Python | Duurzame microservice | Containeriseer en implementeer de API |
+| Modellen | SLM's in de cache | Beheerde implementaties | Koppel lokale namen aan implementatie-ID's |
+| Observeerbaarheid | CLI-statistieken/handmatig | Centrale logging en metrieken | Voeg gestructureerde tracegebeurtenissen toe |
+| Beveiliging | Alleen lokale host | Azure-verificatie / netwerken | Introduceer een sleutelkluis voor geheimen |
+| Kosten | Apparaatresources | Verbruiksfacturering | Voeg budgetlimieten toe |
 
 ## Validatiechecklist
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run deepseek-coder-1.3b
+foundry run phi-4-mini
+foundry run qwen2.5-coder-0.5b
 python samples/06-tools/router.py
 python samples/06-tools/pipeline.py
 ```
-  
-Verwacht modelselectie op basis van intentie en een verfijnde eindoutput.
+
+Verwacht modelselectie op basis van intentie en een uiteindelijk verfijnde uitvoer.
 
 ## Probleemoplossing
 
 | Probleem | Oorzaak | Oplossing |
-|----------|--------|-----------|
-| Alle taken worden naar hetzelfde model gerouteerd | Zwakke regels | Verrijk INTENT_RULES regex-set |
-| Pipeline faalt halverwege | Ontbrekend geladen model | Voer `foundry model run <model>` uit |
-| Lage outputcohesie | Geen verfijnfase | Voeg samenvattings-/validatiepassage toe |
+|---------|-------|-----|
+| Alle taken worden naar hetzelfde model gerouteerd | Zwakke regels | Breid de INTENT_RULES regex-set uit |
+| Pipeline mislukt halverwege een stap | Model niet geladen | Voer `foundry run <model>` |
+| Weinig samenhang in de uitvoer | Geen verfijningsfase | Voeg een samenvattings- en/validatieronde toe |
 
 ## Referenties
 
 - Foundry Local SDK: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- Azure AI Foundry Docs: https://learn.microsoft.com/azure/ai-foundry
-- Promptkwaliteitspatronen: Zie Sessie 2
+- Azure AI Foundry-documentatie: https://learn.microsoft.com/azure/ai-foundry
+- Patronen voor promptkwaliteit: zie sessie 2
 
 ---
 
-**Duur van de sessie**: 30 min  
+**Sessieduur**: 30 min  
 **Moeilijkheidsgraad**: Expert
 
-## Voorbeeldscenario & workshopmapping
+## Voorbeeldscenario en workshopkoppeling
 
-| Workshop scripts / Notebooks | Scenario | Doel | Dataset / Catalogusbron |
-|------------------------------|----------|------|--------------------------|
-| `samples/session06/models_router.py` / `notebooks/session06_models_router.ipynb` | Ontwikkelaarshulp bij gemengde intentieprompts (refactoren, samenvatten, classificeren) | Heuristische intentie → modelalias-routering met tokengebruik | Inline `CATALOG` + regex `RULES` |
-| `samples/session06/models_pipeline.py` / `notebooks/session06_models_pipeline.ipynb` | Meerstaps planning & verfijning voor complexe coderingstaken | Decomponeren → gespecialiseerde uitvoering → samenvattingsverfijningsstap | Zelfde `CATALOG`; stappen afgeleid van planoutput |
+| Workshopscripts / Notebooks | Scenario | Doelstelling | Dataset / Catalogusbron |
+|------------------------------|----------|-----------|---------------------------|
+| `samples/session06/models_router.py` / `notebooks/session06_models_router.ipynb` | Ontwikkelaarsassistent die prompts met gemengde intenties afhandelt (refactoren, samenvatten, classificeren) | Heuristische routering van intentie naar modelalias, met tokengebruik | Inline `CATALOG` + regex `RULES` |
+| `samples/session06/models_pipeline.py` / `notebooks/session06_models_pipeline.ipynb` | Planning in meerdere stappen en verfijning voor een complexe taak voor programmeerondersteuning | Opsplitsen → gespecialiseerde uitvoering → verfijningsstap voor samenvatting | Zelfde `CATALOG`; stappen afgeleid van de uitvoer van het plan |
 
-### Scenarioverhaal
-Een productiviteitstool voor engineers ontvangt heterogene taken: code refactoren, architectuurnotities samenvatten, feedback classificeren. Om latentie en resourcegebruik te minimaliseren, plant en vat een klein algemeen model samen, een code-gespecialiseerd model behandelt refactoren, en een lichtgewicht classificatiemodel labelt feedback. Het pipelinescript demonstreert ketening + verfijning; het routerscript isoleert adaptieve routering van enkele prompts.
+### Scenariobeschrijving
+Een tool voor technische productiviteit ontvangt uiteenlopende taken: code refactoren, architectuurnotities samenvatten en feedback classificeren. Om latentie en resourcegebruik te beperken, maakt een klein algemeen model het plan en de samenvatting, verwerkt een gespecialiseerd codemodel de refactorings en labelt een lichtgewicht model met classificatiemogelijkheden de feedback. Het pipelinescript demonstreert het koppelen en verfijnen; het routerscript maakt adaptieve routering van afzonderlijke prompts mogelijk.
 
 ### Catalogusoverzicht
 ```python
 CATALOG = {
     "phi-4-mini": {"capabilities": ["general", "summarize"], "priority": 2},
-    "deepseek-coder-1.3b": {"capabilities": ["code", "refactor"], "priority": 1},
+    "qwen2.5-coder-0.5b": {"capabilities": ["code", "refactor"], "priority": 1},
     "qwen2.5-0.5b": {"capabilities": ["classification", "fast"], "priority": 3}
 }
 ```
-
 
 ### Voorbeeldtestprompts
 ```json
@@ -245,9 +253,8 @@ CATALOG = {
 ]
 ```
 
-
-### Trace-uitbreiding (optioneel)
-Voeg per stap trace JSON-regels toe voor `models_pipeline.py`:
+### Trace-uitbreiding (Optioneel)
+Voeg JSON-traceregels per stap toe voor `models_pipeline.py`:
 ```python
 trace.append({
     "step": step_idx,
@@ -258,24 +265,23 @@ trace.append({
 })
 ```
 
-
-### Escalatieheuristiek (idee)
-Als het plan trefwoorden bevat zoals "optimaliseren", "beveiliging", of staplengte > 280 tekens → escaleren naar groter model (bijv. `gpt-oss-20b`) alleen voor die stap.
+### Escalatieheuristiek (Idee)
+Als het plan trefwoorden bevat zoals "optimaliseren", "beveiliging" of als de stap langer is dan > 280 tekens → schaal op naar een groter model (bijv. `gpt-oss-20b`) uitsluitend voor die stap.
 
 ### Optionele verbeteringen
 
-| Gebied | Verbetering | Waarde | Hint |
-|-------|-------------|--------|------|
-| Caching | Hergebruik manager + clientobjecten | Lagere latentie, minder overhead | Gebruik `workshop_utils.get_client` |
-| Gebruiksstatistieken | Tokens & latentie per stap vastleggen | Profilering & optimalisatie | Meet elke gerouteerde oproep; sla op in tracelijst |
-| Adaptieve routering | Vertrouwen / kostenbewust | Betere kwaliteit-kostenafweging | Voeg scoring toe: als prompt > N tekens of regex matcht domein → escaleren naar groter model |
-| Dynamisch capaciteitsregister | Catalogus hot reload | Geen herstart herimplementatie | Laad `catalog.json` tijdens runtime; controleer bestandstijdstempel |
-| Fallbackstrategie | Robuustheid bij storingen | Hogere beschikbaarheid | Probeer primair → bij uitzondering fallback-alias |
-| Streamingpipeline | Vroege feedback | UX-verbetering | Stream elke stap en buffer de uiteindelijke verfijningsinput |
-| Vector intentie-embeddings | Meer genuanceerde routering | Hogere intentienauwkeurigheid | Embed prompt, cluster & map centroid → capaciteit |
-| Trace-export | Auditeerbare keten | Compliance/rapportage | Exporteer JSON-regels: stap, intentie, model, latentie_ms, tokens |
-| Kostenraming | Schatting pre-cloud | Budgetplanning | Wijs notionele kosten/token per model toe & aggregeer per taak |
-| Deterministische modus | Reproduceerbaarheid | Stabiele benchmarking | Omgeving: `temperature=0`, vast aantal stappen |
+| Onderdeel | Verbetering | Waarde | Aanwijzing |
+|------|-------------|-------|------|
+| Caching | Hergebruik manager- en clientobjecten | Lagere latentie, minder overhead | Gebruik `workshop_utils.get_client` |
+| Gebruiksmetrieken | Leg tokens en latentie per stap vast | Profilering en optimalisatie | Meet de tijd van elke gerouteerde aanroep; sla deze op in de tracelijst |
+| Adaptieve routering | Betrouwbaarheid / kostenbewust | Betere afweging tussen kwaliteit en kosten | Voeg scoring toe: als de prompt > N tekens bevat of een regex overeenkomt met het domein → schaal op naar een groter model |
+| Dynamisch mogelijkhedenregister | Catalogus live herladen | Geen herstart of nieuwe implementatie | Laad `catalog.json` tijdens runtime; controleer de tijdstempel van het bestand |
+| Terugvalstrategie | Robuustheid bij fouten | Hogere beschikbaarheid | Probeer primair model → gebruik bij uitzondering een terugvalalias |
+| Streamingpipeline | Vroege feedback | Verbeterde UX | Stream elke stap en buffer de invoer voor de uiteindelijke verfijning |
+| Vectorrepresentaties van intenties | Genuanceerdere routering | Hogere intentienauwkeurigheid | Maak een embedding van de prompt, cluster en koppel het zwaartepunt → mogelijkheid |
+| Trace-export | Controleerbare keten | Compliance/rapportage | Genereer JSON-regels: stap, intentie, model, latency_ms, tokens |
+| Kostensimulatie | Schatting vóór de cloud | Budgetplanning | Wijs fictieve kosten toe/token per model en tel deze op per taak |
+| Deterministische modus | Reproduceerbaarheid | Stabiele benchmarking | Omgevingsvariabele: `temperature=0`, vast aantal stappen |
 
 #### Voorbeeld van tracestructuur
 
@@ -289,8 +295,7 @@ trace.append({
 })
 ```
 
-
-#### Schets voor adaptieve escalatie
+#### Schets van adaptieve escalatie
 
 ```python
 if len(prompt) > 280 or 'compliance' in prompt.lower():
@@ -298,8 +303,7 @@ if len(prompt) > 280 or 'compliance' in prompt.lower():
     alias = 'gpt-oss-20b'
 ```
 
-
-#### Hot reload van modelcatalogus
+#### Catalogus met modellen live herladen
 
 ```python
 import json, time, os
@@ -316,5 +320,7 @@ def get_catalog():
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

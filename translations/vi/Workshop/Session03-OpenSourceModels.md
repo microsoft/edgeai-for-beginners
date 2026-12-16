@@ -27,7 +27,7 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 macOS / Linux:
@@ -35,12 +35,12 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 Khi đánh giá hiệu suất từ macOS đối với dịch vụ máy chủ Windows, thiết lập:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
 ## Quy trình demo (30 phút)
@@ -52,8 +52,8 @@ export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
 foundry model list
 
 # Download a set of comparison targets
-foundry model download mistral-7b
-foundry model download gemma-2-2b
+foundry model download mistral-7b-v0.2
+foundry model download qwen3-1.7b
 foundry model download qwen2.5-0.5b
 
 # Verify cache
@@ -63,11 +63,11 @@ foundry cache list
 ### 2. Chạy & Kiểm tra nhanh (5 phút)
 
 ```powershell
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-0.5b --prompt "List three benefits of local inference."
+foundry run qwen2.5-0.5b
+foundry complete qwen2.5-0.5b "List three benefits of local inference."
 
-foundry model run mistral-7b
-foundry model run mistral-7b --prompt "Explain retrieval augmented generation in one paragraph."
+foundry run mistral-7b-v0.2
+foundry complete mistral-7b-v0.2 "Explain retrieval augmented generation in one paragraph."
 ```
 
 ### 3. Kịch bản đánh giá hiệu suất (8 phút)
@@ -86,14 +86,14 @@ from openai import OpenAI
 
 MODELS = [
     "qwen2.5-0.5b",
-    "gemma-2-2b",
-    "mistral-7b",
+    "qwen3-1.7b",
+    "mistral-7b-v0.2",
 ]
 
 PROMPT = "Explain the principle of retrieval augmented generation in 2 sentences."
 ROUNDS = 3
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def run_round(model: str):
     start = time.time()
@@ -162,8 +162,8 @@ Nâng cấp mẫu hiện có bằng cách:
 
 ```powershell
 foundry cache list
-foundry model run qwen2.5-0.5b
-curl http://localhost:5273/v1/models
+foundry run qwen2.5-0.5b
+curl http://localhost:<port>/v1/models
 ```
 
 Tất cả các mô hình mục tiêu phải xuất hiện và phản hồi yêu cầu trò chuyện thử nghiệm.
@@ -218,11 +218,11 @@ https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
 ## Xử lý sự cố
 
-| Vấn đề | Nguyên nhân | Cách khắc phục |
-|--------|-------------|----------------|
-| Hết bộ nhớ trên mistral-7b | RAM/GPU không đủ | Dừng các mô hình khác; thử biến thể nhỏ hơn |
-| Phản hồi đầu tiên chậm | Tải lạnh | Giữ ấm bằng một prompt nhẹ định kỳ |
-| Tải xuống bị treo | Mạng không ổn định | Thử lại; tải trước vào thời gian thấp điểm |
+| Sự cố | Nguyên nhân | Cách khắc phục |
+|-------|-------|-----|
+| Hết bộ nhớ trên mistral-7b-v0.2 | RAM không đủ/GPU | Dừng các mô hình khác; thử phiên bản nhỏ hơn |
+| Phản hồi đầu tiên chậm | Tải lạnh | Giữ mô hình luôn sẵn sàng bằng một lời nhắc nhẹ định kỳ |
+| Tải xuống bị treo | Mạng không ổn định | Thử lại; tải trước vào giờ thấp điểm |
 
 ## Tài liệu tham khảo
 
@@ -273,6 +273,6 @@ Lặp lại danh sách tĩnh thay vì các prompt ngẫu nhiên để có các c
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với thông tin quan trọng, chúng tôi khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

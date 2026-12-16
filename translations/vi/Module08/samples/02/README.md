@@ -1,21 +1,25 @@
 # Mẫu 02: Tích hợp OpenAI SDK
 
-Trình bày tích hợp nâng cao với OpenAI Python SDK, hỗ trợ cả Microsoft Foundry Local và Azure OpenAI với phản hồi dạng streaming và xử lý lỗi đúng cách.
+Minh họa tích hợp nâng cao với OpenAI Python SDK, hỗ trợ cả Microsoft Foundry Local và Azure OpenAI, cùng phản hồi truyền phát và xử lý lỗi phù hợp.
 
 ## Tổng quan
 
-Mẫu này giới thiệu:
-- Chuyển đổi linh hoạt giữa Foundry Local và Azure OpenAI
-- Phản hồi dạng streaming để cải thiện trải nghiệm người dùng
-- Sử dụng đúng FoundryLocalManager SDK
-- Cơ chế xử lý lỗi và dự phòng mạnh mẽ
-- Các mẫu mã sẵn sàng cho sản xuất
+Mẫu này minh họa:
+- Chuyển đổi liền mạch giữa Foundry Local và Azure OpenAI
+- Truyền phát các lượt hoàn tất trò chuyện để cải thiện trải nghiệm người dùng
+- Sử dụng FoundryLocalManager SDK đúng cách
+- Xử lý lỗi và cơ chế dự phòng mạnh mẽ
+- Các mẫu mã sẵn sàng cho môi trường sản xuất
 
-## Yêu cầu
+Luồng Azure trên đám mây sử dụng API Microsoft Foundry Models v1 GA. Đặt
+điểm cuối tài nguyên không có đường dẫn; mẫu sẽ nối thêm `/openai/v1/` và không
+yêu cầu thiết lập `api-version` .
 
-- **Foundry Local**: Đã cài đặt và chạy (cho suy luận cục bộ)
-- **Python**: Phiên bản 3.8 hoặc mới hơn với OpenAI SDK
-- **Azure OpenAI**: Endpoint hợp lệ và API key (cho suy luận trên đám mây)
+## Điều kiện tiên quyết
+
+- **Foundry Local**: Đã cài đặt (SDK tải mô hình đã chọn và có thể khởi chạy dịch vụ HTTP tùy chọn)
+- **Python**: Phiên bản 3.11–3.13, cùng các yêu cầu dùng chung của Module08 và OpenAI SDK
+- **Azure OpenAI**: Điểm cuối và khóa API hợp lệ (để suy luận trên đám mây)
 
 ## Cài đặt
 
@@ -26,37 +30,29 @@ Mẫu này giới thiệu:
    .venv\Scripts\activate
    ```
 
-2. **Cài đặt các phụ thuộc:**
+2. **Cài đặt các phần phụ thuộc:**
    ```cmd
    pip install -r requirements.txt
    ```
 
-3. **Khởi động Foundry Local (cho chế độ cục bộ):**
-   ```cmd
-   foundry model run phi-4-mini
-   ```
+3. **Chọn mô hình cục bộ (tùy chọn):** đặt `MODEL` thành bí danh trong danh mục; mặc định là `qwen3-0.6b`.
 
+Ví dụ truyền phát sẽ cảnh báo khi mô hình không trả về văn bản hiển thị hoặc chạm đến giới hạn
+đầu ra. Phản hồi HTTP thành công không phải lúc nào cũng có nghĩa là câu trả lời đã hoàn chỉnh.
+Với mô hình Foundry Local Qwen3 mặc định, hướng dẫn bắt đầu nhanh bổ sung
+`/no_think` tùy chọn được tài liệu hướng dẫn và sử dụng ít nhất 512 token đầu ra để bản minh họa ngắn có đủ chỗ
+cho văn bản hiển thị. Các nhà cung cấp và bí danh mô hình khác vẫn giữ nguyên thiết lập hiện có.
 
-## Các kịch bản sử dụng
+## Các tình huống sử dụng
 
 ### Foundry Local (Mặc định)
 
-**Tùy chọn 1: Sử dụng FoundryLocalManager (Khuyến nghị)**
+**Tùy chọn 1: Sử dụng FoundryLocalManager (Được khuyến nghị)**
 ```cmd
 # Automatic service discovery and model management
-set MODEL=phi-4-mini
+set MODEL=qwen3-0.6b
 python samples\02\sdk_quickstart.py
 ```
-
-**Tùy chọn 2: Cấu hình thủ công**
-```cmd
-# Manual endpoint configuration
-set BASE_URL=http://localhost:8000
-set MODEL=phi-4-mini
-set API_KEY=
-python samples\02\sdk_quickstart.py
-```
-
 
 ### Azure OpenAI
 
@@ -64,42 +60,43 @@ python samples\02\sdk_quickstart.py
 # Azure OpenAI configuration
 set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
 set MODEL=your-deployment-name
 python samples\02\sdk_quickstart.py
 ```
 
-
 ## Kiến trúc mã
 
-### Mẫu Factory Client
+### Mẫu Factory cho Client
 
-Mẫu này sử dụng mẫu factory để tạo các client phù hợp:
+Mẫu sử dụng mẫu factory để tạo các client phù hợp:
 
 ```python
 def create_foundry_client():
-    """Create Foundry Local client with SDK management."""
-    manager = FoundryLocalManager(alias)
-    client = OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
-    )
-    return client, manager.get_model_info(alias).id
+    """Load a local model and create its OpenAI-compatible client."""
+    alias = os.environ.get("MODEL", "qwen3-0.6b")
+    FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-02"))
+    manager = FoundryLocalManager.instance
+    model = manager.catalog.get_model(alias)
+    model.download()
+    model.load()
+    manager.start_web_service()
+    client = OpenAI(base_url=f"{manager.urls[0]}/v1", api_key="none")
+    return client, model.id, manager, model
+
+# After local use: client.close(); manager.stop_web_service(); model.unload(); manager.close()
 
 def create_azure_client():
     """Create Azure OpenAI client."""
     client = OpenAI(
-        base_url=f"{endpoint}/openai",
-        api_key=api_key,
-        default_query={"api-version": api_version}
+        base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+        api_key=api_key
     )
     return client, model
 ```
 
+### Phản hồi truyền phát
 
-### Phản hồi dạng streaming
-
-Mẫu này trình bày cách sử dụng streaming để tạo phản hồi theo thời gian thực:
+Mẫu minh họa tính năng truyền phát để tạo phản hồi theo thời gian thực:
 
 ```python
 stream = client.chat.completions.create(
@@ -113,64 +110,59 @@ for chunk in stream:
         print(chunk.choices[0].delta.content, end="", flush=True)
 ```
 
-
 ## Biến môi trường
 
 ### Cấu hình Foundry Local
 
-| Biến       | Mô tả                        | Mặc định         | Bắt buộc |
-|------------|------------------------------|------------------|----------|
-| `MODEL`    | Bí danh mô hình sử dụng      | `phi-4-mini`     | Không    |
-| `BASE_URL` | Endpoint Foundry Local       | `http://localhost:8000` | Không |
-| `API_KEY`  | API key (tùy chọn cho cục bộ)| `""`             | Không    |
+| Biến | Mô tả | Mặc định | Bắt buộc |
+|----------|-------------|---------|----------|
+| `MODEL` | Bí danh Foundry Local hoặc tên triển khai Azure | `qwen3-0.6b` | Không |
 
 ### Cấu hình Azure OpenAI
 
-| Biến                     | Mô tả                          | Mặc định               | Bắt buộc |
-|--------------------------|--------------------------------|------------------------|----------|
-| `AZURE_OPENAI_ENDPOINT`  | Endpoint tài nguyên Azure OpenAI | -                    | Có       |
-| `AZURE_OPENAI_API_KEY`   | API key Azure OpenAI          | -                      | Có       |
-| `AZURE_OPENAI_API_VERSION` | Phiên bản API               | `2024-08-01-preview`   | Không    |
-| `MODEL`                  | Tên triển khai Azure          | `your-deployment-name` | Có       |
+| Biến | Mô tả | Mặc định | Bắt buộc |
+|----------|-------------|---------|----------|
+| `AZURE_OPENAI_ENDPOINT` | Điểm cuối tài nguyên Azure OpenAI | - | Có |
+| `AZURE_OPENAI_API_KEY` | Khóa API Azure OpenAI | - | Có |
+| `MODEL` | Tên triển khai Azure | `your-deployment-name` | Có |
 
 ## Tính năng nâng cao
 
 ### Tự động phát hiện dịch vụ
 
-Mẫu này tự động phát hiện dịch vụ phù hợp dựa trên các biến môi trường:
+Mẫu tự động phát hiện dịch vụ phù hợp dựa trên các biến môi trường:
 
 1. **Chế độ Azure**: Nếu `AZURE_OPENAI_ENDPOINT` và `AZURE_OPENAI_API_KEY` được thiết lập
-2. **Chế độ Foundry SDK**: Nếu Foundry Local SDK khả dụng
-3. **Chế độ thủ công**: Dự phòng cho cấu hình thủ công
+2. **Foundry Local**: Được sử dụng theo mặc định khi chưa cấu hình thông tin xác thực Azure
 
 ### Xử lý lỗi
 
-- Dự phòng linh hoạt từ SDK sang cấu hình thủ công
 - Thông báo lỗi rõ ràng để khắc phục sự cố
-- Xử lý ngoại lệ đúng cách cho các vấn đề mạng
+- Thông báo lỗi rõ ràng để khắc phục sự cố
+- Xử lý ngoại lệ phù hợp đối với sự cố mạng
 - Xác thực các biến môi trường bắt buộc
 
-## Cân nhắc về hiệu suất
+## Các yếu tố cần cân nhắc về hiệu năng
 
-### So sánh giữa cục bộ và đám mây
+### Đánh đổi giữa cục bộ và đám mây
 
 **Ưu điểm của Foundry Local:**
-- ✅ Không tốn chi phí API
-- ✅ Bảo mật dữ liệu (dữ liệu không rời khỏi thiết bị)
-- ✅ Độ trễ thấp cho các mô hình được hỗ trợ
+- ✅ Không mất phí API
+- ✅ Bảo mật dữ liệu (không có dữ liệu nào rời khỏi thiết bị)
+- ✅ Độ trễ thấp đối với các mô hình được hỗ trợ
 - ✅ Hoạt động ngoại tuyến
 
 **Ưu điểm của Azure OpenAI:**
 - ✅ Truy cập các mô hình lớn mới nhất
-- ✅ Hiệu suất cao hơn
-- ✅ Không yêu cầu tài nguyên tính toán cục bộ
+- ✅ Thông lượng cao hơn
+- ✅ Không cần năng lực tính toán cục bộ
 - ✅ SLA cấp doanh nghiệp
 
 ## Khắc phục sự cố
 
-### Các vấn đề thường gặp
+### Các sự cố thường gặp
 
-1. **Cảnh báo "Không thể sử dụng Foundry SDK":**
+1. **Lỗi nhập SDK:**
    ```cmd
    pip install foundry-local-sdk
    ```
@@ -182,42 +174,39 @@ Mẫu này tự động phát hiện dịch vụ phù hợp dựa trên các bi�
    # Should be: https://your-resource.openai.azure.com
    ```
 
-3. **Mô hình không khả dụng:**
+3. **Không có mô hình:**
    ```cmd
-   # For Foundry Local
-   foundry model list
-   foundry model run your-model-name
-   
    # For Azure OpenAI
    # Check your deployment name in Azure Portal
    ```
 
-
-### Kiểm tra sức khỏe
+### Kiểm tra tình trạng
 
 ```cmd
-# Foundry Local
-foundry service status
-curl http://localhost:8000/v1/models
+# Foundry Local starts its optional HTTP service through the Python SDK.
 
 # Azure OpenAI
-curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/deployments?api-version=2024-08-01-preview"
+curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/v1/models"
 ```
 
+## Các bước tiếp theo
 
-## Bước tiếp theo
-
-- **Mẫu 03**: Khám phá và đánh giá mô hình
-- **Mẫu 04**: Xây dựng ứng dụng Chainlit RAG
+- **Mẫu 03**: Khám phá và đánh giá hiệu năng mô hình
+- **Mẫu 04**: Xây dựng ứng dụng RAG bằng Chainlit
 - **Mẫu 05**: Điều phối đa tác nhân
-- **Mẫu 06**: Định tuyến mô hình như công cụ
+- **Mẫu 06**: Định tuyến mô hình dưới dạng công cụ
 
 ## Tài liệu tham khảo
 
 - [Tài liệu Azure OpenAI](https://learn.microsoft.com/azure/ai-services/openai/)
+- [Vòng đời API Microsoft Foundry Models v1](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
 - [Tài liệu tham khảo Foundry Local SDK](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
 - [Tài liệu OpenAI Python SDK](https://github.com/openai/openai-python)
-- [Hướng dẫn phản hồi dạng streaming](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/integrate-with-inference-sdks)
+- [Hướng dẫn hoàn tất truyền phát](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/integrate-with-inference-sdks)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

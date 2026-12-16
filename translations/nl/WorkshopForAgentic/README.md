@@ -43,11 +43,11 @@ Deze workshop ondersteunt diverse hardwareomgevingen:
 ## Wat Je Nodig Hebt
 
 ### Software Checklist ✅
-- **Python 3.10+** (Je programmeertaal)
-- **Ollama** (Draait AI-modellen lokaal)
+- **Python 3.11+** (Je programmeertaal)
+- **Ollama** (Voert AI-modellen uit op je computer)
 - **VS Code** (Je code-editor)
-- **Python Extensie** (Maakt VS Code slimmer)
-- **Git** (Voor code te downloaden)
+- **Python Extension** (Maakt VS Code slimmer)
+- **Git** (Om code op te halen)
 
 ### Hardware Check 💻
 - **Kan ik dit draaien?**: 8GB RAM, 10GB vrije ruimte (werkt, maar kan traag zijn)
@@ -58,13 +58,13 @@ Deze workshop ondersteunt diverse hardwareomgevingen:
 
 ### Stap 1: Python Kracht
 
-Zorg dat je Python 3.10 of nieuwer hebt:
+Zorg ervoor dat je Python 3.11 of nieuwer hebt:
 
 ```bash
 python --version
-# Moet Python 3.10.x of hoger tonen
+# Should show Python 3.11.x or higher
 ```
-  
+
 Geen Python? Haal het van [python.org](https://python.org) — het is gratis!
 
 ### Stap 2: Download Ollama (Je AI Model Runner)
@@ -76,7 +76,7 @@ Check of het klaar is:
 ```bash
 ollama --version
 ```
-  
+
 ### Stap 3: Download Je AI Brein 🧠
 
 Het is tijd om het Qwen-3-8B model te halen (het is alsof je je eerste AI-assistent inhuurt):
@@ -84,7 +84,7 @@ Het is tijd om het Qwen-3-8B model te halen (het is alsof je je eerste AI-assist
 ```bash
 ollama pull qwen3:8b
 ```
-  
+
 *Dit kan een paar minuten duren. Perfect moment voor een koffiepauze! ☕*
 
 ### Stap 4: Zet VS Code op
@@ -107,10 +107,19 @@ Serieus, je bent klaar om te knallen. Laten we wat AI-magie bouwen!
 Installeer alle benodigde afhankelijkheden voor de workshop:
 
 ```bash
-pip install -r ./Installations/requirements.txt -U
+python -m pip install -r WorkshopForAgentic/code/Installations/requirements.txt
 ```
-  
+
 *Dit installeert Microsoft Agent Framework en alle benodigde pakketten. Pak een koffie — de eerste setup kan een paar minuten duren! ☕*
+
+Voer deze opdracht uit vanuit de hoofdmap van de repository. De vereisten leggen compatibele releases van Agent Framework
+en Ollama Python vast; DevUI en de Ollama-integratie zijn previewpakketten.
+Kopieer `WorkshopForAgentic/code/.env.example` naar `WorkshopForAgentic/code/.env`
+en stel `OLLAMA_CHAT_MODEL_ID` in op `qwen3:8b`, die wordt vermeld in de
+[Ollama-modellenbibliotheek](https://ollama.com/library/qwen3). De zoekvoorbeelden
+vereisen ook een Ollama API-sleutel in `OLLAMA_API_KEY`: webzoeken is een gehoste
+service en stuurt zoekopdrachten naar Ollama, hoewel chat lokaal wordt uitgevoerd.
+Commit je sleutel nooit. Start de Ollama-server voordat je de voorbeelden uitvoert.
 
 ## Workshop Instructies
 
@@ -144,6 +153,6 @@ Een bug gevonden? Een idee? Laat een Issue of PR achter! We houden van community
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsdienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet als het gezaghebbende referentie worden beschouwd. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

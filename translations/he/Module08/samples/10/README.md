@@ -1,38 +1,38 @@
-# Foundry Local ככלי אינטגרציה
+# Foundry Local כשילוב כלים
 
-מסגרת מקיפה לשילוב Microsoft Foundry Local ככלים שניתן לקרוא להם בתוך יישומים גדולים יותר, בהתאם לדפוסים הרשמיים של מיקרוסופט לשילוב AI מבוסס כלים.
+מסגרת מקיפה לשילוב Microsoft Foundry Local ככלים שניתן להפעיל מתוך יישומים גדולים יותר, בהתאם לדפוסים הרשמיים של Microsoft לשילוב בינה מלאכותית מבוסס כלים.
 
 ## סקירה כללית
 
-דוגמה זו מדגימה כיצד לחשוף מודלים של Foundry Local ככלים שניתן להשתמש בהם מחדש ולשלב אותם ביישומים קיימים, תהליכי עבודה וסביבות פיתוח. היא מציגה את הדפוסים המומלצים של מיקרוסופט לשילוב כלים וקריאה לפונקציות.
+הדוגמה הזו מדגימה כיצד לחשוף מודלים של Foundry Local ככלים לשימוש חוזר, שאפשר לשלב ביישומים, בתהליכי עבודה ובסביבות פיתוח קיימים. היא מציגה את הדפוסים המומלצים של Microsoft לשילוב כלים ולהפעלת פונקציות.
 
-## מושגים מרכזיים
+## מושגי מפתח
 
-### 🔧 **ארכיטקטורה מבוססת כלים**
-- מודלים של Foundry Local כפונקציות שניתן לקרוא להן
-- ממשקים וסכמות כלים סטנדרטיים
-- שילוב חלק עם בסיסי קוד קיימים
-- הגדרות כלים בטוחות מסוג ואימות
+### 🔧 **ארכיטקטורה המתמקדת בכלים**
+- מודלים של Foundry Local כפונקציות שניתן להפעיל
+- ממשקים וסכמות כלים תקניים
+- שילוב חלק בבסיסי קוד קיימים
+- הגדרות כלים בטוחות מבחינת טיפוסים ואימות
 
-### ⚡ **דפוסי קריאה לפונקציות**
-- יישום קריאה לפונקציות של Microsoft Foundry Local
+### ⚡ **דפוסים להפעלת פונקציות**
+- מימוש הפעלת פונקציות ב-Microsoft Foundry Local
 - הגדרות כלים תואמות OpenAI
 - אימות והמרה אוטומטיים של פרמטרים
 - טיפול בשגיאות ועיצוב תגובות
 
-### 🔌 **מסגרות אינטגרציה**
-- **שילוב LangChain**: תמיכה בכלים מקוריים של LangChain
+### 🔌 **מסגרות שילוב**
+- **שילוב עם LangChain**: תמיכה מובנית בכלים של LangChain
 - **Semantic Kernel**: פונקציות של Microsoft Semantic Kernel
-- **REST API**: נקודות קצה מבוססות HTTP
+- **REST API**: נקודות קצה לכלים המבוססות על HTTP
 - **כלי CLI**: שילוב ממשק שורת פקודה
-- **Jupyter Notebooks**: כלי פיתוח אינטראקטיביים
+- **מחברות Jupyter**: כלים לפיתוח אינטראקטיבי
 
 ### 🎯 **דפוסי שימוש**
-- כלים לניתוח קוד ויצירת קוד
+- כלים לניתוח קוד וליצירת קוד
 - עיבוד תוכן וסיכום
-- ניתוח נתונים והמחשה
+- ניתוח נתונים והצגתם באופן חזותי
 - מחקר ואחזור מידע
-- מערכות תמיכה בקבלת החלטות
+- מערכות לתמיכה בקבלת החלטות
 
 ## ארכיטקטורה
 
@@ -69,20 +69,20 @@
 ## דרישות מוקדמות
 
 ### דרישות מערכת
-- **Python**: גרסה 3.9+ עם תמיכה ב-asyncio
-- **Node.js**: גרסה v18+ (לשילובים ב-JavaScript)
-- **זיכרון**: מומלץ 12GB+
-- **אחסון**: 10GB+ עבור מודלים וכלים
+- **Python**: 3.11–3.13 עם תמיכה ב-asyncio
+- **Node.js**: v18 ומעלה (לשילובים עם JavaScript)
+- **זיכרון**: מומלץ 12GB ומעלה
+- **אחסון**: 10GB ומעלה עבור מודלים וכלים
 
-### תלות ליבה
+### תלויות ליבה
 ```bash
-pip install foundry-local-sdk openai langchain semantic-kernel fastapi uvicorn typer rich
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" langchain semantic-kernel fastapi uvicorn typer rich
 ```
 
-### תלות ספציפיות למסגרות
+### תלויות ייחודיות למסגרת
 ```bash
 # LangChain integration
-pip install langchain-openai langchain-community
+pip install langchain-openai
 
 # Semantic Kernel integration  
 pip install semantic-kernel
@@ -104,7 +104,7 @@ from foundry_tools import FoundryTool, FoundryToolRegistry
 @FoundryTool(
     name="code_analyzer",
     description="Analyze code quality and suggest improvements",
-    model="phi-4-mini"
+    model="qwen3-0.6b"
 )
 async def analyze_code(code: str, language: str = "python") -> dict:
     """Analyze code and return quality metrics and suggestions."""
@@ -120,7 +120,7 @@ result = await registry.call("code_analyzer", {
 })
 ```
 
-### 2. שילוב LangChain
+### 2. שילוב עם LangChain
 ```python
 from langchain.tools import BaseTool
 from foundry_tools.langchain import FoundryLangChainTool
@@ -129,7 +129,7 @@ from foundry_tools.langchain import FoundryLangChainTool
 class CodeAnalyzerTool(FoundryLangChainTool):
     name = "code_analyzer"
     description = "Analyze code quality using Foundry Local"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     async def _arun(self, code: str, language: str = "python") -> str:
         return await self.foundry_call({
@@ -137,15 +137,19 @@ class CodeAnalyzerTool(FoundryLangChainTool):
             "language": language
         })
 
-# Use with LangChain agents
-from langchain.agents import initialize_agent, AgentType
+# Use with a LangChain 1.x agent
+from langchain.agents import create_agent
+from langchain_openai import ChatOpenAI
 
-tools = [CodeAnalyzerTool()]
-agent = initialize_agent(
-    tools=tools,
-    llm=None,  # Uses Foundry Local
-    agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION
+llm = ChatOpenAI(
+    model=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    base_url="http://localhost:<port>/v1",
+    api_key="none",
 )
+agent = create_agent(model=llm, tools=[CodeAnalyzerTool()])
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze: def hello(): print('world')"}]
+})
 ```
 
 ### 3. שילוב REST API
@@ -224,7 +228,7 @@ app.include_router(foundry_api.router, prefix="/foundry/v1")
     └── test_frameworks.py      # Framework tests
 ```
 
-## דפוסי כלים מרכזיים
+## דפוסי ליבה לכלים
 
 ### 1. כלים מבוססי פונקציות
 ```python
@@ -234,7 +238,7 @@ from typing import List, Dict, Any
 @FoundryTool(
     name="summarize_content",
     description="Summarize long-form content into key points",
-    model="phi-4-mini",
+    model="qwen3-0.6b",
     parameters={
         "content": {"type": "string", "description": "Content to summarize"},
         "max_points": {"type": "integer", "description": "Maximum summary points", "default": 5},
@@ -277,7 +281,7 @@ class CodeAnalysisTool(BaseFoundryTool):
     
     name = "advanced_code_analyzer"
     description = "Perform comprehensive code analysis"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     def __init__(self):
         super().__init__()
@@ -316,7 +320,7 @@ class CodeAnalysisTool(BaseFoundryTool):
         pass
 ```
 
-### 3. כלים מבוססי סטרימינג
+### 3. כלים להזמת נתונים
 ```python
 from foundry_tools import StreamingFoundryTool
 from typing import AsyncGenerator
@@ -324,7 +328,7 @@ from typing import AsyncGenerator
 @StreamingFoundryTool(
     name="code_generator",
     description="Generate code with real-time streaming",
-    model="qwen2.5-coder-0.5b"
+    model="qwen2.5-0.5b"
 )
 async def generate_code(
     specification: str,
@@ -365,43 +369,35 @@ async def generate_code(
             }
 ```
 
-## דוגמאות אינטגרציה
+## דוגמאות לשילוב
 
-### שילוב LangChain
+### שילוב עם LangChain
 ```python
-from langchain.agents import AgentExecutor, create_openai_functions_agent
-from langchain.prompts import ChatPromptTemplate
+from langchain.agents import create_agent
 from foundry_tools.langchain import FoundryToolkit
 
 # Create Foundry-powered toolkit
 toolkit = FoundryToolkit()
-toolkit.add_tool("code_analyzer", model="phi-4-mini")
+toolkit.add_tool("code_analyzer", model="qwen3-0.6b")
 toolkit.add_tool("content_summarizer", model="qwen2.5-0.5b") 
 toolkit.add_tool("research_assistant", model="phi-3.5-mini")
 
-# Create agent with Foundry tools
-prompt = ChatPromptTemplate.from_messages([
-    ("system", "You are a helpful assistant with access to Foundry Local tools."),
-    ("user", "{input}"),
-    ("assistant", "{agent_scratchpad}")
-])
-
-agent = create_openai_functions_agent(
-    llm=toolkit.get_llm(),  # Uses Foundry Local as LLM
+# Create a LangChain 1.x agent with Foundry tools
+agent = create_agent(
+    model=toolkit.get_llm(),  # Uses Foundry Local as LLM
     tools=toolkit.get_tools(),
-    prompt=prompt
+    system_prompt="You are a helpful assistant with access to Foundry Local tools.",
 )
 
-agent_executor = AgentExecutor(agent=agent, tools=toolkit.get_tools())
-
 # Use the agent
-result = await agent_executor.ainvoke({
-    "input": "Analyze this Python code and summarize any issues you find"
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze this Python code and summarize any issues you find"}]
 })
 ```
 
-### שילוב Semantic Kernel
+### שילוב עם Semantic Kernel
 ```python
+from openai import AsyncOpenAI
 from semantic_kernel import Kernel
 from semantic_kernel.connectors.ai.open_ai import OpenAIChatCompletion
 from foundry_tools.semantic_kernel import FoundryKernelPlugin
@@ -409,32 +405,31 @@ from foundry_tools.semantic_kernel import FoundryKernelPlugin
 # Initialize kernel with Foundry Local
 kernel = Kernel()
 
-# Add Foundry Local as chat service
+# Add Foundry Local as chat service through its OpenAI-compatible endpoint
 foundry_service = OpenAIChatCompletion(
     service_id="foundry_chat",
-    ai_model_id="phi-4-mini",
-    api_key="not-needed",
-    base_url="http://localhost:5273/v1"
+    ai_model_id=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    async_client=AsyncOpenAI(base_url="http://localhost:<port>/v1", api_key="none"),
 )
 kernel.add_service(foundry_service)
 
 # Create and add Foundry plugin
 foundry_plugin = FoundryKernelPlugin()
-foundry_plugin.add_function("analyze_code", model="phi-4-mini")
+foundry_plugin.add_function("analyze_code", model="qwen3-0.6b")
 foundry_plugin.add_function("summarize_text", model="qwen2.5-0.5b")
 
 kernel.add_plugin(foundry_plugin, plugin_name="foundry_tools")
 
 # Use in Semantic Kernel workflows
 result = await kernel.invoke(
-    "foundry_tools", 
-    "analyze_code",
+    plugin_name="foundry_tools",
+    function_name="analyze_code",
     code="def hello(): print('world')",
-    language="python"
+    language="python",
 )
 ```
 
-### שילוב FastAPI
+### שילוב עם FastAPI
 ```python
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
@@ -488,7 +483,7 @@ async def health_check():
     }
 ```
 
-### שילוב שורת פקודה
+### שילוב עם שורת הפקודה
 ```python
 import typer
 from rich.console import Console
@@ -586,7 +581,7 @@ async def comprehensive_code_review(code: str, language: str = "python") -> Dict
     return await call_tool("analysis_synthesizer", analyses=analyses)
 ```
 
-### 2. כלים מודעים להקשר
+### 2. כלים המותאמים להקשר
 ```python
 from foundry_tools.context import ContextAwareFoundryTool
 
@@ -630,9 +625,9 @@ result = await doc_processing_chain.execute({
 })
 ```
 
-## אופטימיזציה ביצועית
+## מיטוב ביצועים
 
-### 1. אסטרטגיות מטמון
+### 1. אסטרטגיות למטמון
 ```python
 from foundry_tools.cache import CacheConfig, CacheStrategy
 
@@ -653,14 +648,14 @@ async def cached_code_analyzer(code: str) -> Dict[str, Any]:
     pass
 ```
 
-### 2. ניהול מאגר מודלים
+### 2. ניהול מאגר המודלים
 ```python
 from foundry_tools.pool import ModelPoolConfig
 
 pool_config = ModelPoolConfig(
     models={
-        "phi-4-mini": {"instances": 2, "priority": "high"},
-        "qwen2.5-coder-0.5b": {"instances": 1, "priority": "medium"},
+        "qwen3-0.6b": {"instances": 2, "priority": "high"},
+        "qwen2.5-0.5b": {"instances": 1, "priority": "medium"},
         "phi-3.5-mini": {"instances": 1, "priority": "low"}
     },
     load_balancing="round_robin",
@@ -671,7 +666,7 @@ pool_config = ModelPoolConfig(
 registry = FoundryToolRegistry(model_pool_config=pool_config)
 ```
 
-### 3. עיבוד בקבוצות
+### 3. עיבוד באצוות
 ```python
 from foundry_tools.batch import BatchProcessor
 
@@ -694,7 +689,7 @@ async def batch_code_analysis(code_files: List[str]) -> List[Dict[str, Any]]:
     return results
 ```
 
-## ניטור ותצפית
+## ניטור ונראות תפעולית
 
 ### 1. מדדי כלים
 ```python
@@ -707,7 +702,7 @@ print(f"Success rate: {metrics.success_rate}%")
 print(f"Cache hit rate: {metrics.cache_hit_rate}%")
 ```
 
-### 2. ניטור בריאות
+### 2. ניטור תקינות
 ```python
 from foundry_tools.health import HealthMonitor
 
@@ -719,7 +714,7 @@ print(f"Healthy tools: {health_status.healthy_count}")
 print(f"Failed tools: {health_status.failed_tools}")
 ```
 
-### 3. ניתוח שימוש
+### 3. ניתוח נתוני שימוש
 ```python
 from foundry_tools.analytics import UsageAnalytics
 
@@ -735,48 +730,52 @@ print(f"Most used tool: {usage_report.most_used_tool}")
 print(f"Peak usage time: {usage_report.peak_usage_time}")
 ```
 
-## תוצאות למידה
+## תוצאות הלמידה
 
-לאחר השלמת דוגמה זו, תבינו:
+לאחר השלמת הדוגמה הזו, תבינו:
 
-1. **דפוסי שילוב כלים**
-   - עיצוב כלים מבוססי פונקציות ומחלקות
-   - דפוסי שילוב Microsoft Foundry Local
-   - אימות סכמות ובטיחות סוגים
-   - טיפול בשגיאות והתאוששות
+1. **דפוסים לשילוב כלים**
+   - תכנון כלים מבוססי פונקציות ומחלקות
+   - דפוסים לשילוב Microsoft Foundry Local
+   - אימות סכמות ובטיחות טיפוסים
+   - טיפול בשגיאות והתאוששות מהן
 
 2. **שילוב מסגרות**
-   - פיתוח כלים ב-LangChain
-   - שילוב פונקציות Semantic Kernel
-   - שילוב מסגרת REST API
+   - פיתוח כלים עבור LangChain
+   - שילוב פונקציות של Semantic Kernel
+   - שילוב עם מסגרות REST API
    - פיתוח יישומי CLI
 
-3. **שיקולים לפרודקשן**
-   - אסטרטגיות אופטימיזציה ביצועית
+3. **שיקולים לשימוש בסביבת ייצור**
+   - אסטרטגיות למיטוב ביצועים
    - ניהול מטמון ומשאבים
-   - ניטור ותצפית
+   - ניטור ונראות תפעולית
    - אבטחה ואימות
 
-4. **דפוסי כלים מתקדמים**
-   - הרכבת כלים ושרשור
-   - עיבוד מודע להקשר
-   - פעולות בקבוצות ובסטרימינג
-   - פיתוח אינטגרציות מותאמות אישית
+4. **דפוסים מתקדמים לכלים**
+   - הרכבת כלים ושרשורם
+   - עיבוד המותאם להקשר
+   - פעולות באצוות ובהזרמת נתונים
+   - פיתוח שילובים מותאמים אישית
 
-## צעדים הבאים
+## השלבים הבאים
 
-- **פרויקטי אינטגרציה**: בנו אינטגרציות מותאמות אישית עם המסגרות המועדפות עליכם
-- **פיתוח כלים**: צרו כלים מיוחדים לתחום שלכם
-- **כיוונון ביצועים**: בצעו אופטימיזציה לשימושים הספציפיים שלכם
-- **פריסה לפרודקשן**: סקיילינג כלים לשימוש ארגוני
+- **פרויקטים של שילוב**: בנו שילובים מותאמים אישית באמצעות המסגרות המועדפות עליכם
+- **פיתוח כלים**: צרו כלים ייעודיים לתחום שלכם
+- **כוונון ביצועים**: בצעו מיטוב עבור תרחישי השימוש הספציפיים שלכם
+- **פריסה בסביבת ייצור**: הרחיבו את הכלים לשימוש ארגוני
 
-## תרומה
+## תרומה לפרויקט
 
-ראו את הנחיות המאגר הראשי להוראות תרומה.
+עיינו בהנחיות לתורמים במאגר הראשי לקבלת הוראות לתרומה לפרויקט.
 
 ## רישיון
 
-דוגמה זו עוקבת אחר אותו רישיון כמו פרויקט Microsoft Foundry Local.
+דוגמה זו כפופה לאותו רישיון כמו פרויקט Microsoft Foundry Local.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

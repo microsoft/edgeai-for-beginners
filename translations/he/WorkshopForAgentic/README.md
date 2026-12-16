@@ -43,11 +43,11 @@
 ## מה תצטרך
 
 ### רשימת תוכנה ✅
-- **Python 3.10+** (שפת התכנות שלך)
-- **Ollama** (מריץ מודלים של AI במחשב שלך)
+- **Python 3.11+** (שפת התכנות שלך)
+- **Ollama** (מריץ מודלי בינה מלאכותית במחשב שלך)
 - **VS Code** (עורך הקוד שלך)
-- **הרחבת Python** (עושה את VS Code לחכם יותר)
-- **Git** (לקחת את הקוד)
+- **Python Extension** (הופכת את VS Code לחכם יותר)
+- **Git** (למשיכת קוד)
 
 ### בדיקת חומרה 💻
 - **האם המערכת שלי מתאימה?**: 8GB RAM, 10GB שטח פנוי (עובד, אבל עשוי להיות איטי)
@@ -58,11 +58,11 @@
 
 ### שלב 1: הטעינת פייתון
 
-ודא שיש לך Python 3.10 או חדש יותר:
+ודאו שברשותכם Python 3.11 או חדש יותר:
 
 ```bash
 python --version
-# אמור להראות Python 3.10.x או גרסה גבוהה יותר
+# Should show Python 3.11.x or higher
 ```
 
 אין פייתון? הורד מ-[python.org](https://python.org) — חינם!
@@ -107,10 +107,19 @@ ollama pull qwen3:8b
 התקן את כל התלויות הדרושות לסדנה:
 
 ```bash
-pip install -r ./Installations/requirements.txt -U
+python -m pip install -r WorkshopForAgentic/code/Installations/requirements.txt
 ```
 
 *זה יתקין את Microsoft Agent Framework ואת כל החבילות הדרושות. קח קפה — ההתקנה הראשונה עשויה לקחת כמה דקות! ☕*
+
+הפעילו את הפקודה הזו מתיקיית השורש של המאגר. קובץ הדרישות מקבע גרסאות תואמות של Agent Framework
+ושל Ollama Python; DevUI והשילוב עם Ollama הן חבילות בתצוגה מקדימה.
+העתיקו `WorkshopForAgentic/code/.env.example` אל `WorkshopForAgentic/code/.env`
+והגדירו `OLLAMA_CHAT_MODEL_ID` ל `qwen3:8b`, שמופיע בספריית
+[המודלים של Ollama](https://ollama.com/library/qwen3). דוגמאות החיפוש
+דורשות גם מפתח API של Ollama ב `OLLAMA_API_KEY`: חיפוש באינטרנט הוא שירות מתארח
+ושולח שאילתות חיפוש ל-Ollama, אף על פי שהצ'אט פועל מקומית.
+לעולם אל תבצעו commit למפתח שלכם. הפעילו את שרת Ollama לפני הרצת הדוגמאות.
 
 ## הוראות הסדנה
 
@@ -144,6 +153,6 @@ pip install -r ./Installations/requirements.txt -U
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**כתב ויתור**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס בינה מלאכותית [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון כי תרגומים אוטומטיים עשויים להכיל שגיאות או אי-דיוקים. יש להתייחס למסמך המקורי בשפתו המקורית כמקור הסמכות. למידע קריטי מומלץ להיעזר בתרגום מקצועי אנושי. אנו לא אחראים לכל אי הבנה או פרשנות שגויה הנובעת משימוש בתרגום זה.
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

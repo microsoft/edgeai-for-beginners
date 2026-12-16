@@ -1,36 +1,36 @@
-# Handleiding voor Omgevingsconfiguratie
+# Handleiding voor omgevingsconfiguratie
 
 ## Overzicht
 
-De Workshop-voorbeelden maken gebruik van omgevingsvariabelen voor configuratie, gecentraliseerd in het `.env`-bestand in de hoofdmap van de repository. Dit maakt eenvoudige aanpassingen mogelijk zonder de code te wijzigen.
+De Workshop-voorbeelden gebruiken omgevingsvariabelen voor de configuratie, die zijn gecentraliseerd in het `.env` bestand in de hoofdmap van de repository. Zo kunt u de configuratie eenvoudig aanpassen zonder de code te wijzigen.
 
-## Snelstartgids
+## Snel aan de slag
 
-### 1. Controleer vereisten
+### 1. Controleer de vereisten
 
 ```bash
 # Check Foundry Local is installed
 foundry --version
 
 # Check service is running
-foundry service status
+foundry server status
 
 # Load a model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 ```
 
-### 2. Configureer de omgeving
+### 2. Omgeving configureren
 
-Het `.env`-bestand is al geconfigureerd met logische standaardinstellingen. De meeste gebruikers hoeven niets te wijzigen.
+Het `.env` bestand is al ingesteld met geschikte standaardwaarden. De meeste gebruikers hoeven niets te wijzigen.
 
-**Optioneel**: Bekijk en pas instellingen aan:
+**Optioneel**: Instellingen bekijken en aanpassen:
 ```bash
 # Edit .env file
 notepad .env  # Windows
 nano .env     # macOS/Linux
 ```
 
-### 3. Pas configuratie toe
+### 3. Configuratie toepassen
 
 **Voor Python-scripts:**
 ```bash
@@ -39,151 +39,151 @@ python -m session01.chat_bootstrap "Your question here"
 # Environment variables automatically loaded
 ```
 
-**Voor Notebooks:**
+**Voor notebooks:**
 ```python
 # Restart kernel after .env changes
 # Variables are loaded when cells execute
 ```
 
-## Referentie Omgevingsvariabelen
+## Naslaginformatie over omgevingsvariabelen
 
 ### Kernconfiguratie
 
-| Variabele | Standaard | Beschrijving |
-|-----------|-----------|--------------|
-| `FOUNDRY_LOCAL_ALIAS` | `phi-4-mini` | Standaardmodel voor voorbeelden |
-| `FOUNDRY_LOCAL_ENDPOINT` | (leeg) | Service endpoint overschrijven |
-| `PYTHONPATH` | Workshop-paden | Zoekpad voor Python-modules |
+| Variabele | Standaardwaarde | Beschrijving |
+|----------|---------|-------------|
+| `FOUNDRY_LOCAL_ALIAS` | `qwen3-0.6b` | Standaardmodel voor voorbeelden |
+| `FOUNDRY_LOCAL_ENDPOINT` | (leeg) | Verbinding maken met een bestaande OpenAI-compatibele service |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | Optionele URL voor het binden van de lokale SDK-webservice |
+| `PYTHONPATH` | Paden van de workshop | Zoekpad voor Python-modules |
 
-**Wanneer `FOUNDRY_LOCAL_ENDPOINT` instellen:**
+**Wanneer instellen FOUNDRY_LOCAL_ENDPOINT:**
 - Externe Foundry Local-instantie
-- Aangepaste poortconfiguratie
-- Scheiding tussen ontwikkeling en productie
+- Gebruik HTTPS voor hosts die niet op een loopback-adres draaien; HTTP wordt alleen geaccepteerd voor localhost of een loopback-IP-adres.
 
 **Voorbeeld:**
 ```bash
-# Local custom port
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Local custom bind port
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Remote instance
-FOUNDRY_LOCAL_ENDPOINT=http://192.168.1.50:5273/v1
+FOUNDRY_LOCAL_ENDPOINT=https://192.168.1.50:<port>/v1
 ```
 
-### Sessie-specifieke variabelen
+### Sessiespecifieke variabelen
 
 #### Sessie 02: RAG-pijplijn
-| Variabele | Standaard | Doel |
-|-----------|-----------|------|
-| `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Embedding model |
+| Variabele | Standaardwaarde | Doel |
+|----------|---------|---------|
+| `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Embeddingmodel |
 | `RAG_QUESTION` | Vooraf geconfigureerd | Testvraag |
 
 #### Sessie 03: Benchmarking
-| Variabele | Standaard | Doel |
-|-----------|-----------|------|
-| `BENCH_MODELS` | `phi-4-mini,qwen2.5-0.5b` | Modellen om te benchmarken |
+| Variabele | Standaardwaarde | Doel |
+|----------|---------|---------|
+| `BENCH_MODELS` | `qwen3-0.6b,qwen2.5-0.5b` | Te benchmarken modellen |
 | `BENCH_ROUNDS` | `3` | Iteraties per model |
 | `BENCH_PROMPT` | Vooraf geconfigureerd | Testprompt |
-| `BENCH_STREAM` | `0` | Latentie van eerste token meten |
+| `BENCH_STREAM` | `0` | Latentie tot het eerste token meten |
 
 #### Sessie 04: Modelvergelijking
-| Variabele | Standaard | Doel |
-|-----------|-----------|------|
-| `SLM_ALIAS` | `phi-4-mini` | Klein taalmodel |
+| Variabele | Standaardwaarde | Doel |
+|----------|---------|---------|
+| `SLM_ALIAS` | `qwen3-0.6b` | Klein taalmodel |
 | `LLM_ALIAS` | `qwen2.5-7b` | Groot taalmodel |
 | `COMPARE_PROMPT` | Vooraf geconfigureerd | Vergelijkingsprompt |
-| `COMPARE_RETRIES` | `2` | Aantal herhalingen bij mislukking |
+| `COMPARE_RETRIES` | `2` | Pogingen bij opnieuw proberen |
 
-#### Sessie 05: Multi-Agent Orchestratie
-| Variabele | Standaard | Doel |
-|-----------|-----------|------|
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | Onderzoeker-agentmodel |
-| `AGENT_MODEL_EDITOR` | `phi-4-mini` | Editor-agentmodel |
+#### Sessie 05: Orkestratie van meerdere agents
+| Variabele | Standaardwaarde | Doel |
+|----------|---------|---------|
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | Model van de onderzoeksagent |
+| `AGENT_MODEL_EDITOR` | `qwen3-0.6b` | Model van de redacteuragent |
 | `AGENT_QUESTION` | Vooraf geconfigureerd | Testvraag |
 
 ### Betrouwbaarheidsconfiguratie
 
-| Variabele | Standaard | Doel |
-|-----------|-----------|------|
-| `SHOW_USAGE` | `1` | Print tokengebruik |
-| `RETRY_ON_FAIL` | `1` | Herhaal logica inschakelen |
-| `RETRY_BACKOFF` | `1.0` | Vertraging bij herhaling (seconden) |
+| Variabele | Standaardwaarde | Doel |
+|----------|---------|---------|
+| `SHOW_USAGE` | `1` | Tokengebruik afdrukken |
+| `RETRY_ON_FAIL` | `1` | Logica voor opnieuw proberen inschakelen |
+| `RETRY_BACKOFF` | `1.0` | Vertraging bij opnieuw proberen (seconden) |
 
-## Veelvoorkomende configuraties
+## Veelgebruikte configuraties
 
 ### Ontwikkelomgeving (Snelle iteratie)
 ```bash
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-SLM_ALIAS=phi-4-mini
-LLM_ALIAS=phi-4-mini
-BENCH_MODELS=phi-4-mini
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+SLM_ALIAS=qwen3-0.6b
+LLM_ALIAS=qwen3-0.6b
+BENCH_MODELS=qwen3-0.6b
 SHOW_USAGE=1
 ```
 
-### Productieomgeving (Kwaliteitsfocus)
+### Productieomgeving (Focus op kwaliteit)
 ```bash
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-SLM_ALIAS=phi-4-mini
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+SLM_ALIAS=qwen3-0.6b
 LLM_ALIAS=qwen2.5-7b
 AGENT_MODEL_PRIMARY=phi-4-mini
 AGENT_MODEL_EDITOR=qwen2.5-7b
 SHOW_USAGE=0
 ```
 
-### Benchmarking-instellingen
+### Benchmarkconfiguratie
 ```bash
-BENCH_MODELS=phi-4-mini,qwen2.5-0.5b,qwen2.5-7b
+BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b,qwen2.5-7b
 BENCH_ROUNDS=5
 BENCH_STREAM=1
 ```
 
-### Multi-Agent Specialisatie
+### Specialisatie van meerdere agents
 ```bash
-AGENT_MODEL_PRIMARY=phi-4-mini        # Fast for research
+AGENT_MODEL_PRIMARY=qwen3-0.6b        # Small default model
 AGENT_MODEL_EDITOR=qwen2.5-7b         # Quality for editing
 ```
 
-### Externe ontwikkeling
+### Ontwikkeling op afstand
 ```bash
-FOUNDRY_LOCAL_ENDPOINT=http://dev-server.local:5273/v1
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
+FOUNDRY_LOCAL_ENDPOINT=https://dev-server.local:<port>/v1
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 ```
 
 ## Aanbevolen modellen
 
-### Per gebruiksscenario
+### Per gebruikssituatie
 
 **Algemeen gebruik:**
-- `phi-4-mini` - Gebalanceerde kwaliteit en snelheid
+- `phi-4-mini` - Goede balans tussen kwaliteit en snelheid
 
 **Snelle reacties:**
-- `qwen2.5-0.5b` - Zeer snel, goed voor classificatie
-- `phi-4-mini` - Snel met goede kwaliteit
+- `qwen2.5-0.5b` - Zeer snel, geschikt voor classificatie
+- `phi-4-mini` - Snel en van goede kwaliteit
 
 **Hoge kwaliteit:**
-- `qwen2.5-7b` - Beste kwaliteit, hogere resourcegebruik
-- `phi-4-mini` - Goede kwaliteit, lagere resources
+- `qwen2.5-7b` - Beste kwaliteit, maar gebruikt meer resources
+- `phi-4-mini` - Goede kwaliteit, gebruikt minder resources
 
 **Codegeneratie:**
-- `deepseek-coder-1.3b` - Gespecialiseerd voor code
-- `phi-4-mini` - Algemeen gebruik voor codering
+- `qwen2.5-coder-0.5b` - Gespecialiseerd in code
+- `phi-4-mini` - Codering voor algemeen gebruik
 
-### Op basis van beschikbare resources
+### Per beschikbare resources
 
-**Weinig resources (< 8GB RAM):**
+**Weinig resources (< 8 GB RAM):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=qwen2.5-0.5b
 SLM_ALIAS=qwen2.5-0.5b
 LLM_ALIAS=phi-4-mini
 ```
 
-**Gemiddelde resources (8-16GB RAM):**
+**Gemiddelde hoeveelheid resources (8–16 GB RAM):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=phi-4-mini
 SLM_ALIAS=phi-4-mini
 LLM_ALIAS=qwen2.5-7b
 ```
 
-**Hoge resources (16GB+ RAM):**
+**Veel resources (16 GB of meer RAM):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=qwen2.5-7b
 SLM_ALIAS=phi-4-mini
@@ -195,17 +195,20 @@ LLM_ALIAS=qwen2.5-14b
 ### Aangepaste endpoints
 
 ```bash
-# Development environment
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Connect to an existing service
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 
-# Staging environment
-FOUNDRY_LOCAL_ENDPOINT=http://staging.internal:5273/v1
+# Remote staging service
+FOUNDRY_LOCAL_ENDPOINT=https://staging.internal:<port>/v1
 
-# Production environment
-FOUNDRY_LOCAL_ENDPOINT=http://prod.internal:5273/v1
+# Remote production service
+FOUNDRY_LOCAL_ENDPOINT=https://prod.internal:<port>/v1
+
+# To change the local SDK service's listening address instead:
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 ```
 
-### Temperatuur & Sampling (Overschrijven in code)
+### Temperatuur en sampling (Overschrijven in code)
 
 ```python
 # In your scripts/notebooks
@@ -213,7 +216,7 @@ os.environ['TEMPERATURE'] = '0.7'
 os.environ['TOP_P'] = '0.9'
 ```
 
-### Azure OpenAI Hybride Setup
+### Hybride Azure OpenAI-configuratie
 
 ```bash
 # Use local for development
@@ -222,15 +225,18 @@ FOUNDRY_LOCAL_ALIAS=phi-4-mini
 # Configure Azure for production fallback
 AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 AZURE_OPENAI_API_KEY=your-key-here
-AZURE_OPENAI_API_VERSION=2024-08-01-preview
 ```
+
+De Azure-cloudvoorbeelden gebruiken de algemeen beschikbare Foundry Models v1-API op
+`<AZURE_OPENAI_ENDPOINT>/openai/v1/`; er is geen gedateerde `api-version` instelling nodig.
+Zie de [levenscyclus van de v1-API](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle).
 
 ## Problemen oplossen
 
-### Omgevingsvariabelen niet geladen
+### Omgevingsvariabelen worden niet geladen
 
 **Symptomen:**
-- Scripts gebruiken verkeerde modellen
+- Scripts gebruiken de verkeerde modellen
 - Verbindingsfouten
 - Variabelen worden niet herkend
 
@@ -250,24 +256,24 @@ dir .env     # Windows
 pwd  # Should be in Workshop or repository root
 ```
 
-### Verbindingsproblemen met service
+### Problemen met serviceverbindingen
 
 **Symptomen:**
-- Fouten "Verbinding geweigerd"
-- "Service niet beschikbaar"
-- Time-out fouten
+- Fouten met "Connection refused"
+- "Service not available"
+- Time-outfouten
 
 **Oplossingen:**
 ```bash
 # 1. Check service status
-foundry service status
+foundry server status
 
 # 2. Start if not running
-foundry service start
+foundry server start
 
 # 3. Verify endpoint
 # Check port in status output
-foundry service status | grep "Port"
+foundry server status | grep "Port"
 
 # 4. Update .env if needed
 FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
@@ -276,8 +282,8 @@ FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ### Model niet gevonden
 
 **Symptomen:**
-- Fouten "Model niet gevonden"
-- "Alias niet herkend"
+- Fouten met "Model not found"
+- "Alias not recognized"
 
 **Oplossingen:**
 ```bash
@@ -285,7 +291,7 @@ FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 foundry model list
 
 # 2. Load required model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # 3. Update .env with available model
 FOUNDRY_LOCAL_ALIAS=<available-model>
@@ -294,7 +300,7 @@ FOUNDRY_LOCAL_ALIAS=<available-model>
 ### Importfouten
 
 **Symptomen:**
-- Fouten "Module niet gevonden"
+- Fouten met "Module not found"
 
 **Oplossingen:**
 
@@ -307,9 +313,9 @@ source .venv/bin/activate  # macOS/Linux
 pip install -r requirements.txt
 ```
 
-## Configuratietests
+## Configuratie testen
 
-### Controleer laden van omgeving
+### Controleren of de omgeving wordt geladen
 
 ```python
 # test_env.py
@@ -331,32 +337,40 @@ print(f"  AGENT_MODEL_PRIMARY: {os.getenv('AGENT_MODEL_PRIMARY')}")
 print(f"  AGENT_MODEL_EDITOR: {os.getenv('AGENT_MODEL_EDITOR')}")
 ```
 
-### Test verbinding met Foundry Local
+### Foundry Local-verbinding testen
 
 ```python
 # test_connection.py
 import os
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 
-alias = os.getenv('FOUNDRY_LOCAL_ALIAS', 'phi-4-mini')
-endpoint = os.getenv('FOUNDRY_LOCAL_ENDPOINT')
+alias = os.getenv('FOUNDRY_LOCAL_ALIAS', 'qwen3-0.6b')
+endpoint = os.getenv('FOUNDRY_LOCAL_BIND_URL', 'http://127.0.0.1:0').rstrip('/')
+if endpoint.endswith('/v1'):
+    endpoint = endpoint[:-3]
 
 try:
-    if endpoint:
-        manager = FoundryLocalManager(alias, endpoint=endpoint)
-    else:
-        manager = FoundryLocalManager(alias)
-    
-    print(f"✓ Connected to {manager.endpoint}")
-    print(f"✓ Model: {manager.get_model_info(alias).id}")
-    print(f"✓ Available models: {len(manager.list_models())}")
+    config = Configuration(
+        app_name="edgeai-for-beginners-workshop",
+        web=Configuration.WebService(urls=endpoint),
+    )
+    FoundryLocalManager.initialize(config)
+    manager = FoundryLocalManager.instance
+    model = manager.catalog.get_model(alias)
+    if model is None:
+        raise ValueError(f"Model {alias!r} was not found in the catalog")
+    model.download()
+    model.load()
+    manager.start_web_service()
+    print(f"✓ Connected to {manager.urls[0]}/v1")
+    print(f"✓ Model: {model.id}")
 except Exception as e:
     print(f"✗ Connection failed: {e}")
 ```
 
-## Beveiligingsrichtlijnen
+## Aanbevolen beveiligingsprocedures
 
-### 1. Nooit geheimen committen
+### 1. Commit nooit geheimen
 
 ```bash
 # .gitignore should include:
@@ -365,7 +379,7 @@ except Exception as e:
 *.key
 ```
 
-### 2. Gebruik aparte .env-bestanden
+### 2. Gebruik afzonderlijke .env-bestanden
 
 ```bash
 .env              # Default configuration
@@ -373,7 +387,7 @@ except Exception as e:
 .env.production   # Production config (secure storage)
 ```
 
-### 3. Draai API-sleutels regelmatig
+### 3. Roteer API-sleutels
 
 ```bash
 # For Azure OpenAI or other cloud services
@@ -383,8 +397,11 @@ except Exception as e:
 ### 4. Gebruik omgevingsspecifieke configuratie
 
 ```bash
-# Development
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:5273/v1
+# Connect to an existing development service
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
+
+# Or bind the local SDK web service to a custom port
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Production (use secrets management)
 FOUNDRY_LOCAL_ENDPOINT=${PROD_FOUNDRY_ENDPOINT}
@@ -393,23 +410,23 @@ FOUNDRY_LOCAL_ENDPOINT=${PROD_FOUNDRY_ENDPOINT}
 ## SDK-documentatie
 
 - **Hoofdrepository**: https://github.com/microsoft/Foundry-Local
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
-- **API-documentatie**: Bekijk SDK-repository voor de laatste versie
+- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **API-documentatie**: Controleer de SDK-repository voor de nieuwste versie
 
-## Aanvullende bronnen
+## Aanvullende informatiebronnen
 
-- `QUICK_START.md` - Handleiding voor beginners
-- `Workshop/samples/*/README.md` - Gidsen specifiek voor voorbeelden
+- `QUICK_START.md` - Aan de slag-gids
+- `Workshop/samples/*/README.md` - Gidsen voor specifieke voorbeelden
 
 ---
 
 **Laatst bijgewerkt**: 2025-01-08  
 **Versie**: 2.0  
-**SDK**: Foundry Local Python SDK (laatste versie)
+**SDK**: Foundry Local Python SDK 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

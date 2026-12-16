@@ -1,36 +1,38 @@
-# Hoofdstuk 01: AI-implementatie transformeren voor de Edge
+# Hoofdstuk 01: AI-implementatie naar de edge brengen
 
-EdgeAI vertegenwoordigt een paradigmaverschuiving in de implementatie van kunstmatige intelligentie, waarbij AI-capaciteiten worden verplaatst van cloud-gebaseerde verwerking naar lokale edge-apparaten. Dit hoofdstuk verkent de fundamentele concepten, sleuteltechnologieën en praktische toepassingen die deze transformatieve benadering van AI-implementatie definiëren.
+EdgeAI betekent een paradigmaverschuiving in de implementatie van kunstmatige intelligentie: AI-verwerking verschuift van de cloud naar lokale edge-apparaten. In dit hoofdstuk komen de basisconcepten, belangrijkste technologieën en praktische toepassingen aan bod die deze vernieuwende benadering van AI-implementatie kenmerken.
 
-## Module Structuur
+## Module-indeling
 
-### [Sectie 1: EdgeAI Basisprincipes](./01.EdgeAIFundamentals.md)
-Deze sectie legt de basis door traditionele cloud-gebaseerde AI te vergelijken met edge AI-implementatiemodellen. We onderzoeken cruciale technologieën zoals modelkwantisatie, compressie-optimalisatie en Small Language Models (SLMs) die de computationele beperkingen van edge-apparaten overwinnen. De discussie benadrukt hoe deze innovaties verbeterde privacybescherming, ultra-lage latentie en robuuste offline verwerkingsmogelijkheden bieden.
+### [Sectie 1: De basisprincipes van EdgeAI](./01.EdgeAIFundamentals.md)
+Deze sectie legt de basis door traditionele cloudgebaseerde AI te vergelijken met AI-implementatiemodellen voor de edge. We bespreken belangrijke mogelijkmakende technologieën, waaronder modelkwantisatie, compressieoptimalisatie en kleine taalmodellen (SLM's) die de rekenkundige beperkingen van edge-apparaten ondervangen. De nadruk ligt op hoe deze innovaties zorgen voor betere privacybescherming, een ultralage latentie en robuuste offline verwerkingsmogelijkheden.
 
 ### [Sectie 2: Praktijkvoorbeelden](./02.RealWorldCaseStudies.md)
-Aan de hand van concrete voorbeelden zoals de Phi- en Mu-modelecosystemen van Microsoft en het AI-rapportagesysteem van Japan Airlines, toont deze sectie succesvolle EdgeAI-implementaties in diverse industrieën. Deze praktijkvoorbeelden bevestigen de uitzonderlijke prestaties van SLMs in gespecialiseerde taken en illustreren de praktische voordelen van edge-implementatiestrategieën.
+Aan de hand van concrete voorbeelden, zoals de Phi- en Mu-modelreeksen van Microsoft en het AI-rapportagesysteem van Japan Airlines, laat deze sectie zien hoe EdgeAI met succes wordt toegepast in uiteenlopende sectoren. Deze praktijkvoorbeelden bevestigen de uitzonderlijke prestaties van SLM's bij gespecialiseerde taken en illustreren de praktische voordelen van implementatiestrategieën voor de edge.
 
-### [Sectie 3: Praktische Implementatiegids](./03.PracticalImplementationGuide.md)
-Deze sectie biedt uitgebreide richtlijnen voor het voorbereiden van de omgeving voor hands-on leren, inclusief essentiële ontwikkeltools, hardwarevereisten, kernmodelbronnen en optimalisatieframeworks. Het legt de technische basis die nodig is voor leerlingen om hun eigen EdgeAI-oplossingen te bouwen en te implementeren.
+### [Sectie 3: Praktische implementatiehandleiding](./03.PracticalImplementationGuide.md)
+Deze sectie biedt uitgebreide richtlijnen voor het voorbereiden van de omgeving voor praktijkgericht leren. Daarbij komen essentiële ontwikkeltools, hardwarevereisten, belangrijke modelbronnen en optimalisatieframeworks aan bod. Zo wordt de technische basis gelegd die nodig is om eigen EdgeAI-oplossingen te bouwen en te implementeren.
 
-### [Sectie 4: Edge AI Implementatie Hardwareplatforms](./04.EdgeDeployment.md)
-Deze sectie verkent het hardware-ecosysteem dat edge AI-implementatie mogelijk maakt, met platforms van Intel, Qualcomm, NVIDIA en Windows AI-PC's. Het biedt gedetailleerde vergelijkingen van hardwarecapaciteiten, platform-specifieke optimalisatietechnieken en praktische overwegingen voor implementatie in verschillende edge computing-scenario's.
+### [Sectie 4: Hardwareplatforms voor de implementatie van edge-AI](./04.EdgeDeployment.md)
+Deze sectie verkent het hardware-ecosysteem dat de implementatie van edge-AI mogelijk maakt, met platforms van Intel, Qualcomm, NVIDIA en Windows AI-pc's. Er worden gedetailleerde vergelijkingen gegeven van hardwaremogelijkheden, platformspecifieke optimalisatietechnieken en praktische aandachtspunten voor implementatie in uiteenlopende edgecomputingscenario's.
 
-## Belangrijke Leerresultaten
+## Belangrijkste leerresultaten
 
 Aan het einde van dit hoofdstuk begrijpen lezers:
-- De fundamentele verschillen tussen cloud- en edge AI-architecturen
-- Kernoptimalisatietechnieken voor edge-implementatie
+- De fundamentele verschillen tussen cloud- en edge-AI-architecturen
+- De belangrijkste optimalisatietechnieken voor implementatie aan de edge
 - Praktijktoepassingen en succesverhalen
 - Praktische vaardigheden voor het implementeren van EdgeAI-oplossingen
-- Selectie van hardwareplatforms en platform-specifieke optimalisatiebenaderingen
+- De keuze van een hardwareplatform en platformspecifieke optimalisatiebenaderingen
 - Prestatiebenchmarking en best practices voor implementatie
 
-## Toekomstige Implicaties
+## Toekomstige gevolgen
 
-EdgeAI komt naar voren als een cruciale trend die de toekomst van AI-implementatie vormgeeft, en effent de weg voor gedistribueerde, efficiënte en privacybeschermende AI-systemen die onafhankelijk van cloudconnectiviteit kunnen opereren, terwijl ze hoge prestatienormen handhaven.
+EdgeAI ontwikkelt zich tot een belangrijke trend die de toekomst van AI-implementatie vormgeeft. Het maakt de weg vrij voor gedistribueerde, efficiënte en privacybeschermende AI-systemen die onafhankelijk van een cloudverbinding kunnen werken en tegelijkertijd hoge prestatienormen handhaven.
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

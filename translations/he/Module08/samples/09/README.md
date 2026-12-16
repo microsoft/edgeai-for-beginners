@@ -1,10 +1,10 @@
-# מערכת תזמור רב-סוכנים - Foundry Local
+# מערכת תזמור מרובת סוכנים - Foundry Local
 
-מערכת רב-סוכנים מתקדמת מבית Microsoft Foundry Local המדגימה תיאום סוכנים חכם, חלוקת משימות מתמחות ודפוסי פתרון בעיות בשיתוף פעולה.
+מערכת מתקדמת מרובת סוכנים, המופעלת באמצעות Microsoft Foundry Local, המדגימה תיאום מושכל בין סוכנים, האצלת משימות ייעודית ודפוסים שיתופיים לפתרון בעיות.
 
 ## סקירה כללית
 
-דוגמה זו מציגה כיצד לבנות מערכות AI מתקדמות של סוכנים באמצעות Foundry Local, תוך יישום דפוסים רשמיים של מיקרוסופט לקריאה לפונקציות, תזמור סוכנים וזרימות עבודה שיתופיות של AI.
+דוגמה זו מציגה כיצד לבנות מערכות מתוחכמות של סוכני AI באמצעות Foundry Local, תוך מימוש הדפוסים הרשמיים של Microsoft להפעלת פונקציות, לתזמור סוכנים ולתהליכי עבודה שיתופיים של AI.
 
 ## ארכיטקטורה
 
@@ -31,45 +31,45 @@
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-## תכונות מרכזיות
+## תכונות עיקריות
 
-### 🤖 **תיאום סוכנים חכם**
-- ניתוח משימות דינמי ובחירת סוכנים
-- חלוקת עומס אוטומטית
-- איגוד וסינתזה של תוצאות
+### 🤖 **תיאום מושכל בין סוכנים**
+- ניתוח דינמי של משימות ובחירת סוכנים
+- חלוקה אוטומטית של עומסי עבודה
+- צבירה וסינתזה של תוצאות
 - פרוטוקולי תקשורת בין סוכנים
 
-### 🔧 **סוגי סוכנים מתמחים**
+### 🔧 **סוגי סוכנים ייעודיים**
 - **מומחה קוד**: תכנות, איתור באגים, סקירת קוד
-- **אנליסט נתונים**: עיבוד נתונים, ויזואליזציה, תובנות
+- **מנתח נתונים**: עיבוד נתונים, המחשה חזותית, תובנות
 - **עוזר מחקר**: איסוף מידע, סיכום
 - **מומחה כתיבה**: יצירת תוכן, עריכה, תיעוד
-- **פותר בעיות**: חשיבה מורכבת, קבלת החלטות
+- **פותר בעיות**: הסקה מורכבת, קבלת החלטות
 
-### ⚡ **קריאה לפונקציות מתקדמת**
-- דפוסי קריאה לפונקציות של Microsoft Foundry Local
-- הגדרות כלים בטוחות טיפוס
-- אימות פרמטרים אוטומטי
-- טיפול בשגיאות והתאוששות
-- שרשור והרכבת כלים
+### ⚡ **הפעלת פונקציות מתקדמת**
+- דפוסי הפעלת פונקציות של Microsoft Foundry Local
+- הגדרות כלים בטוחות מבחינת טיפוסים
+- אימות אוטומטי של פרמטרים
+- טיפול בשגיאות והתאוששות מהן
+- שרשור והרכבה של כלים
 
 ### 🎯 **ניתוב משימות חכם**
 - סיווג וניתוח כוונות
-- התאמת יכולות סוכנים
+- התאמה בין יכולות הסוכנים
 - איזון עומסים ואופטימיזציה
-- טיפול בגיבויים וביתירות
+- טיפול בחלופות וביתירות
 
 ## דרישות מקדימות
 
 ### דרישות מערכת
-- **Python**: גרסה 3.9+ עם תמיכה ב-asyncio
-- **זיכרון**: מומלץ 16GB+ עבור מספר סוכנים
-- **אחסון**: 15GB+ עבור מספר מודלים
-- **CPU/GPU**: מעבד רב-ליבות, מומלץ GPU
+- **Python**: גרסאות 3.11–3.13 עם תמיכה ב-asyncio
+- **זיכרון**: מומלץ 16GB ומעלה עבור מספר סוכנים
+- **אחסון**: 15GB ומעלה עבור מספר מודלים
+- **CPU/GPU**: מעבד מרובה ליבות; מומלץ GPU
 
-### תלות
+### תלויות
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
 ### הגדרת Foundry Local
@@ -78,15 +78,12 @@ pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# Download recommended models for agents
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# The SDK resolves, downloads, and loads each selected catalog alias when the sample starts.
 ```
 
 ## התחלה מהירה
 
-### 1. זרימת עבודה רב-סוכנים בסיסית
+### 1. תהליך עבודה בסיסי עם מספר סוכנים
 ```python
 from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 
@@ -94,8 +91,8 @@ from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 orchestrator = AgentOrchestrator()
 
 # Add specialized agents
-await orchestrator.add_agent(CodeAgent("phi-4-mini"))
-await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
+await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
+await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
 
 # Execute a complex task
 result = await orchestrator.execute_task(
@@ -129,7 +126,7 @@ agent = DataAnalystAgent("qwen2.5-0.5b")
 result = await agent.analyze_dataset("sales_data.csv", "trend_analysis")
 ```
 
-### 3. שילוב קריאה לפונקציות
+### 3. שילוב הפעלת פונקציות
 ```python
 # Define tools following Microsoft patterns
 tools = [
@@ -208,7 +205,7 @@ orchestrator.register_tools(tools)
     └── test_integration.py    # Integration tests
 ```
 
-## מבט מעמיק על סוגי סוכנים
+## מבט מעמיק על סוגי הסוכנים
 
 ### 1. סוכן מומחה קוד
 ```python
@@ -256,7 +253,7 @@ class ResearchAgent(BaseAgent):
         """Verify factual claims."""
 ```
 
-### 3. סוכן ניתוח נתונים
+### 3. סוכן לניתוח נתונים
 ```python
 class DataAgent(BaseAgent):
     """Expert in data processing and analysis."""
@@ -281,7 +278,7 @@ class DataAgent(BaseAgent):
 
 ## דפוסי תזמור
 
-### 1. זרימת עבודה רציפה
+### 1. תהליך עבודה רציף
 ```python
 # Define a sequential workflow
 workflow = orchestrator.create_workflow("sequential")
@@ -306,7 +303,7 @@ results = await orchestrator.execute_parallel(parallel_tasks)
 synthesized = await orchestrator.synthesize_results(results)
 ```
 
-### 3. בחירת סוכן דינמית
+### 3. בחירה דינמית של סוכנים
 ```python
 # Automatic agent selection based on task analysis
 task = "Create a machine learning model to predict customer churn"
@@ -318,9 +315,9 @@ selected_agents = await orchestrator.analyze_task_requirements(task)
 result = await orchestrator.execute_with_agents(task, selected_agents)
 ```
 
-## שילוב קריאה לפונקציות
+## שילוב הפעלת פונקציות
 
-### דפוסי Microsoft Foundry Local
+### דפוסים של Microsoft Foundry Local
 ```python
 # Define tools following Microsoft's function calling schema
 def define_foundry_tools():
@@ -355,24 +352,36 @@ def define_foundry_tools():
     ]
 
 # Integration with Foundry Local
+from foundry_local_sdk import Configuration, FoundryLocalManager
+
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-09"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+
 async def setup_function_calling():
     tools = define_foundry_tools()
     
-    # Configure Foundry Local for function calling
-    client = openai.OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
+    # Use the resolved variant ID for OpenAI-compatible requests.
+    client = openai.AsyncOpenAI(
+        base_url=f"{manager.urls[0]}/v1",
+        api_key="none"
     )
     
     # Use tools in conversation
     response = await client.chat.completions.create(
-        model=manager.get_model_info("phi-4-mini").id,
+        model=model.id,
         messages=[
             {"role": "user", "content": "Analyze this Python code for quality issues"}
         ],
         tools=[{"type": "function", "function": tool} for tool in tools],
         tool_choice="auto"
     )
+    await client.close()
+
+# After all calls finish: manager.stop_web_service(); model.unload(); manager.close()
 ```
 
 ## תכונות תיאום מתקדמות
@@ -392,7 +401,7 @@ class ContextManager:
         """Update global orchestrator state."""
 ```
 
-### 2. סינתזת תוצאות
+### 2. סינתזה של תוצאות
 ```python
 class ResultMerger:
     """Intelligently merge results from multiple agents."""
@@ -407,7 +416,7 @@ class ResultMerger:
         """Create comprehensive summary."""
 ```
 
-### 3. הבטחת איכות
+### 3. אבטחת איכות
 ```python
 class QualityController:
     """Ensures output quality and consistency."""
@@ -422,22 +431,22 @@ class QualityController:
         """Ensure consistent outputs."""
 ```
 
-## אופטימיזציית ביצועים
+## אופטימיזציה של ביצועים
 
-### 1. איזון עומסים של מודלים
+### 1. איזון עומסים בין מודלים
 ```python
 # Distribute models across agents for optimal resource usage
 model_allocation = {
-    "code_tasks": "phi-4-mini",
-    "research_tasks": "qwen2.5-coder-0.5b", 
+    "code_tasks": "qwen3-0.6b",
+    "research_tasks": "qwen2.5-0.5b",
     "analysis_tasks": "phi-3.5-mini",
-    "general_tasks": "phi-4-mini"
+    "general_tasks": "qwen3-0.6b"
 }
 
 orchestrator.configure_model_allocation(model_allocation)
 ```
 
-### 2. מטמון וזיכרון
+### 2. שמירה במטמון וזיכרון
 ```python
 # Implement intelligent caching
 cache_config = {
@@ -450,7 +459,7 @@ cache_config = {
 orchestrator.configure_caching(cache_config)
 ```
 
-### 3. ביצוע מקבילי
+### 3. ביצוע במקביל
 ```python
 # Optimize for parallel processing
 concurrency_config = {
@@ -465,15 +474,15 @@ orchestrator.configure_concurrency(concurrency_config)
 
 ## דוגמאות שימוש
 
-### דוגמה 1: זרימת עבודה לפיתוח תוכנה
+### דוגמה 1: תהליך עבודה לפיתוח תוכנה
 ```python
 async def software_development_workflow():
     """Complete software development using multiple agents."""
     
     # Initialize orchestrator with specialized agents
     orchestrator = AgentOrchestrator()
-    await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
-    await orchestrator.add_agent(CodeAgent("phi-4-mini"))
+    await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
+    await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
     await orchestrator.add_agent(DataAgent("phi-3.5-mini"))
     
     # Define the development task
@@ -522,7 +531,7 @@ async def comprehensive_research():
     return final_report
 ```
 
-### דוגמה 3: מפגש פתרון בעיות
+### דוגמה 3: מפגש לפתרון בעיות
 ```python
 async def collaborative_problem_solving():
     """Multi-agent collaborative problem solving."""
@@ -555,20 +564,20 @@ async def collaborative_problem_solving():
     return action_plan
 ```
 
-## הגדרה והתאמה אישית
+## הגדרות והתאמה אישית
 
 ### הגדרת סוכנים
 ```python
 # Configure individual agents
 agent_configs = {
     "CodeAgent": {
-        "model": "phi-4-mini",
+        "model": "qwen3-0.6b",
         "temperature": 0.3,
         "max_tokens": 2000,
         "specialization_level": "expert"
     },
     "ResearchAgent": {
-        "model": "qwen2.5-coder-0.5b",
+        "model": "qwen2.5-0.5b",
         "temperature": 0.7,
         "max_tokens": 1500,
         "research_depth": "comprehensive"
@@ -578,7 +587,7 @@ agent_configs = {
 orchestrator.configure_agents(agent_configs)
 ```
 
-### התאמת זרימת עבודה
+### התאמה אישית של תהליכי עבודה
 ```python
 # Custom workflow definitions
 custom_workflows = {
@@ -601,9 +610,9 @@ custom_workflows = {
 orchestrator.register_workflows(custom_workflows)
 ```
 
-## ניטור וניתוח
+## ניטור וניתוח נתונים
 
-### מעקב ביצועים
+### מעקב אחר ביצועים
 ```python
 # Monitor orchestrator performance
 metrics = await orchestrator.get_performance_metrics()
@@ -622,44 +631,44 @@ print(f"Factual Accuracy: {quality_report.accuracy_score}")
 print(f"Completeness: {quality_report.completeness_score}")
 ```
 
-## תוצאות למידה
+## תוצאות הלמידה
 
-לאחר השלמת דוגמה זו, תבינו:
+לאחר השלמת הדוגמה הזו, תבינו:
 
-1. **ארכיטקטורת מערכת רב-סוכנים**
-   - דפוסי תיאום סוכנים
-   - אסטרטגיות חלוקת משימות
-   - טכניקות סינתזת תוצאות
+1. **ארכיטקטורה של מערכת מרובת סוכנים**
+   - דפוסי תיאום בין סוכנים
+   - אסטרטגיות לחלוקת משימות
+   - טכניקות לסינתזה של תוצאות
    - ניהול הקשר בין סוכנים
 
 2. **שילוב Microsoft Foundry Local**
-   - יישום קריאה לפונקציות
+   - מימוש הפעלת פונקציות
    - דפוסי שילוב כלים
-   - תזמור רב-מודלים
-   - אופטימיזציית ביצועים
+   - תזמור של מספר מודלים
+   - אופטימיזציה של ביצועים
 
 3. **תזמור AI מתקדם**
-   - עיצוב וביצוע זרימות עבודה
-   - מנגנוני הבטחת איכות
-   - טיפול בשגיאות והתאוששות
-   - שיקולי סקלאביליות
+   - תכנון וביצוע של תהליכי עבודה
+   - מנגנוני אבטחת איכות
+   - טיפול בשגיאות והתאוששות מהן
+   - שיקולי מדרגיות
 
-4. **עיצוב מערכת ייצור**
-   - ניטור וניתוח
+4. **תכנון מערכות לייצור**
+   - ניטור וניתוח נתונים
    - ניהול הגדרות
    - שיטות עבודה מומלצות לאבטחה
    - כוונון ביצועים
 
-## צעדים הבאים
+## השלבים הבאים
 
-- **דוגמה 10**: Foundry Local כשילוב כלים
+- **דוגמה 10**: שילוב Foundry Local ככלים
 - **נושאים מתקדמים**: פיתוח סוכנים מותאמים אישית
-- **סקלאביליות**: מערכות סוכנים מבוזרות
-- **שילוב**: שילוב זרימות עבודה ארגוניות
+- **הרחבה**: מערכות סוכנים מבוזרות
+- **שילוב**: שילוב בתהליכי עבודה ארגוניים
 
-## תרומה
+## תרומה לפרויקט
 
-ראו את הנחיות המאגר הראשי להוראות תרומה.
+להנחיות לתרומה, עיינו בהנחיות שבמאגר הראשי.
 
 ## רישיון
 
@@ -667,3 +676,7 @@ print(f"Completeness: {quality_report.completeness_score}")
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -10,7 +10,7 @@
 
 ## סקירה כללית
 
-ערכת הכלים לבינה מלאכותית עבור Visual Studio Code היא תוסף עוצמתי שמפשט את פיתוח הסוכן ויצירת יישומי בינה מלאכותית. הערכה מספקת יכולות מקיפות לחקירה, הערכה ופריסה של דגמי בינה מלאכותית ממגוון רחב של ספקים—כולל Anthropic, OpenAI, GitHub, Google—ובמקביל תומכת בהרצת דגמים מקומיים באמצעות ONNX ו-Ollama.
+AI Toolkit for Visual Studio Code היא הרחבה רבת־עוצמה שמייעלת את פיתוח הסוכנים ואת יצירת יישומי הבינה המלאכותית. ערכת הכלים מספקת יכולות מקיפות לבחינה, להערכה ולפריסה של מודלים של בינה מלאכותית מספקים כגון Microsoft Foundry Models,‏ Anthropic,‏ OpenAI ו-Google, ובמקביל תומכת בהרצת מודלים מקומית באמצעות ONNX ו-Ollama.
 
 מה שמבדיל את ערכת הכלים הוא הגישה המקיפה לכל מחזור החיים של פיתוח AI. בניגוד לכלי פיתוח AI מסורתיים שמתמקדים באספקט יחיד, ערכת הכלים מספקת סביבה משולבת שמכסה גילוי דגמים, ניסויים, פיתוח סוכנים, הערכה ופריסה—כולן בתוך הסביבה המוכרת של VS Code.
 
@@ -53,10 +53,10 @@
 ## תכונות מפתח לפיתוח בינה מלאכותית בקצה
 
 ### 1. קטלוג דגמים וגילוי
-- **תמיכה מרובת ספקים**: גלישה וגישה לדגמי בינה מלאכותית מ-Anthropic, OpenAI, GitHub, Google וספקים נוספים
-- **אינטגרציה עם דגמים מקומיים**: גילוי פשוט של דגמי ONNX ו-Ollama לפריסת קצה
-- **דגמי GitHub**: אינטגרציה ישירה עם אירוח דגמים של GitHub לגישה מהירה
-- **השוואת דגמים**: השוואה צד לצד למציאת האיזון האופטימלי עבור מגבלות מכשירי הקצה
+- **תמיכה במספר ספקים**: עיינו במודלים של בינה מלאכותית מ-Microsoft Foundry Models,‏ Anthropic,‏ OpenAI,‏ Google וספקים נוספים, וקבלו אליהם גישה
+- **שילוב מודלים מקומיים**: גילוי פשוט יותר של מודלי ONNX ו-Ollama לפריסה בקצה
+- **Microsoft Foundry Models**: התחברו למודלים שנפרסו באמצעות נקודת קצה של פרויקט Foundry ומפתח API או באמצעות אימות Microsoft Entra
+- **השוואת מודלים**: השוו מודלים זה לצד זה כדי למצוא את האיזון המיטבי למגבלות של התקני קצה
 
 ### 2. אזור משחק אינטראקטיבי
 - **סביבת ניסוי אינטראקטיבית**: ניסויים מהירים ביכולות הדגם בסביבה מבוקרת
@@ -190,11 +190,11 @@
 - **כלי האצת חומרה**: CUDA, OpenVINO, או מאיצים ספציפיים לפלטפורמה
 
 ### הגדרה ראשונית
-1. **הפעלת התוסף**: פתחו את VS Code ואמתו שערכת הכלים לבינה מלאכותית מופיעה בסרגל הפעילות
-2. **הגדרת ספקי דגמים**: הגדירו גישה ל-GitHub, OpenAI, Anthropic או ספקי דגמים אחרים
+1. **הפעלת ההרחבה**: פתחו את VS Code וודאו ש-AI Toolkit מופיע בסרגל הפעילויות
+2. **הגדרת ספקי מודלים**: הגדירו גישה ל-Microsoft Foundry Models, ל-OpenAI, ל-Anthropic או לספקי מודלים אחרים
 3. **סביבה מקומית**: הגדירו סביבת Python והתקינו את החבילות הנדרשות
-4. **האצת חומרה**: הגדרו האצת GPU/NPU אם זמינה
-5. **אינטגרציית MCP**: הגדירו שרתי פרוטוקול הקשר דגם במידת הצורך
+4. **האצת חומרה**: הגדירו GPU/האצת NPU אם זמינה
+5. **אינטגרציית MCP**: הגדירו שרתי Model Context Protocol אם נדרש
 
 ### רשימת בדיקה להתקנה ראשונית
 - [ ] תוסף ערכת הכלים לבינה מלאכותית מותקן ומופעל
@@ -208,27 +208,64 @@
 
 ### מדריך התחלה מהירה
 
-מומלץ להתחיל עם דגמים המתארחים ב-GitHub לחוויה המפושטת ביותר:
+Microsoft Foundry Models הוא הנתיב המומלץ לשימוש במודלים בענן במדריך זה. GitHub Models הוצא משימוש ב־30 ביולי 2026, ולכן סביבת הניסוי, הקטלוג וממשק ה־inference API שלו אינם זמינים עוד. השתמשו בנקודת הקצה של פרויקט Foundry ובמפתח API או באימות Microsoft Entra במקום זאת.
 
-1. **התקנה**: עקבו אחרי [מדריך ההתקנה](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) להגדרת ערכת הכלים לבינה מלאכותית עבור המכשיר שלכם
-2. **גילוי דגם**: מתוך עצם התוסף, בחרו **CATALOG > Models** כדי לחקור דגמים זמינים
-3. **דגמי GitHub**: התחילו עם דגמים המתארחים ב-GitHub לאינטגרציה מיטבית
-4. **בדיקת Playground**: מכל כרטיס דגם, בחרו **Try in Playground** כדי להתחיל להתנסות ביכולות הדגם
+1. **התקנה**: פעל לפי ה [מדריך ההתקנה](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) כדי להגדיר את AI Toolkit במכשיר שלך
+2. **גילוי מודלים**: בתצוגת עץ ההרחבות, בחר **קטלוג > מודלים** כדי לעיין במודלים הזמינים
+3. **התחברות ל-Foundry**: בתצוגת הצ'אט, בחר **ניהול מודלי שפה**, בחר **הוספת מודלים** > **Azure**, והזן את נקודת הקצה של פרויקט Foundry ואת מפתח ה-API, כפי שמתואר במדריך ההעברה.
+4. **בדיקות ב-Playground**: בכל כרטיס מודל, בחר **התנסה בסביבת הניסוי** כדי להתחיל להתנסות ביכולות המודל
+
+נקודת הקצה של פרויקט Foundry ונקודת הקצה של משאב תואם ל-OpenAI הן כתובות URL שונות. נקודת קצה של פרויקט היא בתבנית `https://<resource>.services.ai.azure.com/api/projects/<project>` ומשמשת עם ערכת הפיתוח (SDK) של פרויקט Foundry. לעומת זאת, ערכת הפיתוח (SDK) של OpenAI מתחברת אל `https://<resource>.openai.azure.com/openai/v1/`.
+
+לדוגמה, ערכת פיתוח התוכנה של פרויקט Foundry יכולה להשתמש באימות של Microsoft Entra:
+
+```python
+import os
+from azure.ai.projects import AIProjectClient
+from azure.identity import DefaultAzureCredential
+
+project = AIProjectClient(
+    endpoint=os.environ["PROJECT_ENDPOINT"],
+    credential=DefaultAzureCredential(),
+)
+openai = project.get_openai_client()
+```
+
+ביישומים המשתמשים ישירות ב-OpenAI SDK, הגדירו את `model` לשם הפריסה. הגדירו את `AZURE_INFERENCE_CREDENTIAL` למפתח ה-API של Foundry, או השתמשו במקום זאת בספק אסימונים של Microsoft Entra.
+
+**מדיניות סקירת הפריסה:** סקירה זו מחייבת תקופת פעילות של לפחות שמונה חודשים החל מ־12 בדצמבר 2026. פרסו רק מודל GA מדויק של Microsoft Foundry/גרסה/הצעה/אזור כאשר ראיות רשמיות לגבי מחזור החיים מראות שהוא לא ייצא משימוש לפני 12 באוגוסט 2027. בדקו את לוח הזמנים העדכני של [לוח הזמנים של פרישת מודלים ב־Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) ואת [הזמינות באזור](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability). תאריך פרישה מאוחר ממועד הסף אינו מוכיח שתאריך ההוצאה משימוש יהיה מאוחר יותר. אם המקורות אינם מוכיחים את תקופת הפעילות הנדרשת, השאירו את הפריסה כמציין מקום ואל תטענו שהיא עומדת בדרישות.
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://<resource>.openai.azure.com/openai/v1/",
+    api_key=os.environ["AZURE_INFERENCE_CREDENTIAL"],
+)
+
+response = client.chat.completions.create(
+    model="<deployment-name>",
+    messages=[{"role": "user", "content": "Hello!"}],
+)
+print(response.choices[0].message.content)
+```
+
+כך נשמר תהליך העבודה המוכר עם ערכת ה-SDK של OpenAI: נקודת הקצה של המשאב מזהה את משאב Foundry, משתנה הסביבה מספקת את המפתח, ו־ `model` מציין את הפריסה. לפרטים על ההגירה, ראו [הגירה מ-GitHub Models ל-Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models), [תחילת העבודה עם ערכת ה-SDK של Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code), וכן [הגירה לערכת ה-SDK של OpenAI](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration).
 
 ### שלב אחר שלב בפיתוח בינה מלאכותית בקצה
 
 #### שלב 1: חקירה ובחירת דגם
-1. פתחו את תצוגת ערכת הכלים לבינה מלאכותית בסרגל הפעילות של VS Code
-2. גלשו בקטלוג הדגמים למציאת דגמים המתאימים לפריסת קצה
-3. סננו לפי ספק (GitHub, ONNX, Ollama) בהתבסס על דרישות הקצה שלכם
-4. השתמשו ב**Try in Playground** לבדיקת יכולות הדגם באופן מיידי
+1. פתח את תצוגת AI Toolkit בסרגל הפעילות של VS Code
+2. עיין בקטלוג המודלים כדי למצוא מודלים המתאימים לפריסה בקצה
+3. סנן לפי ספק (Microsoft Foundry Models, ONNX, Ollama) בהתאם לדרישות הקצה שלך
+4. השתמש באפשרות **נסה ב-Playground** כדי לבדוק מיד את יכולות המודל
 
 #### שלב 2: פיתוח סוכן
 1. השתמשו ב**Prompt (Agent) Builder** ליצירת סוכני AI מותאמים לקצה
 2. הפיקו פקודות התחלתיות בתיאורים בשפה טבעית
 3. חזרו ושפרו את הפקודות בהתבסס על תגובות הדגם
 4. שלבו כלי MCP לשיפור יכולות הסוכן
-
 
 #### שלב 3: בדיקה והערכה
 1. השתמש ב-**ריצה מרוכזת** לבדיקת מספר פרומפטים על פני דגמים נבחרים
@@ -260,8 +297,9 @@
 דרישות מוקדמות
 
 - Visual Studio Code
-- AI Toolkit עבור Visual Studio Code
-- אסימון גישה אישי (PAT) מדויק של GitHub
+- AI Toolkit for Visual Studio Code
+- נקודת הקצה של הפרויקט ב-Microsoft Foundry
+- מפתח API של Foundry או אימות באמצעות Microsoft Entra
 - Foundry Local
 
 ## שיטות עבודה מומלצות לפיתוח Edge AI
@@ -359,10 +397,15 @@
 ## משאבים ושלבים הבאים
 
 ### תיעוד רשמי
-- [תיעוד מפתחי AI Toolkit](https://aka.ms/AIToolkit/doc)
+- [תיעוד למפתחים של AI Toolkit](https://aka.ms/AIToolkit/doc)
 - [מדריך התקנה והגדרה](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)
-- [תיעוד אפליקציות חכמות ב-VS Code](https://code.visualstudio.com/docs/intelligentapps)
-- [תיעוד פרוטוקול הקשר דגם (MCP)](https://modelcontextprotocol.io/)
+- [תיעוד אפליקציות חכמות של VS Code](https://code.visualstudio.com/docs/intelligentapps)
+- [מעבר מ-GitHub Models ל-Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models)
+- [נקודות קצה של Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/endpoints)
+- [לוח הזמנים להוצאה משימוש של מודלי Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule)
+- [מעבר מ-Azure AI Inference SDK ל-OpenAI SDK](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration)
+- [תחילת העבודה עם Microsoft Foundry SDK](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code)
+- [פרוטוקול הקשר מודל (MCP) תיעוד](https://modelcontextprotocol.io/)
 
 ### קהילה ותמיכה
 - [מאגר GitHub של AI Toolkit](https://github.com/microsoft/vscode-ai-toolkit)
@@ -390,7 +433,7 @@
 
 ## סיכום
 
-AI Toolkit עבור Visual Studio Code מייצג פלטפורמה מקיפה לפיתוח AI מודרני, המספקת יכולות פיתוח סוכנים פשוטות ויעילות שהן בעלות ערך רב במיוחד ליישומי Edge AI. עם קטלוג דגמים נרחב התומך במקורות כמו Anthropic, OpenAI, GitHub ו-Google, יחד עם ביצוע מקומי דרך ONNX ו-Ollama, הכלים מציעים גמישות הדרושה לתרחישי פריסת edge מגוונים.
+ערכת הכלים לבינה מלאכותית של Visual Studio Code היא פלטפורמה מקיפה לפיתוח בינה מלאכותית מודרני, המספקת יכולות יעילות לפיתוח סוכנים, בעלות ערך מיוחד ליישומי בינה מלאכותית בקצה (Edge AI). קטלוג המודלים שלה תומך בספקים כמו Microsoft Foundry Models, Anthropic, OpenAI ו-Google, ובשילוב עם הפעלה מקומית באמצעות ONNX ו-Ollama, ערכת הכלים מציעה את הגמישות הדרושה למגוון תרחישי פריסה בקצה.
 
 עוצמת הכלי טמונה בגישה המשולבת שלו – מהגילוי והניסוי בדגמים ב-Playground ועד פיתוח סוכנים מתוחכם עם Prompt Builder, יכולות הערכה נרחבות ואינטגרציה חלקה עם כלי MCP. למפתחים ב-Edge AI, משמעות הדבר היא אב טיפוס ובדיקות מהירות של סוכני AI לפני פריסת edge, עם היכולת לחזור על תהליכים במהירות ולאופטימיזציה לסביבות מוגבלות משאבים.
 

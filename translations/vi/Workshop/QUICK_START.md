@@ -1,24 +1,24 @@
-# Hướng Dẫn Bắt Đầu Nhanh Cho Workshop
+# Hướng dẫn bắt đầu nhanh Workshop
 
-## Yêu Cầu Trước
+## Điều kiện tiên quyết
 
 ### 1. Cài đặt Foundry Local
 
-Làm theo hướng dẫn cài đặt chính thức:  
+Làm theo hướng dẫn cài đặt chính thức:
 https://github.com/microsoft/Foundry-Local
 
 ```bash
 # Start Foundry Local service
-foundry service start
+foundry server start
 
-# Load a model (phi-4-mini recommended for workshop)
-foundry model run phi-4-mini
+# Load a small CPU-capable model
+foundry run qwen3-0.6b
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
-### 2. Cài đặt Các Thư Viện Python
+### 2. Cài đặt các phần phụ thuộc Python
 
 Từ thư mục Workshop:
 
@@ -36,156 +36,156 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Chạy Các Mẫu Workshop
+## Chạy các mẫu Workshop
 
-### Phiên 01: Chat Cơ Bản
+### Buổi 01: Trò chuyện cơ bản
 
 ```bash
 cd Workshop/samples
 python -m session01.chat_bootstrap "What are the benefits of local AI?"
 ```
 
-**Biến Môi Trường:**  
+**Biến môi trường:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 ```
 
-### Phiên 02: RAG Pipeline
+### Buổi 02: Quy trình RAG
 
 ```bash
 cd Workshop/samples
 python -m session02.rag_pipeline
 ```
 
-**Biến Môi Trường:**  
+**Biến môi trường:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set RAG_QUESTION="Why use RAG with local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 ```
 
-### Phiên 02: Đánh Giá RAG (Ragas)
+### Buổi 02: Đánh giá RAG (Ragas)
 
 ```bash
 cd Workshop/samples
 python -m session02.rag_eval_ragas
 ```
 
-**Lưu ý**: Yêu cầu cài đặt thêm các thư viện qua `requirements.txt`
+**Lưu ý**: Yêu cầu cài đặt thêm các phần phụ thuộc bằng `requirements.txt`
 
-### Phiên 03: Đánh Giá Hiệu Năng
+### Buổi 03: Đo điểm chuẩn
 
 ```bash
 cd Workshop/samples
 python -m session03.benchmark_oss_models
 ```
 
-**Biến Môi Trường:**  
+**Biến môi trường:**
 ```bash
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=5
 set BENCH_PROMPT="Explain RAG briefly"
 set BENCH_STREAM=1
 ```
 
-**Kết Quả**: JSON với các chỉ số độ trễ, thông lượng, và thời gian tạo token đầu tiên
+**Đầu ra**: JSON gồm các chỉ số độ trễ, thông lượng và thời gian đến token đầu tiên
 
-### Phiên 04: So Sánh Mô Hình
+### Buổi 04: So sánh mô hình
 
 ```bash
 cd Workshop/samples
 python -m session04.model_compare
 ```
 
-**Biến Môi Trường:**  
+**Biến môi trường:**
 ```bash
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 set COMPARE_PROMPT="List 5 benefits of local AI inference"
 ```
 
-### Phiên 05: Điều Phối Đa Tác Nhân
+### Buổi 05: Điều phối đa tác tử
 
 ```bash
 cd Workshop/samples
 python -m session05.agents_orchestrator
 ```
 
-**Biến Môi Trường:**  
+**Biến môi trường:**
 ```bash
-set AGENT_MODEL_PRIMARY=phi-4-mini
-set AGENT_MODEL_EDITOR=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
+set AGENT_MODEL_EDITOR=qwen3-0.6b
 set AGENT_QUESTION="Explain why edge AI matters for compliance"
 ```
 
-### Phiên 06: Bộ Định Tuyến Mô Hình
+### Buổi 06: Bộ định tuyến mô hình
 
 ```bash
 cd Workshop/samples
 python -m session06.models_router
 ```
 
-**Kiểm tra logic định tuyến** với nhiều mục đích (code, tóm tắt, phân loại)
+**Kiểm thử logic định tuyến** với nhiều ý định (mã, tóm tắt, phân loại)
 
-### Phiên 06: Pipeline
+### Buổi 06: Quy trình
 
 ```bash
 python -m session06.models_pipeline
 ```
 
-**Pipeline phức tạp nhiều bước** với lập kế hoạch, thực thi, và tinh chỉnh
+**Quy trình nhiều bước phức tạp** với lập kế hoạch, thực thi và tinh chỉnh
 
-## Scripts
+## Tập lệnh
 
-### Xuất Báo Cáo Đánh Giá Hiệu Năng
+### Xuất báo cáo đo điểm chuẩn
 
 ```bash
 cd Workshop/scripts
 python export_benchmark_markdown.py \
-    --models "phi-4-mini,qwen2.5-0.5b" \
+    --models "qwen3-0.6b,qwen2.5-0.5b" \
     --prompt "Explain RAG briefly" \
     --rounds 3 \
     --output benchmark_report.md
 ```
 
-**Kết Quả**: Bảng Markdown + các chỉ số JSON
+**Đầu ra**: Bảng Markdown + các chỉ số JSON
 
-### Kiểm Tra Các Mẫu CLI Markdown
+### Kiểm tra các mẫu CLI trong Markdown
 
 ```bash
 python lint_markdown_cli.py --verbose
 ```
 
-**Mục Đích**: Phát hiện các mẫu CLI đã lỗi thời trong tài liệu
+**Mục đích**: Phát hiện các mẫu CLI không còn được khuyến nghị trong tài liệu
 
-## Kiểm Tra
+## Kiểm thử
 
-### Kiểm Tra Nhanh
+### Kiểm thử nhanh
 
 ```bash
 cd Workshop
 python -m tests.smoke
 ```
 
-**Kiểm Tra**: Chức năng cơ bản của các mẫu chính
+**Kiểm thử**: Chức năng cơ bản của các mẫu chính
 
-## Xử Lý Sự Cố
+## Khắc phục sự cố
 
-### Dịch Vụ Không Chạy
+### Dịch vụ không chạy
 
 ```bash
 # Check status
-foundry service status
+foundry server status
 
 # Start if not running
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
-### Lỗi Nhập Module
+### Lỗi nhập mô-đun
 
 ```bash
 # Ensure virtual environment is activated
@@ -196,91 +196,93 @@ source .venv/bin/activate  # macOS/Linux
 pip install -r requirements.txt
 ```
 
-### Lỗi Kết Nối
+### Lỗi kết nối
 
 ```bash
 # Check endpoint
-foundry service status
+foundry server status
 
 # Set explicit endpoint if needed
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ```
 
-### Không Tìm Thấy Mô Hình
+### Không tìm thấy mô hình
 
 ```bash
 # List available models
 foundry model list
 
 # Download and run a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
-## Tham Chiếu Biến Môi Trường
+## Tham chiếu biến môi trường
 
-### Cấu Hình Cốt Lõi
-| Biến | Mặc Định | Mô Tả |
-|------|----------|-------|
-| `FOUNDRY_LOCAL_ALIAS` | Thay đổi | Bí danh mô hình sử dụng |
-| `FOUNDRY_LOCAL_ENDPOINT` | Tự động | Ghi đè điểm cuối dịch vụ |
-| `SHOW_USAGE` | `0` | Hiển thị thống kê sử dụng token |
+### Cấu hình cốt lõi
+| Biến | Mặc định | Mô tả |
+|----------|---------|-------------|
+| `FOUNDRY_LOCAL_ALIAS` | Thay đổi tùy trường hợp | Bí danh mô hình cần sử dụng |
+| `FOUNDRY_LOCAL_ENDPOINT` | (trống) | Kết nối với dịch vụ tương thích OpenAI hiện có |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | URL liên kết dịch vụ SDK cục bộ tùy chọn |
+| `SHOW_USAGE` | `0` | Hiển thị thống kê mức sử dụng token |
 | `RETRY_ON_FAIL` | `1` | Bật logic thử lại |
-| `RETRY_BACKOFF` | `1.0` | Độ trễ ban đầu khi thử lại (giây) |
+| `RETRY_BACKOFF` | `1.0` | Độ trễ ban đầu trước khi thử lại (giây) |
 
-### Cụ Thể Theo Phiên
-| Biến | Mặc Định | Mô Tả |
-|------|----------|-------|
-| `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Mô hình nhúng |
-| `RAG_QUESTION` | Xem mẫu | Câu hỏi kiểm tra RAG |
-| `BENCH_MODELS` | Thay đổi | Các mô hình phân tách bằng dấu phẩy |
-| `BENCH_ROUNDS` | `3` | Số lần đánh giá hiệu năng |
-| `BENCH_PROMPT` | Xem mẫu | Lời nhắc đánh giá hiệu năng |
-| `BENCH_STREAM` | `0` | Đo độ trễ token đầu tiên |
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | Mô hình tác nhân chính |
-| `AGENT_MODEL_EDITOR` | Chính | Mô hình tác nhân chỉnh sửa |
-| `SLM_ALIAS` | `phi-4-mini` | Mô hình ngôn ngữ nhỏ |
+### Theo từng buổi
+| Biến | Mặc định | Mô tả |
+|----------|---------|-------------|
+| `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Mô hình embedding |
+| `RAG_QUESTION` | Xem mẫu | Câu hỏi kiểm thử RAG |
+| `BENCH_MODELS` | Thay đổi tùy trường hợp | Các mô hình, phân tách bằng dấu phẩy |
+| `BENCH_ROUNDS` | `3` | Số lần lặp đo điểm chuẩn |
+| `BENCH_PROMPT` | Xem mẫu | Lời nhắc đo điểm chuẩn |
+| `BENCH_STREAM` | `0` | Đo độ trễ đến token đầu tiên |
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | Mô hình tác tử chính |
+| `AGENT_MODEL_EDITOR` | Chính | Mô hình tác tử biên tập |
+| `SLM_ALIAS` | `qwen3-0.6b` | Mô hình ngôn ngữ nhỏ |
 | `LLM_ALIAS` | `qwen2.5-7b` | Mô hình ngôn ngữ lớn |
 | `COMPARE_PROMPT` | Xem mẫu | Lời nhắc so sánh |
 
-## Mô Hình Đề Xuất
+## Các mô hình được đề xuất
 
-### Phát Triển & Kiểm Tra
+### Phát triển và kiểm thử
+- **qwen3-0.6b** - Điểm khởi đầu nhỏ, có thể chạy trên CPU
 - **phi-4-mini** - Cân bằng giữa chất lượng và tốc độ
-- **qwen2.5-0.5b** - Rất nhanh cho phân loại
-- **gemma-2-2b** - Chất lượng tốt, tốc độ vừa phải
+- **qwen2.5-0.5b** - Rất nhanh khi phân loại
+- **qwen3-1.7b** - Tùy chọn Qwen 3 lớn hơn
 
-### Kịch Bản Sản Xuất
+### Các tình huống sản xuất
 - **phi-4-mini** - Mục đích chung
-- **deepseek-coder-1.3b** - Tạo mã
+- **qwen2.5-coder-0.5b** - Tạo mã
 - **qwen2.5-7b** - Phản hồi chất lượng cao
 
-## Tài Liệu SDK
+## Tài liệu SDK
 
-- **Foundry Local**: https://github.com/microsoft/Foundry-Local  
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
+- **Foundry Local**: https://github.com/microsoft/Foundry-Local
+- **SDK Python**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
-## Nhận Hỗ Trợ
+## Nhận trợ giúp
 
-1. Kiểm tra trạng thái dịch vụ: `foundry service status`  
-2. Xem nhật ký: Kiểm tra nhật ký dịch vụ Foundry Local  
-3. Xem tài liệu SDK: https://github.com/microsoft/Foundry-Local  
-4. Xem mã mẫu: Tất cả các mẫu đều có docstring chi tiết  
+1. Kiểm tra trạng thái dịch vụ: `foundry server status`
+2. Xem nhật ký: Kiểm tra nhật ký dịch vụ Foundry Local
+3. Xem tài liệu SDK: https://github.com/microsoft/Foundry-Local
+4. Xem lại mã mẫu: Tất cả các mẫu đều có docstring chi tiết
 
-## Các Bước Tiếp Theo
+## Các bước tiếp theo
 
-1. Hoàn thành tất cả các phiên workshop theo thứ tự  
-2. Thử nghiệm với các mô hình khác nhau  
-3. Chỉnh sửa các mẫu cho trường hợp sử dụng của bạn  
+1. Hoàn thành lần lượt tất cả các buổi Workshop
+2. Thử nghiệm với các mô hình khác nhau
+3. Điều chỉnh các mẫu cho phù hợp với trường hợp sử dụng của bạn
 
 ---
 
-**Cập Nhật Lần Cuối**: 2025-01-08  
-**Phiên Bản Workshop**: Mới nhất  
-**SDK**: Foundry Local Python SDK
+**Cập nhật lần cuối**: 2025-01-08  
+**Phiên bản Workshop**: Mới nhất  
+**SDK**: Foundry Local Python SDK 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với thông tin quan trọng, chúng tôi khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

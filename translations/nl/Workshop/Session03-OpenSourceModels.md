@@ -27,7 +27,7 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 macOS / Linux:
@@ -35,14 +35,13 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 Bij benchmarken vanaf macOS tegen een Windows-hostservice, stel in:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-
 
 ## Demo Flow (30 minuten)
 
@@ -53,25 +52,23 @@ export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
 foundry model list
 
 # Download a set of comparison targets
-foundry model download mistral-7b
-foundry model download gemma-2-2b
+foundry model download mistral-7b-v0.2
+foundry model download qwen3-1.7b
 foundry model download qwen2.5-0.5b
 
 # Verify cache
 foundry cache list
 ```
 
-
 ### 2. Uitvoeren & Snelle Controle (5 minuten)
 
 ```powershell
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-0.5b --prompt "List three benefits of local inference."
+foundry run qwen2.5-0.5b
+foundry complete qwen2.5-0.5b "List three benefits of local inference."
 
-foundry model run mistral-7b
-foundry model run mistral-7b --prompt "Explain retrieval augmented generation in one paragraph."
+foundry run mistral-7b-v0.2
+foundry complete mistral-7b-v0.2 "Explain retrieval augmented generation in one paragraph."
 ```
-
 
 ### 3. Benchmarkscript (8 minuten)
 
@@ -89,14 +86,14 @@ from openai import OpenAI
 
 MODELS = [
     "qwen2.5-0.5b",
-    "gemma-2-2b",
-    "mistral-7b",
+    "qwen3-1.7b",
+    "mistral-7b-v0.2",
 ]
 
 PROMPT = "Explain the principle of retrieval augmented generation in 2 sentences."
 ROUNDS = 3
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def run_round(model: str):
     start = time.time()
@@ -145,7 +142,6 @@ Uitvoeren:
 python samples/03-oss-models/benchmark_models.py
 ```
 
-
 ### 4. Prestaties vergelijken (5 minuten)
 
 Bespreek afwegingen: laadtijd, geheugengebruik (bekijk Taakbeheer / `nvidia-smi` / OS-resource monitor), outputkwaliteit versus snelheid. Gebruik het Python-benchmarkscript (Sessie 3) voor latency & doorvoer; herhaal na het inschakelen van GPU-versnelling.
@@ -166,8 +162,8 @@ Verbeter het bestaande voorbeeld door:
 
 ```powershell
 foundry cache list
-foundry model run qwen2.5-0.5b
-curl http://localhost:5273/v1/models
+foundry run qwen2.5-0.5b
+curl http://localhost:<port>/v1/models
 ```
 
 Alle doelmodellen moeten verschijnen en reageren op een testchatverzoek.
@@ -179,11 +175,9 @@ Alle doelmodellen moeten verschijnen en reageren op een testchatverzoek.
 | `samples/session03/benchmark_oss_models.py` / `notebooks/session03_benchmark_oss_models.ipynb` | Edge-platformteam kiest standaard SLM voor ingebouwde samenvatter | Latency + p95 + tokens/sec-vergelijking produceren tussen kandidaatmodellen | Inline `PROMPT` var + omgeving `BENCH_MODELS` lijst |
 
 ### Scenarioverhaal
-
 Het productontwikkelingsteam moet een standaard lichtgewicht samenvattingsmodel kiezen voor een offline functie voor vergadernotities. Ze voeren gecontroleerde deterministische benchmarks uit (temperature=0) op een vaste promptset (zie voorbeeld hieronder) en verzamelen latency- en doorvoermetingen met en zonder GPU-versnelling.
 
 ### Voorbeeld Promptset JSON (uitbreidbaar)
-
 ```json
 [
     "Explain the principle of retrieval augmented generation in 2 sentences.",
@@ -225,10 +219,10 @@ https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 ## Probleemoplossing
 
 | Probleem | Oorzaak | Oplossing |
-|----------|--------|----------|
-| OOM op mistral-7b | Onvoldoende RAM/GPU | Stop andere modellen; probeer kleinere variant |
-| Trage eerste reactie | Koude start | Houd warm met een periodieke lichte prompt |
-| Download blijft hangen | Netwerkinstabiliteit | Opnieuw proberen; vooraf ophalen tijdens daluren |
+|-------|-------|-----|
+| OOM bij mistral-7b-v0.2 | Onvoldoende RAM/GPU-geheugen | Stop andere modellen; probeer een kleinere variant |
+| Trage eerste reactie | Koude start | Houd het model actief met een periodieke lichte prompt |
+| Download loopt vast | Instabiele netwerkverbinding | Probeer opnieuw; haal vooraf op buiten piekuren |
 
 ## Referenties
 
@@ -264,7 +258,6 @@ with open("benchmark_report.md", "w") as f:
                 f.write(f"|{row['alias']}|{row['latency_avg']:.2f}|{row['latency_p95']:.2f}|{(row.get('tokens_per_sec_avg') or 0):.1f}|\n")
 ```
 
-
 #### Voorbeeld deterministische promptset
 
 ```json
@@ -280,6 +273,6 @@ Loop de statische lijst in plaats van willekeurige prompts voor vergelijkbare me
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

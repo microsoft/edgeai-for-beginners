@@ -1,174 +1,180 @@
-# Hoofdstuk 04: Modelformaatconversie en kwantisering - Overzicht van het hoofdstuk
+# Hoofdstuk 04: Conversie en kwantisatie van modelindelingen - Hoofdstukoverzicht
 
-De opkomst van EdgeAI heeft modelformaatconversie en kwantisering tot essentiële technologieën gemaakt voor het implementeren van geavanceerde machine learning-mogelijkheden op apparaten met beperkte middelen. Dit uitgebreide hoofdstuk biedt een complete gids om modellen te begrijpen, te implementeren en te optimaliseren voor edge deployment-scenario's.
+De opkomst van EdgeAI heeft conversie van modelindelingen en kwantisatie tot essentiële technologieën gemaakt voor het implementeren van geavanceerde machinelearningmogelijkheden op apparaten met beperkte resources. Dit uitgebreide hoofdstuk biedt een complete gids voor het begrijpen, implementeren en optimaliseren van modellen voor Edge-implementatiescenario's.
 
-## 📚 Structuur van het hoofdstuk en leerpad
+## 📚 Hoofdstukstructuur en leertraject
 
-Dit hoofdstuk is georganiseerd in zeven opeenvolgende secties, die elk voortbouwen op de vorige om een uitgebreide kennis van modeloptimalisatie voor edge computing te creëren:
+Dit hoofdstuk is opgebouwd uit zeven opeenvolgende secties, waarbij elke sectie voortbouwt op de vorige om een uitgebreid begrip op te bouwen van modeloptimalisatie voor edge computing:
 
 ---
 
-## [Sectie 1: Basisprincipes van modelformaatconversie en kwantisering](./01.Introduce.md)
+## [Sectie 1: Fundamenten van conversie en kwantisatie van modelindelingen](./01.Introduce.md)
 
 ### 🎯 Overzicht
-Deze fundamentele sectie legt het theoretische kader vast voor modeloptimalisatie in edge computing-omgevingen, waarbij kwantisatiegrenzen van 1-bit tot 8-bit precisieniveaus en belangrijke strategieën voor formaatconversie worden behandeld.
+Deze fundamentele sectie beschrijft het theoretische kader voor modeloptimalisatie in edge-computingomgevingen, met aandacht voor kwantisatiegrenzen van een precisie van 1 bit tot 8 bit en belangrijke strategieën voor conversie van indelingen.
 
 **Belangrijke onderwerpen:**
-- Kader voor precisieclassificatie (ultra-laag, laag, middelmatige precisie)
-- Voordelen en toepassingen van GGUF- en ONNX-formaten
-- Voordelen van kwantisering voor operationele efficiëntie en flexibiliteit bij implementatie
+- Classificatiekader voor precisie (ultralage, lage en gemiddelde precisie)
+- Voordelen en gebruiksscenario's van GGUF- en ONNX-indelingen
+- Voordelen van kwantisatie voor operationele efficiëntie en flexibiliteit bij implementatie
 - Prestatiebenchmarks en vergelijkingen van geheugengebruik
 
 **Leerresultaten:**
-- Begrijp kwantisatiegrenzen en classificaties
-- Identificeer geschikte technieken voor formaatconversie
-- Leer geavanceerde optimalisatiestrategieën voor edge deployment
+- De grenzen en classificaties van kwantisatie begrijpen
+- Geschikte technieken voor conversie van indelingen herkennen
+- Geavanceerde optimalisatiestrategieën voor edge-implementatie leren
 
 ---
 
-## [Sectie 2: Llama.cpp Implementatiehandleiding](./02.Llamacpp.md)
+## [Sectie 2: Implementatiehandleiding voor Llama.cpp](./02.Llamacpp.md)
 
 ### 🎯 Overzicht
-Een uitgebreide tutorial voor het implementeren van Llama.cpp, een krachtig C++-framework dat efficiënte inferentie van Large Language Models mogelijk maakt met minimale setup op diverse hardwareconfiguraties.
+Een uitgebreide zelfstudie voor het implementeren van Llama.cpp, een krachtig C++-framework waarmee Large Language Models efficiënt kunnen worden afgeleid met minimale configuratie op uiteenlopende hardwareconfiguraties.
 
 **Belangrijke onderwerpen:**
-- Installatie op Windows, macOS en Linux-platforms
-- GGUF-formaatconversie en verschillende kwantisatieniveaus (Q2_K tot Q8_0)
+- Installatie op Windows-, macOS- en Linux-platforms
+- Conversie naar de GGUF-indeling en diverse kwantisatieniveaus (Q2_K tot Q8_0)
 - Hardwareversnelling met CUDA, Metal, OpenCL en Vulkan
-- Python-integratie en strategieën voor productie-implementatie
+- Python-integratie en strategieën voor implementatie in productieomgevingen
 
 **Leerresultaten:**
-- Beheers cross-platform installatie en bouwen vanuit de bron
-- Implementeer technieken voor modelkwantisering en optimalisatie
-- Zet modellen in servermodus in met REST API-integratie
+- Installatie op verschillende platforms en bouwen vanuit de broncode beheersen
+- Technieken voor modelkwantisatie en -optimalisatie implementeren
+- Modellen in servermodus implementeren met REST API-integratie
 
 ---
 
-## [Sectie 3: Microsoft Olive Optimalisatiesuite](./03.MicrosoftOlive.md)
+## [Sectie 3: Microsoft Olive-optimalisatiesuite](./03.MicrosoftOlive.md)
 
 ### 🎯 Overzicht
-Verkenning van Microsoft Olive, een hardwarebewuste modeloptimalisatietoolkit met meer dan 40 ingebouwde optimalisatiecomponenten, ontworpen voor bedrijfsmodelimplementatie op diverse hardwareplatforms.
+Verkenning van Microsoft Olive, een hardwarebewuste toolkit voor modeloptimalisatie met meer dan 40 ingebouwde optimalisatiecomponenten, ontworpen voor modelimplementatie op ondernemingsniveau op uiteenlopende hardwareplatforms.
 
 **Belangrijke onderwerpen:**
-- Auto-optimalisatiefuncties met dynamische en statische kwantisering
-- Hardwarebewuste intelligentie voor CPU-, GPU- en NPU-implementatie
-- Ondersteuning van populaire modellen (Llama, Phi, Qwen, Gemma) direct uit de doos
-- Bedrijfsintegratie met Azure ML en productie-workflows
+- Automatische optimalisatiefuncties met dynamische en statische kwantisatie
+- Hardwarebewuste intelligentie voor implementatie op CPU, GPU en NPU
+- Ondersteuning voor populaire modellen (Llama, Phi, Qwen, Gemma) standaard
+- Integratie voor ondernemingen met Azure ML en productieprocessen
 
 **Leerresultaten:**
-- Maak gebruik van geautomatiseerde optimalisatie voor verschillende modelarchitecturen
-- Implementeer cross-platform implementatiestrategieën
-- Stel bedrijfsgerichte optimalisatiepijplijnen op
+- Geautomatiseerde optimalisatie toepassen op diverse modelarchitecturen
+- Strategieën voor platformoverschrijdende implementatie uitvoeren
+- Optimalisatiepipelines opzetten die geschikt zijn voor ondernemingen
 
 ---
 
-## [Sectie 4: OpenVINO Toolkit Optimalisatiesuite](./04.openvino.md)
+## [Sectie 4: Optimalisatiesuite van de OpenVINO-toolkit](./04.openvino.md)
 
 ### 🎯 Overzicht
-Uitgebreide verkenning van Intel's OpenVINO-toolkit, een open-source platform voor het implementeren van performante AI-oplossingen in cloud-, on-premises- en edge-omgevingen met geavanceerde mogelijkheden van het Neural Network Compression Framework (NNCF).
+Uitgebreide verkenning van Intels OpenVINO-toolkit, een opensourceplatform voor het implementeren van krachtige AI-oplossingen in cloud-, on-premises- en edgeomgevingen, met geavanceerde mogelijkheden van het Neural Network Compression Framework (NNCF) .
 
 **Belangrijke onderwerpen:**
-- Cross-platform implementatie met hardwareversnelling (CPU, GPU, VPU, AI-versnellers)
-- Neural Network Compression Framework (NNCF) voor geavanceerde kwantisering en pruning
+- Platformoverschrijdende implementatie met hardwareversnelling (CPU, GPU, VPU, AI-versnellers)
+- Neural Network Compression Framework (NNCF) voor geavanceerde kwantisatie en snoeien
 - OpenVINO GenAI voor optimalisatie en implementatie van grote taalmodellen
-- Bedrijfsgerichte modelservermogelijkheden en schaalbare implementatiestrategieën
+- Modelservermogelijkheden op ondernemingsniveau en schaalbare implementatiestrategieën
 
 **Leerresultaten:**
-- Beheers OpenVINO-modelconversie en optimalisatieworkflows
-- Implementeer geavanceerde kwantiseringstechnieken met NNCF
-- Zet geoptimaliseerde modellen in op diverse hardwareplatforms met Model Server
+- Conversie- en optimalisatieworkflows voor OpenVINO-modellen beheersen
+- Geavanceerde kwantisatietechnieken met NNCF implementeren
+- Geoptimaliseerde modellen op uiteenlopende hardwareplatforms implementeren met Model Server
 
 ---
 
-## [Sectie 5: Apple MLX Framework Uitgebreide Verkenning](./05.AppleMLX.md)
+## [Sectie 5: Diepgaande verkenning van het Apple MLX-framework](./05.AppleMLX.md)
 
 ### 🎯 Overzicht
-Uitgebreide dekking van Apple MLX, een revolutionair framework dat specifiek is ontworpen voor efficiënte machine learning op Apple Silicon, met nadruk op mogelijkheden voor grote taalmodellen en lokale implementatie.
+Uitgebreide behandeling van Apple MLX, een revolutionair framework dat speciaal is ontworpen voor efficiënt machine learning op Apple Silicon, met nadruk op de mogelijkheden voor Large Language Models en lokale implementatie.
 
 **Belangrijke onderwerpen:**
-- Voordelen van de uniforme geheugenarchitectuur en Metal Performance Shaders
-- Ondersteuning voor LLaMA, Mistral, Phi-3, Qwen en Code Llama modellen
-- LoRA fine-tuning voor efficiënte modelaanpassing
-- Hugging Face-integratie en kwantisatieondersteuning (4-bit en 8-bit)
+- Voordelen van een unified memory-architectuur en Metal Performance Shaders
+- Ondersteuning voor LLaMA-, Mistral-, Phi-3-, Qwen- en Code Llama-modellen
+- LoRA-finetuning voor efficiënte modelaanpassing
+- Integratie met Hugging Face en ondersteuning voor kwantisatie (4 bit en 8 bit)
 
 **Leerresultaten:**
-- Beheers Apple Silicon-optimalisatie voor LLM-implementatie
-- Implementeer fine-tuning en technieken voor modelaanpassing
-- Bouw bedrijfsgerichte AI-toepassingen met verbeterde privacyfuncties
+- Optimalisatie van Apple Silicon voor LLM-implementatie beheersen
+- Technieken voor finetuning en modelaanpassing implementeren
+- AI-toepassingen voor ondernemingen bouwen met verbeterde privacyfuncties
 
 ---
 
-## [Sectie 6: Synthese van Edge AI Ontwikkelingsworkflow](./06.workflow-synthesis.md)
+## [Sectie 6: Synthese van de Edge AI-ontwikkelworkflow](./06.workflow-synthesis.md)
 
 ### 🎯 Overzicht
-Uitgebreide synthese van alle optimalisatieframeworks in uniforme workflows, beslismatrices en best practices voor productieklare Edge AI-implementatie op diverse platforms en toepassingen, waaronder mobiel, desktop en cloudomgevingen.
+Uitgebreide synthese van alle optimalisatieframeworks in uniforme workflows, beslismatrices en best practices voor productieklare Edge AI-implementatie op uiteenlopende platforms en voor diverse gebruiksscenario's, waaronder mobiele, desktop- en cloudomgevingen.
 
 **Belangrijke onderwerpen:**
-- Uniforme workflowarchitectuur die meerdere optimalisatieframeworks integreert
-- Beslissingsbomen voor frameworkselectie en analyse van prestatieafwegingen
-- Validatie van productiegereedheid en uitgebreide implementatiestrategieën
-- Strategieën voor toekomstbestendigheid voor opkomende hardware en modelarchitecturen
+- Uniforme workflowarchitectuur waarin meerdere optimalisatieframeworks zijn geïntegreerd
+- Beslisbomen voor frameworkselectie en analyse van afwegingen op het gebied van prestaties
+- Validatie van productiegeschiktheid en uitgebreide implementatiestrategieën
+- Strategieën om voorbereid te zijn op toekomstige hardware en modelarchitecturen
 
 **Leerresultaten:**
-- Beheers systematische frameworkselectie op basis van vereisten en beperkingen
-- Implementeer productieklare Edge AI-pijplijnen met uitgebreide monitoring
-- Ontwerp aanpasbare workflows die evolueren met opkomende technologieën en vereisten
+- Systematische frameworkselectie op basis van vereisten en beperkingen beheersen
+- Edge AI-pipelines van productiekwaliteit implementeren met uitgebreide monitoring
+- Aanpasbare workflows ontwerpen die meegroeien met nieuwe technologieën en vereisten
 
 ---
 
-## [Sectie 7: Qualcomm QNN Optimalisatiesuite](./07.QualcommQNN.md)
+## [Sectie 7: Qualcomm QNN-optimalisatiesuite](./07.QualcommQNN.md)
 
 ### 🎯 Overzicht
-Uitgebreide verkenning van Qualcomm QNN (Qualcomm Neural Network), een uniform AI-inferentieframework ontworpen om gebruik te maken van Qualcomm's heterogene computerarchitectuur, waaronder Hexagon NPU, Adreno GPU en Kryo CPU, voor maximale prestaties en energie-efficiëntie op mobiele en edge-apparaten.
+Uitgebreide verkenning van Qualcomm QNN (Qualcomm Neural Network), een uniform AI-inferentieframework dat is ontworpen om Qualcomms heterogene computerarchitectuur te benutten, waaronder Hexagon NPU, Adreno GPU en Kryo CPU, voor maximale prestaties en energie-efficiëntie op mobiele en edge-apparaten.
 
 **Belangrijke onderwerpen:**
 - Heterogene computing met uniforme toegang tot NPU, GPU en CPU
-- Hardwarebewuste optimalisatie voor Snapdragon-platforms met intelligente werkverdeling
-- Geavanceerde kwantiseringstechnieken (INT8, INT16, gemengde precisie) voor mobiele implementatie
-- Energie-efficiënte inferentie geoptimaliseerd voor batterijgevoede apparaten en realtime toepassingen
+- Hardwarebewuste optimalisatie voor Snapdragon-platforms met intelligente werkbelastingverdeling
+- Geavanceerde kwantisatietechnieken (INT8, INT16 en gemengde precisie) voor mobiele implementatie
+- Energiezuinige inferentie, geoptimaliseerd voor apparaten op batterijen en realtime toepassingen
 
 **Leerresultaten:**
-- Beheers Qualcomm hardwareversnelling voor mobiele AI-implementatie
-- Implementeer energie-efficiënte optimalisatiestrategieën voor edge computing
-- Zet productieklare modellen in binnen het Qualcomm-ecosysteem met optimale prestaties
+- Hardwareversnelling van Qualcomm voor mobiele AI-implementatie beheersen
+- Energiezuinige optimalisatiestrategieën voor edge computing implementeren
+- Productieklare modellen in het ecosysteem van Qualcomm implementeren met optimale prestaties
 
 ---
 
 ## 🎯 Leerresultaten van het hoofdstuk
 
-Na het voltooien van dit uitgebreide hoofdstuk zullen lezers het volgende bereiken:
+Na het voltooien van dit uitgebreide hoofdstuk kunnen lezers het volgende bereiken:
 
 ### **Technische beheersing**
-- Diepgaand begrip van kwantisatiegrenzen en praktische toepassingen
-- Praktische ervaring met meerdere optimalisatieframeworks
-- Vaardigheden voor productie-implementatie in edge computing-omgevingen
+- Diepgaand inzicht in kwantisatiegrenzen en praktische toepassingen
+- Praktijkervaring met meerdere optimalisatieframeworks
+- Vaardigheden voor productie-implementatie in edge-computingomgevingen
 
-### **Strategisch begrip**
-- Capaciteiten voor hardwarebewuste optimalisatiekeuze
-- Geïnformeerde besluitvorming over prestatieafwegingen
-- Bedrijfsgerichte implementatie- en monitoringstrategieën
+### **Strategisch inzicht**
+- Modellen selecteren voor hardwarebewuste optimalisatie
+- Goed onderbouwde beslissingen nemen over afwegingen op het gebied van prestaties
+- Implementatie- en monitoringsstrategieën die geschikt zijn voor ondernemingen
 
 ### **Prestatiebenchmarks**
 
-| Framework | Kwantisering | Geheugengebruik | Snelheidsverbetering | Toepassing |
-|-----------|-------------|------------------|----------------------|------------|
-| Llama.cpp | Q4_K_M | ~4GB | 2-3x | Cross-platform implementatie |
-| Olive | INT4 | 60-75% reductie | 2-6x | Bedrijfsworkflows |
-| OpenVINO | INT8/INT4 | 50-75% reductie | 2-5x | Intel hardwareoptimalisatie |
-| QNN | INT8/INT4 | 50-80% reductie | 5-15x | Qualcomm mobiel/edge |
-| MLX | 4-bit | ~4GB | 2-4x | Apple Silicon optimalisatie |
+| Framework | Kwantisatie | Geheugengebruik | Prestatieverbetering | Gebruiksscenario |
+|-----------|-------------|--------------|-------------------|----------|
+| Llama.cpp | Q4_K_M | ~4 GB | 2-3x | Platformoverschrijdende implementatie |
+| Olive | INT4 | reductie van 60-75% | 2-6x | Workflows voor ondernemingen |
+| OpenVINO | INT8/INT4 | reductie van 50-75% | 2-5x | Optimalisatie voor Intel-hardware |
+| QNN | INT8/INT4 | reductie van 50-80% | 5-15x | Mobiele apparaten van Qualcomm/edge |
+| MLX | 4 bit | ~4 GB | 2-4x | Optimalisatie voor Apple Silicon |
 
 ## 🚀 Volgende stappen en geavanceerde toepassingen
 
+- [Optioneel practicum: gekwantiseerde taalmodellen uitvoeren op de NXP FRDM-i.MX95](./examples/frdm-imx95/README.md)
+  Voer een gekwantiseerd GGUF-model uit op de ARM64-CPU met llama.cpp en probeer een
+  afzonderlijke ONNX-benchmark met de instellingen voor de CPU- en Neutron-provider.
+
 Dit hoofdstuk biedt een complete basis voor:
 - Ontwikkeling van aangepaste modellen voor specifieke domeinen
-- Onderzoek naar edge AI-optimalisatie
+- Onderzoek naar optimalisatie van edge AI
 - Ontwikkeling van commerciële AI-toepassingen
-- Grootschalige bedrijfsimplementaties van edge AI
+- Grootschalige implementaties van edge AI voor ondernemingen
 
-De kennis uit deze zeven secties biedt een uitgebreide toolkit om te navigeren door het snel evoluerende landschap van edge AI-modeloptimalisatie en implementatie.
+De kennis uit deze zeven secties biedt een uitgebreide toolkit om je weg te vinden in het snel veranderende landschap van optimalisatie en implementatie van edge-AI-modellen.
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

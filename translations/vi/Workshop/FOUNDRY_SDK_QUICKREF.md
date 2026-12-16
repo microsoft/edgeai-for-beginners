@@ -1,10 +1,13 @@
-# Foundry Local SDK - Tham Khảo Nhanh
+# Foundry Local SDK - Tham khảo nhanh
+
+Các ví dụ hướng đến Foundry Local Python SDK 2.5.0. Sản phẩm đã phát hành chính thức (GA), nhưng PyPI
+xếp gói Python này vào trạng thái Alpha; Foundry Local CLI vẫn ở trạng thái Preview.
 
 ## Cài đặt
 
 ```bash
-# Install SDK
-pip install foundry-local-sdk openai
+# Install the pinned Python SDK
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install Foundry Local service
 # Windows
@@ -15,46 +18,53 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-## Quản lý Dịch vụ
+## Quản lý dịch vụ
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # List models
-foundry model ls
+foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 
 # Get model info
-foundry model info phi-4-mini
+foundry model info qwen3-0.6b
 ```
 
-## Mẫu Sử Dụng Cơ Bản
+## Mẫu sử dụng cơ bản
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
-# Initialize manager (starts service if needed)
-alias = "phi-4-mini"
-manager = FoundryLocalManager(alias)
-
-# Create OpenAI-compatible client
-client = OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+alias = "qwen3-0.6b"
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
 )
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
 
-# Get model ID
-model_id = manager.get_model_info(alias).id
+# Download and load the catalog model.
+model = manager.catalog.get_model(alias)
+if model is None:
+    raise ValueError(f"Model {alias!r} was not found in the catalog")
+model.download()
+model.load()
+model_id = model.id
+
+# Start the optional service before reading its bound endpoint.
+manager.start_web_service()
+client = OpenAI(base_url=f"{manager.urls[0].rstrip('/')}/v1", api_key="none")
 
 # Chat completion
 response = client.chat.completions.create(
@@ -65,7 +75,7 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)
 ```
 
-## Phản hồi Dạng Streaming
+## Phản hồi truyền phát
 
 ```python
 stream = client.chat.completions.create(
@@ -79,7 +89,7 @@ for chunk in stream:
         print(chunk.choices[0].delta.content, end="", flush=True)
 ```
 
-## Workshop Utils (Đơn giản hóa)
+## Tiện ích Workshop (Đơn giản hóa)
 
 ```python
 from workshop_utils import chat_once
@@ -96,7 +106,7 @@ print(text)
 print(f"Tokens used: {usage.total_tokens}")
 ```
 
-## Biến Môi Trường
+## Biến môi trường
 
 ```python
 import os
@@ -110,69 +120,73 @@ os.environ['RETRY_ON_FAIL'] = '1'
 # Set retry delay
 os.environ['RETRY_BACKOFF'] = '2.0'
 
-# Custom endpoint
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:8000'
+# Connect to an existing local or remote service
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>'
+
+# Optional: bind the SDK-managed local service to a custom address
+os.environ['FOUNDRY_LOCAL_BIND_URL'] = 'http://127.0.0.1:<port>'
 ```
 
-## Bí danh Mô hình Thông dụng
+## Các bí danh mô hình phổ biến
 
-| Bí danh | Kích thước | Tốt nhất cho |
-|---------|------------|--------------|
-| `phi-4-mini` | ~4B | Tổng quát, tóm tắt |
-| `phi-3.5-mini` | ~3.5B | Mã hóa, tái cấu trúc |
+| Bí danh | Kích thước | Phù hợp nhất cho |
+|-------|------|----------|
+| `qwen3-0.6b` | 0.6B | Trò chuyện nhỏ, có thể chạy bằng CPU |
+| `phi-4-mini` | ~4B | Mục đích chung, tóm tắt |
+| `phi-3.5-mini` | ~3.5B | Lập trình, tái cấu trúc |
 | `qwen2.5-0.5b` | ~0.5B | Phân loại nhanh |
 | `qwen2.5-coder-0.5b` | ~0.5B | Tạo mã |
-| `gemma-2b` | ~2B | Viết sáng tạo |
+| `qwen3-1.7b` | 1.7B | Viết sáng tạo |
 
-## Xử lý Lỗi
+## Xử lý lỗi
 
 ```python
 from openai import OpenAIError
 
 try:
-    text, usage = chat_once('phi-4-mini', messages=[...])
+    text, usage = chat_once('qwen3-0.6b', messages=[...])
 except RuntimeError as e:
     print(f"Manager initialization failed: {e}")
-    print("Check: foundry service status")
+    print("Check: foundry server status")
 except OpenAIError as e:
     print(f"API call failed: {e}")
-    print("Check: foundry model ls")
+    print("Check: foundry model list")
 except Exception as e:
     print(f"Unexpected error: {e}")
 ```
 
-## Khắc phục Sự cố
+## Khắc phục sự cố
 
-### Lỗi Kết nối
+### Lỗi kết nối
 ```bash
 # Check service
-foundry service status
+foundry server status
 
 # Restart
-foundry service stop
-foundry service start
+foundry server stop
+foundry server start
 
 # Test endpoint
-curl http://localhost:55769/health
+curl http://localhost:<port>/v1/models
 ```
 
-### Không tìm thấy Mô hình
+### Không tìm thấy mô hình
 ```bash
 # List available
-foundry model ls
+foundry model list
 
 # Download if needed
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 ```
 
-### Lỗi Nhập khẩu
+### Lỗi nhập
 ```bash
 # Reinstall SDK
 pip uninstall foundry-local-sdk
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 ```
 
-## Nâng cao: Nhiều Mô hình
+## Nâng cao: Nhiều mô hình
 
 ```python
 from workshop_utils import get_client
@@ -195,13 +209,13 @@ for alias, (client, model_id) in clients.items():
     print(f"{alias}: {response.choices[0].message.content}")
 ```
 
-## Mẹo Hiệu suất
+## Mẹo cải thiện hiệu suất
 
-1. **Bộ nhớ đệm Khách hàng**: Tái sử dụng các phiên bản `FoundryLocalManager`
-2. **Yêu cầu Theo Lô**: Xử lý nhiều lời nhắc tuần tự
-3. **Điều chỉnh max_tokens**: Thấp hơn = phản hồi nhanh hơn
-4. **Tải trước Mô hình**: Tải xuống trước khi sử dụng trong sản xuất
-5. **Theo dõi Sử dụng**: Theo dõi token với `SHOW_USAGE=1`
+1. **Lưu bộ nhớ đệm các client**: Sử dụng lại `FoundryLocalManager` các phiên bản
+2. **Gửi yêu cầu theo lô**: Xử lý tuần tự nhiều lời nhắc
+3. **Điều chỉnh max_tokens**: Giá trị thấp hơn = phản hồi nhanh hơn
+4. **Tải trước mô hình**: Tải xuống trước khi sử dụng trong môi trường sản xuất
+5. **Theo dõi mức sử dụng**: Theo dõi token bằng `SHOW_USAGE=1`
 
 ## Tài nguyên
 
@@ -212,20 +226,19 @@ for alias, (client, model_id) in clients.items():
 
 ---
 
-**Bắt đầu Nhanh:**
+**Bắt đầu nhanh:**
 ```bash
 # Install everything
 winget install Microsoft.FoundryLocal
-pip install foundry-local-sdk openai
-
-# Start service
-foundry service start
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Test in Python
-python -c "from foundry_local import FoundryLocalManager; from openai import OpenAI; m = FoundryLocalManager('phi-4-mini'); c = OpenAI(base_url=m.endpoint, api_key=m.api_key); r = c.chat.completions.create(model=m.get_model_info('phi-4-mini').id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; from openai import OpenAI; web=Configuration.WebService(urls='http://127.0.0.1:0'); FoundryLocalManager.initialize(Configuration(app_name='workshop', web=web)); m=FoundryLocalManager.instance; model=m.catalog.get_model('qwen3-0.6b'); model.download(); model.load(); m.start_web_service(); c=OpenAI(base_url=m.urls[0]+'/v1', api_key='none'); r=c.chat.completions.create(model=model.id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
 ```
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

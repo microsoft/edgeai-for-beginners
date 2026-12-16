@@ -1,37 +1,35 @@
-# EdgeAI למתחילים
+# EdgeAI למתחילים 
 
 
-![תמונת כריכת הקורס](../../translated_images/he/cover.eb18d1b9605d754b.webp)
+![תמונת שער הקורס](../../translated_images/he/cover.eb18d1b9605d754b.webp)
 
-[![משתפי פעולה ב-GitHub](https://img.shields.io/github/contributors/microsoft/edgeai-for-beginners.svg)](https://GitHub.com/microsoft/edgeai-for-beginners/graphs/contributors)
-[![נושאים ב-GitHub](https://img.shields.io/github/issues/microsoft/edgeai-for-beginners.svg)](https://GitHub.com/microsoft/edgeai-for-beginners/issues)
+[![תורמי GitHub](https://img.shields.io/github/contributors/microsoft/edgeai-for-beginners.svg)](https://GitHub.com/microsoft/edgeai-for-beginners/graphs/contributors)
+[![בעיות GitHub](https://img.shields.io/github/issues/microsoft/edgeai-for-beginners.svg)](https://GitHub.com/microsoft/edgeai-for-beginners/issues)
 [![בקשות משיכה ב-GitHub](https://img.shields.io/github/issues-pr/microsoft/edgeai-for-beginners.svg)](https://GitHub.com/microsoft/edgeai-for-beginners/pulls)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
+[![בקשות משיכה מתקבלות בברכה](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 
-[![צופים ב-GitHub](https://img.shields.io/github/watchers/microsoft/edgeai-for-beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/edgeai-for-beginners/watchers)
-[![מעצים ב-GitHub](https://img.shields.io/github/forks/microsoft/edgeai-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/edgeai-for-beginners/fork)
-[![כוכבים ב-GitHub](https://img.shields.io/github/stars/microsoft/edgeai-for-beginners?style=social&label=Star)](https://GitHub.com/microsoft/edgeai-for-beginners/stargazers)
+[![מזלגות GitHub](https://img.shields.io/github/forks/microsoft/edgeai-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/edgeai-for-beginners/fork)
 
 
-[![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+[![Discord של Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-עקבו אחר הצעדים הבאים כדי להתחיל להשתמש במשאבים האלה:
+בצעו את השלבים הבאים כדי להתחיל להשתמש במשאבים האלה:
 
-1. **יצירת עותק (Fork) של הרפוזיטורי**: לחצו [![GitHub forks](https://img.shields.io/github/forks/microsoft/edgeai-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/edgeai-for-beginners/fork)
-2. **שכפול הרפוזיטורי**:   `git clone https://github.com/microsoft/edgeai-for-beginners.git`
-3. [**הצטרפו ל-Azure AI Foundry ב-Discord ופגשו מומחים ומפתחים אחרים**](https://discord.com/invite/ByRwuEEgH4)
+1. **צרו מזלג של המאגר**: לחצו על [![מזלגות GitHub](https://img.shields.io/github/forks/microsoft/edgeai-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/edgeai-for-beginners/fork)
+2. **שכפלו את המאגר**:   `git clone https://github.com/microsoft/edgeai-for-beginners.git`
+3. [**הצטרפו לשרת Discord של Azure AI Foundry ופגשו מומחים ומפתחים אחרים**](https://discord.com/invite/ByRwuEEgH4)
 
 
 ### 🌐 תמיכה בריבוי שפות
 
-#### נתמך דרך פעולה ב-GitHub (ממוכן ותמיד מעודכן)
+#### תרגומים המתוחזקים באמצעות [Co-op Translator](https://github.com/Azure/co-op-translator)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabic](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarian](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Chinese (Simplified)](../zh-CN/README.md) | [Chinese (Traditional, Hong Kong)](../zh-HK/README.md) | [Chinese (Traditional, Macau)](../zh-MO/README.md) | [Chinese (Traditional, Taiwan)](../zh-TW/README.md) | [Croatian](../hr/README.md) | [Czech](../cs/README.md) | [Danish](../da/README.md) | [Dutch](../nl/README.md) | [Estonian](../et/README.md) | [Finnish](../fi/README.md) | [French](../fr/README.md) | [German](../de/README.md) | [Greek](../el/README.md) | [Hebrew](./README.md) | [Hindi](../hi/README.md) | [Hungarian](../hu/README.md) | [Indonesian](../id/README.md) | [Italian](../it/README.md) | [Japanese](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korean](../ko/README.md) | [Lithuanian](../lt/README.md) | [Malay](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigerian Pidgin](../pcm/README.md) | [Norwegian](../no/README.md) | [Persian (Farsi)](../fa/README.md) | [Polish](../pl/README.md) | [Portuguese (Brazil)](../pt-BR/README.md) | [Portuguese (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romanian](../ro/README.md) | [Russian](../ru/README.md) | [Serbian (Cyrillic)](../sr/README.md) | [Slovak](../sk/README.md) | [Slovenian](../sl/README.md) | [Spanish](../es/README.md) | [Swahili](../sw/README.md) | [Swedish](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turkish](../tr/README.md) | [Ukrainian](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamese](../vi/README.md)
+[ערבית](../ar/README.md) | [בנגלית](../bn/README.md) | [בולגרית](../bg/README.md) | [בורמזית (מיאנמר)](../my/README.md) | [סינית (מפושטת)](../zh-CN/README.md) | [סינית (מסורתית, הונג קונג)](../zh-HK/README.md) | [סינית (מסורתית, מקאו)](../zh-MO/README.md) | [סינית (מסורתית, טייוואן)](../zh-TW/README.md) | [קרואטית](../hr/README.md) | [צ'כית](../cs/README.md) | [דנית](../da/README.md) | [הולנדית](../nl/README.md) | [אסטונית](../et/README.md) | [פינית](../fi/README.md) | [צרפתית](../fr/README.md) | [גרמנית](../de/README.md) | [יוונית](../el/README.md) | [עברית](./README.md) | [הינדית](../hi/README.md) | [הונגרית](../hu/README.md) | [אינדונזית](../id/README.md) | [איטלקית](../it/README.md) | [יפנית](../ja/README.md) | [קנאדה](../kn/README.md) | [חמרית](../km/README.md) | [קוריאנית](../ko/README.md) | [ליטאית](../lt/README.md) | [מלאית](../ms/README.md) | [מלאיאלאם](../ml/README.md) | [מראטהית](../mr/README.md) | [נפאלית](../ne/README.md) | [פידג'ין ניגרי](../pcm/README.md) | [נורווגית](../no/README.md) | [פרסית (פארסי)](../fa/README.md) | [פולנית](../pl/README.md) | [פורטוגזית (ברזיל)](../pt-BR/README.md) | [פורטוגזית (פורטוגל)](../pt-PT/README.md) | [פנג'אבית (גורמוקהי)](../pa/README.md) | [רומנית](../ro/README.md) | [רוסית](../ru/README.md) | [סרבית (קירילית)](../sr/README.md) | [סלובקית](../sk/README.md) | [סלובנית](../sl/README.md) | [ספרדית](../es/README.md) | [סוואהילית](../sw/README.md) | [שוודית](../sv/README.md) | [טגלוג (פיליפינית)](../tl/README.md) | [טמילית](../ta/README.md) | [טלוגו](../te/README.md) | [תאית](../th/README.md) | [טורקית](../tr/README.md) | [אוקראינית](../uk/README.md) | [אורדו](../ur/README.md) | [וייטנאמית](../vi/README.md)
 
-> **מעדיפים לשכפל במחשב מקומי?**
+> **מעדיפים לשכפל את המאגר באופן מקומי??**
 >
-> רפוזיטורי זה כולל תרגומים ל-50+ שפות, מה שמגדיל משמעותית את גודל ההורדה. כדי לשכפל ללא תרגומים, השתמשו ב-sparse checkout:
+> המאגר הזה כולל תרגומים ליותר מ-50 שפות, דבר שמגדיל משמעותית את גודל ההורדה. כדי לשכפל את המאגר ללא התרגומים, השתמשו ב-sparse checkout:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -47,187 +45,187 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> זה נותן לכם את כל מה שצריך כדי להשלים את הקורס עם הורדה הרבה יותר מהירה.
+> כך תקבלו את כל הדרוש להשלמת הקורס, בהורדה מהירה בהרבה.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-**אם ברצונכם לתמוך בשפות תרגום נוספות הרשומות [כאן](https://github.com/Azure/co-op-translator/blob/main/getting_started/supported-languages.md)**
+**אם תרצו לתמוך בשפות תרגום נוספות, הן מופיעות [כאן](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md)**
 ## מבוא
 
-ברוכים הבאים ל-**EdgeAI למתחילים** – המסע המקיף שלכם לעולם המהפכני של אינטליגנציה מלאכותית בקצה. הקורס הזה מגשר על הפער בין יכולות AI עוצמתיות לפריסה מעשית במכשירים בקצה, ומאפשר לכם לממש את הפוטנציאל של AI ישירות במקום בו הנתונים נוצרים וההחלטות חייבות להתקבל.
+ברוכים הבאים ל- **EdgeAI למתחילים** – המסע המקיף שלכם אל העולם המשתנה של בינה מלאכותית בקצה. הקורס הזה מגשר בין היכולות העוצמתיות של AI לבין פריסה מעשית בעולם האמיתי במכשירי קצה, ומאפשר לכם לרתום את הפוטנציאל של AI ישירות במקום שבו הנתונים נוצרים ונדרשות החלטות.
 
-### מה תלמדו לשלוט בו
+### מה תלמדו
 
-הקורס הזה ייקח אתכם מהקונספטים הבסיסיים ועד ליישומים מוכנים לייצור, כולל:
-- **מודלים קטנים של שפה (SLMs)** מותאמים לפריסת קצה
-- **אופטימיזציה מודעת חומרה** בפלטפורמות מגוונות
-- **הסקת מסקנות בזמן אמת** עם שמירה על פרטיות
-- **אסטרטגיות פריסה לייצור** עבור יישומי ארגונים
+הקורס יוביל אתכם מהמושגים הבסיסיים ועד למימושים המוכנים לסביבת ייצור, ויכסה את הנושאים הבאים:
+- **מודלי שפה קטנים (SLMs)** הממוטבים לפריסה בקצה
+- **מיטוב המותאם לחומרה** במגוון פלטפורמות
+- **הסקה בזמן אמת** עם יכולות לשמירה על הפרטיות
+- **פריסה בסביבת ייצור** אסטרטגיות ליישומים ארגוניים
 
-### מדוע EdgeAI חשוב
+### למה EdgeAI חשוב
 
-אינטליגנציה מלאכותית בקצה מציגה תפנית משמעותית המתמודדת עם אתגרים מודרניים קריטיים:
-- **פרטיות ואבטחה**: עיבוד נתונים רגישים באופן מקומי ללא חשיפת ענן
-- **ביצועים בזמן אמת**: ביטול השהיית רשת עבור יישומים חיוניים בזמן
-- **יעילות עלות**: צמצום צריכת רוחב פס ועלויות מחשוב ענן
-- **תפעול חסין**: המשכיות עבודה בעת הפסקות רשת
-- **עמידה בדרישות רגולטוריות**: תאימות לדרישות ריבונות מידע
+בינה מלאכותית בקצה מייצגת שינוי גישה הנותן מענה לאתגרים מודרניים מרכזיים:
+- **פרטיות ואבטחה**: עיבוד נתונים רגישים באופן מקומי, ללא חשיפתם לענן
+- **ביצועים בזמן אמת**: ביטול השהיית הרשת ביישומים הרגישים לזמן
+- **יעילות בעלויות**: צמצום עלויות רוחב הפס ומחשוב הענן
+- **פעילות עמידה**: שמירה על תפקוד גם בעת השבתות רשת
+- **עמידה בדרישות רגולטוריות**: עמידה בדרישות לריבונות נתונים
 
-### Edge AI
+### בינה מלאכותית בקצה
 
-Edge AI מתייחס להפעלת אלגוריתמים של AI ומודלים לשפה באופן מקומי על החומרה, קרוב לנקודת יצירת הנתונים, מבלי להיעזר במשאבי ענן להסקת מסקנות. הוא מפחית השהיה, משפר פרטיות ומאפשר קבלת החלטות בזמן אמת.
+בינה מלאכותית בקצה מתייחסת להרצה מקומית של אלגוריתמים של AI ומודלי שפה על חומרה, בקרבת המקום שבו הנתונים נוצרים, ללא הסתמכות על משאבי ענן לצורך הסקה. היא מפחיתה השהיה, משפרת את הפרטיות ומאפשרת קבלת החלטות בזמן אמת.
 
 ### עקרונות מרכזיים:
-- **הסקה במכשיר**: מודלים רצים במכשירי קצה (טלפונים, נתבים, מיקרו-בקרים, מחשבים תעשייתיים)
-- **יכולת אופליין**: עובד ללא חיבור אינטרנט מתמיד
-- **שהיה נמוכה**: תגובות מיידיות המתאימות למערכות בזמן אמת
-- **ריבונות נתונים**: שומרים נתונים רגישים מקומית, משפרים אבטחה ועמידה בדרישות
+- **הסקה במכשיר**: מודלי AI פועלים במכשירי קצה (טלפונים, נתבים, מיקרו-בקרים ומחשבים תעשייתיים)
+- **יכולת עבודה במצב לא מקוון**: פונקציונליות ללא חיבור אינטרנט קבוע
+- **השהיה נמוכה**: תגובות מיידיות המתאימות למערכות בזמן אמת
+- **ריבונות נתונים**: שמירת נתונים רגישים באופן מקומי, לשיפור האבטחה והעמידה בדרישות
 
-### מודלים קטנים של שפה (SLMs)
+### מודלי שפה קטנים (SLMs)
 
-מודלים קטנים כמו Phi-4, Mistral-7B, ו-Gemma הם גרסאות מותאמות של LLMs גדולים—מאומנים או מזוקקים עבור:
-- **הרגל זיכרון מופחת**: ניצול יעיל של זיכרון מוגבל במכשירי קצה
-- **ביקוש חישובי נמוך יותר**: מותאם לביצועי CPU ו-GPU בקצה
-- **זמני הפעלה מהירים יותר**: איתחול מהיר ליישומים רגישים
+SLMs כמו Phi-4, Mistral-7B ו-Gemma הם גרסאות ממוטבות של LLMs גדולים יותר — שאומנו או זוקקו עבור:
+- **טביעת זיכרון מצומצמת**: שימוש יעיל בזיכרון המוגבל של מכשירי קצה
+- **דרישות חישוב נמוכות יותר**: מיטוב לביצועים של CPU ו-GPU בקצה
+- **זמני הפעלה מהירים יותר**: אתחול מהיר ליישומים תגובתיים
 
-הם מאפשרים יכולות עיבוד שפה טבעית עוצמתיות תוך עמידה במגבלות:
+הם מאפשרים יכולות NLP מתקדמות תוך עמידה במגבלות של:
 - **מערכות משובצות**: מכשירי IoT ובקרים תעשייתיים
-- **מכשירים ניידים**: סמארטפונים וטאבלטים עם יכולת אופליין
-- **מכשירי IoT**: חיישנים ומכשירים חכמים עם משאבים מוגבלים
-- **שרתים בקצה**: יחידות עיבוד מקומיות עם משאבי GPU מוגבלים
-- **מחשבים אישיים**: תרחישי פריסה במחשבים ניידים ונייחים
+- **מכשירים ניידים**: טלפונים חכמים וטאבלטים עם יכולות עבודה לא מקוונת
+- **מכשירי IoT**: חיישנים ומכשירים חכמים בעלי משאבים מוגבלים
+- **שרתי קצה**: יחידות עיבוד מקומיות עם משאבי GPU מוגבלים
+- **מחשבים אישיים**: תרחישי פריסה במחשבים שולחניים וניידים
 
 ## מודולי הקורס וניווט
 
 | מודול | נושא | תחום מיקוד | תוכן מרכזי | רמה | משך |
 |--------|-------|------------|-------------|--------|----------|
-| [📖 00 ](./introduction.md) | [הקדמה ל-EdgeAI](./introduction.md) | יסודות והקשר | סקירת EdgeAI • יישומים בתעשייה • מבוא ל-SLM • מטרות למידה | מתחילים | 1-2 שעות |
-| [📚 01](../../Module01) | [יסודות EdgeAI](./Module01/README.md) | השוואת ענן מול Edge AI | יסודות EdgeAI • תרחישים מהעולם האמיתי • מדריך יישום • פריסת קצה | מתחילים | 3-4 שעות |
-| [🧠 02](../../Module02) | [יסודות מודלי SLM](./Module02/README.md) | משפחות מודלים וארכיטקטורה | משפחת Phi • משפחת Qwen • משפחת Gemma • BitNET • μModel • Phi-Silica | מתחילים | 4-5 שעות |
-| [🚀 03](../../Module03) | [פרקטיקת פריסת SLM](./Module03/README.md) | פריסה מקומית ועננית | למידה מתקדמת • סביבה מקומית • פריסת ענן | בינוניים | 4-5 שעות |
-| [⚙️ 04](../../Module04) | [כלי אופטימיזציה למודל](./Module04/README.md) | אופטימיזציה חוצה פלטפורמות | מבוא • Llama.cpp • Microsoft Olive • OpenVINO • Apple MLX • סינתזת תהליך עבודה | בינוניים | 5-6 שעות |
-| [🔧 05](../../Module05) | [ייצור SLMOps](./Module05/README.md) | תפעול לייצור | מבוא ל-SLMOps • דיסטילציה של מודלים • כוונון עדין • פריסת ייצור | מתקדמים | 5-6 שעות |
-| [🤖 06](../../Module06) | [סוכנים וקריאת פונקציות AI](./Module06/README.md) | מסגרות סוכנים & MCP | מבוא לסוכן • קריאת פונקציות • פרוטוקול הקשר מודל | מתקדמים | 4-5 שעות |
-| [💻 07](../../Module07) | [יישום פלטפורמות](./Module07/README.md) | דוגמאות חוצה פלטפורמות | ערכת כלים ל-AI • Foundry Local • פיתוח ל-Windows | מתקדמים | 3-4 שעות |
-| [🏭 08](../../Module08) | [ערכת Foundry Local](./Module08/README.md) | דוגמאות מוכנות לייצור | יישומים לדוגמה (ראו פרטים מטה) | מומחה | 8-10 שעות |
+| [📖 00 ](./introduction.md) | [מבוא ל-EdgeAI](./introduction.md) | יסודות והקשר | סקירה כללית של EdgeAI • יישומים בתעשייה • מבוא ל-SLM • מטרות הלמידה | מתחילים | 1–2 שעות |
+| [📚 01](../../Module01) | [יסודות EdgeAI](./Module01/README.md) | השוואה בין AI בענן ל-AI בקצה | יסודות EdgeAI • מקרי בוחן מהעולם האמיתי • מדריך למימוש • פריסה בקצה | מתחילים | 3–4 שעות |
+| [🧠 02](../../Module02) | [יסודות מודלי SLM](./Module02/README.md) | משפחות מודלים וארכיטקטורה | משפחת Phi • משפחת Qwen • משפחת Gemma • BitNET • μModel • Phi-Silica | מתחילים | 4–5 שעות |
+| [🚀 03](../../Module03) | [תרגול פריסת SLM](./Module03/README.md) | פריסה מקומית ובענן | למידה מתקדמת • סביבה מקומית • פריסה בענן | ביניים | 4–5 שעות |
+| [⚙️ 04](../../Module04) | [ערכת כלים למיטוב מודלים](./Module04/README.md) | מיטוב חוצה פלטפורמות | מבוא • Llama.cpp • Microsoft Olive • OpenVINO • Apple MLX • סינתזת תהליכי עבודה | ביניים | 5–6 שעות |
+| [🔧 05](../../Module05) | [SLMOps בסביבת ייצור](./Module05/README.md) | תפעול בסביבת ייצור | מבוא ל-SLMOps • זיקוק מודלים • כוונון עדין • פריסה בסביבת ייצור | מתקדמים | 5–6 שעות |
+| [🤖 06](../../Module06) | [סוכני AI וקריאות לפונקציות](./Module06/README.md) | מסגרות עבודה לסוכנים ו-MCP | מבוא לסוכנים • קריאות לפונקציות • פרוטוקול הקשר מודל | מתקדמים | 4–5 שעות |
+| [💻 07](../../Module07) | [מימוש בפלטפורמות](./Module07/README.md) | דוגמאות חוצות פלטפורמות | ערכת כלים ל-AI • Foundry Local • פיתוח ב-Windows | מתקדמים | 3–4 שעות |
+| [🏭 08](../../Module08) | [ערכת הכלים Foundry Local](./Module08/README.md) | דוגמאות מוכנות לסביבת ייצור | יישומים לדוגמה (ראו פרטים בהמשך) | מומחים | משתנה; ראו הערכות בסעיף |
 
 ### 🏭 **מודול 08: יישומים לדוגמה**
 
-- [01: התחלת שיחה REST מהירה](./Module08/samples/01/README.md)
-- [02: אינטגרציית SDK OpenAI](./Module08/samples/02/README.md)
-- [03: גילוי מודלים ובחני ביצועים](./Module08/samples/03/README.md)
-- [04: יישום Chainlit RAG](./Module08/samples/04/README.md)
-- [05: תזמור רב-סוכנים](./Module08/samples/05/README.md)
-- [06: ניתוב מודלים ככלים](./Module08/samples/06/README.md)
+- [01: התחלה מהירה עם REST Chat](./Module08/samples/01/README.md)
+- [02: שילוב OpenAI SDK](./Module08/samples/02/README.md)
+- [03: גילוי מודלים והשוואת ביצועים](./Module08/samples/03/README.md)
+- [04: יישום RAG עם Chainlit](./Module08/samples/04/README.md)
+- [05: תזמור של כמה סוכנים](./Module08/samples/05/README.md)
+- [06: נתב מודלים ככלים](./Module08/samples/06/README.md)
 - [07: לקוח API ישיר](./Module08/samples/07/README.md)
-- [08: אפליקציית שיחה ל-Windows 11](./Module08/samples/08/README.md)
-- [09: מערכת רב-סוכנים מתקדמת](./Module08/samples/09/README.md)
-- [10: מסגרת כלים Foundry](./Module08/samples/10/README.md)
+- [08: יישום צ'אט ל-Windows 11](./Module08/samples/08/README.md)
+- [09: מערכת מתקדמת מרובת סוכנים](./Module08/samples/09/README.md)
+- [10: מסגרת Foundry Tools](./Module08/samples/10/README.md)
 
 ### 🎓 **סדנה: מסלול למידה מעשי**
 
-חומרים מקיפים לסדנה מעשית עם יישומים מוכנים לייצור:
+חומרי סדנה מעשיים ומקיפים הכוללים מימושים מוכנים לסביבת ייצור:
 
-- **[מדריך לסדנה](./Workshop/Readme.md)** - מטרות למידה, תוצאות וניווט במשאבים
-- **דוגמאות Python** (6 מפגשים) - מעודכן עם שיטות עבודה טובות, טיפול בשגיאות ותיעוד מלא
-- **מחברות Jupyter** (8 אינטראקטיביות) - הדרכות שלב-אחרי-שלב עם מכוני ביצועים ומעקב
-- **מדריכי מפגשים** - מדריכים מפורטים ב-Mardown לכל מפגש בסדנה
-- **כלי אימות** - סקריפטים לבדיקת איכות קוד והרצת מבחני עשן
+- **[מדריך הסדנה](./Workshop/Readme.md)** - יעדי למידה מלאים, תוצאות וניווט במשאבים
+- **דוגמאות Python** (6 מפגשים) - מעודכן בשיטות עבודה מומלצות, טיפול בשגיאות ותיעוד מקיף
+- **מחברות Jupyter** (8 אינטראקטיביות) - מדריכים שלב אחר שלב עם מדדי ביצועים וניטור ביצועים
+- **מדריכי מפגשים** - מדריכי Markdown מפורטים לכל מפגש בסדנה
+- **כלי אימות** - סקריפטים לאימות איכות הקוד ולהרצת בדיקות עשן
 
 **מה תבנו:**
-- אפליקציות צ׳אט AI מקומיות עם תמיכה בזרימה
+- יישומי צ'אט AI מקומיים עם תמיכה בהזרמת נתונים
 - צינורות RAG עם הערכת איכות (RAGAS)
-- כלי השוואה ומבחני ביצועים של מודלים מרובים
-- מערכות תזמור רב-סוכנים
+- כלים להשוואה ולהערכת ביצועים של כמה מודלים
+- מערכות לתזמור של כמה סוכנים
 - ניתוב מודלים חכם עם בחירה מבוססת משימות
 
-### 🎙️ **סדנה ל-Agentic: מעשי - אולפן הפודקאסט AI**
-בנה מערכת הפקת פודקאסט המונעת על ידי בינה מלאכותית מאפס! סדנה חווייתית זו מלמדת אותך ליצור מערכת רב-סוכנים שלמה שהופכת רעיונות לפרקים מקצועיים בפודקאסט.
+### 🎙️ **סדנה לסוכנים: התנסות מעשית – אולפן הפודקאסטים של AI**
 
-**[🎬 התחל את סדנת סטודיו הפודקאסטים מבוססי ה-AI](./WorkshopForAgentic/README.md)**
+בנו מאפס צינור הפקה לפודקאסטים המבוסס על AI! בסדנה המעמיקה הזו תלמדו ליצור מערכת שלמה מרובת סוכנים, ההופכת רעיונות לפרקי פודקאסט מקצועיים.
 
-**המשימה שלך**: השק את "Future Bytes" — פודקאסט טכנולוגי המופעל כולו על ידי סוכני AI שתבנה בעצמך. ללא תלות בענן, ללא עלויות API — הכל פועל מקומית על המחשב שלך.
+**[🎬 התחילו את סדנת אולפן הפודקאסטים של AI](./WorkshopForAgentic/README.md)**
 
-**מה מיוחד כאן:**
-- **🤖 תזמור רב-סוכני אמיתי** - בנה סוכני AI מתמחים שמבצעים מחקר, כתיבה והפקת אודיו
-- **🎯 תהליך הפקה שלם** - מבחירת נושא ועד הפקת פודקאסט אודיו סופי
-- **💻 פריסה 100% מקומית** - משתמש ב-Ollama ודגמים מקומיים (Qwen-3-8B) לפרטיות ושליטה מלאה
-- **🎤 שילוב טקסט לדיבור** - הפוך תסריטים לשיחות טבעיות עם דוברים מרובים
-- **✋ זרימות עבודה עם אדם בתהליך** - שערי אישור מבטיחים איכות תוך שמירה על אוטומציה
+**המשימה שלכם**: השיקו את "Future Bytes" — פודקאסט טכנולוגי המופעל כולו באמצעות סוכני AI שתבנו בעצמכם. ללא תלות בענן וללא עלויות API — הכול פועל מקומית במחשב שלכם.
 
-**מסע למידה בשלושה שלבים:**
+**מה מייחד את הסדנה:**
+- **🤖 תזמור אמיתי של כמה סוכנים** - בנו סוכני AI ייעודיים שיבצעו מחקר, כתיבה והפקת שמע
+- **🎯 צינור הפקה מלא** - מבחירת הנושא ועד להפקת קובץ השמע הסופי של הפודקאסט
+- **💻 פריסה מקומית מלאה** - שימוש ב-Ollama ובמודלים מקומיים (Qwen-3-8B) לשמירה מלאה על הפרטיות והשליטה
+- **🎤 שילוב המרת טקסט לדיבור** - הופכים תסריטים לשיחות טבעיות עם כמה דוברים
+- **✋ תהליכי עבודה עם מעורבות אנושית** - שלבי אישור מבטיחים איכות תוך שמירה על אוטומציה
 
-| שלב | מיקוד | מיומנויות מרכזיות | משך זמן |
-|-----|-------|-------------------|----------|
-| **[שלב 1: פגוש את סוכני ה-AI שלך](./WorkshopForAgentic/md/01.BuildAIAgentWithSLM.md)** | בניית הסוכן AI הראשון שלך | שילוב כלים • חיפוש באינטרנט • פתרון בעיות • ניתוח סוכני | 2-3 שעות |
-| **[שלב 2: הרכב את צוות ההפקה](./WorkshopForAgentic/md/02.AIAgentOrchestrationAndWorkflows.md)** | תזמור מספר סוכנים | תיאום צוות • זרימות אישור • ממשק DevUI • פיקוח אדם | 3-4 שעות |
-| **[שלב 3: תן חיים לפודקאסט שלך](./WorkshopForAgentic/md/03.Multi-SpeakerPodcastGenerationWithVibeVoice.md)** | יצירת אודיו לפודקאסט | טקסט לדיבור • סינתזת דוברים מרובים • אודיו ארוך • אוטומציה מלאה | 2-3 שעות |
+**מסע למידה בשלוש מערכות:**
+
+| מערכה | מיקוד | מיומנויות מרכזיות | משך |
+|-----|-------|------------|----------|
+| **[מערכה 1: פוגשים את עוזרי הבינה המלאכותית שלכם](./WorkshopForAgentic/md/01.BuildAIAgentWithSLM.md)** | בונים את סוכן הבינה המלאכותית הראשון שלכם | שילוב כלים • חיפוש באינטרנט • פתרון בעיות • חשיבה מבוססת סוכנים | 2–3 שעות |
+| **[מערכה 2: מרכיבים את צוות ההפקה שלכם](./WorkshopForAgentic/md/02.AIAgentOrchestrationAndWorkflows.md)** | מתזמרים כמה סוכנים | תיאום צוות • תהליכי אישור • ממשק DevUI • פיקוח אנושי | 3–4 שעות |
+| **[מערכה 3: מפיחים חיים בפודקאסט שלכם](./WorkshopForAgentic/md/03.Multi-SpeakerPodcastGenerationWithVibeVoice.md)** | יוצרים אודיו לפודקאסט | המרת טקסט לדיבור • סינתזה של כמה דוברים • אודיו ארוך • אוטומציה מלאה | 2–3 שעות |
 
 **טכנולוגיות בשימוש:**
-- **מסגרת סוכני מיקרוסופט** - תזמור ותיאום רב-סוכני
-- **Ollama** - סביבת זמן ריצה לדגמי בינה מלאכותית מקומיים (ללא צורך בענן)
-- **Qwen-3-8B** - דגם שפה קוד פתוח מותאם למשימות סוכניות
-- **ממשקי API לטקסט לדיבור** - סינתזת קול טבעית להפקת פודקאסט
+- **Microsoft Agent Framework** - תזמור ותיאום של כמה סוכנים
+- **Ollama** - סביבת הרצה מקומית למודלים של בינה מלאכותית (אין צורך בענן)
+- **Qwen-3-8B** - מודל שפה בקוד פתוח, המותאם למשימות מבוססות סוכנים
+- **ממשקי API להמרת טקסט לדיבור** - סינתזה של קולות טבעיים ליצירת פודקאסטים
 
 **תמיכה בחומרה:**
-- ✅ **מצב CPU** - עובד על כל מחשב מודרני (מומלץ 8GB+ RAM)
-- 🚀 **תאוצה ב-GPU** - אינפרנס מהיר יותר משמעותית עם כרטיסי NVIDIA/AMD
-- ⚡ **תמיכה ב-NPU** - תאוצה עם יחידת עיבוד עצבית דור הבא
+- ✅ **מצב מעבד (CPU)** - פועל בכל מחשב מודרני (מומלץ זיכרון RAM של 8GB ומעלה)
+- 🚀 **האצת GPU** - הסקה מהירה משמעותית עם כרטיסי NVIDIA/וכרטיסי AMD
+- ⚡ **תמיכה ב-NPU** - האצה באמצעות יחידת עיבוד עצבית מהדור הבא
 
-**מתאים במיוחד ל:**
-- מפתחים הלומדים מערכות בינה מלאכותית רב-סוכניות
-- כל מי שמתעניין באוטומציה וזרימות עבודה עם AI
-- יוצרים בתוכן החוקר הפקה נתמכת AI
-- סטודנטים בלימוד דפוסי תזמור AI מעשיים
+**מתאים במיוחד עבור:**
+- מפתחים הלומדים על מערכות בינה מלאכותית מרובות סוכנים
+- כל מי שמתעניין באוטומציה של בינה מלאכותית ובתהליכי עבודה
+- יוצרי תוכן שבוחנים הפקה בסיוע בינה מלאכותית
+- סטודנטים הלומדים דפוסי תזמור מעשיים של בינה מלאכותית
 
-**התחל לבנות**: [🎙️ סדנת סטודיו הפודקאסט מבוסס AI →](./WorkshopForAgentic/README.md)
+**התחילו לבנות**: [🎙️ סדנת סטודיו הפודקאסטים של הבינה המלאכותית →](./WorkshopForAgentic/README.md)
 
-### 📊 **סיכום מסלול למידה**
-- **משך כולל**: 36-45 שעות
-- **מסלול למתחילים**: מודולים 01-02 (7-9 שעות)  
-- **מסלול ביניים**: מודולים 03-04 (9-11 שעות)
-- **מסלול מתקדם**: מודולים 05-07 (12-15 שעות)
-- **מסלול מומחה**: מודול 08 (8-10 שעות)
+### 📊 **סיכום מסלול הלמידה**
+- **מסלול למתחילים**: מודולים 01–02, העוסקים ביסודות Edge AI ובמשפחות של מודלי SLM
+- **מסלול ביניים**: מודולים 03–04, העוסקים בפריסה מקומית ובענן ובאופטימיזציה של מודלים
+- **מסלול למתקדמים**: מודולים 05–07, העוסקים ב-SLMOps, בסוכני בינה מלאכותית ובהטמעת פלטפורמות
+- **מסלול למומחים**: מודול 08, ובו עשר דוגמאות של Foundry Local
 
-## מה תבנה
+## מה תבנו
 
-### 🎯 מיומנויות ליבה
-- **ארכיטקטורת Edge AI**: עיצוב מערכות AI מקומיות עם אינטגרציה לענן
-- **אופטימיזציה של מודלים**: כימות ודחיסת דגמים לפריסה קצה (שיפור מהירות 85%, הקטנת גודל ב-75%)
-- **פריסה רב-פלטפורמית**: ווינדוס, מובייל, מוטמע ו-היבריד ענן-קצה
-- **תפעול הפקה**: ניטור, סקיילינג, ותחזוקה של AI בפרודקשן קצה
+### 🎯 יכולות ליבה
+- **ארכיטקטורת Edge AI**: תכנון מערכות בינה מלאכותית מקומיות תחילה, עם שילוב ענן
+- **אופטימיזציה של מודלים**: כימות ודחיסה של מודלים לפריסה בקצה, ולאחר מכן מדידת האיכות והביצועים במכשיר היעד
+- **פריסה במספר פלטפורמות**: מערכות Windows, מכשירים ניידים, מערכות משובצות ומערכות היברידיות של ענן וקצה
+- **תפעול בסביבת ייצור**: ניטור, הרחבה ותחזוקה של בינה מלאכותית בקצה בסביבת ייצור
 
 ### 🏗️ פרויקטים מעשיים
-- **Foundry אפליקציות צ'אט מקומיות**: אפליקציה מקומית ווינדוס 11 עם החלפת מודל
-- **מערכות רב-סוכניות**: מתאם עם סוכנים מומחים לזרימות עבודה מורכבות  
+- **אפליקציות צ'אט של Foundry Local**: אפליקציה מקורית ל-Windows 11 עם אפשרות להחליף מודלים
+- **מערכות מרובות סוכנים**: מתאם עם סוכנים מומחים לתהליכי עבודה מורכבים  
 - **אפליקציות RAG**: עיבוד מסמכים מקומי עם חיפוש וקטורי
-- **נתבי מודלים**: בחירה חכמה בין דגמים בהתבסס על ניתוח משימות
-- **מסגרות API**: לקוחות מוכנים לפרודקשן עם סטרימינג וניטור בריאות
-- **כלים חוצי פלטפורמות**: דפוסי אינטגרציה של LangChain/Semantic Kernel
+- **נתבי מודלים**: בחירה חכמה בין מודלים על סמך ניתוח המשימה
+- **מסגרות API**: לקוחות מוכנים לסביבת ייצור, עם הזרמת נתונים וניטור תקינות
+- **כלים חוצי פלטפורמות**: LangChain/דפוסי שילוב של Semantic Kernel
 
 ### 🏢 יישומים בתעשייה
-**ייצור** • **בריאות** • **רכבים אוטונומיים** • **ערים חכמות** • **אפליקציות מובייל**
+**ייצור** • **בריאות** • **כלי רכב אוטונומיים** • **ערים חכמות** • **אפליקציות למכשירים ניידים**
 
 ## התחלה מהירה
 
-**מסלול למידה מומלץ** (20-30 שעות בסך הכל):
+**מסלול למידה מומלץ** (הזמן תלוי במודולים, בדוגמאות ובתרגילים שתבחרו):
 
-0. **📖 מבוא** ([Introduction.md](./introduction.md)) : יסודות EdgeAI + הקשר תעשייתי + מסגרת למידה
-1. **📚 יסודות** (מודולים 01-02): מושגי EdgeAI + משפחות מודלי SLM
-2. **⚙️ אופטימיזציה** (מודולים 03-04): פריסה + מסגרות כימות  
-3. **🚀 הפקה** (מודולים 05-06): SLMOps + סוכני AI + קריאות פונקציה
-4. **💻 מימוש** (מודולים 07-08): דוגמאות פלטפורמה + ערכת Foundry Local
+0. **📖 מבוא** ([Introduction.md](./introduction.md)): יסודות EdgeAI + הקשר תעשייתי + מסגרת למידה
+1. **📚 יסודות** (מודולים 01–02): מושגי EdgeAI + משפחות של מודלי SLM
+2. **⚙אופטימיזציה** (מודולים 03–04): פריסה + מסגרות לכימות  
+3. **🚀 סביבת ייצור** (מודולים 05–06): SLMOps + סוכני בינה מלאכותית + קריאה לפונקציות
+4. **💻 הטמעה** (מודולים 07–08): דוגמאות לפלטפורמה + ערכת הכלים Foundry Local
 
-כל מודול כולל תיאוריה, תרגולים מעשיים, ודוגמאות קוד מוכנות לפרודקשן.
+כל מודול כולל תיאוריה, תרגילים מעשיים ודוגמאות קוד המוכנות לסביבת ייצור.
 
-## השפעה קריירתית
+## השפעה על הקריירה
 
-**תפקידים טכניים**: ארכיטקט פתרונות EdgeAI • מהנדס למידת מכונה (קצה) • מפתח IoT AI • מפתח AI למובייל
+**תפקידים טכניים**: ארכיטקט פתרונות EdgeAI • מהנדס למידת מכונה (בקצה) • מפתח בינה מלאכותית ל-IoT • מפתח בינה מלאכותית למכשירים ניידים
 
-**סקטורים תעשייתיים**: ייצור 4.0 • טכנולוגיות בריאות • מערכות אוטונומיות • פינטק • אלקטרוניקה לצרכן
+**מגזרים בתעשייה**: תעשייה 4.0 • טכנולוגיות בריאות • מערכות אוטונומיות • טכנולוגיה פיננסית • מוצרי אלקטרוניקה לצרכן
 
-**פרויקטים לפורטפוליו**: מערכות רב-סוכניות • אפליקציות RAG לפרודקשן • פריסה חוצת פלטפורמות • אופטימיזציה ביצועים
+**פרויקטים לתיק עבודות**: מערכות מרובות סוכנים • אפליקציות RAG לסביבת ייצור • פריסה חוצת פלטפורמות • אופטימיזציה של ביצועים
 
-## מבנה מאגר הקוד
+## מבנה המאגר
 
 ```
 edgeai-for-beginners/
@@ -238,28 +236,28 @@ edgeai-for-beginners/
 ├── 🏭 Module08/        # Foundry Local Toolkit + 10 Comprehensive Samples
 │   ├── samples/01-06/  # Foundation: REST, SDK, RAG, Agents, Routing
 │   └── samples/07-10/  # Advanced: API Client, Windows App, Enterprise Agents, Tools
-├── 🌐 translations/    # Multi-language support (8+ languages)
+├── 🌐 translations/    # Multi-language support (50+ languages)
 └── 📋 STUDY_GUIDE.md   # Structured learning paths & time allocation
 ```
 
-## דגשים בקורס
+## עיקרי הקורס
 
-✅ **למידה מתקדמת**: תיאוריה → פרקטיקה → פריסה לפרודקשן  
-✅ **מקרי בוחן אמיתיים**: מיקרוסופט, Japan Airlines, יישומי ארגונים  
-✅ **דוגמאות מעשיות**: מעל 50 דוגמאות, 10 הדגמות מקיפות Foundry Local  
-✅ **מיקוד בביצועים**: שיפור מהירות 85%, הקטנת גודל 75%  
-✅ **רב-פלטפורמי**: ווינדוס, מובייל, מוטמע, היבריד ענן-קצה  
-✅ **מוכן לפרודקשן**: ניטור, סקיילינג, אבטחה, מסגרות ציות
+✅ **למידה הדרגתית**: תיאוריה → תרגול → פריסה בסביבת ייצור  
+✅ **מקרי בוחן אמיתיים**: Microsoft, Japan Airlines, הטמעות בארגונים  
+✅ **דוגמאות מעשיות**: 10 דוגמאות של Foundry Local, שישה מפגשי Python בסדנה ושמונה מחברות
+✅ **דגש על ביצועים**: מדידת איכות המודל, זמן ההשהיה וניצול המשאבים במכשיר היעד שלכם
+✅ **ריבוי פלטפורמות**: Windows, מכשירים ניידים, מערכות משובצות, מערכות היברידיות של ענן וקצה  
+✅ **מוכן לסביבת ייצור**: ניטור, הרחבה, אבטחה ומסגרות תאימות
 
-📖 **[מדריך לימוד זמין](STUDY_GUIDE.md)**: מסלול למידה מובנה ל-20 שעות עם הנחיות חלוקת זמן וכלי הערכה עצמית.
+📖 **[מדריך לימוד זמין](STUDY_GUIDE.md)**: מסלולי למידה מובנים וכלים להערכה עצמית; בחרו פעילויות בהתאם לזמן העומד לרשותכם.
 
 ---
 
-**EdgeAI מייצג את עתיד פריסת ה-AI**: קודם מקומי, שומר פרטיות ויעיל. שלוט במיומנויות אלה כדי לבנות את הדור הבא של אפליקציות חכמות.
+**EdgeAI מייצגת את עתיד הפריסה של בינה מלאכותית**: מקומית תחילה, שומרת על הפרטיות ויעילה. שלטו במיומנויות האלה כדי לבנות את הדור הבא של אפליקציות חכמות.
 
 ## קורסים נוספים
 
-הצוות שלנו מייצר קורסים נוספים! בדוק:
+הצוות שלנו מפיק קורסים נוספים! מוזמנים לבדוק:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
@@ -272,49 +270,48 @@ edgeai-for-beginners/
 [![AZD למתחילים](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![Edge AI למתחילים](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![MCP למתחילים](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![סוכני AI למתחילים](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![סוכני בינה מלאכותית למתחילים](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### סדרת AI גנרטיבי
-[![AI גנרטיבי למתחילים](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![AI גנרטיבי (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
-[![AI גנרטיבי (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
-[![AI גנרטיבי (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
+### סדרת בינה מלאכותית יוצרת
+[![בינה מלאכותית יוצרת למתחילים](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![בינה מלאכותית יוצרת (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
+[![בינה מלאכותית יוצרת (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
+[![בינה מלאכותית יוצרת (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### למידה בסיסית
-[![ML למתחילים](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
+### למידת ליבה
+[![למידת מכונה למתחילים](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
 [![מדעי הנתונים למתחילים](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
-[![AI למתחילים](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
-[![סייברסקיוריטי למתחילים](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
-[![פיתוח ווב למתחילים](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
+[![בינה מלאכותית למתחילים](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
+[![אבטחת סייבר למתחילים](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
+[![פיתוח אתרים למתחילים](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
 [![IoT למתחילים](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
 [![פיתוח XR למתחילים](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
 ### סדרת Copilot
-
-[![Copilot for AI Paired Programming](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
-[![Copilot for C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
-[![Copilot Adventure](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
+[![Copilot לתכנות בזוג עם בינה מלאכותית](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+[![Copilot ל-C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
+[![הרפתקת Copilot](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
 ## קבלת עזרה
 
-אם נתקעת או יש לך שאלות לגבי בניית אפליקציות בינה מלאכותית, הצטרף ל:
+אם נתקעתם או יש לכם שאלות לגבי בניית אפליקציות בינה מלאכותית, הצטרפו אל:
 
-[![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+[![שרת Discord של Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-אם יש לך משוב על המוצר או תלונות במהלך הבנייה בקר באתר:
+אם יש לכם משוב על המוצר או נתקלתם בשגיאות במהלך הבנייה, בקרו ב:
 
-[![Microsoft Foundry Developer Forum](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
+[![פורום המפתחים של Microsoft Foundry](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**כתב ויתור**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס בינה מלאכותית [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון כי תרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. המסמך המקורי בשפה המקורית שלו יהווה את המקור המוסמך. למידע קריטי מומלץ להיעזר בתרגום מקצועי של אדם. אנו לא נושאים באחריות לכל אי-הבנה או פירוש שגוי הנובע משימוש בתרגום זה.
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

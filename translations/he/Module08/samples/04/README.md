@@ -1,24 +1,24 @@
-# דוגמה 04: אפליקציות צ'אט לייצור עם Chainlit
+# דוגמה 04: יישומי צ'אט לייצור עם Chainlit
 
-דוגמה מקיפה המציגה גישות שונות לבניית אפליקציות צ'אט מוכנות לייצור באמצעות Microsoft Foundry Local, עם ממשקי אינטרנט מודרניים, תגובות זורמות וטכנולוגיות דפדפן מתקדמות.
+דוגמה מקיפה המציגה כמה גישות לבניית יישומי צ'אט מוכנים לייצור באמצעות Microsoft Foundry Local, עם ממשקי אינטרנט מודרניים, תגובות בזרימה וטכנולוגיות דפדפן חדשניות.
 
 ## מה כלול
 
-- **🚀 אפליקציית צ'אט Chainlit** (`app.py`): אפליקציית צ'אט מוכנה לייצור עם תגובות זורמות
-- **🌐 הדגמת WebGPU** (`webgpu-demo/`): הסקת AI מבוססת דפדפן עם האצת חומרה
-- **🎨 אינטגרציה עם Open WebUI** (`open-webui-guide.md`): ממשק מקצועי בסגנון ChatGPT
-- **📚 מחברת לימודית** (`chainlit_app.ipynb`): חומרי לימוד אינטראקטיביים
+- **🚀 יישום צ'אט עם Chainlit** (`app.py`): יישום צ'אט מוכן לייצור עם תגובות בזרימה
+- **🌐 הדגמת WebGPU** (`webgpu-demo/`): הסקת מסקנות מבוססת בינה מלאכותית בדפדפן עם האצת חומרה
+- **🎨 שילוב עם Open WebUI** (`open-webui-guide.md`): ממשק מקצועי בסגנון ChatGPT
+- **📚 מחברת לימודית** (`chainlit_app.ipynb`): חומרי למידה אינטראקטיביים
 
 ## התחלה מהירה
 
-### 1. אפליקציית צ'אט Chainlit
+### 1. יישום צ'אט עם Chainlit
 
 ```cmd
 # Navigate to Module08 directory
 cd Module08
 
 # Start your model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Run Chainlit app (using port 8080 to avoid conflicts)
 chainlit run samples\04\app.py -w --port 8080
@@ -43,45 +43,46 @@ python -m http.server 5173
 ```cmd
 # Run Open WebUI with Docker
 docker run -d --name open-webui -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
 נפתח בכתובת: `http://localhost:3000`
 
-## דפוסי ארכיטקטורה
+## תבניות ארכיטקטורה
 
-### מטריצת החלטות: מקומי מול ענן
+### מטריצת החלטה: מקומי לעומת ענן
 
 | תרחיש | המלצה | סיבה |
-|-------|--------|------|
-| **נתונים רגישים לפרטיות** | 🏠 מקומי (Foundry) | הנתונים נשארים במכשיר |
+|----------|----------------|--------|
+| **נתונים רגישים מבחינת פרטיות** | 🏠 מקומי (Foundry) | הנתונים לעולם אינם עוזבים את המכשיר |
 | **הסקה מורכבת** | ☁️ ענן (Azure OpenAI) | גישה למודלים גדולים יותר |
-| **צ'אט בזמן אמת** | 🏠 מקומי (Foundry) | זמן תגובה נמוך יותר, תגובות מהירות |
+| **צ'אט בזמן אמת** | 🏠 מקומי (Foundry) | השהיה נמוכה יותר ותגובות מהירות יותר |
 | **ניתוח מסמכים** | 🔄 היברידי | מקומי לחילוץ, ענן לניתוח |
-| **יצירת קוד** | 🏠 מקומי (Foundry) | פרטיות + מודלים מותאמים |
-| **משימות מחקר** | ☁️ ענן (Azure OpenAI) | נדרש בסיס ידע רחב |
+| **יצירת קוד** | 🏠 מקומי (Foundry) | פרטיות + מודלים ייעודיים |
+| **משימות מחקר** | ☁️ ענן (Azure OpenAI) | נדרש בסיס ידע נרחב |
 
 ### השוואת טכנולוגיות
 
-| טכנולוגיה | שימוש | יתרונות | חסרונות |
-|-----------|-------|---------|---------|
-| **Chainlit** | מפתחים ב-Python, אב טיפוס מהיר | התקנה קלה, תמיכה בתגובות זורמות | מוגבל ל-Python |
-| **WebGPU** | פרטיות מרבית, תרחישים לא מקוונים | מובנה בדפדפן, ללא צורך בשרת | גודל מודל מוגבל |
-| **Open WebUI** | פריסה לייצור, צוותים | ממשק מקצועי, ניהול משתמשים | דורש Docker |
+| טכנולוגיה | תרחיש שימוש | יתרונות | חסרונות |
+|------------|----------|------|------|
+| **Chainlit** | מפתחי Python, יצירת אבטיפוס מהירה | הגדרה פשוטה, תמיכה בתגובות בזרימה | Python בלבד |
+| **WebGPU** | פרטיות מרבית, תרחישים לא מקוונים | מובנה בדפדפן, אין צורך בשרת | גודל מודל מוגבל |
+| **Open WebUI** | פריסה לייצור, צוותים | ממשק מקצועי, ניהול משתמשים | נדרש Docker |
 
 ## דרישות מקדימות
 
 - **Foundry Local**: מותקן ופועל ([הורדה](https://aka.ms/foundry-local-installer))
-- **Python**: גרסה 3.10+ עם סביבה וירטואלית
-- **מודל**: לפחות אחד טעון (`foundry model run phi-4-mini`)
-- **דפדפן**: Chrome/Edge עם תמיכה ב-WebGPU להדגמות
+- **Python**: 3.11 עד 3.13 עם סביבה וירטואלית
+- **Chainlit**: 2.12.0, מותקן מתוך `Module08/requirements.txt`
+- **מודל**: מודל מקומי תואם, כגון `qwen3-0.6b`
+- **דפדפן**: Chrome/Edge עם תמיכה ב-WebGPU לצורך הדגמות
 - **Docker**: עבור Open WebUI (אופציונלי)
 
 ## התקנה והגדרה
 
-### 1. הגדרת סביבה ב-Python
+### 1. הגדרת סביבת Python
 
 ```cmd
 # Navigate to Module08 directory
@@ -102,25 +103,25 @@ pip install -r requirements.txt
 foundry --version
 
 # Start the service
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Verify model is running
-foundry service ps
+foundry status
 ```
 
-## אפליקציות לדוגמה
+## יישומים לדוגמה
 
-### אפליקציית צ'אט Chainlit
+### יישום צ'אט עם Chainlit
 
 **תכונות:**
-- 🚀 **תגובות בזמן אמת**: טוקנים מופיעים בזמן יצירתם
-- 🛡️ **טיפול שגיאות חזק**: התמודדות והתאוששות בצורה חלקה
-- 🎨 **ממשק מודרני**: ממשק צ'אט מקצועי מוכן לשימוש
-- 🔧 **תצורה גמישה**: משתני סביבה וזיהוי אוטומטי
-- 📱 **עיצוב רספונסיבי**: עובד על מחשבים שולחניים ומכשירים ניידים
+- 🚀 **הזרמה בזמן אמת**: האסימונים מופיעים תוך כדי יצירתם
+- 🛡️ **טיפול אמין בשגיאות**: התאוששות הדרגתית וחזרה לפעולה
+- 🎨 **ממשק משתמש מודרני**: ממשק צ'אט מקצועי ומוכן לשימוש
+- 🔧 **הגדרה גמישה**: משתני סביבה וזיהוי אוטומטי
+- 📱 **עיצוב רספונסיבי**: פועל במחשבים שולחניים ובמכשירים ניידים
 
 **התחלה מהירה:**
 ```cmd
@@ -132,7 +133,7 @@ set MODEL=qwen2.5-7b
 chainlit run samples\04\app.py -w --port 8080
 
 # Manual endpoint configuration
-set BASE_URL=http://localhost:51211
+set BASE_URL=http://localhost:<port>
 set API_KEY=your-api-key
 chainlit run samples\04\app.py -w --port 8080
 ```
@@ -140,11 +141,11 @@ chainlit run samples\04\app.py -w --port 8080
 ### הדגמת WebGPU בדפדפן
 
 **תכונות:**
-- 🌐 **AI מובנה בדפדפן**: ללא צורך בשרת, פועל כולו בדפדפן
-- ⚡ **האצת WebGPU**: האצת חומרה כאשר זמינה
-- 🔒 **פרטיות מרבית**: הנתונים לעולם לא עוזבים את המכשיר שלך
-- 🎯 **ללא התקנה**: עובד בכל דפדפן תואם
-- 🔄 **התמודדות חלקה**: נופל ל-CPU אם WebGPU אינו זמין
+- 🌐 **בינה מלאכותית מובנית בדפדפן**: אין צורך בשרת, פועל כולו בדפדפן
+- ⚡ **האצת WebGPU**: האצת חומרה כשזמינה
+- 🔒 **פרטיות מרבית**: שום נתון אינו עוזב את המכשיר שלך
+- 🎯 **ללא התקנה**: פועל בכל דפדפן תואם
+- 🔄 **מעבר חלק לחלופה**: עובר לשימוש במעבד אם WebGPU אינו זמין
 
 **הפעלה:**
 ```cmd
@@ -153,50 +154,50 @@ python -m http.server 5173
 # Open http://localhost:5173
 ```
 
-### אינטגרציה עם Open WebUI
+### שילוב עם Open WebUI
 
 **תכונות:**
 - 🎨 **ממשק בסגנון ChatGPT**: ממשק מקצועי ומוכר
-- 👥 **תמיכה בריבוי משתמשים**: חשבונות משתמשים והיסטוריית שיחות
-- 📁 **עיבוד קבצים**: העלאה וניתוח מסמכים
-- 🔄 **מעבר בין מודלים**: מעבר קל בין מודלים שונים
-- 🐳 **פריסה עם Docker**: הגדרה מוכנה לייצור במיכלים
+- 👥 **תמיכה במספר משתמשים**: חשבונות משתמשים והיסטוריית שיחות
+- 📁 **עיבוד קבצים**: העלאה וניתוח של מסמכים
+- 🔄 **החלפת מודלים**: מעבר קל בין מודלים שונים
+- 🐳 **פריסה באמצעות Docker**: הגדרה מבוססת מכלים, מוכנה לייצור
 
 **הגדרה מהירה:**
 ```cmd
 docker run -d --name open-webui -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
-## הפניה להגדרות
+## מדריך עזר להגדרות
 
 ### משתני סביבה
 
 | משתנה | תיאור | ברירת מחדל | דוגמה |
-|-------|-------|------------|-------|
-| `MODEL` | כינוי המודל לשימוש | `phi-4-mini` | `qwen2.5-7b` |
-| `BASE_URL` | נקודת קצה של Foundry Local | זיהוי אוטומטי | `http://localhost:51211` |
-| `API_KEY` | מפתח API (אופציונלי למקומי) | `""` | `your-api-key` |
+|----------|-------------|---------|----------|
+| `MODEL` | כינוי המודל שבו יש להשתמש | `phi-4-mini` | `qwen2.5-7b` |
+| `BASE_URL` | נקודת הקצה של Foundry Local | זוהה אוטומטית | `http://localhost:<port>` |
+| `API_KEY` | מפתח API (אופציונלי לשימוש מקומי) | `""` | `your-api-key` |
 
 ## פתרון בעיות
 
 ### בעיות נפוצות
 
-**אפליקציית Chainlit:**
+**יישום Chainlit:**
 
-1. **שירות לא זמין:**
+1. **השירות אינו זמין:**
    ```cmd
    # Check Foundry Local status
-   foundry service status
-   foundry service ps
+   foundry server status
+   foundry status
    
-   # Validate API endpoint (note: port 51211)
-   curl http://localhost:51211/v1/models
+   # Validate API endpoint; replace <port> with the value from `foundry server status`.
+   curl http://localhost:<port>/v1/models
    ```
 
-2. **התנגשויות פורטים:**
+2. **התנגשויות בין יציאות:**
    ```cmd
    # Check what's using port 8080
    netstat -ano | findstr :8080
@@ -217,20 +218,20 @@ docker run -d --name open-webui -p 3000:8080 \
 
 **הדגמת WebGPU:**
 
-1. **WebGPU לא נתמך:**
-   - עדכון ל-Chrome/Edge גרסה 113+
-   - הפעלת WebGPU: `chrome://flags/#enable-unsafe-webgpu`
-   - בדיקת מצב GPU: `chrome://gpu`
-   - ההדגמה תעבור אוטומטית ל-CPU
+1. **אין תמיכה ב-WebGPU:**
+   - עדכנו ל-Chrome/או ל-Edge 113 ומעלה
+   - הפעילו את WebGPU: `chrome://flags/#enable-unsafe-webgpu`
+   - בדקו את מצב ה-GPU: `chrome://gpu`
+   - ההדגמה תעבור אוטומטית לשימוש במעבד
 
-2. **שגיאות טעינת מודל:**
-   - ודא חיבור לאינטרנט להורדת מודלים
-   - בדוק את קונסולת הדפדפן לשגיאות CORS
-   - ודא שאתה משרת דרך HTTP (לא file://)
+2. **שגיאות בטעינת המודל:**
+   - ודאו שיש חיבור לאינטרנט להורדת המודל
+   - בדקו אם יש שגיאות CORS במסוף הדפדפן
+   - ודאו שהאתר מוגש באמצעות HTTP (ולא באמצעות file://)
 
 **Open WebUI:**
 
-1. **חיבור נדחה:**
+1. **החיבור נדחה:**
    ```cmd
    # Check Docker is running
    docker --version
@@ -242,23 +243,23 @@ docker run -d --name open-webui -p 3000:8080 \
    docker logs open-webui
    ```
 
-2. **מודלים לא מופיעים:**
+2. **המודלים אינם מופיעים:**
    ```cmd
    # Verify Foundry Local endpoint
-   curl http://localhost:51211/v1/models
+   curl http://localhost:<port>/v1/models
    
    # Restart Open WebUI
    docker restart open-webui
    ```
 
-### רשימת בדיקות אימות
+### רשימת בדיקה לאימות
 
 ```cmd
 # ✅ 1. Foundry Local Setup
 foundry --version                    # Should show version
-foundry service status               # Should show "running"
+foundry server status               # Should show "running"
 foundry model list                   # Should show loaded models
-curl http://localhost:51211/v1/models  # Should return JSON
+curl http://localhost:<port>/v1/models  # Should return JSON
 
 # ✅ 2. Python Environment  
 python --version                     # Should be 3.10+
@@ -273,29 +274,29 @@ chainlit run samples\04\app.py -w --port 8080  # Should open browser
 
 ## שימוש מתקדם
 
-### אופטימיזציית ביצועים
+### מיטוב ביצועים
 
 **Chainlit:**
-- השתמש בתגובות זורמות לשיפור תחושת הביצועים
-- יישם pooling חיבורים לתמיכה בריבוי משתמשים
-- אחסן תגובות מודל לשאילתות חוזרות
-- עקוב אחר שימוש בזיכרון עם היסטוריות שיחה גדולות
+- השתמשו בהזרמה כדי לשפר את תחושת הביצועים
+- הטמיעו איגום חיבורים לתמיכה בעומס מקבילי גבוה
+- שמרו תגובות מודל במטמון עבור שאילתות חוזרות
+- עקבו אחר השימוש בזיכרון עם היסטוריות שיחה ארוכות
 
 **WebGPU:**
-- השתמש ב-WebGPU לפרטיות ומהירות מרבית
-- יישם כימות מודלים למודלים קטנים יותר
-- השתמש ב-Web Workers לעיבוד ברקע
-- אחסן מודלים מקומפלים באחסון הדפדפן
+- השתמשו ב-WebGPU לפרטיות ולמהירות מרביות
+- הטמיעו קוונטיזציה של מודלים כדי להקטין מודלים
+- השתמשו ב-Web Workers לעיבוד ברקע
+- שמרו מודלים שעברו הידור באחסון הדפדפן
 
 **Open WebUI:**
-- השתמש בנפחים מתמשכים להיסטוריית שיחות
-- הגדר מגבלות משאבים למיכל Docker
-- יישם אסטרטגיות גיבוי לנתוני משתמשים
-- הגדר פרוקסי הפוך לסיום SSL
+- השתמשו באמצעי אחסון מתמידים להיסטוריית השיחות
+- הגדירו מגבלות משאבים למכל Docker
+- הטמיעו אסטרטגיות גיבוי לנתוני משתמשים
+- הגדירו שרת proxy הפוך לסיום SSL
 
-### דפוסי אינטגרציה
+### תבניות שילוב
 
-**היברידי מקומי/ענן:**
+**מקומי היברידי/ענן:**
 ```python
 # Route based on complexity and privacy requirements
 async def intelligent_routing(prompt: str, metadata: dict):
@@ -307,7 +308,7 @@ async def intelligent_routing(prompt: str, metadata: dict):
         return await foundry_local_completion(prompt)  # Default local
 ```
 
-**צינור רב-מודלי:**
+**צינור עיבוד רב-מודלי:**
 ```python
 # Combine different AI capabilities
 async def analyze_document(file_path: str):
@@ -328,38 +329,40 @@ async def analyze_document(file_path: str):
 
 ### שיקולי אבטחה
 
-- **מפתחות API**: השתמש במשתני סביבה, לעולם אל תכתוב בקוד
-- **רשת**: השתמש ב-HTTPS בייצור, שקול VPN לגישה צוותית
-- **בקרת גישה**: יישם אימות עבור Open WebUI
-- **פרטיות נתונים**: בדוק אילו נתונים נשארים מקומיים ואילו עוברים לענן
-- **עדכונים**: שמור את Foundry Local והמיכלים מעודכנים
+- **מפתחות API**: השתמשו במשתני סביבה, לעולם אל תקודדו אותם ישירות
+- **רשת**: השתמשו ב-HTTPS בסביבת ייצור ושקלו VPN לגישה של הצוות
+- **בקרת גישה**: הטמיעו אימות משתמשים עבור Open WebUI
+- **פרטיות נתונים**: בצעו ביקורת כדי לבדוק אילו נתונים נשארים מקומיים ואילו נשלחים לענן
+- **עדכונים**: השאירו את Foundry Local ואת המכלים מעודכנים
 
 ### ניטור ותחזוקה
 
-- **בדיקות בריאות**: יישם ניטור נקודות קצה
-- **רישום**: רכז לוגים מכל הרכיבים
-- **מדדים**: עקוב אחר זמני תגובה, שיעורי שגיאות ושימוש במשאבים
+- **בדיקות תקינות**: הטמיעו ניטור של נקודות קצה
+- **רישום ביומן**: רכזו יומנים מכל הרכיבים
+- **מדדים**: עקבו אחר זמני תגובה, שיעורי שגיאות ושימוש במשאבים
 - **גיבוי**: גיבוי קבוע של נתוני שיחות והגדרות
 
 ## הפניות ומשאבים
 
 ### תיעוד
-- [תיעוד Chainlit](https://docs.chainlit.io/) - מדריך מלא למסגרת
-- [תיעוד Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) - תיעוד רשמי של Microsoft
-- [ONNX Runtime Web](https://onnxruntime.ai/docs/get-started/with-javascript/web.html) - אינטגרציית WebGPU
+- [תיעוד Chainlit](https://docs.chainlit.io/) - מדריך מלא למסגרת העבודה
+- [תיעוד Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) - התיעוד הרשמי של Microsoft
+- [ONNX Runtime Web](https://onnxruntime.ai/docs/get-started/with-javascript/web.html) - שילוב WebGPU
 - [תיעוד Open WebUI](https://docs.openwebui.com/) - הגדרות מתקדמות
 
-### קבצים לדוגמה
-- [`app.py`](../../../../../Module08/samples/04/app.py) - אפליקציית Chainlit לייצור
+### קובצי דוגמה
+- [`app.py`](../../../../../Module08/samples/04/app.py) - יישום Chainlit מוכן לייצור
 - [`chainlit_app.ipynb`](./chainlit_app.ipynb) - מחברת לימודית
-- [`webgpu-demo/`](../../../../../Module08/samples/04/webgpu-demo) - הסקת AI מבוססת דפדפן
-- [`open-webui-guide.md`](./open-webui-guide.md) - הגדרת Open WebUI מלאה
+- [`webgpu-demo/`](../../../../../Module08/samples/04/webgpu-demo) - הסקת מסקנות מבוססת בינה מלאכותית בדפדפן
+- [`open-webui-guide.md`](./open-webui-guide.md) - הגדרה מלאה של Open WebUI
 
 ### דוגמאות קשורות
-- [תיעוד מושב 4](../../04.CuttingEdgeModels.md) - מדריך מושב מלא
-- [דוגמאות Foundry Local](https://github.com/microsoft/foundry-local/tree/main/samples) - דוגמאות רשמיות
+- [תיעוד מפגש 4](../../04.CuttingEdgeModels.md) - מדריך מלא למפגש
+- [דוגמאות של Foundry Local](https://github.com/microsoft/foundry-local/tree/main/samples) - דוגמאות רשמיות
 
 ---
 
-**כתב ויתור**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס בינה מלאכותית [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עשויים להכיל שגיאות או אי דיוקים. המסמך המקורי בשפתו המקורית צריך להיחשב כמקור סמכותי. עבור מידע קריטי, מומלץ להשתמש בתרגום מקצועי על ידי אדם. איננו נושאים באחריות לאי הבנות או לפרשנויות שגויות הנובעות משימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

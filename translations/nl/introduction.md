@@ -1,210 +1,211 @@
-# Introductie tot Edge AI voor Beginners
+# Inleiding tot Edge AI voor beginners
 
-![Edge AI Introductie](../../translated_images/nl/cover.eb18d1b9605d754b.webp)
+![Inleiding tot Edge AI](../../translated_images/nl/cover.eb18d1b9605d754b.webp)
 
-Welkom bij jouw reis in **Edge Artificial Intelligence** – een revolutionaire aanpak die de kracht van AI direct brengt naar waar data wordt gecreëerd en beslissingen moeten worden genomen. Deze introductie legt de basis voor het begrijpen waarom Edge AI de toekomst van intelligente computing vertegenwoordigt en hoe je de implementatie ervan kunt beheersen.
+Welkom bij je kennismaking met **Edge Artificial Intelligence** – een revolutionaire aanpak die de kracht van AI rechtstreeks brengt naar de plek waar gegevens worden gemaakt en beslissingen moeten worden genomen. Deze inleiding legt de basis om te begrijpen waarom Edge AI de toekomst van intelligent computergebruik vertegenwoordigt en hoe je de implementatie ervan onder de knie krijgt.
 
 ## Wat is Edge AI?
 
-Edge AI betekent een fundamentele verschuiving van traditionele cloud-gebaseerde AI-verwerking naar **lokale, on-device intelligentie**. In plaats van data naar verre servers te sturen, verwerkt Edge AI informatie direct op edge-apparaten – smartphones, IoT-sensoren, industriële apparatuur, autonome voertuigen en embedded systemen.
+Edge AI betekent een fundamentele verschuiving van traditionele AI-verwerking in de cloud naar **lokale intelligentie op het apparaat**. In plaats van gegevens naar servers op afstand te sturen, verwerkt Edge AI informatie rechtstreeks op edge-apparaten: smartphones, IoT-sensoren, industriële apparatuur, autonome voertuigen en embedded systemen.
 
-### Het Edge AI Paradigma
+### Het Edge AI-paradigma
 
 ```
 Traditional AI:     Device → Cloud → Processing → Response → Device
 Edge AI:           Device → Local Processing → Immediate Response
 ```
 
-Deze paradigmaverschuiving elimineert de reis naar de cloud en maakt het volgende mogelijk:
-- **Directe reacties** (sub-millisecond latentie)
-- **Verbeterde privacy** (data verlaat het apparaat niet)
-- **Betrouwbare werking** (werkt zonder internetverbinding)
-- **Lagere kosten** (minimale bandbreedte en cloud computing gebruik)
+Wanneer een toepassing lokaal inferentie uitvoert in plaats van een clouddienst aan te roepen, kan die de heen-en-terugreis over het netwerk vermijden:
+- **Lagere latentie** wanneer het model en de benodigde gegevens lokaal beschikbaar zijn; de werkelijke reactietijd is afhankelijk van het apparaat en de werklast
+- **Meer controle over gegevens** omdat een toepassing deze lokaal kan verwerken in plaats van ze naar een clouddienst te sturen
+- **Offline werken** wanneer de toepassing, het model en de afhankelijkheden ervan geen netwerkverbinding vereisen
+- **Minder gegevensoverdracht** en mogelijk minder gebruik van cloudcomputing, afgezet tegen de kosten van lokale hardware, energie en onderhoud
 
-## Waarom Edge AI Nu Belangrijk Is
+## Waarom Edge AI nu belangrijk is
 
-### De Perfecte Storm van Innovatie
+### De perfecte storm van innovatie
 
-Drie technologische trends zijn samengekomen om Edge AI niet alleen mogelijk, maar essentieel te maken:
+Drie technologische trends zijn samengekomen en maken Edge AI niet alleen mogelijk, maar ook essentieel:
 
-1. **Hardware Revolutie**: Moderne chipsets (Apple Silicon, Qualcomm Snapdragon, NVIDIA Jetson) bevatten AI-versnelling in compacte, energiezuinige pakketten.
-2. **Modeloptimalisatie**: Kleine Taalmodellen (SLMs) zoals Phi-4, Gemma en Mistral leveren 80-90% van de prestaties van grote modellen in slechts 10-20% van de grootte.
-3. **Vraag uit de praktijk**: Industrieën vereisen directe, private en betrouwbare AI die cloudoplossingen niet kunnen bieden.
+1. **Hardwarerevolutie**: Moderne chipsets (Apple Silicon, Qualcomm Snapdragon, NVIDIA Jetson) pakken nu AI-versnelling in compacte, energiezuinige modules
+2. **Modeloptimalisatie**: Kleine taalmodellen (SLM's) kunnen de implementatievereisten verlagen, maar de kwaliteit en het gebruik van middelen zijn afhankelijk van het model, de taak, de hardware en de optimalisatiemethode
+3. **Vraag vanuit de praktijk**: Sectoren hebben behoefte aan onmiddellijke, private en betrouwbare AI die cloudoplossingen niet kunnen bieden
 
-### Kritieke Zakelijke Drijfveren
+### Cruciale zakelijke drijfveren
 
-**Privacy & Compliance**
-- Gezondheidszorg: Patiëntgegevens moeten lokaal blijven (HIPAA-compliance)
-- Financiën: Transactieverwerking vereist datasoevereiniteit
-- Productie: Bedrijfsprocessen moeten beschermd worden tegen blootstelling
+**Privacy en naleving**
+- Gezondheidszorg: bescherm patiëntgegevens en voldoe aan de vereisten die gelden voor de organisatie en implementatie
+- Financiën: pas vereisten voor gegevensbeheer en gegevensresidentie toe op transactieverwerking
+- Productie: bescherm operationele en bedrijfseigen gegevens tegen onbevoegde toegang
 
 **Prestatievereisten**
-- Autonome voertuigen: Levenskritieke beslissingen in milliseconden
-- Industriële automatisering: Real-time kwaliteitscontrole en veiligheidsmonitoring
-- Gaming & AR/VR: Immersieve ervaringen vereisen nul waarneembare latentie
+- Autonome voertuigen: beslissingen die binnen milliseconden van levensbelang zijn
+- Industriële automatisering: realtime kwaliteitscontrole en veiligheidsbewaking
+- Gaming en AR/VR: meeslepende ervaringen vereisen nul waarneembare latentie
 
-**Economische Efficiëntie**
-- Telecommunicatie: Lokale verwerking van miljoenen IoT-sensorlezingen
-- Retail: In-store analytics zonder enorme bandbreedtekosten
-- Slimme steden: Gedistribueerde intelligentie over duizenden apparaten
+**Kostenefficiëntie**
+- Telecommunicatie: miljoenen IoT-sensormetingen lokaal verwerken
+- Detailhandel: analyses in de winkel zonder enorme bandbreedtekosten
+- Slimme steden: gedistribueerde intelligentie op duizenden apparaten
 
-## Industrieën Getransformeerd door Edge AI
+## Sectoren die door Edge AI veranderen
 
-### 🏭 **Productie & Industrie 4.0**
-- **Voorspellend Onderhoud**: AI-modellen op industriële apparatuur voorspellen storingen voordat ze optreden.
-- **Kwaliteitscontrole**: Real-time detectie van defecten op productielijnen.
-- **Veiligheidsmonitoring**: Directe detectie en reactie op gevaren.
-- **Supply Chain**: Intelligente voorraadbeheer op elk knooppunt.
+### 🏭 **Productie en Industrie 4.0**
+- **Voorspellend onderhoud**: AI-modellen op industriële apparatuur voorspellen storingen voordat ze optreden
+- **Kwaliteitscontrole**: Realtime detectie van defecten op productielijnen
+- **Veiligheidsbewaking**: Onmiddellijke detectie van gevaren en reactie daarop
+- **Toeleveringsketen**: Intelligent voorraadbeheer op elk knooppunt
 
-**Impact in de praktijk**: Siemens gebruikt Edge AI voor voorspellend onderhoud, waardoor stilstand met 30-50% wordt verminderd en onderhoudskosten met 25%.
+**Praktijkvoorbeeld**: Een lokaal model kan sensorgegevens van apparatuur analyseren en helpen situaties te signaleren die een onderhoudsteam moet onderzoeken.
 
-### 🏥 **Gezondheidszorg & Medische Apparaten**
-- **Diagnostische Beeldvorming**: AI-gestuurde analyse van röntgenfoto's en MRI's op locatie.
-- **Patiëntmonitoring**: Continue gezondheidsbeoordeling via draagbare apparaten.
-- **Chirurgische Assistentie**: Real-time begeleiding tijdens procedures.
-- **Geneesmiddelenontwikkeling**: Lokale verwerking van moleculaire simulaties.
+### 🏥 **Gezondheidszorg en medische apparatuur**
+- **Diagnostische beeldvorming**: AI-gestuurde analyse van röntgen- en MRI-beelden op de zorglocatie
+- **Patiëntbewaking**: Continue beoordeling van de gezondheid via draagbare apparaten
+- **Chirurgische ondersteuning**: Realtime begeleiding tijdens ingrepen
+- **Geneesmiddelenonderzoek**: Lokale verwerking van moleculaire simulaties
 
-**Impact in de praktijk**: Philips' Edge AI-oplossingen stellen radiologen in staat om aandoeningen 40% sneller te diagnosticeren met behoud van 99% nauwkeurigheid.
+**Praktijkvoorbeeld**: Een beeldvormingsworkflow kan een model in de buurt van het apparaat uitvoeren om beelden te helpen prioriteren voor klinische beoordeling. Elk klinisch gebruik vereist passende validatie en toezicht.
 
-### 🚗 **Autonome Systemen & Transport**
-- **Zelfrijdende Voertuigen**: Beslissingen in fracties van seconden voor navigatie en veiligheid.
-- **Verkeersbeheer**: Intelligente kruispuntcontrole en stroomoptimalisatie.
-- **Vlootbeheer**: Real-time routeoptimalisatie en voertuigmonitoring.
-- **Logistiek**: Autonome magazijnrobots en bezorgsystemen.
+### 🚗 **Autonome systemen en transport**
+- **Zelfrijdende voertuigen**: Besluitvorming in een fractie van een seconde voor navigatie en veiligheid
+- **Verkeersbeheer**: Intelligente regeling van kruispunten en verkeersstromen
+- **Wagenparkbeheer**: Realtime routeoptimalisatie en bewaking van de voertuigconditie
+- **Logistiek**: Autonome magazijnrobots en bezorgsystemen
 
-**Impact in de praktijk**: Tesla's Full Self-Driving systeem verwerkt sensorgegevens lokaal en neemt meer dan 40 beslissingen per seconde voor veilige autonome navigatie.
+**Praktijkvoorbeeld**: Een voertuig kan sensorgegevens lokaal verwerken ter ondersteuning van navigatie- en rijhulpfuncties. Veiligheidskritische systemen vereisen grondige validatie.
 
-### 🏙️ **Slimme Steden & Infrastructuur**
-- **Openbare Veiligheid**: Real-time dreigingsdetectie en noodrespons.
-- **Energiebeheer**: Optimalisatie van slimme netwerken en integratie van hernieuwbare energie.
-- **Milieumonitoring**: Luchtkwaliteit, geluidsoverlast en klimaatbewaking.
-- **Stedelijke Planning**: Analyse van verkeersstromen en infrastructuuroptimalisatie.
+### 🏙️ **Slimme steden en infrastructuur**
+- **Openbare veiligheid**: Realtime dreigingsdetectie en noodhulp
+- **Energiebeheer**: Optimalisatie van slimme elektriciteitsnetten en integratie van hernieuwbare energie
+- **Milieubewaking**: Luchtkwaliteit, geluidsoverlast en klimaatmonitoring
+- **Stadsplanning**: Analyse van verkeersstromen en optimalisatie van infrastructuur
 
-**Impact in de praktijk**: Singapore's slimme stad-initiatief gebruikt meer dan 100.000 Edge AI-sensoren voor verkeersbeheer, waardoor reistijden met 25% worden verminderd.
+**Praktijkvoorbeeld**: Een verkeerssysteem kan camera- of sensorgegevens lokaal verwerken en alleen de informatie delen die nodig is voor verkeersbeheer.
 
-### 📱 **Consumententechnologie & Mobiel**
-- **Smartphone AI**: Verbeterde fotografie, spraakassistenten en personalisatie.
-- **Slimme Huizen**: Intelligente automatisering en beveiligingssystemen.
-- **Draagbare Apparaten**: Gezondheidsmonitoring en fitnessoptimalisatie.
-- **Gaming**: Real-time grafische verbeteringen en gameplay-optimalisatie.
+### 📱 **Consumententechnologie en mobiel**
+- **AI op smartphones**: Verbeterde fotografie, spraakassistenten en personalisatie
+- **Slimme woningen**: Intelligente automatiserings- en beveiligingssystemen
+- **Draagbare apparaten**: Gezondheidsbewaking en fitnessoptimalisatie
+- **Gaming**: Realtime verbetering van graphics en optimalisatie van gameplay
 
-**Impact in de praktijk**: Apple's Neural Engine verwerkt 15,8 biljoen operaties per seconde lokaal, waardoor functies zoals real-time taalvertaling en computationele fotografie mogelijk worden.
+**Praktijkvoorbeeld**: Telefoons en pc's kunnen beeld- en taalmodellen lokaal uitvoeren voor functies zoals beeldverbetering of vertaling.
 
-## Kleine Taalmodellen: De Motor van Edge AI
+## Kleine taalmodellen: de motor van Edge AI
 
-### Wat Zijn Kleine Taalmodellen (SLMs)?
+### Wat zijn kleine taalmodellen (SLM's)?
 
-SLMs zijn **gecomprimeerde, geoptimaliseerde versies** van grote taalmodellen, specifiek ontworpen voor edge-implementatie:
+Kleine taalmodellen (SLM's) zijn taalmodellen die zijn ontworpen of aangepast om minder middelen te gebruiken dan veel grote taalmodellen. De grootte en mogelijkheden verschillen per model:
 
-- **Phi-4**: 14B parameters, geoptimaliseerd voor redeneren en codegeneratie.
-- **Gemma 2B/7B**: Google's efficiënte modellen voor diverse NLP-taken.
-- **Mistral-7B**: Hoogpresterend model met commercieel-vriendelijke licentie.
-- **Qwen Series**: Alibaba's meertalige modellen geoptimaliseerd voor mobiele implementatie.
+- **Phi-4**: Een model uit een familie met 14B parameters, ontworpen voor redeneer- en taaltaken
+- **Gemma 3**: De modelfamilie van Google, met verschillende groottes en mogelijkheden per variant
+- **Mistral**: Een familie van taalmodellen; controleer de licentie en implementatievereisten van het geselecteerde model
+- **Qwen**: Een meertalige modelfamilie waarvan de mogelijkheden en licenties per versie verschillen
 
-### Het Voordeel van SLMs
+### De voordelen van SLM's
 
-| Eigenschap | Grote Taalmodellen | Kleine Taalmodellen |
-|------------|--------------------|--------------------|
-| **Grootte** | 70B-405B parameters | 1B-14B parameters |
-| **Geheugen** | 40-200GB RAM | 2-16GB RAM |
-| **Inference Snelheid** | 2-10 seconden | 50-500ms |
-| **Implementatie** | High-end servers | Smartphones, embedded apparaten |
-| **Kosten** | $1000s/maand | Eenmalige hardwarekosten |
-| **Privacy** | Data naar cloud gestuurd | Verwerking blijft lokaal |
+| Eigenschap | Grote taalmodellen | Kleine taalmodellen |
+|------------|----------------------|----------------------|
+| **Grootte** | Vaak groot, maar afhankelijk van het model | Vaak kleiner, maar afhankelijk van het model |
+| **Geheugen** | Afhankelijk van het model, de context en de configuratie van de serving | Afhankelijk van het model, de kwantisering, de context en de runtime |
+| **Inferentiesnelheid** | Meet dit voor het model en de werklast | Meet dit op het doelapparaat en voor de werklast |
+| **Implementatie** | Doorgaans gehost op servers | Kan draaien op pc's, telefoons of embedded apparaten die aan de vereisten voldoen |
+| **Kosten** | Kan doorlopende hosting- en gebruikskosten omvatten | Vermijdt sommige kosten voor inferentie in de cloud, maar gebruikt nog steeds lokale hardware en energie |
+| **Privacy** | De omgang met gegevens is afhankelijk van de dienst en configuratie | Lokale verwerking kan gegevens op het apparaat houden als de toepassing daarvoor is geconfigureerd |
 
-### Prestatierealiteit
+### Een realistische blik op prestaties
 
-Moderne SLMs bereiken opmerkelijke capaciteiten:
-- **90% van GPT-3.5 prestaties** in veel taken.
-- **Real-time conversatie** mogelijkheden.
-- **Codegeneratie en debugging**.
-- **Meertalige vertaling**.
-- **Documentanalyse en samenvatting**.
+SLM's kunnen nuttig werk verrichten op hardware met beperkte middelen, maar er is geen prestatiecijfer dat voor alle modellen en taken geldt. Vergelijk kandidaten met representatieve prompts en meet de latentie, kwaliteit en het gebruik van middelen op de hardware waarop je wilt implementeren.
+
+Afhankelijk van het model en de runtime kunnen SLM-toepassingen conversatie, hulp bij programmeren, vertaling en documentsamenvattingen ondersteunen.
 
 ## Leerdoelen
 
-Door het voltooien van deze EdgeAI voor Beginners cursus, zul je:
+Na afronding van deze cursus Edge AI voor beginners kun je:
 
-### 🎯 **Fundamentele Kennis**
-- De technische en zakelijke drijfveren achter Edge AI adoptie begrijpen.
-- Edge- versus cloud-AI-architecturen vergelijken en hun geschikte gebruiksscenario's identificeren.
-- De kenmerken en capaciteiten van verschillende SLM-families analyseren.
-- De hardwarevereisten voor Edge AI-implementatie identificeren.
+### 🎯 **Basiskennis**
+- De technische en zakelijke drijfveren achter de invoering van Edge AI begrijpen
+- Edge- en cloud-AI-architecturen en de geschikte gebruikssituaties ervoor vergelijken
+- De kenmerken en mogelijkheden van verschillende SLM-families herkennen
+- De hardwarevereisten voor de implementatie van edge AI analyseren
 
-### 🛠️ **Technische Vaardigheden**
-- SLMs implementeren op diverse platforms (Windows, mobiel, embedded, cloud-edge hybride).
-- Modellen optimaliseren voor edge-beperkingen met quantisatie, pruning en compressie.
-- Productieklare Edge AI-toepassingen implementeren met monitoring en schaalbaarheid.
-- Multi-agent systemen en functie-aanroepkaders bouwen voor complexe workflows.
+### 🛠️ **Technische vaardigheden**
+- SLM's implementeren op uiteenlopende platforms (Windows, mobiel, embedded, hybride cloud-edge)
+- Modellen optimaliseren voor edge-beperkingen met kwantisering, pruning en compressie
+- Productieklare Edge AI-toepassingen met bewaking en schaalbaarheid implementeren
+- Multi-agentsystemen en frameworks voor functieaanroepen bouwen voor complexe workflows
 
-### 🏗️ **Praktische Implementatie**
-- Chattoepassingen maken met lokaal modelwisselen en conversatiebeheer.
-- RAG (Retrieval-Augmented Generation) systemen ontwikkelen met lokale documentverwerking.
-- Modelrouters bouwen die intelligent kiezen tussen gespecialiseerde AI-modellen.
-- API-kaders ontwerpen met streaming, gezondheidsmonitoring en foutafhandeling.
+### 🏗️ **Praktische implementatie**
+- Chattoepassingen maken met lokale modelwisseling en gespreksbeheer
+- RAG ontwikkelen (Retrieval-Augmented Generation) systemen met lokale documentverwerking
+- Modelrouters bouwen die op intelligente wijze kiezen tussen gespecialiseerde AI-modellen
+- API-frameworks ontwerpen met streaming, statusbewaking en foutafhandeling
 
-### 🚀 **Productie-implementatie**
-- SLMOps-pijplijnen opzetten voor modelversiebeheer, testen en implementatie.
-- Beveiligingsbest practices implementeren voor Edge AI-toepassingen.
-- Schaalbare architecturen ontwerpen die edge- en cloudverwerking balanceren.
-- Monitoring- en onderhoudsstrategieën creëren voor productie Edge AI-systemen.
+### 🚀 **Implementatie in productie**
+- SLMOps-pipelines opzetten voor modelversiebeheer, testen en implementatie
+- Best practices voor beveiliging van edge-AI-toepassingen implementeren
+- Schaalbare architecturen ontwerpen die edge- en cloudverwerking in balans brengen
+- Bewakings- en onderhoudsstrategieën opstellen voor edge-AI-systemen in productie
 
 ## Leerresultaten
 
-Na voltooiing van de cursus ben je uitgerust om:
+Na afloop van de cursus kun je:
 
-### **Technische Beheersing**
-✅ **Productieklare Edge AI-oplossingen implementeren** op Windows, mobiel en embedded platforms  
-✅ **AI-modellen optimaliseren voor edge-beperkingen** met 75% groottevermindering en 85% prestatiebehoud  
-✅ **Intelligente agentensystemen bouwen** met functie-aanroep en multi-model orkestratie  
-✅ **Schaalbare edge-cloud hybride architecturen creëren** voor zakelijke toepassingen  
+### **Technische beheersing**
+✅ **Productieklare Edge AI-oplossingen implementeren** op Windows-, mobiele en embedded platforms  
+✅ **Modeloptimalisaties voor edge-beperkingen beoordelen**, waaronder de effecten op omvang, latentie en taakuitvoering
+✅ **Intelligente agentsystemen bouwen** met functieaanroepen en orkestratie van meerdere modellen  
+✅ **Schaalbare hybride edge-cloudarchitecturen maken** voor bedrijfstoepassingen
 
-### **Toepassingen in de Industrie**
+### **Toepassingen in de sector**
 ✅ **Productieoplossingen ontwerpen** voor voorspellend onderhoud en kwaliteitscontrole  
-✅ **Gezondheidszorgtoepassingen ontwikkelen** met privacy-compliant patiëntgegevensverwerking  
-✅ **Automotivesystemen bouwen** voor real-time besluitvorming en veiligheid  
-✅ **Slimme stadsinfrastructuur creëren** voor verkeer, veiligheid en milieumonitoring  
+✅ **Zorgtoepassingen ontwikkelen** met privacyconforme verwerking van patiëntgegevens  
+✅ **Systemen voor de auto-industrie bouwen** voor realtime besluitvorming en veiligheid  
+✅ **Infrastructuur voor slimme steden creëren** voor verkeers-, veiligheids- en milieubewaking
 
-### **Carrièreontwikkeling**
-✅ **EdgeAI Solutions Architect**: Ontwerp uitgebreide Edge AI-strategieën  
-✅ **ML Engineer (Edge Specialisatie)**: Optimaliseer en implementeer modellen voor edge-omgevingen  
-✅ **IoT AI Developer**: Creëer intelligente IoT-systemen met lokale verwerking  
-✅ **Mobile AI Developer**: Bouw AI-aangedreven mobiele toepassingen met lokale inference  
+### **Loopbaanontwikkeling**
+✅ **EdgeAI-oplossingsarchitect**: Uitgebreide Edge AI-strategieën ontwerpen  
+✅ **ML-engineer (Specialisatie in Edge)**: Modellen optimaliseren en implementeren voor edge-omgevingen  
+✅ **IoT AI-ontwikkelaar**: Intelligente IoT-systemen met lokale verwerking creëren  
+✅ **Mobiele AI-ontwikkelaar**: AI-gestuurde mobiele toepassingen met lokale inferentie bouwen
 
-## Cursusstructuur
+## Cursusopbouw
 
-Deze cursus volgt een **progressieve beheersingsaanpak**:
+Deze cursus volgt een **stapsgewijze aanpak om expertise op te bouwen**:
 
 ### **Fase 1: Basis** (Modules 01-02)
-Conceptueel begrip opbouwen en modelfamilies verkennen.
+Bouw conceptueel begrip op en verken modelfamilies
 
 ### **Fase 2: Implementatie** (Modules 03-04) 
-Beheersing van implementatie- en optimalisatietechnieken.
+Beheers implementatie- en optimalisatietechnieken
 
 ### **Fase 3: Productie** (Modules 05-06)
-SLMOps en geavanceerde agentenkaders leren.
+Leer over SLMOps en geavanceerde agentframeworks
 
 ### **Fase 4: Specialisatie** (Modules 07-08)
-Platformspecifieke implementatie en uitgebreide voorbeelden.
+Platformspecifieke implementatie en uitgebreide voorbeelden
 
-## Succesindicatoren
+## Succescriteria
 
-Volg je voortgang met deze concrete resultaten:
+Houd je voortgang bij met deze concrete resultaten:
 
-- **Portfolio Projecten**: 10+ productieklare toepassingen in meerdere industrieën.
-- **Prestatiebenchmarks**: Modellen draaien met <500ms inference tijd op edge-apparaten.
-- **Implementatiedoelen**: Toepassingen draaien op Windows, mobiel en embedded platforms.
-- **Zakelijke gereedheid**: Oplossingen met monitoring-, schaalbaarheids- en beveiligingskaders.
+- **Portfolio-projecten**: Voltooi en documenteer een of meer voorbeeldtoepassingen
+- **Prestatiebenchmarks**: Meet de model-latentie en het gebruik van middelen op het edge-apparaat van je keuze
+- **Doelplatforms**: Toepassingen die draaien op Windows-, mobiele en embedded platforms
+- **Klaar voor ondernemingen**: Oplossingen met kaders voor bewaking, schaalbaarheid en beveiliging
 
 ## Aan de slag
 
-Klaar om je begrip van AI-implementatie te transformeren? Jouw reis begint met **[Module 01: EdgeAI Fundamentals](./Module01/README.md)**, waar je de technische fundamenten verkent die Edge AI mogelijk maken en praktijkvoorbeelden van marktleiders onderzoekt.
+Klaar om je inzicht in de implementatie van AI te transformeren? Je begint je reis met **[Module 01: Basisbeginselen van EdgeAI](./Module01/README.md)**, waarin je de technische grondslagen onderzoekt die Edge AI mogelijk maken en praktijkvoorbeelden van toonaangevende bedrijven bestudeert.
 
-**Volgende Stap**: [📚 Module 01 - EdgeAI Fundamentals →](./Module01/README.md)
-
----
-
-**De toekomst van AI is lokaal, direct en privé. Beheers Edge AI om de volgende generatie intelligente toepassingen te bouwen.**
+**Volgende stap**: [📚 Module 01 - Basisbeginselen van EdgeAI →](./Module01/README.md)
 
 ---
 
+**De toekomst van AI is lokaal, onmiddellijk en privé. Beheers Edge AI om de volgende generatie intelligente toepassingen te bouwen.**
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

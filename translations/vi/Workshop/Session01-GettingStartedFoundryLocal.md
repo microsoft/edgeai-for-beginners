@@ -2,35 +2,41 @@
 
 ## Tóm tắt
 
-Học cách cài đặt, cấu hình và chạy các mô hình AI đầu tiên của bạn bằng Microsoft Foundry Local. Buổi thực hành này cung cấp hướng dẫn từng bước về suy luận cục bộ, từ cài đặt đến xây dựng ứng dụng chat đầu tiên của bạn sử dụng các mô hình như Phi-4, Qwen và DeepSeek.
+Tìm hiểu cách cài đặt, cấu hình và chạy các mô hình AI đầu tiên bằng Microsoft Foundry Local. Buổi thực hành này giới thiệu từng bước về suy luận cục bộ, từ cài đặt đến xây dựng ứng dụng trò chuyện đầu tiên bằng các mô hình như Phi-4, Qwen và DeepSeek.
+
+**Trạng thái phát hành:** Foundry Local là sản phẩm GA, nhưng gói SDK Python hiện tại
+được phân loại là Alpha trên PyPI và CLI đang ở trạng thái Preview. Hội thảo này
+sử dụng gói SDK hiện tại trong các ví dụ; hãy kiểm tra [trạng thái gói](https://pypi.org/project/foundry-local-sdk/)
+và [vòng đời CLI](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+trước khi sử dụng các giao diện đó trong môi trường sản xuất.
 
 ## Mục tiêu học tập
 
-Sau buổi học này, bạn sẽ:
+Đến cuối buổi này, bạn sẽ có thể:
 
-- **Cài đặt và cấu hình**: Thiết lập Foundry Local với xác minh cài đặt đúng cách
-- **Thành thạo thao tác CLI**: Sử dụng Foundry Local CLI để quản lý và triển khai mô hình
-- **Chạy mô hình đầu tiên**: Triển khai và tương tác thành công với một mô hình AI cục bộ
-- **Xây dựng ứng dụng chat**: Tạo ứng dụng chat cơ bản sử dụng Foundry Local Python SDK
-- **Hiểu AI cục bộ**: Nắm vững các nguyên tắc cơ bản về suy luận cục bộ và quản lý mô hình
+- **Cài đặt và cấu hình**: Thiết lập Foundry Local và xác minh cài đặt chính xác
+- **Thành thạo thao tác CLI**: Sử dụng CLI Foundry Local để quản lý và triển khai mô hình
+- **Chạy mô hình đầu tiên**: Triển khai thành công và tương tác với một mô hình AI cục bộ
+- **Xây dựng ứng dụng trò chuyện**: Tạo ứng dụng trò chuyện cơ bản bằng SDK Python của Foundry Local
+- **Tìm hiểu AI cục bộ**: Nắm được những kiến thức cơ bản về suy luận cục bộ và quản lý mô hình
 
-## Yêu cầu trước
+## Điều kiện tiên quyết
 
 ### Yêu cầu hệ thống
 
-- **Windows**: Windows 11 (22H2 hoặc mới hơn) HOẶC **macOS**: macOS 11+ (hỗ trợ hạn chế)
-- **RAM**: Tối thiểu 8GB, khuyến nghị 16GB+
-- **Dung lượng lưu trữ**: Tối thiểu 10GB trống cho các mô hình
-- **Python**: Phiên bản 3.10 hoặc mới hơn
-- **Quyền quản trị**: Quyền quản trị để cài đặt
+- **Windows**: Windows 11 (22H2 trở lên) HOẶC **macOS**: macOS 11 trở lên (hỗ trợ hạn chế)
+- **RAM**: Tối thiểu 8GB, khuyến nghị từ 16GB trở lên
+- **Dung lượng lưu trữ**: Còn trống từ 10GB để lưu mô hình
+- **Python**: Đã cài đặt phiên bản 3.11 trở lên
+- **Quyền quản trị viên**: Cần có quyền quản trị viên để cài đặt
 
 ### Môi trường phát triển
 
-- Visual Studio Code với phần mở rộng Python (khuyến nghị)
-- Truy cập dòng lệnh (PowerShell trên Windows, Terminal trên macOS)
-- Git để clone các kho lưu trữ (tùy chọn)
+- Visual Studio Code với phần mở rộng Python (được khuyến nghị)
+- Quyền truy cập dòng lệnh (PowerShell trên Windows, Terminal trên macOS)
+- Git để sao chép kho lưu trữ (không bắt buộc)
 
-## Quy trình workshop (30 phút)
+## Lịch trình hội thảo (30 phút)
 
 ### Bước 1: Cài đặt Foundry Local (5 phút)
 
@@ -43,14 +49,14 @@ Cài đặt Foundry Local bằng trình quản lý gói Windows:
 winget install Microsoft.FoundryLocal
 ```
 
-Lựa chọn khác: Tải xuống trực tiếp từ [Microsoft Learn](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
+Cách khác: Tải trực tiếp từ [Microsoft Learn](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
 
 #### Cài đặt trên macOS (Hỗ trợ hạn chế)
 
-> [!NOTE] 
-> Hỗ trợ macOS hiện đang trong giai đoạn thử nghiệm. Kiểm tra tài liệu chính thức để biết thông tin mới nhất.
+> [!NOTE]
+> Hiện tại, hỗ trợ macOS đang ở giai đoạn xem trước. Hãy xem tài liệu chính thức để biết thông tin mới nhất về khả năng cung cấp.
 
-Nếu có sẵn, cài đặt bằng Homebrew:
+Nếu có thể, hãy cài đặt bằng Homebrew:
 
 ```bash
 # If Homebrew formula is available
@@ -63,13 +69,13 @@ tar -xzf foundry-local.tar.gz
 sudo ./install.sh
 ```
 
-**Lựa chọn khác cho người dùng macOS:**
-- Sử dụng máy ảo Windows 11 (Parallels/UTM) và làm theo các bước trên Windows
-- Chạy qua container nếu có và cấu hình `FOUNDRY_LOCAL_ENDPOINT`
+**Cách khác dành cho người dùng macOS:**
+- Sử dụng máy ảo Windows 11 (Parallels/UTM) và làm theo các bước dành cho Windows
+- Chạy bằng container nếu có và cấu hình `FOUNDRY_LOCAL_ENDPOINT`
 
 ### Bước 2: Xác minh cài đặt (3 phút)
 
-Sau khi cài đặt, khởi động lại terminal của bạn và xác minh Foundry Local hoạt động:
+Sau khi cài đặt, hãy khởi động lại terminal và xác minh Foundry Local hoạt động:
 
 ```powershell
 # Check if Foundry Local is installed correctly
@@ -79,11 +85,11 @@ foundry --version
 foundry --help
 ```
 
-Kết quả mong đợi sẽ hiển thị thông tin phiên bản và các lệnh có sẵn.
+Kết quả dự kiến sẽ hiển thị thông tin phiên bản và các lệnh khả dụng.
 
 ### Bước 3: Thiết lập môi trường Python (5 phút)
 
-Tạo môi trường Python chuyên dụng cho workshop này:
+Tạo một môi trường Python riêng cho hội thảo này:
 
 **Windows:**
 ```powershell
@@ -95,7 +101,7 @@ py -m venv .venv
 
 # Upgrade pip and install dependencies
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 **macOS/Linux:**
@@ -108,34 +114,34 @@ source .venv/bin/activate
 
 # Upgrade pip and install dependencies
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-### Bước 4: Chạy mô hình đầu tiên của bạn (7 phút)
+### Bước 4: Chạy mô hình đầu tiên (7 phút)
 
-Bây giờ hãy chạy mô hình AI đầu tiên của chúng ta cục bộ!
+Bây giờ, hãy chạy mô hình AI đầu tiên ngay trên máy của chúng ta!
 
 #### Bắt đầu với Phi-4 Mini (Mô hình đầu tiên được khuyến nghị)
 
 ```powershell
-# Download and start phi-4-mini (lightweight, fast)
-foundry model run phi-4-mini
+# Download and start qwen3-0.6b (small CPU model)
+foundry run qwen3-0.6b
 
 # Test the model with a simple prompt
-foundry model run phi-4-mini --prompt "Hello, introduce yourself in one sentence"
+foundry complete qwen3-0.6b "Hello, introduce yourself in one sentence"
 ```
 
 > [!TIP]
-> Lệnh này tải xuống mô hình (lần đầu tiên) và tự động khởi động dịch vụ Foundry Local.
+> Lệnh này sẽ tải mô hình xuống (lần đầu tiên) và tự động khởi động dịch vụ Foundry Local.
 
-#### Kiểm tra những gì đang chạy
+#### Kiểm tra các tiến trình đang chạy
 
 ```powershell
 # List available models (shows downloaded models)
 foundry model list
 
 # Check service status
-foundry service status
+foundry server status
 
 # See what models are cached locally
 foundry cache list
@@ -143,73 +149,82 @@ foundry cache list
 
 #### Thử các mô hình khác
 
-Khi phi-4-mini hoạt động, hãy thử nghiệm với các mô hình khác:
+Sau khi phi-4-mini hoạt động, hãy thử nghiệm với các mô hình khác:
 
 ```powershell
 # Larger model with better capabilities
-foundry model run gpt-oss-20b --prompt "Explain edge AI in simple terms"
+foundry complete gpt-oss-20b "Explain edge AI in simple terms"
 
 # Fast, efficient model
-foundry model run qwen2.5-0.5b --prompt "What are the benefits of local AI inference?"
+foundry complete qwen2.5-0.5b "What are the benefits of local AI inference?"
 ```
 
-### Bước 5: Xây dựng ứng dụng chat đầu tiên của bạn (10 phút)
+### Bước 5: Xây dựng ứng dụng trò chuyện đầu tiên (10 phút)
 
-Bây giờ hãy tạo một ứng dụng Python sử dụng các mô hình mà chúng ta vừa khởi động.
+Bây giờ, hãy tạo một ứng dụng Python sử dụng các mô hình vừa khởi động.
 
-#### Tạo script chat
+#### Tạo tập lệnh trò chuyện
 
-Tạo một file mới tên là `my_first_chat.py` (hoặc sử dụng mẫu được cung cấp):
+Tạo một tệp mới có tên `my_first_chat.py` (hoặc sử dụng ví dụ được cung cấp):
 
 ```python
 #!/usr/bin/env python3
 """
 My First Foundry Local Chat Application
-Using FoundryLocalManager for automatic service management
+Using the Foundry Local SDK 2.5.0 Python API
 """
 
 import os
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
 def main():
     # Get model alias from environment or use default
-    alias = os.getenv("FOUNDRY_LOCAL_ALIAS", "phi-4-mini")
-    
+    alias = os.getenv("FOUNDRY_LOCAL_ALIAS", "qwen3-0.6b")
+
     try:
-        # Initialize Foundry Local Manager (auto-starts service, downloads model)
-        manager = FoundryLocalManager(alias)
-        
-        # Create OpenAI client pointing to local endpoint
-        client = OpenAI(
-            base_url=manager.endpoint,
-            api_key=manager.api_key or "not-needed"
+        # Configure and initialize the SDK singleton with its optional web service.
+        config = Configuration(
+            app_name="edgeai-for-beginners-workshop",
+            web=Configuration.WebService(urls="http://127.0.0.1:0"),
         )
-        
-        # Get the actual model ID for this alias
-        model_id = manager.get_model_info(alias).id
-        
+        FoundryLocalManager.initialize(config)
+        manager = FoundryLocalManager.instance
+
+        # Resolve, download, and load the requested catalog model.
+        model = manager.catalog.get_model(alias)
+        if model is None:
+            raise ValueError(f"Model {alias!r} was not found in the catalog")
+        model.download()
+        model.load()
+        model_id = model.id
+
+        # Start the optional service before reading its bound endpoint.
+        manager.start_web_service()
+        endpoint = f"{manager.urls[0].rstrip('/')}/v1"
+        client = OpenAI(base_url=endpoint, api_key="none")
+
         print("🤖 Welcome to your first local AI chat!")
-        print(f"� Using model: {alias} -> {model_id}")
-        print(f"🌐 Endpoint: {manager.endpoint}")
+        print(f"🤖 Using model: {alias} -> {model_id}")
+        print(f"🌐 Endpoint: {endpoint}")
         print("�💡 Type 'quit' to exit\n")
-        
+
     except Exception as e:
         print(f"❌ Failed to initialize Foundry Local: {e}")
         print("💡 Make sure Foundry Local is installed: foundry --version")
         return
-    
+
     while True:
         # Get user input
         user_message = input("You: ").strip()
-        
+
         if user_message.lower() in ['quit', 'exit', 'bye']:
             print("👋 Goodbye!")
             break
-            
+
         if not user_message:
             continue
-            
+
         try:
             # Send message to local AI model
             response = client.chat.completions.create(
@@ -221,34 +236,34 @@ def main():
                 max_tokens=200,
                 temperature=0.7
             )
-            
+
             # Display the response
             ai_response = response.choices[0].message.content
             print(f"🤖 AI: {ai_response}\n")
-            
+
         except Exception as e:
             print(f"❌ Error: {e}")
-            print("💡 Check service status: foundry service status\n")
+            print("💡 Check service status: foundry server status\n")
 
 if __name__ == "__main__":
     main()
 ```
 
 > [!TIP]
-> **Ví dụ liên quan**: Để sử dụng nâng cao hơn, xem:
+> **Ví dụ liên quan**: Để biết cách sử dụng nâng cao hơn, hãy xem:
 >
-> - **Mẫu Python**: `Workshop/samples/session01/chat_bootstrap.py` - Bao gồm phản hồi streaming và xử lý lỗi
-> - **Jupyter Notebook**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - Phiên bản tương tác với giải thích chi tiết
+> - **Ví dụ Python**: `Workshop/samples/session01/chat_bootstrap.py` - Có phản hồi dạng luồng và xử lý lỗi
+> - **Jupyter Notebook**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - Phiên bản tương tác kèm giải thích chi tiết
 
-#### Kiểm tra ứng dụng chat của bạn
+#### Kiểm thử ứng dụng trò chuyện
 
 ```powershell
-# No need to manually start models - FoundryLocalManager handles this!
+# The SDK initializes Foundry Local and loads the catalog model.
 # Just run your chat application
 python my_first_chat.py
 ```
 
-Lựa chọn khác: Sử dụng trực tiếp các mẫu được cung cấp
+Cách khác: Sử dụng trực tiếp các ví dụ được cung cấp
 
 ```powershell
 # Try the complete sample with streaming support
@@ -257,50 +272,50 @@ python -m session01.chat_bootstrap "Your question here"
 ```
 
 Hoặc khám phá notebook tương tác
-Mở Workshop/notebooks/session01_chat_bootstrap.ipynb trong VS Code
+Mở notebook/notebooks/session01_chat_bootstrap.ipynb trong VS Code
 
-Thử các cuộc hội thoại ví dụ sau:
+Hãy thử các cuộc hội thoại ví dụ sau:
 
 - "Microsoft Foundry Local là gì?"
 - "Liệt kê 3 lợi ích của việc chạy mô hình AI cục bộ"
-- "Giúp tôi hiểu AI edge"
+- "Giúp tôi hiểu về AI biên"
 
-## Những gì bạn đã đạt được
+## Bạn đã hoàn thành những gì
 
-Chúc mừng! Bạn đã thành công:
+Xin chúc mừng! Bạn đã thành công:
 
-1. ✅ **Cài đặt Foundry Local** và xác minh nó hoạt động
-2. ✅ **Khởi động mô hình AI đầu tiên** (phi-4-mini) cục bộ
-3. ✅ **Thử nghiệm các mô hình khác** qua dòng lệnh
-4. ✅ **Xây dựng ứng dụng chat** kết nối với AI cục bộ của bạn
-5. ✅ **Trải nghiệm suy luận AI cục bộ** mà không cần phụ thuộc vào đám mây
+1. ✅ **Cài đặt Foundry Local** và xác minh rằng ứng dụng hoạt động
+2. ✅ **Khởi động mô hình AI đầu tiên** (qwen3-0.6b) trên máy cục bộ
+3. ✅ **Thử nghiệm các mô hình khác nhau** qua dòng lệnh
+4. ✅ **Xây dựng ứng dụng trò chuyện** kết nối với AI cục bộ của bạn
+5. ✅ **Trải nghiệm suy luận AI cục bộ** không phụ thuộc vào đám mây
 
-## Hiểu những gì đã xảy ra
+## Tìm hiểu những gì đã diễn ra
 
 ### Suy luận AI cục bộ
 
-- Các mô hình AI của bạn chạy hoàn toàn trên máy tính của bạn
+- Các mô hình AI chạy hoàn toàn trên máy tính của bạn
 - Không có dữ liệu nào được gửi lên đám mây
-- Phản hồi được tạo cục bộ sử dụng CPU/GPU của bạn
-- Quyền riêng tư và bảo mật được duy trì
+- Phản hồi được tạo cục bộ bằng CPU/GPU
+- Quyền riêng tư và bảo mật được đảm bảo
 
 ### Quản lý mô hình
 
-- `foundry model run` tải xuống và khởi động các mô hình
-- **FoundryLocalManager SDK** tự động xử lý khởi động dịch vụ và tải mô hình
-- Các mô hình được lưu trữ cục bộ để sử dụng trong tương lai
-- Nhiều mô hình có thể được tải xuống nhưng thường chỉ chạy một mô hình tại một thời điểm
+- `foundry run` tải xuống và khởi động các mô hình
+- **Foundry Local SDK 2.5.0** khởi tạo trình quản lý, dịch vụ web tùy chọn và mô hình danh mục
+- Mô hình được lưu vào bộ nhớ đệm cục bộ để sử dụng sau này
+- Có thể tải xuống nhiều mô hình nhưng thường chỉ chạy một mô hình tại một thời điểm
 - Dịch vụ tự động quản lý vòng đời mô hình
 
-### SDK vs CLI
+### Cách tiếp cận SDK và CLI
 
-- **Cách tiếp cận CLI**: Quản lý mô hình thủ công với `foundry model run <model>`
-- **Cách tiếp cận SDK**: Quản lý dịch vụ + mô hình tự động với `FoundryLocalManager(alias)`
-- **Khuyến nghị**: Sử dụng SDK cho ứng dụng, CLI để thử nghiệm và khám phá
+- **Cách tiếp cận CLI**: Quản lý mô hình thủ công bằng `foundry run <model>`
+- **Cách tiếp cận SDK**: Khởi tạo `FoundryLocalManager` bằng `Configuration`, sau đó tải xuống/tải mô hình danh mục
+- **Khuyến nghị**: Sử dụng SDK cho ứng dụng, CLI để kiểm thử và khám phá
 
-## Tham khảo các lệnh thông dụng
+## Tham khảo các lệnh thường dùng
 
-### Các lệnh CLI cần thiết
+### Các lệnh CLI thiết yếu
 
 ```powershell
 # Installation & Setup
@@ -309,24 +324,25 @@ foundry --help                 # View all commands
 
 # Model Management
 foundry model list             # List available models
-foundry model run <model>      # Download and start a model
-foundry model run <model> --prompt "text"  # One-shot prompt
+foundry run <model>      # Download and start a model
+foundry complete <model> "text"  # One-shot prompt
 foundry cache list             # Show downloaded models
 
 # Service Management
-foundry service status         # Check if service is running
-foundry service start          # Start the service manually
-foundry service stop           # Stop the service
+foundry server status         # Check if service is running
+foundry server start          # Start the service manually
+foundry server stop           # Stop the service
 ```
 
-### Gợi ý mô hình
+### Khuyến nghị về mô hình
 
-- **phi-4-mini**: Mô hình khởi đầu tốt nhất - nhanh, nhẹ, chất lượng tốt
-- **qwen2.5-0.5b**: Suy luận nhanh nhất, sử dụng ít bộ nhớ
+- **qwen3-0.6b**: Mô hình khởi đầu nhỏ, có thể chạy bằng CPU
+- **phi-4-mini**: Mô hình đa dụng lớn hơn
+- **qwen2.5-0.5b**: Suy luận nhanh nhất, dùng rất ít bộ nhớ
 - **gpt-oss-20b**: Phản hồi chất lượng cao hơn, cần nhiều tài nguyên hơn
-- **deepseek-coder-1.3b**: Tối ưu hóa cho lập trình và các tác vụ mã hóa
+- **qwen2.5-coder-0.5b**: Được tối ưu cho lập trình và các tác vụ về mã
 
-## Xử lý sự cố
+## Khắc phục sự cố
 
 ### "Không tìm thấy lệnh Foundry"
 
@@ -338,16 +354,16 @@ foundry service stop           # Stop the service
 $env:PATH += ";C:\Program Files\Microsoft\FoundryLocal"
 ```
 
-### "Mô hình không tải được"
+### "Không tải được mô hình"
 
 **Giải pháp:**
 
 ```powershell
 # Check available system memory
-foundry service status
+foundry server status
 
 # Try a smaller model first
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Check disk space for model downloads
 # Models are stored in: %USERPROFILE%\.foundry\models (Windows)
@@ -359,84 +375,85 @@ foundry model run phi-4-mini
 
 ```powershell
 # Check if service is running
-foundry service status
+foundry server status
 
 # Start service if needed
-foundry service start
+foundry server start
 
-# Verify the port (default is 5273)
-# Check for port conflicts with: netstat -an | findstr 5273
+# Use the URL and port shown by `foundry server status`.
 ```
 
 ## Các bước tiếp theo
 
-### Hành động ngay lập tức
+### Các việc cần làm ngay
 
 1. **Thử nghiệm** với các mô hình và lời nhắc khác nhau
-2. **Chỉnh sửa** ứng dụng chat của bạn để thử các mô hình khác
-3. **Tạo** lời nhắc của riêng bạn và kiểm tra phản hồi
+2. **Điều chỉnh** ứng dụng trò chuyện để thử các mô hình khác nhau
+3. **Tạo** lời nhắc của riêng bạn và kiểm thử phản hồi
 4. **Khám phá** Buổi 2: Xây dựng ứng dụng RAG
 
 ### Lộ trình học nâng cao
 
-1. **Buổi 2**: Xây dựng giải pháp AI với RAG (Retrieval-Augmented Generation)
+1. **Buổi 2**: Xây dựng giải pháp AI bằng RAG (Tạo sinh tăng cường truy xuất)
 2. **Buổi 3**: So sánh các mô hình mã nguồn mở khác nhau
-3. **Buổi 4**: Làm việc với các mô hình tiên tiến
-4. **Buổi 5**: Xây dựng hệ thống AI đa tác nhân
+3. **Buổi 4**: Làm việc với các mô hình tiên tiến nhất
+4. **Buổi 5**: Xây dựng hệ thống AI đa tác tử
 
-## Biến môi trường (Tùy chọn)
+## Biến môi trường (Không bắt buộc)
 
-Để sử dụng nâng cao hơn, bạn có thể thiết lập các biến môi trường sau:
+Để sử dụng nâng cao hơn, bạn có thể đặt các biến môi trường sau:
 
 | Biến | Mục đích | Ví dụ |
-|------|----------|-------|
-| `FOUNDRY_LOCAL_ALIAS` | Mô hình mặc định để sử dụng | `phi-4-mini` |
-| `FOUNDRY_LOCAL_ENDPOINT` | Ghi đè URL endpoint | `http://localhost:5273/v1` |
+|----------|---------|---------|
+| `FOUNDRY_LOCAL_ALIAS` | Mô hình mặc định sẽ sử dụng | `qwen3-0.6b` |
+| `FOUNDRY_LOCAL_ENDPOINT` | Ghi đè URL điểm cuối | `http://localhost:<port>/v1` |
 
-Tạo file `.env` trong thư mục dự án của bạn:
+Tạo một tệp `.env` trong thư mục dự án của bạn:
 ```
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-FOUNDRY_LOCAL_ENDPOINT=auto
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 ```
+
+Thay `<port>` bằng cổng được hiển thị bởi `foundry server status`.
 
 ## Tài nguyên bổ sung
 
 ### Tài liệu
 
-- [Tham khảo Foundry Local Python SDK](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-sdk?pivots=programming-language-python)
+- [Tài liệu tham khảo SDK Python của Foundry Local](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-sdk?pivots=programming-language-python)
 - [Hướng dẫn cài đặt Foundry Local](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
 - [Danh mục mô hình](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/models)
 
 ### Mã mẫu
 
-- **Mẫu Python Buổi 01**: `Workshop/samples/session01/chat_bootstrap.py` - Ứng dụng chat hoàn chỉnh với streaming
-- **Notebook Buổi 01**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - Hướng dẫn tương tác  
-- [Mẫu 01 Module08](../Module08/samples/01/README.md) - Khởi động nhanh REST Chat
-- [Mẫu 02 Module08](../Module08/samples/02/README.md) - Tích hợp OpenAI SDK
-- [Mẫu 03 Module08](../Module08/samples/03/README.md) - Khám phá & đánh giá mô hình
+- **Ví dụ Python của Session01**: `Workshop/samples/session01/chat_bootstrap.py` - Ứng dụng trò chuyện hoàn chỉnh có phản hồi dạng luồng
+- **Notebook của Session01**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - Hướng dẫn tương tác
+- [Ví dụ 01 của Module08](../Module08/samples/01/README.md) - Hướng dẫn bắt đầu nhanh REST Chat
+- [Ví dụ 02 của Module08](../Module08/samples/02/README.md) - Tích hợp OpenAI SDK
+- [Ví dụ 03 của Module08](../Module08/samples/03/README.md) - Khám phá và đo điểm chuẩn mô hình
 
 ### Cộng đồng
 
-- [Thảo luận GitHub Foundry Local](https://github.com/microsoft/Foundry-Local/discussions)
+- [Thảo luận trên GitHub của Foundry Local](https://github.com/microsoft/Foundry-Local/discussions)
 - [Cộng đồng Azure AI](https://techcommunity.microsoft.com/category/artificialintelligence)
 
 ---
 
-**Thời lượng buổi học**: 30 phút thực hành + 15 phút hỏi đáp  
-**Mức độ khó**: Người mới bắt đầu  
-**Yêu cầu trước**: Windows 11/macOS 11+, Python 3.10+, Quyền quản trị
+**Thời lượng buổi học**: 30 phút thực hành + 15 phút hỏi đáp
+**Mức độ khó**: Người mới bắt đầu
+**Điều kiện tiên quyết**: Windows 11/macOS 11 trở lên, Python 3.11 trở lên, quyền quản trị viên
 
-## Kịch bản ví dụ trong workshop
+## Kịch bản ví dụ của hội thảo
 
 ### Bối cảnh thực tế
 
-**Kịch bản**: Một nhóm IT doanh nghiệp cần đánh giá suy luận AI trên thiết bị để xử lý phản hồi nhạy cảm của nhân viên mà không gửi dữ liệu đến các dịch vụ bên ngoài.
+**Kịch bản**: Một nhóm CNTT doanh nghiệp cần đánh giá khả năng suy luận AI trên thiết bị để xử lý phản hồi nhạy cảm của nhân viên mà không gửi dữ liệu đến các dịch vụ bên ngoài.
 
-**Mục tiêu của bạn**: Chứng minh rằng các mô hình AI cục bộ có thể cung cấp phản hồi chất lượng với độ trễ dưới một giây trong khi duy trì hoàn toàn quyền riêng tư dữ liệu.
+**Mục tiêu của bạn**: Chứng minh rằng các mô hình AI cục bộ có thể đưa ra phản hồi chất lượng với độ trễ dưới một giây, đồng thời bảo đảm hoàn toàn quyền riêng tư dữ liệu.
 
-### Lời nhắc kiểm tra
+### Lời nhắc kiểm thử
 
-Sử dụng các lời nhắc này để xác thực thiết lập của bạn:
+Sử dụng các lời nhắc sau để xác thực thiết lập của bạn:
 
 ```json
 [
@@ -448,16 +465,16 @@ Sử dụng các lời nhắc này để xác thực thiết lập của bạn:
 
 ### Tiêu chí thành công
 
-- ✅ Tất cả các lời nhắc nhận được phản hồi trong vòng dưới 2 giây
+- ✅ Tất cả lời nhắc đều nhận được phản hồi trong vòng chưa đến 2 giây
 - ✅ Không có dữ liệu nào rời khỏi máy cục bộ của bạn
 - ✅ Phản hồi phù hợp và hữu ích
-- ✅ Ứng dụng chat của bạn hoạt động mượt mà
+- ✅ Ứng dụng trò chuyện hoạt động trơn tru
 
-Việc xác thực này đảm bảo thiết lập Foundry Local của bạn đã sẵn sàng cho các workshop nâng cao trong Buổi 2-6.
+Quy trình xác thực này đảm bảo thiết lập Foundry Local của bạn đã sẵn sàng cho các hội thảo nâng cao trong Buổi 2-6.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với thông tin quan trọng, chúng tôi khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
