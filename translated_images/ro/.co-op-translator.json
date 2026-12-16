@@ -35,10 +35,11 @@
     "translation_date": "2026-12-16T06:51:46+00:00"
   },
   "lab3.b009c55c4442250b.webp": {
-    "language_code": "ro",
-    "original_hash": "493e8ee10950d9ad87456d5523999b0c",
+    "original_hash": "83657224bbe47481b2152035775054516409740f62526e117de99f61b0b5caa0",
+    "translation_date": "2026-12-16T06:57:10+00:00",
     "source_file": "WorkshopForAgentic/imgs/lab3.png",
-    "translation_date": "2026-01-16T06:22:01+00:00"
+    "language_code": "ro",
+    "status": "succeeded"
   },
   "logo.8711e39dc8257d7b.webp": {
     "language_code": "ro",
