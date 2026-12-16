@@ -1,6 +1,6 @@
-# Workshop Exempel - Snabb Referenskort
+# Workshopexempel – snabbguide
 
-**Senast Uppdaterad**: 8 oktober 2025
+**Senast uppdaterad**: 8 oktober 2025
 
 ---
 
@@ -8,8 +8,8 @@
 
 ```bash
 # 1. Ensure Foundry Local is running
-foundry service status
-foundry model run phi-4-mini
+foundry server status
+foundry run qwen3-0.6b
 
 # 2. Install dependencies
 pip install -r Workshop/requirements.txt
@@ -21,30 +21,33 @@ python -m session01.chat_bootstrap "What is edge AI?"
 
 ---
 
-## 📂 Översikt av Exempel
+## 📂 Översikt över exempel
 
-| Session | Exempel | Syfte | Tid |
-|---------|---------|-------|-----|
-| 01 | `chat_bootstrap.py` | Grundläggande chatt + streaming | ~30s |
-| 02 | `rag_pipeline.py` | RAG med embeddings | ~45s |
-| 02 | `rag_eval_ragas.py` | RAG-utvärdering | ~60s |
-| 03 | `benchmark_oss_models.py` | Modellbenchmarking | ~2m |
-| 04 | `model_compare.py` | SLM vs LLM | ~45s |
-| 05 | `agents_orchestrator.py` | Multi-agent system | ~60s |
-| 06 | `models_router.py` | Intent-routing | ~45s |
-| 06 | `models_pipeline.py` | Flerstegs-pipeline | ~60s |
+| Tillfälle | Exempel | Syfte | Tid |
+|---------|--------|---------|------|
+| 01 | `chat_bootstrap.py` | Grundläggande chatt + strömning | ~30 s |
+| 02 | `rag_pipeline.py` | RAG med inbäddningar | ~45 s |
+| 02 | `rag_eval_ragas.py` | RAG-utvärdering | ~60 s |
+| 03 | `benchmark_oss_models.py` | Modellbenchmarking | ~2 min |
+| 04 | `model_compare.py` | SLM kontra LLM | ~45 s |
+| 05 | `agents_orchestrator.py` | Multiagentsystem | ~60 s |
+| 06 | `models_router.py` | Intentdirigering | ~45 s |
+| 06 | `models_pipeline.py` | Flerstegspipeline | ~60 s |
 
 ---
 
 ## 🛠️ Miljövariabler
 
-### Grundläggande
+### Nödvändiga
 ```bash
 # Choose model
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
-# Override endpoint (optional)
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Connect to an existing service (optional)
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
+
+# Or bind the local SDK service to a custom port
+set FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Show token usage
 set SHOW_USAGE=1
@@ -57,16 +60,16 @@ set RAG_QUESTION="What is local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 
 # Session 03: Benchmarking
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 set BENCH_STREAM=1
 
 # Session 04: Comparison
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 
 # Session 05: Agents
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_QUESTION="Why use edge AI?"
 
 # Session 06: Pipeline
@@ -75,7 +78,7 @@ set PIPELINE_TASK="Your task here"
 
 ---
 
-## ✅ Validering & Testning
+## ✅ Validering och testning
 
 ```bash
 # Validate syntax and imports
@@ -98,35 +101,35 @@ python scripts/test_samples.py --verbose
 ### Anslutningsfel
 ```bash
 # Check Foundry Local
-foundry service status
+foundry server status
 
 # Start if needed
-foundry service start
-foundry model run phi-4-mini
+foundry server start
+foundry run qwen3-0.6b
 ```
 
 ### Importfel
 ```bash
 # Install missing dependencies
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 
 # Or install all
 pip install -r Workshop/requirements.txt
 ```
 
-### Modell Ej Hittad
+### Modellen hittas inte
 ```bash
 # List available models
-foundry model ls
+foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 ```
 
-### Långsam Prestanda
+### Långsam prestanda
 ```bash
 # Use smaller model
-set FOUNDRY_LOCAL_ALIAS=qwen2.5-0.5b
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
 # Reduce benchmark rounds
 set BENCH_ROUNDS=1
@@ -134,9 +137,9 @@ set BENCH_ROUNDS=1
 
 ---
 
-## 📖 Vanliga Mönster
+## 📖 Vanliga mönster
 
-### Grundläggande Chatt
+### Grundläggande chatt
 ```python
 from workshop_utils import chat_once
 
@@ -148,7 +151,7 @@ text, usage = chat_once(
 )
 ```
 
-### Hämta Klient
+### Hämta klient
 ```python
 from workshop_utils import get_client
 
@@ -164,11 +167,11 @@ try:
     manager, client, model_id = get_client(alias)
 except Exception as e:
     print(f"[ERROR] Failed: {e}")
-    print("[INFO] Check: foundry service status")
+    print("[INFO] Check: foundry server status")
     sys.exit(1)
 ```
 
-### Streaming
+### Strömning
 ```python
 stream = client.chat.completions.create(
     model=model_id,
@@ -185,58 +188,59 @@ for chunk in stream:
 
 ## 📊 Modellval
 
-| Modell | Storlek | Bäst För | Hastighet |
-|--------|---------|----------|-----------|
-| `qwen2.5-0.5b` | 0.5B | Snabb klassificering | ⚡⚡⚡ |
-| `qwen2.5-coder-0.5b` | 0.5B | Snabb kodgenerering | ⚡⚡⚡ |
-| `gemma-2-2b` | 2B | Kreativt skrivande | ⚡⚡ |
-| `phi-3.5-mini` | 3.5B | Kod, omstrukturering | ⚡⚡ |
-| `phi-4-mini` | 4B | Generellt, sammanfattning | ⚡⚡ |
-| `qwen2.5-7b` | 7B | Komplex resonemang | ⚡ |
+| Modell | Storlek | Passar bäst för | Hastighet |
+|-------|------|----------|-------|
+| `qwen2.5-0.5b` | 0,5B | Snabb klassificering | ⚡⚡⚡ |
+| `qwen2.5-coder-0.5b` | 0,5B | Snabb kodgenerering | ⚡⚡⚡ |
+| `qwen3-1.7b` | 1,7B | Kreativt skrivande | ⚡⚡ |
+| `phi-3.5-mini` | 3,5B | Kod, refaktorering | ⚡⚡ |
+| `qwen3-0.6b` | 0,6B | Allmänt, sammanfattning | ⚡⚡⚡ |
+| `phi-4-mini` | 4B | Allmänt, sammanfattning | ⚡⚡ |
+| `qwen2.5-7b` | 7B | Komplex slutledning | ⚡ |
 
 ---
 
 ## 🔗 Resurser
 
-- **SDK Dokumentation**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- **Snabb Referens**: `Workshop/FOUNDRY_SDK_QUICKREF.md`
+- **SDK-dokumentation**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **Snabbreferens**: `Workshop/FOUNDRY_SDK_QUICKREF.md`
 
 ---
 
 ## 💡 Tips
 
-1. **Cachea klienter**: `workshop_utils` cachear åt dig
-2. **Använd mindre modeller**: Börja med `qwen2.5-0.5b` för testning
-3. **Aktivera användningsstatistik**: Ställ in `SHOW_USAGE=1` för att spåra tokens
-4. **Batchbearbetning**: Bearbeta flera prompts sekventiellt
-5. **Sänk max_tokens**: Minskar latens för snabba svar
+1. **Cacha klienter**: `workshop_utils` cachar åt dig
+2. **Använd mindre modeller**: Börja med `qwen3-0.6b` för testning
+3. **Aktivera användningsstatistik**: Ange `SHOW_USAGE=1` för att hålla koll på token
+4. **Batchbearbetning**: Bearbeta flera promptar sekventiellt
+5. **Sänk max_tokens**: Minskar svarstiden för snabba svar
 
 ---
 
-## 🎯 Exempelarbetsflöden
+## 🎯 Exempel på arbetsflöden
 
-### Testa Allt
+### Testa allt
 ```bash
 python scripts/validate_samples.py
 python scripts/test_samples.py --quick
 ```
 
-### Benchmark Modeller
+### Benchmarka modeller
 ```bash
 cd samples
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 python -m session03.benchmark_oss_models
 ```
 
-### RAG Pipeline
+### RAG-pipeline
 ```bash
 cd samples
 set RAG_QUESTION="What is RAG?"
 python -m session02.rag_pipeline
 ```
 
-### Multi-Agent System
+### Multiagentsystem
 ```bash
 cd samples
 set AGENT_QUESTION="Why edge AI for healthcare?"
@@ -245,18 +249,18 @@ python -m session05.agents_orchestrator
 
 ---
 
-**Snabb Hjälp**: Kör vilket exempel som helst med `--help` från katalogen `samples` eller kontrollera docstring:
+**Snabbhjälp**: Kör valfritt exempel med `--help` från katalogen `samples` eller kontrollera docstringen:
 ```bash
 python -c "import session01.chat_bootstrap; help(session01.chat_bootstrap)"
 ```
 
 ---
 
-**Alla exempel uppdaterade oktober 2025 med Foundry Local SDK bästa praxis** ✨
+**Alla exempel uppdaterades i oktober 2025 enligt bästa praxis för Foundry Local SDK ✨** ✨
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

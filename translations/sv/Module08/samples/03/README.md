@@ -1,6 +1,6 @@
-# Session 3 Exempel: Modellupptäckt och Snabbtest
+# Session 3-exempel: Modellidentifiering och snabbtest
 
-Ett enkelt verktyg för att lista modeller och starta en med detaljerade loggar.
+Ett enkelt hjälpverktyg för att lista modeller och starta en med utförliga loggar.
 
 ## Kör (cmd.exe)
 ```cmd
@@ -11,7 +11,11 @@ samples\03\list_and_bench.cmd
 
 ## Referenser
 - Foundry Local CLI-referens: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
-- Foundry Local GitHub: https://github.com/microsoft/Foundry-Local
+- Foundry Local på GitHub: https://github.com/microsoft/Foundry-Local
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

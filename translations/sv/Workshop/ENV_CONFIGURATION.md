@@ -2,28 +2,28 @@
 
 ## Översikt
 
-Workshop-exemplen använder miljövariabler för konfiguration, centraliserade i `.env`-filen vid roten av repositoryn. Detta möjliggör enkel anpassning utan att ändra koden.
+Workshop-exemplen använder miljövariabler för konfiguration, som centraliseras i `.env` filen i kodförrådets rot. Det gör det enkelt att anpassa inställningarna utan att ändra kod.
 
-## Snabbstart
+## Kom igång snabbt
 
-### 1. Kontrollera förutsättningar
+### 1. Kontrollera förutsättningarna
 
 ```bash
 # Check Foundry Local is installed
 foundry --version
 
 # Check service is running
-foundry service status
+foundry server status
 
 # Load a model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 ```
 
 ### 2. Konfigurera miljön
 
-`.env`-filen är redan konfigurerad med rimliga standardinställningar. De flesta användare behöver inte ändra något.
+Filen `.env` är redan konfigurerad med lämpliga standardvärden. De flesta användare behöver inte ändra något.
 
-**Valfritt**: Granska och anpassa inställningar:
+**Valfritt**: Granska och anpassa inställningarna:
 ```bash
 # Edit .env file
 notepad .env  # Windows
@@ -39,7 +39,7 @@ python -m session01.chat_bootstrap "Your question here"
 # Environment variables automatically loaded
 ```
 
-**För Notebooks:**
+**För notebooks:**
 ```python
 # Restart kernel after .env changes
 # Variables are loaded when cells execute
@@ -49,141 +49,141 @@ python -m session01.chat_bootstrap "Your question here"
 
 ### Grundläggande konfiguration
 
-| Variabel | Standard | Beskrivning |
+| Variabel | Standardvärde | Beskrivning |
 |----------|---------|-------------|
-| `FOUNDRY_LOCAL_ALIAS` | `phi-4-mini` | Standardmodell för exempel |
-| `FOUNDRY_LOCAL_ENDPOINT` | (tom) | Åsidosätt tjänstendpunkt |
+| `FOUNDRY_LOCAL_ALIAS` | `qwen3-0.6b` | Standardmodell för exemplen |
+| `FOUNDRY_LOCAL_ENDPOINT` | (tomt) | Anslut till en befintlig OpenAI-kompatibel tjänst |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | Valfri bindnings-URL för SDK:ns lokala webbtjänst |
 | `PYTHONPATH` | Workshop-sökvägar | Sökväg för Python-moduler |
 
-**När man ska ställa in FOUNDRY_LOCAL_ENDPOINT:**
+**När ska den anges? FOUNDRY_LOCAL_ENDPOINT:**
 - Fjärrinstans av Foundry Local
-- Anpassad portkonfiguration
-- Separering av utveckling/produktion
+- Använd HTTPS för värdar som inte är loopback; HTTP godtas endast för localhost eller en loopback-IP-adress.
 
 **Exempel:**
 ```bash
-# Local custom port
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Local custom bind port
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Remote instance
-FOUNDRY_LOCAL_ENDPOINT=http://192.168.1.50:5273/v1
+FOUNDRY_LOCAL_ENDPOINT=https://192.168.1.50:<port>/v1
 ```
 
 ### Sessionsspecifika variabler
 
-#### Session 02: RAG Pipeline
-| Variabel | Standard | Syfte |
-|----------|---------|-------|
-| `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Modell för embedding |
+#### Session 02: RAG-pipeline
+| Variabel | Standardvärde | Syfte |
+|----------|---------|---------|
+| `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Inbäddningsmodell |
 | `RAG_QUESTION` | Förkonfigurerad | Testfråga |
 
 #### Session 03: Benchmarking
-| Variabel | Standard | Syfte |
-|----------|---------|-------|
-| `BENCH_MODELS` | `phi-4-mini,qwen2.5-0.5b` | Modeller att benchmarka |
+| Variabel | Standardvärde | Syfte |
+|----------|---------|---------|
+| `BENCH_MODELS` | `qwen3-0.6b,qwen2.5-0.5b` | Modeller att jämföra |
 | `BENCH_ROUNDS` | `3` | Iterationer per modell |
 | `BENCH_PROMPT` | Förkonfigurerad | Testprompt |
-| `BENCH_STREAM` | `0` | Mäta latens för första token |
+| `BENCH_STREAM` | `0` | Mät latensen till den första tokenen |
 
 #### Session 04: Modelljämförelse
-| Variabel | Standard | Syfte |
-|----------|---------|-------|
-| `SLM_ALIAS` | `phi-4-mini` | Liten språkmodell |
+| Variabel | Standardvärde | Syfte |
+|----------|---------|---------|
+| `SLM_ALIAS` | `qwen3-0.6b` | Liten språkmodell |
 | `LLM_ALIAS` | `qwen2.5-7b` | Stor språkmodell |
 | `COMPARE_PROMPT` | Förkonfigurerad | Jämförelseprompt |
-| `COMPARE_RETRIES` | `2` | Försök att köra om |
+| `COMPARE_RETRIES` | `2` | Nya försök |
 
-#### Session 05: Multi-Agent Orchestration
-| Variabel | Standard | Syfte |
-|----------|---------|-------|
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | Forskaragentens modell |
-| `AGENT_MODEL_EDITOR` | `phi-4-mini` | Redaktörsagentens modell |
+#### Session 05: Orkestrering av flera agenter
+| Variabel | Standardvärde | Syfte |
+|----------|---------|---------|
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | Modell för researchagent |
+| `AGENT_MODEL_EDITOR` | `qwen3-0.6b` | Modell för redigeringsagent |
 | `AGENT_QUESTION` | Förkonfigurerad | Testfråga |
 
 ### Tillförlitlighetskonfiguration
 
-| Variabel | Standard | Syfte |
-|----------|---------|-------|
-| `SHOW_USAGE` | `1` | Visa tokenanvändning |
-| `RETRY_ON_FAIL` | `1` | Aktivera logik för omförsök |
-| `RETRY_BACKOFF` | `1.0` | Fördröjning vid omförsök (sekunder) |
+| Variabel | Standardvärde | Syfte |
+|----------|---------|---------|
+| `SHOW_USAGE` | `1` | Skriv ut tokenanvändning |
+| `RETRY_ON_FAIL` | `1` | Aktivera logik för nya försök |
+| `RETRY_BACKOFF` | `1.0` | Fördröjning mellan nya försök (sekunder) |
 
 ## Vanliga konfigurationer
 
-### Utvecklingsinställning (Snabb iteration)
+### Utvecklingskonfiguration (Snabb iteration)
 ```bash
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-SLM_ALIAS=phi-4-mini
-LLM_ALIAS=phi-4-mini
-BENCH_MODELS=phi-4-mini
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+SLM_ALIAS=qwen3-0.6b
+LLM_ALIAS=qwen3-0.6b
+BENCH_MODELS=qwen3-0.6b
 SHOW_USAGE=1
 ```
 
-### Produktionsinställning (Kvalitetsfokus)
+### Produktionskonfiguration (Fokus på kvalitet)
 ```bash
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-SLM_ALIAS=phi-4-mini
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+SLM_ALIAS=qwen3-0.6b
 LLM_ALIAS=qwen2.5-7b
 AGENT_MODEL_PRIMARY=phi-4-mini
 AGENT_MODEL_EDITOR=qwen2.5-7b
 SHOW_USAGE=0
 ```
 
-### Benchmarking-inställning
+### Konfiguration för benchmarking
 ```bash
-BENCH_MODELS=phi-4-mini,qwen2.5-0.5b,qwen2.5-7b
+BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b,qwen2.5-7b
 BENCH_ROUNDS=5
 BENCH_STREAM=1
 ```
 
-### Specialisering för Multi-Agent
+### Specialisering av flera agenter
 ```bash
-AGENT_MODEL_PRIMARY=phi-4-mini        # Fast for research
+AGENT_MODEL_PRIMARY=qwen3-0.6b        # Small default model
 AGENT_MODEL_EDITOR=qwen2.5-7b         # Quality for editing
 ```
 
 ### Fjärrutveckling
 ```bash
-FOUNDRY_LOCAL_ENDPOINT=http://dev-server.local:5273/v1
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
+FOUNDRY_LOCAL_ENDPOINT=https://dev-server.local:<port>/v1
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 ```
 
 ## Rekommenderade modeller
 
 ### Efter användningsområde
 
-**Allmänt syfte:**
+**Allmänt bruk:**
 - `phi-4-mini` - Balanserad kvalitet och hastighet
 
 **Snabba svar:**
-- `qwen2.5-0.5b` - Mycket snabb, bra för klassificering
+- `qwen2.5-0.5b` - Mycket snabb, passar bra för klassificering
 - `phi-4-mini` - Snabb med god kvalitet
 
 **Hög kvalitet:**
-- `qwen2.5-7b` - Bästa kvalitet, högre resursanvändning
-- `phi-4-mini` - Bra kvalitet, lägre resursanvändning
+- `qwen2.5-7b` - Bäst kvalitet, men kräver mer resurser
+- `phi-4-mini` - God kvalitet och lägre resursåtgång
 
 **Kodgenerering:**
-- `deepseek-coder-1.3b` - Specialiserad för kod
-- `phi-4-mini` - Allmänt ändamål för kodning
+- `qwen2.5-coder-0.5b` - Specialiserad på kod
+- `phi-4-mini` - Kodning för allmänt bruk
 
-### Efter resurskapacitet
+### Efter tillgängliga resurser
 
-**Låga resurser (< 8GB RAM):**
+**Begränsade resurser (< 8 GB RAM):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=qwen2.5-0.5b
 SLM_ALIAS=qwen2.5-0.5b
 LLM_ALIAS=phi-4-mini
 ```
 
-**Medelresurser (8-16GB RAM):**
+**Medelstora resurser (8–16 GB RAM):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=phi-4-mini
 SLM_ALIAS=phi-4-mini
 LLM_ALIAS=qwen2.5-7b
 ```
 
-**Höga resurser (16GB+ RAM):**
+**Gott om resurser (16 GB+ RAM):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=qwen2.5-7b
 SLM_ALIAS=phi-4-mini
@@ -192,20 +192,23 @@ LLM_ALIAS=qwen2.5-14b
 
 ## Avancerad konfiguration
 
-### Anpassade endpoints
+### Anpassade slutpunkter
 
 ```bash
-# Development environment
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Connect to an existing service
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 
-# Staging environment
-FOUNDRY_LOCAL_ENDPOINT=http://staging.internal:5273/v1
+# Remote staging service
+FOUNDRY_LOCAL_ENDPOINT=https://staging.internal:<port>/v1
 
-# Production environment
-FOUNDRY_LOCAL_ENDPOINT=http://prod.internal:5273/v1
+# Remote production service
+FOUNDRY_LOCAL_ENDPOINT=https://prod.internal:<port>/v1
+
+# To change the local SDK service's listening address instead:
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 ```
 
-### Temperatur och sampling (Åsidosätt i kod)
+### Temperatur och sampling (Åsidosätt i koden)
 
 ```python
 # In your scripts/notebooks
@@ -213,7 +216,7 @@ os.environ['TEMPERATURE'] = '0.7'
 os.environ['TOP_P'] = '0.9'
 ```
 
-### Azure OpenAI Hybrid Setup
+### Hybridkonfiguration med Azure OpenAI
 
 ```bash
 # Use local for development
@@ -222,12 +225,15 @@ FOUNDRY_LOCAL_ALIAS=phi-4-mini
 # Configure Azure for production fallback
 AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 AZURE_OPENAI_API_KEY=your-key-here
-AZURE_OPENAI_API_VERSION=2024-08-01-preview
 ```
+
+Azure-molnexemplen använder det allmänt tillgängliga Foundry Models v1-API:t på
+`<AZURE_OPENAI_ENDPOINT>/openai/v1/`; ingen daterad `api-version` inställning behövs.
+Se [livscykeln för v1-API:t](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle).
 
 ## Felsökning
 
-### Miljövariabler laddas inte
+### Miljövariabler läses inte in
 
 **Symptom:**
 - Skript använder fel modeller
@@ -250,34 +256,34 @@ dir .env     # Windows
 pwd  # Should be in Workshop or repository root
 ```
 
-### Problem med tjänsteanslutning
+### Problem med tjänsteanslutningen
 
 **Symptom:**
-- Felmeddelanden "Connection refused"
-- "Tjänsten är inte tillgänglig"
-- Timeout-fel
+- Fel av typen ”Anslutningen avvisades”
+- ”Tjänsten är inte tillgänglig”
+- Tidsgränsfel
 
 **Lösningar:**
 ```bash
 # 1. Check service status
-foundry service status
+foundry server status
 
 # 2. Start if not running
-foundry service start
+foundry server start
 
 # 3. Verify endpoint
 # Check port in status output
-foundry service status | grep "Port"
+foundry server status | grep "Port"
 
 # 4. Update .env if needed
 FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ```
 
-### Modell hittas inte
+### Modellen hittades inte
 
 **Symptom:**
-- Felmeddelanden "Model not found"
-- "Alias känns inte igen"
+- Fel av typen ”Modellen hittades inte”
+- ”Aliaset känns inte igen”
 
 **Lösningar:**
 ```bash
@@ -285,7 +291,7 @@ FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 foundry model list
 
 # 2. Load required model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # 3. Update .env with available model
 FOUNDRY_LOCAL_ALIAS=<available-model>
@@ -294,7 +300,7 @@ FOUNDRY_LOCAL_ALIAS=<available-model>
 ### Importfel
 
 **Symptom:**
-- Felmeddelanden "Module not found"
+- Fel av typen ”Modulen hittades inte”
 
 **Lösningar:**
 
@@ -309,7 +315,7 @@ pip install -r requirements.txt
 
 ## Testa konfigurationen
 
-### Kontrollera att miljön laddas
+### Verifiera att miljön läses in
 
 ```python
 # test_env.py
@@ -331,32 +337,40 @@ print(f"  AGENT_MODEL_PRIMARY: {os.getenv('AGENT_MODEL_PRIMARY')}")
 print(f"  AGENT_MODEL_EDITOR: {os.getenv('AGENT_MODEL_EDITOR')}")
 ```
 
-### Testa anslutning till Foundry Local
+### Testa anslutningen till Foundry Local
 
 ```python
 # test_connection.py
 import os
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 
-alias = os.getenv('FOUNDRY_LOCAL_ALIAS', 'phi-4-mini')
-endpoint = os.getenv('FOUNDRY_LOCAL_ENDPOINT')
+alias = os.getenv('FOUNDRY_LOCAL_ALIAS', 'qwen3-0.6b')
+endpoint = os.getenv('FOUNDRY_LOCAL_BIND_URL', 'http://127.0.0.1:0').rstrip('/')
+if endpoint.endswith('/v1'):
+    endpoint = endpoint[:-3]
 
 try:
-    if endpoint:
-        manager = FoundryLocalManager(alias, endpoint=endpoint)
-    else:
-        manager = FoundryLocalManager(alias)
-    
-    print(f"✓ Connected to {manager.endpoint}")
-    print(f"✓ Model: {manager.get_model_info(alias).id}")
-    print(f"✓ Available models: {len(manager.list_models())}")
+    config = Configuration(
+        app_name="edgeai-for-beginners-workshop",
+        web=Configuration.WebService(urls=endpoint),
+    )
+    FoundryLocalManager.initialize(config)
+    manager = FoundryLocalManager.instance
+    model = manager.catalog.get_model(alias)
+    if model is None:
+        raise ValueError(f"Model {alias!r} was not found in the catalog")
+    model.download()
+    model.load()
+    manager.start_web_service()
+    print(f"✓ Connected to {manager.urls[0]}/v1")
+    print(f"✓ Model: {model.id}")
 except Exception as e:
     print(f"✗ Connection failed: {e}")
 ```
 
-## Säkerhetsbästa praxis
+## Bästa säkerhetspraxis
 
-### 1. Lagra aldrig hemligheter i repositoryn
+### 1. Checka aldrig in hemligheter
 
 ```bash
 # .gitignore should include:
@@ -380,11 +394,14 @@ except Exception as e:
 # Regularly rotate keys and update .env
 ```
 
-### 4. Använd miljöspecifik konfiguration
+### 4. Använd konfiguration som är specifik för miljön
 
 ```bash
-# Development
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:5273/v1
+# Connect to an existing development service
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
+
+# Or bind the local SDK web service to a custom port
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Production (use secrets management)
 FOUNDRY_LOCAL_ENDPOINT=${PROD_FOUNDRY_ENDPOINT}
@@ -392,24 +409,24 @@ FOUNDRY_LOCAL_ENDPOINT=${PROD_FOUNDRY_ENDPOINT}
 
 ## SDK-dokumentation
 
-- **Huvudrepository**: https://github.com/microsoft/Foundry-Local
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
-- **API-dokumentation**: Se SDK-repositoryn för senaste versionen
+- **Huvudkodförråd**: https://github.com/microsoft/Foundry-Local
+- **Python-SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **API-dokumentation**: Se SDK-kodförrådet för den senaste informationen
 
 ## Ytterligare resurser
 
 - `QUICK_START.md` - Kom igång-guide
-- `Workshop/samples/*/README.md` - Exempelspecifika guider
+- `Workshop/samples/*/README.md` - Guider för specifika exempel
 
 ---
 
 **Senast uppdaterad**: 2025-01-08  
 **Version**: 2.0  
-**SDK**: Foundry Local Python SDK (senaste)
+**SDK**: Foundry Local Python SDK 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess ursprungliga språk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

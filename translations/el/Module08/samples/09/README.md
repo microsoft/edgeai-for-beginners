@@ -1,10 +1,10 @@
-# Σύστημα Ορχήστρωσης Πολλαπλών Πρακτόρων - Foundry Local
+# Σύστημα ενορχήστρωσης πολλαπλών πρακτόρων - Foundry Local
 
-Ένα προηγμένο σύστημα πολλαπλών πρακτόρων που υποστηρίζεται από το Microsoft Foundry Local, το οποίο επιδεικνύει συντονισμό ευφυών πρακτόρων, εξειδικευμένη ανάθεση εργασιών και μοτίβα συνεργατικής επίλυσης προβλημάτων.
+Ένα προηγμένο σύστημα πολλαπλών πρακτόρων που υποστηρίζεται από το Microsoft Foundry Local και παρουσιάζει τον έξυπνο συντονισμό πρακτόρων, την εξειδικευμένη ανάθεση εργασιών και μοτίβα συνεργατικής επίλυσης προβλημάτων.
 
 ## Επισκόπηση
 
-Αυτό το δείγμα παρουσιάζει πώς να δημιουργήσετε εξελιγμένα συστήματα AI πρακτόρων χρησιμοποιώντας το Foundry Local, εφαρμόζοντας τα επίσημα μοτίβα της Microsoft για κλήση λειτουργιών, ορχήστρωση πρακτόρων και συνεργατικές ροές εργασίας AI.
+Αυτό το δείγμα παρουσιάζει πώς να δημιουργείτε εξελιγμένα συστήματα πρακτόρων τεχνητής νοημοσύνης με το Foundry Local, υλοποιώντας τα επίσημα μοτίβα της Microsoft για κλήση συναρτήσεων, ενορχήστρωση πρακτόρων και συνεργατικές ροές εργασιών τεχνητής νοημοσύνης.
 
 ## Αρχιτεκτονική
 
@@ -31,62 +31,59 @@
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-## Βασικά Χαρακτηριστικά
+## Βασικές δυνατότητες
 
-### 🤖 **Συντονισμός Ευφυών Πρακτόρων**
+### 🤖 **Έξυπνος συντονισμός πρακτόρων**
 - Δυναμική ανάλυση εργασιών και επιλογή πρακτόρων
 - Αυτόματη κατανομή φόρτου εργασίας
 - Συγκέντρωση και σύνθεση αποτελεσμάτων
 - Πρωτόκολλα επικοινωνίας μεταξύ πρακτόρων
 
-### 🔧 **Εξειδικευμένοι Τύποι Πρακτόρων**
-- **Code Expert**: Προγραμματισμός, αποσφαλμάτωση, ανασκόπηση κώδικα
-- **Data Analyst**: Επεξεργασία δεδομένων, οπτικοποίηση, εξαγωγή συμπερασμάτων
-- **Research Assistant**: Συλλογή πληροφοριών, περίληψη
-- **Writing Specialist**: Δημιουργία περιεχομένου, επεξεργασία, τεκμηρίωση
-- **Problem Solver**: Σύνθετη λογική, λήψη αποφάσεων
+### 🔧 **Εξειδικευμένοι τύποι πρακτόρων**
+- **Ειδικός κώδικα**: Προγραμματισμός, εντοπισμός σφαλμάτων, αναθεώρηση κώδικα
+- **Αναλυτής δεδομένων**: Επεξεργασία δεδομένων, οπτικοποίηση, εξαγωγή συμπερασμάτων
+- **Βοηθός έρευνας**: Συλλογή πληροφοριών, σύνοψη
+- **Ειδικός συγγραφής**: Δημιουργία περιεχομένου, επιμέλεια, τεκμηρίωση
+- **Επίλυση προβλημάτων**: Σύνθετη συλλογιστική, λήψη αποφάσεων
 
-### ⚡ **Προηγμένη Κλήση Λειτουργιών**
-- Μοτίβα κλήσης λειτουργιών του Microsoft Foundry Local
-- Ορισμοί εργαλείων με ασφάλεια τύπου
+### ⚡ **Προηγμένη κλήση συναρτήσεων**
+- Μοτίβα κλήσης συναρτήσεων του Microsoft Foundry Local
+- Ορισμοί εργαλείων με ασφάλεια τύπων
 - Αυτόματη επικύρωση παραμέτρων
-- Διαχείριση σφαλμάτων και ανάκαμψη
-- Σύνδεση και σύνθεση εργαλείων
+- Διαχείριση και αποκατάσταση σφαλμάτων
+- Αλυσιδωτή σύνδεση και σύνθεση εργαλείων
 
-### 🎯 **Έξυπνη Δρομολόγηση Εργασιών**
-- Ταξινόμηση και ανάλυση προθέσεων
+### 🎯 **Έξυπνη δρομολόγηση εργασιών**
+- Ταξινόμηση και ανάλυση πρόθεσης
 - Αντιστοίχιση δυνατοτήτων πρακτόρων
 - Εξισορρόπηση φόρτου και βελτιστοποίηση
-- Διαχείριση εφεδρείας και πτώσης
+- Διαχείριση εναλλακτικών λύσεων και πλεονασμού
 
 ## Προαπαιτούμενα
 
-### Απαιτήσεις Συστήματος
-- **Python**: Έκδοση 3.9+ με υποστήριξη asyncio
-- **Μνήμη**: Συνιστάται 16GB+ για πολλαπλούς πράκτορες
-- **Αποθήκευση**: 15GB+ για πολλαπλά μοντέλα
-- **CPU/GPU**: Πολυπύρηνος επεξεργαστής, συνιστάται GPU
+### Απαιτήσεις συστήματος
+- **Python**: 3.11–3.13 με υποστήριξη asyncio
+- **Μνήμη**: Συνιστώνται 16 GB ή περισσότερα για πολλαπλούς πράκτορες
+- **Χώρος αποθήκευσης**: 15 GB ή περισσότερα για πολλαπλά μοντέλα
+- **CPU/GPU**: Πολυπύρηνος επεξεργαστής· συνιστάται GPU
 
 ### Εξαρτήσεις
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
-### Ρύθμιση Foundry Local
+### Ρύθμιση του Foundry Local
 ```powershell
 # Install and verify Foundry Local
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# Download recommended models for agents
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# The SDK resolves, downloads, and loads each selected catalog alias when the sample starts.
 ```
 
-## Γρήγορη Εκκίνηση
+## Γρήγορη έναρξη
 
-### 1. Βασική Ροή Εργασίας Πολλαπλών Πρακτόρων
+### 1. Βασική ροή εργασίας πολλαπλών πρακτόρων
 ```python
 from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 
@@ -94,8 +91,8 @@ from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 orchestrator = AgentOrchestrator()
 
 # Add specialized agents
-await orchestrator.add_agent(CodeAgent("phi-4-mini"))
-await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
+await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
+await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
 
 # Execute a complex task
 result = await orchestrator.execute_task(
@@ -105,7 +102,7 @@ result = await orchestrator.execute_task(
 print(result.summary)
 ```
 
-### 2. Δημιουργία Εξατομικευμένων Πρακτόρων
+### 2. Δημιουργία προσαρμοσμένου πράκτορα
 ```python
 from agentic_system import BaseAgent, tool
 
@@ -129,7 +126,7 @@ agent = DataAnalystAgent("qwen2.5-0.5b")
 result = await agent.analyze_dataset("sales_data.csv", "trend_analysis")
 ```
 
-### 3. Ενσωμάτωση Κλήσης Λειτουργιών
+### 3. Ενσωμάτωση κλήσης συναρτήσεων
 ```python
 # Define tools following Microsoft patterns
 tools = [
@@ -155,7 +152,7 @@ tools = [
 orchestrator.register_tools(tools)
 ```
 
-## Δομή Έργου
+## Δομή έργου
 
 ```
 09/
@@ -208,9 +205,9 @@ orchestrator.register_tools(tools)
     └── test_integration.py    # Integration tests
 ```
 
-## Εμβάθυνση στους Τύπους Πρακτόρων
+## Αναλυτική επισκόπηση των τύπων πρακτόρων
 
-### 1. Πράκτορας Ειδικός στον Κώδικα
+### 1. Πράκτορας ειδικός στον κώδικα
 ```python
 class CodeAgent(BaseAgent):
     """Expert in programming, debugging, and code review."""
@@ -233,7 +230,7 @@ class CodeAgent(BaseAgent):
         """Perform comprehensive code review."""
 ```
 
-### 2. Πράκτορας Βοηθός Έρευνας
+### 2. Πράκτορας βοηθός έρευνας
 ```python
 class ResearchAgent(BaseAgent):
     """Specialized in information gathering and analysis."""
@@ -256,7 +253,7 @@ class ResearchAgent(BaseAgent):
         """Verify factual claims."""
 ```
 
-### 3. Πράκτορας Ανάλυσης Δεδομένων
+### 3. Πράκτορας ανάλυσης δεδομένων
 ```python
 class DataAgent(BaseAgent):
     """Expert in data processing and analysis."""
@@ -279,9 +276,9 @@ class DataAgent(BaseAgent):
         """Perform statistical tests."""
 ```
 
-## Μοτίβα Ορχήστρωσης
+## Μοτίβα ενορχήστρωσης
 
-### 1. Διαδοχική Ροή Εργασίας
+### 1. Διαδοχική ροή εργασίας
 ```python
 # Define a sequential workflow
 workflow = orchestrator.create_workflow("sequential")
@@ -293,7 +290,7 @@ workflow.add_step("test", CodeAgent, "create_tests")
 result = await workflow.execute("Build a REST API for user management")
 ```
 
-### 2. Παράλληλη Εκτέλεση
+### 2. Παράλληλη εκτέλεση
 ```python
 # Execute tasks in parallel
 parallel_tasks = [
@@ -306,7 +303,7 @@ results = await orchestrator.execute_parallel(parallel_tasks)
 synthesized = await orchestrator.synthesize_results(results)
 ```
 
-### 3. Δυναμική Επιλογή Πρακτόρων
+### 3. Δυναμική επιλογή πρακτόρων
 ```python
 # Automatic agent selection based on task analysis
 task = "Create a machine learning model to predict customer churn"
@@ -318,7 +315,7 @@ selected_agents = await orchestrator.analyze_task_requirements(task)
 result = await orchestrator.execute_with_agents(task, selected_agents)
 ```
 
-## Ενσωμάτωση Κλήσης Λειτουργιών
+## Ενσωμάτωση κλήσης συναρτήσεων
 
 ### Μοτίβα του Microsoft Foundry Local
 ```python
@@ -355,29 +352,41 @@ def define_foundry_tools():
     ]
 
 # Integration with Foundry Local
+from foundry_local_sdk import Configuration, FoundryLocalManager
+
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-09"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+
 async def setup_function_calling():
     tools = define_foundry_tools()
     
-    # Configure Foundry Local for function calling
-    client = openai.OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
+    # Use the resolved variant ID for OpenAI-compatible requests.
+    client = openai.AsyncOpenAI(
+        base_url=f"{manager.urls[0]}/v1",
+        api_key="none"
     )
     
     # Use tools in conversation
     response = await client.chat.completions.create(
-        model=manager.get_model_info("phi-4-mini").id,
+        model=model.id,
         messages=[
             {"role": "user", "content": "Analyze this Python code for quality issues"}
         ],
         tools=[{"type": "function", "function": tool} for tool in tools],
         tool_choice="auto"
     )
+    await client.close()
+
+# After all calls finish: manager.stop_web_service(); model.unload(); manager.close()
 ```
 
-## Προηγμένα Χαρακτηριστικά Συντονισμού
+## Προηγμένες δυνατότητες συντονισμού
 
-### 1. Διαχείριση Πλαισίου
+### 1. Διαχείριση περιβάλλοντος
 ```python
 class ContextManager:
     """Manages shared context across agents."""
@@ -392,7 +401,7 @@ class ContextManager:
         """Update global orchestrator state."""
 ```
 
-### 2. Σύνθεση Αποτελεσμάτων
+### 2. Σύνθεση αποτελεσμάτων
 ```python
 class ResultMerger:
     """Intelligently merge results from multiple agents."""
@@ -407,7 +416,7 @@ class ResultMerger:
         """Create comprehensive summary."""
 ```
 
-### 3. Διασφάλιση Ποιότητας
+### 3. Διασφάλιση ποιότητας
 ```python
 class QualityController:
     """Ensures output quality and consistency."""
@@ -422,22 +431,22 @@ class QualityController:
         """Ensure consistent outputs."""
 ```
 
-## Βελτιστοποίηση Απόδοσης
+## Βελτιστοποίηση απόδοσης
 
-### 1. Εξισορρόπηση Φόρτου Μοντέλων
+### 1. Εξισορρόπηση φόρτου μοντέλων
 ```python
 # Distribute models across agents for optimal resource usage
 model_allocation = {
-    "code_tasks": "phi-4-mini",
-    "research_tasks": "qwen2.5-coder-0.5b", 
+    "code_tasks": "qwen3-0.6b",
+    "research_tasks": "qwen2.5-0.5b",
     "analysis_tasks": "phi-3.5-mini",
-    "general_tasks": "phi-4-mini"
+    "general_tasks": "qwen3-0.6b"
 }
 
 orchestrator.configure_model_allocation(model_allocation)
 ```
 
-### 2. Cache και Μνήμη
+### 2. Προσωρινή αποθήκευση και μνήμη
 ```python
 # Implement intelligent caching
 cache_config = {
@@ -450,7 +459,7 @@ cache_config = {
 orchestrator.configure_caching(cache_config)
 ```
 
-### 3. Παράλληλη Εκτέλεση
+### 3. Ταυτόχρονη εκτέλεση
 ```python
 # Optimize for parallel processing
 concurrency_config = {
@@ -463,17 +472,17 @@ concurrency_config = {
 orchestrator.configure_concurrency(concurrency_config)
 ```
 
-## Παραδείγματα Χρήσης
+## Παραδείγματα χρήσης
 
-### Παράδειγμα 1: Ροή Εργασίας Ανάπτυξης Λογισμικού
+### Παράδειγμα 1: Ροή εργασίας ανάπτυξης λογισμικού
 ```python
 async def software_development_workflow():
     """Complete software development using multiple agents."""
     
     # Initialize orchestrator with specialized agents
     orchestrator = AgentOrchestrator()
-    await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
-    await orchestrator.add_agent(CodeAgent("phi-4-mini"))
+    await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
+    await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
     await orchestrator.add_agent(DataAgent("phi-3.5-mini"))
     
     # Define the development task
@@ -495,7 +504,7 @@ async def software_development_workflow():
     return result
 ```
 
-### Παράδειγμα 2: Έρευνα και Ανάλυση
+### Παράδειγμα 2: Έρευνα και ανάλυση
 ```python
 async def comprehensive_research():
     """Multi-agent research coordination."""
@@ -522,7 +531,7 @@ async def comprehensive_research():
     return final_report
 ```
 
-### Παράδειγμα 3: Συνεδρία Επίλυσης Προβλημάτων
+### Παράδειγμα 3: Συνεδρία επίλυσης προβλήματος
 ```python
 async def collaborative_problem_solving():
     """Multi-agent collaborative problem solving."""
@@ -555,20 +564,20 @@ async def collaborative_problem_solving():
     return action_plan
 ```
 
-## Ρύθμιση και Εξατομίκευση
+## Ρύθμιση και προσαρμογή
 
-### Ρύθμιση Πρακτόρων
+### Ρύθμιση παραμέτρων πρακτόρων
 ```python
 # Configure individual agents
 agent_configs = {
     "CodeAgent": {
-        "model": "phi-4-mini",
+        "model": "qwen3-0.6b",
         "temperature": 0.3,
         "max_tokens": 2000,
         "specialization_level": "expert"
     },
     "ResearchAgent": {
-        "model": "qwen2.5-coder-0.5b",
+        "model": "qwen2.5-0.5b",
         "temperature": 0.7,
         "max_tokens": 1500,
         "research_depth": "comprehensive"
@@ -578,7 +587,7 @@ agent_configs = {
 orchestrator.configure_agents(agent_configs)
 ```
 
-### Εξατομίκευση Ροής Εργασίας
+### Προσαρμογή ροής εργασίας
 ```python
 # Custom workflow definitions
 custom_workflows = {
@@ -601,9 +610,9 @@ custom_workflows = {
 orchestrator.register_workflows(custom_workflows)
 ```
 
-## Παρακολούθηση και Αναλυτικά Στοιχεία
+## Παρακολούθηση και αναλυτικά στοιχεία
 
-### Παρακολούθηση Απόδοσης
+### Παρακολούθηση απόδοσης
 ```python
 # Monitor orchestrator performance
 metrics = await orchestrator.get_performance_metrics()
@@ -613,7 +622,7 @@ print(f"Success Rate: {metrics.success_rate}%")
 print(f"Agent Utilization: {metrics.agent_utilization}")
 ```
 
-### Μετρήσεις Ποιότητας
+### Μετρικές ποιότητας
 ```python
 # Track output quality
 quality_report = await orchestrator.generate_quality_report()
@@ -622,48 +631,52 @@ print(f"Factual Accuracy: {quality_report.accuracy_score}")
 print(f"Completeness: {quality_report.completeness_score}")
 ```
 
-## Μαθησιακά Αποτελέσματα
+## Μαθησιακά αποτελέσματα
 
-Με την ολοκλήρωση αυτού του δείγματος, θα κατανοήσετε:
+Μετά την ολοκλήρωση αυτού του δείγματος, θα κατανοείτε:
 
-1. **Αρχιτεκτονική Συστημάτων Πολλαπλών Πρακτόρων**
+1. **Αρχιτεκτονική συστήματος πολλαπλών πρακτόρων**
    - Μοτίβα συντονισμού πρακτόρων
    - Στρατηγικές κατανομής εργασιών
    - Τεχνικές σύνθεσης αποτελεσμάτων
-   - Διαχείριση πλαισίου μεταξύ πρακτόρων
+   - Διαχείριση περιβάλλοντος μεταξύ πρακτόρων
 
-2. **Ενσωμάτωση Microsoft Foundry Local**
-   - Εφαρμογή κλήσης λειτουργιών
+2. **Ενσωμάτωση του Microsoft Foundry Local**
+   - Υλοποίηση κλήσης συναρτήσεων
    - Μοτίβα ενσωμάτωσης εργαλείων
-   - Ορχήστρωση πολλαπλών μοντέλων
+   - Ενορχήστρωση πολλαπλών μοντέλων
    - Βελτιστοποίηση απόδοσης
 
-3. **Προηγμένη Ορχήστρωση AI**
+3. **Προηγμένη ενορχήστρωση τεχνητής νοημοσύνης**
    - Σχεδιασμός και εκτέλεση ροών εργασίας
    - Μηχανισμοί διασφάλισης ποιότητας
-   - Διαχείριση σφαλμάτων και ανάκαμψη
-   - Σκέψεις για κλιμάκωση
+   - Διαχείριση και αποκατάσταση σφαλμάτων
+   - Παράγοντες κλιμάκωσης
 
-4. **Σχεδιασμός Συστήματος Παραγωγής**
+4. **Σχεδιασμός συστημάτων παραγωγής**
    - Παρακολούθηση και αναλυτικά στοιχεία
    - Διαχείριση ρυθμίσεων
    - Βέλτιστες πρακτικές ασφάλειας
-   - Ρύθμιση απόδοσης
+   - Βελτιστοποίηση απόδοσης
 
-## Επόμενα Βήματα
+## Επόμενα βήματα
 
-- **Δείγμα 10**: Foundry Local ως Ενσωμάτωση Εργαλείων
-- **Προχωρημένα Θέματα**: Ανάπτυξη εξατομικευμένων πρακτόρων
-- **Κλιμάκωση**: Διανεμημένα συστήματα πρακτόρων
-- **Ενσωμάτωση**: Ενσωμάτωση ροών εργασίας σε επιχειρήσεις
+- **Δείγμα 10**: Ενσωμάτωση του Foundry Local ως εργαλείων
+- **Προχωρημένα θέματα**: Ανάπτυξη προσαρμοσμένων πρακτόρων
+- **Κλιμάκωση**: Κατανεμημένα συστήματα πρακτόρων
+- **Ενσωμάτωση**: Ενσωμάτωση σε εταιρικές ροές εργασίας
 
 ## Συνεισφορά
 
-Δείτε τις οδηγίες του κύριου αποθετηρίου για οδηγίες συνεισφοράς.
+Για οδηγίες σχετικά με τη συνεισφορά, ανατρέξτε στις οδηγίες του κύριου αποθετηρίου.
 
-## Άδεια Χρήσης
+## Άδεια χρήσης
 
-Αυτό το δείγμα ακολουθεί την ίδια άδεια χρήσης με το έργο Microsoft Foundry Local.
+Αυτό το δείγμα χρησιμοποιεί την ίδια άδεια χρήσης με το έργο Microsoft Foundry Local.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Αποποίηση ευθυνών**:
+Αυτό το έγγραφο έχει μεταφραστεί χρησιμοποιώντας την υπηρεσία μετάφρασης με τεχνητή νοημοσύνη [Co-op Translator](https://github.com/Azure/co-op-translator). Ενώ επιδιώκουμε την ακρίβεια, παρακαλούμε να έχετε υπόψη ότι οι αυτοματοποιημένες μεταφράσεις ενδέχεται να περιέχουν λάθη ή ανακρίβειες. Το πρωτότυπο έγγραφο στη μητρική του γλώσσα πρέπει να θεωρείται η αυθεντική πηγή. Για κρίσιμες πληροφορίες, συνιστάται επαγγελματική ανθρώπινη μετάφραση. Δεν φέρουμε ευθύνη για τυχόν παρεξηγήσεις ή λανθασμένες ερμηνείες που προκύπτουν από τη χρήση αυτής της μετάφρασης.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

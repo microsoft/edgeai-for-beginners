@@ -1,211 +1,214 @@
-# Οδηγός Ρύθμισης Περιβάλλοντος
+# Οδηγός διαμόρφωσης περιβάλλοντος
 
 ## Επισκόπηση
 
-Τα δείγματα του Workshop χρησιμοποιούν μεταβλητές περιβάλλοντος για τη ρύθμιση, συγκεντρωμένες στο αρχείο `.env` στη ρίζα του αποθετηρίου. Αυτό επιτρέπει εύκολη προσαρμογή χωρίς τροποποίηση του κώδικα.
+Τα δείγματα του Workshop χρησιμοποιούν μεταβλητές περιβάλλοντος για τη διαμόρφωση, οι οποίες συγκεντρώνονται στο `.env` αρχείο στη ρίζα του αποθετηρίου. Αυτό επιτρέπει την εύκολη προσαρμογή χωρίς τροποποίηση κώδικα.
 
-## Γρήγορη Εκκίνηση
+## Γρήγορη εκκίνηση
 
-### 1. Επαλήθευση Προαπαιτούμενων
+### 1. Επαλήθευση προαπαιτούμενων
 
 ```bash
 # Check Foundry Local is installed
 foundry --version
 
 # Check service is running
-foundry service status
+foundry server status
 
 # Load a model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 ```
 
-### 2. Ρύθμιση Περιβάλλοντος
+### 2. Διαμόρφωση περιβάλλοντος
 
-Το αρχείο `.env` είναι ήδη ρυθμισμένο με λογικές προεπιλογές. Οι περισσότεροι χρήστες δεν χρειάζεται να αλλάξουν τίποτα.
+Το `.env` αρχείο έχει ήδη διαμορφωθεί με κατάλληλες προεπιλεγμένες τιμές. Οι περισσότεροι χρήστες δεν χρειάζεται να αλλάξουν τίποτα.
 
-**Προαιρετικό**: Ελέγξτε και προσαρμόστε τις ρυθμίσεις:
+**Προαιρετικά**: Ελέγξτε και προσαρμόστε τις ρυθμίσεις:
 ```bash
 # Edit .env file
 notepad .env  # Windows
 nano .env     # macOS/Linux
 ```
 
-### 3. Εφαρμογή Ρύθμισης
+### 3. Εφαρμογή διαμόρφωσης
 
-**Για Python Scripts:**
+**Για σενάρια Python:**
 ```bash
 cd Workshop/samples
 python -m session01.chat_bootstrap "Your question here"
 # Environment variables automatically loaded
 ```
 
-**Για Notebooks:**
+**Για σημειωματάρια:**
 ```python
 # Restart kernel after .env changes
 # Variables are loaded when cells execute
 ```
 
-## Αναφορά Μεταβλητών Περιβάλλοντος
+## Αναφορά μεταβλητών περιβάλλοντος
 
-### Βασική Ρύθμιση
+### Βασική διαμόρφωση
 
 | Μεταβλητή | Προεπιλογή | Περιγραφή |
-|-----------|------------|-----------|
-| `FOUNDRY_LOCAL_ALIAS` | `phi-4-mini` | Προεπιλεγμένο μοντέλο για δείγματα |
-| `FOUNDRY_LOCAL_ENDPOINT` | (κενό) | Επικάλυψη του endpoint υπηρεσίας |
-| `PYTHONPATH` | Διαδρομές Workshop | Διαδρομή αναζήτησης Python modules |
+|----------|---------|-------------|
+| `FOUNDRY_LOCAL_ALIAS` | `qwen3-0.6b` | Προεπιλεγμένο μοντέλο για τα δείγματα |
+| `FOUNDRY_LOCAL_ENDPOINT` | (κενό) | Σύνδεση σε υπάρχουσα υπηρεσία συμβατή με OpenAI |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | Προαιρετικό URL σύνδεσης της τοπικής υπηρεσίας ιστού SDK |
+| `PYTHONPATH` | Διαδρομές Workshop | Διαδρομή αναζήτησης μονάδων Python |
 
-**Πότε να ορίσετε το FOUNDRY_LOCAL_ENDPOINT:**
-- Απομακρυσμένη περίπτωση Foundry Local
-- Προσαρμοσμένη ρύθμιση θύρας
-- Διαχωρισμός ανάπτυξης/παραγωγής
+**Πότε να οριστεί FOUNDRY_LOCAL_ENDPOINT:**
+- Απομακρυσμένη παρουσία Foundry Local
+- Χρησιμοποιήστε HTTPS για κεντρικούς υπολογιστές που δεν είναι loopback· το HTTP γίνεται δεκτό μόνο για localhost ή διεύθυνση IP loopback.
 
 **Παράδειγμα:**
 ```bash
-# Local custom port
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Local custom bind port
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Remote instance
-FOUNDRY_LOCAL_ENDPOINT=http://192.168.1.50:5273/v1
+FOUNDRY_LOCAL_ENDPOINT=https://192.168.1.50:<port>/v1
 ```
 
-### Μεταβλητές Ειδικές για Συνεδρίες
+### Μεταβλητές ανά συνεδρία
 
-#### Συνεδρία 02: RAG Pipeline
+#### Συνεδρία 02: Αγωγός RAG
 | Μεταβλητή | Προεπιλογή | Σκοπός |
-|-----------|------------|--------|
+|----------|---------|---------|
 | `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Μοντέλο ενσωμάτωσης |
 | `RAG_QUESTION` | Προρυθμισμένο | Ερώτηση δοκιμής |
 
-#### Συνεδρία 03: Benchmarking
+#### Συνεδρία 03: Συγκριτική αξιολόγηση
 | Μεταβλητή | Προεπιλογή | Σκοπός |
-|-----------|------------|--------|
-| `BENCH_MODELS` | `phi-4-mini,qwen2.5-0.5b` | Μοντέλα για benchmarking |
+|----------|---------|---------|
+| `BENCH_MODELS` | `qwen3-0.6b,qwen2.5-0.5b` | Μοντέλα προς αξιολόγηση |
 | `BENCH_ROUNDS` | `3` | Επαναλήψεις ανά μοντέλο |
 | `BENCH_PROMPT` | Προρυθμισμένο | Ερώτημα δοκιμής |
 | `BENCH_STREAM` | `0` | Μέτρηση καθυστέρησης πρώτου token |
 
-#### Συνεδρία 04: Σύγκριση Μοντέλων
+#### Συνεδρία 04: Σύγκριση μοντέλων
 | Μεταβλητή | Προεπιλογή | Σκοπός |
-|-----------|------------|--------|
-| `SLM_ALIAS` | `phi-4-mini` | Μικρό μοντέλο γλώσσας |
-| `LLM_ALIAS` | `qwen2.5-7b` | Μεγάλο μοντέλο γλώσσας |
+|----------|---------|---------|
+| `SLM_ALIAS` | `qwen3-0.6b` | Μικρό γλωσσικό μοντέλο |
+| `LLM_ALIAS` | `qwen2.5-7b` | Μεγάλο γλωσσικό μοντέλο |
 | `COMPARE_PROMPT` | Προρυθμισμένο | Ερώτημα σύγκρισης |
 | `COMPARE_RETRIES` | `2` | Προσπάθειες επανάληψης |
 
-#### Συνεδρία 05: Ορχήστρωση Πολλαπλών Πρακτόρων
+#### Συνεδρία 05: Ενορχήστρωση πολλαπλών πρακτόρων
 | Μεταβλητή | Προεπιλογή | Σκοπός |
-|-----------|------------|--------|
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | Μοντέλο ερευνητή πράκτορα |
-| `AGENT_MODEL_EDITOR` | `phi-4-mini` | Μοντέλο πράκτορα επεξεργαστή |
+|----------|---------|---------|
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | Μοντέλο πράκτορα ερευνητή |
+| `AGENT_MODEL_EDITOR` | `qwen3-0.6b` | Μοντέλο πράκτορα επιμελητή |
 | `AGENT_QUESTION` | Προρυθμισμένο | Ερώτηση δοκιμής |
 
-### Ρύθμιση Αξιοπιστίας
+### Διαμόρφωση αξιοπιστίας
 
 | Μεταβλητή | Προεπιλογή | Σκοπός |
-|-----------|------------|--------|
+|----------|---------|---------|
 | `SHOW_USAGE` | `1` | Εκτύπωση χρήσης token |
 | `RETRY_ON_FAIL` | `1` | Ενεργοποίηση λογικής επανάληψης |
 | `RETRY_BACKOFF` | `1.0` | Καθυστέρηση επανάληψης (δευτερόλεπτα) |
 
-## Συνήθεις Ρυθμίσεις
+## Συνήθεις διαμορφώσεις
 
-### Ρύθμιση Ανάπτυξης (Γρήγορη Επανάληψη)
+### Ρύθμιση ανάπτυξης (Γρήγορη επανάληψη)
 ```bash
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-SLM_ALIAS=phi-4-mini
-LLM_ALIAS=phi-4-mini
-BENCH_MODELS=phi-4-mini
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+SLM_ALIAS=qwen3-0.6b
+LLM_ALIAS=qwen3-0.6b
+BENCH_MODELS=qwen3-0.6b
 SHOW_USAGE=1
 ```
 
-### Ρύθμιση Παραγωγής (Εστίαση στην Ποιότητα)
+### Ρύθμιση παραγωγής (Έμφαση στην ποιότητα)
 ```bash
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-SLM_ALIAS=phi-4-mini
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+SLM_ALIAS=qwen3-0.6b
 LLM_ALIAS=qwen2.5-7b
 AGENT_MODEL_PRIMARY=phi-4-mini
 AGENT_MODEL_EDITOR=qwen2.5-7b
 SHOW_USAGE=0
 ```
 
-### Ρύθμιση Benchmarking
+### Ρύθμιση συγκριτικής αξιολόγησης
 ```bash
-BENCH_MODELS=phi-4-mini,qwen2.5-0.5b,qwen2.5-7b
+BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b,qwen2.5-7b
 BENCH_ROUNDS=5
 BENCH_STREAM=1
 ```
 
-### Εξειδίκευση Πολλαπλών Πρακτόρων
+### Εξειδίκευση πολλαπλών πρακτόρων
 ```bash
-AGENT_MODEL_PRIMARY=phi-4-mini        # Fast for research
+AGENT_MODEL_PRIMARY=qwen3-0.6b        # Small default model
 AGENT_MODEL_EDITOR=qwen2.5-7b         # Quality for editing
 ```
 
-### Απομακρυσμένη Ανάπτυξη
+### Απομακρυσμένη ανάπτυξη
 ```bash
-FOUNDRY_LOCAL_ENDPOINT=http://dev-server.local:5273/v1
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
+FOUNDRY_LOCAL_ENDPOINT=https://dev-server.local:<port>/v1
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 ```
 
-## Συνιστώμενα Μοντέλα
+## Προτεινόμενα μοντέλα
 
-### Ανά Περίπτωση Χρήσης
+### Ανά περίπτωση χρήσης
 
-**Γενική Χρήση:**
-- `phi-4-mini` - Ισορροπία ποιότητας και ταχύτητας
+**Γενικής χρήσης:**
+- `phi-4-mini` - Ισορροπημένη ποιότητα και ταχύτητα
 
-**Γρήγορες Απαντήσεις:**
-- `qwen2.5-0.5b` - Πολύ γρήγορο, καλό για ταξινόμηση
+**Γρήγορες απαντήσεις:**
+- `qwen2.5-0.5b` - Πολύ γρήγορο, κατάλληλο για ταξινόμηση
 - `phi-4-mini` - Γρήγορο με καλή ποιότητα
 
-**Υψηλή Ποιότητα:**
-- `qwen2.5-7b` - Καλύτερη ποιότητα, υψηλότερη χρήση πόρων
-- `phi-4-mini` - Καλή ποιότητα, χαμηλότεροι πόροι
+**Υψηλή ποιότητα:**
+- `qwen2.5-7b` - Κορυφαία ποιότητα, με μεγαλύτερη χρήση πόρων
+- `phi-4-mini` - Καλή ποιότητα, με λιγότερους πόρους
 
-**Παραγωγή Κώδικα:**
-- `deepseek-coder-1.3b` - Εξειδικευμένο για κώδικα
-- `phi-4-mini` - Γενική χρήση για κώδικα
+**Δημιουργία κώδικα:**
+- `qwen2.5-coder-0.5b` - Εξειδικευμένο για κώδικα
+- `phi-4-mini` - Προγραμματισμός γενικής χρήσης
 
-### Ανά Διαθεσιμότητα Πόρων
+### Ανάλογα με τη διαθεσιμότητα πόρων
 
-**Χαμηλοί Πόροι (< 8GB RAM):**
+**Περιορισμένοι πόροι (< 8GB RAM):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=qwen2.5-0.5b
 SLM_ALIAS=qwen2.5-0.5b
 LLM_ALIAS=phi-4-mini
 ```
 
-**Μεσαίοι Πόροι (8-16GB RAM):**
+**Μέτριοι πόροι (8-16GB RAM):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=phi-4-mini
 SLM_ALIAS=phi-4-mini
 LLM_ALIAS=qwen2.5-7b
 ```
 
-**Υψηλοί Πόροι (16GB+ RAM):**
+**Άφθονοι πόροι (16GB+ RAM):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=qwen2.5-7b
 SLM_ALIAS=phi-4-mini
 LLM_ALIAS=qwen2.5-14b
 ```
 
-## Προχωρημένη Ρύθμιση
+## Σύνθετη διαμόρφωση
 
-### Προσαρμοσμένα Endpoints
+### Προσαρμοσμένα τελικά σημεία
 
 ```bash
-# Development environment
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Connect to an existing service
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 
-# Staging environment
-FOUNDRY_LOCAL_ENDPOINT=http://staging.internal:5273/v1
+# Remote staging service
+FOUNDRY_LOCAL_ENDPOINT=https://staging.internal:<port>/v1
 
-# Production environment
-FOUNDRY_LOCAL_ENDPOINT=http://prod.internal:5273/v1
+# Remote production service
+FOUNDRY_LOCAL_ENDPOINT=https://prod.internal:<port>/v1
+
+# To change the local SDK service's listening address instead:
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 ```
 
-### Θερμοκρασία & Δειγματοληψία (Επικάλυψη στον Κώδικα)
+### Θερμοκρασία και δειγματοληψία (Παράκαμψη στον κώδικα)
 
 ```python
 # In your scripts/notebooks
@@ -213,7 +216,7 @@ os.environ['TEMPERATURE'] = '0.7'
 os.environ['TOP_P'] = '0.9'
 ```
 
-### Υβριδική Ρύθμιση Azure OpenAI
+### Υβριδική ρύθμιση Azure OpenAI
 
 ```bash
 # Use local for development
@@ -222,15 +225,18 @@ FOUNDRY_LOCAL_ALIAS=phi-4-mini
 # Configure Azure for production fallback
 AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 AZURE_OPENAI_API_KEY=your-key-here
-AZURE_OPENAI_API_VERSION=2024-08-01-preview
 ```
 
-## Αντιμετώπιση Προβλημάτων
+Τα δείγματα Azure cloud χρησιμοποιούν το API Foundry Models v1 γενικής διαθεσιμότητας στη διεύθυνση
+`<AZURE_OPENAI_ENDPOINT>/openai/v1/`· δεν απαιτείται ρύθμιση `api-version` με ημερομηνία.
+Δείτε τον [κύκλο ζωής του API v1](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle).
 
-### Μεταβλητές Περιβάλλοντος Δεν Φορτώθηκαν
+## Αντιμετώπιση προβλημάτων
+
+### Δεν φορτώνονται οι μεταβλητές περιβάλλοντος
 
 **Συμπτώματα:**
-- Τα scripts χρησιμοποιούν λάθος μοντέλα
+- Τα σενάρια χρησιμοποιούν λάθος μοντέλα
 - Σφάλματα σύνδεσης
 - Οι μεταβλητές δεν αναγνωρίζονται
 
@@ -250,34 +256,34 @@ dir .env     # Windows
 pwd  # Should be in Workshop or repository root
 ```
 
-### Προβλήματα Σύνδεσης Υπηρεσίας
+### Προβλήματα σύνδεσης υπηρεσίας
 
 **Συμπτώματα:**
-- Σφάλματα "Connection refused"
-- "Η υπηρεσία δεν είναι διαθέσιμη"
+- Σφάλματα «Η σύνδεση απορρίφθηκε»
+- «Η υπηρεσία δεν είναι διαθέσιμη»
 - Σφάλματα χρονικού ορίου
 
 **Λύσεις:**
 ```bash
 # 1. Check service status
-foundry service status
+foundry server status
 
 # 2. Start if not running
-foundry service start
+foundry server start
 
 # 3. Verify endpoint
 # Check port in status output
-foundry service status | grep "Port"
+foundry server status | grep "Port"
 
 # 4. Update .env if needed
 FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ```
 
-### Μοντέλο Δεν Βρέθηκε
+### Το μοντέλο δεν βρέθηκε
 
 **Συμπτώματα:**
-- Σφάλματα "Model not found"
-- "Alias δεν αναγνωρίζεται"
+- Σφάλματα «Το μοντέλο δεν βρέθηκε»
+- «Το ψευδώνυμο δεν αναγνωρίζεται»
 
 **Λύσεις:**
 ```bash
@@ -285,16 +291,16 @@ FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 foundry model list
 
 # 2. Load required model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # 3. Update .env with available model
 FOUNDRY_LOCAL_ALIAS=<available-model>
 ```
 
-### Σφάλματα Εισαγωγής
+### Σφάλματα εισαγωγής
 
 **Συμπτώματα:**
-- Σφάλματα "Module not found"
+- Σφάλματα «Η μονάδα δεν βρέθηκε»
 
 **Λύσεις:**
 
@@ -307,9 +313,9 @@ source .venv/bin/activate  # macOS/Linux
 pip install -r requirements.txt
 ```
 
-## Δοκιμή Ρύθμισης
+## Δοκιμή διαμόρφωσης
 
-### Επαλήθευση Φόρτωσης Περιβάλλοντος
+### Επαλήθευση φόρτωσης περιβάλλοντος
 
 ```python
 # test_env.py
@@ -331,32 +337,40 @@ print(f"  AGENT_MODEL_PRIMARY: {os.getenv('AGENT_MODEL_PRIMARY')}")
 print(f"  AGENT_MODEL_EDITOR: {os.getenv('AGENT_MODEL_EDITOR')}")
 ```
 
-### Δοκιμή Σύνδεσης Foundry Local
+### Δοκιμή σύνδεσης Foundry Local
 
 ```python
 # test_connection.py
 import os
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 
-alias = os.getenv('FOUNDRY_LOCAL_ALIAS', 'phi-4-mini')
-endpoint = os.getenv('FOUNDRY_LOCAL_ENDPOINT')
+alias = os.getenv('FOUNDRY_LOCAL_ALIAS', 'qwen3-0.6b')
+endpoint = os.getenv('FOUNDRY_LOCAL_BIND_URL', 'http://127.0.0.1:0').rstrip('/')
+if endpoint.endswith('/v1'):
+    endpoint = endpoint[:-3]
 
 try:
-    if endpoint:
-        manager = FoundryLocalManager(alias, endpoint=endpoint)
-    else:
-        manager = FoundryLocalManager(alias)
-    
-    print(f"✓ Connected to {manager.endpoint}")
-    print(f"✓ Model: {manager.get_model_info(alias).id}")
-    print(f"✓ Available models: {len(manager.list_models())}")
+    config = Configuration(
+        app_name="edgeai-for-beginners-workshop",
+        web=Configuration.WebService(urls=endpoint),
+    )
+    FoundryLocalManager.initialize(config)
+    manager = FoundryLocalManager.instance
+    model = manager.catalog.get_model(alias)
+    if model is None:
+        raise ValueError(f"Model {alias!r} was not found in the catalog")
+    model.download()
+    model.load()
+    manager.start_web_service()
+    print(f"✓ Connected to {manager.urls[0]}/v1")
+    print(f"✓ Model: {model.id}")
 except Exception as e:
     print(f"✗ Connection failed: {e}")
 ```
 
-## Βέλτιστες Πρακτικές Ασφαλείας
+## Βέλτιστες πρακτικές ασφάλειας
 
-### 1. Ποτέ Μην Κάνετε Commit Μυστικά
+### 1. Μην υποβάλλετε ποτέ μυστικά στοιχεία στο αποθετήριο
 
 ```bash
 # .gitignore should include:
@@ -365,7 +379,7 @@ except Exception as e:
 *.key
 ```
 
-### 2. Χρησιμοποιήστε Ξεχωριστά Αρχεία .env
+### 2. Χρησιμοποιείτε ξεχωριστά αρχεία .env
 
 ```bash
 .env              # Default configuration
@@ -373,18 +387,21 @@ except Exception as e:
 .env.production   # Production config (secure storage)
 ```
 
-### 3. Περιστρέψτε τα API Keys
+### 3. Ανανεώνετε τα κλειδιά API
 
 ```bash
 # For Azure OpenAI or other cloud services
 # Regularly rotate keys and update .env
 ```
 
-### 4. Χρησιμοποιήστε Ρύθμιση Ειδική για το Περιβάλλον
+### 4. Χρησιμοποιείτε διαμόρφωση ανά περιβάλλον
 
 ```bash
-# Development
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:5273/v1
+# Connect to an existing development service
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
+
+# Or bind the local SDK web service to a custom port
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Production (use secrets management)
 FOUNDRY_LOCAL_ENDPOINT=${PROD_FOUNDRY_ENDPOINT}
@@ -392,24 +409,24 @@ FOUNDRY_LOCAL_ENDPOINT=${PROD_FOUNDRY_ENDPOINT}
 
 ## Τεκμηρίωση SDK
 
-- **Κύριο Αποθετήριο**: https://github.com/microsoft/Foundry-Local
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
-- **Τεκμηρίωση API**: Ελέγξτε το αποθετήριο SDK για τις τελευταίες ενημερώσεις
+- **Κύριο αποθετήριο**: https://github.com/microsoft/Foundry-Local
+- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **Τεκμηρίωση API**: Ελέγξτε το αποθετήριο SDK για την πιο πρόσφατη έκδοση
 
-## Πρόσθετοι Πόροι
+## Πρόσθετοι πόροι
 
-- `QUICK_START.md` - Οδηγός γρήγορης εκκίνησης
-- `Workshop/samples/*/README.md` - Οδηγοί ειδικοί για δείγματα
+- `QUICK_START.md` - Οδηγός έναρξης
+- `Workshop/samples/*/README.md` - Οδηγοί για συγκεκριμένα δείγματα
 
 ---
 
-**Τελευταία Ενημέρωση**: 2025-01-08  
+**Τελευταία ενημέρωση**: 2025-01-08  
 **Έκδοση**: 2.0  
-**SDK**: Foundry Local Python SDK (τελευταία έκδοση)
+**SDK**: Foundry Local Python SDK 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Αποποίηση ευθύνης**:  
-Αυτό το έγγραφο έχει μεταφραστεί χρησιμοποιώντας την υπηρεσία μετάφρασης AI [Co-op Translator](https://github.com/Azure/co-op-translator). Παρόλο που καταβάλλουμε προσπάθειες για ακρίβεια, παρακαλούμε να έχετε υπόψη ότι οι αυτοματοποιημένες μεταφράσεις ενδέχεται να περιέχουν λάθη ή ανακρίβειες. Το πρωτότυπο έγγραφο στη μητρική του γλώσσα θα πρέπει να θεωρείται η αυθεντική πηγή. Για κρίσιμες πληροφορίες, συνιστάται επαγγελματική ανθρώπινη μετάφραση. Δεν φέρουμε ευθύνη για τυχόν παρεξηγήσεις ή εσφαλμένες ερμηνείες που προκύπτουν από τη χρήση αυτής της μετάφρασης.
+**Αποποίηση ευθυνών**:
+Αυτό το έγγραφο έχει μεταφραστεί χρησιμοποιώντας την υπηρεσία μετάφρασης με τεχνητή νοημοσύνη [Co-op Translator](https://github.com/Azure/co-op-translator). Ενώ επιδιώκουμε την ακρίβεια, παρακαλούμε να έχετε υπόψη ότι οι αυτοματοποιημένες μεταφράσεις ενδέχεται να περιέχουν λάθη ή ανακρίβειες. Το πρωτότυπο έγγραφο στη μητρική του γλώσσα πρέπει να θεωρείται η αυθεντική πηγή. Για κρίσιμες πληροφορίες, συνιστάται επαγγελματική ανθρώπινη μετάφραση. Δεν φέρουμε ευθύνη για τυχόν παρεξηγήσεις ή λανθασμένες ερμηνείες που προκύπτουν από τη χρήση αυτής της μετάφρασης.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,33 +1,33 @@
-# Foundry Local ως Ενσωμάτωση Εργαλείων
+# Το Foundry Local ως ενσωμάτωση εργαλείων
 
-Ένα ολοκληρωμένο πλαίσιο για την ενσωμάτωση του Microsoft Foundry Local ως κλήσιμα εργαλεία μέσα σε μεγαλύτερες εφαρμογές, ακολουθώντας τα επίσημα πρότυπα της Microsoft για ενσωμάτωση AI με βάση εργαλεία.
+Ένα ολοκληρωμένο πλαίσιο για την ενσωμάτωση του Microsoft Foundry Local ως εργαλείων που μπορούν να κληθούν μέσα σε μεγαλύτερες εφαρμογές, σύμφωνα με τα επίσημα πρότυπα της Microsoft για ενσωμάτωση AI με βάση εργαλεία.
 
 ## Επισκόπηση
 
-Αυτό το δείγμα δείχνει πώς να εκθέσετε τα μοντέλα του Foundry Local ως επαναχρησιμοποιήσιμα εργαλεία που μπορούν να ενσωματωθούν σε υπάρχουσες εφαρμογές, ροές εργασίας και περιβάλλοντα ανάπτυξης. Παρουσιάζει τα προτεινόμενα πρότυπα της Microsoft για ενσωμάτωση εργαλείων και κλήση λειτουργιών.
+Αυτό το δείγμα δείχνει πώς να εκθέτετε μοντέλα Foundry Local ως επαναχρησιμοποιήσιμα εργαλεία που μπορούν να ενσωματωθούν σε υπάρχουσες εφαρμογές, ροές εργασιών και περιβάλλοντα ανάπτυξης. Παρουσιάζει τα προτεινόμενα από τη Microsoft πρότυπα για την ενσωμάτωση εργαλείων και την κλήση συναρτήσεων.
 
-## Βασικές Έννοιες
+## Βασικές έννοιες
 
-### 🔧 **Αρχιτεκτονική με Προτεραιότητα στα Εργαλεία**
-- Μοντέλα Foundry Local ως κλήσιμες λειτουργίες
-- Τυποποιημένες διεπαφές και σχήματα εργαλείων
-- Απρόσκοπτη ενσωμάτωση με υπάρχουσες βάσεις κώδικα
-- Ορισμοί εργαλείων με ασφάλεια τύπου και επαλήθευση
+### 🔧 **Αρχιτεκτονική με προτεραιότητα στα εργαλεία**
+- Μοντέλα Foundry Local ως συναρτήσεις που μπορούν να κληθούν
+- Τυποποιημένες διεπαφές εργαλείων και σχήματα
+- Απρόσκοπτη ενσωμάτωση σε υπάρχουσες βάσεις κώδικα
+- Ορισμοί εργαλείων με ασφάλεια τύπων και επικύρωση
 
-### ⚡ **Πρότυπα Κλήσης Λειτουργιών**
-- Υλοποίηση κλήσης λειτουργιών του Microsoft Foundry Local
-- Ορισμοί εργαλείων συμβατοί με OpenAI
-- Αυτόματη επαλήθευση και μετατροπή παραμέτρων
+### ⚡ **Πρότυπα κλήσης συναρτήσεων**
+- Υλοποίηση κλήσης συναρτήσεων του Microsoft Foundry Local
+- Ορισμοί εργαλείων συμβατοί με το OpenAI
+- Αυτόματη επικύρωση και μετατροπή παραμέτρων
 - Διαχείριση σφαλμάτων και μορφοποίηση απαντήσεων
 
-### 🔌 **Πλαίσια Ενσωμάτωσης**
-- **Ενσωμάτωση LangChain**: Υποστήριξη εργαλείων LangChain
-- **Semantic Kernel**: Λειτουργίες του Microsoft Semantic Kernel
-- **REST API**: Τερματικά εργαλεία βασισμένα σε HTTP
-- **CLI Εργαλεία**: Ενσωμάτωση γραμμής εντολών
-- **Jupyter Notebooks**: Διαδραστικά εργαλεία ανάπτυξης
+### 🔌 **Πλαίσια ενσωμάτωσης**
+- **Ενσωμάτωση LangChain**: Εγγενής υποστήριξη εργαλείων LangChain
+- **Semantic Kernel**: Συναρτήσεις Microsoft Semantic Kernel
+- **REST API**: Τερματικά σημεία εργαλείων βασισμένα σε HTTP
+- **Εργαλεία CLI**: Ενσωμάτωση διεπαφής γραμμής εντολών
+- **Σημειωματάρια Jupyter**: Διαδραστικά εργαλεία ανάπτυξης
 
-### 🎯 **Πρότυπα Χρήσης**
+### 🎯 **Πρότυπα περιπτώσεων χρήσης**
 - Εργαλεία ανάλυσης και δημιουργίας κώδικα
 - Επεξεργασία και σύνοψη περιεχομένου
 - Ανάλυση και οπτικοποίηση δεδομένων
@@ -68,21 +68,21 @@
 
 ## Προαπαιτούμενα
 
-### Απαιτήσεις Συστήματος
-- **Python**: Έκδοση 3.9+ με υποστήριξη asyncio
-- **Node.js**: Έκδοση v18+ (για ενσωματώσεις JavaScript)
-- **Μνήμη**: Συνιστάται 12GB+
-- **Αποθήκευση**: 10GB+ για μοντέλα και εργαλεία
+### Απαιτήσεις συστήματος
+- **Python**: 3.11–3.13 με υποστήριξη asyncio
+- **Node.js**: v18+ (για ενσωματώσεις JavaScript)
+- **Μνήμη**: Συνιστώνται 12 GB+
+- **Αποθηκευτικός χώρος**: 10 GB+ για μοντέλα και εργαλεία
 
-### Βασικές Εξαρτήσεις
+### Βασικές εξαρτήσεις
 ```bash
-pip install foundry-local-sdk openai langchain semantic-kernel fastapi uvicorn typer rich
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" langchain semantic-kernel fastapi uvicorn typer rich
 ```
 
-### Εξαρτήσεις Ειδικές για Πλαίσια
+### Εξαρτήσεις ανά πλαίσιο
 ```bash
 # LangChain integration
-pip install langchain-openai langchain-community
+pip install langchain-openai
 
 # Semantic Kernel integration  
 pip install semantic-kernel
@@ -94,9 +94,9 @@ pip install fastapi uvicorn streamlit gradio
 pip install jupyter ipywidgets
 ```
 
-## Γρήγορη Εκκίνηση
+## Γρήγορη εκκίνηση
 
-### 1. Βασική Δημιουργία Εργαλείου
+### 1. Δημιουργία βασικού εργαλείου
 ```python
 from foundry_tools import FoundryTool, FoundryToolRegistry
 
@@ -104,7 +104,7 @@ from foundry_tools import FoundryTool, FoundryToolRegistry
 @FoundryTool(
     name="code_analyzer",
     description="Analyze code quality and suggest improvements",
-    model="phi-4-mini"
+    model="qwen3-0.6b"
 )
 async def analyze_code(code: str, language: str = "python") -> dict:
     """Analyze code and return quality metrics and suggestions."""
@@ -129,7 +129,7 @@ from foundry_tools.langchain import FoundryLangChainTool
 class CodeAnalyzerTool(FoundryLangChainTool):
     name = "code_analyzer"
     description = "Analyze code quality using Foundry Local"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     async def _arun(self, code: str, language: str = "python") -> str:
         return await self.foundry_call({
@@ -137,15 +137,19 @@ class CodeAnalyzerTool(FoundryLangChainTool):
             "language": language
         })
 
-# Use with LangChain agents
-from langchain.agents import initialize_agent, AgentType
+# Use with a LangChain 1.x agent
+from langchain.agents import create_agent
+from langchain_openai import ChatOpenAI
 
-tools = [CodeAnalyzerTool()]
-agent = initialize_agent(
-    tools=tools,
-    llm=None,  # Uses Foundry Local
-    agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION
+llm = ChatOpenAI(
+    model=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    base_url="http://localhost:<port>/v1",
+    api_key="none",
 )
+agent = create_agent(model=llm, tools=[CodeAnalyzerTool()])
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze: def hello(): print('world')"}]
+})
 ```
 
 ### 3. Ενσωμάτωση REST API
@@ -170,7 +174,7 @@ app.include_router(foundry_api.router, prefix="/foundry/v1")
 # }
 ```
 
-## Δομή Έργου
+## Δομή έργου
 
 ```
 10/
@@ -224,9 +228,9 @@ app.include_router(foundry_api.router, prefix="/foundry/v1")
     └── test_frameworks.py      # Framework tests
 ```
 
-## Βασικά Πρότυπα Εργαλείων
+## Βασικά πρότυπα εργαλείων
 
-### 1. Εργαλεία Βασισμένα σε Λειτουργίες
+### 1. Εργαλεία βασισμένα σε συναρτήσεις
 ```python
 from foundry_tools import FoundryTool
 from typing import List, Dict, Any
@@ -234,7 +238,7 @@ from typing import List, Dict, Any
 @FoundryTool(
     name="summarize_content",
     description="Summarize long-form content into key points",
-    model="phi-4-mini",
+    model="qwen3-0.6b",
     parameters={
         "content": {"type": "string", "description": "Content to summarize"},
         "max_points": {"type": "integer", "description": "Maximum summary points", "default": 5},
@@ -268,7 +272,7 @@ async def summarize_content(
     }
 ```
 
-### 2. Εργαλεία Βασισμένα σε Κλάσεις
+### 2. Εργαλεία βασισμένα σε κλάσεις
 ```python
 from foundry_tools.core import BaseFoundryTool
 
@@ -277,7 +281,7 @@ class CodeAnalysisTool(BaseFoundryTool):
     
     name = "advanced_code_analyzer"
     description = "Perform comprehensive code analysis"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     def __init__(self):
         super().__init__()
@@ -316,7 +320,7 @@ class CodeAnalysisTool(BaseFoundryTool):
         pass
 ```
 
-### 3. Εργαλεία Ροής Δεδομένων
+### 3. Εργαλεία ροής δεδομένων
 ```python
 from foundry_tools import StreamingFoundryTool
 from typing import AsyncGenerator
@@ -324,7 +328,7 @@ from typing import AsyncGenerator
 @StreamingFoundryTool(
     name="code_generator",
     description="Generate code with real-time streaming",
-    model="qwen2.5-coder-0.5b"
+    model="qwen2.5-0.5b"
 )
 async def generate_code(
     specification: str,
@@ -365,43 +369,35 @@ async def generate_code(
             }
 ```
 
-## Παραδείγματα Ενσωμάτωσης
+## Παραδείγματα ενσωμάτωσης
 
 ### Ενσωμάτωση LangChain
 ```python
-from langchain.agents import AgentExecutor, create_openai_functions_agent
-from langchain.prompts import ChatPromptTemplate
+from langchain.agents import create_agent
 from foundry_tools.langchain import FoundryToolkit
 
 # Create Foundry-powered toolkit
 toolkit = FoundryToolkit()
-toolkit.add_tool("code_analyzer", model="phi-4-mini")
+toolkit.add_tool("code_analyzer", model="qwen3-0.6b")
 toolkit.add_tool("content_summarizer", model="qwen2.5-0.5b") 
 toolkit.add_tool("research_assistant", model="phi-3.5-mini")
 
-# Create agent with Foundry tools
-prompt = ChatPromptTemplate.from_messages([
-    ("system", "You are a helpful assistant with access to Foundry Local tools."),
-    ("user", "{input}"),
-    ("assistant", "{agent_scratchpad}")
-])
-
-agent = create_openai_functions_agent(
-    llm=toolkit.get_llm(),  # Uses Foundry Local as LLM
+# Create a LangChain 1.x agent with Foundry tools
+agent = create_agent(
+    model=toolkit.get_llm(),  # Uses Foundry Local as LLM
     tools=toolkit.get_tools(),
-    prompt=prompt
+    system_prompt="You are a helpful assistant with access to Foundry Local tools.",
 )
 
-agent_executor = AgentExecutor(agent=agent, tools=toolkit.get_tools())
-
 # Use the agent
-result = await agent_executor.ainvoke({
-    "input": "Analyze this Python code and summarize any issues you find"
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze this Python code and summarize any issues you find"}]
 })
 ```
 
 ### Ενσωμάτωση Semantic Kernel
 ```python
+from openai import AsyncOpenAI
 from semantic_kernel import Kernel
 from semantic_kernel.connectors.ai.open_ai import OpenAIChatCompletion
 from foundry_tools.semantic_kernel import FoundryKernelPlugin
@@ -409,28 +405,27 @@ from foundry_tools.semantic_kernel import FoundryKernelPlugin
 # Initialize kernel with Foundry Local
 kernel = Kernel()
 
-# Add Foundry Local as chat service
+# Add Foundry Local as chat service through its OpenAI-compatible endpoint
 foundry_service = OpenAIChatCompletion(
     service_id="foundry_chat",
-    ai_model_id="phi-4-mini",
-    api_key="not-needed",
-    base_url="http://localhost:5273/v1"
+    ai_model_id=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    async_client=AsyncOpenAI(base_url="http://localhost:<port>/v1", api_key="none"),
 )
 kernel.add_service(foundry_service)
 
 # Create and add Foundry plugin
 foundry_plugin = FoundryKernelPlugin()
-foundry_plugin.add_function("analyze_code", model="phi-4-mini")
+foundry_plugin.add_function("analyze_code", model="qwen3-0.6b")
 foundry_plugin.add_function("summarize_text", model="qwen2.5-0.5b")
 
 kernel.add_plugin(foundry_plugin, plugin_name="foundry_tools")
 
 # Use in Semantic Kernel workflows
 result = await kernel.invoke(
-    "foundry_tools", 
-    "analyze_code",
+    plugin_name="foundry_tools",
+    function_name="analyze_code",
     code="def hello(): print('world')",
-    language="python"
+    language="python",
 )
 ```
 
@@ -488,7 +483,7 @@ async def health_check():
     }
 ```
 
-### Ενσωμάτωση Γραμμής Εντολών
+### Ενσωμάτωση γραμμής εντολών
 ```python
 import typer
 from rich.console import Console
@@ -561,9 +556,9 @@ if __name__ == "__main__":
     app()
 ```
 
-## Προηγμένα Πρότυπα
+## Προηγμένα πρότυπα
 
-### 1. Σύνθεση Εργαλείων
+### 1. Σύνθεση εργαλείων
 ```python
 from foundry_tools import CompositeFoundryTool
 
@@ -586,7 +581,7 @@ async def comprehensive_code_review(code: str, language: str = "python") -> Dict
     return await call_tool("analysis_synthesizer", analyses=analyses)
 ```
 
-### 2. Εργαλεία με Επίγνωση Πλαισίου
+### 2. Εργαλεία με επίγνωση του περιβάλλοντος
 ```python
 from foundry_tools.context import ContextAwareFoundryTool
 
@@ -612,7 +607,7 @@ class ProjectAnalyzerTool(ContextAwareFoundryTool):
         pass
 ```
 
-### 3. Αλυσίδες Εργαλείων
+### 3. Αλυσιδωτή σύνδεση εργαλείων
 ```python
 from foundry_tools.chains import FoundryToolChain
 
@@ -630,9 +625,9 @@ result = await doc_processing_chain.execute({
 })
 ```
 
-## Βελτιστοποίηση Απόδοσης
+## Βελτιστοποίηση επιδόσεων
 
-### 1. Στρατηγικές Cache
+### 1. Στρατηγικές προσωρινής αποθήκευσης
 ```python
 from foundry_tools.cache import CacheConfig, CacheStrategy
 
@@ -653,14 +648,14 @@ async def cached_code_analyzer(code: str) -> Dict[str, Any]:
     pass
 ```
 
-### 2. Διαχείριση Πισίνας Μοντέλων
+### 2. Διαχείριση ομάδας μοντέλων
 ```python
 from foundry_tools.pool import ModelPoolConfig
 
 pool_config = ModelPoolConfig(
     models={
-        "phi-4-mini": {"instances": 2, "priority": "high"},
-        "qwen2.5-coder-0.5b": {"instances": 1, "priority": "medium"},
+        "qwen3-0.6b": {"instances": 2, "priority": "high"},
+        "qwen2.5-0.5b": {"instances": 1, "priority": "medium"},
         "phi-3.5-mini": {"instances": 1, "priority": "low"}
     },
     load_balancing="round_robin",
@@ -671,7 +666,7 @@ pool_config = ModelPoolConfig(
 registry = FoundryToolRegistry(model_pool_config=pool_config)
 ```
 
-### 3. Επεξεργασία Παρτίδων
+### 3. Μαζική επεξεργασία
 ```python
 from foundry_tools.batch import BatchProcessor
 
@@ -694,9 +689,9 @@ async def batch_code_analysis(code_files: List[str]) -> List[Dict[str, Any]]:
     return results
 ```
 
-## Παρακολούθηση και Παρατηρησιμότητα
+## Παρακολούθηση και παρατηρησιμότητα
 
-### 1. Μετρήσεις Εργαλείων
+### 1. Μετρικές εργαλείων
 ```python
 from foundry_tools.monitoring import ToolMetrics
 
@@ -707,7 +702,7 @@ print(f"Success rate: {metrics.success_rate}%")
 print(f"Cache hit rate: {metrics.cache_hit_rate}%")
 ```
 
-### 2. Παρακολούθηση Υγείας
+### 2. Παρακολούθηση εύρυθμης λειτουργίας
 ```python
 from foundry_tools.health import HealthMonitor
 
@@ -719,7 +714,7 @@ print(f"Healthy tools: {health_status.healthy_count}")
 print(f"Failed tools: {health_status.failed_tools}")
 ```
 
-### 3. Αναλυτικά Χρήσης
+### 3. Αναλυτικά στοιχεία χρήσης
 ```python
 from foundry_tools.analytics import UsageAnalytics
 
@@ -735,48 +730,52 @@ print(f"Most used tool: {usage_report.most_used_tool}")
 print(f"Peak usage time: {usage_report.peak_usage_time}")
 ```
 
-## Μαθησιακά Αποτελέσματα
+## Μαθησιακά αποτελέσματα
 
 Μετά την ολοκλήρωση αυτού του δείγματος, θα κατανοείτε:
 
-1. **Πρότυπα Ενσωμάτωσης Εργαλείων**
-   - Σχεδιασμός εργαλείων βασισμένων σε λειτουργίες και κλάσεις
+1. **Πρότυπα ενσωμάτωσης εργαλείων**
+   - Σχεδιασμό εργαλείων βασισμένο σε συναρτήσεις και σε κλάσεις
    - Πρότυπα ενσωμάτωσης του Microsoft Foundry Local
-   - Επαλήθευση σχημάτων και ασφάλεια τύπου
-   - Διαχείριση σφαλμάτων και ανάκαμψη
+   - Επικύρωση σχήματος και ασφάλεια τύπων
+   - Διαχείριση σφαλμάτων και αποκατάσταση
 
-2. **Ενσωμάτωση Πλαισίων**
+2. **Ενσωμάτωση πλαισίων**
    - Ανάπτυξη εργαλείων LangChain
-   - Ενσωμάτωση λειτουργιών Semantic Kernel
-   - Ενσωμάτωση πλαισίου REST API
+   - Ενσωμάτωση συναρτήσεων Semantic Kernel
+   - Ενσωμάτωση πλαισίων REST API
    - Ανάπτυξη εφαρμογών CLI
 
-3. **Παραγωγικές Σκέψεις**
-   - Στρατηγικές βελτιστοποίησης απόδοσης
-   - Cache και διαχείριση πόρων
+3. **Θέματα παραγωγικού περιβάλλοντος**
+   - Στρατηγικές βελτιστοποίησης επιδόσεων
+   - Προσωρινή αποθήκευση και διαχείριση πόρων
    - Παρακολούθηση και παρατηρησιμότητα
-   - Ασφάλεια και επαλήθευση
+   - Ασφάλεια και επικύρωση
 
-4. **Προηγμένα Πρότυπα Εργαλείων**
-   - Σύνθεση και αλυσίδες εργαλείων
-   - Επεξεργασία με επίγνωση πλαισίου
-   - Παρτίδες και λειτουργίες ροής
+4. **Προηγμένα πρότυπα εργαλείων**
+   - Σύνθεση και αλυσιδωτή σύνδεση εργαλείων
+   - Επεξεργασία με επίγνωση του περιβάλλοντος
+   - Μαζικές λειτουργίες και λειτουργίες ροής δεδομένων
    - Ανάπτυξη προσαρμοσμένων ενσωματώσεων
 
-## Επόμενα Βήματα
+## Επόμενα βήματα
 
-- **Έργα Ενσωμάτωσης**: Δημιουργήστε προσαρμοσμένες ενσωματώσεις με τα αγαπημένα σας πλαίσια
-- **Ανάπτυξη Εργαλείων**: Δημιουργήστε εξειδικευμένα εργαλεία για τον τομέα σας
-- **Βελτίωση Απόδοσης**: Βελτιστοποιήστε για τις συγκεκριμένες περιπτώσεις χρήσης σας
-- **Παραγωγική Ανάπτυξη**: Κλιμακώστε εργαλεία για επιχειρησιακή χρήση
+- **Έργα ενσωμάτωσης**: Δημιουργήστε προσαρμοσμένες ενσωματώσεις με τα πλαίσια της επιλογής σας
+- **Ανάπτυξη εργαλείων**: Δημιουργήστε εξειδικευμένα εργαλεία για τον τομέα σας
+- **Βελτιστοποίηση επιδόσεων**: Βελτιστοποιήστε για τις δικές σας περιπτώσεις χρήσης
+- **Ανάπτυξη σε παραγωγικό περιβάλλον**: Κλιμακώστε τα εργαλεία για εταιρική χρήση
 
 ## Συνεισφορά
 
-Δείτε τις οδηγίες του κύριου αποθετηρίου για οδηγίες συνεισφοράς.
+Για οδηγίες σχετικά με τη συνεισφορά, ανατρέξτε στις οδηγίες του κύριου αποθετηρίου.
 
-## Άδεια Χρήσης
+## Άδεια χρήσης
 
-Αυτό το δείγμα ακολουθεί την ίδια άδεια χρήσης με το έργο Microsoft Foundry Local.
+Αυτό το δείγμα διέπεται από την ίδια άδεια χρήσης με το έργο Microsoft Foundry Local.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Αποποίηση ευθυνών**:
+Αυτό το έγγραφο έχει μεταφραστεί χρησιμοποιώντας την υπηρεσία μετάφρασης με τεχνητή νοημοσύνη [Co-op Translator](https://github.com/Azure/co-op-translator). Ενώ επιδιώκουμε την ακρίβεια, παρακαλούμε να έχετε υπόψη ότι οι αυτοματοποιημένες μεταφράσεις ενδέχεται να περιέχουν λάθη ή ανακρίβειες. Το πρωτότυπο έγγραφο στη μητρική του γλώσσα πρέπει να θεωρείται η αυθεντική πηγή. Για κρίσιμες πληροφορίες, συνιστάται επαγγελματική ανθρώπινη μετάφραση. Δεν φέρουμε ευθύνη για τυχόν παρεξηγήσεις ή λανθασμένες ερμηνείες που προκύπτουν από τη χρήση αυτής της μετάφρασης.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

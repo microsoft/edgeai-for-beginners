@@ -1,41 +1,36 @@
-# Session 6 Exempel: Modeller som Verktyg
+# Exempel för session 6: Modeller som verktyg
 
-Det här exemplet implementerar en minimal router + verktygsregister som väljer en modell baserat på användarens prompt och anropar Foundry Locals OpenAI-kompatibla endpoint.
+Det här exemplet implementerar en minimal router och ett verktygsregister som väljer en modell baserat på användarens prompt och anropar Foundry Locals OpenAI-kompatibla slutpunkt.
 
 ## Filer
-- `router.py`: enkelt register och heuristisk routing; endpoint-upptäckt + hälsokontroll.
+- `router.py`: enkelt register och heuristisk routning; identifiering av slutpunkt + hälsokontroll.
 
-## Kör (cmd.exe)
+## Körning (cmd.exe)
 ```cmd
 cd Module08
 .\.venv\Scripts\activate
-REM Start whatever models you plan to route to
-foundry model run phi-4-mini
-foundry model run qwen2.5-7b
-foundry model run deepseek-r1-7b
-
 python samples\06\router.py "Explain how local-first AI improves privacy in two sentences."
 ```
 
 ## Anteckningar
-- Routern använder enkla nyckelordsheuristik för att välja mellan `general`, `reasoning` och `code` verktyg och skriver ut `/v1/models` vid start.
+- Routern läser in varje konfigurerad katalogmodell, fastställer dess variant-ID, startar den valfria SDK-webbtjänsten och routar förfrågningar med hjälp av dessa ID:n.
 - Konfigurera via miljövariabler:
 ```cmd
-set BASE_URL=http://localhost:8000
-set API_KEY=
 REM Override models per tool
-set GENERAL_MODEL=phi-4-mini
-set REASONING_MODEL=deepseek-r1-7b
-set CODE_MODEL=qwen2.5-7b
+set GENERAL_MODEL=qwen3-0.6b
+set REASONING_MODEL=phi-3.5-mini
+set CODE_MODEL=qwen2.5-0.5b
 REM Or provide a full JSON registry
-set TOOL_REGISTRY={"general":{"model":"phi-4-mini"},"reasoning":{"model":"deepseek-r1-7b"},"code":{"model":"qwen2.5-7b"}}
+set TOOL_REGISTRY={"general":{"model":"qwen3-0.6b"},"reasoning":{"model":"phi-3.5-mini"},"code":{"model":"qwen2.5-0.5b"}}
 ```
 
 ## Referenser
-- Foundry Local (Lär dig mer): https://learn.microsoft.com/azure/ai-foundry/foundry-local/
-- Integrera med inferens-SDK: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
+- Foundry Local (Läs mer): https://learn.microsoft.com/azure/ai-foundry/foundry-local/
+- Integrera med inferens-SDK:er: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiska översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

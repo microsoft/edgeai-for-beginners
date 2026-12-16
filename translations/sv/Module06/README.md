@@ -1,57 +1,57 @@
-# Kapitel 06: SLM Agentiska System: En Omfattande Översikt
+# Kapitel 06: Agentiska system med SLM:er: en omfattande översikt
 
-Landskapet för artificiell intelligens genomgår en grundläggande förändring när vi rör oss från enkla chatbotar till sofistikerade AI-agenter drivna av Small Language Models (SLMs). Denna omfattande guide utforskar tre kritiska aspekter av moderna SLM-agentiska system: grundläggande koncept och implementeringsstrategier, funktionanropsmöjligheter och den revolutionerande integrationen av Model Context Protocol (MCP).
+Det här kapitlet introducerar AI-agenter och små språkmodeller (SLM:er) genom tre lektioner: agentkoncept och en dokumenterad lokal integration, funktionsanrop samt Model Context Protocol (MCP). Exemplen skiljer körbar Python-kod från konceptuella jämförelser, så att du kan kontrollera varje API mot dess aktuella dokumentation.
 
-## [Avsnitt 1: AI-agenter och Small Language Models-grunder](./01.IntroduceAgent.md)
+## [Avsnitt 1: Grunderna i AI-agenter och små språkmodeller](./01.IntroduceAgent.md)
 
-Det första avsnittet etablerar en grundläggande förståelse för AI-agenter och Small Language Models, och positionerar 2025 som året för AI-agenter efter chatbot-eran 2023 och copilot-boomen 2024. Detta avsnitt introducerar **agentiska AI-system** som kan tänka, resonera, planera, använda verktyg och utföra uppgifter med minimal mänsklig inblandning.
+Det första avsnittet introducerar agentkoncept, små modeller och avvägningar vid distribution till kantenheter. Det innehåller ett dokumenterat Python-exempel med Microsoft Agent Framework och Foundry Local. Jämförelser med andra körmiljöer är konceptuella, inte installationsanvisningar eller verifierade API-exempel.
 
-### Viktiga Koncept:
-- **Agentklassificeringsramverk**: Från enkla reflexagenter till lärande agenter, med en omfattande taxonomi för olika datorscenarier
-- **SLM-grunder**: Definierar Small Language Models som modeller med färre än 10 miljarder parametrar som kan utföra praktisk inferens på konsumentenheter
-- **Avancerade optimeringsstrategier**: Täcker GGUF-formatimplementering, kvantiseringstekniker (Q4_K_M, Q5_K_S, Q8_0) och kantoptimerade ramverk som Llama.cpp och Apple MLX
-- **SLM vs LLM-avvägningar**: Visar 10–30× kostnadsreduktion med SLMs samtidigt som effektiviteten bibehålls för 70–80% av typiska agentuppgifter
+### Viktiga begrepp:
+- **Agentkoncept**: Hur modeller, verktyg och applikationer samverkar
+- **Grunderna i SLM:er**: Hur storlek och kapacitet hos lokala modeller påverkar enhetens krav
+- **Avvägningar vid distribution till kantenheter**: Att tänka på när det gäller modellformat, maskinvara och lokal inferens
+- **Dokumenterad integration**: Ett Python-exempel på hur en agent ansluts till Foundry Local
 
-Avsnittet avslutas med praktiska implementeringsstrategier med Ollama, VLLM och Microsofts kantlösningar, och etablerar SLMs som framtiden för kostnadseffektiv och integritetsbevarande agentisk AI-implementering.
+Lektionen beskriver andra metoder med olika körmiljöer på en konceptuell nivå. Den hävdar inte att lokal bearbetning i sig garanterar integritet, säkerhet eller funktion utan internetanslutning.
 
-## [Avsnitt 2: Funktionanrop i Small Language Models](./02.FunctionCalling.md)
+## [Avsnitt 2: Funktionsanrop i små språkmodeller](./02.FunctionCalling.md)
 
-Det andra avsnittet går på djupet med **funktionanropsmöjligheter**, mekanismen som förvandlar statiska språkmodeller till dynamiska AI-agenter kapabla till verklig interaktion. Denna tekniska genomgång täcker hela arbetsflödet från avsiktsdetektion till responsintegration.
+Det andra avsnittet går på djupet med **förmågan till funktionsanrop**, mekanismen som förvandlar statiska språkmodeller till dynamiska AI-agenter som kan interagera med omvärlden. Den här tekniska genomgången täcker hela arbetsflödet, från avsiktsidentifiering till integrering av svar.
 
-### Kärnområden för Implementering:
-- **Systematiskt arbetsflöde**: Detaljerad utforskning av verktygsintegration, funktionsdefinition, avsiktsdetektion, JSON-utgångsgenerering och extern exekvering
-- **Plattformsspecifika implementeringar**: Omfattande guider för Phi-4-mini med Ollama, Qwen3 funktionanrop och Microsoft Foundry Local-integration
-- **Avancerade exempel**: System för samarbete mellan flera agenter, dynamiskt verktygsval och företagsintegrationsmönster med omfattande felhantering
-- **Produktionsöverväganden**: Hastighetsbegränsning, granskningsloggning, säkerhetsåtgärder och prestandaoptimeringsstrategier
+### Centrala implementeringsområden:
+- **Systematiskt arbetsflöde**: Detaljerad genomgång av verktygsintegration, funktionsdefinition, avsiktsidentifiering, generering av JSON-utdata och extern körning
+- **Foundry Local-integration**: Ett Python-exempel som använder aktuellt SDK och en OpenAI-kompatibel struktur för verktygsanrop
+- **Konceptuella mönster**: Exempel på anpassade verktyg, arbetsflöden i flera steg och validering på applikationssidan
+- **Produktionsöverväganden**: Strategier för hastighetsbegränsning, revisionsloggning, säkerhetsåtgärder och prestandaoptimering
 
-Detta avsnitt ger både teoretisk förståelse och praktiska implementeringsmönster, vilket gör det möjligt för utvecklare att bygga robusta funktionanropssystem som kan hantera allt från enkla API-anrop till komplexa flerstegs företagsarbetsflöden.
+Lektionen skiljer det körbara Foundry Local-exemplet från konceptuella eller externt driftade integrationer som kräver egen aktuell paket- och tjänstekonfiguration.
 
-## [Avsnitt 3: Model Context Protocol (MCP)-integration](./03.IntroduceMCP.md)
+## [Avsnitt 3: Model Context Protocol (MCP) integration](./03.IntroduceMCP.md)
 
-Det sista avsnittet introducerar **Model Context Protocol (MCP)**, ett revolutionerande ramverk som standardiserar hur språkmodeller interagerar med externa verktyg och system. Detta avsnitt visar hur MCP skapar en bro mellan AI-modeller och den verkliga världen genom väl definierade protokoll.
+Det sista avsnittet introducerar **Model Context Protocol (MCP)**, en öppen standard för att ansluta AI-applikationer till verktyg och data. Exemplen använder det officiella Python-SDK:t `mcp` 2.3.0 och behandlar stdio samt den aktuella transporten Streamable HTTP.
 
-### Höjdpunkter för Integration:
-- **Protokollarkitektur**: Lagerbaserad systemdesign som täcker applikation, LLM-klient, MCP-klient och verktygsbearbetningslager
-- **Stöd för flera backend**: Flexibel implementering som stöder både Ollama (lokal utveckling) och vLLM (produktion) backend
-- **Anslutningsprotokoll**: STDIO-läge för direkt processkommunikation och SSE-läge för HTTP-baserad streaming
-- **Verkliga applikationer**: Webbautomatisering, databehandling och API-integreringsexempel med omfattande felhantering
+### Viktiga integrationsaspekter:
+- **Protokollarkitektur**: Värdar, klienter, servrar samt verktygen, resurserna och prompterna som de tillhandahåller
+- **Aktuellt protokollflöde**: Upptäcktsmetadata, tillståndslösa HTTP POST-förfrågningar och svar som är knutna till en förfrågan
+- **Transporter**: stdio för lokala underprocesser och Streamable HTTP för nätverksåtkomst; den gamla GET-strömmen är föråldrad
+- **Säkerhet**: Validering av Origin, lokal bindning, autentisering, opålitliga verktygsutdata och sandboxning
 
-MCP-integrationen visar hur SLMs kan förstärkas med externa kapaciteter, vilket kompenserar för deras mindre parameterantal genom förbättrad funktionalitet samtidigt som fördelarna med lokal implementering och resurseffektivitet bibehålls.
+MCP är oberoende av modellstorlek och leverantör. Att ansluta en server gör inte automatiskt dess verktyg säkra; värdapplikationen måste validera utdata och styra behörigheter.
 
-## Strategiska Implikationer
+## Strategiska konsekvenser
 
-Tillsammans presenterar dessa tre avsnitt ett omfattande ramverk för att förstå och implementera SLM-agentiska system. Utvecklingen från grundläggande koncept via funktionanrop till MCP-integration visar en tydlig väg mot demokratiserad AI-implementering där:
+Tillsammans bygger dessa tre avsnitt vidare från agentgrunder via funktionsanrop till interoperabilitet med MCP:
 
-- **Effektivitet möter kapacitet** genom optimerade små modeller
-- **Kostnadseffektivitet** möjliggör bred adoption
-- **Standardiserade protokoll** säkerställer interoperabilitet
-- **Lokal implementering** bevarar integritet och minskar latens
+- **Modellval** innebär en avvägning mellan uppgiftskvalitet och enhetens begränsningar
+- **Applikationsstyrda verktyg** kan utöka en modells kapacitet
+- **MCP** tillhandahåller ett gemensamt protokoll för att ansluta klienter och servrar
+- **Säkerhetskontroller** är fortfarande applikationens och serverns ansvar
 
-Denna utveckling representerar inte bara ett teknologiskt framsteg utan också ett paradigmskifte mot mer tillgängliga, effektiva och praktiska AI-system som kan fungera effektivt i resursbegränsade miljöer samtidigt som de levererar sofistikerade agentiska kapaciteter.
-
-Kombinationen av SLMs med avancerade implementeringsstrategier, robusta funktionanrop och standardiserade verktygsintegrationsprotokoll positionerar dessa system som grunden för nästa generation av AI-agenter som kommer att förändra hur vi interagerar med och drar nytta av artificiell intelligens över olika industrier och applikationer.
+Lektionerna använder en dokumenterad lokal integration där det är möjligt och markerar tydligt overifierade kodmönster som konceptuella. Kontrollera paketversioner, modellens kapacitet och säkerhetsbeteende innan du anpassar exemplen till en applikation.
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör du vara medveten om att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess ursprungliga språk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

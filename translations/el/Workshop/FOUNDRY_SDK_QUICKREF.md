@@ -1,10 +1,13 @@
-# Foundry Local SDK - Γρήγορη Αναφορά
+# Foundry Local SDK - Γρήγορη αναφορά
+
+Τα παραδείγματα αφορούν το Foundry Local Python SDK 2.5.0. Το προϊόν είναι GA, αλλά το PyPI
+ταξινομεί αυτό το πακέτο Python ως Alpha· το Foundry Local CLI βρίσκεται σε Preview.
 
 ## Εγκατάσταση
 
 ```bash
-# Install SDK
-pip install foundry-local-sdk openai
+# Install the pinned Python SDK
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install Foundry Local service
 # Windows
@@ -15,46 +18,53 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-## Διαχείριση Υπηρεσιών
+## Διαχείριση υπηρεσιών
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # List models
-foundry model ls
+foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 
 # Get model info
-foundry model info phi-4-mini
+foundry model info qwen3-0.6b
 ```
 
-## Βασικό Μοτίβο Χρήσης
+## Βασικό μοτίβο χρήσης
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
-# Initialize manager (starts service if needed)
-alias = "phi-4-mini"
-manager = FoundryLocalManager(alias)
-
-# Create OpenAI-compatible client
-client = OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+alias = "qwen3-0.6b"
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
 )
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
 
-# Get model ID
-model_id = manager.get_model_info(alias).id
+# Download and load the catalog model.
+model = manager.catalog.get_model(alias)
+if model is None:
+    raise ValueError(f"Model {alias!r} was not found in the catalog")
+model.download()
+model.load()
+model_id = model.id
+
+# Start the optional service before reading its bound endpoint.
+manager.start_web_service()
+client = OpenAI(base_url=f"{manager.urls[0].rstrip('/')}/v1", api_key="none")
 
 # Chat completion
 response = client.chat.completions.create(
@@ -65,7 +75,7 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)
 ```
 
-## Ροή Αποτελεσμάτων
+## Απόκριση ροής
 
 ```python
 stream = client.chat.completions.create(
@@ -79,7 +89,7 @@ for chunk in stream:
         print(chunk.choices[0].delta.content, end="", flush=True)
 ```
 
-## Workshop Utils (Απλοποιημένο)
+## Βοηθητικά εργαλεία workshop (Απλοποιημένα)
 
 ```python
 from workshop_utils import chat_once
@@ -96,7 +106,7 @@ print(text)
 print(f"Tokens used: {usage.total_tokens}")
 ```
 
-## Μεταβλητές Περιβάλλοντος
+## Μεταβλητές περιβάλλοντος
 
 ```python
 import os
@@ -110,69 +120,73 @@ os.environ['RETRY_ON_FAIL'] = '1'
 # Set retry delay
 os.environ['RETRY_BACKOFF'] = '2.0'
 
-# Custom endpoint
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:8000'
+# Connect to an existing local or remote service
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>'
+
+# Optional: bind the SDK-managed local service to a custom address
+os.environ['FOUNDRY_LOCAL_BIND_URL'] = 'http://127.0.0.1:<port>'
 ```
 
-## Συνηθισμένα Ψευδώνυμα Μοντέλων
+## Συνήθη ψευδώνυμα μοντέλων
 
-| Ψευδώνυμο | Μέγεθος | Καλύτερο Για |
-|-----------|---------|--------------|
-| `phi-4-mini` | ~4B | Γενική χρήση, περίληψη |
-| `phi-3.5-mini` | ~3.5B | Κώδικας, αναδιάρθρωση |
+| Ψευδώνυμο | Μέγεθος | Κατάλληλο για |
+|-------|------|----------|
+| `qwen3-0.6b` | 0.6B | Συνομιλία με μικρό μοντέλο που υποστηρίζει CPU |
+| `phi-4-mini` | ~4B | Γενική χρήση, σύνοψη |
+| `phi-3.5-mini` | ~3.5B | Κώδικας, αναδιαμόρφωση |
 | `qwen2.5-0.5b` | ~0.5B | Γρήγορη ταξινόμηση |
 | `qwen2.5-coder-0.5b` | ~0.5B | Δημιουργία κώδικα |
-| `gemma-2b` | ~2B | Δημιουργική γραφή |
+| `qwen3-1.7b` | 1.7B | Δημιουργική γραφή |
 
-## Διαχείριση Σφαλμάτων
+## Χειρισμός σφαλμάτων
 
 ```python
 from openai import OpenAIError
 
 try:
-    text, usage = chat_once('phi-4-mini', messages=[...])
+    text, usage = chat_once('qwen3-0.6b', messages=[...])
 except RuntimeError as e:
     print(f"Manager initialization failed: {e}")
-    print("Check: foundry service status")
+    print("Check: foundry server status")
 except OpenAIError as e:
     print(f"API call failed: {e}")
-    print("Check: foundry model ls")
+    print("Check: foundry model list")
 except Exception as e:
     print(f"Unexpected error: {e}")
 ```
 
-## Επίλυση Προβλημάτων
+## Αντιμετώπιση προβλημάτων
 
-### Σφάλμα Σύνδεσης
+### Σφάλμα σύνδεσης
 ```bash
 # Check service
-foundry service status
+foundry server status
 
 # Restart
-foundry service stop
-foundry service start
+foundry server stop
+foundry server start
 
 # Test endpoint
-curl http://localhost:55769/health
+curl http://localhost:<port>/v1/models
 ```
 
-### Μοντέλο Δεν Βρέθηκε
+### Το μοντέλο δεν βρέθηκε
 ```bash
 # List available
-foundry model ls
+foundry model list
 
 # Download if needed
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 ```
 
-### Σφάλμα Εισαγωγής
+### Σφάλμα εισαγωγής
 ```bash
 # Reinstall SDK
 pip uninstall foundry-local-sdk
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 ```
 
-## Προχωρημένο: Πολλαπλά Μοντέλα
+## Για προχωρημένους: Πολλαπλά μοντέλα
 
 ```python
 from workshop_utils import get_client
@@ -195,37 +209,36 @@ for alias, (client, model_id) in clients.items():
     print(f"{alias}: {response.choices[0].message.content}")
 ```
 
-## Συμβουλές Απόδοσης
+## Συμβουλές απόδοσης
 
-1. **Cache Clients**: Επαναχρησιμοποιήστε τις παρουσίες του `FoundryLocalManager`
-2. **Batch Requests**: Επεξεργαστείτε πολλαπλά αιτήματα διαδοχικά
-3. **Ρυθμίστε το max_tokens**: Χαμηλότερο = ταχύτερες απαντήσεις
-4. **Προ-φόρτωση Μοντέλων**: Κατεβάστε πριν από τη χρήση σε παραγωγή
-5. **Παρακολούθηση Χρήσης**: Παρακολουθήστε τα tokens με `SHOW_USAGE=1`
+1. **Αποθηκεύστε τους clients στην προσωρινή μνήμη**: Επαναχρησιμοποιήστε `FoundryLocalManager` στιγμιότυπα
+2. **Ομαδοποιήστε αιτήματα**: Επεξεργαστείτε διαδοχικά πολλά prompts
+3. **Προσαρμόστε max_tokens**: Μικρότερη τιμή = ταχύτερες αποκρίσεις
+4. **Προφορτώστε τα μοντέλα**: Πραγματοποιήστε λήψη πριν από τη χρήση σε παραγωγή
+5. **Παρακολουθήστε τη χρήση**: Παρακολουθήστε τα tokens με `SHOW_USAGE=1`
 
 ## Πόροι
 
 - **GitHub**: https://github.com/microsoft/Foundry-Local
 - **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 - **Discord**: https://aka.ms/foundry-local-discord
-- **Issues**: https://github.com/microsoft/Foundry-Local/issues
+- **Ζητήματα**: https://github.com/microsoft/Foundry-Local/issues
 
 ---
 
-**Γρήγορη Έναρξη:**
+**Γρήγορη εκκίνηση:**
 ```bash
 # Install everything
 winget install Microsoft.FoundryLocal
-pip install foundry-local-sdk openai
-
-# Start service
-foundry service start
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Test in Python
-python -c "from foundry_local import FoundryLocalManager; from openai import OpenAI; m = FoundryLocalManager('phi-4-mini'); c = OpenAI(base_url=m.endpoint, api_key=m.api_key); r = c.chat.completions.create(model=m.get_model_info('phi-4-mini').id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; from openai import OpenAI; web=Configuration.WebService(urls='http://127.0.0.1:0'); FoundryLocalManager.initialize(Configuration(app_name='workshop', web=web)); m=FoundryLocalManager.instance; model=m.catalog.get_model('qwen3-0.6b'); model.download(); model.load(); m.start_web_service(); c=OpenAI(base_url=m.urls[0]+'/v1', api_key='none'); r=c.chat.completions.create(model=model.id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
 ```
 
 ---
 
-**Αποποίηση ευθύνης**:  
-Αυτό το έγγραφο έχει μεταφραστεί χρησιμοποιώντας την υπηρεσία αυτόματης μετάφρασης [Co-op Translator](https://github.com/Azure/co-op-translator). Παρόλο που καταβάλλουμε προσπάθειες για ακρίβεια, παρακαλούμε να έχετε υπόψη ότι οι αυτόματες μεταφράσεις ενδέχεται να περιέχουν λάθη ή ανακρίβειες. Το πρωτότυπο έγγραφο στη μητρική του γλώσσα θα πρέπει να θεωρείται η αυθεντική πηγή. Για κρίσιμες πληροφορίες, συνιστάται επαγγελματική ανθρώπινη μετάφραση. Δεν φέρουμε ευθύνη για τυχόν παρεξηγήσεις ή εσφαλμένες ερμηνείες που προκύπτουν από τη χρήση αυτής της μετάφρασης.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Αποποίηση ευθυνών**:
+Αυτό το έγγραφο έχει μεταφραστεί χρησιμοποιώντας την υπηρεσία μετάφρασης με τεχνητή νοημοσύνη [Co-op Translator](https://github.com/Azure/co-op-translator). Ενώ επιδιώκουμε την ακρίβεια, παρακαλούμε να έχετε υπόψη ότι οι αυτοματοποιημένες μεταφράσεις ενδέχεται να περιέχουν λάθη ή ανακρίβειες. Το πρωτότυπο έγγραφο στη μητρική του γλώσσα πρέπει να θεωρείται η αυθεντική πηγή. Για κρίσιμες πληροφορίες, συνιστάται επαγγελματική ανθρώπινη μετάφραση. Δεν φέρουμε ευθύνη για τυχόν παρεξηγήσεις ή λανθασμένες ερμηνείες που προκύπτουν από τη χρήση αυτής της μετάφρασης.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -27,7 +27,7 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 macOS / Linux:
@@ -35,14 +35,13 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 Vid benchmarking från macOS mot en Windows-värdtjänst, ställ in:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-
 
 ## Demo-flöde (30 min)
 
@@ -53,25 +52,23 @@ export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
 foundry model list
 
 # Download a set of comparison targets
-foundry model download mistral-7b
-foundry model download gemma-2-2b
+foundry model download mistral-7b-v0.2
+foundry model download qwen3-1.7b
 foundry model download qwen2.5-0.5b
 
 # Verify cache
 foundry cache list
 ```
 
-
 ### 2. Kör & Snabbtesta (5 min)
 
 ```powershell
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-0.5b --prompt "List three benefits of local inference."
+foundry run qwen2.5-0.5b
+foundry complete qwen2.5-0.5b "List three benefits of local inference."
 
-foundry model run mistral-7b
-foundry model run mistral-7b --prompt "Explain retrieval augmented generation in one paragraph."
+foundry run mistral-7b-v0.2
+foundry complete mistral-7b-v0.2 "Explain retrieval augmented generation in one paragraph."
 ```
-
 
 ### 3. Benchmark-skript (8 min)
 
@@ -89,14 +86,14 @@ from openai import OpenAI
 
 MODELS = [
     "qwen2.5-0.5b",
-    "gemma-2-2b",
-    "mistral-7b",
+    "qwen3-1.7b",
+    "mistral-7b-v0.2",
 ]
 
 PROMPT = "Explain the principle of retrieval augmented generation in 2 sentences."
 ROUNDS = 3
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def run_round(model: str):
     start = time.time()
@@ -145,7 +142,6 @@ Kör:
 python samples/03-oss-models/benchmark_models.py
 ```
 
-
 ### 4. Jämför prestanda (5 min)
 
 Diskutera avvägningar: laddningstid, minnesanvändning (observera Aktivitetshanteraren / `nvidia-smi` / OS-resursmonitor), outputkvalitet kontra hastighet. Använd Python-benchmark-skriptet (Session 3) för latens och genomströmning; upprepa efter att ha aktiverat GPU-acceleration.
@@ -166,8 +162,8 @@ Förbättra det befintliga exemplet genom att:
 
 ```powershell
 foundry cache list
-foundry model run qwen2.5-0.5b
-curl http://localhost:5273/v1/models
+foundry run qwen2.5-0.5b
+curl http://localhost:<port>/v1/models
 ```
 
 Alla målsatta modeller ska visas och svara på en testchattförfrågan.
@@ -222,11 +218,11 @@ https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
 ## Felsökning
 
-| Problem | Orsak | Lösning |
-|---------|-------|---------|
-| OOM på mistral-7b | Otillräckligt RAM/GPU | Stoppa andra modeller; prova mindre variant |
-| Långsam första respons | Kall laddning | Håll varm med ett periodiskt lättvikts-prompt |
-| Nedladdning fastnar | Nätverksinstabilitet | Försök igen; förladda under lågtrafik |
+| Problem | Orsak | Åtgärd |
+|-------|-------|-----|
+| OOM för mistral-7b-v0.2 | Otillräckligt med RAM/GPU | Stoppa andra modeller; prova en mindre variant |
+| Långsamt första svar | Kallstart | Håll modellen varm med en återkommande lättviktig prompt |
+| Nedladdningen stannar upp | Instabilt nätverk | Försök igen; förladda under lågtrafik |
 
 ## Referenser
 
@@ -262,7 +258,6 @@ with open("benchmark_report.md", "w") as f:
                 f.write(f"|{row['alias']}|{row['latency_avg']:.2f}|{row['latency_p95']:.2f}|{(row.get('tokens_per_sec_avg') or 0):.1f}|\n")
 ```
 
-
 #### Exempel på deterministiskt prompt-set
 
 ```json
@@ -278,6 +273,6 @@ Loop den statiska listan istället för slumpmässiga prompts för jämförbara 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess ursprungliga språk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

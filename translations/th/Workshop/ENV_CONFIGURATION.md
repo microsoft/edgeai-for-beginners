@@ -1,8 +1,8 @@
-# คู่มือการตั้งค่าสภาพแวดล้อม
+# คู่มือการกำหนดค่าสภาพแวดล้อม
 
 ## ภาพรวม
 
-ตัวอย่างใน Workshop ใช้ตัวแปรสภาพแวดล้อมสำหรับการตั้งค่า ซึ่งรวมศูนย์อยู่ในไฟล์ `.env` ที่อยู่ในรากของ repository เพื่อให้สามารถปรับแต่งได้ง่ายโดยไม่ต้องแก้ไขโค้ด
+ตัวอย่างใน Workshop ใช้ตัวแปรสภาพแวดล้อมสำหรับการกำหนดค่า โดยรวมศูนย์ไว้ใน `.env` ไฟล์ที่รากของ repository วิธีนี้ช่วยให้ปรับแต่งได้ง่ายโดยไม่ต้องแก้ไขโค้ด
 
 ## เริ่มต้นอย่างรวดเร็ว
 
@@ -13,24 +13,24 @@
 foundry --version
 
 # Check service is running
-foundry service status
+foundry server status
 
 # Load a model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 ```
 
-### 2. ตั้งค่าสภาพแวดล้อม
+### 2. กำหนดค่าสภาพแวดล้อม
 
-ไฟล์ `.env` ได้รับการตั้งค่าด้วยค่ามาตรฐานที่เหมาะสมแล้ว ผู้ใช้ส่วนใหญ่ไม่จำเป็นต้องเปลี่ยนแปลงอะไร
+ไฟล์ `.env` ได้รับการกำหนดค่าพร้อมค่าเริ่มต้นที่เหมาะสมแล้ว ผู้ใช้ส่วนใหญ่ไม่จำเป็นต้องเปลี่ยนแปลงอะไร
 
-**ตัวเลือกเพิ่มเติม**: ตรวจสอบและปรับแต่งการตั้งค่า:
+**ไม่บังคับ**: ตรวจสอบและปรับแต่งการตั้งค่า:
 ```bash
 # Edit .env file
 notepad .env  # Windows
 nano .env     # macOS/Linux
 ```
 
-### 3. ใช้การตั้งค่า
+### 3. ใช้การกำหนดค่า
 
 **สำหรับสคริปต์ Python:**
 ```bash
@@ -39,173 +39,176 @@ python -m session01.chat_bootstrap "Your question here"
 # Environment variables automatically loaded
 ```
 
-**สำหรับ Notebooks:**
+**สำหรับ Notebook:**
 ```python
 # Restart kernel after .env changes
 # Variables are loaded when cells execute
 ```
 
-## อ้างอิงตัวแปรสภาพแวดล้อม
+## ข้อมูลอ้างอิงตัวแปรสภาพแวดล้อม
 
-### การตั้งค่าหลัก
+### การกำหนดค่าหลัก
 
 | ตัวแปร | ค่าเริ่มต้น | คำอธิบาย |
-|--------|-------------|-----------|
-| `FOUNDRY_LOCAL_ALIAS` | `phi-4-mini` | โมเดลเริ่มต้นสำหรับตัวอย่าง |
-| `FOUNDRY_LOCAL_ENDPOINT` | (ว่าง) | กำหนดค่า endpoint ของบริการ |
-| `PYTHONPATH` | เส้นทาง Workshop | เส้นทางการค้นหาโมดูล Python |
+|----------|---------|-------------|
+| `FOUNDRY_LOCAL_ALIAS` | `qwen3-0.6b` | โมเดลเริ่มต้นสำหรับตัวอย่าง |
+| `FOUNDRY_LOCAL_ENDPOINT` | (ว่าง) | เชื่อมต่อกับบริการที่เข้ากันได้กับ OpenAI ที่มีอยู่ |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | URL สำหรับผูกเว็บเซอร์วิสของ SDK ภายในเครื่อง (ไม่บังคับ) |
+| `PYTHONPATH` | เส้นทางของ Workshop | เส้นทางค้นหาโมดูล Python |
 
-**เมื่อควรตั้งค่า FOUNDRY_LOCAL_ENDPOINT:**
-- การใช้งาน Foundry Local ระยะไกล
-- การตั้งค่าพอร์ตแบบกำหนดเอง
-- การแยกการพัฒนา/การผลิต
+**ควรกำหนด FOUNDRY_LOCAL_ENDPOINT เมื่อใด FOUNDRY_LOCAL_ENDPOINT:**
+- อินสแตนซ์ Foundry Local ระยะไกล
+- ใช้ HTTPS สำหรับโฮสต์ที่ไม่ใช่ loopback; อนุญาตให้ใช้ HTTP เฉพาะกับ localhost หรือ IP แบบ loopback เท่านั้น
 
 **ตัวอย่าง:**
 ```bash
-# Local custom port
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Local custom bind port
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Remote instance
-FOUNDRY_LOCAL_ENDPOINT=http://192.168.1.50:5273/v1
+FOUNDRY_LOCAL_ENDPOINT=https://192.168.1.50:<port>/v1
 ```
 
 ### ตัวแปรเฉพาะเซสชัน
 
-#### เซสชัน 02: RAG Pipeline
+#### เซสชัน 02: ไปป์ไลน์ RAG
 | ตัวแปร | ค่าเริ่มต้น | วัตถุประสงค์ |
-|--------|-------------|---------------|
-| `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | โมเดล embedding |
-| `RAG_QUESTION` | ตั้งค่าไว้แล้ว | คำถามทดสอบ |
+|----------|---------|---------|
+| `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | โมเดลการฝังเวกเตอร์ |
+| `RAG_QUESTION` | กำหนดค่าไว้ล่วงหน้า | คำถามทดสอบ |
 
-#### เซสชัน 03: Benchmarking
+#### เซสชัน 03: การเปรียบเทียบประสิทธิภาพ
 | ตัวแปร | ค่าเริ่มต้น | วัตถุประสงค์ |
-|--------|-------------|---------------|
-| `BENCH_MODELS` | `phi-4-mini,qwen2.5-0.5b` | โมเดลสำหรับการทดสอบ |
+|----------|---------|---------|
+| `BENCH_MODELS` | `qwen3-0.6b,qwen2.5-0.5b` | โมเดลที่จะเปรียบเทียบประสิทธิภาพ |
 | `BENCH_ROUNDS` | `3` | จำนวนรอบต่อโมเดล |
-| `BENCH_PROMPT` | ตั้งค่าไว้แล้ว | คำสั่งทดสอบ |
-| `BENCH_STREAM` | `0` | วัดความล่าช้าของ token แรก |
+| `BENCH_PROMPT` | กำหนดค่าไว้ล่วงหน้า | พรอมป์ต์ทดสอบ |
+| `BENCH_STREAM` | `0` | วัดเวลาแฝงก่อนโทเค็นแรก |
 
 #### เซสชัน 04: การเปรียบเทียบโมเดล
 | ตัวแปร | ค่าเริ่มต้น | วัตถุประสงค์ |
-|--------|-------------|---------------|
-| `SLM_ALIAS` | `phi-4-mini` | โมเดลภาษาขนาดเล็ก |
+|----------|---------|---------|
+| `SLM_ALIAS` | `qwen3-0.6b` | โมเดลภาษาขนาดเล็ก |
 | `LLM_ALIAS` | `qwen2.5-7b` | โมเดลภาษาขนาดใหญ่ |
-| `COMPARE_PROMPT` | ตั้งค่าไว้แล้ว | คำสั่งเปรียบเทียบ |
+| `COMPARE_PROMPT` | กำหนดค่าไว้ล่วงหน้า | พรอมป์ต์สำหรับเปรียบเทียบ |
 | `COMPARE_RETRIES` | `2` | จำนวนครั้งที่ลองใหม่ |
 
-#### เซสชัน 05: การจัดการหลายตัวแทน
+#### เซสชัน 05: การประสานงานหลายเอเจนต์
 | ตัวแปร | ค่าเริ่มต้น | วัตถุประสงค์ |
-|--------|-------------|---------------|
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | โมเดลตัวแทนนักวิจัย |
-| `AGENT_MODEL_EDITOR` | `phi-4-mini` | โมเดลตัวแทนบรรณาธิการ |
-| `AGENT_QUESTION` | ตั้งค่าไว้แล้ว | คำถามทดสอบ |
+|----------|---------|---------|
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | โมเดลของเอเจนต์นักวิจัย |
+| `AGENT_MODEL_EDITOR` | `qwen3-0.6b` | โมเดลของเอเจนต์บรรณาธิการ |
+| `AGENT_QUESTION` | กำหนดค่าไว้ล่วงหน้า | คำถามทดสอบ |
 
-### การตั้งค่าความน่าเชื่อถือ
+### การกำหนดค่าความน่าเชื่อถือ
 
 | ตัวแปร | ค่าเริ่มต้น | วัตถุประสงค์ |
-|--------|-------------|---------------|
-| `SHOW_USAGE` | `1` | แสดงการใช้งาน token |
-| `RETRY_ON_FAIL` | `1` | เปิดใช้งานการลองใหม่ |
-| `RETRY_BACKOFF` | `1.0` | ความล่าช้าก่อนลองใหม่ (วินาที) |
+|----------|---------|---------|
+| `SHOW_USAGE` | `1` | พิมพ์การใช้โทเค็น |
+| `RETRY_ON_FAIL` | `1` | เปิดใช้ตรรกะการลองใหม่ |
+| `RETRY_BACKOFF` | `1.0` | ระยะเวลาหน่วงก่อนลองใหม่ (วินาที) |
 
-## การตั้งค่าทั่วไป
+## การกำหนดค่าทั่วไป
 
-### การตั้งค่าสำหรับการพัฒนา (การวนซ้ำเร็ว)
+### การตั้งค่าสำหรับการพัฒนา (วนปรับแก้ได้รวดเร็ว)
 ```bash
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-SLM_ALIAS=phi-4-mini
-LLM_ALIAS=phi-4-mini
-BENCH_MODELS=phi-4-mini
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+SLM_ALIAS=qwen3-0.6b
+LLM_ALIAS=qwen3-0.6b
+BENCH_MODELS=qwen3-0.6b
 SHOW_USAGE=1
 ```
 
-### การตั้งค่าสำหรับการผลิต (เน้นคุณภาพ)
+### การตั้งค่าสำหรับใช้งานจริง (เน้นคุณภาพ)
 ```bash
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-SLM_ALIAS=phi-4-mini
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+SLM_ALIAS=qwen3-0.6b
 LLM_ALIAS=qwen2.5-7b
 AGENT_MODEL_PRIMARY=phi-4-mini
 AGENT_MODEL_EDITOR=qwen2.5-7b
 SHOW_USAGE=0
 ```
 
-### การตั้งค่าสำหรับการทดสอบประสิทธิภาพ
+### การตั้งค่าสำหรับเปรียบเทียบประสิทธิภาพ
 ```bash
-BENCH_MODELS=phi-4-mini,qwen2.5-0.5b,qwen2.5-7b
+BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b,qwen2.5-7b
 BENCH_ROUNDS=5
 BENCH_STREAM=1
 ```
 
-### การปรับแต่งหลายตัวแทน
+### การกำหนดบทบาทเฉพาะทางให้เอเจนต์หลายตัว
 ```bash
-AGENT_MODEL_PRIMARY=phi-4-mini        # Fast for research
+AGENT_MODEL_PRIMARY=qwen3-0.6b        # Small default model
 AGENT_MODEL_EDITOR=qwen2.5-7b         # Quality for editing
 ```
 
-### การพัฒนาระยะไกล
+### การพัฒนาจากระยะไกล
 ```bash
-FOUNDRY_LOCAL_ENDPOINT=http://dev-server.local:5273/v1
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
+FOUNDRY_LOCAL_ENDPOINT=https://dev-server.local:<port>/v1
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 ```
 
 ## โมเดลที่แนะนำ
 
-### ตามกรณีการใช้งาน
+### ตามกรณีใช้งาน
 
 **การใช้งานทั่วไป:**
 - `phi-4-mini` - สมดุลระหว่างคุณภาพและความเร็ว
 
-**การตอบสนองเร็ว:**
-- `qwen2.5-0.5b` - เร็วมาก เหมาะสำหรับการจัดประเภท
-- `phi-4-mini` - เร็วและคุณภาพดี
+**การตอบสนองรวดเร็ว:**
+- `qwen2.5-0.5b` - รวดเร็วมาก เหมาะสำหรับการจัดประเภท
+- `phi-4-mini` - รวดเร็วและมีคุณภาพดี
 
 **คุณภาพสูง:**
-- `qwen2.5-7b` - คุณภาพดีที่สุด ใช้ทรัพยากรมากขึ้น
-- `phi-4-mini` - คุณภาพดี ใช้ทรัพยากรน้อยกว่า
+- `qwen2.5-7b` - คุณภาพดีที่สุด แต่ใช้ทรัพยากรมากกว่า
+- `phi-4-mini` - คุณภาพดีและใช้ทรัพยากรน้อยกว่า
 
 **การสร้างโค้ด:**
-- `deepseek-coder-1.3b` - เชี่ยวชาญด้านโค้ด
-- `phi-4-mini` - การเขียนโค้ดทั่วไป
+- `qwen2.5-coder-0.5b` - ออกแบบมาเฉพาะสำหรับโค้ด
+- `phi-4-mini` - ใช้เขียนโค้ดได้ทั่วไป
 
 ### ตามทรัพยากรที่มี
 
-**ทรัพยากรต่ำ (< 8GB RAM):**
+**ทรัพยากรน้อย (< RAM 8GB):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=qwen2.5-0.5b
 SLM_ALIAS=qwen2.5-0.5b
 LLM_ALIAS=phi-4-mini
 ```
 
-**ทรัพยากรปานกลาง (8-16GB RAM):**
+**ทรัพยากรปานกลาง (RAM 8-16GB):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=phi-4-mini
 SLM_ALIAS=phi-4-mini
 LLM_ALIAS=qwen2.5-7b
 ```
 
-**ทรัพยากรสูง (16GB+ RAM):**
+**ทรัพยากรมาก (RAM 16GB ขึ้นไป):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=qwen2.5-7b
 SLM_ALIAS=phi-4-mini
 LLM_ALIAS=qwen2.5-14b
 ```
 
-## การตั้งค่าขั้นสูง
+## การกำหนดค่าขั้นสูง
 
-### Endpoint แบบกำหนดเอง
+### ปลายทางที่กำหนดเอง
 
 ```bash
-# Development environment
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Connect to an existing service
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 
-# Staging environment
-FOUNDRY_LOCAL_ENDPOINT=http://staging.internal:5273/v1
+# Remote staging service
+FOUNDRY_LOCAL_ENDPOINT=https://staging.internal:<port>/v1
 
-# Production environment
-FOUNDRY_LOCAL_ENDPOINT=http://prod.internal:5273/v1
+# Remote production service
+FOUNDRY_LOCAL_ENDPOINT=https://prod.internal:<port>/v1
+
+# To change the local SDK service's listening address instead:
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 ```
 
-### อุณหภูมิและการสุ่มตัวอย่าง (ปรับในโค้ด)
+### Temperature และการสุ่มตัวอย่าง (กำหนดค่าแทนในโค้ด)
 
 ```python
 # In your scripts/notebooks
@@ -213,7 +216,7 @@ os.environ['TEMPERATURE'] = '0.7'
 os.environ['TOP_P'] = '0.9'
 ```
 
-### การตั้งค่า Azure OpenAI Hybrid
+### การตั้งค่าแบบผสม Azure OpenAI
 
 ```bash
 # Use local for development
@@ -222,17 +225,20 @@ FOUNDRY_LOCAL_ALIAS=phi-4-mini
 # Configure Azure for production fallback
 AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 AZURE_OPENAI_API_KEY=your-key-here
-AZURE_OPENAI_API_VERSION=2024-08-01-preview
 ```
+
+ตัวอย่าง Azure cloud ใช้ API Foundry Models v1 ที่พร้อมใช้งานทั่วไป ณ
+`<AZURE_OPENAI_ENDPOINT>/openai/v1/`; ไม่จำเป็นต้องกำหนดค่า `api-version` ที่ระบุวันที่
+ดู [วงจรการใช้งาน API v1](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle).
 
 ## การแก้ไขปัญหา
 
-### ตัวแปรสภาพแวดล้อมไม่ได้โหลด
+### ไม่ได้โหลดตัวแปรสภาพแวดล้อม
 
 **อาการ:**
-- สคริปต์ใช้โมเดลผิด
-- ข้อผิดพลาดการเชื่อมต่อ
-- ตัวแปรไม่ได้รับการยอมรับ
+- สคริปต์ใช้โมเดลไม่ถูกต้อง
+- เกิดข้อผิดพลาดในการเชื่อมต่อ
+- ระบบไม่รู้จักตัวแปร
 
 **วิธีแก้ไข:**
 ```bash
@@ -253,31 +259,31 @@ pwd  # Should be in Workshop or repository root
 ### ปัญหาการเชื่อมต่อบริการ
 
 **อาการ:**
-- ข้อผิดพลาด "Connection refused"
-- "Service not available"
-- ข้อผิดพลาด timeout
+- ข้อผิดพลาด “Connection refused”
+- “Service not available”
+- ข้อผิดพลาดหมดเวลา
 
 **วิธีแก้ไข:**
 ```bash
 # 1. Check service status
-foundry service status
+foundry server status
 
 # 2. Start if not running
-foundry service start
+foundry server start
 
 # 3. Verify endpoint
 # Check port in status output
-foundry service status | grep "Port"
+foundry server status | grep "Port"
 
 # 4. Update .env if needed
 FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ```
 
-### โมเดลไม่พบ
+### ไม่พบโมเดล
 
 **อาการ:**
-- ข้อผิดพลาด "Model not found"
-- "Alias not recognized"
+- ข้อผิดพลาด “Model not found”
+- ระบบไม่รู้จัก “Alias”
 
 **วิธีแก้ไข:**
 ```bash
@@ -285,16 +291,16 @@ FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 foundry model list
 
 # 2. Load required model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # 3. Update .env with available model
 FOUNDRY_LOCAL_ALIAS=<available-model>
 ```
 
-### ข้อผิดพลาดการนำเข้า
+### ข้อผิดพลาดในการนำเข้า
 
 **อาการ:**
-- ข้อผิดพลาด "Module not found"
+- ข้อผิดพลาด “Module not found”
 
 **วิธีแก้ไข:**
 
@@ -307,7 +313,7 @@ source .venv/bin/activate  # macOS/Linux
 pip install -r requirements.txt
 ```
 
-## การทดสอบการตั้งค่า
+## การทดสอบการกำหนดค่า
 
 ### ตรวจสอบการโหลดสภาพแวดล้อม
 
@@ -336,27 +342,35 @@ print(f"  AGENT_MODEL_EDITOR: {os.getenv('AGENT_MODEL_EDITOR')}")
 ```python
 # test_connection.py
 import os
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 
-alias = os.getenv('FOUNDRY_LOCAL_ALIAS', 'phi-4-mini')
-endpoint = os.getenv('FOUNDRY_LOCAL_ENDPOINT')
+alias = os.getenv('FOUNDRY_LOCAL_ALIAS', 'qwen3-0.6b')
+endpoint = os.getenv('FOUNDRY_LOCAL_BIND_URL', 'http://127.0.0.1:0').rstrip('/')
+if endpoint.endswith('/v1'):
+    endpoint = endpoint[:-3]
 
 try:
-    if endpoint:
-        manager = FoundryLocalManager(alias, endpoint=endpoint)
-    else:
-        manager = FoundryLocalManager(alias)
-    
-    print(f"✓ Connected to {manager.endpoint}")
-    print(f"✓ Model: {manager.get_model_info(alias).id}")
-    print(f"✓ Available models: {len(manager.list_models())}")
+    config = Configuration(
+        app_name="edgeai-for-beginners-workshop",
+        web=Configuration.WebService(urls=endpoint),
+    )
+    FoundryLocalManager.initialize(config)
+    manager = FoundryLocalManager.instance
+    model = manager.catalog.get_model(alias)
+    if model is None:
+        raise ValueError(f"Model {alias!r} was not found in the catalog")
+    model.download()
+    model.load()
+    manager.start_web_service()
+    print(f"✓ Connected to {manager.urls[0]}/v1")
+    print(f"✓ Model: {model.id}")
 except Exception as e:
     print(f"✗ Connection failed: {e}")
 ```
 
-## แนวทางปฏิบัติที่ดีที่สุดด้านความปลอดภัย
+## แนวทางปฏิบัติที่ดีด้านความปลอดภัย
 
-### 1. อย่าคอมมิตข้อมูลลับ
+### 1. อย่าคอมมิตข้อมูลลับเด็ดขาด
 
 ```bash
 # .gitignore should include:
@@ -365,7 +379,7 @@ except Exception as e:
 *.key
 ```
 
-### 2. ใช้ไฟล์ .env แยกต่างหาก
+### 2. ใช้ไฟล์ .env แยกกัน
 
 ```bash
 .env              # Default configuration
@@ -373,28 +387,31 @@ except Exception as e:
 .env.production   # Production config (secure storage)
 ```
 
-### 3. หมุนเวียน API Keys
+### 3. เปลี่ยน API key เป็นระยะ
 
 ```bash
 # For Azure OpenAI or other cloud services
 # Regularly rotate keys and update .env
 ```
 
-### 4. ใช้การตั้งค่าที่เฉพาะเจาะจงกับสภาพแวดล้อม
+### 4. ใช้การกำหนดค่าแยกตามสภาพแวดล้อม
 
 ```bash
-# Development
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:5273/v1
+# Connect to an existing development service
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
+
+# Or bind the local SDK web service to a custom port
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Production (use secrets management)
 FOUNDRY_LOCAL_ENDPOINT=${PROD_FOUNDRY_ENDPOINT}
 ```
 
-## เอกสาร SDK
+## เอกสารประกอบ SDK
 
 - **Repository หลัก**: https://github.com/microsoft/Foundry-Local
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
-- **เอกสาร API**: ตรวจสอบ repository SDK สำหรับข้อมูลล่าสุด
+- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **เอกสารประกอบ API**: ตรวจสอบ repository ของ SDK เพื่อดูข้อมูลล่าสุด
 
 ## แหล่งข้อมูลเพิ่มเติม
 
@@ -405,11 +422,11 @@ FOUNDRY_LOCAL_ENDPOINT=${PROD_FOUNDRY_ENDPOINT}
 
 **อัปเดตล่าสุด**: 2025-01-08  
 **เวอร์ชัน**: 2.0  
-**SDK**: Foundry Local Python SDK (ล่าสุด)
+**SDK**: Foundry Local Python SDK 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ข้อจำกัดความรับผิดชอบ**:  
-เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) แม้ว่าเราจะพยายามให้การแปลมีความถูกต้อง แต่โปรดทราบว่าการแปลโดยอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาดั้งเดิมควรถือเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ ขอแนะนำให้ใช้บริการแปลภาษามืออาชีพ เราจะไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความผิดที่เกิดจากการใช้การแปลนี้
+**ปฏิเสธความรับผิดชอบ**:
+เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) ขณะที่เราพยายามให้ความถูกต้อง โปรดทราบว่าการแปลโดยอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาต้นทางควรถูกพิจารณาเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ แนะนำให้ใช้การแปลโดยมนุษย์มืออาชีพ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความที่ผิดพลาดที่เกิดขึ้นจากการใช้การแปลนี้
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

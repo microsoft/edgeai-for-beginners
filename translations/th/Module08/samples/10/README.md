@@ -1,37 +1,37 @@
-# Foundry Local เป็นเครื่องมือสำหรับการผสานรวม
+# การผสานรวม Foundry Local ในรูปแบบเครื่องมือ
 
-กรอบการทำงานที่ครอบคลุมสำหรับการผสานรวม Microsoft Foundry Local เป็นเครื่องมือที่เรียกใช้งานได้ภายในแอปพลิเคชันขนาดใหญ่ โดยปฏิบัติตามรูปแบบการผสานรวม AI แบบใช้เครื่องมือของ Microsoft อย่างเป็นทางการ
+เฟรมเวิร์กที่ครอบคลุมสำหรับการผสานรวม Microsoft Foundry Local เป็นเครื่องมือที่เรียกใช้งานได้ภายในแอปพลิเคชันขนาดใหญ่ โดยทำตามแนวทางอย่างเป็นทางการของ Microsoft สำหรับการผสานรวม AI ด้วยเครื่องมือ
 
 ## ภาพรวม
 
-ตัวอย่างนี้แสดงให้เห็นวิธีการเปิดเผยโมเดล Foundry Local เป็นเครื่องมือที่นำกลับมาใช้ใหม่ได้ ซึ่งสามารถผสานรวมเข้ากับแอปพลิเคชัน เวิร์กโฟลว์ และสภาพแวดล้อมการพัฒนาเดิมได้ โดยแสดงรูปแบบที่ Microsoft แนะนำสำหรับการผสานรวมเครื่องมือและการเรียกใช้งานฟังก์ชัน
+ตัวอย่างนี้สาธิตวิธีเปิดให้เรียกใช้โมเดล Foundry Local เป็นเครื่องมือที่นำกลับมาใช้ซ้ำได้ ซึ่งสามารถผสานรวมเข้ากับแอปพลิเคชัน เวิร์กโฟลว์ และสภาพแวดล้อมการพัฒนาที่มีอยู่ได้ พร้อมแสดงแนวทางที่ Microsoft แนะนำสำหรับการผสานรวมเครื่องมือและการเรียกใช้ฟังก์ชัน
 
-## แนวคิดสำคัญ
+## แนวคิดหลัก
 
-### 🔧 **สถาปัตยกรรมที่เน้นเครื่องมือ**
-- โมเดล Foundry Local ในรูปแบบฟังก์ชันที่เรียกใช้งานได้
-- อินเทอร์เฟซและสคีมาของเครื่องมือที่ได้มาตรฐาน
-- การผสานรวมที่ราบรื่นกับฐานโค้ดที่มีอยู่
-- การกำหนดและตรวจสอบเครื่องมือที่ปลอดภัยต่อประเภทข้อมูล
+### 🔧 **สถาปัตยกรรมที่เน้นเครื่องมือเป็นหลัก**
+- โมเดล Foundry Local ในรูปแบบฟังก์ชันที่เรียกใช้ได้
+- อินเทอร์เฟซและสคีมาของเครื่องมือที่เป็นมาตรฐาน
+- ผสานรวมกับโค้ดเบสที่มีอยู่ได้อย่างราบรื่น
+- คำจำกัดความเครื่องมือแบบตรวจสอบชนิดข้อมูลได้และการตรวจสอบความถูกต้อง
 
-### ⚡ **รูปแบบการเรียกใช้งานฟังก์ชัน**
-- การเรียกใช้งานฟังก์ชันของ Microsoft Foundry Local
-- การกำหนดเครื่องมือที่เข้ากันได้กับ OpenAI
-- การตรวจสอบและแปลงพารามิเตอร์อัตโนมัติ
+### ⚡ **รูปแบบการเรียกใช้ฟังก์ชัน**
+- การใช้งานการเรียกใช้ฟังก์ชันของ Microsoft Foundry Local
+- คำจำกัดความเครื่องมือที่เข้ากันได้กับ OpenAI
+- การตรวจสอบความถูกต้องและการแปลงพารามิเตอร์โดยอัตโนมัติ
 - การจัดการข้อผิดพลาดและการจัดรูปแบบการตอบกลับ
 
-### 🔌 **กรอบการผสานรวม**
+### 🔌 **เฟรมเวิร์กการผสานรวม**
 - **การผสานรวม LangChain**: รองรับเครื่องมือ LangChain โดยตรง
 - **Semantic Kernel**: ฟังก์ชัน Microsoft Semantic Kernel
-- **REST API**: จุดเชื่อมต่อเครื่องมือผ่าน HTTP
-- **CLI Tools**: การผสานรวมผ่านอินเทอร์เฟซบรรทัดคำสั่ง
-- **Jupyter Notebooks**: เครื่องมือพัฒนาที่ใช้งานแบบโต้ตอบ
+- **REST API**: เอนด์พอยต์เครื่องมือที่ทำงานผ่าน HTTP
+- **เครื่องมือ CLI**: การผสานรวมอินเทอร์เฟซบรรทัดคำสั่ง
+- **Jupyter Notebooks**: เครื่องมือพัฒนาแบบโต้ตอบ
 
-### 🎯 **รูปแบบการใช้งาน**
+### 🎯 **รูปแบบกรณีใช้งาน**
 - เครื่องมือวิเคราะห์และสร้างโค้ด
 - การประมวลผลและสรุปเนื้อหา
-- การวิเคราะห์และการแสดงผลข้อมูล
-- การค้นคว้าและการดึงข้อมูล
+- การวิเคราะห์และแสดงผลข้อมูล
+- การวิจัยและการค้นคืนข้อมูล
 - ระบบสนับสนุนการตัดสินใจ
 
 ## สถาปัตยกรรม
@@ -68,21 +68,21 @@
 
 ## ข้อกำหนดเบื้องต้น
 
-### ความต้องการของระบบ
-- **Python**: 3.9+ พร้อมรองรับ asyncio
-- **Node.js**: v18+ (สำหรับการผสานรวม JavaScript)
+### ข้อกำหนดของระบบ
+- **Python**: 3.11–3.13 พร้อมรองรับ asyncio
+- **Node.js**: v18 ขึ้นไป (สำหรับการผสานรวม JavaScript)
 - **หน่วยความจำ**: แนะนำ 12GB ขึ้นไป
 - **พื้นที่จัดเก็บ**: 10GB ขึ้นไปสำหรับโมเดลและเครื่องมือ
 
-### การพึ่งพาหลัก
+### สิ่งที่ต้องพึ่งพาหลัก
 ```bash
-pip install foundry-local-sdk openai langchain semantic-kernel fastapi uvicorn typer rich
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" langchain semantic-kernel fastapi uvicorn typer rich
 ```
 
-### การพึ่งพาเฉพาะกรอบการทำงาน
+### สิ่งที่ต้องพึ่งพาเฉพาะเฟรมเวิร์ก
 ```bash
 # LangChain integration
-pip install langchain-openai langchain-community
+pip install langchain-openai
 
 # Semantic Kernel integration  
 pip install semantic-kernel
@@ -94,7 +94,7 @@ pip install fastapi uvicorn streamlit gradio
 pip install jupyter ipywidgets
 ```
 
-## เริ่มต้นใช้งานอย่างรวดเร็ว
+## เริ่มต้นอย่างรวดเร็ว
 
 ### 1. การสร้างเครื่องมือพื้นฐาน
 ```python
@@ -104,7 +104,7 @@ from foundry_tools import FoundryTool, FoundryToolRegistry
 @FoundryTool(
     name="code_analyzer",
     description="Analyze code quality and suggest improvements",
-    model="phi-4-mini"
+    model="qwen3-0.6b"
 )
 async def analyze_code(code: str, language: str = "python") -> dict:
     """Analyze code and return quality metrics and suggestions."""
@@ -129,7 +129,7 @@ from foundry_tools.langchain import FoundryLangChainTool
 class CodeAnalyzerTool(FoundryLangChainTool):
     name = "code_analyzer"
     description = "Analyze code quality using Foundry Local"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     async def _arun(self, code: str, language: str = "python") -> str:
         return await self.foundry_call({
@@ -137,15 +137,19 @@ class CodeAnalyzerTool(FoundryLangChainTool):
             "language": language
         })
 
-# Use with LangChain agents
-from langchain.agents import initialize_agent, AgentType
+# Use with a LangChain 1.x agent
+from langchain.agents import create_agent
+from langchain_openai import ChatOpenAI
 
-tools = [CodeAnalyzerTool()]
-agent = initialize_agent(
-    tools=tools,
-    llm=None,  # Uses Foundry Local
-    agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION
+llm = ChatOpenAI(
+    model=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    base_url="http://localhost:<port>/v1",
+    api_key="none",
 )
+agent = create_agent(model=llm, tools=[CodeAnalyzerTool()])
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze: def hello(): print('world')"}]
+})
 ```
 
 ### 3. การผสานรวม REST API
@@ -170,7 +174,7 @@ app.include_router(foundry_api.router, prefix="/foundry/v1")
 # }
 ```
 
-## โครงสร้างโครงการ
+## โครงสร้างโปรเจกต์
 
 ```
 10/
@@ -226,7 +230,7 @@ app.include_router(foundry_api.router, prefix="/foundry/v1")
 
 ## รูปแบบเครื่องมือหลัก
 
-### 1. เครื่องมือที่ใช้ฟังก์ชัน
+### 1. เครื่องมือแบบฟังก์ชัน
 ```python
 from foundry_tools import FoundryTool
 from typing import List, Dict, Any
@@ -234,7 +238,7 @@ from typing import List, Dict, Any
 @FoundryTool(
     name="summarize_content",
     description="Summarize long-form content into key points",
-    model="phi-4-mini",
+    model="qwen3-0.6b",
     parameters={
         "content": {"type": "string", "description": "Content to summarize"},
         "max_points": {"type": "integer", "description": "Maximum summary points", "default": 5},
@@ -268,7 +272,7 @@ async def summarize_content(
     }
 ```
 
-### 2. เครื่องมือที่ใช้คลาส
+### 2. เครื่องมือแบบคลาส
 ```python
 from foundry_tools.core import BaseFoundryTool
 
@@ -277,7 +281,7 @@ class CodeAnalysisTool(BaseFoundryTool):
     
     name = "advanced_code_analyzer"
     description = "Perform comprehensive code analysis"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     def __init__(self):
         super().__init__()
@@ -316,7 +320,7 @@ class CodeAnalysisTool(BaseFoundryTool):
         pass
 ```
 
-### 3. เครื่องมือแบบสตรีมมิ่ง
+### 3. เครื่องมือแบบสตรีมมิง
 ```python
 from foundry_tools import StreamingFoundryTool
 from typing import AsyncGenerator
@@ -324,7 +328,7 @@ from typing import AsyncGenerator
 @StreamingFoundryTool(
     name="code_generator",
     description="Generate code with real-time streaming",
-    model="qwen2.5-coder-0.5b"
+    model="qwen2.5-0.5b"
 )
 async def generate_code(
     specification: str,
@@ -369,39 +373,31 @@ async def generate_code(
 
 ### การผสานรวม LangChain
 ```python
-from langchain.agents import AgentExecutor, create_openai_functions_agent
-from langchain.prompts import ChatPromptTemplate
+from langchain.agents import create_agent
 from foundry_tools.langchain import FoundryToolkit
 
 # Create Foundry-powered toolkit
 toolkit = FoundryToolkit()
-toolkit.add_tool("code_analyzer", model="phi-4-mini")
+toolkit.add_tool("code_analyzer", model="qwen3-0.6b")
 toolkit.add_tool("content_summarizer", model="qwen2.5-0.5b") 
 toolkit.add_tool("research_assistant", model="phi-3.5-mini")
 
-# Create agent with Foundry tools
-prompt = ChatPromptTemplate.from_messages([
-    ("system", "You are a helpful assistant with access to Foundry Local tools."),
-    ("user", "{input}"),
-    ("assistant", "{agent_scratchpad}")
-])
-
-agent = create_openai_functions_agent(
-    llm=toolkit.get_llm(),  # Uses Foundry Local as LLM
+# Create a LangChain 1.x agent with Foundry tools
+agent = create_agent(
+    model=toolkit.get_llm(),  # Uses Foundry Local as LLM
     tools=toolkit.get_tools(),
-    prompt=prompt
+    system_prompt="You are a helpful assistant with access to Foundry Local tools.",
 )
 
-agent_executor = AgentExecutor(agent=agent, tools=toolkit.get_tools())
-
 # Use the agent
-result = await agent_executor.ainvoke({
-    "input": "Analyze this Python code and summarize any issues you find"
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze this Python code and summarize any issues you find"}]
 })
 ```
 
 ### การผสานรวม Semantic Kernel
 ```python
+from openai import AsyncOpenAI
 from semantic_kernel import Kernel
 from semantic_kernel.connectors.ai.open_ai import OpenAIChatCompletion
 from foundry_tools.semantic_kernel import FoundryKernelPlugin
@@ -409,28 +405,27 @@ from foundry_tools.semantic_kernel import FoundryKernelPlugin
 # Initialize kernel with Foundry Local
 kernel = Kernel()
 
-# Add Foundry Local as chat service
+# Add Foundry Local as chat service through its OpenAI-compatible endpoint
 foundry_service = OpenAIChatCompletion(
     service_id="foundry_chat",
-    ai_model_id="phi-4-mini",
-    api_key="not-needed",
-    base_url="http://localhost:5273/v1"
+    ai_model_id=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    async_client=AsyncOpenAI(base_url="http://localhost:<port>/v1", api_key="none"),
 )
 kernel.add_service(foundry_service)
 
 # Create and add Foundry plugin
 foundry_plugin = FoundryKernelPlugin()
-foundry_plugin.add_function("analyze_code", model="phi-4-mini")
+foundry_plugin.add_function("analyze_code", model="qwen3-0.6b")
 foundry_plugin.add_function("summarize_text", model="qwen2.5-0.5b")
 
 kernel.add_plugin(foundry_plugin, plugin_name="foundry_tools")
 
 # Use in Semantic Kernel workflows
 result = await kernel.invoke(
-    "foundry_tools", 
-    "analyze_code",
+    plugin_name="foundry_tools",
+    function_name="analyze_code",
     code="def hello(): print('world')",
-    language="python"
+    language="python",
 )
 ```
 
@@ -488,7 +483,7 @@ async def health_check():
     }
 ```
 
-### การผสานรวมผ่านบรรทัดคำสั่ง
+### การผสานรวมบรรทัดคำสั่ง
 ```python
 import typer
 from rich.console import Console
@@ -586,7 +581,7 @@ async def comprehensive_code_review(code: str, language: str = "python") -> Dict
     return await call_tool("analysis_synthesizer", analyses=analyses)
 ```
 
-### 2. เครื่องมือที่รับรู้บริบท
+### 2. เครื่องมือที่คำนึงถึงบริบท
 ```python
 from foundry_tools.context import ContextAwareFoundryTool
 
@@ -630,7 +625,7 @@ result = await doc_processing_chain.execute({
 })
 ```
 
-## การปรับปรุงประสิทธิภาพ
+## การเพิ่มประสิทธิภาพ
 
 ### 1. กลยุทธ์การแคช
 ```python
@@ -653,14 +648,14 @@ async def cached_code_analyzer(code: str) -> Dict[str, Any]:
     pass
 ```
 
-### 2. การจัดการกลุ่มโมเดล
+### 2. การจัดการพูลโมเดล
 ```python
 from foundry_tools.pool import ModelPoolConfig
 
 pool_config = ModelPoolConfig(
     models={
-        "phi-4-mini": {"instances": 2, "priority": "high"},
-        "qwen2.5-coder-0.5b": {"instances": 1, "priority": "medium"},
+        "qwen3-0.6b": {"instances": 2, "priority": "high"},
+        "qwen2.5-0.5b": {"instances": 1, "priority": "medium"},
         "phi-3.5-mini": {"instances": 1, "priority": "low"}
     },
     load_balancing="round_robin",
@@ -671,7 +666,7 @@ pool_config = ModelPoolConfig(
 registry = FoundryToolRegistry(model_pool_config=pool_config)
 ```
 
-### 3. การประมวลผลแบบแบตช์
+### 3. การประมวลผลแบบกลุ่ม
 ```python
 from foundry_tools.batch import BatchProcessor
 
@@ -694,7 +689,7 @@ async def batch_code_analysis(code_files: List[str]) -> List[Dict[str, Any]]:
     return results
 ```
 
-## การตรวจสอบและการสังเกตการณ์
+## การตรวจติดตามและการสังเกตการณ์
 
 ### 1. เมตริกของเครื่องมือ
 ```python
@@ -707,7 +702,7 @@ print(f"Success rate: {metrics.success_rate}%")
 print(f"Cache hit rate: {metrics.cache_hit_rate}%")
 ```
 
-### 2. การตรวจสอบสุขภาพ
+### 2. การตรวจติดตามสถานะ
 ```python
 from foundry_tools.health import HealthMonitor
 
@@ -735,48 +730,52 @@ print(f"Most used tool: {usage_report.most_used_tool}")
 print(f"Peak usage time: {usage_report.peak_usage_time}")
 ```
 
-## ผลลัพธ์การเรียนรู้
+## สิ่งที่จะได้เรียนรู้
 
-หลังจากทำตัวอย่างนี้เสร็จ คุณจะเข้าใจ:
+เมื่อทำตัวอย่างนี้เสร็จแล้ว คุณจะเข้าใจเรื่องต่อไปนี้:
 
 1. **รูปแบบการผสานรวมเครื่องมือ**
-   - การออกแบบเครื่องมือที่ใช้ฟังก์ชันและคลาส
+   - การออกแบบเครื่องมือแบบฟังก์ชันและแบบคลาส
    - รูปแบบการผสานรวม Microsoft Foundry Local
-   - การตรวจสอบสคีมาและความปลอดภัยของประเภทข้อมูล
-   - การจัดการข้อผิดพลาดและการกู้คืน
+   - การตรวจสอบสคีมาและความปลอดภัยด้านชนิดข้อมูล
+   - การจัดการและการกู้คืนจากข้อผิดพลาด
 
-2. **การผสานรวมกรอบการทำงาน**
+2. **การผสานรวมเฟรมเวิร์ก**
    - การพัฒนาเครื่องมือ LangChain
    - การผสานรวมฟังก์ชัน Semantic Kernel
-   - การผสานรวมกรอบ REST API
+   - การผสานรวมเฟรมเวิร์ก REST API
    - การพัฒนาแอปพลิเคชัน CLI
 
-3. **ข้อควรพิจารณาสำหรับการใช้งานจริง**
-   - กลยุทธ์การปรับปรุงประสิทธิภาพ
-   - การจัดการแคชและทรัพยากร
-   - การตรวจสอบและการสังเกตการณ์
-   - ความปลอดภัยและการตรวจสอบ
+3. **ข้อควรพิจารณาสำหรับระบบใช้งานจริง**
+   - กลยุทธ์การเพิ่มประสิทธิภาพ
+   - การแคชและการจัดการทรัพยากร
+   - การตรวจติดตามและการสังเกตการณ์
+   - ความปลอดภัยและการตรวจสอบความถูกต้อง
 
 4. **รูปแบบเครื่องมือขั้นสูง**
    - การประกอบและการเชื่อมโยงเครื่องมือ
-   - การประมวลผลที่รับรู้บริบท
-   - การดำเนินการแบบแบตช์และสตรีมมิ่ง
+   - การประมวลผลที่คำนึงถึงบริบท
+   - การดำเนินการแบบกลุ่มและแบบสตรีมมิง
    - การพัฒนาการผสานรวมแบบกำหนดเอง
 
 ## ขั้นตอนถัดไป
 
-- **โครงการผสานรวม**: สร้างการผสานรวมแบบกำหนดเองกับกรอบการทำงานที่คุณชื่นชอบ
-- **การพัฒนาเครื่องมือ**: สร้างเครื่องมือเฉพาะสำหรับโดเมนของคุณ
-- **การปรับแต่งประสิทธิภาพ**: ปรับปรุงให้เหมาะสมกับกรณีการใช้งานเฉพาะของคุณ
-- **การใช้งานในระดับผลิต**: ขยายเครื่องมือสำหรับการใช้งานในองค์กร
+- **โปรเจกต์การผสานรวม**: สร้างการผสานรวมแบบกำหนดเองด้วยเฟรมเวิร์กที่คุณต้องการ
+- **การพัฒนาเครื่องมือ**: สร้างเครื่องมือเฉพาะทางสำหรับโดเมนของคุณ
+- **การปรับแต่งประสิทธิภาพ**: ปรับให้เหมาะกับกรณีใช้งานเฉพาะของคุณ
+- **การปรับใช้ในระบบจริง**: ขยายขนาดเครื่องมือเพื่อรองรับการใช้งานระดับองค์กร
 
 ## การมีส่วนร่วม
 
-ดูแนวทางในที่เก็บหลักสำหรับคำแนะนำในการมีส่วนร่วม
+ดูแนวทางของรีโพซิทอรีหลักสำหรับคำแนะนำในการมีส่วนร่วม
 
-## ใบอนุญาต
+## สัญญาอนุญาต
 
-ตัวอย่างนี้ใช้ใบอนุญาตเดียวกันกับโครงการ Microsoft Foundry Local
+ตัวอย่างนี้ใช้สัญญาอนุญาตเดียวกับโปรเจกต์ Microsoft Foundry Local
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ปฏิเสธความรับผิดชอบ**:
+เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) ขณะที่เราพยายามให้ความถูกต้อง โปรดทราบว่าการแปลโดยอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาต้นทางควรถูกพิจารณาเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ แนะนำให้ใช้การแปลโดยมนุษย์มืออาชีพ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความที่ผิดพลาดที่เกิดขึ้นจากการใช้การแปลนี้
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

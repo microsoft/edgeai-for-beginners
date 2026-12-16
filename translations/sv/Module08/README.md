@@ -1,251 +1,255 @@
-# Modul 08: Praktisk erfarenhet med Microsoft Foundry Local - Komplett utvecklarverktyg
+# Modul 08: Praktiskt arbete med Microsoft Foundry Local – komplett utvecklarverktygslåda
 
 ## Översikt
 
-[Microsoft Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) representerar nästa generation av edge AI-utveckling och ger utvecklare kraftfulla verktyg för att bygga, distribuera och skala AI-applikationer lokalt samtidigt som en smidig integration med Azure AI Foundry bibehålls. Denna modul täcker Foundry Local från installation till avancerad agentutveckling.
+[Microsoft Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) representerar nästa generation av edge-AI-utveckling och ger utvecklare kraftfulla verktyg för att bygga, distribuera och skala AI-program lokalt med sömlös integration med Azure AI Foundry. Modulen ger en heltäckande genomgång av Foundry Local, från installation till avancerad agentutveckling.
 
-**Nyckelteknologier:**
+**Nyckeltekniker:**
 - Microsoft Foundry Local CLI och SDK
-- Azure AI Foundry-integration
-- Modellinferens på enheten
-- Lokal modellcaching och optimering
+- Azure AI Foundry-integrering
+- Inferens av modeller på enheten
+- Lokal modellcachelagring och optimering
 - Agentbaserade arkitekturer
 
 ## Lärandemål
 
-Genom att slutföra denna modul kommer du att:
+När du har slutfört den här modulen kommer du att kunna:
 
-- **Bemästra Foundry Local**: Installera, konfigurera och optimera för utveckling på Windows 11
-- **Distribuera olika modeller**: Kör phi, qwen, deepseek och GPT-modeller lokalt med CLI-kommandon
-- **Bygga produktionslösningar**: Skapa AI-applikationer med avancerad promptteknik och dataintegration
-- **Utnyttja öppen källkod**: Integrera Hugging Face-modeller och bidrag från communityn
-- **Utveckla AI-agenter**: Bygga intelligenta agenter med grounding och orkestreringsfunktioner
+- **Bemästra Foundry Local**: Installera, konfigurera och optimera för utveckling i Windows 11
+- **Distribuera olika modeller**: Köra phi-, qwen-, deepseek- och GPT-modeller lokalt med CLI-kommandon
+- **Bygga produktionslösningar**: Skapa AI-program med avancerad promptteknik och dataintegrering
+- **Utnyttja ekosystemet med öppen källkod**: Integrera Hugging Face-modeller och bidrag från communityn
+- **Utveckla AI-agenter**: Bygga intelligenta agenter med förankrings- och orkestreringsfunktioner
 - **Implementera företagsmönster**: Skapa modulära, skalbara AI-lösningar för produktionsdistribution
 
-## Sessionsstruktur
+## Modulens upplägg
 
 ### [1: Kom igång med Foundry Local](./01.FoundryLocalSetup.md)
-**Fokus**: Installation, CLI-setup, modelldistribution och hårdvaruoptimering
+**Fokus**: Installation, CLI-konfiguration, modelldistribution och hårdvaruoptimering
 
-**Nyckelämnen**: Komplett installation • CLI-kommandon • Modellcaching • Hårdvaruacceleration • Multimodell-distribution
+**Nyckelämnen**: Fullständig installation • CLI-kommandon • Modellcachelagring • Hårdvaruacceleration • Distribution av flera modeller
 
-**Exempel**: [REST Chat Quickstart](./samples/01/README.md) • [OpenAI SDK Integration](./samples/02/README.md) • [Model Discovery & Benchmarking](./samples/03/README.md)
+**Exempel**: [Snabbstart för REST-chatt](./samples/01/README.md) • [OpenAI SDK-integrering](./samples/02/README.md) • [Modellidentifiering och prestandamätning](./samples/03/README.md)
 
-**Varaktighet**: 2-3 timmar | **Nivå**: Nybörjare
+**Längd**: 2–3 timmar | **Nivå**: Nybörjare
 
 ---
 
 ### [2: Bygg AI-lösningar med Azure AI Foundry](./02.AzureAIFoundryIntegration.md)
-**Fokus**: Avancerad promptteknik, dataintegration och molnanslutning
+**Fokus**: Avancerad promptteknik, dataintegrering och molnanslutning
 
-**Nyckelämnen**: Promptteknik • Dataintegration • Azure-arbetsflöden • Prestandaoptimering • Övervakning
+**Nyckelämnen**: Promptteknik • Dataintegrering • Azure-arbetsflöden • Prestandaoptimering • Övervakning
 
-**Exempel**: [Chainlit RAG Application](./samples/04/README.md)
+**Exempel**: [Chainlit RAG-program](./samples/04/README.md)
 
-**Varaktighet**: 2-3 timmar | **Nivå**: Mellanliggande
+**Längd**: 2–3 timmar | **Nivå**: Medelnivå
 
 ---
 
-### [3: Öppen källkod med Foundry Local](./03.OpenSourceModels.md)
-**Fokus**: Hugging Face-integration, BYOM-strategier och community-modeller
+### [3: Modeller med öppen källkod i Foundry Local](./03.OpenSourceModels.md)
+**Fokus**: Hugging Face-integrering, BYOM-strategier och communitymodeller
 
-**Nyckelämnen**: Hugging Face-integration • Bring-your-own-model • Model Mondays-insikter • Community-bidrag • Modellval
+**Nyckelämnen**: Hugging Face-integrering • Ta med egen modell • Insikter från Model Mondays • Bidrag från communityn • Modellval
 
-**Exempel**: [Multi-Agent Orchestration](./samples/05/README.md)
+**Exempel**: [Orkestrering av flera agenter](./samples/05/README.md)
 
-**Varaktighet**: 2-3 timmar | **Nivå**: Mellanliggande
+**Längd**: 2–3 timmar | **Nivå**: Medelnivå
 
 ---
 
 ### [4: Utforska banbrytande modeller](./04.CuttingEdgeModels.md)
-**Fokus**: LLMs vs SLMs, EdgeAI-implementering och avancerade demos
+**Fokus**: LLM jämfört med SLM, EdgeAI-implementering och avancerade demonstrationer
 
-**Nyckelämnen**: Modelljämförelse • Edge vs molninferens • Phi + ONNX Runtime • Chainlit RAG-app • WebGPU-optimering
+**Nyckelämnen**: Modelljämförelse • Inferens på edge-enhet jämfört med i molnet • Phi + ONNX Runtime • Chainlit RAG-program • WebGPU-optimering
 
-**Exempel**: [Models-as-Tools Router](./samples/06/README.md)
+**Exempel**: [Router för modeller som verktyg](./samples/06/README.md)
 
-**Varaktighet**: 3-4 timmar | **Nivå**: Avancerad
+**Längd**: 3–4 timmar | **Nivå**: Avancerad
 
 ---
 
 ### [5: Bygg AI-drivna agenter snabbt](./05.AIPoweredAgents.md)
-**Fokus**: Agentarkitekturer, systemprompter, grounding och orkestrering
+**Fokus**: Agentarkitekturer, systempromptar, förankring och orkestrering
 
-**Nyckelämnen**: Agentdesignmönster • Systempromptteknik • Groundingtekniker • Multi-agent-system • Produktionsdistribution
+**Nyckelämnen**: Designmönster för agenter • Tekniker för systempromptar • Förankringstekniker • Multiagentsystem • Produktionsdistribution
 
-**Exempel**: [Multi-Agent Orchestration](./samples/05/README.md) • [Advanced Multi-Agent System](./samples/09/README.md)
+**Exempel**: [Orkestrering av flera agenter](./samples/05/README.md) • [Avancerat multiagentsystem](./samples/09/README.md)
 
-**Varaktighet**: 3-4 timmar | **Nivå**: Avancerad
-
----
-
-### [6: Foundry Local - Modeller som verktyg](./06.ModelsAsTools.md)
-**Fokus**: Modulära AI-lösningar, företagsmässig skalning och produktionsmönster
-
-**Nyckelämnen**: Modeller som verktyg • Distribution på enheten • SDK/API-integration • Företagsarkitekturer • Skalningsstrategier
-
-**Exempel**: [Models-as-Tools Router](./samples/06/README.md) • [Foundry Tools Framework](./samples/10/README.md)
-
-**Varaktighet**: 3-4 timmar | **Nivå**: Expert
+**Längd**: 3–4 timmar | **Nivå**: Avancerad
 
 ---
 
-### [7: Direkt API-integrationsmönster](./samples/07/README.md)
-**Fokus**: Ren REST API-integration utan SDK-beroenden för maximal kontroll
+### [6: Foundry Local – modeller som verktyg](./06.ModelsAsTools.md)
+**Fokus**: Modulära AI-lösningar, skalning för företag och produktionsmönster
 
-**Nyckelämnen**: HTTP-klientimplementering • Anpassad autentisering • Modellhälsokontroll • Strömmande svar • Produktionsfelhantering
+**Nyckelämnen**: Modeller som verktyg • Distribution på enheten • SDK/API-integrering • Företagsarkitekturer • Skalningsstrategier
 
-**Exempel**: [Direct API Client](./samples/07/README.md)
+**Exempel**: [Router för modeller som verktyg](./samples/06/README.md) • [Foundry Tools Framework](./samples/10/README.md)
 
-**Varaktighet**: 2-3 timmar | **Nivå**: Mellanliggande
-
----
-
-### [8: Windows 11 Native Chat Application](./samples/08/README.md)
-**Fokus**: Bygga moderna, inhemska chattapplikationer med Foundry Local-integration
-
-**Nyckelämnen**: Electron-utveckling • Fluent Design System • Inhemsk Windows-integration • Realtidsströmning • Chattgränssnittsdesign
-
-**Exempel**: [Windows 11 Chat Application](./samples/08/README.md)
-
-**Varaktighet**: 3-4 timmar | **Nivå**: Avancerad
+**Längd**: 3–4 timmar | **Nivå**: Expert
 
 ---
 
-### [9: Avancerad multi-agent orkestrering](./samples/09/README.md)
-**Fokus**: Sofistikerad agentkoordinering, specialiserad uppgiftsdelegering och samarbetsbaserade AI-arbetsflöden
+### [7: Mönster för direkt API-integrering](./samples/07/README.md)
+**Fokus**: Ren REST API-integrering utan SDK-beroenden för maximal kontroll
 
-**Nyckelämnen**: Intelligent agentkoordinering • Funktionsanropsmönster • Kommunikation mellan agenter • Arbetsflödesorkestrering • Kvalitetssäkringsmekanismer
+**Nyckelämnen**: Implementering av HTTP-klient • Anpassad autentisering • Övervakning av modellhälsa • Strömmade svar • Felhantering för produktion
 
-**Exempel**: [Advanced Multi-Agent System](./samples/09/README.md)
+**Exempel**: [Direkt API-klient](./samples/07/README.md)
 
-**Varaktighet**: 4-5 timmar | **Nivå**: Expert
+**Längd**: 2–3 timmar | **Nivå**: Medelnivå
+
+---
+
+### [8: Inbyggt chattprogram för Windows 11](./samples/08/README.md)
+**Fokus**: Bygga moderna inbyggda chattprogram med Foundry Local-integrering
+
+**Nyckelämnen**: Electron-utveckling • Fluent Design System • Inbyggd Windows-integrering • Direktuppspelning i realtid • Design av chattgränssnitt
+
+**Exempel**: [Chattprogram för Windows 11](./samples/08/README.md)
+
+**Längd**: 3–4 timmar | **Nivå**: Avancerad
+
+---
+
+### [9: Avancerad orkestrering av flera agenter](./samples/09/README.md)
+**Fokus**: Avancerad koordinering av agenter, specialiserad delegering av uppgifter och AI-arbetsflöden i samarbete
+
+**Nyckelämnen**: Intelligent koordinering av agenter • Mönster för funktionsanrop • Kommunikation mellan agenter • Arbetsflödesorkestrering • Mekanismer för kvalitetssäkring
+
+**Exempel**: [Avancerat multiagentsystem](./samples/09/README.md)
+
+**Längd**: 4–5 timmar | **Nivå**: Expert
 
 ---
 
 ### [10: Foundry Local som verktygsramverk](./samples/10/README.md)
-**Fokus**: Verktygsfokuserad arkitektur för att integrera Foundry Local i befintliga applikationer och ramverk
+**Fokus**: Verktygsorienterad arkitektur för att integrera Foundry Local i befintliga program och ramverk
 
-**Nyckelämnen**: LangChain-integration • Semantiska kärnfunktioner • REST API-ramverk • CLI-verktyg • Jupyter-integration • Produktionsdistributionsmönster
+**Nyckelämnen**: LangChain-integrering • Semantic Kernel-funktioner • REST API-ramverk • CLI-verktyg • Jupyter-integrering • Mönster för produktionsdistribution
 
 **Exempel**: [Foundry Tools Framework](./samples/10/README.md)
 
-**Varaktighet**: 4-5 timmar | **Nivå**: Expert
+**Längd**: 4–5 timmar | **Nivå**: Expert
 
-## Förkunskapskrav
+## Förkunskaper
+
+Foundry Local tilldelar som standard en dynamisk port. Python-exempel som använder v2
+SDK startar den valfria HTTP-tjänsten och hämtar dess URL från `manager.urls`; externa
+klienter kan behöva porten som visas av `foundry server status`.
 
 ### Systemkrav
 - **Operativsystem**: Windows 11 (22H2 eller senare)
-- **Minne**: 16GB RAM (32GB rekommenderas för större modeller)
-- **Lagring**: 50GB ledigt utrymme för modellcaching
-- **Hårdvara**: NPU-aktiverad enhet rekommenderas (Copilot+ PC), GPU valfritt
-- **Nätverk**: Snabbt internet för initiala modellnedladdningar
+- **Minne**: 16 GB RAM (32 GB rekommenderas för större modeller)
+- **Lagring**: 50 GB ledigt utrymme för modellcachelagring
+- **Hårdvara**: Enhet med NPU rekommenderas (Copilot+ PC), GPU är valfri
+- **Nätverk**: Snabb internetanslutning för den första modellhämtningen
 
 ### Utvecklingsmiljö
-- Visual Studio Code med AI Toolkit-tillägg
-- Python 3.10+ och pip
-- Git för versionskontroll
+- Visual Studio Code med tillägget AI Toolkit
+- Python 3.11–3.13 och pip (kompatibelt med de gemensamma kraven för Module08)
+- Git för versionshantering
 - PowerShell eller Kommandotolken
-- Azure CLI (valfritt för molnintegration)
+- Azure CLI (valfritt för molnintegrering)
 
-### Kunskapsförutsättningar
-- Grundläggande förståelse för AI/ML-koncept
-- Bekantskap med kommandoraden
+### Förkunskaper
+- Grundläggande förståelse för AI/ML-begrepp
+- Vana vid kommandoraden
 - Grundläggande Python-programmering
-- REST API-koncept
-- Grundläggande kunskap om promptteknik och modellinferens
+- REST API-begrepp
+- Grundläggande kunskaper om promptning och modellinferens
 
-## Modulens tidslinje
+## Modultidslinje
 
-**Total uppskattad tid**: 30-38 timmar
+**Uppskattad total tid för avsnitten**: 28–38 timmar om uppskattningarna för alla tio avsnitt läggs ihop. Flera avsnitt använder samma exempel, så summan motsvarar inte den tid som krävs för att slutföra varje unikt exempel en gång.
 
-| Session | Fokusområde | Exempel | Tid | Komplexitet |
-|---------|-------------|---------|-----|-------------|
-|  1 | Setup & Grunder | 01, 02, 03 | 2-3 timmar | Nybörjare |
-|  2 | AI-lösningar | 04 | 2-3 timmar | Mellanliggande |
-|  3 | Öppen källkod | 05 | 2-3 timmar | Mellanliggande |
-|  4 | Avancerade modeller | 06 | 3-4 timmar | Avancerad |
-|  5 | AI-agenter | 05, 09 | 3-4 timmar | Avancerad |
-|  6 | Företagsverktyg | 06, 10 | 3-4 timmar | Expert |
-|  7 | Direkt API-integration | 07 | 2-3 timmar | Mellanliggande |
-|  8 | Windows 11 Chattapp | 08 | 3-4 timmar | Avancerad |
-|  9 | Avancerad multi-agent | 09 | 4-5 timmar | Expert |
-| 10 | Verktygsramverk | 10 | 4-5 timmar | Expert |
+| Avsnitt | Fokusområde | Exempel | Tid | Svårighetsgrad |
+|---------|------------|---------|------|------------|
+|  1 | Konfiguration och grunder | 01, 02, 03 | 2–3 timmar | Nybörjare |
+|  2 | AI-lösningar | 04 | 2–3 timmar | Medelnivå |
+|  3 | Öppen källkod | 05 | 2–3 timmar | Medelnivå |
+|  4 | Avancerade modeller | 06 | 3–4 timmar | Avancerad |
+|  5 | AI-agenter | 05, 09 | 3–4 timmar | Avancerad |
+|  6 | Företagsverktyg | 06, 10 | 3–4 timmar | Expert |
+|  7 | Direkt API-integrering | 07 | 2–3 timmar | Medelnivå |
+|  8 | Chattprogram för Windows 11 | 08 | 3–4 timmar | Avancerad |
+|  9 | Avancerat multiagentsystem | 09 | 4–5 timmar | Expert |
+| 10 | Verktygsramverk | 10 | 4–5 timmar | Expert |
 
 ## Viktiga resurser
 
 **Officiell dokumentation:**
 - [Microsoft Foundry Local GitHub](https://github.com/microsoft/Foundry-Local) - Källkod och officiella exempel
-- [Azure AI Foundry Dokumentation](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/) - Komplett installations- och användningsguide
-- [Model Mondays Series](https://aka.ms/model-mondays) - Veckovisa modellhöjdpunkter och handledningar
+- [Dokumentation för Azure AI Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/) - Fullständig installations- och användarhandbok
+- [Model Mondays-serien](https://aka.ms/model-mondays) - Veckovisa modellnyheter och självstudier
 
-**Community & Support:**
-- [Foundry Local Diskussioner](https://github.com/microsoft/Foundry-Local/discussions) - Community Q&A och funktionsförfrågningar
-- [Microsoft AI Developer Community](https://techcommunity.microsoft.com/category/artificialintelligence) - Senaste nyheterna och bästa praxis
+**Community och support:**
+- [Foundry Local-diskussioner](https://github.com/microsoft/Foundry-Local/discussions) - Frågor och svar från communityn samt funktionsönskemål
+- [Microsoft AI Developer Community](https://techcommunity.microsoft.com/category/artificialintelligence) - Senaste nytt och bästa praxis
 
 ## Läranderesultat
 
-Efter att ha slutfört denna modul kommer du att vara utrustad för att:
+När du har slutfört den här modulen kommer du att kunna:
 
 ### Teknisk kompetens
 - **Distribuera och hantera**: Foundry Local-installationer i utvecklings- och produktionsmiljöer
-- **Integrera modeller**: Arbeta smidigt med olika modelfamiljer från Microsoft, Hugging Face och communityn
-- **Bygga applikationer**: Skapa produktionsklara AI-applikationer med avancerade funktioner och optimeringar
-- **Utveckla agenter**: Implementera sofistikerade AI-agenter med grounding, resonemang och verktygsintegration
+- **Integrera modeller**: Arbeta smidigt med olika modellfamiljer från Microsoft, Hugging Face och communitykällor
+- **Bygga program**: Skapa AI-program som är redo för produktion, med avancerade funktioner och optimeringar
+- **Utveckla agenter**: Implementera avancerade AI-agenter med förankring, resonemang och verktygsintegrering
 
 ### Strategisk förståelse
-- **Arkitekturval**: Göra informerade val mellan lokal och molndistribution
-- **Prestandaoptimering**: Optimera inferensprestanda över olika hårdvarukonfigurationer
-- **Företagsskalning**: Designa applikationer som skalar från lokala prototyper till företagsdistributioner
-- **Integritet och säkerhet**: Implementera integritetsbevarande AI-lösningar med lokal inferens
+- **Arkitekturbeslut**: Göra välgrundade val mellan lokal distribution och molndistribution
+- **Prestandaoptimering**: Optimera inferensprestanda för olika hårdvarukonfigurationer
+- **Skalning för företag**: Utforma program som kan skalas från lokala prototyper till företagsdistributioner
+- **Integritet och säkerhet**: Implementera integritetsskyddande AI-lösningar med lokal inferens
 
 ### Innovationsförmåga
-- **Snabb prototypframställning**: Snabbt bygga och testa AI-applikationskoncept över alla 10 exempel
-- **Community-integration**: Utnyttja öppen källkod och bidra till ekosystemet
-- **Avancerade mönster**: Implementera banbrytande AI-mönster inklusive RAG, agenter och verktygsintegration
-- **Ramverkskompetens**: Expertintegration med LangChain, Semantic Kernel, Chainlit och Electron
-- **Produktionsdistribution**: Distribuera skalbara AI-lösningar från lokala prototyper till företagsmiljöer
-- **Framtidsredo utveckling**: Bygga applikationer redo för framväxande AI-teknologier och mönster
+- **Snabb prototyputveckling**: Bygga och testa AI-programkoncept snabbt med alla 10 exempeltyper
+- **Integrering med communityn**: Utnyttja modeller med öppen källkod och bidra till ekosystemet
+- **Avancerade mönster**: Implementera banbrytande AI-mönster, däribland RAG, agenter och verktygsintegrering
+- **Behärska ramverk**: Integrering på expertnivå med LangChain, Semantic Kernel, Chainlit och Electron
+- **Produktionsdistribution**: Distribuera skalbara AI-lösningar från lokala prototyper till företagssystem
+- **Framtidssäker utveckling**: Bygga program som är redo för nya AI-tekniker och mönster
 
 ## Kom igång
 
-1. **Miljöinställning**: Säkerställ Windows 11 med rekommenderad hårdvara (se Förkunskapskrav)
-2. **Installera Foundry Local**: Följ Session 1 för komplett installation och konfiguration
-3. **Kör Exempel 01**: Börja med grundläggande REST API-integration för att verifiera installationen
-4. **Fortsätt genom exemplen**: Slutför exempel 01-10 för omfattande kompetens
+1. **Miljökonfiguration**: Kontrollera att du har Windows 11 och rekommenderad hårdvara (se Förkunskaper)
+2. **Installera Foundry Local**: Följ avsnitt 1 för en fullständig installation och konfiguration
+3. **Kör exempel 01**: Börja med grundläggande REST API-integrering för att verifiera konfigurationen
+4. **Arbeta dig igenom exemplen**: Slutför exemplen 01–10 för att få en heltäckande behärskning
 
 ## Framgångsmått
 
-Följ din framgång genom alla 10 omfattande exempel:
+Följ dina framsteg genom alla 10 omfattande exempel:
 
-### Grundläggande nivå (Exempel 01-03)
-- [ ] Installera och konfigurera Foundry Local framgångsrikt
-- [ ] Slutföra REST API-integration (Exempel 01)
-- [ ] Implementera OpenAI SDK-kompatibilitet (Exempel 02)
-- [ ] Utföra modellupptäckt och benchmarking (Exempel 03)
+### Grundnivå (Exemplen 01–03)
+- [ ] Installera och konfigurera Foundry Local utan problem
+- [ ] Slutför REST API-integreringen (Exempel 01)
+- [ ] Implementera kompatibilitet med OpenAI SDK (Exempel 02)
+- [ ] Utför modellidentifiering och prestandamätning (Exempel 03)
 
-### Applikationsnivå (Exempel 04-06)
-- [ ] Distribuera och köra minst 4 olika modelfamiljer
-- [ ] Bygga en funktionell RAG-chattapplikation (Exempel 04)
-- [ ] Skapa ett multi-agent orkestreringssystem (Exempel 05)
-- [ ] Implementera intelligent modellrouting (Exempel 06)
+### Programnivå (Exemplen 04–06)
+- [ ] Distribuera och köra minst 4 olika modellfamiljer
+- [ ] Bygga ett fungerande RAG-chattprogram (Exempel 04)
+- [ ] Skapa ett orkestreringssystem för flera agenter (Exempel 05)
+- [ ] Implementera intelligent modellroutning (Exempel 06)
 
-### Avancerad integrationsnivå (Exempel 07-10)
-- [ ] Bygga produktionsklar API-klient (Exempel 07)
-- [ ] Utveckla Windows 11 inhemsk chattapplikation (Exempel 08)
-- [ ] Implementera avancerat multi-agent-system (Exempel 09)
-- [ ] Skapa omfattande verktygsramverk (Exempel 10)
+### Avancerad integreringsnivå (Exemplen 07–10)
+- [ ] Bygga en API-klient som är redo för produktion (Exempel 07)
+- [ ] Utveckla ett inbyggt chattprogram för Windows 11 (Exempel 08)
+- [ ] Implementera ett avancerat multiagentsystem (Exempel 09)
+- [ ] Skapa ett heltäckande verktygsramverk (Exempel 10)
 
-### Mästerskapsindikatorer
+### Tecken på att du behärskar innehållet
 - [ ] Köra alla 10 exempel utan fel
-- [ ] Anpassa minst 3 exempel för specifika användningsfall
-- [ ] Distribuera 2+ exempel i produktionsliknande miljöer
-- [ ] Bidra med förbättringar eller utökningar till exempelkod
-- [ ] Integrera Foundry Local-mönster i personliga/professionella projekt
+- [ ] Anpassa minst 3 exempel för specifika användningsområden
+- [ ] Distribuera minst 2 exempel i produktionsliknande miljöer
+- [ ] Bidra med förbättringar eller utökningar av exempelkoden
+- [ ] Integrera Foundry Local-mönster i personliga/projekt och yrkesprojekt
 
-## Snabbstartsguide - Alla 10 exempel
+## Snabbstartsguide – alla 10 exempel
 
-### Miljöinställning (Krävs för alla exempel)
+### Miljökonfiguration (Krävs för alla exempel)
 
 ```powershell
 # 1. Clone and navigate to Module08
@@ -261,53 +265,44 @@ pip install -r requirements.txt
 # 4. Install Foundry Local (if not already installed)
 winget install Microsoft.FoundryLocal
 
-# 5. Verify Foundry Local installation
+# 5. Verify Foundry Local and its catalog
 foundry --version
-foundry model list
+foundry model ls
 ```
 
 ### Grundläggande exempel (01-06)
 
-**Exempel 01: REST Chat Quickstart**
+**Exempel 01: Snabbstart för REST-chatt**
 ```powershell
-# Start Foundry Local service
-foundry model run phi-4-mini
-
-# Run REST chat demo
+# The SDK downloads/loads its catalog model and starts the optional HTTP service.
 python samples/01/chat_quickstart.py
 ```
 
-**Exempel 02: OpenAI SDK Integration**
+**Exempel 02: OpenAI SDK-integrering**
 ```powershell
-# Ensure model is running
-foundry status
-
 # Run SDK demo
 python samples/02/sdk_quickstart.py
 ```
 
-**Exempel 03: Model Discovery & Benchmarking**
+**Exempel 03: Modellidentifiering och prestandamätning**
 ```powershell
 # Run comprehensive model testing
 samples/03/list_and_bench.cmd
 
 # Or run individual components
-foundry model list --available
-foundry model download qwen2.5-0.5b
-foundry model benchmark phi-4-mini
+foundry model ls
+foundry run qwen2.5-0.5b
+python Workshop/samples/session03/benchmark_oss_models.py
 ```
 
-**Exempel 04: Chainlit RAG Application**
+**Exempel 04: Chainlit RAG-program**
 ```powershell
-# Install Chainlit dependencies
-pip install chainlit langchain chromadb
-
 # Start RAG chat application
 chainlit run samples/04/app.py -w
-# Opens browser at http://localhost:8000
+# Opens browser at http://localhost:<port>
 ```
 
-**Exempel 05: Multi-Agent Orchestration**
+**Exempel 05: Orkestrering av flera agenter**
 ```powershell
 # Run agent coordinator demo
 python -m samples.05.agents.coordinator
@@ -316,20 +311,19 @@ python -m samples.05.agents.coordinator
 python samples/05/examples/specialists_demo.py
 ```
 
-**Exempel 06: Models-as-Tools Router**
+**Exempel 06: Router för modeller som verktyg**
 ```powershell
-# Configure environment
-set BASE_URL=http://localhost:8000
-set GENERAL_MODEL=phi-4-mini
-set CODE_MODEL=qwen2.5-7b
+# Optional catalog alias overrides
+set GENERAL_MODEL=qwen3-0.6b
+set CODE_MODEL=qwen2.5-0.5b
 
 # Run intelligent router
 python samples/06/router.py "Analyze this Python code for performance issues"
 ```
 
-### Avancerade integrations-exempel (07-10)
+### Avancerade integreringsexempel (07-10)
 
-**Exempel 07: Direct API Client**
+**Exempel 07: Direkt API-klient**
 ```powershell
 # Navigate to sample directory
 cd samples/07
@@ -347,7 +341,7 @@ python examples/streaming.py
 python examples/production.py
 ```
 
-**Exempel 08: Windows 11 Chat Application**
+**Exempel 08: Chattprogram för Windows 11**
 ```powershell
 # Navigate to sample directory
 cd samples/08
@@ -362,7 +356,7 @@ npm start
 npm run build
 ```
 
-**Exempel 09: Advanced Multi-Agent System**
+**Exempel 09: Avancerat multiagentsystem**
 ```powershell
 # Navigate to sample directory
 cd samples/09
@@ -380,7 +374,7 @@ python examples/complex_workflow.py
 python examples/interactive_demo.py
 ```
 
-**Exempel 10: Foundry Tools Framework**
+**Exempel 10: Foundry Tools-ramverk**
 ```powershell
 # Navigate to sample directory
 cd samples/10
@@ -407,30 +401,22 @@ python examples/langchain_demo.py
 
 ### Felsökning av vanliga problem
 
-**Foundry Local-anslutningsfel**
+**Anslutningsfel för Foundry Local**
 ```powershell
 # Check service status
-foundry status
+foundry model ls
 
 # Restart if needed
 foundry restart
 
 # Verify endpoint accessibility
-curl http://localhost:5273/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
 **Problem med modellinläsning**
 ```powershell
-# Check available models
-foundry model list --cached
-
-# Download missing models
-foundry model download phi-4-mini
-foundry model download qwen2.5-0.5b
-
-# Force reload if needed
-foundry model unload --all
-foundry model run phi-4-mini
+# Inspect catalog aliases with `foundry model ls`; Python SDK samples download
+# and load their selected models through their catalog model handles.
 ```
 
 **Beroendeproblem**
@@ -445,16 +431,19 @@ npm install
 ```
 
 ## Sammanfattning
-Den här modulen representerar det senaste inom edge AI-utveckling och kombinerar Microsofts verktyg i företagsklass med flexibiliteten och innovationen från open source-ekosystemet. Genom att bemästra Foundry Local via alla 10 omfattande exempel kommer du att vara i framkant av AI-applikationsutveckling.
 
-**Komplett lärandebana:**
-- **Grundläggande** (Exempel 01-03): API-integrering och modellhantering
-- **Applikationer** (Exempel 04-06): RAG, agenter och intelligent routing
-- **Avancerat** (Exempel 07-10): Produktionsramverk och företagsintegration
+Den här modulen representerar den allra senaste utvecklingen inom edge-AI och kombinerar Microsofts verktyg av företagsklass med flexibiliteten och innovationskraften i ekosystemet med öppen källkod. Genom att bemästra Foundry Local med hjälp av alla 10 omfattande exempel kommer du att ligga i framkant inom utveckling av AI-program.
 
-För Azure OpenAI-integrering (Session 2), se README-filerna för de enskilda exemplen för nödvändiga miljövariabler och inställningar för API-version.
+**Fullständig inlärningsväg:**
+- **Grunderna** (Exempel 01–03): API-integrering och modellhantering
+- **Program** (Exempel 04–06): RAG, agenter och intelligent dirigering 
+- **Avancerat** (Exempel 07–10): produktionsramverk och företagsintegrering
+
+För Azure OpenAI-integrering (session 2), se README-filerna för de enskilda exemplen för information om nödvändiga miljövariabler och API-versionsinställningar.
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiska översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -4,18 +4,18 @@
 
 ### 1. Installera Foundry Local
 
-Följ den officiella installationsguiden:  
+Följ den officiella installationsguiden:
 https://github.com/microsoft/Foundry-Local
 
 ```bash
 # Start Foundry Local service
-foundry service start
+foundry server start
 
-# Load a model (phi-4-mini recommended for workshop)
-foundry model run phi-4-mini
+# Load a small CPU-capable model
+foundry run qwen3-0.6b
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
 ### 2. Installera Python-beroenden
@@ -38,16 +38,16 @@ pip install -r requirements.txt
 
 ## Köra Workshop-exempel
 
-### Session 01: Grundläggande Chat
+### Session 01: Grundläggande chatt
 
 ```bash
 cd Workshop/samples
 python -m session01.chat_bootstrap "What are the benefits of local AI?"
 ```
 
-**Miljövariabler:**  
+**Miljövariabler:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 ```
 
@@ -58,9 +58,9 @@ cd Workshop/samples
 python -m session02.rag_pipeline
 ```
 
-**Miljövariabler:**  
+**Miljövariabler:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set RAG_QUESTION="Why use RAG with local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 ```
@@ -72,24 +72,24 @@ cd Workshop/samples
 python -m session02.rag_eval_ragas
 ```
 
-**Obs**: Kräver ytterligare beroenden installerade via `requirements.txt`
+**Obs**: Kräver ytterligare beroenden som installeras med `requirements.txt`
 
-### Session 03: Benchmarking
+### Session 03: Jämförelsetester
 
 ```bash
 cd Workshop/samples
 python -m session03.benchmark_oss_models
 ```
 
-**Miljövariabler:**  
+**Miljövariabler:**
 ```bash
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=5
 set BENCH_PROMPT="Explain RAG briefly"
 set BENCH_STREAM=1
 ```
 
-**Utdata**: JSON med latens, genomströmning och första-token-mått
+**Utdata**: JSON med mått för latens, genomströmning och tid till första token
 
 ### Session 04: Modelljämförelse
 
@@ -98,24 +98,24 @@ cd Workshop/samples
 python -m session04.model_compare
 ```
 
-**Miljövariabler:**  
+**Miljövariabler:**
 ```bash
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 set COMPARE_PROMPT="List 5 benefits of local AI inference"
 ```
 
-### Session 05: Multi-Agent Orchestration
+### Session 05: Orkestrering av flera agenter
 
 ```bash
 cd Workshop/samples
 python -m session05.agents_orchestrator
 ```
 
-**Miljövariabler:**  
+**Miljövariabler:**
 ```bash
-set AGENT_MODEL_PRIMARY=phi-4-mini
-set AGENT_MODEL_EDITOR=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
+set AGENT_MODEL_EDITOR=qwen3-0.6b
 set AGENT_QUESTION="Explain why edge AI matters for compliance"
 ```
 
@@ -126,7 +126,7 @@ cd Workshop/samples
 python -m session06.models_router
 ```
 
-**Testar routinglogik** med flera avsikter (kod, sammanfatta, klassificering)
+**Testar routningslogik** med flera avsikter (kod, sammanfattning, klassificering)
 
 ### Session 06: Pipeline
 
@@ -134,16 +134,16 @@ python -m session06.models_router
 python -m session06.models_pipeline
 ```
 
-**Komplex pipeline i flera steg** med planering, utförande och förfining
+**Komplex pipeline med flera steg** med planering, körning och förfining
 
 ## Skript
 
-### Exportera Benchmark-rapport
+### Exportera jämförelserapport
 
 ```bash
 cd Workshop/scripts
 python export_benchmark_markdown.py \
-    --models "phi-4-mini,qwen2.5-0.5b" \
+    --models "qwen3-0.6b,qwen2.5-0.5b" \
     --prompt "Explain RAG briefly" \
     --rounds 3 \
     --output benchmark_report.md
@@ -151,13 +151,13 @@ python export_benchmark_markdown.py \
 
 **Utdata**: Markdown-tabell + JSON-mått
 
-### Kontrollera Markdown CLI-mönster
+### Lint CLI-mönster i Markdown
 
 ```bash
 python lint_markdown_cli.py --verbose
 ```
 
-**Syfte**: Identifiera föråldrade CLI-mönster i dokumentation
+**Syfte**: Identifiera föråldrade CLI-mönster i dokumentationen
 
 ## Testning
 
@@ -176,16 +176,16 @@ python -m tests.smoke
 
 ```bash
 # Check status
-foundry service status
+foundry server status
 
 # Start if not running
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
-### Modulimportfel
+### Fel vid modulimport
 
 ```bash
 # Ensure virtual environment is activated
@@ -200,87 +200,89 @@ pip install -r requirements.txt
 
 ```bash
 # Check endpoint
-foundry service status
+foundry server status
 
 # Set explicit endpoint if needed
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ```
 
-### Modell hittades inte
+### Modellen hittades inte
 
 ```bash
 # List available models
 foundry model list
 
 # Download and run a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
 ## Referens för miljövariabler
 
-### Grundkonfiguration
-| Variabel | Standard | Beskrivning |
-|----------|----------|-------------|
+### Grundläggande konfiguration
+| Variabel | Standardvärde | Beskrivning |
+|----------|---------|-------------|
 | `FOUNDRY_LOCAL_ALIAS` | Varierar | Modellalias att använda |
-| `FOUNDRY_LOCAL_ENDPOINT` | Auto | Åsidosätt tjänstendpunkt |
-| `SHOW_USAGE` | `0` | Visa statistik för tokenanvändning |
+| `FOUNDRY_LOCAL_ENDPOINT` | (tom) | Anslut till en befintlig OpenAI-kompatibel tjänst |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | Valfri bindnings-URL för lokal SDK-tjänst |
+| `SHOW_USAGE` | `0` | Visa statistik över tokenanvändning |
 | `RETRY_ON_FAIL` | `1` | Aktivera återförsökslogik |
-| `RETRY_BACKOFF` | `1.0` | Initial återförsöksfördröjning (sekunder) |
+| `RETRY_BACKOFF` | `1.0` | Inledande fördröjning före återförsök (sekunder) |
 
-### Sessionsspecifik
-| Variabel | Standard | Beskrivning |
-|----------|----------|-------------|
+### Sessionsspecifika
+| Variabel | Standardvärde | Beskrivning |
+|----------|---------|-------------|
 | `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Inbäddningsmodell |
 | `RAG_QUESTION` | Se exempel | RAG-testfråga |
-| `BENCH_MODELS` | Varierar | Komma-separerade modeller |
-| `BENCH_ROUNDS` | `3` | Benchmark-iterationer |
-| `BENCH_PROMPT` | Se exempel | Benchmark-prompt |
-| `BENCH_STREAM` | `0` | Mäta latens för första token |
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | Primär agentmodell |
-| `AGENT_MODEL_EDITOR` | Primär | Redigeringsagentmodell |
-| `SLM_ALIAS` | `phi-4-mini` | Liten språkmodell |
+| `BENCH_MODELS` | Varierar | Kommaseparerade modeller |
+| `BENCH_ROUNDS` | `3` | Antal jämförelsevarv |
+| `BENCH_PROMPT` | Se exempel | Jämförelseprompt |
+| `BENCH_STREAM` | `0` | Mät latensen till första token |
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | Primär agentmodell |
+| `AGENT_MODEL_EDITOR` | Primär | Redigeringsagentens modell |
+| `SLM_ALIAS` | `qwen3-0.6b` | Liten språkmodell |
 | `LLM_ALIAS` | `qwen2.5-7b` | Stor språkmodell |
-| `COMPARE_PROMPT` | Se exempel | Jämförelse-prompt |
+| `COMPARE_PROMPT` | Se exempel | Jämförelseprompt |
 
 ## Rekommenderade modeller
 
-### Utveckling & Testning
+### Utveckling och testning
+- **qwen3-0.6b** - Liten utgångspunkt som fungerar på CPU
 - **phi-4-mini** - Balanserad kvalitet och hastighet
 - **qwen2.5-0.5b** - Mycket snabb för klassificering
-- **gemma-2-2b** - Bra kvalitet, måttlig hastighet
+- **qwen3-1.7b** - Större Qwen 3-alternativ
 
 ### Produktionsscenarier
-- **phi-4-mini** - Allmänt ändamål
-- **deepseek-coder-1.3b** - Kodgenerering
-- **qwen2.5-7b** - Högkvalitativa svar
+- **phi-4-mini** - Allmän användning
+- **qwen2.5-coder-0.5b** - Kodgenerering
+- **qwen2.5-7b** - Svar av hög kvalitet
 
 ## SDK-dokumentation
 
-- **Foundry Local**: https://github.com/microsoft/Foundry-Local  
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
+- **Foundry Local**: https://github.com/microsoft/Foundry-Local
+- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
 ## Få hjälp
 
-1. Kontrollera tjänstens status: `foundry service status`  
-2. Visa loggar: Kontrollera Foundry Local-tjänstens loggar  
-3. Kontrollera SDK-dokumentation: https://github.com/microsoft/Foundry-Local  
-4. Granska exempel: Alla exempel har detaljerade docstrings  
+1. Kontrollera tjänstens status: `foundry server status`
+2. Visa loggar: Kontrollera tjänsteloggarna för Foundry Local
+3. Kontrollera SDK-dokumentationen: https://github.com/microsoft/Foundry-Local
+4. Granska exempelkoden: Alla exempel har detaljerade docstrings
 
 ## Nästa steg
 
-1. Slutför alla workshopsessioner i ordning  
-2. Experimentera med olika modeller  
-3. Anpassa exempel för dina användningsfall  
+1. Gå igenom alla Workshop-sessioner i ordning
+2. Experimentera med olika modeller
+3. Anpassa exemplen efter dina användningsfall
 
 ---
 
 **Senast uppdaterad**: 2025-01-08  
-**Workshopversion**: Senaste  
-**SDK**: Foundry Local Python SDK
+**Workshop-version**: Senaste  
+**SDK**: Foundry Local Python SDK 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör du vara medveten om att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess ursprungliga språk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

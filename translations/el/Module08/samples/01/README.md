@@ -1,39 +1,36 @@
-# Παράδειγμα 01: Γρήγορη Συνομιλία μέσω OpenAI SDK
+# Δείγμα 01: Γρήγορη συνομιλία μέσω OpenAI SDK
 
-Ένα απλό παράδειγμα συνομιλίας που δείχνει πώς να χρησιμοποιήσετε το OpenAI SDK με το Microsoft Foundry Local για τοπική επεξεργασία AI.
+Ένα απλό παράδειγμα συνομιλίας που δείχνει πώς να χρησιμοποιήσετε το OpenAI SDK με το Microsoft Foundry Local για τοπική εξαγωγή συμπερασμάτων από AI.
 
 ## Επισκόπηση
 
-Αυτό το παράδειγμα δείχνει πώς να:
+Αυτό το δείγμα δείχνει πώς να:
 - Χρησιμοποιήσετε το OpenAI Python SDK με το Foundry Local
-- Διαχειριστείτε τόσο τις ρυθμίσεις του Azure OpenAI όσο και του τοπικού Foundry
-- Εφαρμόσετε σωστό χειρισμό σφαλμάτων και στρατηγικές εφεδρείας
+- Χειριστείτε τόσο τις ρυθμίσεις Azure OpenAI όσο και τις τοπικές ρυθμίσεις Foundry
+- Εφαρμόσετε κατάλληλο χειρισμό σφαλμάτων και στρατηγικές εναλλακτικής λειτουργίας
 - Χρησιμοποιήσετε το FoundryLocalManager για τη διαχείριση υπηρεσιών
 
 ## Προαπαιτούμενα
 
 - **Foundry Local**: Εγκατεστημένο και διαθέσιμο στο PATH
-- **Python**: Έκδοση 3.8 ή νεότερη
-- **Μοντέλο**: Ένα μοντέλο φορτωμένο στο Foundry Local (π.χ., `phi-4-mini`)
+- **Python**: 3.11–3.13 (κοινόχρηστες απαιτήσεις του Module08)
+- **Μοντέλο**: Ένα ψευδώνυμο μοντέλου διαθέσιμο στο Foundry Local (προεπιλογή: `qwen3-0.6b`)
 
 ## Εγκατάσταση
 
-1. **Ρύθμιση περιβάλλοντος Python:**
+1. **Ρυθμίστε το περιβάλλον Python:**
    ```cmd
    cd Module08
    py -m venv .venv
    .venv\Scripts\activate
    ```
 
-2. **Εγκατάσταση εξαρτήσεων:**
+2. **Εγκαταστήστε τις εξαρτήσεις:**
    ```cmd
    pip install -r requirements.txt
    ```
 
-3. **Εκκίνηση της υπηρεσίας Foundry Local και φόρτωση μοντέλου:**
-   ```cmd
-   foundry model run phi-4-mini
-   ```
+3. **Επιλέξτε ένα μοντέλο (προαιρετικό):** ορίστε `MODEL` σε ένα ψευδώνυμο από τον κατάλογο Foundry Local. Το SDK πραγματοποιεί λήψη και φόρτωσή του.
 
 ## Χρήση
 
@@ -43,97 +40,85 @@
 # Using FoundryLocalManager (recommended)
 python samples\01\chat_quickstart.py "Explain what Foundry Local is"
 
-# Using manual configuration
-set BASE_URL=http://localhost:8000
-set MODEL=phi-4-mini
-set API_KEY=
+# Select another catalog alias
+set MODEL=qwen2.5-0.5b
 python samples\01\chat_quickstart.py "Write a welcome message"
 ```
 
 ### Azure OpenAI
 
+Η διαδρομή cloud χρησιμοποιεί το γενικά διαθέσιμο API Microsoft Foundry Models v1 στη διεύθυνση
+`<AZURE_OPENAI_ENDPOINT>/openai/v1/`· δεν χρειάζεται ρύθμιση έκδοσης API με ημερομηνία.
+
 ```cmd
 set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
 set MODEL=your-deployment-name
 python samples\01\chat_quickstart.py "Hello from Azure OpenAI"
 ```
 
-## Χαρακτηριστικά Κώδικα
+## Δυνατότητες κώδικα
 
-### Ενσωμάτωση FoundryLocalManager
+### Ενσωμάτωση του FoundryLocalManager
 
-Το παράδειγμα χρησιμοποιεί το επίσημο Foundry Local SDK για σωστή διαχείριση υπηρεσιών:
+Το δείγμα χρησιμοποιεί το επίσημο SDK του Foundry Local για την κατάλληλη διαχείριση υπηρεσιών:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
 # Initialize Foundry Local
-manager = FoundryLocalManager(alias)
-model_info = manager.get_model_info(alias)
-
-# Configure OpenAI client
-client = OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
-)
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-01"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+client = OpenAI(base_url=f"{manager.urls[0]}/v1", api_key="none")
+# After use: client.close(); manager.stop_web_service(); model.unload(); manager.close()
 ```
 
-### Χειρισμός Σφαλμάτων
+### Χειρισμός σφαλμάτων
 
-Ανθεκτικός χειρισμός σφαλμάτων με εφεδρεία σε χειροκίνητη ρύθμιση:
-- Αυτόματη ανακάλυψη υπηρεσιών
-- Ομαλή υποβάθμιση αν το SDK δεν είναι διαθέσιμο
-- Σαφή μηνύματα σφαλμάτων για αντιμετώπιση προβλημάτων
+Το δείγμα αναφέρει σφάλματα φόρτωσης μοντέλου και αιτημάτων. Το Azure OpenAI παραμένει διαθέσιμο όταν έχουν ρυθμιστεί το τελικό σημείο και το κλειδί του.
 
-## Μεταβλητές Περιβάλλοντος
+## Μεταβλητές περιβάλλοντος
 
 | Μεταβλητή | Περιγραφή | Προεπιλογή | Απαιτείται |
 |----------|-------------|---------|----------|
-| `MODEL` | Ψευδώνυμο ή όνομα μοντέλου | `phi-4-mini` | Όχι |
-| `BASE_URL` | Βασικό URL του Foundry Local | `http://localhost:8000` | Όχι |
-| `API_KEY` | Κλειδί API (συνήθως δεν χρειάζεται για τοπικό) | `""` | Όχι |
-| `AZURE_OPENAI_ENDPOINT` | Endpoint του Azure OpenAI | - | Για Azure |
-| `AZURE_OPENAI_API_KEY` | Κλειδί API του Azure OpenAI | - | Για Azure |
-| `AZURE_OPENAI_API_VERSION` | Έκδοση API του Azure | `2024-08-01-preview` | Όχι |
+| `MODEL` | Ψευδώνυμο Foundry Local ή όνομα ανάπτυξης Azure | `qwen3-0.6b` | Όχι |
+| `AZURE_OPENAI_ENDPOINT` | Τελικό σημείο πόρου Azure OpenAI, χωρίς `/openai/v1/` | - | Για Azure |
+| `AZURE_OPENAI_API_KEY` | Κλειδί API Azure OpenAI | - | Για Azure |
 
-## Αντιμετώπιση Προβλημάτων
+## Αντιμετώπιση προβλημάτων
 
-### Συνηθισμένα Προβλήματα
+### Συνήθη προβλήματα
 
-1. **Προειδοποίηση "Δεν ήταν δυνατή η χρήση του Foundry SDK":**
-   - Εγκαταστήστε το foundry-local-sdk: `pip install foundry-local-sdk`
-   - Ή ορίστε μεταβλητές περιβάλλοντος για χειροκίνητη ρύθμιση
+1. **Σφάλμα εισαγωγής SDK:** εγκαταστήστε τις καρφιτσωμένες απαιτήσεις του Module08.
 
-2. **Αρνήθηκε η σύνδεση:**
-   - Βεβαιωθείτε ότι το Foundry Local εκτελείται: `foundry service status`
-   - Ελέγξτε αν έχει φορτωθεί ένα μοντέλο: `foundry service ps`
+2. **Η σύνδεση απορρίφθηκε:**
+   - Επιβεβαιώστε ότι το επιλεγμένο ψευδώνυμο καταλόγου είναι διαθέσιμο και ότι είναι εγκατεστημένος ο τοπικός χρόνος εκτέλεσης.
 
 3. **Το μοντέλο δεν βρέθηκε:**
-   - Λίστα διαθέσιμων μοντέλων: `foundry model list`
-   - Φόρτωση μοντέλου: `foundry model run phi-4-mini`
+   - Καταχωρίστε τα διαθέσιμα μοντέλα: `foundry model ls`
+   - Ελέγξτε το ψευδώνυμο με την εντολή `manager.catalog.list_models()` και δοκιμάστε ξανά τη λήψη.
 
 ### Επαλήθευση
 
 ```cmd
-# Check Foundry Local status
-foundry service status
-
-# List loaded models
-foundry service ps
-
-# Test API endpoint
-curl http://localhost:8000/v1/models
+# The SDK starts the optional HTTP service and discovers its URL.
 ```
 
 ## Αναφορές
 
-- [Τεκμηρίωση Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
+- [Τεκμηρίωση του Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
 - [OpenAI Python SDK](https://github.com/openai/openai-python)
-- [Foundry Local GitHub](https://github.com/microsoft/Foundry-Local)
-- [Αναφορά API συμβατή με OpenAI](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks)
+- [GitHub του Foundry Local](https://github.com/microsoft/Foundry-Local)
+- [Αναφορά API συμβατού με OpenAI](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Αποποίηση ευθυνών**:
+Αυτό το έγγραφο έχει μεταφραστεί χρησιμοποιώντας την υπηρεσία μετάφρασης με τεχνητή νοημοσύνη [Co-op Translator](https://github.com/Azure/co-op-translator). Ενώ επιδιώκουμε την ακρίβεια, παρακαλούμε να έχετε υπόψη ότι οι αυτοματοποιημένες μεταφράσεις ενδέχεται να περιέχουν λάθη ή ανακρίβειες. Το πρωτότυπο έγγραφο στη μητρική του γλώσσα πρέπει να θεωρείται η αυθεντική πηγή. Για κρίσιμες πληροφορίες, συνιστάται επαγγελματική ανθρώπινη μετάφραση. Δεν φέρουμε ευθύνη για τυχόν παρεξηγήσεις ή λανθασμένες ερμηνείες που προκύπτουν από τη χρήση αυτής της μετάφρασης.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

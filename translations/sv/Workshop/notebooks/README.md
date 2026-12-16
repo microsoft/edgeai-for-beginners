@@ -1,95 +1,95 @@
-# Workshop Notebooks
+# Workshopanteckningsböcker
 
-> **Interaktiva Jupyter Notebooks för praktisk Edge AI-inlärning**
+> **Interaktiva Jupyter-anteckningsböcker för praktiskt lärande om Edge AI**
 >
-> Progressiva, självstyrda handledningar som går från grundläggande chattkompletteringar till avancerade multi-agent-system med Microsoft Foundry Local och Small Language Models.
+> Progressiva självstudiekurser som går från grundläggande chatkompletteringar till avancerade system med flera agenter med hjälp av Microsoft Foundry Local och små språkmodeller.
 
 ---
 
 ## 📖 Introduktion
 
-Välkommen till samlingen **EdgeAI för nybörjare Workshop Notebooks**. Dessa interaktiva Jupyter-notebooks erbjuder en praktisk inlärningsupplevelse där du kan skriva, köra och experimentera med Edge AI-kod i realtid.
+Välkommen till samlingen **EdgeAI for Beginners Workshop Notebooks** . Dessa interaktiva Jupyter-anteckningsböcker ger en praktisk inlärningsupplevelse där du skriver, kör och experimenterar med Edge AI-kod i realtid.
 
-### Varför Jupyter Notebooks?
+### Varför Jupyter-anteckningsböcker?
 
-Till skillnad från traditionella handledningar erbjuder dessa notebooks:
+Till skillnad från traditionella självstudiekurser erbjuder dessa anteckningsböcker:
 
-- **Interaktiv inlärning**: Kör kodceller och se omedelbara resultat
-- **Experimentering**: Ändra parametrar och observera förändringar i realtid
-- **Dokumentation**: Inline-förklaringar och markdown-celler guidar dig genom koncepten
-- **Reproducerbarhet**: Kompletta fungerande exempel som du kan referera till och återanvända
-- **Visualisering**: Visa prestandamått, inbäddningar och resultat direkt i notebooken
+- **Interaktivt lärande**: Kör kodceller och se resultaten direkt
+- **Experimenterande**: Ändra parametrar och observera förändringar i realtid
+- **Dokumentation**: Förklaringar och Markdown-celler vägleder dig genom koncepten
+- **Reproducerbarhet**: Fullständiga fungerande exempel som du kan använda som referens och återanvända
+- **Visualisering**: Visa prestandamått, inbäddningar och resultat direkt i anteckningsboken
 
-### Vad gör dessa notebooks speciella?
+### Vad gör dessa anteckningsböcker speciella?
 
-Varje notebook är designad enligt **produktionsklara bästa praxis**:
+Varje anteckningsbok är utformad enligt **bästa praxis för produktionsklara lösningar**:
 
-✅ **Omfattande felhantering** - Smidig nedgradering och informativa felmeddelanden  
-✅ **Typanvisningar & dokumentation** - Tydliga funktionssignaturer och docstrings  
-✅ **Prestandaövervakning** - Spårning av tokenanvändning och latensmätningar  
-✅ **Modulär design** - Återanvändbara mönster som du kan anpassa till dina projekt  
-✅ **Progressiv komplexitet** - Bygger systematiskt på tidigare sessioner  
+✅ **Omfattande felhantering** – Smidig degradering och informativa felmeddelanden  
+✅ **Typangivelser och dokumentation** – Tydliga funktionssignaturer och dokumentationssträngar  
+✅ **Prestandaövervakning** – Spårning av tokenanvändning och mätning av svarstid  
+✅ **Modulär design** – Återanvändbara mönster som du kan anpassa till dina projekt  
+✅ **Progressiv komplexitet** – Bygger systematiskt vidare på tidigare sessioner
 
 ---
 
-## 🎯 Inlärningsmål
+## 🎯 Lärandemål
 
-### Kärnfärdigheter du kommer att utveckla
+### Centrala färdigheter du utvecklar
 
-Genom att arbeta med dessa notebooks kommer du att bemästra:
+När du har arbetat dig igenom dessa anteckningsböcker kommer du att behärska följande:
 
 1. **Hantering av lokala AI-tjänster**
    - Konfigurera och hantera Microsoft Foundry Local-tjänster
-   - Välja och ladda lämpliga modeller för din hårdvara
+   - Välja och läsa in lämpliga modeller för din maskinvara
    - Övervaka resursanvändning och optimera prestanda
-   - Hantera tjänsteupptäckt och hälsokontroller
+   - Hantera tjänsteidentifiering och hälsokontroller
 
 2. **Utveckling av AI-applikationer**
-   - Implementera OpenAI-kompatibla chattkompletteringar lokalt
-   - Bygga strömmande gränssnitt för bättre användarupplevelse
-   - Designa effektiva prompts för Small Language Models
+   - Implementera lokala chatkompletteringar som är kompatibla med OpenAI
+   - Bygga strömningsgränssnitt för en bättre användarupplevelse
+   - Utforma effektiva promptar för små språkmodeller
    - Integrera lokala modeller i applikationer
 
 3. **Retrieval Augmented Generation (RAG)**
-   - Skapa semantisk sökning med vektor-inbäddningar
+   - Skapa semantisk sökning med vektorinbäddningar
    - Förankra LLM-svar i domänspecifika dokument
    - Utvärdera RAG-kvalitet med RAGAS-mått
    - Skala från prototyp till produktion
 
 4. **Prestandaoptimering**
-   - Benchmarka flera modeller systematiskt
-   - Mäta latens, genomströmning och tid för första token
-   - Jämföra Small Language Models mot Large Language Models
-   - Välja optimala modeller baserat på prestanda/kvalitetsavvägningar
+   - Jämföra flera modeller systematiskt
+   - Mäta svarstid, genomströmning och tid till första token
+   - Jämföra små språkmodeller med stora språkmodeller
+   - Välja optimala modeller utifrån prestanda/och kvalitetsavvägningar
 
-5. **Multi-agent orkestrering**
-   - Designa specialiserade agenter för olika uppgifter
+5. **Orkestrering av flera agenter**
+   - Utforma specialiserade agenter för olika uppgifter
    - Implementera agentminne och kontexthantering
-   - Koordinera flera agenter i komplexa arbetsflöden
-   - Bygga koordinator-mönster för agent-samarbete
+   - Samordna flera agenter i komplexa arbetsflöden
+   - Bygga samordnarmönster för samarbete mellan agenter
 
 6. **Intelligent modellroutning**
-   - Implementera avsiktsdetektion och mönsterigenkänning
+   - Implementera avsiktsidentifiering och mönstermatchning
    - Automatiskt dirigera frågor till lämpliga modeller
-   - Bygga flerstegs pipelines (planera → utföra → förfina)
-   - Designa skalbara arkitekturer för modell-som-verktyg
+   - Bygga flerstegspipelines (planera → köra → förfina)
+   - Utforma skalbara arkitekturer där modeller används som verktyg
 
 ---
 
-## 🎓 Inlärningsresultat
+## 🎓 Läranderesultat
 
-### Vad du kommer att bygga
+### Det här kommer du att bygga
 
-| Notebook | Leverabel | Demonstrerade färdigheter | Svårighetsgrad |
-|----------|-----------|---------------------------|----------------|
-| **Session 01** | Chattapp med strömning | Tjänsteinstallation, grundläggande kompletteringar, strömmande UX | ⭐ Nybörjare |
-| **Session 02 (RAG)** | RAG-pipeline med utvärdering | Inbäddningar, semantisk sökning, kvalitetsmått | ⭐⭐ Mellan |
-| **Session 02 (Eval)** | RAG-kvalitetsutvärderare | RAGAS-mått, systematisk utvärdering | ⭐⭐ Mellan |
-| **Session 03** | Multi-modell benchmark | Prestandamätning, modelljämförelse | ⭐⭐ Mellan |
-| **Session 04** | SLM vs LLM jämförelse | Avvägningsanalys, optimeringsstrategier | ⭐⭐⭐ Avancerad |
-| **Session 05** | Multi-agent orkestrator | Agentdesign, minne, koordinering | ⭐⭐⭐ Avancerad |
-| **Session 06 (Router)** | Intelligent routningssystem | Avsiktsdetektion, modellval | ⭐⭐⭐ Avancerad |
-| **Session 06 (Pipeline)** | Flerstegs pipeline | Planera/utföra/förfina arbetsflöden | ⭐⭐⭐ Avancerad |
+| Anteckningsbok | Resultat | Demonstrerade färdigheter | Svårighetsgrad |
+|----------|-------------|---------------------|------------|
+| **Session 01** | Chattapp med strömning | Tjänsteinställning, grundläggande kompletteringar, strömningsbaserad användarupplevelse | ⭐ Nybörjare |
+| **Session 02 (RAG)** | RAG-pipeline med utvärdering | Inbäddningar, semantisk sökning, kvalitetsmått | ⭐⭐ Medel |
+| **Session 02 (Utvärdering)** | Utvärderare av RAG-kvalitet | RAGAS-mått, systematisk utvärdering | ⭐⭐ Medel |
+| **Session 03** | Jämförelse av flera modeller | Prestandamätning, modelljämförelse | ⭐⭐ Medel |
+| **Session 04** | Jämförelse av små och stora språkmodeller | Avvägningsanalys, optimeringsstrategier | ⭐⭐⭐ Avancerad |
+| **Session 05** | Orkestrering av flera agenter | Agentdesign, minne, samordning | ⭐⭐⭐ Avancerad |
+| **Session 06 (Router)** | Intelligent routningssystem | Avsiktsidentifiering, modellval | ⭐⭐⭐ Avancerad |
+| **Session 06 (Pipeline)** | Pipeline i flera steg | Planera/köra/förfina arbetsflöden | ⭐⭐⭐ Avancerad |
 
 ### Kompetensutveckling
 
@@ -104,242 +104,242 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 
 ---
 
-## 📅 Workshop-schema
+## 📅 Workshopprogram
 
 ### 🚀 Halvdagsworkshop (3,5 timmar)
 
-**Perfekt för: Teamutbildningar, hackathons, konferensworkshops**
+**Perfekt för: teamutbildningar, hackathoner, konferensworkshoppar**
 
-| Tid | Varaktighet | Session | Ämnen | Aktiviteter |
-|-----|-------------|---------|-------|-------------|
-| **0:00** | 30 min | Setup & Intro | Miljöinstallation, Foundry Local-installation | Installera beroenden, verifiera installation |
-| **0:30** | 30 min | Session 01 | Grundläggande chattkompletteringar, strömning | Kör notebook, ändra prompts |
-| **1:00** | 45 min | Session 02 | RAG-pipeline, inbäddningar, utvärdering | Bygg RAG-system, testa frågor |
-| **1:45** | 15 min | Paus | ☕ Kaffe & frågor | — |
-| **2:00** | 30 min | Session 03 | Multi-modell benchmarking | Jämför 3+ modeller |
-| **2:30** | 30 min | Session 04 | SLM vs LLM avvägningar | Analysera prestanda/kvalitet |
-| **3:00** | 30 min | Session 05-06 | Multi-agent system & routning | Utforska avancerade mönster |
+| Tid | Längd | Session | Ämnen | Aktiviteter |
+|------|----------|---------|--------|------------|
+| **0:00** | 30 min | Installation och introduktion | Miljöinställning, installation av Foundry Local | Installera beroenden, verifiera installationen |
+| **0:30** | 30 min | Session 01 | Grundläggande chatkompletteringar, strömning | Kör anteckningsboken, ändra promptar |
+| **1:00** | 45 min | Session 02 | RAG-pipeline, inbäddningar, utvärdering | Bygg ett RAG-system, testa frågor |
+| **1:45** | 15 min | Paus | ☕ Kaffe och frågor | — |
+| **2:00** | 30 min | Session 03 | Jämförelse av flera modeller | Jämför minst tre modeller |
+| **2:30** | 30 min | Session 04 | Avvägningar mellan små och stora språkmodeller | Analysera prestanda/och kvalitet |
+| **3:00** | 30 min | Session 05–06 | System med flera agenter och routning | Utforska avancerade mönster |
 
-**Resultat**: Deltagarna lämnar med 6 fungerande Edge AI-applikationer och produktionsklara kodmönster.
+**Resultat**: Deltagarna går hem med sex fungerande Edge AI-applikationer och produktionsklara kodmönster.
 
 ---
 
 ### 🎓 Heldagsworkshop (6 timmar)
 
-**Perfekt för: Djupgående utbildning, bootcamps, universitetskurser**
+**Perfekt för: fördjupad utbildning, intensivkurser, universitetskurser**
 
-| Tid | Varaktighet | Session | Ämnen | Aktiviteter |
-|-----|-------------|---------|-------|-------------|
-| **0:00** | 45 min | Setup & Teori | Miljöinstallation, Edge AI-grunder | Installera, verifiera, diskutera användningsfall |
-| **0:45** | 45 min | Session 01 | Djupdykning i chattkompletteringar | Implementera grundläggande & strömmande chatt |
-| **1:30** | 30 min | Paus | ☕ Kaffe & nätverkande | — |
-| **2:00** | 60 min | Session 02 (Båda) | RAG-pipeline + RAGAS-utvärdering | Bygg komplett RAG-system |
-| **3:00** | 30 min | Praktisk labb 1 | Anpassad RAG för din domän | Applicera på egna dokument |
+| Tid | Längd | Session | Ämnen | Aktiviteter |
+|------|----------|---------|--------|------------|
+| **0:00** | 45 min | Installation och teori | Miljöinställning, grunderna i Edge AI | Installera, verifiera och diskutera användningsfall |
+| **0:45** | 45 min | Session 01 | Fördjupning i chatkompletteringar | Implementera grundläggande chatt och chatt med strömning |
+| **1:30** | 30 min | Paus | ☕ Kaffe och nätverkande | — |
+| **2:00** | 60 min | Session 02 (Båda) | RAG-pipeline och RAGAS-utvärdering | Bygg ett komplett RAG-system |
+| **3:00** | 30 min | Praktisk laboration 1 | Anpassad RAG för din domän | Tillämpa på dina egna dokument |
 | **3:30** | 30 min | Lunch | 🍽️ | — |
-| **4:00** | 45 min | Session 03 | Benchmarking-metodik | Systematisk modelljämförelse |
-| **4:45** | 45 min | Session 04 | Optimeringsstrategier | SLM vs LLM-analys |
-| **5:30** | 60 min | Session 05-06 | Avancerad orkestrering | Multi-agent system, routning |
-| **6:30** | 30 min | Praktisk labb 2 | Bygg anpassat agentsystem | Designa din egen orkestrator |
+| **4:00** | 45 min | Session 03 | Metodik för jämförelser | Systematisk modelljämförelse |
+| **4:45** | 45 min | Session 04 | Optimeringsstrategier | Analys av små och stora språkmodeller |
+| **5:30** | 60 min | Session 05–06 | Avancerad orkestrering | System med flera agenter, routning |
+| **6:30** | 30 min | Praktisk laboration 2 | Bygg ett anpassat agentsystem | Utforma en egen orkestrerare |
 
-**Resultat**: Djup förståelse för Edge AI-mönster plus 2 anpassade projekt.
+**Resultat**: Djup förståelse för Edge AI-mönster samt två anpassade projekt.
 
 ---
 
-### 📚 Självstyrd inlärning (2 veckor)
+### 📚 Självstudier (2 veckor)
 
-**Perfekt för: Individuella elever, onlinekurser, självstudier**
+**Perfekt för: enskilda deltagare, onlinekurser, självstudier**
 
-#### Vecka 1: Grunder (6 timmar)
+#### Vecka 1: Grunderna (6 timmar)
 
-| Dag | Fokus | Varaktighet | Notebooks | Hemuppgift |
-|-----|-------|-------------|-----------|------------|
-| **Mån** | Setup & Grunder | 1,5 tim | Session 01 | Ändra prompts, testa strömning |
-| **Ons** | RAG-grunder | 2 tim | Session 02 (båda) | Lägg till egna dokument |
-| **Fre** | Benchmarking | 1,5 tim | Session 03 | Jämför ytterligare modeller |
-| **Lör** | Granskning & Övning | 1 tim | Alla vecka 1 | Slutför övningar, felsök |
+| Dag | Fokus | Längd | Anteckningsböcker | Hemuppgift |
+|-----|-------|----------|-----------|----------|
+| **Mån** | Installation och grunder | 1,5 tim | Session 01 | Ändra promptar, testa strömning |
+| **Ons** | Grunderna i RAG | 2 tim | Session 02 (båda) | Lägg till egna dokument |
+| **Fre** | Jämförelser | 1,5 tim | Session 03 | Jämför fler modeller |
+| **Lör** | Repetition och övning | 1 tim | Hela vecka 1 | Gör klart övningarna, felsök |
 
 #### Vecka 2: Avancerat (5 timmar)
 
-| Dag | Fokus | Varaktighet | Notebooks | Hemuppgift |
-|-----|-------|-------------|-----------|------------|
+| Dag | Fokus | Längd | Anteckningsböcker | Hemuppgift |
+|-----|-------|----------|-----------|----------|
 | **Mån** | Optimering | 1,5 tim | Session 04 | Dokumentera avvägningar |
-| **Ons** | Multi-agent system | 2 tim | Session 05 | Designa anpassade agenter |
+| **Ons** | System med flera agenter | 2 tim | Session 05 | Utforma anpassade agenter |
 | **Fre** | Intelligent routning | 1,5 tim | Session 06 (båda) | Bygg routningslogik |
 | **Lör** | Slutprojekt | 2 tim | Integration | Kombinera flera mönster |
 
-**Resultat**: Mästerskap i Edge AI-mönster plus portföljprojekt.
+**Resultat**: Bemästrade Edge AI-mönster samt ett projekt till din portfolio.
 
 ---
 
-## 📔 Notebook-beskrivningar
+## 📔 Beskrivningar av anteckningsböcker
 
-### 📘 Session 01: Chatt Bootstrap
+### 📘 Session 01: Kom igång med chatt
 **Fil**: `session01_chat_bootstrap.ipynb`  
-**Varaktighet**: 20-30 minuter  
+**Längd**: 20–30 minuter  
 **Förkunskaper**: Inga  
 **Svårighetsgrad**: ⭐ Nybörjare
 
-**Vad du kommer att lära dig**:
+**Det här får du lära dig**:
 - Installera och konfigurera Foundry Local Python SDK
-- Använda `FoundryLocalManager` för automatisk tjänsteupptäckt
-- Implementera grundläggande chattkompletteringar med OpenAI-kompatibel API
-- Bygga strömmande svar för bättre användarupplevelse
-- Hantera fel och tjänsteotillgänglighet smidigt
+- Använd `FoundryLocalManager` för automatisk tjänsteidentifiering
+- Implementera grundläggande chatkompletteringar med ett OpenAI-kompatibelt API
+- Bygg strömningssvar för en bättre användarupplevelse
+- Hantera fel och otillgängliga tjänster på ett smidigt sätt
 
-**Nyckelkoncept**: Tjänstehantering, chattkompletteringar, strömning, felhantering
+**Viktiga begrepp**: Tjänstehantering, chatkompletteringar, strömning, felhantering
 
-**Du kommer att bygga**: Interaktiv chattapplikation med strömmande stöd
+**Det här kommer du att bygga**: Interaktiv chattapplikation med stöd för strömning
 
 ---
 
-### 📗 Session 02: RAG Pipeline
+### 📗 Session 02: RAG-pipeline
 **Fil**: `session02_rag_pipeline.ipynb`  
-**Varaktighet**: 30-45 minuter  
+**Längd**: 30–45 minuter  
 **Förkunskaper**: Session 01  
-**Svårighetsgrad**: ⭐⭐ Mellan
+**Svårighetsgrad**: ⭐⭐ Medel
 
-**Vad du kommer att lära dig**:
-- Implementera Retrieval Augmented Generation (RAG)-mönster
-- Skapa vektor-inbäddningar med sentence-transformers
+**Det här får du lära dig**:
+- Implementera Retrieval Augmented Generation (RAG) -mönster
+- Skapa vektorinbäddningar med sentence-transformers
 - Bygga semantisk sökning med cosinuslikhet
 - Förankra LLM-svar i domändokument
-- Hantera valfria beroenden med importskydd
+- Hantera valfria beroenden med importsäkringar
 
-**Nyckelkoncept**: RAG-arkitektur, inbäddningar, semantisk sökning, vektorsimilaritet
+**Viktiga begrepp**: RAG-arkitektur, inbäddningar, semantisk sökning, vektorlikhet
 
-**Du kommer att bygga**: Dokumentförankrat fråge-svarssystem
+**Det här kommer du att bygga**: Fråge- och svarssystem förankrat i dokument
 
 ---
 
 ### 📗 Session 02: RAG-utvärdering med RAGAS
 **Fil**: `session02_rag_eval_ragas.ipynb`  
-**Varaktighet**: 30-45 minuter  
-**Förkunskaper**: Session 02 RAG Pipeline  
-**Svårighetsgrad**: ⭐⭐ Mellan
+**Längd**: 30–45 minuter  
+**Förkunskaper**: Session 02: RAG-pipeline  
+**Svårighetsgrad**: ⭐⭐ Medel
 
-**Vad du kommer att lära dig**:
-- Utvärdera RAG-kvalitet med branschstandardmått
-- Mäta kontextrelevans, svarrelevans, trovärdighet
+**Det här får du lära dig**:
+- Utvärdera RAG-kvalitet med branschstandardiserade mått
+- Mäta kontextrelevans, svarrelevans och trohet
 - Använda RAGAS-ramverket för systematisk utvärdering
-- Identifiera och åtgärda RAG-kvalitetsproblem
-- Bygga utvärderingsdatamängder för din domän
+- Identifiera och åtgärda problem med RAG-kvalitet
+- Bygga utvärderingsdatauppsättningar för din domän
 
-**Nyckelkoncept**: RAG-utvärdering, RAGAS-mått, kvalitetsmätning, systematisk testning
+**Viktiga begrepp**: RAG-utvärdering, RAGAS-mått, kvalitetsmätning, systematisk testning
 
-**Du kommer att bygga**: RAG-kvalitetsutvärderingsramverk
+**Det här kommer du att bygga**: Ramverk för utvärdering av RAG-kvalitet
 
 ---
 
-### 📙 Session 03: Benchmark OSS-modeller
+### 📙 Session 03: Jämför OSS-modeller
 **Fil**: `session03_benchmark_oss_models.ipynb`  
-**Varaktighet**: 30-45 minuter  
+**Längd**: 30–45 minuter  
 **Förkunskaper**: Session 01  
-**Svårighetsgrad**: ⭐⭐ Mellan
+**Svårighetsgrad**: ⭐⭐ Medel
 
-**Vad du kommer att lära dig**:
-- Systematiskt benchmarka flera modeller
-- Mäta latens, genomströmning, tid för första token
-- Implementera smidig nedgradering vid modellfel
-- Jämföra prestanda mellan modelfamiljer
-- Visualisera och analysera benchmarkresultat
+**Det här får du lära dig**:
+- Jämföra flera modeller systematiskt
+- Mäta svarstid, genomströmning och tid till första token
+- Implementera smidig degradering vid modellfel
+- Jämföra prestanda mellan modellfamiljer
+- Visualisera och analysera jämförelseresultat
 
-**Nyckelkoncept**: Prestandabenchmarking, latensmätning, modelljämförelse, statistisk analys
+**Viktiga begrepp**: Prestandajämförelser, svarstidsmätning, modelljämförelse, statistisk analys
 
-**Du kommer att bygga**: Multi-modell benchmarkingsvit
+**Det här kommer du att bygga**: Verktygssvit för jämförelse av flera modeller
 
 ---
 
-### 📙 Session 04: Modelljämförelse (SLM vs LLM)
+### 📙 Session 04: Modelljämförelse (Små språkmodeller jämfört med stora språkmodeller)
 **Fil**: `session04_model_compare.ipynb`  
-**Varaktighet**: 30-45 minuter  
-**Förkunskaper**: Sessionerna 01, 03  
+**Längd**: 30–45 minuter  
+**Förkunskaper**: Session 01 och 03  
 **Svårighetsgrad**: ⭐⭐⭐ Avancerad
 
-**Vad du kommer att lära dig**:
-- Jämföra Small Language Models mot Large Language Models
-- Analysera prestanda mot kvalitetsavvägningar
-- Mäta edge-lämplighetsmått
-- Välja optimala modeller för distributionsbegränsningar
-- Dokumentera beslutsgrunder för modellval
+**Det här får du lära dig**:
+- Jämföra små språkmodeller med stora språkmodeller
+- Analysera avvägningar mellan prestanda och kvalitet
+- Mäta mått på lämplighet för Edge AI
+- Välja optimala modeller utifrån driftsättningsbegränsningar
+- Dokumentera kriterier för modellval
 
-**Nyckelkoncept**: Modellval, avvägningsanalys, optimeringsstrategier, distributionsplanering
+**Viktiga begrepp**: Modellval, avvägningsanalys, optimeringsstrategier, driftsättningsplanering
 
-**Du kommer att bygga**: SLM vs LLM jämförelseramverk
+**Det här kommer du att bygga**: Ramverk för jämförelse av små och stora språkmodeller
 
 ---
 
-### 📕 Session 05: Multi-agent orkestrator
+### 📕 Session 05: Orkestrerare för flera agenter
 **Fil**: `session05_agents_orchestrator.ipynb`  
-**Varaktighet**: 45-60 minuter  
-**Förkunskaper**: Sessionerna 01-02  
+**Längd**: 45–60 minuter  
+**Förkunskaper**: Session 01–02  
 **Svårighetsgrad**: ⭐⭐⭐ Avancerad
 
-**Vad du kommer att lära dig**:
-- Designa specialiserade agenter för olika uppgifter
+**Det här får du lära dig**:
+- Utforma specialiserade agenter för olika uppgifter
 - Implementera agentminne och kontexthantering
-- Bygga koordinator-mönster för agent-samarbete
+- Bygga samordnarmönster för samarbete mellan agenter
 - Hantera agentkommunikation och överlämningar
-- Övervaka multi-agent systemprestanda
+- Övervaka prestanda för system med flera agenter
 
-**Nyckelkoncept**: Agentarkitektur, koordinator-mönster, minneshantering, agentorkestrering
+**Viktiga begrepp**: Agentarkitektur, samordnarmönster, minneshantering, agentorkestrering
 
-**Du kommer att bygga**: Multi-agent system med koordinator och specialister
+**Det här kommer du att bygga**: System med flera agenter, en samordnare och specialister
 
 ---
 
 ### 📕 Session 06: Modellrouter
 **Fil**: `session06_models_router.ipynb`  
-**Varaktighet**: 30-45 minuter  
-**Förkunskaper**: Sessionerna 01, 03  
+**Längd**: 30–45 minuter  
+**Förkunskaper**: Session 01 och 03  
 **Svårighetsgrad**: ⭐⭐⭐ Avancerad
 
-**Vad du kommer att lära dig**:
-- Implementera avsiktsdetektion och mönsterigenkänning
+**Det här får du lära dig**:
+- Implementera avsiktsidentifiering och mönstermatchning
 - Bygga nyckelordsbaserad modellroutning
 - Automatiskt dirigera frågor till lämpliga modeller
-- Konfigurera multi-modellregister
+- Konfigurera register med flera modeller
 - Övervaka routningsbeslut och prestanda
 
-**Nyckelkoncept**: Avsiktsdetektion, modellroutning, mönsterigenkänning, intelligent val
+**Viktiga begrepp**: Avsiktsidentifiering, modellroutning, mönstermatchning, intelligent val
 
-**Du kommer att bygga**: Intelligent modellroutningssystem
+**Det här kommer du att bygga**: Intelligent modellroutningssystem
 
 ---
 
-### 📕 Session 06: Flerstegs pipeline
+### 📕 Session 06: Pipeline i flera steg
 **Fil**: `session06_models_pipeline.ipynb`  
-**Varaktighet**: 30-45 minuter  
-**Förkunskaper**: Sessionerna 01, 06 Router  
+**Längd**: 30–45 minuter  
+**Förkunskaper**: Session 01 och 06: Router  
 **Svårighetsgrad**: ⭐⭐⭐ Avancerad
 
-**Vad du kommer att lära dig**:
-- Bygga flerstegs AI-pipelines (planera → utföra → förfina)
-- Integrera router för intelligent modellval
-- Implementera pipeline-felhantering och återhämtning
-- Övervaka pipeline-prestanda och steg
-- Designa skalbara arkitekturer för modell-som-verktyg
+**Det här får du lära dig**:
+- Bygga AI-pipelines i flera steg (planera → köra → förfina)
+- Integrera en router för intelligent modellval
+- Implementera felhantering och återhämtning i pipelinen
+- Övervaka pipelinens prestanda och steg
+- Utforma skalbara arkitekturer där modeller används som verktyg
 
-**Nyckelkoncept**: Pipeline-arkitektur, flerstegsbehandling, felåterhämtning, skalbarhetsmönster
+**Viktiga begrepp**: Pipelinearkitektur, bearbetning i flera steg, felåterhämtning, skalbarhetsmönster
 
-**Du kommer att bygga**: En intelligent pipeline med flera steg och routing
+**Det här kommer du att bygga**: Intelligent pipeline i flera steg med routning
 
 ---
 
 ## 🚀 Kom igång
 
-### Förutsättningar
+### Förkunskaper
 
 **Systemkrav**:
-- **OS**: Windows 10/11, macOS 11+ eller Linux (Ubuntu 20.04+)
-- **RAM**: Minst 8GB, rekommenderat 16GB+
-- **Lagring**: Minst 10GB ledigt utrymme för modeller
-- **Hårdvara**: CPU med AVX2; GPU (CUDA, Qualcomm NPU) valfritt
+- **Operativsystem**: Windows 10/11, macOS 11+ eller Linux (Ubuntu 20.04+)
+- **RAM**: minst 8 GB, 16 GB+ rekommenderas
+- **Lagring**: minst 10 GB ledigt utrymme för modeller
+- **Maskinvara**: CPU med AVX2; GPU (CUDA, Qualcomm NPU) valfritt
 
 **Programvarukrav**:
-- **Python 3.8+** med pip
-- **Jupyter Notebook** eller **VS Code** med Jupyter-tillägg
+- **Python 3.11+** med pip
+- **Jupyter Notebook** eller **VS Code** med Jupyter-tillägget
 - **Microsoft Foundry Local** installerat och konfigurerat
-- **Git** (för att klona repository)
+- **Git** (för att klona lagringsplatsen)
 
 ### Installationssteg
 
@@ -356,12 +356,12 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**Verifiera installation**:
+**Verifiera installationen**:
 ```bash
 foundry --version
 ```
 
-#### 2. Ställ in Python-miljö
+#### 2. Konfigurera Python-miljön
 
 ```bash
 # Navigate to Workshop directory
@@ -384,10 +384,10 @@ pip install -r requirements.txt
 
 ```bash
 # Load a model (auto-downloads if needed)
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
 #### 4. Starta Jupyter
@@ -402,79 +402,92 @@ code notebooks/
 
 ### Snabb verifiering
 
-Kör detta i en Python-cell för att verifiera installationen:
+Kör detta i en Python-cell för att verifiera konfigurationen:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 import openai
 
-# Initialize manager (auto-discovers service)
-manager = FoundryLocalManager("phi-4-mini")
+# Initialize SDK and the optional OpenAI-compatible web service.
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
+)
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
+
+# Resolve and load the catalog model.
+model = manager.catalog.get_model("phi-4-mini")
+if model is None:
+    raise ValueError("Model 'phi-4-mini' was not found in the catalog")
+model.download()
+model.load()
+manager.start_web_service()
 
 # Configure OpenAI client
 client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+    base_url=f"{manager.urls[0].rstrip('/')}/v1",
+    api_key="none"
 )
 
 # Test chat completion
 response = client.chat.completions.create(
-    model=manager.get_model_info("phi-4-mini").id,
+    model=model.id,
     messages=[{"role": "user", "content": "Hello!"}]
 )
 
 print(response.choices[0].message.content)
 ```
 
-**Förväntat resultat**: Ett hälsningssvar från den lokala modellen.
+**Förväntat resultat**: En hälsningsrespons från den lokala modellen.
 
 ---
 
-## 📝 Workshopens bästa praxis
+## 📝 Bästa praxis för workshopen
 
-### För instruktörer
+### För workshopledare
 
-**Före workshoppen**:
-- ✅ Skicka installationsinstruktioner 1 vecka i förväg
-- ✅ Testa alla notebooks på målplattformen
+**Före workshopen**:
+- ✅ Skicka installationsanvisningar en vecka i förväg
+- ✅ Testa alla anteckningsböcker på målhårdvaran
 - ✅ Förbered en felsökningsguide för vanliga problem
-- ✅ Ha reservmodeller redo (phi-3.5-mini om phi-4-mini misslyckas)
+- ✅ Ha reservmodeller redo (phi-3.5-mini om phi-4-mini inte fungerar)
 - ✅ Skapa en gemensam chattkanal för frågor
 
-**Under workshoppen**:
-- ✅ Börja med en snabb miljökontroll (5 minuter)
+**Under workshopen**:
+- ✅ Börja med en snabb kontroll av miljön (5 minuter)
 - ✅ Dela felsökningsresurser direkt
-- ✅ Uppmuntra experiment och modifieringar
-- ✅ Använd pauser strategiskt (efter varje 2 sessioner)
-- ✅ Ha TAs tillgängliga för individuell hjälp
+- ✅ Uppmuntra experimenterande och ändringar
+- ✅ Använd pauser strategiskt (efter varannan session)
+- ✅ Se till att assistenter finns tillgängliga för individuell hjälp
 
-**Efter workshoppen**:
-- ✅ Dela kompletta fungerande notebooks och lösningar
+**Efter workshopen**:
+- ✅ Dela kompletta, fungerande anteckningsböcker och lösningar
 - ✅ Tillhandahåll länkar till ytterligare resurser
-- ✅ Skapa en feedbackundersökning för förbättringar
-- ✅ Erbjud kontorstid för uppföljningsfrågor
+- ✅ Skapa en enkät för återkoppling och förbättringar
+- ✅ Erbjud öppna frågestunder för uppföljningsfrågor
 
 ### För deltagare
 
-**Maximera din inlärning**:
-- ✅ Slutför installationen innan workshoppen börjar
+**Få ut så mycket som möjligt av lärandet**:
+- ✅ Slutför konfigurationen innan workshopen börjar
 - ✅ Kör varje kodcell själv (läs inte bara)
-- ✅ Experimentera med parametrar och prompts
+- ✅ Experimentera med parametrar och instruktioner
 - ✅ Anteckna insikter och fallgropar
-- ✅ Ställ frågor när du fastnar (andra har troligen samma fråga)
+- ✅ Ställ frågor när du kör fast (andra har troligen samma fråga)
 
-**Vanliga misstag att undvika**:
-- ❌ Hoppa över cellernas körningsordning (kör sekventiellt)
+**Vanliga fallgropar att undvika**:
+- ❌ Hoppa över ordningen för cellkörning (kör i ordningsföljd)
 - ❌ Läsa felmeddelanden slarvigt
-- ❌ Skynda igenom utan att förstå
-- ❌ Ignorera markdown-förklaringar
-- ❌ Inte spara dina modifierade notebooks
+- ❌ Stressa igenom utan att förstå
+- ❌ Ignorera förklaringar i Markdown
+- ❌ Inte spara dina ändrade anteckningsböcker
 
 **Felsökningstips**:
-1. **Tjänsten körs inte**: Kontrollera `foundry service status`
-2. **Importfel**: Verifiera att den virtuella miljön är aktiverad
-3. **Modell saknas**: Kör `foundry model ls` för att lista laddade modeller
-4. **Långsam prestanda**: Kontrollera RAM-användning, stäng andra applikationer
+1. **Tjänsten körs inte**: Kontrollera `foundry server status`
+2. **Importfel**: Kontrollera att den virtuella miljön är aktiverad
+3. **Modellen hittas inte**: Kör `foundry model list` för att visa inlästa modeller
+4. **Långsam prestanda**: Kontrollera RAM-användningen och stäng andra program
 5. **Oväntade resultat**: Starta om kärnan och kör alla celler från början
 
 ---
@@ -483,41 +496,41 @@ print(response.choices[0].message.content)
 
 ### Workshopmaterial
 
-- **[Workshopens huvudguide](../Readme.md)** - Översikt, lärandemål, karriärresultat
-- **[Python-exempel](../../../../Workshop/samples)** - Python-skript för varje session
-- **[Sessionsguider](../../../../Workshop)** - Detaljerade markdown-guider (Session01-06)
-- **[Skript](../../../../Workshop/scripts)** - Validerings- och testverktyg
+- **[Workshopens huvudguide](../Readme.md)** - Översikt, lärandemål och karriärmöjligheter
+- **[Python-exempel](../../../../Workshop/samples)** - Tillhörande Python-skript för varje session
+- **[Sessionsguider](../../../../Workshop)** - Detaljerade Markdown-guider (Session01-06)
+- **[Skript](../../../../Workshop/scripts)** - Verktyg för validering och testning
 - **[Felsökning](./TROUBLESHOOTING.md)** - Vanliga problem och lösningar
-- **[Snabbstart](./quickstart.md)** - Snabbstartsguide
+- **[Snabbstart](./quickstart.md)** - Guide för att snabbt komma igång
 
 ### Dokumentation
 
-- **[Foundry Local Docs](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)** - Officiell Microsoft-dokumentation
-- **[OpenAI Python SDK](https://github.com/openai/openai-python)** - OpenAI SDK-referens
-- **[Sentence Transformers](https://www.sbert.net/)** - Dokumentation för embedding-modeller
-- **[RAGAS Framework](https://docs.ragas.io/)** - RAG-utvärderingsmetrik
+- **[Foundry Local-dokumentation](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)** - Officiell Microsoft-dokumentation
+- **[OpenAI Python SDK](https://github.com/openai/openai-python)** - Referens för OpenAI SDK
+- **[Sentence Transformers](https://www.sbert.net/)** - Dokumentation för inbäddningsmodeller
+- **[RAGAS Framework](https://docs.ragas.io/)** - Mätvärden för RAG-utvärdering
 
 ### Community
 
-- **[GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions)** - Ställ frågor, dela projekt
-- **[Azure AI Foundry Discord](https://discord.com/invite/ByRwuEEgH4)** - Realtidsstöd från communityn
-- **[Stack Overflow](https://stackoverflow.com/questions/tagged/foundry-local)** - Teknisk Q&A
+- **[GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions)** - Ställ frågor och dela projekt
+- **[Azure AI Foundry Discord](https://discord.com/invite/ByRwuEEgH4)** - Support i realtid från communityn
+- **[Stack Overflow](https://stackoverflow.com/questions/tagged/foundry-local)** - Tekniska frågor och svar
 
 ---
 
-## 🎯 Rekommenderade inlärningsvägar
+## 🎯 Rekommendationer för lärandespår
 
-### Nybörjarspår (börja här)
+### Nybörjarspår (Börja här)
 
-1. **Session 01** - Chat Bootstrap
-2. **Session 02** - RAG Pipeline
-3. **Session 03** - Benchmark Models
+1. **Session 01** - Kom igång med chatt
+2. **Session 02** - RAG-pipeline
+3. **Session 03** - Jämför riktmärken för modeller
 
 **Tid**: ~2 timmar | **Fokus**: Grundläggande mönster
 
 ---
 
-### Mellanspår
+### Spår för medelnivå
 
 1. Slutför nybörjarspåret
 2. **Session 02** - RAG-utvärdering
@@ -527,10 +540,10 @@ print(response.choices[0].message.content)
 
 ---
 
-### Avancerat spår (full workshop)
+### Avancerat spår (Hela workshopen)
 
-1. Slutför mellanspåret
-2. **Session 05** - Multi-Agent Orchestrator
+1. Slutför spåret för medelnivå
+2. **Session 05** - Orkestrering av flera agenter
 3. **Session 06** - Modellrouter
 4. **Session 06** - Pipeline med flera steg
 
@@ -538,52 +551,52 @@ print(response.choices[0].message.content)
 
 ---
 
-### Anpassat projektspår
+### Spår för egna projekt
 
-1. Slutför nybörjarspåret (Sessioner 01-03)
-2. Välj EN avancerad session baserat på ditt mål:
-   - **Bygga RAG-app?** → Session 02 Utvärdering
-   - **Optimera prestanda?** → Session 04 Jämförelse
-   - **Komplexa arbetsflöden?** → Session 05 Orchestrator
-   - **Skalbar arkitektur?** → Session 06 Router + Pipeline
+1. Slutför nybörjarspåret (Sessionerna 01–03)
+2. Välj EN avancerad session utifrån ditt mål:
+   - **Bygga en RAG-app?** → Utvärdering i session 02
+   - **Optimera prestanda?** → Jämförelse i session 04
+   - **Komplexa arbetsflöden?** → Orkestrering i session 05
+   - **Skalbar arkitektur?** → Router + pipeline i session 06
 
-**Tid**: ~3 timmar | **Fokus**: Projekt-specifika färdigheter
+**Tid**: ~3 timmar | **Fokus**: Projektanpassade färdigheter
 
 ---
 
 ## 📊 Framgångsmått
 
-Följ din framgång med dessa milstolpar:
+Följ dina framsteg med dessa delmål:
 
-- [ ] **Installation klar** - Foundry Local körs, alla beroenden installerade
-- [ ] **Första chatten** - Session 01 slutförd, streamingchatten fungerar
-- [ ] **RAG byggd** - Session 02 slutförd, dokument-QA-system fungerar
-- [ ] **Modeller benchmarkade** - Session 03 slutförd, prestandadata insamlad
+- [ ] **Konfiguration klar** - Foundry Local körs och alla beroenden är installerade
+- [ ] **Första chatten** - Session 01 slutförd, chattströmning fungerar
+- [ ] **RAG byggd** - Session 02 slutförd, systemet för dokumentfrågor och svar fungerar
+- [ ] **Modeller utvärderade** - Session 03 slutförd, prestandadata insamlade
 - [ ] **Avvägningar analyserade** - Session 04 slutförd, kriterier för modellval dokumenterade
-- [ ] **Agenter orkestrerade** - Session 05 slutförd, multi-agent-system fungerar
+- [ ] **Agenter orkestrerade** - Session 05 slutförd, system med flera agenter fungerar
 - [ ] **Routing implementerad** - Session 06 slutförd, intelligent modellval fungerar
-- [ ] **Anpassat projekt** - Workshopmönster tillämpade på ditt eget användningsfall
+- [ ] **Eget projekt** - Tillämpat workshopens mönster på ditt eget användningsfall
 
 ---
 
 ## 🤝 Bidra
 
-Hittade du ett problem eller har du ett förslag? Vi välkomnar bidrag!
+Hittat ett problem eller har du ett förslag? Vi välkomnar bidrag!
 
 - **Rapportera problem**: [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues)
 - **Föreslå förbättringar**: [GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions)
-- **Skicka PRs**: Följ [Bidragsriktlinjer](../../AGENTS.md)
+- **Skicka in PR:er**: Följ [Riktlinjer för bidrag](../../AGENTS.md)
 
 ---
 
 ## 📄 Licens
 
-Denna workshop är en del av [EdgeAI for Beginners](https://github.com/microsoft/edgeai-for-beginners)-repositoryt och är licensierad under [MIT License](../../../../LICENSE).
+Den här workshopen ingår i [EdgeAI for Beginners](https://github.com/microsoft/edgeai-for-beginners) -lagringsplatsen och är licensierad under [MIT-licensen](../../../../LICENSE).
 
 ---
 
 **Redo att bygga produktionsklara Edge AI-applikationer?**  
-**Börja med [Session 01: Chat Bootstrap](./session01_chat_bootstrap.ipynb) →**
+**Börja med [Session 01: Kom igång med chatt](./session01_chat_bootstrap.ipynb) →**
 
 ---
 
@@ -591,5 +604,7 @@ Denna workshop är en del av [EdgeAI for Beginners](https://github.com/microsoft
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

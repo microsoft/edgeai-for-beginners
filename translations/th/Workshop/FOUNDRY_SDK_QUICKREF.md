@@ -1,10 +1,13 @@
-# Foundry Local SDK - สรุปข้อมูลแบบรวดเร็ว
+# Foundry Local SDK - ข้อมูลอ้างอิงฉบับย่อ
+
+ตัวอย่างนี้ใช้ Foundry Local Python SDK 2.5.0 ผลิตภัณฑ์เปิดให้ใช้งานทั่วไปแล้ว (GA) แต่ PyPI
+จัดประเภทแพ็กเกจ Python นี้เป็น Alpha ส่วน Foundry Local CLI อยู่ในสถานะ Preview
 
 ## การติดตั้ง
 
 ```bash
-# Install SDK
-pip install foundry-local-sdk openai
+# Install the pinned Python SDK
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install Foundry Local service
 # Windows
@@ -19,42 +22,49 @@ brew install foundrylocal
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # List models
-foundry model ls
+foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 
 # Get model info
-foundry model info phi-4-mini
+foundry model info qwen3-0.6b
 ```
 
 ## รูปแบบการใช้งานพื้นฐาน
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
-# Initialize manager (starts service if needed)
-alias = "phi-4-mini"
-manager = FoundryLocalManager(alias)
-
-# Create OpenAI-compatible client
-client = OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+alias = "qwen3-0.6b"
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
 )
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
 
-# Get model ID
-model_id = manager.get_model_info(alias).id
+# Download and load the catalog model.
+model = manager.catalog.get_model(alias)
+if model is None:
+    raise ValueError(f"Model {alias!r} was not found in the catalog")
+model.download()
+model.load()
+model_id = model.id
+
+# Start the optional service before reading its bound endpoint.
+manager.start_web_service()
+client = OpenAI(base_url=f"{manager.urls[0].rstrip('/')}/v1", api_key="none")
 
 # Chat completion
 response = client.chat.completions.create(
@@ -79,7 +89,7 @@ for chunk in stream:
         print(chunk.choices[0].delta.content, end="", flush=True)
 ```
 
-## Workshop Utils (แบบง่าย)
+## ยูทิลิตีสำหรับเวิร์กช็อป (แบบง่าย)
 
 ```python
 from workshop_utils import chat_once
@@ -110,19 +120,23 @@ os.environ['RETRY_ON_FAIL'] = '1'
 # Set retry delay
 os.environ['RETRY_BACKOFF'] = '2.0'
 
-# Custom endpoint
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:8000'
+# Connect to an existing local or remote service
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>'
+
+# Optional: bind the SDK-managed local service to a custom address
+os.environ['FOUNDRY_LOCAL_BIND_URL'] = 'http://127.0.0.1:<port>'
 ```
 
-## ชื่อเรียกทั่วไปของโมเดล
+## ชื่อเรียกแทนโมเดลที่ใช้บ่อย
 
-| ชื่อเรียก | ขนาด | เหมาะสำหรับ |
-|-----------|-------|-------------|
-| `phi-4-mini` | ~4B | การใช้งานทั่วไป, การสรุปข้อมูล |
-| `phi-3.5-mini` | ~3.5B | โค้ด, การปรับปรุงโค้ด |
+| ชื่อเรียกแทน | ขนาด | เหมาะสำหรับ |
+|-------|------|----------|
+| `qwen3-0.6b` | 0.6B | แชตขนาดเล็กที่ทำงานบน CPU ได้ |
+| `phi-4-mini` | ~4B | ใช้งานทั่วไป การสรุป |
+| `phi-3.5-mini` | ~3.5B | โค้ด การปรับโครงสร้างใหม่ |
 | `qwen2.5-0.5b` | ~0.5B | การจัดประเภทที่รวดเร็ว |
 | `qwen2.5-coder-0.5b` | ~0.5B | การสร้างโค้ด |
-| `gemma-2b` | ~2B | การเขียนเชิงสร้างสรรค์ |
+| `qwen3-1.7b` | 1.7B | การเขียนเชิงสร้างสรรค์ |
 
 ## การจัดการข้อผิดพลาด
 
@@ -130,13 +144,13 @@ os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:8000'
 from openai import OpenAIError
 
 try:
-    text, usage = chat_once('phi-4-mini', messages=[...])
+    text, usage = chat_once('qwen3-0.6b', messages=[...])
 except RuntimeError as e:
     print(f"Manager initialization failed: {e}")
-    print("Check: foundry service status")
+    print("Check: foundry server status")
 except OpenAIError as e:
     print(f"API call failed: {e}")
-    print("Check: foundry model ls")
+    print("Check: foundry model list")
 except Exception as e:
     print(f"Unexpected error: {e}")
 ```
@@ -146,33 +160,33 @@ except Exception as e:
 ### ข้อผิดพลาดในการเชื่อมต่อ
 ```bash
 # Check service
-foundry service status
+foundry server status
 
 # Restart
-foundry service stop
-foundry service start
+foundry server stop
+foundry server start
 
 # Test endpoint
-curl http://localhost:55769/health
+curl http://localhost:<port>/v1/models
 ```
 
 ### ไม่พบโมเดล
 ```bash
 # List available
-foundry model ls
+foundry model list
 
 # Download if needed
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 ```
 
 ### ข้อผิดพลาดในการนำเข้า
 ```bash
 # Reinstall SDK
 pip uninstall foundry-local-sdk
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 ```
 
-## ขั้นสูง: การใช้งานหลายโมเดล
+## ขั้นสูง: หลายโมเดล
 
 ```python
 from workshop_utils import get_client
@@ -197,35 +211,34 @@ for alias, (client, model_id) in clients.items():
 
 ## เคล็ดลับด้านประสิทธิภาพ
 
-1. **แคชไคลเอนต์**: ใช้ `FoundryLocalManager` ซ้ำ
-2. **คำขอแบบแบทช์**: ประมวลผลคำถามหลายคำถามต่อเนื่องกัน
-3. **ปรับ max_tokens**: ค่าต่ำ = การตอบกลับที่เร็วขึ้น
-4. **โหลดโมเดลล่วงหน้า**: ดาวน์โหลดก่อนใช้งานในระบบจริง
-5. **ติดตามการใช้งาน**: ตรวจสอบโทเค็นด้วย `SHOW_USAGE=1`
+1. **แคชไคลเอ็นต์**: ใช้ซ้ำ `FoundryLocalManager` อินสแตนซ์
+2. **ประมวลผลคำขอเป็นชุด**: ประมวลผลพรอมต์หลายรายการตามลำดับ
+3. **ปรับ max_tokens**: ยิ่งค่าต่ำ การตอบกลับก็ยิ่งเร็ว
+4. **โหลดโมเดลล่วงหน้า**: ดาวน์โหลดก่อนใช้งานจริง
+5. **ตรวจสอบการใช้งาน**: ติดตามโทเค็นด้วย `SHOW_USAGE=1`
 
 ## แหล่งข้อมูล
 
 - **GitHub**: https://github.com/microsoft/Foundry-Local
 - **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 - **Discord**: https://aka.ms/foundry-local-discord
-- **Issues**: https://github.com/microsoft/Foundry-Local/issues
+- **ปัญหา**: https://github.com/microsoft/Foundry-Local/issues
 
 ---
 
-**เริ่มต้นอย่างรวดเร็ว:**
+**เริ่มต้นใช้งานอย่างรวดเร็ว:**
 ```bash
 # Install everything
 winget install Microsoft.FoundryLocal
-pip install foundry-local-sdk openai
-
-# Start service
-foundry service start
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Test in Python
-python -c "from foundry_local import FoundryLocalManager; from openai import OpenAI; m = FoundryLocalManager('phi-4-mini'); c = OpenAI(base_url=m.endpoint, api_key=m.api_key); r = c.chat.completions.create(model=m.get_model_info('phi-4-mini').id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; from openai import OpenAI; web=Configuration.WebService(urls='http://127.0.0.1:0'); FoundryLocalManager.initialize(Configuration(app_name='workshop', web=web)); m=FoundryLocalManager.instance; model=m.catalog.get_model('qwen3-0.6b'); model.download(); model.load(); m.start_web_service(); c=OpenAI(base_url=m.urls[0]+'/v1', api_key='none'); r=c.chat.completions.create(model=model.id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
 ```
 
 ---
 
-**ข้อจำกัดความรับผิดชอบ**:  
-เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) แม้ว่าเราจะพยายามให้การแปลมีความถูกต้องมากที่สุด แต่โปรดทราบว่าการแปลอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาต้นทางควรถือเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ ขอแนะนำให้ใช้บริการแปลภาษามนุษย์ที่มีความเชี่ยวชาญ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความผิดที่เกิดจากการใช้การแปลนี้
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ปฏิเสธความรับผิดชอบ**:
+เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) ขณะที่เราพยายามให้ความถูกต้อง โปรดทราบว่าการแปลโดยอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาต้นทางควรถูกพิจารณาเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ แนะนำให้ใช้การแปลโดยมนุษย์มืออาชีพ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความที่ผิดพลาดที่เกิดขึ้นจากการใช้การแปลนี้
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

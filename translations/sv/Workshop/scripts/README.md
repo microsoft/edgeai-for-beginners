@@ -1,40 +1,40 @@
-# Workshop-skript
+# Workshopskript
 
-Den här katalogen innehåller automatiserings- och stödskript som används för att upprätthålla kvalitet och konsekvens i Workshop-materialet.
+Den här katalogen innehåller automatiserings- och supportskript som används för att upprätthålla kvalitet och konsekvens i Workshop-materialet.
 
 ## Innehåll
 
 | Fil | Syfte |
 |------|---------|
-| `lint_markdown_cli.py` | Kontrollerar markdown-kodblock för att blockera föråldrade Foundry Local CLI-kommandomönster. |
-| `export_benchmark_markdown.py` | Kör latensbenchmark för flera modeller och genererar Markdown + JSON-rapporter. |
+| `lint_markdown_cli.py` | Kontrollerar Markdown-kodblock för att blockera föråldrade Foundry Local CLI-kommandon. |
+| `export_benchmark_markdown.py` | Kör ett latensriktmärke med flera modeller och genererar rapporter i Markdown- och JSON-format. |
 
-## 1. Markdown CLI-mönsterkontroll
+## 1. Linter för CLI-mönster i Markdown
 
-`lint_markdown_cli.py` skannar alla icke-översatta `.md`-filer efter otillåtna Foundry Local CLI-mönster **inuti kodblock** (``` ... ```). Informativ text kan fortfarande nämna föråldrade kommandon för historisk kontext.
+`lint_markdown_cli.py` genomsöker alla filer som inte är översättningar `.md` efter otillåtna Foundry Local CLI-mönster **i avgränsade kodblock** (``` ... ```). Informativ brödtext kan fortfarande nämna föråldrade kommandon i historiskt sammanhang.
 
-### Föråldrade mönster (blockerade inuti kodblock)
+### Föråldrade mönster (Blockeras i kodblock)
 
-Kontrollverktyget blockerar föråldrade CLI-mönster. Använd moderna alternativ istället.
+Linterverktyget blockerar föråldrade CLI-mönster. Använd moderna alternativ i stället.
 
 ### Obligatoriska ersättningar
-| Föråldrat | Använd istället |
+| Föråldrat | Använd i stället |
 |------------|-------------|
-| `foundry model chat <a> "..."` | `foundry model run <a> --prompt "..."` |
-| `foundry model list --running` | `foundry model list` |
-| `foundry model list --cached` | `foundry cache list` |
-| `foundry model stats` | Benchmark-skript + systemverktyg (`Task Manager`, `nvidia-smi`) |
+| `foundry model chat <a> "..."` | `foundry complete <a> "..."` |
+| `foundry model list` | `foundry model list` |
+| `foundry cache list` | `foundry cache list` |
+| `foundry model stats` | Riktmärkeskript + systemverktyg (`Task Manager`, `nvidia-smi`) |
 | `foundry model benchmark` | `samples/session03/benchmark_oss_models.py` |
-| `foundry model list --available` | `foundry model list` |
+| `foundry model list` | `foundry model list` |
 
-### Exit-koder
+### Avslutningskoder
 | Kod | Betydelse |
 |------|---------|
-| 0 | Inga överträdelser upptäckta |
-| 1 | En eller flera föråldrade mönster hittades |
+| 0 | Inga överträdelser upptäcktes |
+| 1 | Ett eller flera föråldrade mönster hittades |
 
-### Kör lokalt
-Från repositoryns rot (rekommenderas):
+### Köra lokalt
+Från repositoryts rotkatalog (rekommenderas):
 
 Windows (PowerShell):
 ```powershell
@@ -46,21 +46,21 @@ macOS / Linux:
 python Workshop/scripts/lint_markdown_cli.py --verbose
 ```
 
-### Pre-commit-hook (valfritt)
+### Pre-Commit-hook (Valfritt)
 ```bash
 echo "python Workshop/scripts/lint_markdown_cli.py" > .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 ```
-Detta blockerar commits som introducerar föråldrade mönster.
+Detta blockerar incheckningar som introducerar föråldrade mönster.
 
-### CI-integrering
-Ett GitHub Action-arbetsflöde (`.github/workflows/markdown-cli-lint.yml`) kör kontrollverktyget vid varje push och pull request till `main` och `Reactor`-brancherna. Misslyckade jobb måste åtgärdas innan sammanslagning.
+### CI-integration
+Ett GitHub Actions-arbetsflöde (`.github/workflows/markdown-cli-lint.yml`) kör linterverktyget vid varje push och pull-begäran till `main` och `Reactor` grenar. Misslyckade jobb måste åtgärdas innan sammanslagning.
 
 ### Lägga till nya föråldrade mönster
 1. Öppna `lint_markdown_cli.py`.
-2. Lägg till en tuple `(regex, suggestion)` i listan `DEPRECATED`. Använd en rå sträng och inkludera ordgränser `\b` där det är lämpligt.
-3. Kör kontrollverktyget lokalt för att verifiera upptäckt.
-4. Commit och push; CI kommer att upprätthålla den nya regeln.
+2. Lägg till en tupel `(regex, suggestion)` i `DEPRECATED` listan. Använd en rå sträng och inkludera `\b` ordgränser där det är lämpligt.
+3. Kör linterverktyget lokalt för att verifiera identifieringen.
+4. Checka in och pusha; CI tillämpar den nya regeln.
 
 Exempel på tillägg:
 ```python
@@ -68,27 +68,27 @@ DEPRECATED.append((r"\\bfoundry\\s+experimental\\s+foo\\b", "Remove experimental
 ```
 
 ### Tillåta förklarande omnämnanden
-Eftersom endast kodblock kontrolleras kan du beskriva föråldrade kommandon i narrativ text utan problem. Om du *måste* visa dem i ett kodblock för kontrast, använd ett kodblock **utan** tre backticks (t.ex. indrag eller citat) eller skriv om till en pseudoform.
+Eftersom reglerna endast gäller avgränsade kodblock kan du utan problem beskriva föråldrade kommandon i löpande text. Om du *måste* visa dem i ett avgränsat block för jämförelsens skull, lägg till ett avgränsat block **utan** tre backtick-tecken (t.ex. genom indrag eller citattecken) eller skriv om till pseudokod.
 
-### Hoppa över specifika filer (avancerat)
-Om det behövs, placera äldre exempel i en separat fil utanför repositoryn eller byt namn med en annan filändelse under utarbetandet. Avsiktliga undantag för översatta kopior är automatiska (sökvägar som innehåller `translations`).
+### Hoppa över specifika filer (Avancerat)
+Om det behövs kan du lägga äldre exempel i en separat fil utanför repot eller byta filändelse medan du skriver. Avsiktliga undantag för översatta kopior görs automatiskt för (sökvägar som innehåller `translations`).
 
 ### Felsökning
 | Problem | Orsak | Lösning |
 |-------|-------|-----------|
-| Kontrollverktyget flaggar en rad du har uppdaterat | Regex för bred | Begränsa mönstret med ytterligare ordgräns (`\b`) eller ankare |
-| CI misslyckas men lokalt fungerar | Olika Python-version eller ocommiterade ändringar | Kör om lokalt, säkerställ en ren arbetskatalog, kontrollera arbetsflödets Python-version (3.11) |
-| Behöver tillfälligt kringgå | Akut fix | Åtgärda omedelbart efteråt; överväg att använda en tillfällig branch och uppföljande PR (undvik att lägga till kringgångsalternativ) |
+| Linterverktyget flaggar en rad som du har uppdaterat | Regex-mönstret är för brett | Begränsa mönstret med ytterligare ordgräns (`\b`) eller ankare |
+| CI misslyckas men lokal körning godkänns | Olika Python-version eller ändringar som inte har checkats in | Kör lokalt igen, kontrollera att arbetskopian är ren och kontrollera Python-versionen i arbetsflödet (3.11) |
+| Behöver tillfälligt kringgå | Akut snabbkorrigering | Tillämpa korrigeringen omedelbart efteråt; överväg att använda en tillfällig gren och skicka en uppföljande PR (undvik att lägga till omkopplare för kringgående) |
 
 ### Motivering
-Att hålla dokumentationen i linje med *nuvarande* stabil CLI-yta förhindrar friktion i workshoppen, undviker förvirring hos deltagare och centraliserar prestandamätning genom underhållna Python-skript istället för föråldrade CLI-kommandon.
+Att hålla dokumentationen i linje med *det aktuella* stabila CLI-gränssnittet förebygger problem under workshopen, minskar risken för förvirring bland deltagarna och samlar prestandamätningen i underhållna Python-skript i stället för i CLI-underkommandon som förändras över tid.
 
 ---
-Underhålls som en del av workshopens kvalitetssäkringsverktyg. För förbättringar (t.ex. automatiska korrigeringsförslag eller HTML-rapportgenerering), öppna ett ärende eller skicka en PR.
+Underhålls som en del av verktygskedjan för workshopkvalitet. För förbättringar (t.ex. förslag på automatisk korrigering eller generering av HTML-rapporter), öppna ett ärende eller skicka in en PR.
 
-## 2. Exempelskript för validering
+## 2. Skript för validering av exempel
 
-`validate_samples.py` validerar alla Python-exempelfiler för syntax, imports och efterlevnad av bästa praxis.
+`validate_samples.py` validerar syntax, importer och efterlevnad av rekommenderade metoder för alla Python-exempelfiler.
 
 ### Användning
 ```bash
@@ -105,25 +105,25 @@ python scripts/validate_samples.py --verbose
 python scripts/validate_samples.py --summary
 ```
 
-### Vad det kontrollerar
-- ✅ Python-syntax giltighet
-- ✅ Nödvändiga imports finns
-- ✅ Implementering av felhantering (verbose-läge)
-- ✅ Användning av typanvisningar (verbose-läge)
-- ✅ Funktionsdocstrings (verbose-läge)
-- ✅ SDK-referenslänkar (verbose-läge)
+### Vad kontrolleras
+- ✅ Giltig Python-syntax
+- ✅ Nödvändiga importer finns
+- ✅ Felhantering är implementerad (detaljerat läge)
+- ✅ Typannoteringar används (detaljerat läge)
+- ✅ Funktionsdocstrings (detaljerat läge)
+- ✅ Länkar till SDK-referens (detaljerat läge)
 
 ### Miljövariabler
-- `SKIP_IMPORT_CHECK=1` - Hoppa över validering av imports
+- `SKIP_IMPORT_CHECK=1` - Hoppa över importvalidering
 - `SKIP_SYNTAX_CHECK=1` - Hoppa över syntaxvalidering
 
-### Exit-koder
+### Avslutningskoder
 - `0` - Alla exempel klarade valideringen
 - `1` - Ett eller flera exempel misslyckades
 
 ## 3. Testkörning av exempel
 
-`test_samples.py` kör snabba tester på alla exempel för att verifiera att de körs utan fel.
+`test_samples.py` kör rökprov på alla exempel för att verifiera att de körs utan fel.
 
 ### Användning
 ```bash
@@ -141,35 +141,35 @@ python scripts/test_samples.py --verbose
 ```
 
 ### Förutsättningar
-- Foundry Local-tjänst igång: `foundry service start`
-- Modeller laddade: `foundry model run phi-4-mini`
-- Beroenden installerade: `pip install -r requirements.txt`
+- Foundry Local-tjänsten körs: `foundry server start`
+- Modeller har lästs in: `foundry run phi-4-mini`
+- Beroenden har installerats: `pip install -r requirements.txt`
 
-### Vad det testar
-- ✅ Exempel kan köras utan runtime-fel
-- ✅ Nödvändig output genereras
+### Vad testas
+- ✅ Exemplet kan köras utan körningsfel
+- ✅ Nödvändiga utdata genereras
 - ✅ Korrekt felhantering vid fel
-- ✅ Prestanda (exekveringstid)
+- ✅ Prestanda (körtid)
 
 ### Miljövariabler
-- `FOUNDRY_LOCAL_ALIAS=phi-4-mini` - Modell att använda för testning
-- `TEST_TIMEOUT=30` - Timeout per exempel i sekunder
+- `FOUNDRY_LOCAL_ALIAS=phi-4-mini` - Modell som ska användas för testning
+- `TEST_TIMEOUT=30` - Tidsgräns per exempel i sekunder
 
 ### Förväntade fel
 Vissa tester kan misslyckas om valfria beroenden inte är installerade (t.ex. `ragas`, `sentence-transformers`). Installera med:
 ```bash
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 ```
 
-### Exit-koder
-- `0` - Alla tester klarade
+### Avslutningskoder
+- `0` - Alla tester godkändes
 - `1` - Ett eller flera tester misslyckades
 
-## 4. Benchmark Markdown-exportör
+## 4. Exportverktyg för riktmärken till Markdown
 
 Skript: `export_benchmark_markdown.py`
 
-Genererar en reproducerbar prestandatabell för en uppsättning modeller.
+Skapar en reproducerbar prestandatabell för en uppsättning modeller.
 
 ### Användning
 ```powershell
@@ -179,27 +179,29 @@ python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b" --p
 ### Utdata
 | Fil | Beskrivning |
 |------|-------------|
-| `benchmark_report.md` | Markdown-tabell (medelvärde, p95, tokens/sek, valfritt första token) |
-| `benchmark_report.json` | Rå metrisk array för jämförelse & historik |
+| `benchmark_report.md` | Markdown-tabell (genomsnitt, p95, token/sek, valfritt första token) |
+| `benchmark_report.json` | Rå mätvärdesmatris för jämförelse och historik |
 
 ### Alternativ
-| Flagga | Beskrivning | Standard |
+| Flagga | Beskrivning | Standardvärde |
 |------|-------------|---------|
-| `--models` | Komma-separerade modellalias | (obligatoriskt) |
+| `--models` | Kommaseparerade modellalias | (obligatoriskt) |
 | `--prompt` | Prompt som används varje omgång | (obligatoriskt) |
 | `--rounds` | Omgångar per modell | 3 |
-| `--output` | Markdown-utdatafil | `benchmark_report.md` |
-| `--json` | JSON-utdatafil | `benchmark_report.json` |
-| `--fail-on-empty` | Exit-kod som inte är noll om alla benchmarks misslyckas | av |
+| `--output` | Utdatafil i Markdown-format | `benchmark_report.md` |
+| `--json` | Utdatafil i JSON-format | `benchmark_report.json` |
+| `--fail-on-empty` | Avsluta med status som inte är noll om alla riktmärken misslyckas | av |
 
-Miljövariabeln `BENCH_STREAM=1` lägger till latensmätning för första token.
+Miljövariabel `BENCH_STREAM=1` lägger till mätning av latens till första token.
 
 ### Anteckningar
-- Återanvänder `workshop_utils` för konsekvent modellbootstrap & caching.
-- Om det körs från en annan arbetskatalog försöker skriptet sökvägsfall tillbaka för att hitta `workshop_utils`.
-- För GPU-jämförelse: kör en gång, aktivera acceleration via CLI-konfiguration, kör om och jämför JSON.
+- Återanvänder `workshop_utils` för konsekvent initiering av modeller och cachning.
+- Om skriptet körs från en annan arbetskatalog försöker det hitta `workshop_utils`.
+- För GPU-jämförelse: kör en gång, aktivera acceleration via CLI-konfigurationen, kör igen och jämför JSON-filerna.
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess ursprungliga språk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

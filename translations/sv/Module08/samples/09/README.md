@@ -1,10 +1,10 @@
-# Multi-Agent Orchestration System - Foundry Local
+# System för orkestrering av flera agenter – Foundry Local
 
-Ett avancerat multi-agent system drivet av Microsoft Foundry Local som demonstrerar intelligent agentkoordinering, specialiserad uppgiftsfördelning och samarbetsmönster för problemlösning.
+Ett avancerat system med flera agenter, drivet av Microsoft Foundry Local, som demonstrerar intelligent agentsamordning, specialiserad delegering av uppgifter och mönster för kollaborativ problemlösning.
 
 ## Översikt
 
-Det här exemplet visar hur man bygger sofistikerade AI-agentssystem med Foundry Local, genom att implementera Microsofts officiella mönster för funktionsanrop, agentorkestrering och samarbetsbaserade AI-arbetsflöden.
+Det här exemplet visar hur man bygger avancerade AI-agentsystem med Foundry Local och implementerar Microsofts officiella mönster för funktionsanrop, agentorkestrering och kollaborativa AI-arbetsflöden.
 
 ## Arkitektur
 
@@ -31,62 +31,59 @@ Det här exemplet visar hur man bygger sofistikerade AI-agentssystem med Foundry
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-## Nyckelfunktioner
+## Viktiga funktioner
 
-### 🤖 **Intelligent agentkoordinering**
-- Dynamisk uppgiftsanalys och agentval
-- Automatisk arbetsfördelning
-- Resultataggregat och syntes
+### 🤖 **Intelligent agentsamordning**
+- Dynamisk uppgiftsanalys och val av agent
+- Automatisk fördelning av arbetsbelastning
+- Sammanställning och syntes av resultat
 - Protokoll för kommunikation mellan agenter
 
 ### 🔧 **Specialiserade agenttyper**
-- **Code Expert**: Programmering, felsökning, kodgranskning
-- **Data Analyst**: Databehandling, visualisering, insikter
-- **Research Assistant**: Informationsinsamling, sammanfattning
-- **Writing Specialist**: Innehållsskapande, redigering, dokumentation
-- **Problem Solver**: Komplex resonemang, beslutsfattande
+- **Kodeexpert**: Programmering, felsökning, kodgranskning
+- **Dataanalytiker**: Databehandling, visualisering, insikter
+- **Forskningsassistent**: Informationsinsamling, sammanfattning
+- **Skrivspecialist**: Innehållsskapande, redigering, dokumentation
+- **Problemlösare**: Komplext resonemang, beslutsfattande
 
 ### ⚡ **Avancerade funktionsanrop**
-- Microsoft Foundry Local-mönster för funktionsanrop
-- Typ-säkra verktygsdefinitioner
+- Mönster för funktionsanrop i Microsoft Foundry Local
+- Typsäkra verktygsdefinitioner
 - Automatisk parameterverifiering
-- Felhantering och återhämtning
-- Verktygskedjning och komposition
+- Felhantering och återställning
+- Kedjning och sammansättning av verktyg
 
-### 🎯 **Smart uppgiftsdirigering**
-- Intentklassificering och analys
-- Matchning av agentkapacitet
+### 🎯 **Smart uppgiftsroutning**
+- Klassificering och analys av avsikter
+- Matchning av agenters förmågor
 - Lastbalansering och optimering
-- Hantering av fallback och redundans
+- Hantering av reservlösningar och redundans
 
 ## Förutsättningar
 
 ### Systemkrav
-- **Python**: 3.9+ med asyncio-stöd
-- **Minne**: 16GB+ rekommenderas för flera agenter
-- **Lagring**: 15GB+ för flera modeller
-- **CPU/GPU**: Flerkärnig processor, GPU rekommenderas
+- **Python**: 3.11–3.13 med stöd för asyncio
+- **Minne**: 16 GB eller mer rekommenderas för flera agenter
+- **Lagring**: 15 GB eller mer för flera modeller
+- **CPU/GPU**: Processor med flera kärnor, GPU rekommenderas
 
 ### Beroenden
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
-### Foundry Local-installation
+### Konfigurera Foundry Local
 ```powershell
 # Install and verify Foundry Local
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# Download recommended models for agents
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# The SDK resolves, downloads, and loads each selected catalog alias when the sample starts.
 ```
 
 ## Snabbstart
 
-### 1. Grundläggande multi-agent arbetsflöde
+### 1. Grundläggande arbetsflöde med flera agenter
 ```python
 from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 
@@ -94,8 +91,8 @@ from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 orchestrator = AgentOrchestrator()
 
 # Add specialized agents
-await orchestrator.add_agent(CodeAgent("phi-4-mini"))
-await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
+await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
+await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
 
 # Execute a complex task
 result = await orchestrator.execute_task(
@@ -105,7 +102,7 @@ result = await orchestrator.execute_task(
 print(result.summary)
 ```
 
-### 2. Skapa egna agenter
+### 2. Skapa en anpassad agent
 ```python
 from agentic_system import BaseAgent, tool
 
@@ -210,7 +207,7 @@ orchestrator.register_tools(tools)
 
 ## Fördjupning i agenttyper
 
-### 1. Code Expert Agent
+### 1. Kodeexpertagent
 ```python
 class CodeAgent(BaseAgent):
     """Expert in programming, debugging, and code review."""
@@ -233,7 +230,7 @@ class CodeAgent(BaseAgent):
         """Perform comprehensive code review."""
 ```
 
-### 2. Research Assistant Agent
+### 2. Forskningsassistentagent
 ```python
 class ResearchAgent(BaseAgent):
     """Specialized in information gathering and analysis."""
@@ -256,7 +253,7 @@ class ResearchAgent(BaseAgent):
         """Verify factual claims."""
 ```
 
-### 3. Data Analysis Agent
+### 3. Dataanalysagent
 ```python
 class DataAgent(BaseAgent):
     """Expert in data processing and analysis."""
@@ -293,7 +290,7 @@ workflow.add_step("test", CodeAgent, "create_tests")
 result = await workflow.execute("Build a REST API for user management")
 ```
 
-### 2. Parallell exekvering
+### 2. Parallell körning
 ```python
 # Execute tasks in parallel
 parallel_tasks = [
@@ -306,7 +303,7 @@ results = await orchestrator.execute_parallel(parallel_tasks)
 synthesized = await orchestrator.synthesize_results(results)
 ```
 
-### 3. Dynamiskt agentval
+### 3. Dynamiskt val av agent
 ```python
 # Automatic agent selection based on task analysis
 task = "Create a machine learning model to predict customer churn"
@@ -320,7 +317,7 @@ result = await orchestrator.execute_with_agents(task, selected_agents)
 
 ## Integrering av funktionsanrop
 
-### Microsoft Foundry Local-mönster
+### Mönster för Microsoft Foundry Local
 ```python
 # Define tools following Microsoft's function calling schema
 def define_foundry_tools():
@@ -355,27 +352,39 @@ def define_foundry_tools():
     ]
 
 # Integration with Foundry Local
+from foundry_local_sdk import Configuration, FoundryLocalManager
+
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-09"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+
 async def setup_function_calling():
     tools = define_foundry_tools()
     
-    # Configure Foundry Local for function calling
-    client = openai.OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
+    # Use the resolved variant ID for OpenAI-compatible requests.
+    client = openai.AsyncOpenAI(
+        base_url=f"{manager.urls[0]}/v1",
+        api_key="none"
     )
     
     # Use tools in conversation
     response = await client.chat.completions.create(
-        model=manager.get_model_info("phi-4-mini").id,
+        model=model.id,
         messages=[
             {"role": "user", "content": "Analyze this Python code for quality issues"}
         ],
         tools=[{"type": "function", "function": tool} for tool in tools],
         tool_choice="auto"
     )
+    await client.close()
+
+# After all calls finish: manager.stop_web_service(); model.unload(); manager.close()
 ```
 
-## Avancerade koordinationsfunktioner
+## Avancerade samordningsfunktioner
 
 ### 1. Kontexthantering
 ```python
@@ -424,20 +433,20 @@ class QualityController:
 
 ## Prestandaoptimering
 
-### 1. Modell-lastbalansering
+### 1. Lastbalansering av modeller
 ```python
 # Distribute models across agents for optimal resource usage
 model_allocation = {
-    "code_tasks": "phi-4-mini",
-    "research_tasks": "qwen2.5-coder-0.5b", 
+    "code_tasks": "qwen3-0.6b",
+    "research_tasks": "qwen2.5-0.5b",
     "analysis_tasks": "phi-3.5-mini",
-    "general_tasks": "phi-4-mini"
+    "general_tasks": "qwen3-0.6b"
 }
 
 orchestrator.configure_model_allocation(model_allocation)
 ```
 
-### 2. Caching och minne
+### 2. Cachelagring och minne
 ```python
 # Implement intelligent caching
 cache_config = {
@@ -450,7 +459,7 @@ cache_config = {
 orchestrator.configure_caching(cache_config)
 ```
 
-### 3. Samtidig exekvering
+### 3. Samtidig körning
 ```python
 # Optimize for parallel processing
 concurrency_config = {
@@ -465,15 +474,15 @@ orchestrator.configure_concurrency(concurrency_config)
 
 ## Användningsexempel
 
-### Exempel 1: Arbetsflöde för mjukvaruutveckling
+### Exempel 1: Arbetsflöde för programvaruutveckling
 ```python
 async def software_development_workflow():
     """Complete software development using multiple agents."""
     
     # Initialize orchestrator with specialized agents
     orchestrator = AgentOrchestrator()
-    await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
-    await orchestrator.add_agent(CodeAgent("phi-4-mini"))
+    await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
+    await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
     await orchestrator.add_agent(DataAgent("phi-3.5-mini"))
     
     # Define the development task
@@ -562,13 +571,13 @@ async def collaborative_problem_solving():
 # Configure individual agents
 agent_configs = {
     "CodeAgent": {
-        "model": "phi-4-mini",
+        "model": "qwen3-0.6b",
         "temperature": 0.3,
         "max_tokens": 2000,
         "specialization_level": "expert"
     },
     "ResearchAgent": {
-        "model": "qwen2.5-coder-0.5b",
+        "model": "qwen2.5-0.5b",
         "temperature": 0.7,
         "max_tokens": 1500,
         "research_depth": "comprehensive"
@@ -578,7 +587,7 @@ agent_configs = {
 orchestrator.configure_agents(agent_configs)
 ```
 
-### Anpassning av arbetsflöde
+### Anpassning av arbetsflöden
 ```python
 # Custom workflow definitions
 custom_workflows = {
@@ -624,46 +633,50 @@ print(f"Completeness: {quality_report.completeness_score}")
 
 ## Lärandemål
 
-Efter att ha genomfört detta exempel kommer du att förstå:
+När du har gått igenom det här exemplet kommer du att förstå:
 
-1. **Arkitektur för multi-agent system**
-   - Mönster för agentkoordinering
+1. **Systemarkitektur för flera agenter**
+   - Mönster för agentsamordning
    - Strategier för uppgiftsfördelning
    - Tekniker för resultatsyntes
    - Kontexthantering mellan agenter
 
-2. **Integrering av Microsoft Foundry Local**
+2. **Integrering med Microsoft Foundry Local**
    - Implementering av funktionsanrop
    - Mönster för verktygsintegrering
    - Orkestrering av flera modeller
    - Prestandaoptimering
 
 3. **Avancerad AI-orkestrering**
-   - Design och exekvering av arbetsflöden
+   - Utformning och körning av arbetsflöden
    - Mekanismer för kvalitetssäkring
-   - Felhantering och återhämtning
-   - Skalbarhetsöverväganden
+   - Felhantering och återställning
+   - Skalbarhetsaspekter
 
-4. **Design av produktionssystem**
+4. **Utformning av produktionssystem**
    - Övervakning och analys
    - Konfigurationshantering
-   - Säkerhetsbästa praxis
-   - Prestandajustering
+   - Bästa praxis för säkerhet
+   - Prestandaoptimering
 
 ## Nästa steg
 
 - **Exempel 10**: Foundry Local som verktygsintegrering
-- **Avancerade ämnen**: Utveckling av egna agenter
+- **Avancerade ämnen**: Utveckling av anpassade agenter
 - **Skalning**: Distribuerade agentsystem
-- **Integrering**: Integrering i företagsarbetsflöden
+- **Integrering**: Integrering med företagsarbetsflöden
 
 ## Bidra
 
-Se huvudrepositoryns riktlinjer för instruktioner om hur du bidrar.
+Se riktlinjerna i huvudarkivet för instruktioner om hur du bidrar.
 
 ## Licens
 
-Detta exempel följer samma licens som Microsoft Foundry Local-projektet.
+Det här exemplet följer samma licens som Microsoft Foundry Local-projektet.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

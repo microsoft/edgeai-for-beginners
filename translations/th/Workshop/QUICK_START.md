@@ -1,24 +1,24 @@
-# คู่มือเริ่มต้นใช้งาน Workshop
+# คู่มือเริ่มต้นใช้งานเวิร์กช็อปฉบับย่อ
 
-## สิ่งที่ต้องเตรียม
+## ข้อกำหนดเบื้องต้น
 
 ### 1. ติดตั้ง Foundry Local
 
-ทำตามคู่มือการติดตั้งอย่างเป็นทางการ:  
+ทำตามคู่มือการติดตั้งอย่างเป็นทางการ:
 https://github.com/microsoft/Foundry-Local
 
 ```bash
 # Start Foundry Local service
-foundry service start
+foundry server start
 
-# Load a model (phi-4-mini recommended for workshop)
-foundry model run phi-4-mini
+# Load a small CPU-capable model
+foundry run qwen3-0.6b
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
-### 2. ติดตั้ง Python Dependencies
+### 2. ติดตั้ง Dependencies ของ Python
 
 จากไดเรกทอรี Workshop:
 
@@ -36,156 +36,156 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## การใช้งานตัวอย่างใน Workshop
+## เรียกใช้ตัวอย่างเวิร์กช็อป
 
-### Session 01: Basic Chat
+### เซสชัน 01: แชตพื้นฐาน
 
 ```bash
 cd Workshop/samples
 python -m session01.chat_bootstrap "What are the benefits of local AI?"
 ```
 
-**Environment Variables:**  
+**ตัวแปรสภาพแวดล้อม:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 ```
 
-### Session 02: RAG Pipeline
+### เซสชัน 02: ไปป์ไลน์ RAG
 
 ```bash
 cd Workshop/samples
 python -m session02.rag_pipeline
 ```
 
-**Environment Variables:**  
+**ตัวแปรสภาพแวดล้อม:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set RAG_QUESTION="Why use RAG with local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 ```
 
-### Session 02: RAG Evaluation (Ragas)
+### เซสชัน 02: การประเมิน RAG (Ragas)
 
 ```bash
 cd Workshop/samples
 python -m session02.rag_eval_ragas
 ```
 
-**หมายเหตุ**: ต้องติดตั้ง dependencies เพิ่มเติมผ่าน `requirements.txt`
+**หมายเหตุ**: ต้องติดตั้ง Dependencies เพิ่มเติมโดยใช้ `requirements.txt`
 
-### Session 03: Benchmarking
+### เซสชัน 03: การเปรียบเทียบประสิทธิภาพ
 
 ```bash
 cd Workshop/samples
 python -m session03.benchmark_oss_models
 ```
 
-**Environment Variables:**  
+**ตัวแปรสภาพแวดล้อม:**
 ```bash
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=5
 set BENCH_PROMPT="Explain RAG briefly"
 set BENCH_STREAM=1
 ```
 
-**ผลลัพธ์**: JSON ที่มีข้อมูล latency, throughput และ metrics ของ first-token
+**ผลลัพธ์**: JSON ที่มีเมตริกเวลาแฝง ปริมาณงาน และเวลาในการสร้างโทเค็นแรก
 
-### Session 04: Model Comparison
+### เซสชัน 04: การเปรียบเทียบโมเดล
 
 ```bash
 cd Workshop/samples
 python -m session04.model_compare
 ```
 
-**Environment Variables:**  
+**ตัวแปรสภาพแวดล้อม:**
 ```bash
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 set COMPARE_PROMPT="List 5 benefits of local AI inference"
 ```
 
-### Session 05: Multi-Agent Orchestration
+### เซสชัน 05: การประสานงานแบบหลายเอเจนต์
 
 ```bash
 cd Workshop/samples
 python -m session05.agents_orchestrator
 ```
 
-**Environment Variables:**  
+**ตัวแปรสภาพแวดล้อม:**
 ```bash
-set AGENT_MODEL_PRIMARY=phi-4-mini
-set AGENT_MODEL_EDITOR=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
+set AGENT_MODEL_EDITOR=qwen3-0.6b
 set AGENT_QUESTION="Explain why edge AI matters for compliance"
 ```
 
-### Session 06: Model Router
+### เซสชัน 06: ตัวกำหนดเส้นทางโมเดล
 
 ```bash
 cd Workshop/samples
 python -m session06.models_router
 ```
 
-**ทดสอบการทำงานของ routing logic** ด้วย intents หลายแบบ (code, summarize, classification)
+**ทดสอบตรรกะการกำหนดเส้นทาง** ด้วยเจตนาหลายรูปแบบ (โค้ด สรุป จัดประเภท)
 
-### Session 06: Pipeline
+### เซสชัน 06: ไปป์ไลน์
 
 ```bash
 python -m session06.models_pipeline
 ```
 
-**Pipeline หลายขั้นตอนที่ซับซ้อน** รวมถึงการวางแผน การดำเนินการ และการปรับปรุง
+**ไปป์ไลน์หลายขั้นตอนที่ซับซ้อน** พร้อมการวางแผน การดำเนินการ และการปรับปรุง
 
 ## สคริปต์
 
-### Export Benchmark Report
+### ส่งออกรายงานการเปรียบเทียบประสิทธิภาพ
 
 ```bash
 cd Workshop/scripts
 python export_benchmark_markdown.py \
-    --models "phi-4-mini,qwen2.5-0.5b" \
+    --models "qwen3-0.6b,qwen2.5-0.5b" \
     --prompt "Explain RAG briefly" \
     --rounds 3 \
     --output benchmark_report.md
 ```
 
-**ผลลัพธ์**: ตาราง Markdown + JSON metrics
+**ผลลัพธ์**: ตาราง Markdown + เมตริก JSON
 
-### Lint Markdown CLI Patterns
+### รูปแบบ CLI สำหรับตรวจสอบ Markdown
 
 ```bash
 python lint_markdown_cli.py --verbose
 ```
 
-**วัตถุประสงค์**: ตรวจสอบ CLI patterns ที่ล้าสมัยในเอกสาร
+**วัตถุประสงค์**: ตรวจหารูปแบบ CLI ที่เลิกใช้แล้วในเอกสาร
 
 ## การทดสอบ
 
-### Smoke Tests
+### การทดสอบเบื้องต้น
 
 ```bash
 cd Workshop
 python -m tests.smoke
 ```
 
-**การทดสอบ**: ฟังก์ชันพื้นฐานของตัวอย่างสำคัญ
+**ทดสอบ**: ฟังก์ชันพื้นฐานของตัวอย่างสำคัญ
 
 ## การแก้ไขปัญหา
 
-### Service Not Running
+### บริการไม่ทำงาน
 
 ```bash
 # Check status
-foundry service status
+foundry server status
 
 # Start if not running
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
-### Module Import Errors
+### ข้อผิดพลาดในการนำเข้าโมดูล
 
 ```bash
 # Ensure virtual environment is activated
@@ -196,91 +196,93 @@ source .venv/bin/activate  # macOS/Linux
 pip install -r requirements.txt
 ```
 
-### Connection Errors
+### ข้อผิดพลาดในการเชื่อมต่อ
 
 ```bash
 # Check endpoint
-foundry service status
+foundry server status
 
 # Set explicit endpoint if needed
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ```
 
-### Model Not Found
+### ไม่พบโมเดล
 
 ```bash
 # List available models
 foundry model list
 
 # Download and run a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
-## อ้างอิง Environment Variable
+## ข้อมูลอ้างอิงตัวแปรสภาพแวดล้อม
 
-### การตั้งค่าหลัก
-| Variable | Default | Description |
+### การกำหนดค่าหลัก
+| ตัวแปร | ค่าเริ่มต้น | คำอธิบาย |
 |----------|---------|-------------|
-| `FOUNDRY_LOCAL_ALIAS` | Varies | Alias ของโมเดลที่ใช้ |
-| `FOUNDRY_LOCAL_ENDPOINT` | Auto | กำหนด endpoint ของ service |
-| `SHOW_USAGE` | `0` | แสดงสถิติการใช้งาน token |
-| `RETRY_ON_FAIL` | `1` | เปิดใช้งาน logic การ retry |
-| `RETRY_BACKOFF` | `1.0` | ระยะเวลาหน่วงเริ่มต้นสำหรับ retry (วินาที) |
+| `FOUNDRY_LOCAL_ALIAS` | แตกต่างกัน | ชื่อแทนของโมเดลที่จะใช้ |
+| `FOUNDRY_LOCAL_ENDPOINT` | (ว่างเปล่า) | เชื่อมต่อกับบริการที่มีอยู่ซึ่งเข้ากันได้กับ OpenAI |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | URL สำหรับผูกบริการ SDK ในเครื่อง (ไม่บังคับ) |
+| `SHOW_USAGE` | `0` | แสดงสถิติการใช้โทเค็น |
+| `RETRY_ON_FAIL` | `1` | เปิดใช้ตรรกะการลองใหม่ |
+| `RETRY_BACKOFF` | `1.0` | ระยะเวลาหน่วงเริ่มต้นก่อนลองใหม่ (วินาที) |
 
-### เฉพาะ Session
-| Variable | Default | Description |
+### เฉพาะเซสชัน
+| ตัวแปร | ค่าเริ่มต้น | คำอธิบาย |
 |----------|---------|-------------|
-| `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | โมเดล embedding |
+| `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | โมเดล Embedding |
 | `RAG_QUESTION` | ดูตัวอย่าง | คำถามทดสอบ RAG |
-| `BENCH_MODELS` | Varies | โมเดลที่คั่นด้วยเครื่องหมายจุลภาค |
-| `BENCH_ROUNDS` | `3` | จำนวนรอบการ benchmark |
-| `BENCH_PROMPT` | ดูตัวอย่าง | prompt สำหรับ benchmark |
-| `BENCH_STREAM` | `0` | วัด latency ของ first-token |
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | โมเดลหลักของ agent |
-| `AGENT_MODEL_EDITOR` | Primary | โมเดล editor ของ agent |
-| `SLM_ALIAS` | `phi-4-mini` | โมเดลภาษาแบบเล็ก |
-| `LLM_ALIAS` | `qwen2.5-7b` | โมเดลภาษาแบบใหญ่ |
-| `COMPARE_PROMPT` | ดูตัวอย่าง | prompt สำหรับการเปรียบเทียบ |
+| `BENCH_MODELS` | แตกต่างกัน | รายชื่อโมเดลคั่นด้วยจุลภาค |
+| `BENCH_ROUNDS` | `3` | จำนวนรอบการเปรียบเทียบประสิทธิภาพ |
+| `BENCH_PROMPT` | ดูตัวอย่าง | พรอมป์ต์สำหรับการเปรียบเทียบประสิทธิภาพ |
+| `BENCH_STREAM` | `0` | วัดเวลาแฝงจนถึงโทเค็นแรก |
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | โมเดลเอเจนต์หลัก |
+| `AGENT_MODEL_EDITOR` | หลัก | โมเดลเอเจนต์สำหรับแก้ไข |
+| `SLM_ALIAS` | `qwen3-0.6b` | โมเดลภาษาขนาดเล็ก |
+| `LLM_ALIAS` | `qwen2.5-7b` | โมเดลภาษาขนาดใหญ่ |
+| `COMPARE_PROMPT` | ดูตัวอย่าง | พรอมป์ต์สำหรับการเปรียบเทียบ |
 
 ## โมเดลที่แนะนำ
 
 ### การพัฒนาและการทดสอบ
-- **phi-4-mini** - คุณภาพและความเร็วที่สมดุล
-- **qwen2.5-0.5b** - เร็วมากสำหรับการจัดประเภท
-- **gemma-2-2b** - คุณภาพดี ความเร็วปานกลาง
+- **qwen3-0.6b** - จุดเริ่มต้นที่ใช้ CPU ได้และมีขนาดเล็ก
+- **phi-4-mini** - สมดุลทั้งคุณภาพและความเร็ว
+- **qwen2.5-0.5b** - จัดประเภทได้รวดเร็วมาก
+- **qwen3-1.7b** - ตัวเลือก Qwen 3 ที่มีขนาดใหญ่ขึ้น
 
 ### สถานการณ์การใช้งานจริง
-- **phi-4-mini** - ใช้งานทั่วไป
-- **deepseek-coder-1.3b** - การสร้างโค้ด
-- **qwen2.5-7b** - การตอบกลับคุณภาพสูง
+- **phi-4-mini** - ใช้งานได้ทั่วไป
+- **qwen2.5-coder-0.5b** - การสร้างโค้ด
+- **qwen2.5-7b** - คำตอบคุณภาพสูง
 
-## เอกสาร SDK
+## เอกสารประกอบ SDK
 
-- **Foundry Local**: https://github.com/microsoft/Foundry-Local  
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
+- **Foundry Local**: https://github.com/microsoft/Foundry-Local
+- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
-## การขอความช่วยเหลือ
+## ขอความช่วยเหลือ
 
-1. ตรวจสอบสถานะ service: `foundry service status`  
-2. ดู logs: ตรวจสอบ logs ของ Foundry Local service  
-3. ดูเอกสาร SDK: https://github.com/microsoft/Foundry-Local  
-4. ตรวจสอบโค้ดตัวอย่าง: ตัวอย่างทั้งหมดมี docstrings ที่ละเอียด
+1. ตรวจสอบสถานะบริการ: `foundry server status`
+2. ดูบันทึก: ตรวจสอบบันทึกของบริการ Foundry Local
+3. ตรวจสอบเอกสาร SDK: https://github.com/microsoft/Foundry-Local
+4. ตรวจสอบโค้ดตัวอย่าง: ตัวอย่างทั้งหมดมี docstring โดยละเอียด
 
 ## ขั้นตอนถัดไป
 
-1. ทำทุก session ใน workshop ให้ครบตามลำดับ  
-2. ทดลองใช้งานโมเดลต่าง ๆ  
-3. ปรับเปลี่ยนตัวอย่างให้เหมาะกับการใช้งานของคุณ  
+1. ทำเซสชันเวิร์กช็อปทั้งหมดตามลำดับให้ครบ
+2. ทดลองใช้โมเดลต่างๆ
+3. ปรับเปลี่ยนตัวอย่างให้เหมาะกับกรณีการใช้งานของคุณ
 
 ---
 
 **อัปเดตล่าสุด**: 2025-01-08  
-**เวอร์ชัน Workshop**: ล่าสุด  
-**SDK**: Foundry Local Python SDK
+**เวอร์ชันเวิร์กช็อป**: ล่าสุด  
+**SDK**: Foundry Local Python SDK 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ข้อจำกัดความรับผิดชอบ**:  
-เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) แม้ว่าเราจะพยายามให้การแปลมีความถูกต้อง แต่โปรดทราบว่าการแปลโดยอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาดั้งเดิมควรถือเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ ขอแนะนำให้ใช้บริการแปลภาษามืออาชีพ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความผิดที่เกิดจากการใช้การแปลนี้
+**ปฏิเสธความรับผิดชอบ**:
+เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) ขณะที่เราพยายามให้ความถูกต้อง โปรดทราบว่าการแปลโดยอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาต้นทางควรถูกพิจารณาเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ แนะนำให้ใช้การแปลโดยมนุษย์มืออาชีพ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความที่ผิดพลาดที่เกิดขึ้นจากการใช้การแปลนี้
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

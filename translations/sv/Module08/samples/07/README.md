@@ -1,19 +1,19 @@
 # Foundry Local som API-exempel
 
-Det här exemplet visar hur man använder Microsoft Foundry Local som en REST API-tjänst utan att förlita sig på OpenAI SDK. Det demonstrerar direkta HTTP-integrationsmönster för maximal kontroll och anpassning.
+Det här exemplet använder Foundry Local v2 Python SDK för att läsa in katalogmodeller och starta den valfria HTTP-tjänsten, och visar sedan mönster för direkt HTTP-integration.
 
 ## Översikt
 
-Baserat på Microsofts officiella Foundry Local-mönster erbjuder detta exempel:
+Det här exemplet bygger på Microsofts officiella mönster för Foundry Local och innehåller:
 - Direkt REST API-integration med FoundryLocalManager
-- Anpassad implementation av HTTP-klient
+- Egen HTTP-klientimplementation
 - Modellhantering och hälsokontroll
-- Hantering av både strömmande och icke-strömmande svar
-- Produktionsklara felhanterings- och återförsökslogik
+- Hantering av strömmande och icke-strömmande svar
+- Färdig för produktion: felhantering och logik för nya försök
 
 ## Förutsättningar
 
-1. **Foundry Local Installation**
+1. **Installation av Foundry Local**
    ```powershell
    # Install from GitHub releases
    winget install Microsoft.FoundryLocal
@@ -21,8 +21,9 @@ Baserat på Microsofts officiella Foundry Local-mönster erbjuder detta exempel:
 
 2. **Python-beroenden**
    ```bash
-   pip install foundry-local-sdk requests asyncio aiohttp
+   pip install foundry-local-sdk==2.5.0 requests aiohttp
    ```
+   Använd Python 3.11–3.13 med de gemensamma beroendena i Module08.
 
 ## Arkitektur
 
@@ -36,54 +37,53 @@ Baserat på Microsofts officiella Foundry Local-mönster erbjuder detta exempel:
 └─────────────────┘    └──────────────────┘    └─────────────────┘
 ```
 
-## Nyckelfunktioner
+## Viktiga funktioner
 
 ### 1. **Direkt HTTP-integration**
-- Enbart REST API-anrop utan SDK-beroenden
-- Anpassad autentisering och headers
-- Full kontroll över begäran/svarshantering
+- Rena REST API-anrop utan SDK-beroenden
+- Anpassad autentisering och anpassade headers
+- Full kontroll över begäran/och svarshantering
 
 ### 2. **Modellhantering**
-- Dynamisk laddning och avladdning av modeller
-- Hälsokontroll och statusövervakning
+- Dynamisk inläsning och urladdning av modeller
+- Hälsokontroll och statuskontroller
 - Insamling av prestandamått
 
 ### 3. **Produktionsmönster**
-- Återförsöksmekanismer med exponentiell backoff
-- Circuit breaker för felhantering
+- Mekanismer för nya försök med exponentiell backoff
+- Kretsbrytare för feltolerans
 - Omfattande loggning och övervakning
 
 ### 4. **Flexibel svarshantering**
 - Strömmande svar för realtidsapplikationer
-- Batchbearbetning för hög genomströmning
-- Anpassad svarsparsing och validering
+- Batchbearbetning för scenarier med högt dataflöde
+- Anpassad svarstolkning och validering
 
 ## Användningsexempel
 
 ### Grundläggande API-integration
 ```python
-from api_client import FoundryAPIClient
+from api_client import CompletionRequest, FoundryAPIClient, ResponseStatus
 
-# Initialize the API client
-client = FoundryAPIClient()
-
-# Simple completion
-response = await client.complete(
-    prompt="Explain quantum computing",
-    model="phi-4-mini",
-    max_tokens=500
-)
-print(response.content)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    response = await client.complete(
+        CompletionRequest(prompt="Explain quantum computing", max_tokens=500)
+    )
+    if response.status != ResponseStatus.SUCCESS:
+        raise RuntimeError(response.error_message)
+    print(response.content)
 ```
 
 ### Strömmande integration
 ```python
 # Stream responses for real-time applications
-async for chunk in client.stream_complete(
-    prompt="Write a story about AI",
-    model="phi-4-mini"
-):
-    print(chunk.content, end="", flush=True)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    async for chunk in client.stream_complete(
+        CompletionRequest(prompt="Write a story about AI", stream=True)
+    ):
+        if chunk.status != ResponseStatus.SUCCESS:
+            raise RuntimeError(chunk.error_message)
+        print(chunk.content, end="", flush=True)
 ```
 
 ### Hälsokontroll
@@ -113,34 +113,34 @@ print(f"Memory Usage: {health.memory_usage}")
     └── test_integration.py   # Integration tests
 ```
 
-## Microsoft Foundry Local Integration
+## Microsoft Foundry Local-integration
 
-Detta exempel följer Microsofts officiella mönster:
+Det här exemplet följer mönstret för Foundry Local v2.5.0 Python SDK:
 
-1. **SDK-integration**: Använder `FoundryLocalManager` för tjänstehantering
-2. **REST-endpoints**: Direkta anrop till `/v1/chat/completions` och andra endpoints
-3. **Autentisering**: Korrekt hantering av API-nycklar för lokala tjänster
-4. **Modellhantering**: Kataloglistning, nedladdning och laddningsmönster
-5. **Felhantering**: Microsoft-rekommenderade felkoder och svar
+1. **SDK-integration**: Initierar `Configuration` och använder `FoundryLocalManager` singleton-instansen
+2. **REST-slutpunkter**: Direkta anrop till `/v1/chat/completions` och andra slutpunkter
+3. **Autentisering**: Använder den lokala tjänstens API-nyckelvärde `none`
+4. **Modellhantering**: Sökning i katalogen, hämtning, inläsning och urladdning via modellhandtag
+5. **Felhantering**: Felkoder och svar som rekommenderas av Microsoft
 
-## Komma igång
+## Kom igång
 
 1. **Installera beroenden**
    ```bash
    pip install -r requirements.txt
    ```
 
-2. **Kör grundläggande exempel**
+2. **Kör grundexemplet**
    ```bash
    python examples/basic_usage.py
    ```
 
-3. **Testa strömning**
+3. **Prova strömning**
    ```bash
    python examples/streaming.py
    ```
 
-4. **Produktionsinställning**
+4. **Produktionskonfiguration**
    ```bash
    python examples/production.py
    ```
@@ -148,67 +148,63 @@ Detta exempel följer Microsofts officiella mönster:
 ## Konfiguration
 
 Miljövariabler för anpassning:
-- `FOUNDRY_MODEL`: Standardmodell att använda (standard: "phi-4-mini")
-- `FOUNDRY_TIMEOUT`: Begäran timeout i sekunder (standard: 30)
-- `FOUNDRY_RETRIES`: Antal återförsöksförsök (standard: 3)
-- `FOUNDRY_LOG_LEVEL`: Loggnivå (standard: "INFO")
+- `FOUNDRY_MODEL`: Standardmodell att använda (standard: "qwen3-0.6b")
+- `FOUNDRY_TIMEOUT`: Tidsgräns för begäran i sekunder (standard: 30)
+- `FOUNDRY_RETRIES`: Antal försök (standard: 3)
+- `FOUNDRY_LOG_LEVEL`: Loggningsnivå (standard: "INFO")
 
 ## Bästa praxis
 
 1. **Anslutningshantering**: Återanvänd HTTP-anslutningar för bättre prestanda
-2. **Felhantering**: Implementera korrekt återförsökslogik med exponentiell backoff
-3. **Resursövervakning**: Spåra modellens minnesanvändning och prestanda
-4. **Säkerhet**: Använd korrekt autentisering även för lokala tjänster
+2. **Felhantering**: Implementera lämplig logik för nya försök med exponentiell backoff
+3. **Resursövervakning**: Håll koll på modellens minnesanvändning och prestanda
+4. **Säkerhet**: Använd lämplig autentisering även för lokala tjänster
 5. **Testning**: Inkludera både enhets- och integrationstester
 
 ## Felsökning
 
 ### Vanliga problem
 
-**Tjänsten körs inte**
+**Tjänsten svarar inte**
 ```bash
-# Check Foundry Local status
-foundry status
-
-# Start if needed
-foundry start
+# The sample starts the optional service and reads its URL from manager.urls.
 ```
 
-**Problem med modellens laddning**
+**Problem med att läsa in modeller**
 ```bash
-# List available models
-foundry model list
-
-# Download specific model
-foundry model download phi-4-mini
+# Inspect aliases with manager.catalog.list_models(); the sample downloads the selected alias.
 ```
 
 **Anslutningsfel**
-- Kontrollera att Foundry Local körs på rätt port
-- Kontrollera brandväggsinställningar
-- Säkerställ korrekta autentiseringsheaders
+- Kontrollera att det valda modellaliaset finns i SDK-katalogen
+- Kontrollera brandväggsinställningarna
+- Se till att autentiseringsheaders är korrekt inställda
 
 ## Prestandaoptimering
 
 1. **Anslutningspoolning**: Använd sessionsobjekt för flera begäranden
-2. **Asynkrona operationer**: Utnyttja asyncio för samtidiga begäranden
-3. **Caching**: Cacha modellsvar där det är lämpligt
-4. **Övervakning**: Spåra svarstider och justera timeouts
+2. **Asynkrona åtgärder**: Använd asyncio för samtidiga begäranden
+3. **Cachelagring**: Cachelagra modellsvar när det är lämpligt
+4. **Övervakning**: Håll koll på svarstider och justera tidsgränserna
 
-## Lärandemål
+## Läranderesultat
 
-Efter att ha genomfört detta exempel kommer du att förstå:
+När du har slutfört det här exemplet kommer du att förstå:
 - Direkt REST API-integration med Foundry Local
-- Mönster för anpassad implementation av HTTP-klient
-- Produktionsklar felhantering och övervakning
-- Microsoft Foundry Local tjänstearkitektur
-- Prestandaoptimeringstekniker för lokala AI-tjänster
+- Mönster för egen HTTP-klientimplementation
+- Felhantering och övervakning redo för produktion
+- Microsoft Foundry Locals tjänstearkitektur
+- Tekniker för prestandaoptimering av lokala AI-tjänster
 
 ## Nästa steg
 
-- Utforska Exempel 08: Windows 11 Chat-applikation
-- Testa Exempel 09: Multi-Agent Orchestration
-- Lär dig Exempel 10: Foundry Local som verktygsintegration
+- Utforska exempel 08: Chattprogram för Windows 11
+- Prova exempel 09: Orkestrering av flera agenter
+- Läs mer i exempel 10: Foundry Local som verktygsintegration
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

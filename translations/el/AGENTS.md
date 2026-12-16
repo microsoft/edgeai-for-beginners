@@ -1,49 +1,49 @@
 # AGENTS.md
 
-> **Οδηγός Προγραμματιστή για Συνεισφορά στο EdgeAI για Αρχάριους**
+> **Οδηγός προγραμματιστών για συνεισφορά στο EdgeAI for Beginners**
 > 
-> Αυτό το έγγραφο παρέχει ολοκληρωμένες πληροφορίες για προγραμματιστές, πράκτορες AI και συνεργάτες που εργάζονται με αυτό το αποθετήριο. Καλύπτει τη ρύθμιση, τις ροές εργασίας ανάπτυξης, τις δοκιμές και τις βέλτιστες πρακτικές.
+> Αυτό το έγγραφο παρέχει ολοκληρωμένες πληροφορίες για προγραμματιστές, AI agents και συνεισφέροντες που εργάζονται με αυτό το αποθετήριο. Καλύπτει τη ρύθμιση, τις ροές εργασίας ανάπτυξης, τις δοκιμές και τις βέλτιστες πρακτικές.
 > 
-> **Τελευταία Ενημέρωση**: 30 Οκτωβρίου 2025 | **Έκδοση Εγγράφου**: 3.0
+> **Τελευταία ενημέρωση**: 12 Δεκεμβρίου 2026 | **Έκδοση εγγράφου**: 3.1
 
-## Περιεχόμενα
+## Πίνακας περιεχομένων
 
-- [Επισκόπηση Έργου](#επισκόπηση-έργου)
-- [Δομή Αποθετηρίου](#δομή-αποθετηρίου)
-- [Προαπαιτούμενα](#προαπαιτούμενα)
-- [Εντολές Ρύθμισης](#εντολές-ρύθμισης)
-- [Ροή Εργασίας Ανάπτυξης](#ροή-εργασίας-ανάπτυξης)
-- [Οδηγίες Δοκιμών](#οδηγίες-δοκιμών)
-- [Οδηγίες Στυλ Κώδικα](#οδηγίες-στυλ-κώδικα)
-- [Οδηγίες Pull Request](#οδηγίες-pull-request)
-- [Σύστημα Μετάφρασης](#σύστημα-μετάφρασης)
-- [Ενσωμάτωση Foundry Local](#ενσωμάτωση-foundry-local)
-- [Κατασκευή και Ανάπτυξη](#κατασκευή-και-ανάπτυξη)
-- [Συνηθισμένα Προβλήματα και Αντιμετώπιση](#συνηθισμένα-προβλήματα-και-αντιμετώπιση)
-- [Πρόσθετοι Πόροι](#πρόσθετοι-πόροι)
-- [Σημειώσεις Ειδικά για το Έργο](#σημειώσεις-ειδικά-για-το-έργο)
-- [Λήψη Βοήθειας](#λήψη-βοήθειας)
+- [Επισκόπηση έργου](#project-overview)
+- [Δομή αποθετηρίου](#repository-structure)
+- [Προαπαιτούμενα](#prerequisites)
+- [Εντολές ρύθμισης](#setup-commands)
+- [Ροή εργασίας ανάπτυξης](#development-workflow)
+- [Οδηγίες δοκιμών](#testing-instructions)
+- [Οδηγίες στυλ κώδικα](#code-style-guidelines)
+- [Οδηγίες για αιτήματα έλξης](#pull-request-guidelines)
+- [Σύστημα μετάφρασης](#translation-system)
+- [Ενσωμάτωση του Foundry Local](#foundry-local-integration)
+- [Δόμηση και ανάπτυξη](#build-and-deployment)
+- [Συνήθη προβλήματα και αντιμετώπιση](#common-issues-and-troubleshooting)
+- [Πρόσθετοι πόροι](#additional-resources)
+- [Σημειώσεις ειδικές για το έργο](#project-specific-notes)
+- [Λήψη βοήθειας](#getting-help)
 
-## Επισκόπηση Έργου
+## Επισκόπηση έργου
 
-Το EdgeAI για Αρχάριους είναι ένα ολοκληρωμένο εκπαιδευτικό αποθετήριο που διδάσκει την ανάπτυξη Edge AI με Μικρά Γλωσσικά Μοντέλα (SLMs). Το μάθημα καλύπτει βασικές αρχές EdgeAI, ανάπτυξη μοντέλων, τεχνικές βελτιστοποίησης και υλοποιήσεις έτοιμες για παραγωγή χρησιμοποιώντας το Microsoft Foundry Local και διάφορα πλαίσια AI.
+Το EdgeAI for Beginners είναι ένα ολοκληρωμένο εκπαιδευτικό αποθετήριο για την ανάπτυξη Edge AI με Μικρά Γλωσσικά Μοντέλα (SLM). Το μάθημα καλύπτει τις βασικές αρχές του EdgeAI, την ανάπτυξη μοντέλων, τεχνικές βελτιστοποίησης και υλοποιήσεις έτοιμες για παραγωγή με χρήση του Microsoft Foundry Local και διαφόρων πλαισίων AI.
 
-**Κύριες Τεχνολογίες:**
-- Python 3.8+ (κύρια γλώσσα για AI/ML δείγματα)
-- .NET C# (δείγματα AI/ML)
-- JavaScript/Node.js με Electron (για επιτραπέζιες εφαρμογές)
+**Βασικές τεχνολογίες:**
+- Python 3.8+ για γενικά παραδείγματα· Python 3.11+ για παραδείγματα του Foundry Local SDK
+- .NET C# (AI/Δείγματα ML)
+- JavaScript/Node.js με Electron (για εφαρμογές υπολογιστή)
 - Microsoft Foundry Local SDK
 - Microsoft Windows ML 
 - VSCode AI Toolkit
 - OpenAI SDK
 - Πλαίσια AI: LangChain, Semantic Kernel, Chainlit
-- Βελτιστοποίηση Μοντέλου: Llama.cpp, Microsoft Olive, OpenVINO, Apple MLX
+- Βελτιστοποίηση μοντέλων: Llama.cpp, Microsoft Olive, OpenVINO, Apple MLX
 
-**Τύπος Αποθετηρίου:** Αποθετήριο εκπαιδευτικού περιεχομένου με 8 ενότητες και 10 ολοκληρωμένες εφαρμογές δειγμάτων
+**Τύπος αποθετηρίου:** Αποθετήριο εκπαιδευτικού περιεχομένου με 8 ενότητες και 10 ολοκληρωμένες εφαρμογές-δείγματα
 
-**Αρχιτεκτονική:** Μονοπάτι μάθησης πολλαπλών ενοτήτων με πρακτικά δείγματα που παρουσιάζουν πρότυπα ανάπτυξης edge AI
+**Αρχιτεκτονική:** Διαδρομή μάθησης πολλών ενοτήτων με πρακτικά δείγματα που παρουσιάζουν μοτίβα ανάπτυξης edge AI
 
-## Δομή Αποθετηρίου
+## Δομή αποθετηρίου
 
 ```
 edgeai-for-beginners/
@@ -68,126 +68,141 @@ edgeai-for-beginners/
 
 ## Προαπαιτούμενα
 
-### Απαιτούμενα Εργαλεία
+### Απαιτούμενα εργαλεία
 
-- **Python 3.8+** - Για δείγματα και σημειωματάρια AI/ML
-- **Node.js 16+** - Για την εφαρμογή δειγμάτων Electron
-- **Git** - Για έλεγχο εκδόσεων
-- **Microsoft Foundry Local** - Για τοπική εκτέλεση μοντέλων AI
+- **Python 3.11+** - Για δείγματα του Foundry Local SDK 2.5.0· τα άλλα παραδείγματα ενδέχεται να έχουν δικές τους απαιτήσεις
+- **Node.js 16+** - Για την εφαρμογή-δείγμα Electron
+- **Git** - Για τον έλεγχο εκδόσεων
+- **Microsoft Foundry Local** - Για την τοπική εκτέλεση μοντέλων AI
 
-### Συνιστώμενα Εργαλεία
+### Προτεινόμενα εργαλεία
 
 - **Visual Studio Code** - Με επεκτάσεις Python, Jupyter και Pylance
 - **Windows Terminal** - Για καλύτερη εμπειρία γραμμής εντολών (χρήστες Windows)
 - **Docker** - Για ανάπτυξη σε κοντέινερ (προαιρετικό)
 
-### Απαιτήσεις Συστήματος
+### Απαιτήσεις συστήματος
 
-- **RAM**: τουλάχιστον 8GB, συνιστώνται 16GB+ για σενάρια πολλαπλών μοντέλων
-- **Αποθηκευτικός Χώρος**: 10GB+ ελεύθερος χώρος για μοντέλα και εξαρτήσεις
-- **ΛΣ**: Windows 10/11, macOS 11+ ή Linux (Ubuntu 20.04+)
-- **Υλικό**: CPU με υποστήριξη AVX2; GPU (CUDA, Qualcomm NPU) προαιρετικά αλλά συνιστώνται
+- **Μνήμη RAM**: Ελάχιστο 8 GB, συνιστώνται 16 GB+ για σενάρια πολλών μοντέλων
+- **Χώρος αποθήκευσης**: 10 GB+ ελεύθερου χώρου για μοντέλα και εξαρτήσεις
+- **Λειτουργικό σύστημα**: Windows 10/11, macOS 11+ ή Linux (Ubuntu 20.04+)
+- **Υλικό**: CPU με υποστήριξη AVX2· GPU (CUDA, Qualcomm NPU) προαιρετικό αλλά συνιστάται
 
-### Προαπαιτούμενη Γνώση
+### Προαπαιτούμενες γνώσεις
 
-- Βασική κατανόηση προγραμματισμού Python
+- Βασική κατανόηση του προγραμματισμού Python
 - Εξοικείωση με διεπαφές γραμμής εντολών
-- Κατανόηση εννοιών AI/ML (για ανάπτυξη δειγμάτων)
-- Ροές εργασίας Git και διαδικασίες pull request
+- Κατανόηση εννοιών/AI/ML (για την ανάπτυξη δειγμάτων)
+- Ροές εργασίας Git και διαδικασίες αιτημάτων έλξης
 
-## Εντολές Ρύθμισης
+## Εντολές ρύθμισης
 
-### Ρύθμιση Αποθετηρίου
+### Ρύθμιση αποθετηρίου
 
 ```bash
-# Κλωνοποιήστε το αποθετήριο
+# Clone the repository
 git clone https://github.com/microsoft/edgeai-for-beginners.git
 cd edgeai-for-beginners
 
-# Δεν απαιτείται βήμα κατασκευής - αυτό είναι κυρίως ένα αποθετήριο εκπαιδευτικού περιεχομένου
+# No build step required - this is primarily an educational content repository
 ```
 
-### Ρύθμιση Δειγμάτων Python (ενότητα 08 και δειγματα Workshop)
+### Ρύθμιση δειγμάτων Python (Δείγματα Module08 και Workshop)
 
 ```bash
-# Δημιουργήστε και ενεργοποιήστε το εικονικό περιβάλλον
+# Create and activate virtual environment
 python -m venv .venv
-# Σε Windows
+# On Windows
 .venv\Scripts\activate
-# Σε macOS/Linux
+# On macOS/Linux
 source .venv/bin/activate
 
-# Εγκαταστήστε το Foundry Local SDK και τις εξαρτήσεις
-pip install foundry-local-sdk openai
+# Install Foundry Local SDK and dependencies
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
-# Εγκαταστήστε επιπρόσθετες εξαρτήσεις για τα δείγματα Module08
+# Install additional dependencies for Module08 samples
 cd Module08
 pip install -r requirements.txt
 
-# Εγκαταστήστε εξαρτήσεις εργαστηρίου
+# Install Workshop dependencies
 cd ../Workshop
 pip install -r requirements.txt
 ```
 
-### Ρύθμιση Δειγμάτων Node.js (Δείγμα 08 - Εφαρμογή Chat για Windows)
+### Ρύθμιση δειγμάτων Node.js (Δείγμα 08 - Εφαρμογή συνομιλίας Windows)
 
 ```bash
 cd Module08/samples/08
 npm install
 
-# Ξεκινήστε σε λειτουργία ανάπτυξης
+# Start in development mode
 npm run dev
 
-# Δημιουργία για παραγωγή
+# Build for production
 npm run build
 
-# Δημιουργία εγκαταστάτη
+# Create installer
 npm run dist
 ```
 
-### Ρύθμιση Foundry Local
+### Ρύθμιση του Foundry Local
 
-Το Foundry Local απαιτείται για την εκτέλεση των δειγμάτων. Κατεβάστε και εγκαταστήστε από το επίσημο αποθετήριο:
+Το Foundry Local απαιτείται για την εκτέλεση των δειγμάτων. Κατεβάστε το και εγκαταστήστε το από το επίσημο αποθετήριο:
 
 **Εγκατάσταση:**
 - **Windows**: `winget install Microsoft.FoundryLocal`
 - **macOS**: `brew tap microsoft/foundrylocal && brew install foundrylocal`
-- **Χειροκίνητη**: Κατεβάστε από τη [σελίδα εκδόσεων](https://github.com/microsoft/Foundry-Local/releases)
+- **Μη αυτόματα**: Λήψη από τη [σελίδα εκδόσεων](https://github.com/microsoft/Foundry-Local/releases)
 
-**Γρήγορη Εκκίνηση:**
+**Γρήγορη εκκίνηση:**
 ```bash
-# Εκτελέστε το πρώτο σας μοντέλο (κατεβαίνει αυτόματα αν χρειάζεται)
-foundry model run phi-4-mini
+# Run a small model in the current Foundry Local catalog
+foundry run qwen3-0.6b
 
-# Λίστα διαθέσιμων μοντέλων
-foundry model ls
+# List available models
+foundry model list
 
-# Ελέγξτε την κατάσταση της υπηρεσίας
-foundry service status
+# Check service status
+foundry server status
 ```
 
-**Σημείωση**: Το Foundry Local επιλέγει αυτόματα την καλύτερη παραλλαγή μοντέλου για το υλικό σας (CUDA GPU, Qualcomm NPU ή CPU).
+**Σημείωση**: Το Foundry Local επιλέγει αυτόματα την καλύτερη παραλλαγή μοντέλου για το υλικό σας (GPU CUDA, Qualcomm NPU ή CPU).
 
-## Ροή Εργασίας Ανάπτυξης
+### Κατάσταση GA και οδηγίες για το API
 
-### Ανάπτυξη Περιεχομένου
+- Η Microsoft ανακοίνωσε ότι το Foundry Local είναι γενικά διαθέσιμο, αλλά μην υποθέτετε ότι κάθε SDK ή εργαλείο έχει τον ίδιο κύκλο ζωής. Στις 2026-12-13, το πιο πρόσφατο πακέτο Python, `foundry-local-sdk` 2.5.0, ταξινομείται ως Alpha στο PyPI· και το προηγούμενο πακέτο 1.2.4 ταξινομείται επίσης ως Alpha. Χρησιμοποιήστε το καρφιτσωμένο πακέτο 2.5.0 για αυτά τα δείγματα, αλλά περιγράψτε το Python API ως Alpha μέχρι τα επίσημα μεταδεδομένα του πακέτου να υποδεικνύουν έκδοση GA.
+- Το CLI του Foundry Local είναι σε Preview στο Microsoft Learn. Η πιο πρόσφατη έκδοση CLI είναι `cli-preview-0.14.0`· περιγράψτε τις οδηγίες CLI ως Preview και όχι ως GA.
+- Τα παραδείγματα cloud του μαθήματος χρησιμοποιούν το γενικά διαθέσιμο API Microsoft Foundry Models v1, συμβατό με το OpenAI. Ορίστε τη βασική διεύθυνση URL σε `<resource-endpoint>/openai/v1/`· μην προσθέσετε παράμετρο `api-version` . Το μάθημα δεν χρησιμοποιεί επί του παρόντος `azure-ai-projects`, επομένως μην το προσθέσετε ως αχρησιμοποίητη εξάρτηση.
+- Η ελάχιστη έκδοση του προγράμματος-πελάτη OpenAI για Python στα περιβάλλοντα του μαθήματος είναι `3.68.0`. Διατηρήστε αυτήν την ελάχιστη έκδοση συγχρονισμένη στα αρχεία requirements και στα κελιά εγκατάστασης των notebook.
 
-Αυτό το αποθετήριο περιέχει κυρίως **εκπαιδευτικό περιεχόμενο σε Markdown**. Κατά την πραγματοποίηση αλλαγών:
+Επίσημες αναφορές κατάστασης:
 
-1. Επεξεργαστείτε αρχεία `.md` στους κατάλληλους φακέλους ενοτήτων
-2. Ακολουθήστε υπάρχοντα πρότυπα μορφοποίησης
-3. Βεβαιωθείτε ότι τα παραδείγματα κώδικα είναι ακριβή και έχουν δοκιμαστεί
-4. Ενημερώστε το αντίστοιχο μεταφρασμένο περιεχόμενο αν είναι απαραίτητο (ή αφήστε την αυτοματοποίηση να το χειριστεί)
+- [Ανακοίνωση GA του Foundry Local](https://devblogs.microsoft.com/foundry/foundry-local-ga/)
+- [Foundry Local Python SDK στο PyPI](https://pypi.org/project/foundry-local-sdk/)
+- [Αναφορά CLI του Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+- [Κύκλος ζωής του API Microsoft Foundry Models v1](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
+- [OpenAI Python SDK στο PyPI](https://pypi.org/project/openai/)
 
-### Ανάπτυξη Εφαρμογών Δειγμάτων
+## Ροή εργασίας ανάπτυξης
 
-Για τα δείγματα Python της Ενότητας 08 (δειγματα 01-07, 09-10):
+### Ανάπτυξη περιεχομένου
+
+Αυτό το αποθετήριο περιλαμβάνει κυρίως **εκπαιδευτικό περιεχόμενο Markdown**. Κατά την πραγματοποίηση αλλαγών:
+
+1. Επεξεργαστείτε τα `.md` αρχεία στους κατάλληλους καταλόγους ενοτήτων
+2. Ακολουθήστε τα υπάρχοντα μοτίβα μορφοποίησης
+3. Βεβαιωθείτε ότι τα παραδείγματα κώδικα είναι ακριβή και δοκιμασμένα
+4. Ενημερώστε το αντίστοιχο μεταφρασμένο περιεχόμενο, αν χρειάζεται (ή αφήστε τον αυτοματισμό να το διαχειριστεί)
+
+### Ανάπτυξη εφαρμογών-δειγμάτων
+
+Για τα δείγματα Python του Module08 (δείγματα 01-07, 09-10):
 ```bash
 cd Module08
 python samples/01/chat_quickstart.py "Test message"
 ```
 
-Για τα δείγματα Python Workshop:
+Για τα δείγματα Python του Workshop:
 ```bash
 cd Workshop/samples/session01
 python chat_bootstrap.py "Test message"
@@ -196,135 +211,135 @@ python chat_bootstrap.py "Test message"
 Για το δείγμα Electron (δείγμα 08):
 ```bash
 cd Module08/samples/08
-npm run dev  # Ανάπτυξη με ζεστή επαναφόρτωση
+npm run dev  # Development with hot reload
 ```
 
-### Δοκιμές Εφαρμογών Δείγματος
+### Δοκιμή εφαρμογών-δειγμάτων
 
-Τα δείγματα Python δεν έχουν αυτοματοποιημένες δοκιμές αλλά μπορούν να επικυρωθούν με εκτέλεση:
+Τα δείγματα Python δεν διαθέτουν αυτοματοποιημένες δοκιμές, αλλά μπορείτε να τα επικυρώσετε εκτελώντας τα:
 ```bash
-# Δοκιμή βασικής λειτουργικότητας συνομιλίας
+# Test basic chat functionality
 python samples/01/chat_quickstart.py "Hello"
 
-# Δοκιμή με συγκεκριμένο μοντέλο
+# Test with specific model
 set MODEL=phi-4-mini
 python samples/02/openai_sdk_client.py
 ```
 
-Το δείγμα Electron έχει υποδομή δοκιμών:
+Το δείγμα Electron διαθέτει υποδομή δοκιμών:
 ```bash
 cd Module08/samples/08
-npm test           # Εκτέλεση μονάδων δοκιμών
-npm run test:e2e   # Εκτέλεση ολοκληρωμένων δοκιμών
-npm run lint       # Έλεγχος στυλ κώδικα
+npm test           # Run unit tests
+npm run test:e2e   # Run end-to-end tests
+npm run lint       # Check code style
 ```
 
-## Οδηγίες Δοκιμών
+## Οδηγίες δοκιμών
 
-### Επικύρωση Περιεχομένου
+### Επικύρωση περιεχομένου
 
-Το αποθετήριο χρησιμοποιεί αυτοματοποιημένες ροές εργασίας μετάφρασης. Δεν απαιτούνται χειροκίνητες δοκιμές για τις μεταφράσεις.
+Το αποθετήριο χρησιμοποιεί αυτοματοποιημένες ροές εργασίας μετάφρασης. Δεν απαιτούνται μη αυτόματες δοκιμές για τις μεταφράσεις.
 
-**Χειροκίνητη επικύρωση για αλλαγές περιεχομένου:**
-1. Επισκόπηση της απόδοσης του Markdown προβάλλοντας τα αρχεία `.md`
-2. Επαλήθευση ότι όλοι οι σύνδεσμοι οδηγούν σε έγκυρους προορισμούς
-3. Δοκιμή οποιωνδήποτε αποσπασμάτων κώδικα περιλαμβάνονται στην τεκμηρίωση
-4. Έλεγχος ότι οι εικόνες φορτώνονται σωστά
+**Μη αυτόματη επικύρωση για αλλαγές περιεχομένου:**
+1. Ελέγξτε την απόδοση του Markdown κάνοντας προεπισκόπηση των `.md` αρχείων
+2. Επαληθεύστε ότι όλοι οι σύνδεσμοι οδηγούν σε έγκυρους προορισμούς
+3. Δοκιμάστε τυχόν αποσπάσματα κώδικα που περιλαμβάνονται στην τεκμηρίωση
+4. Ελέγξτε ότι οι εικόνες φορτώνονται σωστά
 
-### Δοκιμές Εφαρμογών Δείγματος
+### Δοκιμές εφαρμογών-δειγμάτων
 
-**Η εφαρμογή Module08/samples/08 (Electron) έχει ολοκληρωμένες δοκιμές:**
+**Module08/δείγματα/08 (Η εφαρμογή Electron) διαθέτει ολοκληρωμένες δοκιμές:**
 ```bash
 cd Module08/samples/08
 
-# Εκτέλεση όλων των δοκιμών
+# Run all tests
 npm test
 
-# Εκτέλεση μόνο των μονάδων δοκιμών
+# Run unit tests only
 npm test -- --testPathPattern=unit
 
-# Εκτέλεση ολοκλήρωσης δοκιμών
+# Run integration tests
 npm run test:integration
 
-# Εκτέλεση end-to-end δοκιμών
+# Run E2E tests
 npm run test:e2e
 
-# Έλεγχος κάλυψης δοκιμών
+# Check test coverage
 npm test -- --coverage
 ```
 
-**Τα δείγματα Python πρέπει να δοκιμάζονται χειροκίνητα:**
+**Τα δείγματα Python πρέπει να δοκιμάζονται μη αυτόματα:**
 ```bash
-# Παραδείγματα Module08
+# Module08 samples
 python samples/01/chat_quickstart.py "Test prompt"
 python samples/04/chainlit_rag.py
 python samples/09/multi_agent_system.py
 
-# Παραδείγματα εργαστηρίου
+# Workshop samples
 cd Workshop/samples/session01
 python chat_bootstrap.py "Test prompt"
 
-# Χρησιμοποιήστε τα εργαλεία επικύρωσης εργαστηρίου
+# Use Workshop validation tools
 cd Workshop/scripts
-python validate_samples.py  # Επικυρώστε τη σύνταξη και τις εισαγωγές
-python test_samples.py      # Εκτελέστε δοκιμές απλού ελέγχου
+python validate_samples.py  # Validate syntax and imports
+python test_samples.py      # Run smoke tests
 ```
 
-## Οδηγίες Στυλ Κώδικα
+## Οδηγίες στυλ κώδικα
 
 ### Περιεχόμενο Markdown
 
-- Χρησιμοποιήστε συνεπή ιεραρχία τίτλων (# για τίτλο, ## για κύρια τμήματα, ### για υποενότητες)
-- Περιλάβετε μπλοκ κώδικα με προσδιοριστές γλώσσας: ```python, ```bash, ```javascript
+- Χρησιμοποιείτε συνεπή ιεραρχία επικεφαλίδων (# για τίτλο, ## για κύριες ενότητες, ### για υποενότητες)
+- Συμπεριλάβετε μπλοκ κώδικα με προσδιοριστές γλώσσας: ```python, ```bash, ```javascript
 - Ακολουθήστε την υπάρχουσα μορφοποίηση για πίνακες, λίστες και έμφαση
-- Κρατήστε τις γραμμές ευανάγνωστες (στόχος ~80-100 χαρακτήρες, αλλά όχι αυστηρά)
-- Χρησιμοποιήστε σχετικούς συνδέσμους για εσωτερικές αναφορές
+- Διατηρείτε τις γραμμές ευανάγνωστες (επιδιώξτε ~80-100 χαρακτήρες, χωρίς αυστηρό όριο)
+- Χρησιμοποιείτε σχετικούς συνδέσμους για εσωτερικές αναφορές
 
-### Στυλ Κώδικα Python
+### Στυλ κώδικα Python
 
-- Ακολουθήστε τις συμβάσεις PEP 8
-- Χρησιμοποιήστε τύπους όπου είναι κατάλληλο
-- Περιλάβετε docstrings για συναρτήσεις και κλάσεις
-- Χρησιμοποιήστε περιγραφικά ονόματα μεταβλητών
-- Κρατήστε τις λειτουργίες εστιασμένες και σύντομες
+- Ακολουθείτε τις συμβάσεις PEP 8
+- Χρησιμοποιείτε υποδείξεις τύπων όπου ενδείκνυται
+- Συμπεριλαμβάνετε docstrings για συναρτήσεις και κλάσεις
+- Χρησιμοποιείτε περιγραφικά ονόματα μεταβλητών
+- Διατηρείτε τις συναρτήσεις εστιασμένες και σύντομες
 
-### Στυλ Κώδικα JavaScript/Node.js
+### JavaScript/Στυλ κώδικα Node.js
 
 ```bash
-# Το παράδειγμα Electron ακολουθεί τη ρύθμιση ESLint
+# Electron sample follows ESLint configuration
 cd Module08/samples/08
-npm run lint        # Έλεγχος για ζητήματα στυλ
-npm run lint:fix    # Αυτόματη διόρθωση ζητημάτων στυλ
-npm run format      # Μορφοποίηση με Prettier
+npm run lint        # Check for style issues
+npm run lint:fix    # Auto-fix style issues
+npm run format      # Format with Prettier
 ```
 
 **Βασικές συμβάσεις:**
-- Ρύθμιση ESLint που παρέχεται στο δείγμα 08
-- Prettier για μορφοποίηση κώδικα
-- Χρήση σύγχρονης σύνταξης ES6+
-- Ακολουθήστε υπάρχοντα πρότυπα στη βάση κώδικα
+- Παρέχεται διαμόρφωση ESLint στο δείγμα 08
+- Χρησιμοποιείτε Prettier για τη μορφοποίηση κώδικα
+- Χρησιμοποιείτε σύγχρονη σύνταξη ES6+
+- Ακολουθείτε τα υπάρχοντα μοτίβα στη βάση κώδικα
 
-## Οδηγίες Pull Request
+## Οδηγίες για αιτήματα έλξης
 
-### Ροή Συνεισφοράς
+### Ροή εργασίας συνεισφοράς
 
-1. **Κάντε fork το αποθετήριο** και δημιουργήστε ένα νέο branch από το `main`
-2. **Κάντε τις αλλαγές σας** ακολουθώντας τις οδηγίες στυλ κώδικα
-3. **Δοκιμάστε διεξοδικά** χρησιμοποιώντας τις οδηγίες δοκιμών παραπάνω
-4. **Κάντε commit με σαφή μηνύματα** ακολουθώντας το πρότυπο conventional commits
-5. **Κάντε push στο fork σας** και δημιουργήστε pull request
-6. **Απαντήστε στα σχόλια** από τους διαχειριστές κατά την ανασκόπηση
+1. **Δημιουργήστε ένα fork του αποθετηρίου** και δημιουργήστε έναν νέο κλάδο από το `main`
+2. **Πραγματοποιήστε τις αλλαγές σας** ακολουθώντας τις οδηγίες στυλ κώδικα
+3. **Εκτελέστε διεξοδικές δοκιμές** χρησιμοποιώντας τις παραπάνω οδηγίες δοκιμών
+4. **Κάντε commit με σαφή μηνύματα** ακολουθώντας τη μορφή conventional commits
+5. **Κάντε push στο fork σας** και δημιουργήστε ένα αίτημα έλξης
+6. **Απαντήστε στα σχόλια** των συντηρητών κατά την αναθεώρηση
 
-### Σύμβαση Ονοματολογίας Branch
+### Σύμβαση ονομασίας κλάδων
 
 - `feature/<module>-<description>` - Για νέες λειτουργίες ή περιεχόμενο
 - `fix/<module>-<description>` - Για διορθώσεις σφαλμάτων
 - `docs/<description>` - Για βελτιώσεις τεκμηρίωσης
 - `refactor/<description>` - Για αναδιάρθρωση κώδικα
 
-### Μορφή Μηνύματος Commit
+### Μορφή μηνυμάτων commit
 
-Ακολουθήστε το [Conventional Commits](https://www.conventionalcommits.org/):
+Ακολουθήστε το πρότυπο [Conventional Commits](https://www.conventionalcommits.org/):
 
 ```
 <type>(<scope>): <description>
@@ -341,7 +356,7 @@ docs(AGENTS): update Foundry Local setup instructions
 fix(samples/08): resolve Electron build issue
 ```
 
-### Μορφή Τίτλου
+### Μορφή τίτλου
 ```
 [ModuleXX] Brief description of change
 ```
@@ -350,51 +365,51 @@ fix(samples/08): resolve Electron build issue
 [Module08/samples/XX] Description for sample changes
 ```
 
-### Κώδικας Συμπεριφοράς
+### Κώδικας δεοντολογίας
 
-Όλοι οι συνεργάτες πρέπει να ακολουθούν τον [Κώδικα Συμπεριφοράς Ανοιχτού Κώδικα της Microsoft](https://opensource.microsoft.com/codeofconduct/). Παρακαλούμε ανασκοπήστε το [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) πριν από τη συνεισφορά.
+Όλοι οι συνεισφέροντες πρέπει να τηρούν τον [Κώδικα δεοντολογίας ανοιχτού κώδικα της Microsoft](https://opensource.microsoft.com/codeofconduct/). Διαβάστε [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) πριν συνεισφέρετε.
 
-### Πριν την Υποβολή
+### Πριν από την υποβολή
 
 **Για αλλαγές περιεχομένου:**
-- Προεπισκόπηση όλων των τροποποιημένων αρχείων Markdown
-- Επαλήθευση ότι οι σύνδεσμοι και οι εικόνες λειτουργούν
-- Έλεγχος για τυπογραφικά και γραμματικά λάθη
+- Κάντε προεπισκόπηση όλων των τροποποιημένων αρχείων Markdown
+- Επαληθεύστε ότι οι σύνδεσμοι και οι εικόνες λειτουργούν
+- Ελέγξτε για τυπογραφικά και γραμματικά λάθη
 
-**Για αλλαγές σε δείγματα κώδικα (Module08/samples/08):**
+**Για αλλαγές σε δείγματα κώδικα (Module08/δείγματα/08):**
 ```bash
 npm run lint
 npm test
 ```
 
 **Για αλλαγές σε δείγματα Python:**
-- Δοκιμάστε ότι το δείγμα εκτελείται επιτυχώς
-- Επαληθεύστε ότι η διαχείριση σφαλμάτων λειτουργεί
+- Δοκιμάστε ότι το δείγμα εκτελείται με επιτυχία
+- Επαληθεύστε ότι ο χειρισμός σφαλμάτων λειτουργεί
 - Ελέγξτε τη συμβατότητα με το Foundry Local
 
-### Διαδικασία Ανασκόπησης
+### Διαδικασία αναθεώρησης
 
-- Οι αλλαγές εκπαιδευτικού περιεχομένου ανασκοπούνται για ακρίβεια και σαφήνεια
-- Τα δείγματα κώδικα δοκιμάζονται για λειτουργικότητα
-- Οι ενημερώσεις μετάφρασης διαχειρίζονται αυτόματα από τα GitHub Actions
+- Οι αλλαγές στο εκπαιδευτικό περιεχόμενο ελέγχονται ως προς την ακρίβεια και τη σαφήνεια
+- Τα δείγματα κώδικα ελέγχονται ως προς τη λειτουργικότητα
+- Οι ενημερώσεις μεταφράσεων διεκπεραιώνονται αυτόματα από το GitHub Actions
 
-## Σύστημα Μετάφρασης
+## Σύστημα μετάφρασης
 
-**ΣΗΜΑΝΤΙΚΟ:** Αυτό το αποθετήριο χρησιμοποιεί αυτοματοποιημένη μετάφραση μέσω GitHub Actions.
+**ΣΗΜΑΝΤΙΚΟ:** Αυτό το αποθετήριο χρησιμοποιεί αυτοματοποιημένη μετάφραση μέσω του GitHub Actions.
 
-- Οι μεταφράσεις βρίσκονται στο φάκελο `/translations/` (πάνω από 50 γλώσσες)
-- Αυτοματοποιημένη μέσω ροής εργασίας `co-op-translator.yml`
-- **ΜΗΝ επεξεργάζεστε χειροκίνητα αρχεία μετάφρασης** - θα αντικατασταθούν
-- Επεξεργαστείτε μόνο αρχεία πηγαίου κώδικα στα αγγλικά στη ρίζα και στους φακέλους ενοτήτων
-- Οι μεταφράσεις δημιουργούνται αυτόματα κατά το push στο κλάδο `main`
+- Οι μεταφράσεις βρίσκονται στον κατάλογο `/translations/` directory (50+ γλώσσες)
+- Αυτοματοποιούνται μέσω της ροής εργασίας `co-op-translator.yml` workflow
+- **ΜΗΝ επεξεργάζεστε μη αυτόματα τα αρχεία μετάφρασης** - θα αντικατασταθούν
+- Επεξεργάζεστε μόνο τα αγγλικά αρχεία προέλευσης στη ρίζα και στους καταλόγους των ενοτήτων
+- Οι μεταφράσεις δημιουργούνται αυτόματα κατά το push στον κλάδο `main` branch
 
-## Ενσωμάτωση Foundry Local
+## Ενσωμάτωση του Foundry Local
 
-Τα περισσότερα δείγματα της Ενότητας 08 απαιτούν το Microsoft Foundry Local να εκτελείται.
+Τα περισσότερα δείγματα του Module08 απαιτούν να εκτελείται το Microsoft Foundry Local.
 
-### Εγκατάσταση & Ρύθμιση
+### Εγκατάσταση και ρύθμιση
 
-**Εγκατάσταση Foundry Local:**
+**Εγκαταστήστε το Foundry Local:**
 ```bash
 # Windows
 winget install Microsoft.FoundryLocal
@@ -404,295 +419,298 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**Εγκατάσταση Python SDK:**
+**Εγκαταστήστε το Python SDK:**
 ```bash
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-### Εκκίνηση Foundry Local
+### Εκκίνηση του Foundry Local
 ```bash
-# Εκκίνηση υπηρεσίας και εκτέλεση μοντέλου (κατεβάζει αυτόματα αν χρειαστεί)
-foundry model run phi-3.5-mini
+# Start the runtime and run a small model from the current catalog
+foundry run qwen3-0.6b
 
-# Ή χρησιμοποιήστε ψευδώνυμα μοντέλων για αυτόματη βελτιστοποίηση υλικού
-foundry model run phi-4-mini
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-coder-0.5b
+# Check service status
+foundry server status
 
-# Έλεγχος κατάστασης υπηρεσίας
-foundry service status
-
-# Λίστα διαθέσιμων μοντέλων
-foundry model ls
+# List available models
+foundry model list
 ```
 
-### Χρήση SDK (Python)
+### Χρήση του SDK (Python)
 ```python
-from foundry_local import FoundryLocalManager
-import openai
-
-# Χρησιμοποιήστε το ψευδώνυμο μοντέλου για αυτόματη βελτιστοποίηση υλικού
-alias = "phi-4-mini"
-
-# Δημιουργήστε διαχειριστή (εκκινεί αυτόματα την υπηρεσία και φορτώνει το μοντέλο)
-manager = FoundryLocalManager(alias)
-
-# Διαμορφώστε τον πελάτη OpenAI για την τοπική υπηρεσία Foundry
-client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+from foundry_local_sdk import (
+    ChatSession,
+    Configuration,
+    FoundryLocalManager,
+    MessageItem,
+    Request,
+    TextItem,
 )
 
-# Χρησιμοποιήστε το μοντέλο
-response = client.chat.completions.create(
-    model=manager.get_model_info(alias).id,
-    messages=[{"role": "user", "content": "Hello!"}]
-)
+FoundryLocalManager.initialize(Configuration(app_name="EdgeAIForBeginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise RuntimeError("The qwen3-0.6b alias is not available in this catalog.")
+model.download()
+model.load()
+
+with ChatSession(model) as session:
+    with Request().add_item(MessageItem.user("Hello!")) as request:
+        with session.process_request(request) as response:
+            for item in response:
+                if isinstance(item, TextItem):
+                    print(item.text)
+
+model.unload()
+manager.close()
 ```
 
-### Επαλήθευση Foundry Local
+### Επαλήθευση του Foundry Local
 ```bash
-# Κατάσταση υπηρεσίας και τελικό σημείο
-foundry service status
+# Service status and endpoint
+foundry server status
 
-# Καταχώριση φορτωμένων μοντέλων (REST API)
-curl http://localhost:<port>/v1/models
+# List loaded models (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 
-# Σημείωση: Η θύρα εμφανίζεται κατά την εκτέλεση 'foundry service status'
+# Note: Port is displayed when running 'foundry server status'
 ```
 
-### Μεταβλητές Περιβάλλοντος για τα Δείγματα
+### Μεταβλητές περιβάλλοντος για δείγματα
 
 Τα περισσότερα δείγματα χρησιμοποιούν αυτές τις μεταβλητές περιβάλλοντος:
 ```bash
-# Τοπική διαμόρφωση Foundry
-# Σημείωση: Το SDK (FoundryLocalManager) ανιχνεύει αυτόματα το σημείο τερματισμού
-set MODEL=phi-4-mini  # ή phi-3.5-mini, qwen2.5-0.5b, qwen2.5-coder-0.5b
-set API_KEY=            # Δεν απαιτείται για τοπική χρήση
+# Foundry Local configuration
+# Model alias used by the local samples
+set MODEL=qwen3-0.6b
+# The in-process SDK does not require an API key. HTTP samples may use a
+# placeholder key when they explicitly start the optional local web service.
+set API_KEY=none
 
-# Χειροκίνητο σημείο τερματισμού (αν δεν χρησιμοποιείται το SDK)
-# Η θύρα εμφανίζεται μέσω της 'foundry service status'
-set BASE_URL=http://localhost:<port>
+# Optional HTTP endpoint (only for samples using the web service).
+# Replace PORT with the port reported by the running service.
+set BASE_URL=http://localhost:PORT
 
-# Για εναλλακτικό Azure OpenAI (προαιρετικό)
-set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
-set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
+# Microsoft Foundry project clients use this endpoint with Microsoft Entra ID.
+set FOUNDRY_PROJECT_ENDPOINT=https://your-resource.services.ai.azure.com/api/projects/your-project
+
+# OpenAI-compatible Microsoft Foundry endpoints accept a key or bearer token.
+set AZURE_INFERENCE_CREDENTIAL=your-key-or-token
 ```
 
-**Σημείωση**: Όταν χρησιμοποιείτε το `FoundryLocalManager`, το SDK διαχειρίζεται αυτόματα την ανίχνευση υπηρεσίας και τη φόρτωση μοντέλων. Τα ψευδώνυμα μοντέλων (π.χ. `phi-3.5-mini`) εξασφαλίζουν ότι επιλέγεται η καλύτερη παραλλαγή για το υλικό σας.
+**Σημείωση**: Το Foundry Local SDK 2.5.0 εκτελεί την εξαγωγή συμπερασμάτων εντός της διεργασίας από προεπιλογή. Τα δείγματα που χρησιμοποιούν HTTP συμβατό με το OpenAI πρέπει να εκκινούν ρητά την προαιρετική υπηρεσία web και να χρησιμοποιούν τη διεύθυνση URL που αναφέρει. Τα ψευδώνυμα καταλόγου και οι διαθέσιμες παραλλαγές εξαρτώνται από το υλικό και μπορεί να αλλάξουν με τον χρόνο. Το πακέτο Python κατατάσσεται ως Alpha· το CLI ως Preview.
 
-## Κατασκευή και Ανάπτυξη
+## Δόμηση και ανάπτυξη
 
-### Ανάπτυξη Περιεχομένου
+### Ανάπτυξη περιεχομένου
 
-Αυτό το αποθετήριο περιέχει κυρίως τεκμηρίωση - δεν απαιτείται διαδικασία κατασκευής για το περιεχόμενο.
+Αυτό το αποθετήριο αποτελεί κυρίως τεκμηρίωση - δεν απαιτείται διαδικασία δόμησης για το περιεχόμενο.
 
-### Κατασκευή Εφαρμογών Δειγμάτων
+### Δόμηση εφαρμογών-δειγμάτων
 
-**Εφαρμογή Electron (Module08/samples/08):**
+**Εφαρμογή Electron (Module08/δείγματα/08):**
 ```bash
 cd Module08/samples/08
 
-# Έκδοση ανάπτυξης
+# Development build
 npm run dev
 
-# Έκδοση παραγωγής
+# Production build
 npm run build
 
-# Δημιουργία εγκαταστάτη για Windows
+# Create Windows installer
 npm run dist
 
-# Δημιουργία φορητού εκτελέσιμου αρχείου
+# Create portable executable
 npm run pack
 ```
 
 **Δείγματα Python:**
-Δεν υπάρχει διαδικασία κατασκευής - τα δείγματα τρέχουν απευθείας με τον διερμηνέα Python.
+Δεν απαιτείται διαδικασία δόμησης - τα δείγματα εκτελούνται απευθείας με τον διερμηνευτή Python.
 
-## Συνηθισμένα Προβλήματα και Αντιμετώπιση
+## Συνήθη προβλήματα και αντιμετώπιση
 
-> **Συμβουλή**: Ελέγξτε τα [Προβλήματα GitHub](https://github.com/microsoft/edgeai-for-beginners/issues) για γνωστά ζητήματα και λύσεις.
+> **Συμβουλή**: Ελέγξτε τα [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues) για γνωστά προβλήματα και λύσεις.
 
-### Κρίσιμα Προβλήματα (Μπλοκαριστικά)
+### Κρίσιμα προβλήματα (Αποκλειστικά)
 
-#### Το Foundry Local δεν Εκτελείται
+#### Το Foundry Local δεν εκτελείται
 **Πρόβλημα:** Τα δείγματα αποτυγχάνουν με σφάλματα σύνδεσης
 
 **Λύση:**
 ```bash
-# Ελέγξτε αν η υπηρεσία λειτουργεί
-foundry service status
+# Check if service is running
+foundry server status
 
-# Ξεκινήστε την υπηρεσία με ένα μοντέλο
-foundry model run phi-4-mini
+# Start service with a model
+foundry run qwen3-0.6b
 
-# Ή ξεκινήστε ρητά την υπηρεσία
-foundry service start
+# Or explicitly start service
+foundry server start
 
-# Λίστα με φορτωμένα μοντέλα
-foundry model ls
+# List loaded models
+foundry model list
 
-# Επαληθεύστε μέσω REST API (θύρα εμφανίζεται στο 'foundry service status')
-curl http://localhost:<port>/v1/models
+# Verify via REST API (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 ```
 
-### Συνηθισμένα Προβλήματα (Μέτρια)
+### Συνήθη προβλήματα (Μέτρια)
 
-#### Προβλήματα Python Virtual Environment
-**Πρόβλημα:** Σφάλματα εισαγωγής module
+#### Προβλήματα εικονικού περιβάλλοντος Python
+**Πρόβλημα:** Σφάλματα εισαγωγής λειτουργικών μονάδων
 
 **Λύση:**
 ```bash
-# Βεβαιωθείτε ότι έχει ενεργοποιηθεί το εικονικό περιβάλλον
+# Ensure virtual environment is activated
 # Windows
 .venv\Scripts\activate
 # macOS/Linux
 source .venv/bin/activate
 
-# Επανεγκαταστήστε τις εξαρτήσεις
+# Reinstall dependencies
 pip install -r requirements.txt
 ```
 
-#### Προβλήματα Κατασκευής Electron
-**Πρόβλημα:** Αποτυχίες `npm install` ή build
+#### Προβλήματα δόμησης Electron
+**Πρόβλημα:** Αποτυχίες του npm install ή της δόμησης
 
 **Λύση:**
 ```bash
 cd Module08/samples/08
-# Καθαρή εγκατάσταση
+# Clean install
 npm run clean
 rm -rf node_modules package-lock.json
 npm install
 ```
 
-### Προβλήματα Ροής Εργασίας (Μικρά)
+### Προβλήματα ροής εργασίας (Μικρά)
 
-#### Σύγκρουση Ροής Εργασίας Μετάφρασης
-**Πρόβλημα:** Το PR μετάφρασης συγκρούεται με τις αλλαγές σας
+#### Συγκρούσεις στη ροή εργασίας μετάφρασης
+**Πρόβλημα:** Σύγκρουση του αιτήματος έλξης μετάφρασης με τις αλλαγές σας
 
 **Λύση:**
-- Επεξεργαστείτε μόνο αρχεία πηγαίου αγγλικού κώδικα
-- Αφήστε τη ροή εργασίας αυτοματοποιημένης μετάφρασης να διαχειριστεί τις μεταφράσεις
-- Εάν παρουσιαστούν συγκρούσεις, συγχωνεύστε το `main` στο branch σας μετά τη συγχώνευση των μεταφράσεων
+- Επεξεργάζεστε μόνο τα αγγλικά αρχεία προέλευσης
+- Αφήστε τη ροή εργασίας αυτοματοποιημένης μετάφρασης να χειριστεί τις μεταφράσεις
+- Αν προκύψουν συγκρούσεις, συγχωνεύστε το `main` στον κλάδο σας αφού συγχωνευτούν οι μεταφράσεις
 
-#### Αποτυχίες Λήψης Μοντέλου
+#### Αποτυχίες λήψης μοντέλων
 **Πρόβλημα:** Το Foundry Local αποτυγχάνει να κατεβάσει μοντέλα
 
 **Λύση:**
 ```bash
-# Ελέγξτε τη σύνδεση στο διαδίκτυο
-# Καθαρίστε την κρυφή μνήμη του μοντέλου και δοκιμάστε ξανά
-foundry model remove <model-alias>
-foundry model run <model-alias>
+# Check internet connectivity
+# Clear model cache and retry
+foundry cache remove <model-alias>
+foundry run <model-alias>
 
-# Ελέγξτε τον διαθέσιμο χώρο στο δίσκο (τα μοντέλα μπορεί να είναι 2-16GB)
-# Επαληθεύστε ότι οι ρυθμίσεις του τείχους προστασίας επιτρέπουν τα ληφθέντα αρχεία
+# Check available disk space (models can be 2-16GB)
+# Verify firewall settings allow downloads
 ```
 
-## Πρόσθετοι Πόροι
+## Πρόσθετοι πόροι
 
-### Μονοπάτια Μάθησης
-- **Μονοπάτι Αρχαρίων:** Ενότητες 01-02 (7-9 ώρες)
-- **Μονοπάτι Μεσαίου Επιπέδου:** Ενότητες 03-04 (9-11 ώρες)
-- **Προχωρημένο Μονοπάτι:** Ενότητες 05-07 (12-15 ώρες)
-- **Εξειδικευμένο Μονοπάτι:** Ενότητα 08 (8-10 ώρες)
-- **Πρακτικό Εργαστήριο:** Υλικά εργαστηρίου (6-8 ώρες)
+### Διαδρομές μάθησης
+- **Διαδρομή αρχαρίων:** Ενότητες 01-02 (7-9 ώρες)
+- **Ενδιάμεση διαδρομή:** Ενότητες 03-04 (9-11 ώρες)
+- **Προχωρημένη διαδρομή:** Ενότητες 05-07 (12-15 ώρες)
+- **Διαδρομή ειδικών:** Ενότητα 08 (8-10 ώρες)
+- **Πρακτικό εργαστήριο:** Υλικό εργαστηρίου (6-8 ώρες)
 
-### Κύριο Περιεχόμενο Ενοτήτων
-- **Ενότητα 01:** Βασικές αρχές EdgeAI και πραγματικές μελέτες περιπτώσεων
-- **Ενότητα 02:** Οικογένειες Μικρών Γλωσσικών Μοντέλων (SLM) και αρχιτεκτονικές
-- **Ενότητα 03:** Στρατηγικές τοπικής και cloud ανάπτυξης
-- **Ενότητα 04:** Βελτιστοποίηση μοντέλων με πολλαπλά πλαίσια (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
-- **Ενότητα 05:** SLMOps - επιχειρησιακές λειτουργίες παραγωγής
-- **Ενότητα 06:** Πράκτορες AI και κλήση λειτουργιών
-- **Ενότητα 07:** Υλοποιήσεις ειδικές για πλατφόρμες
-- **Ενότητα 08:** Εργαλειοθήκη Foundry Local με 10 ολοκληρωμένα δείγματα
+### Βασικό περιεχόμενο ενοτήτων
+- **Module01:** Βασικές αρχές EdgeAI και μελέτες περιπτώσεων από τον πραγματικό κόσμο
+- **Module02:** Μικρών Γλωσσικών Μοντέλων (SLM) οικογένειες και αρχιτεκτονικές
+- **Module03:** Στρατηγικές τοπικής ανάπτυξης και ανάπτυξης στο cloud
+- **Module04:** Βελτιστοποίηση μοντέλων με πολλαπλά frameworks (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
+- **Module05:** SLMOps - λειτουργίες παραγωγής
+- **Module06:** Πράκτορες AI και κλήση συναρτήσεων
+- **Module07:** Υλοποιήσεις ειδικές για κάθε πλατφόρμα
+- **Module08:** Εργαλειοθήκη Foundry Local με 10 ολοκληρωμένα παραδείγματα
 
-### Εξωτερικές Εξαρτήσεις
-- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - Τοπική εκτέλεση μοντέλων AI συμβατή με OpenAI API
+### Εξωτερικές εξαρτήσεις
+- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - Περιβάλλον εκτέλεσης μοντέλων AI τοπικά, με API συμβατό με το OpenAI
   - [Τεκμηρίωση](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-  - [Python SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/python)
+  - [Python SDK 2.5.0](https://github.com/microsoft/Foundry-Local/blob/releases/rel-2.5.0/sdk_v2/python/README.md)
   - [JavaScript SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/javascript)
 - [Llama.cpp](https://github.com/ggml-org/llama.cpp) - Πλαίσιο βελτιστοποίησης
 - [Microsoft Olive](https://microsoft.github.io/Olive/) - Εργαλειοθήκη βελτιστοποίησης μοντέλων
 - [OpenVINO](https://docs.openvino.ai/) - Εργαλειοθήκη βελτιστοποίησης της Intel
 
-## Σημειώσεις Ειδικά για το Έργο
+## Σημειώσεις ειδικές για το έργο
 
-### Εφαρμογές Δειγμάτων Ενότητας 08
+### Δείγματα εφαρμογών του Module08
 
-Το αποθετήριο περιλαμβάνει 10 ολοκληρωμένες εφαρμογές δειγμάτων:
+Το αποθετήριο περιλαμβάνει 10 ολοκληρωμένα δείγματα εφαρμογών:
 
-1. **01-REST Chat Quickstart** - Βασική ενσωμάτωση OpenAI SDK
-2. **02-OpenAI SDK Integration** - Προχωρημένες λειτουργίες SDK
+1. **01-REST Chat Quickstart** - Βασική ενσωμάτωση του OpenAI SDK
+2. **02-OpenAI SDK Integration** - Προηγμένες δυνατότητες SDK
 3. **03-Model Discovery & Benchmarking** - Εργαλεία σύγκρισης μοντέλων
-4. **04-Chainlit RAG Application** - Παραγωγή με υποστήριξη ανάκτησης
+4. **04-Chainlit RAG Application** - Δημιουργία με επαυξημένη ανάκτηση
 5. **05-Multi-Agent Orchestration** - Βασικός συντονισμός πρακτόρων
-6. **06-Models-as-Tools Router** - Έξυπνος προσανατολισμός μοντέλων
-7. **07-Direct API Client** - Χαμηλού επιπέδου ενσωμάτωση API
-8. **08-Windows 11 Chat App** - Εφαρμογή desktop Electron εγγενής για Windows 11
-9. **09-Advanced Multi-Agent System** - Σύνθετη ορχήστρωση πρακτόρων
-10. **10-Foundry Tools Framework** - Ενσωμάτωση LangChain/Semantic Kernel
+6. **06-Models-as-Tools Router** - Έξυπνη δρομολόγηση μοντέλων
+7. **07-Direct API Client** - Ενσωμάτωση API χαμηλού επιπέδου
+8. **08-Windows 11 Chat App** - Εγγενής εφαρμογή υπολογιστή Electron
+9. **09-Advanced Multi-Agent System** - Σύνθετος συντονισμός πρακτόρων
+10. **10-Foundry Tools Framework** - LangChain/Ενσωμάτωση με το Semantic Kernel
 
-### Εφαρμογές Δειγμάτων Εργαστηρίου
+### Δείγματα εφαρμογών του Workshop
 
+Το Workshop περιλαμβάνει 6 σταδιακά μαθήματα με πρακτικές υλοποιήσεις:
 
-Το Εργαστήριο περιλαμβάνει 6 προοδευτικές συνεδρίες με πρακτικές υλοποιήσεις:
+1. **Συνεδρία 01** - Εκκίνηση συνομιλίας με ενσωμάτωση του Foundry Local
+2. **Συνεδρία 02** - Αγωγός RAG και αξιολόγηση με το RAGAS
+3. **Συνεδρία 03** - Συγκριτική αξιολόγηση μοντέλων ανοιχτού κώδικα
+4. **Συνεδρία 04** - Σύγκριση και επιλογή μοντέλων
+5. **Συνεδρία 05** - Συστήματα συντονισμού πολλαπλών πρακτόρων
+6. **Συνεδρία 06** - Δρομολόγηση μοντέλων και διαχείριση αγωγών
 
-1. **Συνεδρία 01** - Εκκίνηση συνομιλίας με ενσωμάτωση Foundry Local
-2. **Συνεδρία 02** - Σωλήνας RAG και αξιολόγηση με RAGAS
-3. **Συνεδρία 03** - Σύγκριση μοντέλων ανοιχτού κώδικα
-4. **Συνεδρία 04** - Σύγκριση και επιλογή μοντέλου
-5. **Συνεδρία 05** - Συστήματα ορχήστρωσης πολλαπλών πρακτόρων
-6. **Συνεδρία 06** - Δρομολόγηση μοντέλου και διαχείριση σωλήνα
+Κάθε δείγμα παρουσιάζει διαφορετικές πτυχές της ανάπτυξης Edge AI με το Foundry Local.
 
-Κάθε παράδειγμα δείχνει διαφορετικές πτυχές της ανάπτυξης Edge AI με το Foundry Local.
+### Παράγοντες απόδοσης
 
-### Επιπτώσεις στην Απόδοση
+- Τα SLM είναι βελτιστοποιημένα για ανάπτυξη σε edge συσκευές (2-16GB RAM)
+- Η τοπική εξαγωγή συμπερασμάτων παρέχει χρόνους απόκρισης 50-500ms
+- Οι τεχνικές κβαντοποίησης επιτυγχάνουν μείωση μεγέθους κατά 75% με διατήρηση του 85% της απόδοσης
+- Δυνατότητες συνομιλίας σε πραγματικό χρόνο με τοπικά μοντέλα
 
-- Τα SLM είναι βελτιστοποιημένα για ανάπτυξη στο edge (2-16GB RAM)
-- Η τοπική επαγωγή παρέχει χρόνους απόκρισης 50-500ms
-- Τεχνικές ποσοτικοποίησης επιτυγχάνουν 75% μείωση μεγέθους με διατήρηση 85% της απόδοσης
-- Δυνατότητες επικοινωνίας σε πραγματικό χρόνο με τοπικά μοντέλα
-
-### Ασφάλεια και Απόρρητο
+### Ασφάλεια και απόρρητο
 
 - Όλη η επεξεργασία γίνεται τοπικά - δεν αποστέλλονται δεδομένα στο cloud
-- Κατάλληλο για εφαρμογές ευαίσθητες στο απόρρητο (υγεία, χρηματοοικονομικά)
-- Συμμορφώνεται με απαιτήσεις κυριαρχίας δεδομένων
-- To Foundry Local τρέχει αποκλειστικά σε τοπικό υλικό
+- Κατάλληλο για εφαρμογές ευαίσθητες ως προς το απόρρητο (υγειονομική περίθαλψη, χρηματοοικονομικά)
+- Καλύπτει τις απαιτήσεις κυριαρχίας δεδομένων
+- Το Foundry Local εκτελείται εξ ολοκλήρου σε τοπικό υλικό
 
-## Λήψη Βοήθειας
+## Λήψη βοήθειας
 
 ### Τεκμηρίωση
 
 - **Κύριο README**: [README.md](README.md) - Επισκόπηση αποθετηρίου και διαδρομές μάθησης
-- **Οδηγός Μελέτης**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - Πόροι μάθησης και χρονοδιάγραμμα
+- **Οδηγός μελέτης**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - Εκπαιδευτικοί πόροι και χρονοδιάγραμμα
 - **Υποστήριξη**: [SUPPORT.md](SUPPORT.md) - Πώς να λάβετε βοήθεια
-- **Ασφάλεια**: [SECURITY.md](SECURITY.md) - Αναφορά ζητημάτων ασφαλείας
+- **Ασφάλεια**: [SECURITY.md](SECURITY.md) - Αναφορά ζητημάτων ασφάλειας
 
-### Υποστήριξη Κοινότητας
+### Υποστήριξη κοινότητας
 
-- **Ζητήματα GitHub**: [Αναφορά σφαλμάτων ή αιτήματα λειτουργιών](https://github.com/microsoft/edgeai-for-beginners/issues)
+- **Ζητήματα GitHub**: [Αναφέρετε σφάλματα ή ζητήστε νέες δυνατότητες](https://github.com/microsoft/edgeai-for-beginners/issues)
 - **Συζητήσεις GitHub**: [Κάντε ερωτήσεις και μοιραστείτε ιδέες](https://github.com/microsoft/edgeai-for-beginners/discussions)
 - **Ζητήματα Foundry Local**: [Τεχνικά ζητήματα με το Foundry Local](https://github.com/microsoft/Foundry-Local/issues)
 
 ### Επικοινωνία
 
-- **Υπεύθυνοι Συντήρησης**: Δείτε [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
-- **Ζητήματα Ασφάλειας**: Ακολουθήστε υπεύθυνη αποκάλυψη στο [SECURITY.md](SECURITY.md)
-- **Υποστήριξη Microsoft**: Για υποστήριξη επιχειρήσεων, επικοινωνήστε με την υπηρεσία πελατών Microsoft
+- **Υπεύθυνοι συντήρησης**: Δείτε το [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
+- **Ζητήματα ασφάλειας**: Ακολουθήστε την υπεύθυνη διαδικασία γνωστοποίησης στο [SECURITY.md](SECURITY.md)
+- **Υποστήριξη Microsoft**: Για εταιρική υποστήριξη, επικοινωνήστε με την εξυπηρέτηση πελατών της Microsoft
 
-### Πρόσθετοι Πόροι
+### Πρόσθετοι πόροι
 
-- **Microsoft Learn**: [Διαδρομές μάθησης AI και Μηχανικής Μάθησης](https://learn.microsoft.com/training/browse/?products=ai-services)
-- **Τεκμηρίωση Foundry Local**: [Επίσημα Έγγραφα](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-- **Δείγματα Κοινότητας**: Ελέγξτε τις [Συζητήσεις GitHub](https://github.com/microsoft/edgeai-for-beginners/discussions) για συμβολές της κοινότητας
+- **Microsoft Learn**: [Διαδρομές μάθησης για AI και μηχανική μάθηση](https://learn.microsoft.com/training/browse/?products=ai-services)
+- **Τεκμηρίωση Foundry Local**: [Επίσημη τεκμηρίωση](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
+- **Δείγματα κοινότητας**: Ελέγξτε τις [Συζητήσεις GitHub](https://github.com/microsoft/edgeai-for-beginners/discussions) για συνεισφορές της κοινότητας
 
 ---
 
-**Αυτό είναι ένα εκπαιδευτικό αποθετήριο που εστιάζει στη διδασκαλία της ανάπτυξης Edge AI. Το κύριο μοτίβο συνεισφοράς είναι η βελτίωση εκπαιδευτικού περιεχομένου και η προσθήκη/βελτίωση δειγμάτων εφαρμογών που παρουσιάζουν έννοιες Edge AI.**
+**Αυτό είναι ένα εκπαιδευτικό αποθετήριο που εστιάζει στη διδασκαλία της ανάπτυξης Edge AI. Ο κύριος τρόπος συνεισφοράς είναι η βελτίωση του εκπαιδευτικού περιεχομένου και η προσθήκη/και η βελτίωση δειγμάτων εφαρμογών που παρουσιάζουν έννοιες του Edge AI.**
 
 ---
 
