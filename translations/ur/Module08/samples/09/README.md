@@ -1,10 +1,10 @@
-# ملٹی ایجنٹ آرکسٹریشن سسٹم - فاؤنڈری لوکل
+# ملٹی ایجنٹ آرکیسٹریشن سسٹم - Foundry Local
 
-ایک جدید ملٹی ایجنٹ سسٹم جو مائیکروسافٹ فاؤنڈری لوکل کے ذریعے چلایا جاتا ہے، جو ذہین ایجنٹ کوآرڈینیشن، مخصوص کاموں کی تقسیم، اور مشترکہ مسئلہ حل کرنے کے نمونوں کو ظاہر کرتا ہے۔
+Microsoft Foundry Local سے تقویت یافتہ ایک جدید ملٹی ایجنٹ سسٹم، جو ذہین ایجنٹ کوآرڈینیشن، مخصوص کاموں کی تفویض اور باہمی اشتراک سے مسائل حل کرنے کے طریقوں کا مظاہرہ کرتا ہے۔
 
 ## جائزہ
 
-یہ نمونہ دکھاتا ہے کہ فاؤنڈری لوکل کا استعمال کرتے ہوئے پیچیدہ AI ایجنٹ سسٹمز کیسے بنائے جا سکتے ہیں، مائیکروسافٹ کے آفیشل پیٹرنز کو فنکشن کالنگ، ایجنٹ آرکسٹریشن، اور مشترکہ AI ورک فلو کے لیے نافذ کرتے ہوئے۔
+یہ نمونہ دکھاتا ہے کہ Foundry Local استعمال کرتے ہوئے جدید AI ایجنٹ سسٹم کیسے بنائے جائیں، اور اس میں Microsoft کے فنکشن کالنگ، ایجنٹ آرکیسٹریشن اور باہمی اشتراک پر مبنی AI ورک فلو کے سرکاری طریقے نافذ کیے گئے ہیں۔
 
 ## آرکیٹیکچر
 
@@ -34,54 +34,51 @@
 ## اہم خصوصیات
 
 ### 🤖 **ذہین ایجنٹ کوآرڈینیشن**
-- متحرک کاموں کا تجزیہ اور ایجنٹ کا انتخاب
-- خودکار کاموں کی تقسیم
-- نتائج کا مجموعہ اور ترکیب
-- ایجنٹ کے درمیان مواصلاتی پروٹوکول
+- کاموں کا متحرک تجزیہ اور ایجنٹ کا انتخاب
+- کام کے بوجھ کی خودکار تقسیم
+- نتائج کا یکجا کرنا اور ترکیب
+- ایجنٹس کے درمیان رابطے کے پروٹوکول
 
 ### 🔧 **خصوصی ایجنٹ کی اقسام**
-- **کوڈ ایکسپرٹ**: پروگرامنگ، ڈیبگنگ، کوڈ کا جائزہ
-- **ڈیٹا اینالسٹ**: ڈیٹا پروسیسنگ، ویژولائزیشن، بصیرت
-- **ریسرچ اسسٹنٹ**: معلومات جمع کرنا، خلاصہ بنانا
-- **رائٹنگ اسپیشلسٹ**: مواد تخلیق، ترمیم، دستاویزات
-- **پرابلم سولور**: پیچیدہ استدلال، فیصلہ سازی
+- **کوڈ ماہر**: پروگرامنگ، ڈیبگنگ، کوڈ کا جائزہ
+- **ڈیٹا تجزیہ کار**: ڈیٹا پراسیسنگ، تصور کاری، بصیرتیں
+- **تحقیقی معاون**: معلومات جمع کرنا، خلاصہ سازی
+- **تحریری ماہر**: مواد تخلیق کرنا، تدوین، دستاویز نویسی
+- **مسئلہ حل کرنے والا**: پیچیدہ استدلال، فیصلہ سازی
 
 ### ⚡ **جدید فنکشن کالنگ**
-- مائیکروسافٹ فاؤنڈری لوکل فنکشن کالنگ پیٹرنز
-- ٹائپ سیف ٹول ڈیفینیشنز
-- خودکار پیرامیٹر کی توثیق
-- غلطیوں کا انتظام اور بحالی
-- ٹول چیننگ اور کمپوزیشن
+- Microsoft Foundry Local کے فنکشن کالنگ کے طریقے
+- ٹائپ سے محفوظ ٹول کی تعریفیں
+- پیرامیٹرز کی خودکار توثیق
+- خرابیوں سے نمٹنا اور بحالی
+- ٹولز کی زنجیربندی اور ترکیب
 
-### 🎯 **سمارٹ ٹاسک روٹنگ**
-- ارادے کی درجہ بندی اور تجزیہ
-- ایجنٹ کی صلاحیتوں کا میل
-- لوڈ بیلنسنگ اور اصلاح
-- فال بیک اور ریڈنڈنسی ہینڈلنگ
+### 🎯 **ذہین کام کی روٹنگ**
+- مقصد کی درجہ بندی اور تجزیہ
+- ایجنٹ کی صلاحیتوں سے مطابقت
+- لوڈ کی متوازن تقسیم اور اصلاح
+- متبادل طریقوں اور اضافی نظام کی مدد سے خرابیوں سے نمٹنا
 
-## ضروریات
+## پیشگی تقاضے
 
-### سسٹم کی ضروریات
-- **پائتھون**: 3.9+ کے ساتھ asyncio سپورٹ
-- **میموری**: متعدد ایجنٹس کے لیے 16GB+ تجویز کردہ
-- **اسٹوریج**: متعدد ماڈلز کے لیے 15GB+
-- **CPU/GPU**: ملٹی کور پروسیسر، GPU تجویز کردہ
+### سسٹم کے تقاضے
+- **Python**: asyncio کی معاونت کے ساتھ 3.11–3.13
+- **میموری**: متعدد ایجنٹس کے لیے 16GB یا اس سے زیادہ تجویز کردہ
+- **اسٹوریج**: متعدد ماڈلز کے لیے 15GB یا اس سے زیادہ
+- **CPU/GPU**: ملٹی کور پروسیسر؛ GPU تجویز کردہ
 
-### انحصارات
+### انحصار
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
-### فاؤنڈری لوکل سیٹ اپ
+### Foundry Local کی ترتیب
 ```powershell
 # Install and verify Foundry Local
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# Download recommended models for agents
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# The SDK resolves, downloads, and loads each selected catalog alias when the sample starts.
 ```
 
 ## فوری آغاز
@@ -94,8 +91,8 @@ from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 orchestrator = AgentOrchestrator()
 
 # Add specialized agents
-await orchestrator.add_agent(CodeAgent("phi-4-mini"))
-await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
+await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
+await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
 
 # Execute a complex task
 result = await orchestrator.execute_task(
@@ -105,7 +102,7 @@ result = await orchestrator.execute_task(
 print(result.summary)
 ```
 
-### 2. کسٹم ایجنٹ کی تخلیق
+### 2. حسبِ ضرورت ایجنٹ بنانا
 ```python
 from agentic_system import BaseAgent, tool
 
@@ -129,7 +126,7 @@ agent = DataAnalystAgent("qwen2.5-0.5b")
 result = await agent.analyze_dataset("sales_data.csv", "trend_analysis")
 ```
 
-### 3. فنکشن کالنگ انٹیگریشن
+### 3. فنکشن کالنگ کا انضمام
 ```python
 # Define tools following Microsoft patterns
 tools = [
@@ -208,9 +205,9 @@ orchestrator.register_tools(tools)
     └── test_integration.py    # Integration tests
 ```
 
-## ایجنٹ کی اقسام کی تفصیل
+## ایجنٹ کی اقسام کی تفصیلی وضاحت
 
-### 1. کوڈ ایکسپرٹ ایجنٹ
+### 1. کوڈ ماہر ایجنٹ
 ```python
 class CodeAgent(BaseAgent):
     """Expert in programming, debugging, and code review."""
@@ -233,7 +230,7 @@ class CodeAgent(BaseAgent):
         """Perform comprehensive code review."""
 ```
 
-### 2. ریسرچ اسسٹنٹ ایجنٹ
+### 2. تحقیقی معاون ایجنٹ
 ```python
 class ResearchAgent(BaseAgent):
     """Specialized in information gathering and analysis."""
@@ -256,7 +253,7 @@ class ResearchAgent(BaseAgent):
         """Verify factual claims."""
 ```
 
-### 3. ڈیٹا اینالسس ایجنٹ
+### 3. ڈیٹا تجزیہ ایجنٹ
 ```python
 class DataAgent(BaseAgent):
     """Expert in data processing and analysis."""
@@ -279,9 +276,9 @@ class DataAgent(BaseAgent):
         """Perform statistical tests."""
 ```
 
-## آرکسٹریشن پیٹرنز
+## آرکیسٹریشن کے طریقے
 
-### 1. ترتیب وار ورک فلو
+### 1. سلسلہ وار ورک فلو
 ```python
 # Define a sequential workflow
 workflow = orchestrator.create_workflow("sequential")
@@ -293,7 +290,7 @@ workflow.add_step("test", CodeAgent, "create_tests")
 result = await workflow.execute("Build a REST API for user management")
 ```
 
-### 2. متوازی عملدرآمد
+### 2. متوازی اجرا
 ```python
 # Execute tasks in parallel
 parallel_tasks = [
@@ -306,7 +303,7 @@ results = await orchestrator.execute_parallel(parallel_tasks)
 synthesized = await orchestrator.synthesize_results(results)
 ```
 
-### 3. متحرک ایجنٹ کا انتخاب
+### 3. ایجنٹ کا متحرک انتخاب
 ```python
 # Automatic agent selection based on task analysis
 task = "Create a machine learning model to predict customer churn"
@@ -318,9 +315,9 @@ selected_agents = await orchestrator.analyze_task_requirements(task)
 result = await orchestrator.execute_with_agents(task, selected_agents)
 ```
 
-## فنکشن کالنگ انٹیگریشن
+## فنکشن کالنگ کا انضمام
 
-### مائیکروسافٹ فاؤنڈری لوکل پیٹرنز
+### Microsoft Foundry Local کے طریقے
 ```python
 # Define tools following Microsoft's function calling schema
 def define_foundry_tools():
@@ -355,27 +352,39 @@ def define_foundry_tools():
     ]
 
 # Integration with Foundry Local
+from foundry_local_sdk import Configuration, FoundryLocalManager
+
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-09"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+
 async def setup_function_calling():
     tools = define_foundry_tools()
     
-    # Configure Foundry Local for function calling
-    client = openai.OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
+    # Use the resolved variant ID for OpenAI-compatible requests.
+    client = openai.AsyncOpenAI(
+        base_url=f"{manager.urls[0]}/v1",
+        api_key="none"
     )
     
     # Use tools in conversation
     response = await client.chat.completions.create(
-        model=manager.get_model_info("phi-4-mini").id,
+        model=model.id,
         messages=[
             {"role": "user", "content": "Analyze this Python code for quality issues"}
         ],
         tools=[{"type": "function", "function": tool} for tool in tools],
         tool_choice="auto"
     )
+    await client.close()
+
+# After all calls finish: manager.stop_web_service(); model.unload(); manager.close()
 ```
 
-## جدید کوآرڈینیشن خصوصیات
+## جدید کوآرڈینیشن کی خصوصیات
 
 ### 1. سیاق و سباق کا انتظام
 ```python
@@ -424,14 +433,14 @@ class QualityController:
 
 ## کارکردگی کی اصلاح
 
-### 1. ماڈل لوڈ بیلنسنگ
+### 1. ماڈل لوڈ کی متوازن تقسیم
 ```python
 # Distribute models across agents for optimal resource usage
 model_allocation = {
-    "code_tasks": "phi-4-mini",
-    "research_tasks": "qwen2.5-coder-0.5b", 
+    "code_tasks": "qwen3-0.6b",
+    "research_tasks": "qwen2.5-0.5b",
     "analysis_tasks": "phi-3.5-mini",
-    "general_tasks": "phi-4-mini"
+    "general_tasks": "qwen3-0.6b"
 }
 
 orchestrator.configure_model_allocation(model_allocation)
@@ -450,7 +459,7 @@ cache_config = {
 orchestrator.configure_caching(cache_config)
 ```
 
-### 3. ہم وقتی عملدرآمد
+### 3. بیک وقت اجرا
 ```python
 # Optimize for parallel processing
 concurrency_config = {
@@ -465,15 +474,15 @@ orchestrator.configure_concurrency(concurrency_config)
 
 ## استعمال کی مثالیں
 
-### مثال 1: سافٹ ویئر ڈیولپمنٹ ورک فلو
+### مثال 1: سافٹ ویئر ڈویلپمنٹ ورک فلو
 ```python
 async def software_development_workflow():
     """Complete software development using multiple agents."""
     
     # Initialize orchestrator with specialized agents
     orchestrator = AgentOrchestrator()
-    await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
-    await orchestrator.add_agent(CodeAgent("phi-4-mini"))
+    await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
+    await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
     await orchestrator.add_agent(DataAgent("phi-3.5-mini"))
     
     # Define the development task
@@ -555,20 +564,20 @@ async def collaborative_problem_solving():
     return action_plan
 ```
 
-## ترتیب اور حسب ضرورت
+## ترتیب اور تخصیص
 
 ### ایجنٹ کی ترتیب
 ```python
 # Configure individual agents
 agent_configs = {
     "CodeAgent": {
-        "model": "phi-4-mini",
+        "model": "qwen3-0.6b",
         "temperature": 0.3,
         "max_tokens": 2000,
         "specialization_level": "expert"
     },
     "ResearchAgent": {
-        "model": "qwen2.5-coder-0.5b",
+        "model": "qwen2.5-0.5b",
         "temperature": 0.7,
         "max_tokens": 1500,
         "research_depth": "comprehensive"
@@ -578,7 +587,7 @@ agent_configs = {
 orchestrator.configure_agents(agent_configs)
 ```
 
-### ورک فلو کی حسب ضرورت
+### ورک فلو کی تخصیص
 ```python
 # Custom workflow definitions
 custom_workflows = {
@@ -603,7 +612,7 @@ orchestrator.register_workflows(custom_workflows)
 
 ## نگرانی اور تجزیات
 
-### کارکردگی کی ٹریکنگ
+### کارکردگی کی نگرانی
 ```python
 # Monitor orchestrator performance
 metrics = await orchestrator.get_performance_metrics()
@@ -613,7 +622,7 @@ print(f"Success Rate: {metrics.success_rate}%")
 print(f"Agent Utilization: {metrics.agent_utilization}")
 ```
 
-### معیار کے میٹرکس
+### معیار کے پیمانے
 ```python
 # Track output quality
 quality_report = await orchestrator.generate_quality_report()
@@ -624,46 +633,50 @@ print(f"Completeness: {quality_report.completeness_score}")
 
 ## سیکھنے کے نتائج
 
-اس نمونے کو مکمل کرنے کے بعد آپ سمجھ جائیں گے:
+یہ نمونہ مکمل کرنے کے بعد، آپ درج ذیل باتیں سمجھ سکیں گے:
 
-1. **ملٹی ایجنٹ سسٹم آرکیٹیکچر**
-   - ایجنٹ کوآرڈینیشن پیٹرنز
-   - کاموں کی تقسیم کی حکمت عملی
-   - نتائج کی ترکیب کی تکنیک
+1. **ملٹی ایجنٹ سسٹم کا آرکیٹیکچر**
+   - ایجنٹ کوآرڈینیشن کے طریقے
+   - کام تقسیم کرنے کی حکمتِ عملیاں
+   - نتائج کی ترکیب کی تکنیکیں
    - ایجنٹس کے درمیان سیاق و سباق کا انتظام
 
-2. **مائیکروسافٹ فاؤنڈری لوکل انٹیگریشن**
+2. **Microsoft Foundry Local کا انضمام**
    - فنکشن کالنگ کا نفاذ
-   - ٹول انٹیگریشن پیٹرنز
-   - ملٹی ماڈل آرکسٹریشن
+   - ٹولز کے انضمام کے طریقے
+   - متعدد ماڈلز کی آرکیسٹریشن
    - کارکردگی کی اصلاح
 
-3. **جدید AI آرکسٹریشن**
-   - ورک فلو ڈیزائن اور عملدرآمد
-   - معیار کی یقین دہانی کے طریقے
-   - غلطیوں کا انتظام اور بحالی
-   - توسیع پذیری کے پہلو
+3. **جدید AI آرکیسٹریشن**
+   - ورک فلو کی تیاری اور اجرا
+   - معیار کی یقین دہانی کے طریقۂ کار
+   - خرابیوں سے نمٹنا اور بحالی
+   - قابلِ توسیع ہونے سے متعلق امور
 
-4. **پروڈکشن سسٹم ڈیزائن**
+4. **پروڈکشن سسٹم کا ڈیزائن**
    - نگرانی اور تجزیات
    - ترتیب کا انتظام
    - سیکیورٹی کے بہترین طریقے
-   - کارکردگی کی ٹیوننگ
+   - کارکردگی کو بہتر بنانا
 
-## اگلے اقدامات
+## اگلے مراحل
 
-- **نمونہ 10**: فاؤنڈری لوکل بطور ٹولز انٹیگریشن
-- **جدید موضوعات**: کسٹم ایجنٹ کی ترقی
+- **نمونہ 10**: Foundry Local کو ٹولز کے طور پر استعمال کرنے کا انضمام
+- **جدید موضوعات**: حسبِ ضرورت ایجنٹ کی تیاری
 - **توسیع**: تقسیم شدہ ایجنٹ سسٹمز
-- **انٹیگریشن**: انٹرپرائز ورک فلو انٹیگریشن
+- **انضمام**: انٹرپرائز ورک فلو کا انضمام
 
 ## تعاون
 
-شراکت کے ہدایات کے لیے مرکزی ریپوزٹری گائیڈ لائنز دیکھیں۔
+تعاون سے متعلق ہدایات کے لیے مرکزی ذخیرے کی رہنما ہدایات دیکھیں۔
 
 ## لائسنس
 
-یہ نمونہ مائیکروسافٹ فاؤنڈری لوکل پروجیکٹ کے لائسنس کے مطابق ہے۔
+یہ نمونہ Microsoft Foundry Local پروجیکٹ کے ہی لائسنس کے تحت ہے۔
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ڈس کلیمر**:
+یہ دستاویز AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) کے ذریعے ترجمہ کی گئی ہے۔ جبکہ ہم درستگی کے لیے کوشاں ہیں، براہ کرم اس بات سے آگاہ رہیں کہ خودکار ترجمے میں غلطیاں یا عدم درستیاں ہو سکتی ہیں۔ اصل دستاویز اپنے مادری زبان میں مستند ماخذ سمجھی جائے گی۔ حساس معلومات کے لیے پیشہ ور انسانی ترجمہ کی سفارش کی جاتی ہے۔ اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تشریح کی ذمہ داری ہم قبول نہیں کرتے۔
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

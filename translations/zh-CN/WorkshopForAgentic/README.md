@@ -43,11 +43,11 @@
 ## 你需要准备
 
 ### 软件清单 ✅
-- **Python 3.10+**（你的编程语言）
-- **Ollama**（在本地运行 AI 模型）
-- **VS Code**（你的代码编辑器）
-- **Python 扩展**（让 VS Code 更智能）
-- **Git**（用于获取代码）
+- **Python 3.11+** (你的编程语言)
+- **Ollama** (在你的电脑上运行 AI 模型)
+- **VS Code** (你的代码编辑器)
+- **Python 扩展** (让 VS Code 更智能)
+- **Git** (用于获取代码)
 
 ### 硬件检查 💻
 - **能运行吗？**：8GB 内存，10GB 剩余空间（可用但较慢）
@@ -58,13 +58,13 @@
 
 ### 第1步：安装 Python
 
-确保你已安装 Python 3.10 或更高版本：
+请确保你使用的是 Python 3.11 或更高版本：
 
 ```bash
 python --version
-# 应显示 Python 3.10.x 或更高版本
+# Should show Python 3.11.x or higher
 ```
-  
+
 没装 Python？到 [python.org](https://python.org) 下载 — 完全免费！
 
 ### 第2步：获取 Ollama（你的 AI 模型引擎）
@@ -76,7 +76,7 @@ python --version
 ```bash
 ollama --version
 ```
-  
+
 ### 第3步：下载你的 AI 大脑 🧠
 
 现在下载 Qwen-3-8B 模型（就像雇佣你的第一个 AI 助手）：
@@ -84,7 +84,7 @@ ollama --version
 ```bash
 ollama pull qwen3:8b
 ```
-  
+
 *这可能需要几分钟。正好喝杯咖啡休息下！☕*
 
 ### 第4步：安装 VS Code
@@ -107,10 +107,19 @@ ollama pull qwen3:8b
 安装研讨会所需的所有依赖包：
 
 ```bash
-pip install -r ./Installations/requirements.txt -U
+python -m pip install -r WorkshopForAgentic/code/Installations/requirements.txt
 ```
-  
+
 *这会安装 Microsoft Agent Framework 和所有必备库。拿杯咖啡，首次安装可能要等几分钟！☕*
+
+请从仓库根目录运行此命令。requirements 文件锁定了兼容的 Agent Framework
+和 Ollama Python 版本；DevUI 和 Ollama 集成是预览版软件包。
+复制 `WorkshopForAgentic/code/.env.example` 到 `WorkshopForAgentic/code/.env`
+并将 `OLLAMA_CHAT_MODEL_ID` 设置为 `qwen3:8b`，该模型列在
+[Ollama 模型库](https://ollama.com/library/qwen3)。搜索示例
+还需要在 `OLLAMA_API_KEY`：网页搜索是一项托管的
+服务，会将搜索查询发送到 Ollama，即使聊天是在本地运行的。
+切勿提交你的密钥。运行示例前，请先启动 Ollama 服务器。
 
 ## 研讨会说明
 
@@ -145,5 +154,5 @@ MIT 许可证 — 创造酷炫东西，分享它，让世界更美好！🌍
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **免责声明**：
-本文件使用人工智能翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 进行翻译。虽然我们力求准确，但请注意自动翻译可能存在错误或不准确之处。请将原始语言版本视为权威来源。对于重要信息，建议采用专业人工翻译。因使用本翻译而产生的任何误解或误释，我们概不负责。
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

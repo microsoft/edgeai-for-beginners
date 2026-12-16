@@ -1,6 +1,6 @@
-# ورکشاپ نمونے - فوری حوالہ کارڈ
+# ورکشاپ کے نمونے - فوری حوالہ کارڈ
 
-**آخری اپ ڈیٹ**: 8 اکتوبر، 2025
+**آخری تازہ کاری**: 8 اکتوبر، 2025
 
 ---
 
@@ -8,8 +8,8 @@
 
 ```bash
 # 1. Ensure Foundry Local is running
-foundry service status
-foundry model run phi-4-mini
+foundry server status
+foundry run qwen3-0.6b
 
 # 2. Install dependencies
 pip install -r Workshop/requirements.txt
@@ -24,15 +24,15 @@ python -m session01.chat_bootstrap "What is edge AI?"
 ## 📂 نمونوں کا جائزہ
 
 | سیشن | نمونہ | مقصد | وقت |
-|------|-------|-------|------|
-| 01 | `chat_bootstrap.py` | بنیادی چیٹ + اسٹریمنگ | ~30 سیکنڈ |
-| 02 | `rag_pipeline.py` | RAG ایمبیڈنگ کے ساتھ | ~45 سیکنڈ |
-| 02 | `rag_eval_ragas.py` | RAG کا جائزہ | ~60 سیکنڈ |
-| 03 | `benchmark_oss_models.py` | ماڈل بینچ مارکنگ | ~2 منٹ |
+|---------|--------|---------|------|
+| 01 | `chat_bootstrap.py` | بنیادی چیٹ + اسٹریمِنگ | ~30 سیکنڈ |
+| 02 | `rag_pipeline.py` | ایمبیڈنگز کے ساتھ RAG | ~45 سیکنڈ |
+| 02 | `rag_eval_ragas.py` | RAG کی جانچ | ~60 سیکنڈ |
+| 03 | `benchmark_oss_models.py` | ماڈلز کی کارکردگی کا تقابل | ~2 منٹ |
 | 04 | `model_compare.py` | SLM بمقابلہ LLM | ~45 سیکنڈ |
 | 05 | `agents_orchestrator.py` | ملٹی ایجنٹ سسٹم | ~60 سیکنڈ |
-| 06 | `models_router.py` | ارادے کی رہنمائی | ~45 سیکنڈ |
-| 06 | `models_pipeline.py` | ملٹی اسٹیپ پائپ لائن | ~60 سیکنڈ |
+| 06 | `models_router.py` | ارادے کی روٹنگ | ~45 سیکنڈ |
+| 06 | `models_pipeline.py` | کثیر مرحلہ پائپ لائن | ~60 سیکنڈ |
 
 ---
 
@@ -41,32 +41,35 @@ python -m session01.chat_bootstrap "What is edge AI?"
 ### ضروری
 ```bash
 # Choose model
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
-# Override endpoint (optional)
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Connect to an existing service (optional)
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
+
+# Or bind the local SDK service to a custom port
+set FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Show token usage
 set SHOW_USAGE=1
 ```
 
-### سیشن کے مطابق
+### سیشن کے لحاظ سے
 ```bash
 # Session 02: RAG
 set RAG_QUESTION="What is local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 
 # Session 03: Benchmarking
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 set BENCH_STREAM=1
 
 # Session 04: Comparison
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 
 # Session 05: Agents
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_QUESTION="Why use edge AI?"
 
 # Session 06: Pipeline
@@ -98,17 +101,17 @@ python scripts/test_samples.py --verbose
 ### کنکشن کی خرابی
 ```bash
 # Check Foundry Local
-foundry service status
+foundry server status
 
 # Start if needed
-foundry service start
-foundry model run phi-4-mini
+foundry server start
+foundry run qwen3-0.6b
 ```
 
-### درآمد کی خرابی
+### امپورٹ کی خرابی
 ```bash
 # Install missing dependencies
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 
 # Or install all
 pip install -r Workshop/requirements.txt
@@ -117,16 +120,16 @@ pip install -r Workshop/requirements.txt
 ### ماڈل نہیں ملا
 ```bash
 # List available models
-foundry model ls
+foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 ```
 
 ### سست کارکردگی
 ```bash
 # Use smaller model
-set FOUNDRY_LOCAL_ALIAS=qwen2.5-0.5b
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
 # Reduce benchmark rounds
 set BENCH_ROUNDS=1
@@ -134,7 +137,7 @@ set BENCH_ROUNDS=1
 
 ---
 
-## 📖 عام نمونے
+## 📖 عام طریقے
 
 ### بنیادی چیٹ
 ```python
@@ -158,17 +161,17 @@ manager, client, model_id = get_client(
 )
 ```
 
-### خرابی کا انتظام
+### خرابیوں سے نمٹنا
 ```python
 try:
     manager, client, model_id = get_client(alias)
 except Exception as e:
     print(f"[ERROR] Failed: {e}")
-    print("[INFO] Check: foundry service status")
+    print("[INFO] Check: foundry server status")
     sys.exit(1)
 ```
 
-### اسٹریمنگ
+### اسٹریمِنگ
 ```python
 stream = client.chat.completions.create(
     model=model_id,
@@ -186,19 +189,20 @@ for chunk in stream:
 ## 📊 ماڈل کا انتخاب
 
 | ماڈل | سائز | بہترین استعمال | رفتار |
-|------|------|----------------|-------|
+|-------|------|----------|-------|
 | `qwen2.5-0.5b` | 0.5B | تیز درجہ بندی | ⚡⚡⚡ |
-| `qwen2.5-coder-0.5b` | 0.5B | فوری کوڈ جنریشن | ⚡⚡⚡ |
-| `gemma-2-2b` | 2B | تخلیقی تحریر | ⚡⚡ |
+| `qwen2.5-coder-0.5b` | 0.5B | فوری کوڈ سازی | ⚡⚡⚡ |
+| `qwen3-1.7b` | 1.7B | تخلیقی تحریر | ⚡⚡ |
 | `phi-3.5-mini` | 3.5B | کوڈ، ریفیکٹرنگ | ⚡⚡ |
-| `phi-4-mini` | 4B | عمومی، خلاصہ | ⚡⚡ |
+| `qwen3-0.6b` | 0.6B | عمومی استعمال، خلاصہ | ⚡⚡⚡ |
+| `phi-4-mini` | 4B | عمومی استعمال، خلاصہ | ⚡⚡ |
 | `qwen2.5-7b` | 7B | پیچیدہ استدلال | ⚡ |
 
 ---
 
 ## 🔗 وسائل
 
-- **SDK دستاویزات**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **SDK کی دستاویزات**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 - **فوری حوالہ**: `Workshop/FOUNDRY_SDK_QUICKREF.md`
 
 ---
@@ -206,25 +210,25 @@ for chunk in stream:
 ## 💡 تجاویز
 
 1. **کلائنٹس کو کیش کریں**: `workshop_utils` آپ کے لیے کیش کرتا ہے
-2. **چھوٹے ماڈلز استعمال کریں**: ٹیسٹنگ کے لیے `qwen2.5-0.5b` سے شروع کریں
-3. **استعمال کے اعدادوشمار فعال کریں**: ٹوکنز کو ٹریک کرنے کے لیے `SHOW_USAGE=1` سیٹ کریں
-4. **بیچ پروسیسنگ**: متعدد پرامپٹس کو ترتیب وار پروسیس کریں
-5. **کم سے کم ٹوکنز**: فوری جوابات کے لیے تاخیر کو کم کریں
+2. **چھوٹے ماڈلز استعمال کریں**: اس سے آغاز کریں `qwen3-0.6b` جانچ کے لیے
+3. **استعمال کے اعدادوشمار فعال کریں**: متعین کریں `SHOW_USAGE=1` ٹوکنز کا سراغ رکھنے کے لیے
+4. **بیچ پروسیسنگ**: متعدد پرامپٹس کو یکے بعد دیگرے پروسیس کریں
+5. **کم کریں max_tokens**: فوری جوابات کے لیے تاخیر کم کرتا ہے
 
 ---
 
 ## 🎯 نمونہ ورک فلو
 
-### سب کچھ جانچیں
+### ہر چیز کی جانچ کریں
 ```bash
 python scripts/validate_samples.py
 python scripts/test_samples.py --quick
 ```
 
-### ماڈلز کا بینچ مارک
+### ماڈلز کی کارکردگی کا تقابل کریں
 ```bash
 cd samples
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 python -m session03.benchmark_oss_models
 ```
@@ -245,18 +249,18 @@ python -m session05.agents_orchestrator
 
 ---
 
-**فوری مدد**: کسی بھی نمونے کو `--help` کے ساتھ `samples` ڈائریکٹری سے چلائیں یا ڈاکسٹرنگ چیک کریں:
+**فوری مدد**: کوئی بھی نمونہ اس کے ساتھ چلائیں `--help` سے `samples` ڈائریکٹری یا docstring دیکھیں:
 ```bash
 python -c "import session01.chat_bootstrap; help(session01.chat_bootstrap)"
 ```
 
 ---
 
-**تمام نمونے اکتوبر 2025 میں Foundry Local SDK بہترین طریقوں کے ساتھ اپ ڈیٹ کیے گئے** ✨
+**تمام نمونے اکتوبر 2025 میں Foundry Local SDK کے بہترین طریقوں کے مطابق تازہ کیے گئے** ✨
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ڈسکلیمر**:  
-یہ دستاویز AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) کا استعمال کرتے ہوئے ترجمہ کی گئی ہے۔ ہم درستگی کے لیے کوشش کرتے ہیں، لیکن براہ کرم آگاہ رہیں کہ خودکار ترجمے میں غلطیاں یا غیر درستیاں ہو سکتی ہیں۔ اصل دستاویز کو اس کی اصل زبان میں مستند ذریعہ سمجھا جانا چاہیے۔ اہم معلومات کے لیے، پیشہ ور انسانی ترجمہ کی سفارش کی جاتی ہے۔ ہم اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تشریح کے ذمہ دار نہیں ہیں۔
+**ڈس کلیمر**:
+یہ دستاویز AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) کے ذریعے ترجمہ کی گئی ہے۔ جبکہ ہم درستگی کے لیے کوشاں ہیں، براہ کرم اس بات سے آگاہ رہیں کہ خودکار ترجمے میں غلطیاں یا عدم درستیاں ہو سکتی ہیں۔ اصل دستاویز اپنے مادری زبان میں مستند ماخذ سمجھی جائے گی۔ حساس معلومات کے لیے پیشہ ور انسانی ترجمہ کی سفارش کی جاتی ہے۔ اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تشریح کی ذمہ داری ہم قبول نہیں کرتے۔
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

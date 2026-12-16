@@ -1,10 +1,10 @@
-# 多代理编排系统 - Foundry Local
+# 多智能体编排系统 - Foundry Local
 
-一个由 Microsoft Foundry Local 提供支持的高级多代理系统，展示了智能代理协调、专门任务分配以及协作问题解决模式。
+由 Microsoft Foundry Local 驱动的高级多智能体系统，展示了智能体协调、专业任务委派和协作式问题解决模式。
 
 ## 概述
 
-此示例展示了如何使用 Foundry Local 构建复杂的 AI 代理系统，实施微软官方的函数调用、代理编排和协作 AI 工作流模式。
+此示例展示如何使用 Foundry Local 构建复杂的 AI 智能体系统，并实现 Microsoft 官方的函数调用、智能体编排和协作式 AI 工作流模式。
 
 ## 架构
 
@@ -33,43 +33,43 @@
 
 ## 主要功能
 
-### 🤖 **智能代理协调**
-- 动态任务分析与代理选择
+### 🤖 <strong>智能体协调</strong>
+- 动态任务分析与智能体选择
 - 自动工作负载分配
-- 结果聚合与综合
-- 跨代理通信协议
+- 结果汇总与综合
+- 跨智能体通信协议
 
-### 🔧 **专门代理类型**
-- **代码专家**：编程、调试、代码审查
-- **数据分析师**：数据处理、可视化、洞察
-- **研究助理**：信息收集、总结
-- **写作专家**：内容创作、编辑、文档编写
-- **问题解决者**：复杂推理、决策制定
+### 🔧 <strong>专业智能体类型</strong>
+- <strong>代码专家</strong>: 编程、调试、代码审查
+- <strong>数据分析师</strong>: 数据处理、可视化、洞察
+- <strong>研究助理</strong>: 信息收集、摘要整理
+- <strong>写作专家</strong>: 内容创作、编辑、文档编写
+- <strong>问题解决专家</strong>: 复杂推理、决策
 
-### ⚡ **高级函数调用**
+### ⚡ <strong>高级函数调用</strong>
 - Microsoft Foundry Local 函数调用模式
 - 类型安全的工具定义
 - 自动参数验证
 - 错误处理与恢复
-- 工具链与组合
+- 工具链式调用与组合
 
-### 🎯 **智能任务路由**
+### 🎯 <strong>智能任务路由</strong>
 - 意图分类与分析
-- 代理能力匹配
+- 智能体能力匹配
 - 负载均衡与优化
 - 回退与冗余处理
 
-## 前提条件
+## 先决条件
 
 ### 系统要求
-- **Python**：3.9+，支持 asyncio
-- **内存**：建议 16GB+，适用于多个代理
-- **存储**：15GB+，适用于多个模型
-- **CPU/GPU**：多核处理器，建议使用 GPU
+- **Python**: 3.11–3.13，支持 asyncio
+- <strong>内存</strong>: 建议使用 16GB 以上，以支持多个智能体
+- <strong>存储空间</strong>: 多个模型需要 15GB 以上
+- **CPU/GPU**: 多核处理器，建议配备 GPU
 
 ### 依赖项
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
 ### Foundry Local 设置
@@ -78,15 +78,12 @@ pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# Download recommended models for agents
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# The SDK resolves, downloads, and loads each selected catalog alias when the sample starts.
 ```
 
-## 快速开始
+## 快速入门
 
-### 1. 基本多代理工作流
+### 1. 基本多智能体工作流
 ```python
 from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 
@@ -94,8 +91,8 @@ from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 orchestrator = AgentOrchestrator()
 
 # Add specialized agents
-await orchestrator.add_agent(CodeAgent("phi-4-mini"))
-await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
+await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
+await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
 
 # Execute a complex task
 result = await orchestrator.execute_task(
@@ -105,7 +102,7 @@ result = await orchestrator.execute_task(
 print(result.summary)
 ```
 
-### 2. 自定义代理创建
+### 2. 创建自定义智能体
 ```python
 from agentic_system import BaseAgent, tool
 
@@ -208,9 +205,9 @@ orchestrator.register_tools(tools)
     └── test_integration.py    # Integration tests
 ```
 
-## 代理类型深入解析
+## 深入了解智能体类型
 
-### 1. 代码专家代理
+### 1. 代码专家智能体
 ```python
 class CodeAgent(BaseAgent):
     """Expert in programming, debugging, and code review."""
@@ -233,7 +230,7 @@ class CodeAgent(BaseAgent):
         """Perform comprehensive code review."""
 ```
 
-### 2. 研究助理代理
+### 2. 研究助理智能体
 ```python
 class ResearchAgent(BaseAgent):
     """Specialized in information gathering and analysis."""
@@ -256,7 +253,7 @@ class ResearchAgent(BaseAgent):
         """Verify factual claims."""
 ```
 
-### 3. 数据分析代理
+### 3. 数据分析智能体
 ```python
 class DataAgent(BaseAgent):
     """Expert in data processing and analysis."""
@@ -306,7 +303,7 @@ results = await orchestrator.execute_parallel(parallel_tasks)
 synthesized = await orchestrator.synthesize_results(results)
 ```
 
-### 3. 动态代理选择
+### 3. 动态智能体选择
 ```python
 # Automatic agent selection based on task analysis
 task = "Create a machine learning model to predict customer churn"
@@ -355,24 +352,36 @@ def define_foundry_tools():
     ]
 
 # Integration with Foundry Local
+from foundry_local_sdk import Configuration, FoundryLocalManager
+
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-09"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+
 async def setup_function_calling():
     tools = define_foundry_tools()
     
-    # Configure Foundry Local for function calling
-    client = openai.OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
+    # Use the resolved variant ID for OpenAI-compatible requests.
+    client = openai.AsyncOpenAI(
+        base_url=f"{manager.urls[0]}/v1",
+        api_key="none"
     )
     
     # Use tools in conversation
     response = await client.chat.completions.create(
-        model=manager.get_model_info("phi-4-mini").id,
+        model=model.id,
         messages=[
             {"role": "user", "content": "Analyze this Python code for quality issues"}
         ],
         tools=[{"type": "function", "function": tool} for tool in tools],
         tool_choice="auto"
     )
+    await client.close()
+
+# After all calls finish: manager.stop_web_service(); model.unload(); manager.close()
 ```
 
 ## 高级协调功能
@@ -428,16 +437,16 @@ class QualityController:
 ```python
 # Distribute models across agents for optimal resource usage
 model_allocation = {
-    "code_tasks": "phi-4-mini",
-    "research_tasks": "qwen2.5-coder-0.5b", 
+    "code_tasks": "qwen3-0.6b",
+    "research_tasks": "qwen2.5-0.5b",
     "analysis_tasks": "phi-3.5-mini",
-    "general_tasks": "phi-4-mini"
+    "general_tasks": "qwen3-0.6b"
 }
 
 orchestrator.configure_model_allocation(model_allocation)
 ```
 
-### 2. 缓存与内存管理
+### 2. 缓存与内存
 ```python
 # Implement intelligent caching
 cache_config = {
@@ -472,8 +481,8 @@ async def software_development_workflow():
     
     # Initialize orchestrator with specialized agents
     orchestrator = AgentOrchestrator()
-    await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
-    await orchestrator.add_agent(CodeAgent("phi-4-mini"))
+    await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
+    await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
     await orchestrator.add_agent(DataAgent("phi-3.5-mini"))
     
     # Define the development task
@@ -522,7 +531,7 @@ async def comprehensive_research():
     return final_report
 ```
 
-### 示例 3：问题解决会议
+### 示例 3：问题解决会话
 ```python
 async def collaborative_problem_solving():
     """Multi-agent collaborative problem solving."""
@@ -555,20 +564,20 @@ async def collaborative_problem_solving():
     return action_plan
 ```
 
-## 配置与定制
+## 配置与自定义
 
-### 代理配置
+### 智能体配置
 ```python
 # Configure individual agents
 agent_configs = {
     "CodeAgent": {
-        "model": "phi-4-mini",
+        "model": "qwen3-0.6b",
         "temperature": 0.3,
         "max_tokens": 2000,
         "specialization_level": "expert"
     },
     "ResearchAgent": {
-        "model": "qwen2.5-coder-0.5b",
+        "model": "qwen2.5-0.5b",
         "temperature": 0.7,
         "max_tokens": 1500,
         "research_depth": "comprehensive"
@@ -578,7 +587,7 @@ agent_configs = {
 orchestrator.configure_agents(agent_configs)
 ```
 
-### 工作流定制
+### 工作流自定义
 ```python
 # Custom workflow definitions
 custom_workflows = {
@@ -624,13 +633,13 @@ print(f"Completeness: {quality_report.completeness_score}")
 
 ## 学习成果
 
-完成此示例后，您将了解：
+完成此示例后，你将了解：
 
-1. **多代理系统架构**
-   - 代理协调模式
+1. <strong>多智能体系统架构</strong>
+   - 智能体协调模式
    - 任务分配策略
    - 结果综合技术
-   - 跨代理上下文管理
+   - 跨智能体的上下文管理
 
 2. **Microsoft Foundry Local 集成**
    - 函数调用实现
@@ -642,28 +651,32 @@ print(f"Completeness: {quality_report.completeness_score}")
    - 工作流设计与执行
    - 质量保证机制
    - 错误处理与恢复
-   - 可扩展性考虑
+   - 可扩展性考量
 
-4. **生产系统设计**
+4. <strong>生产系统设计</strong>
    - 监控与分析
    - 配置管理
    - 安全最佳实践
    - 性能调优
 
-## 下一步
+## 后续步骤
 
-- **示例 10**：Foundry Local 作为工具集成
-- **高级主题**：自定义代理开发
-- **扩展**：分布式代理系统
-- **集成**：企业工作流集成
+- **示例 10**: 将 Foundry Local 集成为工具
+- <strong>高级主题</strong>: 自定义智能体开发
+- <strong>扩展</strong>: 分布式智能体系统
+- <strong>集成</strong>: 企业工作流集成
 
 ## 贡献
 
-请参阅主仓库指南以获取贡献说明。
+有关贡献说明，请参阅主仓库指南。
 
 ## 许可证
 
-此示例遵循 Microsoft Foundry Local 项目的相同许可证。
+此示例遵循与 Microsoft Foundry Local 项目相同的许可证。
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

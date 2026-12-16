@@ -1,49 +1,49 @@
 # AGENTS.md
 
-> **ایج ای آئی کے لیے ابتدائی افراد کے لیے ڈویلپر گائیڈ**
+> **EdgeAI for Beginners میں تعاون کے لیے ڈویلپرز کی رہنما کتاب**
 > 
-> یہ دستاویز ان ڈویلپرز، اے آئی ایجنٹس، اور شراکت داروں کے لیے جامع معلومات فراہم کرتی ہے جو اس ریپوزیٹری کے ساتھ کام کر رہے ہیں۔ اس میں سیٹ اپ، ترقیاتی ورک فلو، ٹیسٹنگ، اور بہترین طریقے شامل ہیں۔
+> یہ دستاویز اس ریپوزٹری کے ساتھ کام کرنے والے ڈویلپرز، AI ایجنٹس اور معاونین کے لیے جامع معلومات فراہم کرتی ہے۔ اس میں سیٹ اپ، ڈیولپمنٹ کے طریقۂ کار، ٹیسٹنگ اور بہترین طریقے شامل ہیں۔
 > 
-> **آخری اپ ڈیٹ**: 30 اکتوبر 2025 | **دستاویز ورژن**: 3.0
+> **آخری بار تازہ کاری**: 12 دسمبر 2026 | **دستاویز کا ورژن**: 3.1
 
-## فہرستِ مواد
+## فہرستِ مضامین
 
-- [پروجیکٹ کا جائزہ](../..)
-- [ریپوزیٹری کا ڈھانچہ](../..)
-- [ضروریات](../..)
-- [سیٹ اپ کمانڈز](../..)
-- [ترقیاتی ورک فلو](../..)
-- [ٹیسٹنگ ہدایات](../..)
-- [کوڈ اسٹائل گائیڈ لائنز](../..)
-- [پُل ریکویسٹ گائیڈ لائنز](../..)
-- [ترجمہ نظام](../..)
-- [فاؤنڈری لوکل انٹیگریشن](../..)
-- [بلڈ اور ڈیپلائمنٹ](../..)
-- [عام مسائل اور ان کے حل](../..)
-- [اضافی وسائل](../..)
-- [پروجیکٹ کے مخصوص نوٹس](../..)
-- [مدد حاصل کریں](../..)
+- [پروجیکٹ کا جائزہ](#project-overview)
+- [ریپوزٹری کی ساخت](#repository-structure)
+- [ضروری شرائط](#prerequisites)
+- [سیٹ اپ کے کمانڈز](#setup-commands)
+- [ڈیولپمنٹ کا طریقۂ کار](#development-workflow)
+- [ٹیسٹنگ کی ہدایات](#testing-instructions)
+- [کوڈ کے انداز کے رہنما اصول](#code-style-guidelines)
+- [پل ریکوئسٹ کے رہنما اصول](#pull-request-guidelines)
+- [ترجمے کا نظام](#translation-system)
+- [Foundry Local کا انضمام](#foundry-local-integration)
+- [بلڈ اور تعیناتی](#build-and-deployment)
+- [عام مسائل اور ان کا حل](#common-issues-and-troubleshooting)
+- [اضافی وسائل](#additional-resources)
+- [پروجیکٹ کے لیے مخصوص نوٹس](#project-specific-notes)
+- [مدد حاصل کریں](#getting-help)
 
 ## پروجیکٹ کا جائزہ
 
-ایج ای آئی فار بیگنرز ایک جامع تعلیمی ریپوزیٹری ہے جو چھوٹے لینگویج ماڈلز (SLMs) کے ساتھ ایج اے آئی ڈیولپمنٹ سکھاتی ہے۔ کورس میں ایج اے آئی کے بنیادی اصول، ماڈل ڈیپلائمنٹ، آپٹیمائزیشن تکنیک، اور پروڈکشن ریڈی امپلیمنٹیشن شامل ہیں، جو مائیکروسافٹ فاؤنڈری لوکل اور مختلف اے آئی فریم ورک استعمال کرتے ہیں۔
+EdgeAI for Beginners ایک جامع تعلیمی ریپوزٹری ہے جو Small Language Models کے ساتھ Edge AI کی ڈیولپمنٹ سکھاتی ہے (SLMs)۔ اس کورس میں EdgeAI کے بنیادی تصورات، ماڈل کی تعیناتی، اصلاح کی تکنیکیں، اور Microsoft Foundry Local اور مختلف AI فریم ورکس کے استعمال سے پروڈکشن کے لیے تیار نفاذ شامل ہیں۔
 
 **اہم ٹیکنالوجیز:**
-- Python 3.8+ (اے آئی/ایم ایل سیمپلز کے لیے بنیادی زبان)
-- .NET C# (اے آئی/ایم ایل سیمپلز)
-- JavaScript/Node.js with Electron (ڈیسک ٹاپ ایپلیکیشنز کے لیے)
+- عمومی نمونوں کے لیے Python 3.8+؛ Foundry Local SDK کے نمونوں کے لیے Python 3.11+
+- .NET C# (AI/ML کے نمونے)
+- JavaScript/Electron کے ساتھ Node.js (ڈیسک ٹاپ ایپلی کیشنز کے لیے)
 - Microsoft Foundry Local SDK
 - Microsoft Windows ML 
 - VSCode AI Toolkit
 - OpenAI SDK
-- AI فریم ورک: LangChain, Semantic Kernel, Chainlit
-- ماڈل آپٹیمائزیشن: Llama.cpp, Microsoft Olive, OpenVINO, Apple MLX
+- AI فریم ورکس: LangChain، Semantic Kernel، Chainlit
+- ماڈل کی اصلاح: Llama.cpp، Microsoft Olive، OpenVINO، Apple MLX
 
-**ریپوزیٹری کی قسم:** تعلیمی مواد کی ریپوزیٹری جس میں 8 ماڈیولز اور 10 جامع سیمپل ایپلیکیشنز شامل ہیں
+**ریپوزٹری کی قسم:** تعلیمی مواد کی ریپوزٹری، جس میں 8 ماڈیولز اور 10 جامع نمونہ ایپلی کیشنز شامل ہیں
 
-**آرکیٹیکچر:** ملٹی ماڈیول لرننگ پاتھ جس میں ایج اے آئی ڈیپلائمنٹ پیٹرنز کو عملی طور پر دکھایا گیا ہے
+**آرکیٹیکچر:** متعدد ماڈیولز پر مشتمل تعلیمی راستہ، جس میں Edge AI کی تعیناتی کے طریقوں کا مظاہرہ کرنے والے عملی نمونے شامل ہیں
 
-## ریپوزیٹری کا ڈھانچہ
+## ریپوزٹری کی ساخت
 
 ```
 edgeai-for-beginners/
@@ -66,38 +66,38 @@ edgeai-for-beginners/
 └── imgs/                  # Course images and assets
 ```
 
-## ضروریات
+## ضروری شرائط
 
-### مطلوبہ ٹولز
+### درکار ٹولز
 
-- **Python 3.8+** - اے آئی/ایم ایل سیمپلز اور نوٹ بکس کے لیے
-- **Node.js 16+** - الیکٹران سیمپل ایپلیکیشن کے لیے
+- **Python 3.11+** - Foundry Local SDK 2.5.0 کے نمونوں کے لیے؛ دیگر مثالوں کی اپنی ضروریات ہو سکتی ہیں
+- **Node.js 16+** - Electron نمونہ ایپلی کیشن کے لیے
 - **Git** - ورژن کنٹرول کے لیے
-- **Microsoft Foundry Local** - اے آئی ماڈلز کو لوکل چلانے کے لیے
+- **Microsoft Foundry Local** - AI ماڈلز مقامی طور پر چلانے کے لیے
 
 ### تجویز کردہ ٹولز
 
-- **Visual Studio Code** - Python، Jupyter، اور Pylance ایکسٹینشنز کے ساتھ
-- **Windows Terminal** - بہتر کمانڈ لائن تجربے کے لیے (ونڈوز صارفین)
-- **Docker** - کنٹینرائزڈ ڈیولپمنٹ کے لیے (اختیاری)
+- **Visual Studio Code** - Python، Jupyter اور Pylance ایکسٹینشنز کے ساتھ
+- **Windows Terminal** - کمانڈ لائن استعمال کرنے کے بہتر تجربے کے لیے (Windows استعمال کرنے والوں کے لیے)
+- **Docker** - کنٹینر میں ڈیولپمنٹ کے لیے (اختیاری)
 
 ### سسٹم کی ضروریات
 
-- **RAM**: کم از کم 8GB، ملٹی ماڈل سیناریوز کے لیے 16GB+ تجویز کردہ
-- **Storage**: ماڈلز اور ڈیپینڈنسیز کے لیے 10GB+ خالی جگہ
+- **RAM**: کم از کم 8GB؛ متعدد ماڈلز کے حالات کے لیے 16GB+ تجویز کیا جاتا ہے
+- **اسٹوریج**: ماڈلز اور انحصاروں کے لیے 10GB+ خالی جگہ
 - **OS**: Windows 10/11، macOS 11+، یا Linux (Ubuntu 20.04+)
-- **Hardware**: AVX2 سپورٹ کے ساتھ CPU؛ GPU (CUDA، Qualcomm NPU) اختیاری لیکن تجویز کردہ
+- **ہارڈویئر**: AVX2 سپورٹ والا CPU؛ GPU (CUDA، Qualcomm NPU) اختیاری، لیکن تجویز کردہ
 
-### علم کی ضروریات
+### علم سے متعلق ضروری شرائط
 
 - Python پروگرامنگ کی بنیادی سمجھ
-- کمانڈ لائن انٹرفیسز سے واقفیت
-- اے آئی/ایم ایل تصورات کی سمجھ (سیمپل ڈیولپمنٹ کے لیے)
-- Git ورک فلو اور پُل ریکویسٹ پروسیسز
+- کمانڈ لائن انٹرفیس سے واقفیت
+- AI کے تصورات کی سمجھ/ML کے تصورات (نمونے تیار کرنے کے لیے)
+- Git کے طریقۂ کار اور پل ریکوئسٹ کے مراحل
 
-## سیٹ اپ کمانڈز
+## سیٹ اپ کے کمانڈز
 
-### ریپوزیٹری سیٹ اپ
+### ریپوزٹری کا سیٹ اپ
 
 ```bash
 # Clone the repository
@@ -107,7 +107,7 @@ cd edgeai-for-beginners
 # No build step required - this is primarily an educational content repository
 ```
 
-### Python سیمپل سیٹ اپ (Module08 اور ورکشاپ سیمپلز)
+### Python نمونوں کا سیٹ اپ (Module08 اور Workshop کے نمونے)
 
 ```bash
 # Create and activate virtual environment
@@ -118,7 +118,7 @@ python -m venv .venv
 source .venv/bin/activate
 
 # Install Foundry Local SDK and dependencies
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install additional dependencies for Module08 samples
 cd Module08
@@ -129,7 +129,7 @@ cd ../Workshop
 pip install -r requirements.txt
 ```
 
-### Node.js سیمپل سیٹ اپ (سیمپل 08 - ونڈوز چیٹ ایپ)
+### Node.js نمونوں کا سیٹ اپ (نمونہ 08 - Windows Chat App)
 
 ```bash
 cd Module08/samples/08
@@ -145,63 +145,78 @@ npm run build
 npm run dist
 ```
 
-### فاؤنڈری لوکل سیٹ اپ
+### Foundry Local کا سیٹ اپ
 
-فاؤنڈری لوکل سیمپلز کو چلانے کے لیے ضروری ہے۔ آفیشل ریپوزیٹری سے ڈاؤنلوڈ اور انسٹال کریں:
+نمونے چلانے کے لیے Foundry Local درکار ہے۔ اسے سرکاری ریپوزٹری سے ڈاؤن لوڈ اور انسٹال کریں:
 
 **انسٹالیشن:**
 - **Windows**: `winget install Microsoft.FoundryLocal`
 - **macOS**: `brew tap microsoft/foundrylocal && brew install foundrylocal`
-- **Manual**: [ریلیز پیج](https://github.com/microsoft/Foundry-Local/releases) سے ڈاؤنلوڈ کریں
+- **دستی**: یہاں سے ڈاؤن لوڈ کریں [ریلیزز کا صفحہ](https://github.com/microsoft/Foundry-Local/releases)
 
-**کوئیک اسٹارٹ:**
+**فوری آغاز:**
 ```bash
-# Run your first model (auto-downloads if needed)
-foundry model run phi-4-mini
+# Run a small model in the current Foundry Local catalog
+foundry run qwen3-0.6b
 
 # List available models
-foundry model ls
+foundry model list
 
 # Check service status
-foundry service status
+foundry server status
 ```
 
-**نوٹ**: فاؤنڈری لوکل خود بخود آپ کے ہارڈویئر کے لیے بہترین ماڈل ویریئنٹ منتخب کرتا ہے (CUDA GPU، Qualcomm NPU، یا CPU)۔
+**نوٹ**: Foundry Local آپ کے ہارڈویئر کے لیے موزوں ترین ماڈل ویرینٹ خود منتخب کرتا ہے (CUDA GPU، Qualcomm NPU، یا CPU).
 
-## ترقیاتی ورک فلو
+### GA کی حیثیت اور API سے متعلق رہنمائی
 
-### مواد کی ترقی
+- Microsoft نے Foundry Local کو عام دستیابی کے لیے جاری کرنے کا اعلان کیا ہے، لیکن یہ نہ سمجھیں کہ ہر SDK یا ٹول کا لائف سائیکل بھی یکساں ہے۔ 2026-12-13 تک، تازہ ترین Python پیکیج `foundry-local-sdk` 2.5.0، PyPI پر Alpha کے طور پر درجہ بند ہے؛ اس سے پہلے کا 1.2.4 پیکیج بھی Alpha کے طور پر درجہ بند ہے۔ ان نمونوں کے لیے مخصوص 2.5.0 پیکیج استعمال کریں، لیکن اس کے Python API کو Alpha کہیں، جب تک کہ پیکیج کا سرکاری میٹا ڈیٹا GA ریلیز کی تصدیق نہ کرے۔
+- Foundry Local CLI کو Microsoft Learn میں Preview کہا گیا ہے۔ CLI کی تازہ ترین ریلیز `cli-preview-0.14.0`ہے؛ CLI کی ہدایات کو Preview کہیں، GA نہیں۔
+- کورس کی Azure کلاؤڈ مثالوں میں عام دستیابی والا Microsoft Foundry Models v1، OpenAI سے مطابقت رکھنے والا API استعمال ہوتا ہے۔ بنیادی URL کو `<resource-endpoint>/openai/v1/`پر سیٹ کریں؛ تاریخ والا `api-version` پیرامیٹر شامل نہ کریں۔ فی الحال کورس میں `azure-ai-projects`استعمال نہیں ہوتا، لہٰذا اسے غیر استعمال شدہ انحصار کے طور پر شامل نہ کریں۔
+- کورس کے ماحول میں OpenAI Python کلائنٹ کا کم از کم ورژن `3.68.0`ہے۔ اس کم از کم ورژن کو requirements فائلوں اور نوٹ بک کے انسٹالیشن سیلز میں یکساں رکھیں۔
 
-یہ ریپوزیٹری بنیادی طور پر **مارک ڈاؤن تعلیمی مواد** پر مشتمل ہے۔ تبدیلیاں کرتے وقت:
+حیثیت کے حوالے سے سرکاری ماخذ:
 
-1. مناسب ماڈیول ڈائریکٹریز میں `.md` فائلز کو ایڈٹ کریں
-2. موجودہ فارمیٹنگ پیٹرنز کی پیروی کریں
-3. کوڈ کے نمونے درست اور ٹیسٹ شدہ ہونے کو یقینی بنائیں
-4. اگر ضروری ہو تو متعلقہ ترجمہ شدہ مواد کو اپ ڈیٹ کریں (یا آٹومیشن کو اس کا خیال رکھنے دیں)
+- [Foundry Local کی GA کا اعلان](https://devblogs.microsoft.com/foundry/foundry-local-ga/)
+- [PyPI پر Foundry Local Python SDK](https://pypi.org/project/foundry-local-sdk/)
+- [Foundry Local CLI کا حوالہ](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+- [Microsoft Foundry Models v1 API کا لائف سائیکل](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
+- [PyPI پر OpenAI Python SDK](https://pypi.org/project/openai/)
 
-### سیمپل ایپلیکیشن ڈیولپمنٹ
+## ڈیولپمنٹ کا طریقۂ کار
 
-Module08 Python سیمپلز کے لیے (سیمپلز 01-07، 09-10):
+### مواد کی ڈیولپمنٹ
+
+اس ریپوزٹری میں بنیادی طور پر **Markdown پر مبنی تعلیمی مواد**. شامل ہے۔ تبدیلیاں کرتے وقت:
+
+1. متعلقہ ماڈیول ڈائریکٹریز میں موجود `.md` فائلوں میں ترمیم کریں
+2. موجودہ فارمیٹنگ کے انداز اپنائیں
+3. یقینی بنائیں کہ کوڈ کی مثالیں درست اور آزمودہ ہوں
+4. ضرورت پڑنے پر متعلقہ ترجمہ شدہ مواد بھی اپ ڈیٹ کریں (یا خودکاری کو یہ کام کرنے دیں)
+
+### نمونہ ایپلی کیشن کی ڈیولپمنٹ
+
+Module08 کے Python نمونوں کے لیے (نمونے 01-07، 09-10):
 ```bash
 cd Module08
 python samples/01/chat_quickstart.py "Test message"
 ```
 
-ورکشاپ Python سیمپلز کے لیے:
+Workshop کے Python نمونوں کے لیے:
 ```bash
 cd Workshop/samples/session01
 python chat_bootstrap.py "Test message"
 ```
 
-الیکٹران سیمپل (سیمپل 08) کے لیے:
+Electron نمونے کے لیے (نمونہ 08):
 ```bash
 cd Module08/samples/08
 npm run dev  # Development with hot reload
 ```
 
-### سیمپل ایپلیکیشنز کی ٹیسٹنگ
+### نمونہ ایپلی کیشنز کی ٹیسٹنگ
 
-Python سیمپلز کے لیے آٹومیٹڈ ٹیسٹس نہیں ہیں لیکن انہیں چلانے سے ویلیڈیٹ کیا جا سکتا ہے:
+Python نمونوں کے خودکار ٹیسٹ نہیں ہیں، لیکن انہیں چلا کر جانچا جا سکتا ہے:
 ```bash
 # Test basic chat functionality
 python samples/01/chat_quickstart.py "Hello"
@@ -211,7 +226,7 @@ set MODEL=phi-4-mini
 python samples/02/openai_sdk_client.py
 ```
 
-الیکٹران سیمپل کے پاس ٹیسٹ انفراسٹرکچر موجود ہے:
+Electron نمونے میں ٹیسٹ کا بنیادی ڈھانچہ موجود ہے:
 ```bash
 cd Module08/samples/08
 npm test           # Run unit tests
@@ -219,21 +234,21 @@ npm run test:e2e   # Run end-to-end tests
 npm run lint       # Check code style
 ```
 
-## ٹیسٹنگ ہدایات
+## ٹیسٹنگ کی ہدایات
 
-### مواد کی ویلیڈیشن
+### مواد کی توثیق
 
-ریپوزیٹری آٹومیٹڈ ترجمہ ورک فلو استعمال کرتی ہے۔ ترجموں کے لیے کوئی دستی ٹیسٹنگ ضروری نہیں۔
+یہ ریپوزٹری ترجمے کے خودکار طریقۂ کار استعمال کرتی ہے۔ ترجموں کے لیے دستی ٹیسٹنگ درکار نہیں۔
 
-**مواد کی تبدیلیوں کے لیے دستی ویلیڈیشن:**
-1. مارک ڈاؤن رینڈرنگ کا جائزہ لیں `.md` فائلز کو پریویو کر کے
-2. تمام لنکس کو درست ٹارگٹس کی طرف اشارہ کرنے کی تصدیق کریں
-3. دستاویز میں شامل کوڈ کے نمونوں کو ٹیسٹ کریں
-4. تصاویر کے صحیح طریقے سے لوڈ ہونے کو چیک کریں
+**مواد میں تبدیلیوں کی دستی توثیق:**
+1. پیش منظر میں دیکھ کر Markdown کی رینڈرنگ کا جائزہ لیں `.md` فائلیں
+2. تصدیق کریں کہ تمام لنکس درست اہداف کی طرف جاتے ہیں
+3. دستاویزات میں شامل کوڈ کے کسی بھی ٹکڑے کو آزمائیں
+4. تصدیق کریں کہ تصاویر درست طور پر لوڈ ہوتی ہیں
 
-### سیمپل ایپلیکیشنز کی ٹیسٹنگ
+### نمونہ ایپلی کیشنز کی ٹیسٹنگ
 
-**Module08/samples/08 (الیکٹران ایپ) کے پاس جامع ٹیسٹنگ موجود ہے:**
+**Module08/کے نمونے/08 (Electron ایپ) کی جامع ٹیسٹنگ موجود ہے:**
 ```bash
 cd Module08/samples/08
 
@@ -253,7 +268,7 @@ npm run test:e2e
 npm test -- --coverage
 ```
 
-**Python سیمپلز کو دستی طور پر ٹیسٹ کیا جانا چاہیے:**
+**Python نمونوں کو دستی طور پر ٹیسٹ کرنا چاہیے:**
 ```bash
 # Module08 samples
 python samples/01/chat_quickstart.py "Test prompt"
@@ -270,25 +285,25 @@ python validate_samples.py  # Validate syntax and imports
 python test_samples.py      # Run smoke tests
 ```
 
-## کوڈ اسٹائل گائیڈ لائنز
+## کوڈ کے انداز کے رہنما اصول
 
-### مارک ڈاؤن مواد
+### Markdown مواد
 
-- مستقل ہیڈنگ ہائیرارکی استعمال کریں (# عنوان کے لیے، ## اہم سیکشنز کے لیے، ### ذیلی سیکشنز کے لیے)
-- کوڈ بلاکس میں زبان کے اسپیسفائر شامل کریں: ```python, ```bash, ```javascript
-- ٹیبلز، لسٹس، اور ایمفیسس کے لیے موجودہ فارمیٹنگ کی پیروی کریں
-- لائنز کو پڑھنے کے قابل رکھیں (~80-100 کریکٹرز کا ہدف رکھیں، لیکن سخت نہیں)
-- اندرونی حوالوں کے لیے ریلیٹو لنکس استعمال کریں
+- عنوانات کی یکساں درجہ بندی استعمال کریں (# عنوان کے لیے، ## مرکزی حصوں کے لیے، ### ذیلی حصوں کے لیے)
+- زبان کی وضاحت کرنے والے مارکرز کے ساتھ کوڈ بلاکس شامل کریں: ```python, ```bash، ```javascript
+- ٹیبلز، فہرستوں اور نمایاں متن کے لیے موجودہ فارمیٹنگ اپنائیں
+- لائنیں پڑھنے کے قابل رکھیں (کوشش کریں کہ ~80-100 حروف کی ہوں، لیکن یہ سخت شرط نہیں)
+- اندرونی حوالوں کے لیے نسبتی لنکس استعمال کریں
 
-### Python کوڈ اسٹائل
+### Python کوڈ کا انداز
 
-- PEP 8 کنونشنز کی پیروی کریں
-- جہاں مناسب ہو ٹائپ ہنٹس استعمال کریں
-- فنکشنز اور کلاسز کے لیے ڈاکسٹرنگز شامل کریں
-- معنی خیز ویریبل نام استعمال کریں
-- فنکشنز کو مرکوز اور مختصر رکھیں
+- PEP 8 کے اصولوں پر عمل کریں
+- جہاں مناسب ہو، ٹائپ ہِنٹس استعمال کریں
+- فنکشنز اور کلاسز کے لیے ڈاک اسٹرنگز شامل کریں
+- معنی خیز متغیر نام استعمال کریں
+- فنکشنز کو مخصوص کام تک محدود اور مختصر رکھیں
 
-### JavaScript/Node.js کوڈ اسٹائل
+### JavaScript/Node.js کوڈ کا انداز
 
 ```bash
 # Electron sample follows ESLint configuration
@@ -298,33 +313,33 @@ npm run lint:fix    # Auto-fix style issues
 npm run format      # Format with Prettier
 ```
 
-**اہم کنونشنز:**
-- سیمپل 08 میں فراہم کردہ ESLint کنفیگریشن
-- کوڈ فارمیٹنگ کے لیے Prettier
-- جدید ES6+ سینٹیکس استعمال کریں
-- کوڈ بیس میں موجودہ پیٹرنز کی پیروی کریں
+**اہم اصول:**
+- نمونہ 08 میں ESLint کی ترتیب فراہم کی گئی ہے
+- کوڈ کی فارمیٹنگ کے لیے Prettier
+- جدید ES6+ نحو استعمال کریں
+- کوڈ بیس میں موجودہ انداز اپنائیں
 
-## پُل ریکویسٹ گائیڈ لائنز
+## پل ریکوئسٹ کے رہنما اصول
 
-### شراکت کا ورک فلو
+### تعاون کا طریقۂ کار
 
-1. **ریپوزیٹری کو فورک کریں** اور `main` سے ایک نئی برانچ بنائیں
-2. **اپنی تبدیلیاں کریں** کوڈ اسٹائل گائیڈ لائنز کی پیروی کرتے ہوئے
-3. **اوپر دی گئی ٹیسٹنگ ہدایات کے مطابق مکمل ٹیسٹ کریں**
-4. **واضح پیغامات کے ساتھ کمیٹ کریں** کنونشنل کمیٹس فارمیٹ کی پیروی کرتے ہوئے
-5. **اپنے فورک پر پش کریں** اور ایک پُل ریکویسٹ بنائیں
-6. **ریویو کے دوران مینٹینرز کے فیڈبیک کا جواب دیں**
+1. **ریپوزٹری کو فورک کریں** اور اس سے ایک نئی برانچ بنائیں `main`
+2. **اپنی تبدیلیاں کریں** اور کوڈ کے انداز کے رہنما اصولوں پر عمل کریں
+3. **اچھی طرح ٹیسٹ کریں** اور اوپر دی گئی ٹیسٹنگ ہدایات پر عمل کریں
+4. **واضح پیغامات کے ساتھ کمٹ کریں** اور Conventional Commits فارمیٹ اپنائیں
+5. **اپنے فورک میں پش کریں** اور پل ریکوئسٹ بنائیں
+6. **جائزے کے دوران مینٹینرز کی رائے کا جواب دیں** اور ان کی تجاویز پر عمل کریں
 
-### برانچ نام رکھنے کا کنونشن
+### برانچ کے نام رکھنے کا طریقہ
 
 - `feature/<module>-<description>` - نئی خصوصیات یا مواد کے لیے
 - `fix/<module>-<description>` - بگ فکسز کے لیے
 - `docs/<description>` - دستاویزات میں بہتری کے لیے
-- `refactor/<description>` - کوڈ ریفیکٹرنگ کے لیے
+- `refactor/<description>` - کوڈ کی ریفیکٹرنگ کے لیے
 
-### کمیٹ میسج فارمیٹ
+### کمٹ پیغام کا فارمیٹ
 
-[Conventional Commits](https://www.conventionalcommits.org/) کی پیروی کریں:
+اس پر عمل کریں: [Conventional Commits](https://www.conventionalcommits.org/):
 
 ```
 <type>(<scope>): <description>
@@ -341,7 +356,7 @@ docs(AGENTS): update Foundry Local setup instructions
 fix(samples/08): resolve Electron build issue
 ```
 
-### عنوان فارمیٹ
+### عنوان کا فارمیٹ
 ```
 [ModuleXX] Brief description of change
 ```
@@ -350,51 +365,51 @@ fix(samples/08): resolve Electron build issue
 [Module08/samples/XX] Description for sample changes
 ```
 
-### ضابطہ اخلاق
+### ضابطۂ اخلاق
 
-تمام شراکت داروں کو [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/) کی پیروی کرنی چاہیے۔ شراکت سے پہلے [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) کا جائزہ لیں۔
+تمام معاونین کے لیے ضروری ہے کہ وہ [Microsoft Open Source ضابطۂ اخلاق](https://opensource.microsoft.com/codeofconduct/)پر عمل کریں۔ براہِ کرم تعاون کرنے سے پہلے [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) کا جائزہ لیں۔
 
 ### جمع کرانے سے پہلے
 
-**مواد کی تبدیلیوں کے لیے:**
-- تمام ترمیم شدہ مارک ڈاؤن فائلز کا پریویو کریں
-- لنکس اور تصاویر کے کام کرنے کی تصدیق کریں
-- ٹائپوز اور گرامر کی غلطیوں کو چیک کریں
+**مواد میں تبدیلیوں کے لیے:**
+- ترمیم شدہ تمام Markdown فائلوں کا پیش منظر دیکھیں
+- تصدیق کریں کہ لنکس اور تصاویر درست کام کرتے ہیں
+- املا اور قواعد کی غلطیاں چیک کریں
 
-**سیمپل کوڈ کی تبدیلیوں کے لیے (Module08/samples/08):**
+**نمونہ کوڈ میں تبدیلیوں کے لیے (Module08/کے نمونے/08):**
 ```bash
 npm run lint
 npm test
 ```
 
-**Python سیمپل تبدیلیوں کے لیے:**
-- سیمپل کے کامیابی سے چلنے کی تصدیق کریں
-- ایرر ہینڈلنگ کے کام کرنے کی تصدیق کریں
-- فاؤنڈری لوکل کے ساتھ مطابقت چیک کریں
+**Python نمونوں میں تبدیلیوں کے لیے:**
+- ٹیسٹ کریں کہ نمونہ کامیابی سے چلتا ہے
+- تصدیق کریں کہ خرابیوں کا انتظام درست کام کرتا ہے
+- Foundry Local کے ساتھ مطابقت چیک کریں
 
-### ریویو پروسیس
+### جائزے کا عمل
 
-- تعلیمی مواد کی تبدیلیوں کو درستگی اور وضاحت کے لیے ریویو کیا جاتا ہے
-- کوڈ سیمپلز کو فعالیت کے لیے ٹیسٹ کیا جاتا ہے
-- ترجمہ اپ ڈیٹس کو GitHub Actions کے ذریعے خودکار طور پر ہینڈل کیا جاتا ہے
+- تعلیمی مواد کی درستگی اور وضاحت کے لیے جانچ کی جاتی ہے
+- کوڈ کے نمونوں کی فعالیت جانچی جاتی ہے
+- GitHub Actions ترجمے کی تازہ کاریوں کو خودکار طریقے سے سنبھالتا ہے
 
-## ترجمہ نظام
+## ترجمے کا نظام
 
-**اہم:** یہ ریپوزیٹری GitHub Actions کے ذریعے خودکار ترجمہ استعمال کرتی ہے۔
+**اہم:** یہ ریپوزٹری GitHub Actions کے ذریعے خودکار ترجمہ استعمال کرتی ہے۔
 
 - ترجمے `/translations/` ڈائریکٹری میں موجود ہیں (50+ زبانیں)
-- `co-op-translator.yml` ورک فلو کے ذریعے خودکار
-- **ترجمہ فائلز کو دستی طور پر ایڈٹ نہ کریں** - یہ اووررائٹ ہو جائیں گی
-- صرف روٹ اور ماڈیول ڈائریکٹریز میں موجود انگریزی سورس فائلز کو ایڈٹ کریں
-- ترجمے `main` برانچ پر پش کرنے پر خودکار طور پر جنریٹ ہوتے ہیں
+- اس ورک فلو کے ذریعے خودکار طور پر `co-op-translator.yml` چلائے جاتے ہیں
+- **ترجمے کی فائلوں میں دستی ترمیم نہ کریں** - یہ فائلیں اووررائٹ ہو جائیں گی
+- صرف روٹ اور ماڈیول ڈائریکٹریز میں موجود انگریزی ماخذ فائلوں میں ترمیم کریں
+- ترجمے خودکار طور پر اس برانچ میں پش کرنے پر تیار ہوتے ہیں: `main` برانچ
 
-## فاؤنڈری لوکل انٹیگریشن
+## Foundry Local کا انضمام
 
-زیادہ تر Module08 سیمپلز کے لیے Microsoft Foundry Local کا چلنا ضروری ہے۔
+Module08 کے زیادہ تر نمونوں کے لیے Microsoft Foundry Local کا چلنا ضروری ہے۔
 
 ### انسٹالیشن اور سیٹ اپ
 
-**فاؤنڈری لوکل انسٹال کریں:**
+**Foundry Local انسٹال کریں:**
 ```bash
 # Windows
 winget install Microsoft.FoundryLocal
@@ -406,91 +421,95 @@ brew install foundrylocal
 
 **Python SDK انسٹال کریں:**
 ```bash
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-### فاؤنڈری لوکل شروع کرنا
+### Foundry Local شروع کرنا
 ```bash
-# Start service and run a model (auto-downloads if needed)
-foundry model run phi-3.5-mini
-
-# Or use model aliases for automatic hardware optimization
-foundry model run phi-4-mini
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-coder-0.5b
+# Start the runtime and run a small model from the current catalog
+foundry run qwen3-0.6b
 
 # Check service status
-foundry service status
+foundry server status
 
 # List available models
-foundry model ls
+foundry model list
 ```
 
-### SDK استعمال (Python)
+### SDK کا استعمال (Python)
 ```python
-from foundry_local import FoundryLocalManager
-import openai
-
-# Use model alias for automatic hardware optimization
-alias = "phi-4-mini"
-
-# Create manager (auto-starts service and loads model)
-manager = FoundryLocalManager(alias)
-
-# Configure OpenAI client for local Foundry service
-client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+from foundry_local_sdk import (
+    ChatSession,
+    Configuration,
+    FoundryLocalManager,
+    MessageItem,
+    Request,
+    TextItem,
 )
 
-# Use the model
-response = client.chat.completions.create(
-    model=manager.get_model_info(alias).id,
-    messages=[{"role": "user", "content": "Hello!"}]
-)
+FoundryLocalManager.initialize(Configuration(app_name="EdgeAIForBeginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise RuntimeError("The qwen3-0.6b alias is not available in this catalog.")
+model.download()
+model.load()
+
+with ChatSession(model) as session:
+    with Request().add_item(MessageItem.user("Hello!")) as request:
+        with session.process_request(request) as response:
+            for item in response:
+                if isinstance(item, TextItem):
+                    print(item.text)
+
+model.unload()
+manager.close()
 ```
 
-### فاؤنڈری لوکل کی تصدیق
+### Foundry Local کی تصدیق
 ```bash
 # Service status and endpoint
-foundry service status
+foundry server status
 
-# List loaded models (REST API)
-curl http://localhost:<port>/v1/models
+# List loaded models (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 
-# Note: Port is displayed when running 'foundry service status'
+# Note: Port is displayed when running 'foundry server status'
 ```
 
-### سیمپلز کے لیے انوائرمنٹ ویریبلز
+### نمونوں کے لیے ماحولیاتی متغیرات
 
-زیادہ تر سیمپلز یہ انوائرمنٹ ویریبلز استعمال کرتے ہیں:
+زیادہ تر نمونے یہ ماحولیاتی متغیرات استعمال کرتے ہیں:
 ```bash
 # Foundry Local configuration
-# Note: The SDK (FoundryLocalManager) automatically detects endpoint
-set MODEL=phi-4-mini  # or phi-3.5-mini, qwen2.5-0.5b, qwen2.5-coder-0.5b
-set API_KEY=            # Not required for local usage
+# Model alias used by the local samples
+set MODEL=qwen3-0.6b
+# The in-process SDK does not require an API key. HTTP samples may use a
+# placeholder key when they explicitly start the optional local web service.
+set API_KEY=none
 
-# Manual endpoint (if not using SDK)
-# Port is shown via 'foundry service status'
-set BASE_URL=http://localhost:<port>
+# Optional HTTP endpoint (only for samples using the web service).
+# Replace PORT with the port reported by the running service.
+set BASE_URL=http://localhost:PORT
 
-# For Azure OpenAI fallback (optional)
-set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
-set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
+# Microsoft Foundry project clients use this endpoint with Microsoft Entra ID.
+set FOUNDRY_PROJECT_ENDPOINT=https://your-resource.services.ai.azure.com/api/projects/your-project
+
+# OpenAI-compatible Microsoft Foundry endpoints accept a key or bearer token.
+set AZURE_INFERENCE_CREDENTIAL=your-key-or-token
 ```
 
-**نوٹ**: جب `FoundryLocalManager` استعمال کیا جاتا ہے، SDK خودکار طور پر سروس ڈسکوری اور ماڈل لوڈنگ کو ہینڈل کرتا ہے۔ ماڈل الیاسز (جیسے `phi-3.5-mini`) آپ کے ہارڈویئر کے لیے بہترین ویریئنٹ کو یقینی بناتے ہیں۔
+**نوٹ**: Foundry Local SDK 2.5.0 بطور ڈیفالٹ اسی عمل کے اندر انفرنس چلاتا ہے۔ OpenAI سے مطابقت رکھنے والا HTTP استعمال کرنے والے نمونوں کے لیے اختیاری ویب سروس کو واضح طور پر شروع کرنا اور اس کا بتایا ہوا URL استعمال کرنا ضروری ہے۔ کیٹلاگ کے عرفی نام اور دستیاب ویرینٹس ہارڈویئر کے مطابق ہوتے ہیں اور وقت کے ساتھ تبدیل ہو سکتے ہیں۔ Python پیکیج کو Alpha کے طور پر درجہ بند کیا گیا ہے؛ CLI، Preview ہے۔
 
-## بلڈ اور ڈیپلائمنٹ
+## بلڈ اور تعیناتی
 
-### مواد کی ڈیپلائمنٹ
+### مواد کی تعیناتی
 
-یہ ریپوزیٹری بنیادی طور پر دستاویزات پر مشتمل ہے - مواد کے لیے کوئی بلڈ پروسیس ضروری نہیں۔
+یہ ریپوزٹری بنیادی طور پر دستاویزات پر مشتمل ہے؛ مواد کے لیے بلڈ کا کوئی عمل درکار نہیں۔
 
-### سیمپل ایپلیکیشن بلڈنگ
+### نمونہ ایپلی کیشن کی بلڈنگ
 
-**الیکٹران ایپلیکیشن (Module08/samples/08):**
+**Electron ایپلی کیشن (Module08/کے نمونے/08):**
 ```bash
 cd Module08/samples/08
 
@@ -507,40 +526,40 @@ npm run dist
 npm run pack
 ```
 
-**Python سیمپلز:**
-کوئی بلڈ پروسیس نہیں - سیمپلز کو براہ راست Python انٹرپریٹر کے ساتھ چلایا جاتا ہے۔
+**Python کے نمونے:**
+بلڈ کا کوئی عمل نہیں؛ نمونے براہِ راست Python انٹرپریٹر سے چلائے جاتے ہیں۔
 
-## عام مسائل اور ان کے حل
+## عام مسائل اور ان کا حل
 
-> **ٹپ**: [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues) پر معلوم مسائل اور حل چیک کریں۔
+> **مشورہ**: دیکھیں [GitHub کے مسائل](https://github.com/microsoft/edgeai-for-beginners/issues) معلوم مسائل اور ان کے حل کے لیے۔
 
-### اہم مسائل (رکاوٹیں)
+### اہم مسائل (کام روک دینے والے)
 
-#### فاؤنڈری لوکل نہیں چل رہا
-**مسئلہ:** سیمپلز کنکشن ایرر کے ساتھ ناکام ہو رہے ہیں
+#### Foundry Local نہیں چل رہا
+**مسئلہ:** نمونے کنکشن کی خرابیوں کے ساتھ ناکام ہو جاتے ہیں
 
 **حل:**
 ```bash
 # Check if service is running
-foundry service status
+foundry server status
 
 # Start service with a model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Or explicitly start service
-foundry service start
+foundry server start
 
 # List loaded models
-foundry model ls
+foundry model list
 
-# Verify via REST API (port shown in 'foundry service status')
-curl http://localhost:<port>/v1/models
+# Verify via REST API (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 ```
 
-### عام مسائل (درمیانی)
+### عام مسائل (درمیانے)
 
-#### Python ورچوئل انوائرمنٹ کے مسائل
-**مسئلہ:** ماڈیول امپورٹ ایررز
+#### Python ورچوئل ماحول کے مسائل
+**مسئلہ:** ماڈیول درآمد کرنے میں خرابیاں
 
 **حل:**
 ```bash
@@ -554,8 +573,8 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-#### الیکٹران بلڈ کے مسائل
-**مسئلہ:** npm انسٹال یا بلڈ کی ناکامی
+#### Electron کی بلڈ کے مسائل
+**مسئلہ:** npm install یا بلڈ میں ناکامی
 
 **حل:**
 ```bash
@@ -568,23 +587,23 @@ npm install
 
 ### ورک فلو کے مسائل (معمولی)
 
-#### ترجمہ ورک فلو کے تنازعات
-**مسئلہ:** ترجمہ PR آپ کی تبدیلیوں کے ساتھ تنازعہ پیدا کرتا ہے
+#### ترجمے کے ورک فلو میں تضادات
+**مسئلہ:** ترجمے کی PR آپ کی تبدیلیوں سے متصادم ہے
 
 **حل:**
-- صرف انگریزی سورس فائلز کو ایڈٹ کریں
-- خودکار ترجمہ ورک فلو کو ترجمے ہینڈل کرنے دیں
-- اگر تنازعات پیدا ہوں، تو ترجمے کے ضم ہونے کے بعد `main` کو اپنی برانچ میں ضم کریں
+- صرف انگریزی ماخذ فائلوں میں ترمیم کریں
+- ترجموں کا کام خودکار ترجمے کے ورک فلو پر چھوڑ دیں
+- اگر تضاد پیدا ہو تو، ترجمے ضم ہونے کے بعد `main` اپنی برانچ میں ضم کریں
 
-#### ماڈل ڈاؤنلوڈ کی ناکامی
-**مسئلہ:** فاؤنڈری لوکل ماڈلز ڈاؤنلوڈ کرنے میں ناکام ہو رہا ہے
+#### ماڈل ڈاؤن لوڈ کرنے میں ناکامی
+**مسئلہ:** Foundry Local ماڈلز ڈاؤن لوڈ کرنے میں ناکام ہے
 
 **حل:**
 ```bash
 # Check internet connectivity
 # Clear model cache and retry
-foundry model remove <model-alias>
-foundry model run <model-alias>
+foundry cache remove <model-alias>
+foundry run <model-alias>
 
 # Check available disk space (models can be 2-16GB)
 # Verify firewall settings allow downloads
@@ -592,91 +611,110 @@ foundry model run <model-alias>
 
 ## اضافی وسائل
 
-### لرننگ پاتھز
-- **ابتدائی پاتھ:** ماڈیولز 01-02 (7-9 گھنٹے)
-- **درمیانی پاتھ:** ماڈیولز 03-04 (9-11 گھنٹے)
-- **اعلیٰ پاتھ:** ماڈیولز 05-07 (12-15 گھنٹے)
-- **ماہر پاتھ:** ماڈیول 08 (8-10 گھنٹے)
-- **ہینڈز آن ورکشاپ:** ورکشاپ مواد (6-8 گھنٹے)
+### سیکھنے کے راستے
+- **ابتدائی راستہ:** ماڈیول 01-02 (7-9 گھنٹے)
+- **درمیانی راستہ:** ماڈیول 03-04 (9-11 گھنٹے)
+- **اعلیٰ راستہ:** ماڈیول 05-07 (12-15 گھنٹے)
+- **ماہرین کا راستہ:** ماڈیول 08 (8-10 گھنٹے)
+- **عملی ورکشاپ:** Workshop کا مواد (6-8 گھنٹے)
 
-### اہم ماڈیول مواد
-- **Module01:** ایج اے آئی کے بنیادی اصول اور حقیقی دنیا کے کیس اسٹڈیز
-- **Module02:** چھوٹے لینگویج ماڈلز (SLM) کے خاندان اور آرکیٹیکچرز
-- **Module03:** لوکل اور کلاؤڈ ڈیپلائمنٹ حکمت عملی
-- **Module04:** متعدد فریم ورک کے ساتھ ماڈل آپٹیمائزیشن (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
+### ماڈیول کے اہم موضوعات
+- **Module01:** EdgeAI کے بنیادی تصورات اور حقیقی دنیا کے مطالعات
+- **Module02:** Small Language Model (SLM) فیملیز اور آرکیٹیکچرز
+- **Module03:** مقامی اور کلاؤڈ تعیناتی کی حکمتِ عملیاں
+- **Module04:** متعدد فریم ورکس کے ساتھ ماڈل کی اصلاح (Llama.cpp، Microsoft Olive، OpenVINO، Qualcomm QNN، Apple MLX)
 - **Module05:** SLMOps - پروڈکشن آپریشنز
-- **Module06:** اے آئی ایجنٹس اور فنکشن کالنگ
-- **Module07:** پلیٹ فارم کے مخصوص امپلیمنٹیشنز
-- **Module08:** فاؤنڈری لوکل ٹول کٹ کے ساتھ 10 جامع سیمپلز
+- **Module06:** AI ایجنٹس اور فنکشن کالنگ
+- **Module07:** پلیٹ فارم کے لحاظ سے نفاذ
+- **Module08:** 10 جامع نمونوں کے ساتھ Foundry Local ٹول کٹ
 
-### بیرونی ڈیپینڈنسیز
-- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - لوکل اے آئی ماڈل رن ٹائم OpenAI-کمپیٹیبل API کے ساتھ
+### بیرونی انحصارات
+- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - OpenAI سے مطابقت رکھنے والی API کے ساتھ مقامی AI ماڈل رن ٹائم
   - [دستاویزات](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-  - [Python SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/python)
+  - [Python SDK 2.5.0](https://github.com/microsoft/Foundry-Local/blob/releases/rel-2.5.0/sdk_v2/python/README.md)
   - [JavaScript SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/javascript)
-- [Llama.cpp](https://github.com/ggml-org/llama.cpp) - آپٹیمائزیشن فریم ورک
-- [Microsoft Olive](https://microsoft.github.io/Olive/) - ماڈل آپٹیمائز
-10. **10-فاؤنڈری ٹولز فریم ورک** - LangChain/Semantic Kernel انضمام
+- [Llama.cpp](https://github.com/ggml-org/llama.cpp) - اصلاح کا فریم ورک
+- [Microsoft Olive](https://microsoft.github.io/Olive/) - ماڈل کی اصلاح کے لیے ٹول کٹ
+- [OpenVINO](https://docs.openvino.ai/) - Intel کی اصلاح کی ٹول کٹ
 
-### ورکشاپ کے نمونہ ایپلیکیشنز
+## پروجیکٹ سے متعلق نوٹس
 
-ورکشاپ میں 6 ترقی پسند سیشنز شامل ہیں جن میں عملی نفاذ شامل ہیں:
+### Module08 کی نمونہ ایپلیکیشنز
 
-1. **سیشن 01** - چیٹ بوٹ اسٹیپ اپ فاؤنڈری لوکل انضمام کے ساتھ
-2. **سیشن 02** - RAG پائپ لائن اور RAGAS کے ساتھ تشخیص
+ریپوزٹری میں 10 جامع نمونہ ایپلیکیشنز شامل ہیں:
+
+1. **01-REST Chat کا فوری آغاز** - OpenAI SDK کا بنیادی انضمام
+2. **02-OpenAI SDK انضمام** - SDK کی جدید خصوصیات
+3. **03-ماڈل کی دریافت اور بینچ مارکنگ** - ماڈلز کا موازنہ کرنے کے ٹولز
+4. **04-Chainlit RAG ایپلیکیشن** - بازیافت سے تقویت یافتہ جنریشن
+5. **05-ملٹی ایجنٹ آرکیسٹریشن** - ایجنٹس کے درمیان بنیادی ہم آہنگی
+6. **06-ماڈلز بطور ٹولز راؤٹر** - ذہین ماڈل روٹنگ
+7. **07-براہِ راست API کلائنٹ** - نچلی سطح کا API انضمام
+8. **08-Windows 11 چیٹ ایپ** - مقامی Electron ڈیسک ٹاپ ایپلیکیشن
+9. **09-جدید ملٹی ایجنٹ سسٹم** - پیچیدہ ایجنٹ آرکیسٹریشن
+10. **10-Foundry Tools فریم ورک** - LangChain/Semantic Kernel انضمام
+
+### ورکشاپ کی نمونہ ایپلیکیشنز
+
+ورکشاپ میں عملی نفاذ کے ساتھ 6 بتدریج سیشن شامل ہیں:
+
+1. **سیشن 01** - Foundry Local کے انضمام کے ساتھ چیٹ کا ابتدائی سیٹ اپ
+2. **سیشن 02** - RAG پائپ لائن اور RAGAS کے ساتھ جانچ
 3. **سیشن 03** - اوپن سورس ماڈلز کی بینچ مارکنگ
-4. **سیشن 04** - ماڈل کا موازنہ اور انتخاب
-5. **سیشن 05** - ملٹی ایجنٹ آرکسٹریشن سسٹمز
-6. **سیشن 06** - ماڈل روٹنگ اور پائپ لائن مینجمنٹ
+4. **سیشن 04** - ماڈلز کا موازنہ اور انتخاب
+5. **سیشن 05** - ملٹی ایجنٹ آرکیسٹریشن سسٹمز
+6. **سیشن 06** - ماڈل روٹنگ اور پائپ لائن کا انتظام
 
-ہر نمونہ فاؤنڈری لوکل کے ساتھ ایج AI کی ترقی کے مختلف پہلوؤں کو ظاہر کرتا ہے۔
+ہر نمونہ Foundry Local کے ساتھ ایج AI کی تیاری کے مختلف پہلوؤں کا مظاہرہ کرتا ہے۔
 
-### کارکردگی کے پہلو
+### کارکردگی سے متعلق نکات
 
-- SLMs ایج ڈپلائمنٹ کے لیے بہتر بنائے گئے ہیں (2-16GB RAM)
-- لوکل انفرنس 50-500ms کے ردعمل کا وقت فراہم کرتا ہے
-- کوانٹائزیشن تکنیک 75% سائز کی کمی کے ساتھ 85% کارکردگی برقرار رکھتی ہیں
-- لوکل ماڈلز کے ساتھ حقیقی وقت کی گفتگو کی صلاحیتیں
+- SLMs کو ایج پر تعیناتی کے لیے بہتر بنایا گیا ہے (2-16GB RAM)
+- مقامی انفرنس سے 50-500ms میں جواب ملتا ہے
+- کوانٹائزیشن کی تکنیکیں 85% کارکردگی برقرار رکھتے ہوئے سائز میں 75% کمی حاصل کرتی ہیں
+- مقامی ماڈلز کے ساتھ حقیقی وقت میں گفتگو کی صلاحیتیں
 
-### سیکیورٹی اور پرائیویسی
+### سیکیورٹی اور رازداری
 
-- تمام پروسیسنگ لوکل ہوتی ہے - کوئی ڈیٹا کلاؤڈ کو نہیں بھیجا جاتا
-- پرائیویسی حساس ایپلیکیشنز کے لیے موزوں (صحت، مالیات)
-- ڈیٹا خودمختاری کی ضروریات کو پورا کرتا ہے
-- فاؤنڈری لوکل مکمل طور پر لوکل ہارڈویئر پر چلتا ہے
+- تمام پراسیسنگ مقامی طور پر ہوتی ہے - کوئی ڈیٹا کلاؤڈ پر نہیں بھیجا جاتا
+- رازداری کے حوالے سے حساس ایپلیکیشنز کے لیے موزوں (صحت کی دیکھ بھال، مالیات)
+- ڈیٹا کی خودمختاری کے تقاضے پورے کرتا ہے
+- Foundry Local مکمل طور پر مقامی ہارڈویئر پر چلتا ہے
 
 ## مدد حاصل کریں
 
 ### دستاویزات
 
-- **مین README**: [README.md](README.md) - ریپوزیٹری کا جائزہ اور سیکھنے کے راستے
-- **مطالعہ گائیڈ**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - سیکھنے کے وسائل اور ٹائم لائن
-- **سپورٹ**: [SUPPORT.md](SUPPORT.md) - مدد حاصل کرنے کا طریقہ
-- **سیکیورٹی**: [SECURITY.md](SECURITY.md) - سیکیورٹی مسائل کی رپورٹنگ
+- **مرکزی README**: [README.md](README.md) - ریپوزٹری کا جائزہ اور سیکھنے کے راستے
+- **مطالعے کی رہنما کتاب**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - سیکھنے کے وسائل اور ٹائم لائن
+- **معاونت**: [SUPPORT.md](SUPPORT.md) - مدد حاصل کرنے کا طریقہ
+- **سیکیورٹی**: [SECURITY.md](SECURITY.md) - سیکیورٹی کے مسائل کی اطلاع دینا
 
-### کمیونٹی سپورٹ
+### کمیونٹی کی معاونت
 
-- **GitHub Issues**: [بگز رپورٹ کریں یا فیچرز کی درخواست کریں](https://github.com/microsoft/edgeai-for-beginners/issues)
-- **GitHub Discussions**: [سوالات پوچھیں اور خیالات شیئر کریں](https://github.com/microsoft/edgeai-for-beginners/discussions)
-- **Foundry Local Issues**: [فاؤنڈری لوکل کے تکنیکی مسائل](https://github.com/microsoft/Foundry-Local/issues)
+- **GitHub مسائل**: [بگز کی اطلاع دیں یا خصوصیات کی درخواست کریں](https://github.com/microsoft/edgeai-for-beginners/issues)
+- **GitHub مباحثے**: [سوالات پوچھیں اور خیالات کا تبادلہ کریں](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- **Foundry Local کے مسائل**: [Foundry Local کے تکنیکی مسائل](https://github.com/microsoft/Foundry-Local/issues)
 
 ### رابطہ
 
-- **مینٹینرز**: دیکھیں [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
-- **سیکیورٹی مسائل**: ذمہ دارانہ انکشاف کے لیے [SECURITY.md](SECURITY.md) پر عمل کریں
-- **Microsoft Support**: انٹرپرائز سپورٹ کے لیے، مائیکروسافٹ کسٹمر سروس سے رابطہ کریں
+- **منتظمین**: دیکھیں [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
+- **سیکیورٹی کے مسائل**: میں ذمہ دارانہ انکشاف کے طریقۂ کار پر عمل کریں [SECURITY.md](SECURITY.md)
+- **Microsoft معاونت**: انٹرپرائز معاونت کے لیے Microsoft کسٹمر سروس سے رابطہ کریں
 
 ### اضافی وسائل
 
 - **Microsoft Learn**: [AI اور مشین لرننگ کے سیکھنے کے راستے](https://learn.microsoft.com/training/browse/?products=ai-services)
-- **Foundry Local Documentation**: [سرکاری دستاویزات](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-- **کمیونٹی نمونے**: کمیونٹی کی شراکت کے لیے [GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions) دیکھیں
+- **Foundry Local دستاویزات**: [سرکاری دستاویزات](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
+- **کمیونٹی کے نمونے**: ملاحظہ کریں [GitHub مباحثے](https://github.com/microsoft/edgeai-for-beginners/discussions) کمیونٹی کی شراکتوں کے لیے
 
 ---
 
-**یہ ایک تعلیمی ریپوزیٹری ہے جو ایج AI کی ترقی سکھانے پر مرکوز ہے۔ بنیادی شراکت کا نمونہ تعلیمی مواد کو بہتر بنانا اور ایج AI کے تصورات کو ظاہر کرنے والے نمونہ ایپلیکیشنز کو شامل/بہتر کرنا ہے۔**
+**یہ تعلیمی ریپوزٹری ایج AI کی تیاری سکھانے پر مرکوز ہے۔ بنیادی طور پر تعاون کا طریقہ تعلیمی مواد کو بہتر بنانا اور ایسے نمونے شامل کرنا ہے جو/ایج AI کے تصورات کا مظاہرہ کرنے والی نمونہ ایپلیکیشنز کو بہتر بنانا.**
 
 ---
 
-**ڈسکلیمر**:  
-یہ دستاویز AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) کا استعمال کرتے ہوئے ترجمہ کی گئی ہے۔ ہم درستگی کے لیے کوشش کرتے ہیں، لیکن براہ کرم آگاہ رہیں کہ خودکار ترجمے میں غلطیاں یا غیر درستیاں ہو سکتی ہیں۔ اصل دستاویز کو اس کی اصل زبان میں مستند ذریعہ سمجھا جانا چاہیے۔ اہم معلومات کے لیے، پیشہ ور انسانی ترجمہ کی سفارش کی جاتی ہے۔ ہم اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تشریح کے ذمہ دار نہیں ہیں۔
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ڈس کلیمر**:
+یہ دستاویز AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) کے ذریعے ترجمہ کی گئی ہے۔ جبکہ ہم درستگی کے لیے کوشاں ہیں، براہ کرم اس بات سے آگاہ رہیں کہ خودکار ترجمے میں غلطیاں یا عدم درستیاں ہو سکتی ہیں۔ اصل دستاویز اپنے مادری زبان میں مستند ماخذ سمجھی جائے گی۔ حساس معلومات کے لیے پیشہ ور انسانی ترجمہ کی سفارش کی جاتی ہے۔ اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تشریح کی ذمہ داری ہم قبول نہیں کرتے۔
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

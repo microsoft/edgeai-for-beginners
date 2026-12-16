@@ -1,52 +1,51 @@
-# 第五节：使用 Foundry Local 快速构建 AI 驱动的代理
+# 第 5 节：使用 Foundry Local 快速构建 AI 智能体
 
 ## 摘要
 
-利用 Foundry Local 的低延迟、保护隐私的运行时，设计和编排多角色 AI 代理。您将定义代理角色、记忆策略、工具调用模式和执行图。本节介绍了可以通过 Chainlit 或 LangGraph 扩展的脚手架模式。入门项目扩展现有的代理架构示例，添加记忆持久化和评估钩子。
+利用 Foundry Local 低延迟、保护隐私的运行时，设计并编排多角色 AI 智能体。你将定义智能体角色、记忆策略、工具调用模式和执行图。本节将介绍可通过 Chainlit 或 LangGraph 扩展的脚手架模式。入门项目在现有智能体架构示例的基础上，添加记忆持久化和评估钩子。
 
 ## 学习目标
 
-- **定义角色**：系统提示和能力边界
-- **实现记忆**：短期（对话）、长期（向量/文件）、临时记事本
-- **搭建工作流**：顺序、分支和并行的代理步骤
-- **集成工具**：轻量级函数工具调用模式
-- **评估**：基本的追踪 + 基于评分标准的结果评分
+- <strong>定义角色</strong>: 系统提示词和能力边界
+- <strong>实现记忆</strong>: 短期 (对话)、长期 (向量 / 文件)以及临时草稿区
+- <strong>搭建工作流脚手架</strong>: 顺序、分支和并行的智能体步骤
+- <strong>集成工具</strong>: 轻量级函数工具调用模式
+- <strong>评估</strong>: 基础跟踪记录和基于评分标准的结果评分
 
-## 前置条件
+## 先决条件
 
-- 完成第 1–4 节
-- Python 环境，安装 `foundry-local-sdk`、`openai`，可选安装 `chainlit`
-- 本地模型运行（至少 `phi-4-mini`）
+- 已完成第 1–4 节
+- 使用 Python 和 `foundry-local-sdk`, `openai`，可选 `chainlit`
+- 正在运行的本地模型 (至少 `qwen3-0.6b`)
 
 ### 跨平台环境代码片段
 
-Windows:
+Windows：
 ```powershell
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-macOS:
+macOS：
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-如果从 macOS 运行代理连接到远程 Windows 主机服务：
+如果从 macOS 运行智能体并连接到远程 Windows 主机服务：
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
+## 演示流程 (30 分钟)
 
-## 演示流程（30 分钟）
+### 1. 定义智能体角色和记忆 (7 分钟)
 
-### 1. 定义代理角色和记忆（7 分钟）
-
-创建 `samples/05-agents/agents_core.py`：
+创建 `samples/05-agents/agents_core.py`:
 
 ```python
 #!/usr/bin/env python3
@@ -56,7 +55,7 @@ from dataclasses import dataclass, field
 from typing import List, Dict, Any, Callable
 import time, json
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 @dataclass
 class AgentMessage:
@@ -80,7 +79,7 @@ class Agent:
         msgs += [ {"role": m.role, "content": m.content} for m in recent ]
         return msgs
 
-    def act(self, user_input: str, model: str = "phi-4-mini", temperature: float=0.4):
+    def act(self, user_input: str, model: str = "qwen3-0.6b", temperature: float=0.4):
         self.remember("user", user_input)
         resp = client.chat.completions.create(
             model=model,
@@ -112,17 +111,15 @@ if __name__ == "__main__":
     demo()
 ```
 
-
-### 2. CLI 脚手架模式（3 分钟）
+### 2. CLI 脚手架模式 (3 分钟)
 
 ```powershell
 python samples/05-agents/agents_core.py
 ```
 
+### 3. 添加工具调用 (7 分钟)
 
-### 3. 添加工具调用（7 分钟）
-
-扩展 `samples/05-agents/tools.py`：
+扩展 `samples/05-agents/tools.py`:
 
 ```python
 from datetime import datetime
@@ -141,19 +138,18 @@ TOOLS = {
 }
 ```
 
+修改 `agents_core.py` 以支持简单的工具语法：用户输入 `#tool:get_time` 然后智能体会在生成前将工具输出扩展到上下文中。
 
-修改 `agents_core.py` 以允许简单的工具语法：用户输入 `#tool:get_time`，代理在生成之前将工具输出扩展到上下文中。
+### 4. 编排工作流 (6 分钟)
 
-### 4. 编排工作流（6 分钟）
-
-创建 `samples/05-agents/orchestrator.py`：
+创建 `samples/05-agents/orchestrator.py`:
 
 ```python
 from agents_core import researcher, writer, Agent
 from tools import TOOLS
 from openai import OpenAI
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def inject_tools(agent: Agent, user_input: str) -> str:
     if user_input.startswith('#tool:'):
@@ -176,34 +172,33 @@ if __name__ == '__main__':
         print(f"== {k.upper()} ==\n{v}\n")
 ```
 
-
-### 5. 入门项目：扩展 `05-agent-architecture`（7 分钟）
+### 5. 入门项目：扩展 `05-agent-architecture` (7 分钟)
 
 添加：
-1. 持久化记忆层（例如，追加对话的 JSON 行）
-2. 简单的评估标准：事实性/清晰度/风格占位符
-3. 可选的 Chainlit 前端（两个标签页：对话和追踪）
-4. 可选的 LangGraph 风格状态机（如果添加依赖）用于分支决策
+1. 持久化记忆层 (例如，以 JSON Lines 格式追加对话内容)
+2. 简单的评估评分标准：事实准确性 / 清晰度 / 风格占位符
+3. 可选的 Chainlit 前端 (两个标签页：对话和跟踪记录)
+4. 可选的 LangGraph 风格状态机 (如果添加依赖项) 用于分支决策
 
 ## 验证清单
 
 ```powershell
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 python samples/05-agents/orchestrator.py
 ```
 
-期望输出结构化的管道结果，并包含工具注入说明。
+预期会输出结构化管道结果，并附带工具注入说明。
 
-## 记忆策略概述
+## 记忆策略概览
 
-| 层级 | 目的 | 示例 |
-|------|------|------|
-| 短期 | 对话连续性 | 最近 N 条消息 |
-| 情节性 | 会话回忆 | 每个会话的 JSON |
-| 语义 | 长期检索 | 摘要的向量存储 |
-| 记事本 | 推理步骤 | 内联思维链（私密） |
+| 层级 | 用途 | 示例 |
+|-------|---------|---------|
+| 短期 | 对话连贯性 | 最近 N 条消息 |
+| 情景记忆 | 会话回忆 | 每个会话对应一个 JSON 文件 |
+| 语义记忆 | 长期检索 | 摘要向量存储 |
+| 草稿区 | 推理步骤 | 内联思维链 (私有) |
 
-## 评估钩子（概念）
+## 评估钩子 (概念性)
 
 ```python
 evaluation = {
@@ -215,46 +210,44 @@ evaluation = {
 }
 ```
 
-
 ## 故障排除
 
-| 问题 | 原因 | 解决方案 |
-|------|------|----------|
-| 答复重复 | 上下文窗口过大/过小 | 调整记忆窗口参数 |
-| 工具未调用 | 语法错误 | 使用 `#tool:tool_name` 格式 |
-| 编排速度慢 | 多个冷启动模型 | 预运行预热提示 |
+| 问题 | 原因 | 解决方法 |
+|-------|------|------------|
+| 回答重复 | 上下文窗口过大/过小 | 调整记忆窗口参数 |
+| 未调用工具 | 语法错误 | 使用 `#tool:tool_name` 格式 |
+| 编排速度慢 | 多个冷启动模型 | 预先运行预热提示 |
 
 ## 参考资料
 
-- Foundry Local SDK: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- LangGraph（可选概念）：https://github.com/langchain-ai/langgraph
-- Chainlit: https://docs.chainlit.io
+- Foundry Local SDK： https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- LangGraph (可选概念): https://github.com/langchain-ai/langgraph
+- Chainlit： https://docs.chainlit.io
 
 ---
 
-**课程时长**：30 分钟  
-**难度**：高级
+<strong>课程时长</strong>: 30 分钟  
+<strong>难度</strong>: 高级
 
 ## 示例场景与工作坊映射
 
-| 工作坊脚本 | 场景 | 目标 | 示例提示 |
-|------------|------|------|----------|
-| `samples/session05/agents_orchestrator.py` / `notebooks/session05_agents_orchestrator.ipynb` | 知识研究机器人生成适合高管的摘要 | 双代理管道（研究 → 编辑润色），可选使用不同模型 | 解释为什么边缘推理对合规性很重要。 |
-| （扩展）`tools.py` 概念 | 添加时间和令牌估算工具 | 展示轻量级工具调用模式 | #tool:get_time |
+| 工作坊脚本 | 场景 | 目标 | 示例提示词 |
+|-----------------|----------|-----------|----------------|
+| `samples/session05/agents_orchestrator.py` / `notebooks/session05_agents_orchestrator.ipynb` | 知识研究机器人，生成便于高管阅读的摘要 | 双智能体管道 (研究 → 编辑润色) 可选使用不同模型 | 说明边缘推理为何对合规至关重要。 |
+| (扩展) `tools.py` 概念 | 添加时间和令牌估算工具 | 演示轻量级工具调用模式 | #工具：get_time |
 
 ### 场景叙述
-合规文档团队需要快速的内部简报，从本地知识中获取，而无需将草稿发送到云服务。研究代理收集简洁的事实性要点；编辑代理重新编写以适应高管的清晰度需求。可以分配不同的模型别名以优化延迟（快速 SLM）与风格化润色（仅在需要时使用更大的模型）。
+合规文档团队需要根据本地知识快速撰写内部简报，且不将草稿发送到云服务。研究智能体负责收集简洁、准确的要点；编辑智能体则将其改写得更清晰，便于高管阅读。可以为不同智能体分配不同的模型别名，以优化延迟 (快速 SLM) 与风格润色 (仅在需要时使用较大的模型).
 
-### 示例多模型环境
+### 多模型环境示例
 ```powershell
 cd Workshop/samples
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_MODEL_EDITOR=gpt-oss-20b
 python -m session05.agents_orchestrator
 ```
 
-
-### 追踪结构（可选）
+### 跟踪记录结构 (可选)
 ```json
 {
     "step": 1,
@@ -262,28 +255,28 @@ python -m session05.agents_orchestrator
     "latency_ms": 412.3,
     "tokens_in": 22,
     "tokens_out": 168,
-    "model": "phi-4-mini"
+    "model": "qwen3-0.6b"
 }
 ```
 
-将每一步保存到 JSONL 文件中，以便后续评分标准评估。
+将每个步骤保存到 JSONL 文件，以便之后根据评分标准进行评估。
 
-### 可选增强功能
+### 可选增强项
 
-| 主题 | 增强功能 | 好处 | 实现草图 |
-|------|----------|------|----------|
-| 多模型角色 | 每个代理使用不同模型（`AGENT_MODEL_PRIMARY`，`AGENT_MODEL_EDITOR`） | 专业化与速度 | 选择别名环境变量，使用每个角色别名调用 `chat_once` |
-| 结构化追踪 | 每个动作（工具、输入、延迟、令牌）的 JSON 追踪 | 调试与评估 | 将字典追加到列表；结束时写入 `.jsonl` |
-| 记忆持久化 | 可重新加载的对话上下文 | 会话连续性 | 将 `Agent.memory` 转储到 `sessions/<ts>.json` |
+| 主题 | 增强项 | 优势 | 实现概要 |
+|-------|------------|---------|-----------------------|
+| 多模型角色 | 为每个智能体指定不同的模型 (`AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR`) | 专业化与速度 | 选择别名环境变量，并调用 `chat_once` 使用各角色对应的别名 |
+| 结构化跟踪记录 | 为每个操作生成 JSON 跟踪记录(工具、输入、延迟、令牌) | 调试与评估 | 将字典追加到列表中；在结束时写入 `.jsonl` 写入 |
+| 记忆持久化 | 可重新加载的对话上下文 | 会话连续性 | 转储 `Agent.memory` 到 `sessions/<ts>.json` |
 | 工具注册表 | 动态工具发现 | 可扩展性 | 维护 `TOOLS` 字典并检查名称/描述 |
-| 重试与回退 | 稳健的长链 | 减少瞬时故障 | 用 try/except 包裹 `act` 并添加指数回退 |
-| 评分标准 | 自动化定性标签 | 跟踪改进 | 二次传递提示模型："评分清晰度 1-5" |
-| 向量记忆 | 语义回忆 | 丰富的长期上下文 | 嵌入摘要，检索 top-k 到系统消息中 |
-| 流式回复 | 更快的感知响应 | 用户体验改进 | 使用流式传输并刷新部分令牌 |
-| 确定性测试 | 回归控制 | 稳定的持续集成 | 使用 `temperature=0`，固定提示种子运行 |
-| 并行分支 | 更快的探索 | 吞吐量 | 使用 `concurrent.futures` 处理独立的代理步骤 |
+| 重试与退避 | 增强长链的稳健性 | 减少暂时性故障 | 用 try 包装 `act` 使用 try/except 和指数退避 |
+| 评分标准评分 | 自动生成定性标签 | 跟踪改进情况 | 使用模型进行二次提示：“为清晰度打 1–5 分” |
+| 向量记忆 | 语义回忆 | 丰富的长期上下文 | 嵌入摘要，并将排名前 k 的结果检索到系统消息中 |
+| 流式回复 | 提升感知响应速度 | 改善用户体验 | 可用时使用流式传输并刷新部分令牌 |
+| 确定性测试 | 回归控制 | 稳定的 CI | 运行并使用 `temperature=0`固定的提示词种子 |
+| 并行分支 | 加快探索 | 吞吐量 | 使用 `concurrent.futures` 处理独立的智能体步骤 |
 
-#### 追踪记录示例
+#### 跟踪记录示例
 
 ```python
 trace.append({
@@ -295,17 +288,18 @@ trace.append({
 })
 ```
 
-
-#### 简单评估提示
+#### 简单评估提示词
 
 ```python
 score_prompt = f"Rate clarity (1-5) ONLY as a number for this answer:\n{answer}"
 rating, _ = chat_once(PRIMARY_ALIAS, messages=[{"role":"user","content":score_prompt}], max_tokens=4, temperature=0)
 ```
 
-保存（`answer`，`rating`）对以构建历史质量图表。
+持久化 (`answer`, `rating`) 配对数据，以构建历史质量图表。
 
 ---
 
-**免责声明**：  
-本文档使用AI翻译服务[Co-op Translator](https://github.com/Azure/co-op-translator)进行翻译。尽管我们努力确保翻译的准确性，但请注意，自动翻译可能包含错误或不准确之处。原始语言的文档应被视为权威来源。对于关键信息，建议使用专业人工翻译。我们对因使用此翻译而产生的任何误解或误读不承担责任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -27,7 +27,7 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 macOS / Linux:
@@ -35,14 +35,13 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 جب macOS سے Windows میزبان سروس کے خلاف بینچ مارکنگ کریں، تو سیٹ کریں:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-
 
 ## ڈیمو فلو (30 منٹ)
 
@@ -53,25 +52,23 @@ export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
 foundry model list
 
 # Download a set of comparison targets
-foundry model download mistral-7b
-foundry model download gemma-2-2b
+foundry model download mistral-7b-v0.2
+foundry model download qwen3-1.7b
 foundry model download qwen2.5-0.5b
 
 # Verify cache
 foundry cache list
 ```
 
-
 ### 2. چلائیں اور فوری جانچ کریں (5 منٹ)
 
 ```powershell
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-0.5b --prompt "List three benefits of local inference."
+foundry run qwen2.5-0.5b
+foundry complete qwen2.5-0.5b "List three benefits of local inference."
 
-foundry model run mistral-7b
-foundry model run mistral-7b --prompt "Explain retrieval augmented generation in one paragraph."
+foundry run mistral-7b-v0.2
+foundry complete mistral-7b-v0.2 "Explain retrieval augmented generation in one paragraph."
 ```
-
 
 ### 3. بینچ مارک اسکرپٹ (8 منٹ)
 
@@ -89,14 +86,14 @@ from openai import OpenAI
 
 MODELS = [
     "qwen2.5-0.5b",
-    "gemma-2-2b",
-    "mistral-7b",
+    "qwen3-1.7b",
+    "mistral-7b-v0.2",
 ]
 
 PROMPT = "Explain the principle of retrieval augmented generation in 2 sentences."
 ROUNDS = 3
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def run_round(model: str):
     start = time.time()
@@ -145,7 +142,6 @@ if __name__ == "__main__":
 python samples/03-oss-models/benchmark_models.py
 ```
 
-
 ### 4. کارکردگی کا موازنہ کریں (5 منٹ)
 
 تجارت کے پہلوؤں پر بات کریں: لوڈ کا وقت، میموری کا استعمال (Task Manager / `nvidia-smi` / OS resource monitor کا مشاہدہ کریں)، آؤٹ پٹ کا معیار بمقابلہ رفتار۔ لیٹنسی اور تھروپٹ کے لیے Python بینچ مارک اسکرپٹ (سیشن 3) استعمال کریں؛ GPU ایکسیلیریشن فعال کرنے کے بعد دوبارہ آزمائیں۔
@@ -166,8 +162,8 @@ python samples/03-oss-models/benchmark_models.py
 
 ```powershell
 foundry cache list
-foundry model run qwen2.5-0.5b
-curl http://localhost:5273/v1/models
+foundry run qwen2.5-0.5b
+curl http://localhost:<port>/v1/models
 ```
 
 تمام ہدف ماڈلز کو ظاہر ہونا چاہیے اور پروب چیٹ درخواست کا جواب دینا چاہیے۔
@@ -179,11 +175,9 @@ curl http://localhost:5273/v1/models
 | `samples/session03/benchmark_oss_models.py` / `notebooks/session03_benchmark_oss_models.ipynb` | ایج پلیٹ فارم ٹیم جو ایمبیڈڈ سمریزر کے لیے ڈیفالٹ SLM کا انتخاب کر رہی ہے | امیدوار ماڈلز کے درمیان لیٹنسی + p95 + ٹوکنز/سیکنڈ کا موازنہ تیار کریں | Inline `PROMPT` var + environment `BENCH_MODELS` list |
 
 ### منظر نامہ بیانیہ
-
 پروڈکٹ انجینئرنگ کو آف لائن میٹنگ نوٹس فیچر کے لیے ڈیفالٹ ہلکے وزن کا سمری ماڈل منتخب کرنا ہوگا۔ وہ ایک مقررہ پرامپٹ سیٹ (نیچے دیے گئے مثال دیکھیں) کے ساتھ کنٹرولڈ ڈیٹرمینسٹک بینچ مارکس (temperature=0) چلاتے ہیں اور GPU ایکسیلیریشن کے ساتھ اور بغیر لیٹنسی + تھروپٹ میٹرکس جمع کرتے ہیں۔
 
 ### مثال پرامپٹ سیٹ JSON (قابل توسیع)
-
 ```json
 [
     "Explain the principle of retrieval augmented generation in 2 sentences.",
@@ -226,9 +220,9 @@ https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
 | مسئلہ | وجہ | حل |
 |-------|-------|-----|
-| mistral-7b پر OOM | ناکافی RAM/GPU | دیگر ماڈلز کو بند کریں؛ چھوٹے ورژن کو آزمائیں |
-| پہلا جواب سست | کولڈ لوڈ | ہلکے وزن کے پرامپٹ کے ساتھ وقتاً فوقتاً گرم رکھیں |
-| ڈاؤن لوڈ رک گیا | نیٹ ورک کی غیر استحکام | دوبارہ کوشش کریں؛ آف پیک کے دوران پیشگی ڈاؤن لوڈ کریں |
+| mistral-7b-v0.2 پر OOM | RAM ناکافی/GPU | دیگر ماڈلز بند کریں؛ چھوٹا ورژن آزمائیں |
+| پہلا جواب سست | کولڈ لوڈ | وقفے وقفے سے ہلکا پرامپٹ دے کر ماڈل کو فعال رکھیں |
+| ڈاؤن لوڈ رک جاتا ہے | نیٹ ورک میں عدم استحکام | دوبارہ کوشش کریں؛ کم رش کے وقت پہلے سے ڈاؤن لوڈ کریں |
 
 ## حوالہ جات
 
@@ -264,7 +258,6 @@ with open("benchmark_report.md", "w") as f:
                 f.write(f"|{row['alias']}|{row['latency_avg']:.2f}|{row['latency_p95']:.2f}|{(row.get('tokens_per_sec_avg') or 0):.1f}|\n")
 ```
 
-
 #### ڈیٹرمینسٹک پرامپٹ سیٹ مثال
 
 ```json
@@ -280,6 +273,6 @@ with open("benchmark_report.md", "w") as f:
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**اعلانِ لاتعلقی**:  
-یہ دستاویز AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) کا استعمال کرتے ہوئے ترجمہ کی گئی ہے۔ ہم درستگی کے لیے کوشش کرتے ہیں، لیکن براہ کرم آگاہ رہیں کہ خودکار ترجمے میں غلطیاں یا غیر درستیاں ہو سکتی ہیں۔ اصل دستاویز کو اس کی اصل زبان میں مستند ذریعہ سمجھا جانا چاہیے۔ اہم معلومات کے لیے، پیشہ ور انسانی ترجمہ کی سفارش کی جاتی ہے۔ اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تشریح کے لیے ہم ذمہ دار نہیں ہیں۔
+**ڈس کلیمر**:
+یہ دستاویز AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) کے ذریعے ترجمہ کی گئی ہے۔ جبکہ ہم درستگی کے لیے کوشاں ہیں، براہ کرم اس بات سے آگاہ رہیں کہ خودکار ترجمے میں غلطیاں یا عدم درستیاں ہو سکتی ہیں۔ اصل دستاویز اپنے مادری زبان میں مستند ماخذ سمجھی جائے گی۔ حساس معلومات کے لیے پیشہ ور انسانی ترجمہ کی سفارش کی جاتی ہے۔ اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تشریح کی ذمہ داری ہم قبول نہیں کرتے۔
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
