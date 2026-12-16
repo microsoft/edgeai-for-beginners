@@ -1,21 +1,21 @@
-# Workshop Hurtig Start Guide
+# Hurtigstartguide til workshoppen
 
 ## Forudsætninger
 
 ### 1. Installer Foundry Local
 
-Følg den officielle installationsguide:  
+Følg den officielle installationsvejledning:
 https://github.com/microsoft/Foundry-Local
 
 ```bash
 # Start Foundry Local service
-foundry service start
+foundry server start
 
-# Load a model (phi-4-mini recommended for workshop)
-foundry model run phi-4-mini
+# Load a small CPU-capable model
+foundry run qwen3-0.6b
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
 ### 2. Installer Python-afhængigheder
@@ -36,43 +36,43 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Kørsel af Workshop-eksempler
+## Kørsel af workshopeksempler
 
-### Session 01: Grundlæggende Chat
+### Session 01: Grundlæggende chat
 
 ```bash
 cd Workshop/samples
 python -m session01.chat_bootstrap "What are the benefits of local AI?"
 ```
 
-**Miljøvariabler:**  
+**Miljøvariabler:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 ```
 
-### Session 02: RAG Pipeline
+### Session 02: RAG-pipeline
 
 ```bash
 cd Workshop/samples
 python -m session02.rag_pipeline
 ```
 
-**Miljøvariabler:**  
+**Miljøvariabler:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set RAG_QUESTION="Why use RAG with local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 ```
 
-### Session 02: RAG Evaluering (Ragas)
+### Session 02: RAG-evaluering (Ragas)
 
 ```bash
 cd Workshop/samples
 python -m session02.rag_eval_ragas
 ```
 
-**Bemærk**: Kræver yderligere afhængigheder installeret via `requirements.txt`
+**Bemærk**: Kræver, at yderligere afhængigheder installeres via `requirements.txt`
 
 ### Session 03: Benchmarking
 
@@ -81,52 +81,52 @@ cd Workshop/samples
 python -m session03.benchmark_oss_models
 ```
 
-**Miljøvariabler:**  
+**Miljøvariabler:**
 ```bash
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=5
 set BENCH_PROMPT="Explain RAG briefly"
 set BENCH_STREAM=1
 ```
 
-**Output**: JSON med latenstid, gennemløb og første-token-metrics
+**Output**: JSON med målinger af latenstid, gennemløbshastighed og tid til første token
 
-### Session 04: Model Sammenligning
+### Session 04: Sammenligning af modeller
 
 ```bash
 cd Workshop/samples
 python -m session04.model_compare
 ```
 
-**Miljøvariabler:**  
+**Miljøvariabler:**
 ```bash
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 set COMPARE_PROMPT="List 5 benefits of local AI inference"
 ```
 
-### Session 05: Multi-Agent Orkestrering
+### Session 05: Orkestrering af flere agenter
 
 ```bash
 cd Workshop/samples
 python -m session05.agents_orchestrator
 ```
 
-**Miljøvariabler:**  
+**Miljøvariabler:**
 ```bash
-set AGENT_MODEL_PRIMARY=phi-4-mini
-set AGENT_MODEL_EDITOR=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
+set AGENT_MODEL_EDITOR=qwen3-0.6b
 set AGENT_QUESTION="Explain why edge AI matters for compliance"
 ```
 
-### Session 06: Model Router
+### Session 06: Modelrouter
 
 ```bash
 cd Workshop/samples
 python -m session06.models_router
 ```
 
-**Tester routing-logik** med flere intentioner (kode, opsummering, klassifikation)
+**Tester routinglogik** med flere hensigter (kode, opsummering, klassificering)
 
 ### Session 06: Pipeline
 
@@ -134,58 +134,58 @@ python -m session06.models_router
 python -m session06.models_pipeline
 ```
 
-**Kompleks flertrins-pipeline** med planlægning, udførelse og forbedring
+**Kompleks pipeline med flere trin** med planlægning, udførelse og finpudsning
 
 ## Scripts
 
-### Eksportér Benchmark-rapport
+### Eksportér benchmarkrapport
 
 ```bash
 cd Workshop/scripts
 python export_benchmark_markdown.py \
-    --models "phi-4-mini,qwen2.5-0.5b" \
+    --models "qwen3-0.6b,qwen2.5-0.5b" \
     --prompt "Explain RAG briefly" \
     --rounds 3 \
     --output benchmark_report.md
 ```
 
-**Output**: Markdown-tabel + JSON-metrics
+**Output**: Markdown-tabel + JSON-målinger
 
-### Lint Markdown CLI-mønstre
+### Lint CLI-mønstre i Markdown
 
 ```bash
 python lint_markdown_cli.py --verbose
 ```
 
-**Formål**: Registrer forældede CLI-mønstre i dokumentation
+**Formål**: Find forældede CLI-mønstre i dokumentationen
 
-## Testning
+## Test
 
-### Røgtests
+### Røgt test
 
 ```bash
 cd Workshop
 python -m tests.smoke
 ```
 
-**Tests**: Grundlæggende funktionalitet af nøgleeksempler
+**Tester**: Grundlæggende funktionalitet i vigtige eksempler
 
 ## Fejlfinding
 
-### Tjeneste kører ikke
+### Tjenesten kører ikke
 
 ```bash
 # Check status
-foundry service status
+foundry server status
 
 # Start if not running
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
-### Modulimportfejl
+### Fejl ved modulimport
 
 ```bash
 # Ensure virtual environment is activated
@@ -200,87 +200,89 @@ pip install -r requirements.txt
 
 ```bash
 # Check endpoint
-foundry service status
+foundry server status
 
 # Set explicit endpoint if needed
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ```
 
-### Model ikke fundet
+### Modellen blev ikke fundet
 
 ```bash
 # List available models
 foundry model list
 
 # Download and run a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
-## Miljøvariabel Reference
+## Reference til miljøvariabler
 
-### Kernekonfiguration
-| Variabel | Standard | Beskrivelse |
-|----------|----------|-------------|
-| `FOUNDRY_LOCAL_ALIAS` | Varierer | Modelalias der skal bruges |
-| `FOUNDRY_LOCAL_ENDPOINT` | Auto | Overstyr tjeneste-endpoint |
-| `SHOW_USAGE` | `0` | Vis token-brugsstatistik |
-| `RETRY_ON_FAIL` | `1` | Aktivér genforsøgslogik |
-| `RETRY_BACKOFF` | `1.0` | Indledende forsinkelse ved genforsøg (sekunder) |
+### Grundlæggende konfiguration
+| Variabel | Standardværdi | Beskrivelse |
+|----------|---------|-------------|
+| `FOUNDRY_LOCAL_ALIAS` | Varierer | Modelalias, der skal bruges |
+| `FOUNDRY_LOCAL_ENDPOINT` | (tom) | Opret forbindelse til en eksisterende OpenAI-kompatibel tjeneste |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | Valgfri URL til binding af lokal SDK-tjeneste |
+| `SHOW_USAGE` | `0` | Vis statistik over tokenforbrug |
+| `RETRY_ON_FAIL` | `1` | Aktivér logik for gentagne forsøg |
+| `RETRY_BACKOFF` | `1.0` | Indledende forsinkelse før nyt forsøg (sekunder) |
 
-### Session-specifik
-| Variabel | Standard | Beskrivelse |
-|----------|----------|-------------|
+### Sessionsspecifik
+| Variabel | Standardværdi | Beskrivelse |
+|----------|---------|-------------|
 | `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Indlejringsmodel |
-| `RAG_QUESTION` | Se eksempel | RAG testspørgsmål |
+| `RAG_QUESTION` | Se eksemplet | Spørgsmål til RAG-test |
 | `BENCH_MODELS` | Varierer | Kommaseparerede modeller |
 | `BENCH_ROUNDS` | `3` | Benchmark-iterationer |
-| `BENCH_PROMPT` | Se eksempel | Benchmark-prompt |
-| `BENCH_STREAM` | `0` | Mål første-token-latenstid |
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | Primær agentmodel |
-| `AGENT_MODEL_EDITOR` | Primær | Editor-agentmodel |
-| `SLM_ALIAS` | `phi-4-mini` | Lille sprogmodel |
+| `BENCH_PROMPT` | Se eksemplet | Benchmark-prompt |
+| `BENCH_STREAM` | `0` | Mål latenstid til første token |
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | Primær agentmodel |
+| `AGENT_MODEL_EDITOR` | Primær | Redigeringsagentens model |
+| `SLM_ALIAS` | `qwen3-0.6b` | Lille sprogmodel |
 | `LLM_ALIAS` | `qwen2.5-7b` | Stor sprogmodel |
-| `COMPARE_PROMPT` | Se eksempel | Sammenligningsprompt |
+| `COMPARE_PROMPT` | Se eksemplet | Sammenligningsprompt |
 
-## Anbefalede Modeller
+## Anbefalede modeller
 
-### Udvikling & Test
-- **phi-4-mini** - Balanceret kvalitet og hastighed
-- **qwen2.5-0.5b** - Meget hurtig til klassifikation
-- **gemma-2-2b** - God kvalitet, moderat hastighed
+### Udvikling og test
+- **qwen3-0.6b** - Lille model, der kan køre på CPU, og et godt udgangspunkt
+- **phi-4-mini** - Afbalanceret kvalitet og hastighed
+- **qwen2.5-0.5b** - Meget hurtig til klassificering
+- **qwen3-1.7b** - Større Qwen 3-model
 
 ### Produktionsscenarier
-- **phi-4-mini** - Generelt formål
-- **deepseek-coder-1.3b** - Kodegenerering
-- **qwen2.5-7b** - Højkvalitets svar
+- **phi-4-mini** - Til generelle formål
+- **qwen2.5-coder-0.5b** - Kodegenerering
+- **qwen2.5-7b** - Svar af høj kvalitet
 
-## SDK Dokumentation
+## SDK-dokumentation
 
-- **Foundry Local**: https://github.com/microsoft/Foundry-Local  
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
+- **Foundry Local**: https://github.com/microsoft/Foundry-Local
+- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
-## Få Hjælp
+## Få hjælp
 
-1. Tjek tjenestens status: `foundry service status`  
-2. Se logfiler: Tjek Foundry Local tjenestelogfiler  
-3. Tjek SDK-dokumentation: https://github.com/microsoft/Foundry-Local  
-4. Gennemgå eksempelkode: Alle eksempler har detaljerede docstrings  
+1. Kontrollér tjenestens status: `foundry server status`
+2. Se logfiler: Kontrollér logfilerne for Foundry Local-tjenesten
+3. Se SDK-dokumentationen: https://github.com/microsoft/Foundry-Local
+4. Gennemgå eksempelkoden: Alle eksempler har detaljerede docstrings
 
-## Næste Skridt
+## Næste trin
 
-1. Gennemfør alle workshop-sessioner i rækkefølge  
-2. Eksperimentér med forskellige modeller  
-3. Tilpas eksempler til dine brugsscenarier  
+1. Gennemfør alle workshop-sessioner i rækkefølge
+2. Eksperimentér med forskellige modeller
+3. Tilpas eksemplerne til dine anvendelsesscenarier
 
 ---
 
-**Sidst Opdateret**: 2025-01-08  
-**Workshop Version**: Seneste  
-**SDK**: Foundry Local Python SDK
+**Senest opdateret**: 2025-01-08  
+**Workshopversion**: Seneste  
+**SDK**: Foundry Local Python SDK 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi er ikke ansvarlige for eventuelle misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

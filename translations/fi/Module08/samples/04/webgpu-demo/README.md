@@ -1,25 +1,25 @@
-# WebGPU + ONNX Runtime Demo
+# WebGPU + ONNX Runtime -esittely
 
-Tämä demo näyttää, kuinka AI-malleja voidaan ajaa suoraan selaimessa käyttämällä WebGPU:ta laitteiston kiihdytykseen ja ONNX Runtime Webiä.
+Tässä esittelyssä näytetään, miten tekoälymalleja voidaan käyttää suoraan selaimessa WebGPU-laitteistokiihdytyksen ja ONNX Runtime Webin avulla.
 
-## Mitä Tämä Demonstroi
+## Mitä esittelyssä näytetään
 
-- **Selaimeen perustuva AI**: Ajaa malleja kokonaan selaimessa
-- **WebGPU-kiihdytys**: Laitteistokiihdytetty päättely, kun saatavilla
-- **Tietosuoja etusijalla**: Data ei poistu laitteeltasi
+- **Selainpohjainen tekoäly**: Suorita mallit kokonaan selaimessa
+- **WebGPU-kiihdytys**: Laitteistokiihdytetty päättely, kun se on käytettävissä
+- **Yksityisyys etusijalla**: Tietoja ei lähetetä laitteesi ulkopuolelle
 - **Ei asennusta**: Toimii kaikissa yhteensopivissa selaimissa
-- **Joustava varajärjestelmä**: Siirtyy CPU:lle, jos WebGPU ei ole käytettävissä
+- **Joustava vararatkaisu**: Siirtyy käyttämään suoritinta, jos WebGPU ei ole käytettävissä
 
 ## Vaatimukset
 
-**Selaimen yhteensopivuus:**
-- Chrome/Edge 113+ WebGPU käytössä
+**Selainyhteensopivuus:**
+- Chrome/Edge 113+ ja WebGPU käytössä
 - Tarkista WebGPU-tila: `chrome://gpu`
 - Ota WebGPU käyttöön: `chrome://flags/#enable-unsafe-webgpu`
 
-## Demon Käynnistäminen
+## Esittelyn suorittaminen
 
-### Vaihtoehto 1: Paikallinen palvelin (suositeltu)
+### Vaihtoehto 1: paikallinen palvelin (Suositeltu)
 
 ```cmd
 # Navigate to the demo directory
@@ -31,83 +31,87 @@ python -m http.server 5173
 # Open browser to http://localhost:5173
 ```
 
-### Vaihtoehto 2: VS Code Live Server
+### Vaihtoehto 2: VS Coden Live Server
 
-1. Asenna "Live Server" -laajennus VS Codeen
-2. Napsauta hiiren oikealla `index.html` → "Open with Live Server"
-3. Demo avautuu automaattisesti selaimessa
+1. Asenna VS Codeen Live Server -laajennus
+2. Napsauta hiiren oikealla painikkeella `index.html` → ”Avaa Live Serverillä”
+3. Esittely avautuu automaattisesti selaimessa
 
-## Mitä Näet
+## Mitä näet
 
 1. **WebGPU-tunnistus**: Tarkistaa selaimen yhteensopivuuden
-2. **Mallin lataus**: Lataa ja alustaa MNIST-luokittelijan
-3. **Päättelyn suoritus**: Suorittaa ennusteen näyteaineistolla
+2. **Mallin lataaminen**: Lataa ja alustaa MNIST-luokittimen
+3. **Päättelyn suorittaminen**: Suorittaa ennusteen esimerkkidatalla
 4. **Suorituskykymittarit**: Näyttää latausajan ja päättelynopeuden
-5. **Tulosten näyttö**: Ennusteen varmuus ja raakatulokset
+5. **Tulosten näyttäminen**: Ennusteen varmuus ja raakamuotoiset tulokset
 
-## Odotettu Suorituskyky
+## Odotettu suorituskyky
 
-| Suoritustapa | Mallin lataus | Päättely | Huomioita |
-|--------------|---------------|----------|-----------|
-| **WebGPU**   | ~2-5s         | ~10-50ms | Laitteistokiihdytetty |
-| **CPU (WASM)** | ~2-5s       | ~50-200ms | Ohjelmistopohjainen varajärjestelmä |
+| Suorituksen tarjoaja | Mallin lataus | Päättely | Huomautukset |
+|-------------------|------------|-----------|-------|
+| **WebGPU** | ~2–5 s | ~10–50 ms | Laitteistokiihdytetty |
+| **Suoritin (WASM)** | ~2–5 s | ~50–200 ms | Ohjelmistopohjainen vararatkaisu |
 
 ## Vianmääritys
 
-**WebGPU ei saatavilla:**
-- Päivitä Chrome/Edge 113+ versioon
-- Ota WebGPU käyttöön `chrome://flags`
-- Tarkista, että GPU-ajurit ovat ajan tasalla
-- Demo siirtyy automaattisesti CPU:lle
+**WebGPU ei ole käytettävissä:**
+- Päivitä Chromeen/Edge 113+
+- Ota WebGPU käyttöön kohdassa `chrome://flags`
+- Tarkista, että näytönohjaimen ajurit ovat ajan tasalla
+- Esittely siirtyy automaattisesti käyttämään suoritinta
 
 **Latausvirheet:**
-- Varmista, että käytät HTTP:tä (ei file://)
-- Tarkista verkkoyhteys mallin latausta varten
-- Varmista, ettei CORS estä ONNX-mallia
+- Varmista, että tarjoat sivua HTTP:n kautta (ei file:-protokollan kautta//)
+- Tarkista verkkoyhteys mallin lataamista varten
+- Varmista, ettei CORS estä ONNX-mallin lataamista
 
 **Suorituskykyongelmat:**
-- WebGPU tarjoaa merkittävän nopeutuksen verrattuna CPU:hun
-- Ensimmäinen ajo voi olla hitaampi mallin latauksen vuoksi
-- Seuraavat ajot hyödyntävät selaimen välimuistia
+- WebGPU nopeuttaa suoritusta merkittävästi suorittimeen verrattuna
+- Ensimmäinen suoritus voi olla hitaampi mallin lataamisen vuoksi
+- Seuraavilla kerroilla käytetään selaimen välimuistia
 
-## Integraatio Foundry Localin Kanssa
+## Integrointi Foundry Localin kanssa
 
-Tämä WebGPU-demo täydentää Foundry Localia näyttämällä:
+Tämä WebGPU-esittely täydentää Foundry Localia näyttämällä:
 
-- **Asiakaspään päättely** maksimaalisen tietosuojan takaamiseksi
-- **Offline-ominaisuudet** ilman internetyhteyttä  
-- **Reuna-alueiden käyttöönotto** resurssirajoitteisissa ympäristöissä
-- **Hybridit arkkitehtuurit** yhdistäen paikallisen ja palvelinpäättelyn
+- **Päättely asiakkaan puolella** parhaan yksityisyyden takaamiseksi
+- **Offline-ominaisuudet** kun internetyhteyttä ei ole käytettävissä  
+- **Reunalaskennan käyttöönotto** resursseiltaan rajallisissa ympäristöissä
+- **Hybriditoteutukset** yhdistävät paikallisen ja palvelimella tapahtuvan päättelyn
 
-Tuotantosovelluksia varten harkitse:
-- Käytä Foundry Localia palvelinpäättelyyn
-- Käytä WebGPU:ta asiakaspään esikäsittelyyn/jälkikäsittelyyn
-- Toteuta älykäs reititys paikallisen ja etäpäätöksen välillä
+Tuotantosovelluksissa kannattaa harkita seuraavaa:
+- Käytä Foundry Localia palvelinpuolen päättelyyn
+- Käytä WebGPU:ta asiakaspuolen esikäsittelyyn/jälkikäsittelyyn
+- Toteuta älykäs reititys paikallisen ja/etäpäättelyn välillä
 
-## Teknisiä Yksityiskohtia
+## Tekniset tiedot
 
 **Käytetty malli:**
-- MNIST-numeroiden luokittelija (ONNX-muoto)
-- Syöte: 28x28 harmaasävykuvat
-- Tuloste: 10-luokan todennäköisyysjakauma
-- Koko: ~500KB (nopea lataus)
+- MNIST-numeroluokitin (ONNX-muoto)
+- Syöte: 28 × 28 pikselin harmaasävykuvat
+- Tuloste: 10 luokan todennäköisyysjakauma
+- Koko: ~500 kt (nopea lataus)
 
 **ONNX Runtime Web:**
-- WebGPU-suoritustapa GPU-kiihdytykseen
-- WASM-suoritustapa CPU-varajärjestelmään
-- Automaattinen optimointi ja graafin optimointi
+- WebGPU-suorituksen tarjoaja GPU-kiihdytystä varten
+- WASM-suorituksen tarjoaja suoritinvararatkaisua varten
+- Automaattinen optimointi ja laskentakaavion optimointi
 
-**Selaimen API:t:**
-- WebGPU laitteistokäyttöön
-- Web Workers taustaprosessointiin (tuleva parannus)
+**Selainrajapinnat:**
+- WebGPU laitteiston käyttöön
+- Web Workers taustakäsittelyyn (tuleva parannus)
 - WebAssembly tehokkaaseen laskentaan
 
-## Seuraavat Askeleet
+## Seuraavat vaiheet
 
-- Kokeile omilla ONNX-malleilla
-- Toteuta oikea kuvan lataus ja luokittelu
+- Kokeile omia ONNX-malleja
+- Toteuta kuvien lataus ja luokittelu
 - Lisää suoratoistopäättely suuremmille malleille
-- Integroi kameran/mikrofonin syötteeseen
+- Integroi kamera/ja mikrofonin syöte
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

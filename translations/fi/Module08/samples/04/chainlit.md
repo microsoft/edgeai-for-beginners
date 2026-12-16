@@ -1,17 +1,21 @@
 # Tervetuloa Chainlitiin! 🚀🤖
 
-Hei kehittäjä! 👋 Olemme innoissamme, että olet mukana. Chainlit on tehokas työkalu, joka auttaa sinua prototyyppien luomisessa, virheiden korjaamisessa ja LLM-pohjaisten sovellusten jakamisessa.
+Hei, kehittäjä! 👋 Olemme iloisia, että olet mukana. Chainlit on tehokas työkalu, jonka avulla voit prototyypittää, debugata ja jakaa LLM-malleihin perustuvia sovelluksia.
 
 ## Hyödyllisiä linkkejä 🔗
 
-- **Dokumentaatio:** Aloita kattavan [Chainlit-dokumentaation](https://docs.chainlit.io) avulla 📚
-- **Discord-yhteisö:** Liity ystävälliseen [Chainlit Discordiin](https://discord.gg/k73SQ3FyUh) kysyäksesi kysymyksiä, jakaaksesi projektejasi ja verkostoituaksesi muiden kehittäjien kanssa! 💬
+- **Dokumentaatio:** Aloita kattavasta [Chainlit-dokumentaatiosta](https://docs.chainlit.io) 📚
+- **Discord-yhteisö:** Liity ystävälliseen [Chainlit Discordiin](https://discord.gg/k73SQ3FyUh) esittääksesi kysymyksiä, jakaaksesi projektejasi ja ollaksesi yhteydessä muihin kehittäjiin! 💬
 
-Emme malta odottaa, mitä luot Chainlitin avulla! Mukavia koodaushetkiä! 💻😊
+Emme malta odottaa, mitä luot Chainlitillä! Koodaamisen iloa! 💻😊
 
-## Tervetulonäyttö
+## Tervetulonäkymä
 
-Voit muokata tervetulonäyttöä muokkaamalla projektisi juurihakemistossa olevaa `chainlit.md`-tiedostoa. Jos et halua tervetulonäyttöä, jätä tämä tiedosto tyhjäksi.
+Jos haluat muokata tervetulonäkymää, muokkaa `chainlit.md` tiedostoa projektisi juuressa. Jos et halua tervetulonäkymää, jätä tämä tiedosto tyhjäksi.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

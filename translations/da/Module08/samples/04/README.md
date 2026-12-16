@@ -1,24 +1,24 @@
-# Eksempel 04: Produktionsklare Chat-applikationer med Chainlit
+# Eksempel 04: Produktionsklare chatapplikationer med Chainlit
 
-Et omfattende eksempel, der demonstrerer flere tilgange til at bygge produktionsklare chat-applikationer ved hjælp af Microsoft Foundry Local, med moderne webgrænseflader, streaming-svar og avancerede browserteknologier.
+Et omfattende eksempel, der demonstrerer flere metoder til at bygge produktionsklare chatapplikationer med Microsoft Foundry Local, moderne webgrænseflader, streamede svar og avancerede browserteknologier.
 
-## Hvad er inkluderet
+## Dette er inkluderet
 
-- **🚀 Chainlit Chat App** (`app.py`): Produktionsklar chat-applikation med streaming
-- **🌐 WebGPU Demo** (`webgpu-demo/`): Browserbaseret AI-inferens med hardwareacceleration
-- **🎨 Open WebUI Integration** (`open-webui-guide.md`): Professionel ChatGPT-lignende grænseflade
-- **📚 Uddannelsesnotebook** (`chainlit_app.ipynb`): Interaktive læringsmaterialer
+- **🚀 Chainlit-chatapp** (`app.py`): Produktionsklar chatapplikation med streaming
+- **🌐 WebGPU-demo** (`webgpu-demo/`): Browserbaseret AI-inferens med hardwareacceleration
+- **🎨 Open WebUI-integration** (`open-webui-guide.md`): Professionel grænseflade, der minder om ChatGPT
+- **📚 Undervisningsnotesbog** (`chainlit_app.ipynb`): Interaktivt undervisningsmateriale
 
-## Hurtig Start
+## Hurtig start
 
-### 1. Chainlit Chat-applikation
+### 1. Chainlit-chatapplikation
 
 ```cmd
 # Navigate to Module08 directory
 cd Module08
 
 # Start your model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Run Chainlit app (using port 8080 to avoid conflicts)
 chainlit run samples\04\app.py -w --port 8080
@@ -26,7 +26,7 @@ chainlit run samples\04\app.py -w --port 8080
 
 Åbnes på: `http://localhost:8080`
 
-### 2. WebGPU Browser Demo
+### 2. WebGPU-browserdemo
 
 ```cmd
 # Navigate to WebGPU demo
@@ -38,48 +38,49 @@ python -m http.server 5173
 
 Åbnes på: `http://localhost:5173`
 
-### 3. Open WebUI Opsætning
+### 3. Konfiguration af Open WebUI
 
 ```cmd
 # Run Open WebUI with Docker
 docker run -d --name open-webui -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
 Åbnes på: `http://localhost:3000`
 
-## Arkitektur Mønstre
+## Arkitekturmønstre
 
-### Lokal vs Cloud Beslutningsmatrix
+### Beslutningsmatrix: lokalt eller i skyen
 
-| Scenarie | Anbefaling | Årsag |
-|----------|------------|-------|
-| **Privatfølsomme data** | 🏠 Lokal (Foundry) | Data forlader aldrig enheden |
-| **Kompleks ræsonnement** | ☁️ Cloud (Azure OpenAI) | Adgang til større modeller |
-| **Realtidschat** | 🏠 Lokal (Foundry) | Lavere latenstid, hurtigere svar |
-| **Dokumentanalyse** | 🔄 Hybrid | Lokal til udtrækning, cloud til analyse |
-| **Kodegenerering** | 🏠 Lokal (Foundry) | Privatliv + specialiserede modeller |
-| **Forskningsopgaver** | ☁️ Cloud (Azure OpenAI) | Bredt vidensgrundlag nødvendigt |
+| Scenarie | Anbefaling | Begrundelse |
+|----------|----------------|--------|
+| **Følsomme data** | 🏠 Lokalt (Foundry) | Data forlader aldrig enheden |
+| **Komplekse ræsonnementer** | ☁️ Skyen (Azure OpenAI) | Adgang til større modeller |
+| **Chat i realtid** | 🏠 Lokalt (Foundry) | Lavere latenstid og hurtigere svar |
+| **Dokumentanalyse** | 🔄 Hybrid | Lokalt til udtræk, skyen til analyse |
+| **Kodegenerering** | 🏠 Lokalt (Foundry) | Privatliv + specialiserede modeller |
+| **Forskningsopgaver** | ☁️ Skyen (Azure OpenAI) | Kræver en bred vidensbase |
 
-### Teknologisammenligning
+### Sammenligning af teknologier
 
 | Teknologi | Anvendelse | Fordele | Ulemper |
-|-----------|------------|---------|---------|
-| **Chainlit** | Python-udviklere, hurtig prototyping | Nem opsætning, streaming-understøttelse | Kun Python |
-| **WebGPU** | Maksimal privatliv, offline scenarier | Browser-native, ingen server nødvendig | Begrænset modelstørrelse |
-| **Open WebUI** | Produktionsudrulning, teams | Professionel UI, brugeradministration | Kræver Docker |
+|------------|----------|------|------|
+| **Chainlit** | Python-udviklere, hurtig prototyping | Nem opsætning, understøttelse af streaming | Kun Python |
+| **WebGPU** | Maksimalt privatliv, offlinebrug | Indbygget i browseren, ingen server nødvendig | Begrænset modelstørrelse |
+| **Open WebUI** | Produktionsudrulning, teams | Professionel brugergrænseflade, brugeradministration | Kræver Docker |
 
 ## Forudsætninger
 
 - **Foundry Local**: Installeret og kører ([Download](https://aka.ms/foundry-local-installer))
-- **Python**: 3.10+ med virtuel miljø
-- **Model**: Mindst én indlæst (`foundry model run phi-4-mini`)
+- **Python**: 3.11 til 3.13 med virtuelt miljø
+- **Chainlit**: 2.12.0, installeret fra `Module08/requirements.txt`
+- **Model**: En kompatibel lokal model, f.eks. `qwen3-0.6b`
 - **Browser**: Chrome/Edge med WebGPU-understøttelse til demoer
 - **Docker**: Til Open WebUI (valgfrit)
 
-## Installation & Opsætning
+## Installation og opsætning
 
 ### 1. Opsætning af Python-miljø
 
@@ -102,27 +103,27 @@ pip install -r requirements.txt
 foundry --version
 
 # Start the service
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Verify model is running
-foundry service ps
+foundry status
 ```
 
 ## Eksempelapplikationer
 
-### Chainlit Chat-applikation
+### Chainlit-chatapplikation
 
 **Funktioner:**
-- 🚀 **Realtidsstreaming**: Tokens vises, mens de genereres
-- 🛡️ **Robust fejlhåndtering**: Elegant nedgradering og genopretning
-- 🎨 **Moderne UI**: Professionel chat-grænseflade klar til brug
-- 🔧 **Fleksibel konfiguration**: Miljøvariabler og automatisk detektion
-- 📱 **Responsivt design**: Fungerer på både desktop og mobile enheder
+- 🚀 **Streaming i realtid**: Tokens vises, efterhånden som de genereres
+- 🛡️ **Robust fejlhåndtering**: Problemfri degradering og genoprettelse
+- 🎨 **Moderne brugergrænseflade**: Professionel chatgrænseflade direkte fra start
+- 🔧 **Fleksibel konfiguration**: Miljøvariabler og automatisk registrering
+- 📱 **Responsivt design**: Fungerer på computere og mobilenheder
 
-**Hurtig Start:**
+**Hurtig start:**
 ```cmd
 # Run with default settings (recommended)
 chainlit run samples\04\app.py -w --port 8080
@@ -132,19 +133,19 @@ set MODEL=qwen2.5-7b
 chainlit run samples\04\app.py -w --port 8080
 
 # Manual endpoint configuration
-set BASE_URL=http://localhost:51211
+set BASE_URL=http://localhost:<port>
 set API_KEY=your-api-key
 chainlit run samples\04\app.py -w --port 8080
 ```
 
-### WebGPU Browser Demo
+### WebGPU-browserdemo
 
 **Funktioner:**
-- 🌐 **Browser-native AI**: Ingen server nødvendig, kører helt i browseren
-- ⚡ **WebGPU Acceleration**: Hardwareacceleration, når tilgængelig
-- 🔒 **Maksimal privatliv**: Ingen data forlader din enhed
-- 🎯 **Ingen installation**: Fungerer i enhver kompatibel browser
-- 🔄 **Elegant fallback**: Fald tilbage til CPU, hvis WebGPU ikke er tilgængelig
+- 🌐 **AI indbygget i browseren**: Ingen server nødvendig, kører udelukkende i browseren
+- ⚡ **WebGPU-acceleration**: Hardwareacceleration, når den er tilgængelig
+- 🔒 **Maksimalt privatliv**: Data forlader aldrig din enhed
+- 🎯 **Ingen installation**: Fungerer i alle kompatible browsere
+- 🔄 **Problemfri reservefunktion**: Bruger CPU'en, hvis WebGPU ikke er tilgængelig
 
 **Kørsel:**
 ```cmd
@@ -153,19 +154,19 @@ python -m http.server 5173
 # Open http://localhost:5173
 ```
 
-### Open WebUI Integration
+### Open WebUI-integration
 
 **Funktioner:**
-- 🎨 **ChatGPT-lignende grænseflade**: Professionel, velkendt UI
-- 👥 **Multi-bruger understøttelse**: Brugerkonti og samtalehistorik
-- 📁 **Filbehandling**: Upload og analyser dokumenter
-- 🔄 **Modelskift**: Nem skift mellem forskellige modeller
-- 🐳 **Docker-udrulning**: Produktionsklar containeropsætning
+- 🎨 **ChatGPT-lignende grænseflade**: Professionel og velkendt brugergrænseflade
+- 👥 **Understøttelse af flere brugere**: Brugerkonti og samtalehistorik
+- 📁 **Filbehandling**: Upload og analysér dokumenter
+- 🔄 **Skift mellem modeller**: Nem overgang mellem forskellige modeller
+- 🐳 **Docker-udrulning**: Produktionsklar opsætning i containere
 
-**Hurtig Opsætning:**
+**Hurtig opsætning:**
 ```cmd
 docker run -d --name open-webui -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
@@ -175,25 +176,25 @@ docker run -d --name open-webui -p 3000:8080 \
 ### Miljøvariabler
 
 | Variabel | Beskrivelse | Standard | Eksempel |
-|----------|-------------|----------|----------|
+|----------|-------------|---------|----------|
 | `MODEL` | Modelalias, der skal bruges | `phi-4-mini` | `qwen2.5-7b` |
-| `BASE_URL` | Foundry Local endpoint | Automatisk detekteret | `http://localhost:51211` |
-| `API_KEY` | API-nøgle (valgfri for lokal) | `""` | `your-api-key` |
+| `BASE_URL` | Foundry Local-slutpunkt | Registreres automatisk | `http://localhost:<port>` |
+| `API_KEY` | API-nøgle (valgfrit ved lokal brug) | `""` | `your-api-key` |
 
 ## Fejlfinding
 
-### Almindelige Problemer
+### Almindelige problemer
 
 **Chainlit-applikation:**
 
-1. **Tjeneste ikke tilgængelig:**
+1. **Tjenesten er ikke tilgængelig:**
    ```cmd
    # Check Foundry Local status
-   foundry service status
-   foundry service ps
+   foundry server status
+   foundry status
    
-   # Validate API endpoint (note: port 51211)
-   curl http://localhost:51211/v1/models
+   # Validate API endpoint; replace <port> with the value from `foundry server status`.
+   curl http://localhost:<port>/v1/models
    ```
 
 2. **Portkonflikter:**
@@ -205,7 +206,7 @@ docker run -d --name open-webui -p 3000:8080 \
    chainlit run samples\04\app.py -w --port 3000
    ```
 
-3. **Problemer med Python-miljø:**
+3. **Problemer med Python-miljøet:**
    ```cmd
    # Verify correct interpreter in VS Code
    # Ctrl+Shift+P → Python: Select Interpreter
@@ -215,22 +216,22 @@ docker run -d --name open-webui -p 3000:8080 \
    pip install -r requirements.txt
    ```
 
-**WebGPU Demo:**
+**WebGPU-demo:**
 
-1. **WebGPU ikke understøttet:**
-   - Opdater til Chrome/Edge 113+
-   - Aktiver WebGPU: `chrome://flags/#enable-unsafe-webgpu`
-   - Tjek GPU-status: `chrome://gpu`
-   - Demo falder automatisk tilbage til CPU
+1. **WebGPU understøttes ikke:**
+   - Opdatér til Chrome/Edge 113+
+   - Aktivér WebGPU: `chrome://flags/#enable-unsafe-webgpu`
+   - Kontrollér GPU-status: `chrome://gpu`
+   - Demoen skifter automatisk til CPU
 
-2. **Fejl ved modellæsning:**
-   - Sørg for internetforbindelse til modeldownload
-   - Tjek browserkonsollen for CORS-fejl
-   - Bekræft, at du serverer via HTTP (ikke file://)
+2. **Fejl ved indlæsning af modeller:**
+   - Sørg for internetforbindelse, så modellen kan downloades
+   - Se efter CORS-fejl i browserens konsol
+   - Kontrollér, at du bruger HTTP (ikke file://)
 
 **Open WebUI:**
 
-1. **Forbindelse nægtet:**
+1. **Forbindelsen blev afvist:**
    ```cmd
    # Check Docker is running
    docker --version
@@ -245,20 +246,20 @@ docker run -d --name open-webui -p 3000:8080 \
 2. **Modeller vises ikke:**
    ```cmd
    # Verify Foundry Local endpoint
-   curl http://localhost:51211/v1/models
+   curl http://localhost:<port>/v1/models
    
    # Restart Open WebUI
    docker restart open-webui
    ```
 
-### Valideringscheckliste
+### Valideringstjekliste
 
 ```cmd
 # ✅ 1. Foundry Local Setup
 foundry --version                    # Should show version
-foundry service status               # Should show "running"
+foundry server status               # Should show "running"
 foundry model list                   # Should show loaded models
-curl http://localhost:51211/v1/models  # Should return JSON
+curl http://localhost:<port>/v1/models  # Should return JSON
 
 # ✅ 2. Python Environment  
 python --version                     # Should be 3.10+
@@ -271,31 +272,31 @@ chainlit run samples\04\app.py -w --port 8080  # Should open browser
 # Test Open WebUI at localhost:3000
 ```
 
-## Avanceret Brug
+## Avanceret brug
 
-### Performanceoptimering
+### Optimering af ydeevne
 
 **Chainlit:**
-- Brug streaming for bedre opfattet performance
-- Implementer forbindelsespooling for høj samtidighed
-- Cache modelrespons for gentagne forespørgsler
-- Overvåg hukommelsesforbrug med store samtalehistorikker
+- Brug streaming for at opleve hurtigere svartider
+- Implementér forbindelsespuljer ved høj samtidighed
+- Cachelagr modellsvar på gentagne forespørgsler
+- Overvåg hukommelsesforbruget ved lange samtalehistorikker
 
 **WebGPU:**
-- Brug WebGPU for maksimal privatliv og hastighed
-- Implementer modelkvantisering for mindre modeller
+- Brug WebGPU for maksimalt privatliv og hastighed
+- Implementér modelkvantisering for mindre modeller
 - Brug Web Workers til baggrundsbehandling
-- Cache kompilerede modeller i browserlagring
+- Cachelagr kompilerede modeller i browserens lager
 
 **Open WebUI:**
-- Brug vedvarende volumener til samtalehistorik
-- Konfigurer ressourcegrænser for Docker-container
-- Implementer backupstrategier for brugerdata
-- Opsæt reverse proxy til SSL-terminering
+- Brug permanente diskenheder til samtalehistorikken
+- Konfigurér ressourcegrænser for Docker-containeren
+- Implementér strategier til sikkerhedskopiering af brugerdata
+- Opsæt en reverseproxy til SSL-afslutning
 
 ### Integrationsmønstre
 
-**Hybrid Lokal/Cloud:**
+**Hybrid lokalt/i skyen:**
 ```python
 # Route based on complexity and privacy requirements
 async def intelligent_routing(prompt: str, metadata: dict):
@@ -307,7 +308,7 @@ async def intelligent_routing(prompt: str, metadata: dict):
         return await foundry_local_completion(prompt)  # Default local
 ```
 
-**Multi-modal Pipeline:**
+**Multimodal pipeline:**
 ```python
 # Combine different AI capabilities
 async def analyze_document(file_path: str):
@@ -328,38 +329,40 @@ async def analyze_document(file_path: str):
 
 ### Sikkerhedsovervejelser
 
-- **API-nøgler**: Brug miljøvariabler, aldrig hardcode
-- **Netværk**: Brug HTTPS i produktion, overvej VPN til teamadgang
-- **Adgangskontrol**: Implementer autentifikation for Open WebUI
-- **Dataprivacy**: Auditér hvilke data der forbliver lokale vs. sendes til cloud
-- **Opdateringer**: Hold Foundry Local og containere opdateret
+- **API-nøgler**: Brug miljøvariabler; hardkod dem aldrig
+- **Netværk**: Brug HTTPS i produktion, og overvej VPN til teamadgang
+- **Adgangskontrol**: Implementér godkendelse for Open WebUI
+- **Databeskyttelse**: Gennemgå, hvilke data der forbliver lokalt, og hvilke der sendes til skyen
+- **Opdateringer**: Hold Foundry Local og containere opdaterede
 
-### Overvågning og Vedligeholdelse
+### Overvågning og vedligeholdelse
 
-- **Sundhedstjek**: Implementer endpoint-overvågning
-- **Logning**: Centraliser logs fra alle komponenter
-- **Metrikker**: Spor svartider, fejlrater, ressourceforbrug
-- **Backup**: Regelmæssig backup af samtaledata og konfigurationer
+- **Tilstandstjek**: Implementér overvågning af slutpunkter
+- **Logning**: Saml logfiler fra alle komponenter centralt
+- **Målinger**: Følg svartider, fejlrater og ressourceforbrug
+- **Sikkerhedskopiering**: Regelmæssig sikkerhedskopiering af samtaledata og konfigurationer
 
-## Referencer og Ressourcer
+## Referencer og ressourcer
 
 ### Dokumentation
-- [Chainlit Dokumentation](https://docs.chainlit.io/) - Komplet framework-guide
-- [Foundry Local Dokumentation](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) - Officielle Microsoft-dokumenter
+- [Chainlit-dokumentation](https://docs.chainlit.io/) - Komplet vejledning til frameworket
+- [Foundry Local-dokumentation](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) - Officiel Microsoft-dokumentation
 - [ONNX Runtime Web](https://onnxruntime.ai/docs/get-started/with-javascript/web.html) - WebGPU-integration
-- [Open WebUI Dokumentation](https://docs.openwebui.com/) - Avanceret konfiguration
+- [Open WebUI-dokumentation](https://docs.openwebui.com/) - Avanceret konfiguration
 
 ### Eksempelfiler
 - [`app.py`](../../../../../Module08/samples/04/app.py) - Produktionsklar Chainlit-applikation
-- [`chainlit_app.ipynb`](./chainlit_app.ipynb) - Uddannelsesnotebook
+- [`chainlit_app.ipynb`](./chainlit_app.ipynb) - Undervisningsnotesbog
 - [`webgpu-demo/`](../../../../../Module08/samples/04/webgpu-demo) - Browserbaseret AI-inferens
-- [`open-webui-guide.md`](./open-webui-guide.md) - Komplet Open WebUI opsætning
+- [`open-webui-guide.md`](./open-webui-guide.md) - Komplet opsætning af Open WebUI
 
-### Relaterede Eksempler
-- [Session 4 Dokumentation](../../04.CuttingEdgeModels.md) - Komplet sessionsguide
-- [Foundry Local Eksempler](https://github.com/microsoft/foundry-local/tree/main/samples) - Officielle eksempler
+### Relaterede eksempler
+- [Dokumentation til session 4](../../04.CuttingEdgeModels.md) - Komplet sessionsvejledning
+- [Foundry Local-eksempler](https://github.com/microsoft/foundry-local/tree/main/samples) - Officielle eksempler
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på at sikre nøjagtighed, skal det bemærkes, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os ikke ansvar for eventuelle misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

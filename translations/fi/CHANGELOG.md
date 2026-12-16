@@ -1,313 +1,341 @@
 # Muutosloki
 
-Kaikki merkittävät muutokset EdgeAI for Beginners -projektissa on dokumentoitu tähän. Tämä projekti käyttää päivämääräpohjaisia merkintöjä ja Keep a Changelog -tyyliä (Lisätty, Muutettu, Korjattu, Poistettu, Dokumentaatio, Siirretty).
+Kaikki EdgeAI for Beginners -projektin merkittävät muutokset dokumentoidaan täällä. Projektissa käytetään päivämääräkohtaisia merkintöjä ja Keep a Changelog -tyyliä (Lisätty, Muutettu, Korjattu, Poistettu, Dokumentaatio, Siirretty).
+
+## 2026-12-13
+
+### Muutettu
+- Siirrettiin Azure-pilviesimerkit päivätystä `2024-08-01-preview` päätepisteestä yleisesti saatavilla olevaan Microsoft Foundry Models v1 -ohjelmointirajapintaan osoitteessa `/openai/v1/`.
+- Päivitettiin Python OpenAI SDK:n vähimmäisversioksi 3.68.0 kurssin vaatimuksissa ja asennusesimerkeissä.
+- Dokumentoitiin, että Foundry Local on GA-tuote, vaikka sen nykyinen Python SDK -paketti on edelleen Alpha-versio PyPI:ssä ja sen CLI on edelleen Preview-versio; kurssilla säilytetään uusimman Python-paketin versiorajaus, koska GA-tason Python SDK -julkaisua ei ole vahvistettu.
+- Workshop-riippuvuuksien versiot päivitettiin uusimpiin julkaisuihin, jotka tukevat kurssin Python 3.11 -vähimmäisversiota: datasets 5.2.0, NumPy 2.4.6, pandas 3.1.2, scikit-learn 1.9.1 ja Rich 15.0.0. NumPy 2.5 ja scikit-learn 1.10 edellyttävät Python 3.12:ta.
+- Päivitettiin Module08:n `requests` versioksi 2.34.2.
+- Workshopin session 2 RAGAS-esimerkki ja muistikirja siirrettiin pois vanhentuneista `ragas.metrics` instansseista ja `evaluate()` kutsusta käyttämään `ragas.metrics.collections` -toimintoa ja `llm_factory`.
+- Module08:n näytteen 10 LangChain- ja Semantic Kernel -esimerkit päivitettiin käyttämään LangChain 1.x:ää `create_agent` ja Semantic Kernelin `async_client` sekä avainsana `kernel.invoke` -argumentteja, ja vastaavien vähimmäisversioiden vaatimuksia nostettiin.
+
+### Poistettu
+- Module08:n näytteistä 09 ja 10 poistettiin vanhentunut `asyncio` PyPI-backport; `asyncio` toimitetaan Pythonin mukana.
+- Module08:n näytteestä 10 poistettiin käyttämätön `langchain-community` -riippuvuus.
+
+## 2026-12-12
+
+### Muutettu
+- Foundry Local CLI -esimerkit päivitettiin käyttämään nykyisiä `foundry run`, `foundry server`, ja mallin/välimuistikomentoja.
+- Täsmennettiin, että Foundry Local määrittää dynaamisen portin ja että näytteissä tulee käyttää päätepistettä, jonka `foundry server status`.
+- Poistettiin kurssin kokona kestoa ja Phi Silican suorituskykyä koskevat perusteettomat väitteet.
+- Gemma- ja Qwen-ohjeistus päivitettiin erottamaan saatavilla olevat mallipainot lisenssiehdoista sekä viittaamaan ajantasaisiin mallikortteihin.
+
+### Korjattu
+- Korjattiin Workshopin validointiskriptin tuontien vastaavuuden tarkistus ja Python-syntaksivirhe.
+- Workshopin smoke-testaaja päivitettiin suorittamaan näytteet moduuleina ja käyttämään nykyisiä Foundry Local -tilakomentoja.
+- Markdown CLI -lintterin sallimaa tuettujen komentojen joukkoa laajennettiin käsittämään `foundry model info`, `download`, sekä `unload` komennot; niiden englanninkieliset esimerkit palautettiin ja lisättiin regressiotestit.
+- Module08:n chat-näytteen Chainlit-riippuvuus päivitettiin nykyiseen korjattuun julkaisuun.
 
 ## 2025-10-30
 
-### Lisätty - Module06 AI Agents Kattava Parannus
+### Lisätty – Module06:n AI Agents -kokonaisuuden kattava parannus
 - **Microsoft Agent Framework -integraatio** (`Module06/01.IntroduceAgent.md`):
-  - Täydellinen osio Microsoft Agent Frameworkista tuotantovalmiiseen agenttikehitykseen
-  - Yksityiskohtaiset integraatiomallit Foundry Localin kanssa reunaympäristöön
-  - Moni-agentin orkestrointiesimerkit erikoistuneilla SLM-malleilla
-  - Yritystason käyttöönotot resurssienhallinnalla ja valvonnalla
-  - Turvallisuus- ja vaatimustenmukaisuustoiminnot reunajärjestelmiin
-  - Käytännön toteutusesimerkit (vähittäiskauppa, terveydenhuolto, asiakaspalvelu)
+  - Kattava osio Microsoft Agent Frameworkista tuotantovalmiiden agenttien kehittämiseen
+  - Yksityiskohtaiset integraatiomallit Foundry Localin kanssa reunalaskentaan
+  - Moniagenttisen orkestroinnin esimerkkejä erikoistuneilla SLM-malleilla
+  - Yrityskäyttöönoton mallit resurssienhallinnalla ja valvonnalla
+  - Reuna-alueiden agenttijärjestelmien tietoturva- ja vaatimustenmukaisuusominaisuudet
+  - Käytännön toteutusesimerkkejä (vähittäiskauppa, terveydenhuolto, asiakaspalvelu)
 
-- **Tuotantovalmiit SLM-agenttien käyttöönotto-strategiat**:
-  - **Foundry Local**: Täydellinen yritystason reunalaskentaympäristön dokumentaatio asennuksesta, konfiguroinnista ja tuotantomalleista
-  - **Ollama**: Parannettu yhteisökeskeinen käyttöönotto laajalla valvonnalla ja mallien hallinnalla
-  - **VLLM**: Tehokas inferenssimoottori kehittyneillä optimointitekniikoilla ja yritysominaisuuksilla
-  - Tuotantoon liittyvät tarkistuslistat ja vertailutaulukot kaikille kolmelle alustalle
+- **Tuotantokäyttöön tarkoitettujen SLM-agenttien käyttöönottostrategiat**:
+  - **Foundry Local**: Kattava yritystason reunatekoälyn suoritusympäristön dokumentaatio, joka kattaa asennuksen, määrityksen ja tuotantokäytännöt
+  - **Ollama**: Parannettu yhteisölähtöinen käyttöönotto kattavalla valvonnalla ja mallien hallinnalla
+  - **VLLM**: Tehokas päättelymoottori edistyneillä optimointitekniikoilla ja yritysominaisuuksilla
+  - Tuotantokäyttöönoton tarkistuslistat ja vertailutaulukot kaikille kolmelle alustalle
 
-- **Reunalle optimoidut SLM-kehykset**:
-  - **ONNX Runtime**: Uusi kattava osio ristiinalustan SLM-agenttien käyttöönotolle
-  - Yleiset käyttöönotto-mallit Windowsille, Linuxille, macOS:lle, iOS:lle ja Androidille
-  - Laitteisto-kiihdytysvaihtoehdot (CPU, GPU, NPU) automaattisella tunnistuksella
-  - Tuotantovalmiit ominaisuudet ja agenttikohtaiset optimoinnit
-  - Täydelliset toteutusesimerkit Microsoft Agent Frameworkin integraatiolla
+- **Reunalle optimoitujen SLM-kehysten parannukset**:
+  - **ONNX Runtime**: Uusi kattava osio SLM-agenttien alustariippumattomasta käyttöönotosta
+  - Yleiset käyttöönottomallit Windowsissa, Linuxissa, macOS:ssä, iOS:ssä ja Androidissa
+  - Laitteistokiihdytyksen vaihtoehdot (CPU, GPU, NPU) automaattisella tunnistuksella
+  - Tuotantovalmiit ominaisuudet ja agenteille suunnatut optimoinnit
+  - Kattavat toteutusesimerkit Microsoft Agent Framework -integraatiolla
 
-- **Viitteet ja lisälukeminen**:
-  - Kattava resurssikirjasto, yli 100 auktoritatiivista lähdettä
-  - Keskeiset tutkimuspaperit AI-agenteista ja pienen kielimallin (SLM) tekniikoista
-  - Viralliset dokumentaatiot kaikista merkittävistä kehyksistä ja työkaluista
-  - Toimialaraportit, markkina-analyysit ja tekniset vertailut
-  - Koulutusmateriaalit, konferenssit ja yhteisöfoorumit
-  - Standardit, määritykset ja vaatimustenmukaisuustyökalut
+- **Viitteet ja lisälukemisto**:
+  - Kattava resurssikirjasto, jossa on yli 100 luotettavaa lähdettä
+  - Keskeiset tutkimusjulkaisut tekoälyagenteista ja pienistä kielimalleista
+  - Kaikkien merkittävien kehysten ja työkalujen virallinen dokumentaatio
+  - Toimialaraportit, markkina-analyysit ja tekniset vertailutestit
+  - Oppimateriaalit, konferenssit ja yhteisöfoorumit
+  - Standardit, määritykset ja vaatimustenmukaisuuskehykset
 
-### Muutettu - Module06 Sisällön Päivitys
-- **Parannetut oppimistavoitteet**: Lisätty Microsoft Agent Frameworkin hallinta ja reunakäyttöönotto-ominaisuudet
-- **Tuotantokeskeisyys**: Siirrytty konseptuaalisesta toteutusvalmiiseen ohjeistukseen tuotantoesimerkkien kera
-- **Koodiesimerkit**: Päivitetty kaikki esimerkit käyttämään moderneja SDK-malleja ja parhaiden käytäntöjen mukaisesti
-- **Arkkitehtuurimallit**: Lisätty hierarkkiset agenttiarkkitehtuurit ja reunasta pilveen -koordinaatio
-- **Suorituskyvyn optimointi**: Parannettu resurssienhallinnalla ja automaattisen skaalaamisen suosituksilla
+### Muutettu – Module06:n sisällön ajantasaistaminen
+- **Parannetut oppimistavoitteet**: Lisättiin Microsoft Agent Frameworkin hallinta ja reunalaskennan käyttöönottovalmiudet
+- **Tuotantopainotus**: Siirryttiin käsitteellisistä ohjeista toteutusvalmiisiin ohjeisiin ja tuotantoesimerkkeihin
+- **Koodiesimerkit**: Kaikki esimerkit päivitettiin käyttämään moderneja SDK-malleja ja parhaita käytäntöjä
+- **Arkkitehtuurimallit**: Lisättiin hierarkkisia agenttiarkkitehtuureja sekä reunalaskennan ja pilven välistä koordinointia
+- **Suorituskyvyn optimointi**: Parannettiin resurssienhallinnalla ja automaattisen skaalauksen suosituksilla
 
-### Dokumentaatio - Module06 Rakenneparannukset
-- **Kattava agenttikehysdokumentaatio**: Alkeista yritystason käyttöönottoon
-- **Tuotantokäyttöönotto-strategiat**: Kattavat oppaat Foundry Localille, Ollamalle ja VLLM:lle
-- **Ristiinalustan optimointi**: ONNX Runtime lisätty yleiseen käyttöönottoon
-- **Resurssikirjasto**: Laajat viitteet jatkuvaan oppimiseen ja toteutukseen
+### Dokumentaatio – Module06:n rakenteen parannukset
+- **Agent Frameworkin kattava käsittely**: Peruskäsitteistä yrityskäyttöönottoon
+- **Tuotantokäyttöönoton strategiat**: Kattavat oppaat Foundry Localille, Ollamalle ja VLLM:lle
+- **Alustojen välinen optimointi**: Lisättiin ONNX Runtime yleiskäyttöistä käyttöönottoa varten
+- **Resurssikirjasto**: Laajat viitteet jatko-opiskeluun ja toteutukseen
 
-### Lisätty - Module06 Model Context Protocol (MCP) Dokumentaation Päivitys
-- **MCP Johdannon modernisointi** (`Module06/03.IntroduceMCP.md`):
-  - Päivitetty uusimpiin MCP-määrityksiin modelcontextprotocol.io (versio 2025-06-18)
-  - Lisätty virallinen USB-C-analogia standardoiduille AI-sovellusliitännöille
-  - Päivitetty arkkitehtuuriosio viralliseen kahden kerroksen malliin (Data Layer + Transport Layer)
-  - Laajennettu ydintietoihin palvelinprimitivien (työkalut, resurssit, kehotteet) ja asiakasprimitivien (näytteistys, kysely, kirjaus) osalta
+### Lisätty – Module06:n Model Context Protocol (MCP) dokumentaation päivitys
+- **MCP-esittelyn uudistaminen** (`Module06/03.IntroduceMCP.md`):
+  - Päivitettiin uusimpien MCP-määritysten mukaiseksi osoitteesta modelcontextprotocol.io (versio 2025-06-18)
+  - Lisättiin virallinen USB-C-vertaus standardoiduille tekoälysovellusten yhteyksille
+  - Arkkitehtuuriosio päivitettiin viralliseen kaksikerroksiseen rakenteeseen (Datakerros + siirtokerros)
+  - Ydintoimintojen dokumentaatiota laajennettiin palvelimen perustoiminnoilla (Työkalut, resurssit, kehotteet) ja asiakkaan perustoiminnoilla (Näytteistys, tiedonkeruu, lokitus)
 
-- **Kattavat MCP-viitteet ja resurssit**:
-  - Lisätty **MCP for Beginners** -linkki (https://aka.ms/mcp-for-beginners) 
+- **Kattavat MCP-viitteet ja -resurssit**:
+  - Lisättiin **MCP for Beginners** -linkki (https://aka.ms/mcp-for-beginners) 
   - Virallinen MCP-dokumentaatio ja määritykset (modelcontextprotocol.io)
-  - Kehitysresurssit kuten MCP Inspector ja referenssikoodit
-  - Teknisiä standardeja (JSON-RPC 2.0, JSON Schema, OpenAPI, Server-Sent Events)
+  - Kehitysresurssit, kuten MCP Inspector ja viitetoteutukset
+  - Tekniset standardit (JSON-RPC 2.0, JSON Schema, OpenAPI, Server-Sent Events)
 
 
-### Lisätty - Module04 Qualcomm QNN Integraatio
-- **Uusi osio 7: Qualcomm QNN Optimointisetti** (`Module04/05.QualcommQNN.md`):
-  - Kattava yli 400 rivin opas Qualcommin yhtenäiseen AI-inferenssikehykseen
-  - Yksityiskohtainen heterogeenisen laskennan kattavuus (Hexagon NPU, Adreno GPU, Kryo CPU)
-  - Laitteistotietoinen optimointi Snapdragon-alustoille älykkäällä kuormanjakelulla
-  - Edistyneet kvantisointitekniikat (INT8, INT16, sekakäyttö) mobiilikäyttöön
-  - Virtapihi inferenssien optimointi akkuvirtaisiin laitteisiin ja reaaliaikaisiin sovelluksiin
-  - Täydellinen asennusopas QNN SDK:n käyttöönotosta ja ympäristön konfiguroinnista
-  - Käytännön esimerkit: PyTorchin muunnos QNN:ksi, monitaustainen optimointi, kontekstin binäärigenerointi
-  - Edistyneet käyttötavat: räätälöity tausta-asetus, dynaaminen kvantisointi, suorituskyvyn profilointi
-  - Kattava vianmääritysohje ja yhteisöresurssit
+### Lisätty – Module04:n Qualcomm QNN -integraatio
+- **Uusi osio 7: Qualcomm QNN Optimization Suite** (`Module04/05.QualcommQNN.md`):
+  - Kattava yli 400-rivinen opas, joka käsittelee Qualcommin yhtenäistä tekoälyn päättelykehystä
+  - Heterogeenisen laskennan yksityiskohtainen käsittely (Hexagon NPU, Adreno GPU, Kryo CPU)
+  - Snapdragon-alustoille suunnattu laitteistotietoinen optimointi älykkäällä työkuormien jaolla
+  - Edistyneet kvantisointitekniikat (INT8, INT16, sekatarkkuus) mobiilikäyttöönottoon
+  - Virrankulutusta säästävä päättelyn optimointi akkukäyttöisille laitteille ja reaaliaikaisiin sovelluksiin
+  - Kattava asennusopas, joka sisältää QNN SDK:n määrityksen ja ympäristön asetukset
+  - Käytännön esimerkkejä: PyTorch-muunnos QNN:ksi, usean taustajärjestelmän optimointi, kontekstibinäärin luonti
+  - Edistyneet käyttötavat: mukautettu taustajärjestelmän määritys, dynaaminen kvantisointi, suorituskyvyn profilointi
+  - Kattava vianmääritysosio ja yhteisöresurssit
 
-- **Parannettu Module04 rakenne**:
-  - Päivitetty README.md sisältämään 7 vaiheittaista osiota (oli 6)
-  - Lisätty Qualcomm QNN suorituskykyvertailutaulukkoon (5-15x nopeutus, 50-80 % muistin säästö)
-  - Kattavat oppimistavoitteet mobiili-AI:n käyttöönotolle ja virranhallinnalle
+- **Module04:n rakennetta parannettiin**:
+  - README.md päivitettiin sisältämään 7 etenevää osiota (aiemmin 6)
+  - Qualcomm QNN lisättiin suorituskyvyn vertailutaulukkoon (5–15-kertainen nopeuden parannus, 50–80 % vähemmän muistia)
+  - Kattavat oppimistulokset mobiilin tekoälyn käyttöönotosta ja virrankulutuksen optimoinnista
 
-### Muutettu - Module04 Dokumentaatiopäivitykset
-- **Microsoft Olive dokumentaation parannus** (`Module04/03.MicrosoftOlive.md`):
-  - Lisätty kattava "Olive Recipes Repository" -osio, joka kattaa yli 100 valmiiksi rakennettua optimointireseptiä
-  - Yksityiskohtainen katsaus tuettuihin malliperheisiin (Phi, Llama, Qwen, Gemma, Mistral, DeepSeek)
-  - Käytännön esimerkit reseptien räätälöinnistä ja yhteisön panoksista
-  - Parannettu suoritustestien ja integrointiohjeiden osalta
+### Muutettu – Module04:n dokumentaatiopäivitykset
+- **Microsoft Olive -dokumentaation parannus** (`Module04/03.MicrosoftOlive.md`):
+  - Lisättiin kattava ”Olive Recipes Repository” -osio, joka käsittelee yli 100 valmista optimointireseptiä
+  - Tuettujen malliperheiden yksityiskohtainen käsittely (Phi, Llama, Qwen, Gemma, Mistral, DeepSeek)
+  - Käytännön esimerkkejä reseptien mukauttamisesta ja yhteisön osallistumisesta
+  - Täydennettiin suorituskyvyn vertailutesteillä ja integraatio-ohjeilla
 
-- **Osioiden uudelleenjärjestely Module04:ssa**:
-  - Apple MLX siirretty osioon 5 (aiemmin osio 6)
-  - Workflow Synthesis siirretty osioon 6 (aiemmin osio 7)  
-  - Qualcomm QNN sijoitettu osioon 7 (erikoistunut mobiili/reuna-keskeinen)
-  - Päivitetty kaikki tiedostoviittaukset ja navigointilinkit vastaavasti
+- **Module04:n osioiden järjestystä muutettiin**:
+  - Apple MLX siirrettiin osioon 5 (oli osio 6)
+  - Työnkulun synteesi siirrettiin osioon 6 (oli osio 7)  
+  - Qualcomm QNN sijoitettiin osioksi 7 (erikoistunut mobiili-/ja reunalaskentapainotus)
+  - Kaikki tiedostoviittaukset ja navigointilinkit päivitettiin vastaavasti
 
-### Korjattu - Workshop-esimerkki Validointi
-- **chat_bootstrap.py validointi ja korjaus**:
-  - Korjattu rikkinäinen import-lauseke (`util.util.workshop_utils` → `util.workshop_utils`)
-  - Luotu puuttuva `__init__.py` util-pakettiin Python-moduulin oikeaan resoluutioon
-  - Asennettu tarvittavat riippuvuudet (openai, foundry-local-sdk) conda-ympäristöön
-  - Onnistuneesti validoitu esimerkkien suoritus sekä oletus- että räätälöidyillä kehotteilla
-  - Vahvistettu integraatio Foundry Local -palveluun ja mallin lataukseen (phi-4-mini CUDA-optimoinnilla)
+### Korjattu – Workshop-näytteiden validointi
+- **chat_bootstrap.py-validointi ja korjaus**:
+  - Korjattiin virheellinen import-lause (`util.util.workshop_utils` → `util.workshop_utils`)
+  - Luotiin puuttuva `__init__.py` util-pakettiin Python-moduulin oikean resoluution varmistamiseksi
+  - Asennettiin tarvittavat riippuvuudet (openai, foundry-local-sdk) conda-ympäristöön
+  - Näytteen suoritus validoitiin onnistuneesti sekä oletus- että mukautetuilla kehotteilla
+  - Vahvistettiin integraatio Foundry Local -palvelun ja mallin latauksen kanssa (phi-4-mini CUDA-optimoinnilla)
 
-### Dokumentaatio - Kattavat oppaan päivitykset
-- **Module04 README.md perusteellinen uudelleenjärjestely**:
-  - Lisätty Qualcomm QNN tärkeänä optimointikehyksenä OpenVINO:n, Oliven ja MLX:n rinnalle
-  - Päivitetty lukujen oppimistavoitteet mobiili-AI:n käyttöönottoon ja virranhallintaan
-  - Parannettu suorituskykyvertailutaulukko QNN-mittareilla ja mobiili/reunatapauksilla
-  - Säilytetty looginen eteneminen yritysratkaisuista alustakohtaisiin optimointeihin
+### Dokumentaatio – kattavien oppaiden päivitykset
+- **Module04 README.md:n täydellinen uudelleenjärjestely**:
+  - Qualcomm QNN lisättiin merkittäväksi optimointikehykseksi OpenVINO:n, Oliven ja MLX:n rinnalle
+  - Luvun oppimistuloksiin lisättiin mobiilin tekoälyn käyttöönotto ja virrankulutuksen optimointi
+  - Suorituskyvyn vertailutaulukkoa täydennettiin QNN-mittareilla ja mobiili-/reunalaskennan käyttötapauksilla
+  - Säilytettiin looginen eteneminen yritysratkaisuista alustakohtaisiin optimointeihin
 
 - **Ristiviittaukset ja navigointi**:
-  - Päivitetty kaikki sisäiset linkit ja tiedostoviittaukset uuden osionumeroinnin mukaisiksi
-  - Parannettu workflow-synteesin kuvailua sisältämään mobiili-, työpöytä- ja pilviympäristöt
-  - Lisätty laajat resurssilinkit Qualcommin kehittäjäekosysteemiin
+  - Kaikki sisäiset linkit ja tiedostoviittaukset päivitettiin uusia osionumeroita varten
+  - Työnkulun synteesin kuvausta laajennettiin kattamaan mobiili-, työpöytä- ja pilviympäristöt
+  - Lisättiin kattavat resurssilinkit Qualcommin kehittäjäekosysteemiin
 
 ## 2025-10-08
 
-### Lisätty - Workshop Kattava Päivitys
-- **Workshop README.md:n täydellinen uudelleenkirjoitus**:
-  - Lisätty kattava johdanto Edge AI:n arvolupaukseen (yksityisyys, suorituskyky, kustannukset)
-  - Luotu 6 ydintavoitetta yksityiskohtaisilla osaamisalueilla
-  - Lisätty oppimistulostaulukko toimituksista ja osaamismatriisista
-  - Sisällytetty aluevalmiiden taitojen osio alan merkityksellisyydestä
-  - Lisätty pika-aloitusopas vaatimuksilla ja kolmivaiheisella asennuksella
-  - Luotu resurssitaulukot Python-esimerkeille (8 tiedostoa ja ajoajat)
-  - Lisätty Jupyter-muistikirjataulukko (8 muistikirjaa vaikeustasoilla)
-  - Luotu dokumentaatiotaulukko (7 keskeistä dokumenttia "Käytä kun" -ohjeistuksella)
-  - Lisätty oppimispolun suositukset eri taitotasoille
+### Lisätty – Workshopin kattava päivitys
+- **Workshop README.md kirjoitettiin kokonaan uudelleen**:
+  - Lisättiin kattava johdanto, jossa selitetään Edge AI:n hyödyt (tietosuoja, suorituskyky, kustannukset)
+  - Luotiin 6 keskeistä oppimistavoitetta yksityiskohtaisine osaamisalueineen
+  - Lisättiin oppimistulostaulukko, jossa on tuotokset ja osaamismatriisi
+  - Lisättiin alan tarpeisiin soveltuvat, työelämävalmiuksia kehittävät taidot
+  - Lisättiin pika-aloitusopas, jossa on edellytykset ja kolmivaiheiset käyttöönotto-ohjeet
+  - Luotiin resurssitaulukot Python-näytteille (8 tiedostoa suoritusajoilla)
+  - Lisättiin Jupyter-muistikirjojen taulukko (8 muistikirjaa vaikeustasoineen)
+  - Luotiin dokumentaatiotaulukko (7 keskeistä dokumenttia ja ohjeet niiden käyttöön)
+  - Lisättiin oppimispolkusuositukset eri taitotasoille
 
 - **Workshopin validointi- ja testausinfrastruktuuri**:
-  - Luotu `scripts/validate_samples.py` - Kattava validointityökalu syntaksille, importeille ja parhaalle käytännölle
-  - Luotu `scripts/test_samples.py` - Savutestien ajaja kaikille Python-esimerkeille
-  - Lisätty validointidokumentaatio `scripts/README.md`:ään
+  - Luotiin `scripts/validate_samples.py` - kattava validointityökalu syntaksin, tuontien ja parhaiden käytäntöjen tarkistamiseen
+  - Luotiin `scripts/test_samples.py` - kaikkien Python-näytteiden smoke-testien suorittaja
+  - Validointidokumentaatio lisättiin tiedostoon `scripts/README.md`
 
 - **Kattava dokumentaatio**:
-  - Luotu `SAMPLES_UPDATE_SUMMARY.md` - Yli 400 rivin yksityiskohtainen opas kaikista parannuksista
-  - Luotu `UPDATE_COMPLETE.md` - Päivityksen päätelmätiivistelmä
-  - Luotu `QUICK_REFERENCE.md` - Pikakortti Workshopille
+  - Luotiin `SAMPLES_UPDATE_SUMMARY.md` - yli 400-rivinen yksityiskohtainen opas, joka käsittelee kaikkia parannuksia
+  - Luotiin `UPDATE_COMPLETE.md` - päivityksen valmistumista koskeva tiivistelmä johdolle
+  - Luotiin `QUICK_REFERENCE.md` - Workshopin pikaopas
 
-### Muutettu - Workshop Python-esimerkkien Päivitys
-- **Kaikki 8 Python-esimerkkiä päivitetty parhaisiin käytäntöihin**:
-  - Parannettu virheenkäsittelyä try-except-lohkoilla kaikissa I/O-toiminnoissa
-  - Lisätty tyyppivihjeet ja kattavat docstringit
-  - Toteutettu johdonmukainen [INFO]/[ERROR]/[RESULT] -lokitusmalli
-  - Suojattu valinnaiset importit asennusvinkeillä
-  - Parannettu käyttäjäpalautetta kaikissa esimerkeissä
+### Muutettu – Workshopin Python-näytteiden nykyaikaistaminen
+- **Kaikki 8 Python-näytettä päivitettiin parhaiden käytäntöjen mukaisiksi**:
+  - Virheenkäsittelyä parannettiin try-except-lohkoilla kaikkien I/O-/operaatioiden ympärillä
+  - Lisättiin tyyppivihjeet ja kattavat dokumenttimerkkijonot
+  - Toteutettiin yhdenmukainen [INFO]/[ERROR]/[RESULT] lokituskäytäntö
+  - Valinnaiset tuonnit suojattiin asennusohjeilla
+  - Käyttäjälle annettavaa palautetta parannettiin kaikissa näytteissä
 
 - **session01/chat_bootstrap.py**:
-  - Parannettu asiakasinitiaalisointia kattavilla virheilmoituksilla
-  - Parannettu striimausvirheiden käsittelyä palastojen validoinnilla
-  - Lisätty parempi poikkeuskäsittely palvelun käyttökatkoja varten
+  - Asiakkaan alustus parannettiin kattavilla virheilmoituksilla
+  - Virheenkäsittelyä suoratoistossa parannettiin lohkojen validoinnilla
+  - Poikkeusten käsittelyä parannettiin palvelun saatavuusongelmien varalta
 
 - **session02/rag_pipeline.py**:
-  - Lisätty import-suojat lause-transformereille asennusvinkeillä
-  - Parannettu virheenkäsittely upotusten ja generoinnin toiminnoissa
-  - Parannettu tulosten muotoilua rakenteelliseksi
+  - sentence-transformers-tuonnille lisättiin tarkistukset ja asennusohjeet
+  - Virheenkäsittelyä parannettiin upotus- ja generointitoiminnoissa
+  - Tulosteen muotoilua parannettiin rakenteisilla tuloksilla
 
 - **session02/rag_eval_ragas.py**:
-  - Suojattu valinnaiset importit (ragas, datasets) käyttäjäystävällisillä virheilmoituksilla
-  - Lisätty virheenkäsittely arviointimittareille
-  - Parannettu arviointitulosten muotoilua
+  - Valinnaiset tuonnit suojattiin (ragas, datasets) käyttäjäystävällisillä virheilmoituksilla
+  - Arviointimittareille lisättiin virheenkäsittely
+  - Arviointitulosten tulosteen muotoilua parannettiin
 
 - **session03/benchmark_oss_models.py**:
-  - Toteutettu pehmeä degradaatio (jatkuu mallivirheistä huolimatta)
-  - Lisätty yksityiskohtainen edistymisraportti ja mallikohtainen virheenkäsittely
-  - Parannettu tilastolaskentaa kattavalla virheiden palautuksella
+  - Toteutettiin hallittu toiminnan heikentäminen (jatkaa mallivirheistä huolimatta)
+  - Lisättiin yksityiskohtainen edistymisen raportointi ja mallikohtainen virheenkäsittely
+  - Tilastojen laskentaa parannettiin kattavalla virheistä palautumisella
 
 - **session04/model_compare.py**:
-  - Lisätty tyyppivihjeet (Tuple-palautetyypit)
-  - Parannettu tulosten muotoilua rakenteellisella JSON-muodolla
-  - Toteutettu mallikohtainen virheenkäsittely palautuksineen
+  - Lisättiin tyyppivihjeet (Tuple-palautustyypit)
+  - Tulosteen muotoilua parannettiin rakenteisilla JSON-tuloksilla
+  - Toteutettiin mallikohtainen virheenkäsittely ja palautuminen
 
 - **session05/agents_orchestrator.py**:
-  - Parannettu Agent.act() kattavilla docstringeillä
-  - Lisätty pipeline-virheiden käsittely vaiheittaisella lokituksella
-  - Parannettu muistin hallintaa ja tilan seurantaa
+  - Agent.act-toimintoa parannettiin() kattavilla dokumenttimerkkijonoilla
+  - Putken virheenkäsittelyyn lisättiin vaiheittainen lokitus
+  - Muistinhallintaa ja tilan seurantaa parannettiin
 
 - **session06/models_router.py**:
-  - Parannettu funktiodokumentaatiota kaikille reitityskomponenteille
-  - Lisätty yksityiskohtainen lokitus route()-funktioon
-  - Parannettu testituloksia rakenteellisella muotoilulla
+  - Kaikkien reitityskomponenttien funktiodokumentaatiota parannettiin
+  - route() -funktioon lisättiin yksityiskohtainen lokitus
+  - Testitulosteita parannettiin rakenteisilla tuloksilla
 
 - **session06/models_pipeline.py**:
-  - Lisätty virheenkäsittely chat() apufunktioon
-  - Parannettu pipeline()-toimintoa vaiheittaisella lokituksella ja etenemisen raportoinnilla
-  - Parannettu main()-funktiota kattavalla virheiden palautuksella
+  - Chatille lisättiin virheenkäsittely() apufunktio
+  - Putkea parannettiin() vaihekohtaisella lokituksella ja edistymisen raportoinnilla
+  - main() -funktiota parannettiin kattavalla virheistä palautumisella
 
-### Dokumentaatio - Workshop Dokumentaation Parannus
-- Päivitetty pääasiallinen README.md Workshop-osioon, joka korostaa käytännön oppimispolkua
-- Parannettu STUDY_GUIDE.md kattavalla Workshop-osioilla, mukaan lukien:
-  - Oppimistavoitteet ja opintokohteet
+### Dokumentaatio – Workshopin dokumentaation parannukset
+- Päivitettiin README.md:n pääsivu lisäämällä Workshop-osio, jossa esitellään käytännönläheinen oppimispolku
+- Täydennettiin STUDY_GUIDE.md:tä kattavalla Workshop-osiolla, joka sisältää:
+  - Oppimistavoitteet ja opiskelun painopistealueet
   - Itsearviointikysymykset
-  - Käytännön harjoitukset aikatauluineen
-  - Ajan allokointi intensiiviseen ja osa-aikaiseen opiskeluun
-  - Lisätty Workshop edistymisen seurantamalliin
-- Päivitetty ajan allokointiohje 20 tunnista 30 tuntiin (sisältäen Workshopin)
-- Lisätty Workshop-esimerkkien kuvaukset ja oppimistulokset README:hen
+  - Käytännön harjoitukset aika-arvioineen
+  - Ajankäytön suunnittelu intensiiviseen ja osa-aikaiseen opiskeluun
+  - Workshop lisättiin edistymisen seurannan mallipohjaan
+- Ajankäyttöopasta päivitettiin 20 tunnista 30 tuntiin (Workshop mukaan lukien)
+- README-tiedostoon lisättiin Workshop-näytteiden kuvaukset ja oppimistulokset
 
 ### Korjattu
-- Ratkaistu epäyhtenäiset virheenkäsittelymallit Workshop-esimerkeissä
-- Korjattu valinnaisia riippuvuuksia koskevat tuontivirheet asennussuojauksilla
-- Korjattu puuttuvat tyyppivihjeet kriittisissä funktioissa
-- Parannettu käyttäjäpalautetta virhetilanteissa
-- Korjattu validointiongelmat kattavalla testausinfrastruktuurilla
+- Workshop-näytteiden epäyhtenäiset virheenkäsittelykäytännöt yhdenmukaistettiin
+- Valinnaisten riippuvuuksien tuontivirheet korjattiin asianmukaisilla tarkistuksilla
+- Kriittisistä funktioista puuttuneet tyyppivihjeet lisättiin
+- Virhetilanteissa annettavan käyttäjäpalautteen puutteet korjattiin
+- Validointiongelmat korjattiin kattavalla testausinfrastruktuurilla
 
 ---
 
 ## 2025-09-23
 
-### Muutettu - Suuri Module 08 Modernisointi
-- **Täydellinen yhteensovitus Microsoft Foundry-Local -arkiston käytäntöihin**
-  - Päivitetty kaikki koodiesimerkit käyttämään modernia `FoundryLocalManager`- ja OpenAI SDK -integraatiota
-  - Korvattu vanhentuneet manuaaliset `requests`-kutsut asianmukaisella SDK-käytöllä
-  - Yhdistetty toteutusmallit virallisen Microsoft-dokumentaation ja esimerkkien mukaisesti
+### Muutettu – moduulin 08 laajamittainen modernisointi
+- **Kattava yhdenmukaistaminen Microsoft Foundry-Local -repositorioiden käytäntöjen kanssa**
+  - Kaikki koodiesimerkit päivitettiin käyttämään nykyaikaista `FoundryLocalManager` ja OpenAI SDK -integraatiota
+  - Vanhentuneet manuaaliset `requests` kutsut korvattiin asianmukaisella SDK:n käytöllä
+  - Toteutusmallit yhdenmukaistettiin virallisen Microsoft-dokumentaation ja esimerkkien kanssa
 
-- **05.AIPoweredAgents.md uudelleen kirjoitus**:
-  - Päivitetty moni-agentin orkestrointi käyttämään moderneja SDK-malleja
-  - Parannettu koordinaattorin toteutus kehittyneillä ominaisuuksilla (palautejärjestelmät, suorituskyvyn valvonta)
-  - Lisätty kattava virheenkäsittely ja palvelun toiminnan tarkistus
-  - Integroitu oikein paikallisiin näytteisiin (`samples/05/multi_agent_orchestration.ipynb`)
-  - Päivitetty funktiokutsuesimerkit käyttämään modernia `tools`-parametria vanhentuneen `functions` sijaan
-  - Lisätty tuotantovalmiita malleja valvonnalla ja tilastoseurannalla
+- **05.AIPoweredAgents.md-tiedoston modernisointi**:
+  - Moniagenttior orkestrointi päivitettiin käyttämään nykyaikaisia SDK-malleja
+  - Koordinaattorin toteutusta laajennettiin edistyneillä ominaisuuksilla (palautesilmukat, suorituskyvyn seuranta)
+  - Lisättiin kattava virheenkäsittely ja palvelun kunnon tarkistus
+  - Paikallisiin esimerkkeihin lisättiin asianmukaiset viittaukset (`samples/05/multi_agent_orchestration.ipynb`)
+  - Funktiokutsuesimerkit päivitettiin käyttämään nykyaikaista `tools` parametria vanhentuneen sijaan `functions`
+  - Lisättiin tuotantokäyttöön valmiita malleja, joissa on seuranta ja tilastojen keruu
 
-- **06.ModelsAsTools.md täydellinen uudelleenkirjoitus**:
-  - Korvattu perus työkalurekisteri älykkäällä mallireitittimen toteutuksella
-  - Lisätty avainsanapohjainen mallin valinta eri tehtävätyypeille (yleinen, päättely, koodi, luova)
-  - Integroitu ympäristöperusteinen konfigurointi joustavalla mallinmäärityksellä
-  - Parannettu palvelun kunnon valvonnalla ja virheenkäsittelyllä
-  - Lisätty tuotantokäyttöönotto-malleja pyynnön seurannalla ja suorituskyvyn mittaroinnilla
-  - Sovitettu paikallisiin toteutuksiin tiedostoissa `samples/06/router.py` ja `samples/06/model_router.ipynb`
+- **06.ModelsAsTools.md-tiedoston täydellinen uudelleenkirjoitus**:
+  - Perustyökalurekisteri korvattiin älykkäällä mallireitittimen toteutuksella
+  - Lisättiin avainsanoihin perustuva mallin valinta eri tehtävätyypeille (yleinen, päättely, koodi, luova)
+  - Integroitiin ympäristöön perustuva määritys joustavalla mallien kohdistuksella
+  - Laajennettiin kattavalla palvelun kunnon valvonnalla ja virheenkäsittelyllä
+  - Lisättiin tuotantoonvientimallit pyyntöjen seurannalla ja suorituskyvyn tarkkailulla
+  - Yhdenmukaistettiin paikallisen toteutuksen kanssa tiedostossa `samples/06/router.py` ja `samples/06/model_router.ipynb`
 
-- **Dokumentaation rakenneparannukset**:
-  - Lisätty yleiskatsausosiot korostaen modernisointia ja SDK-sovitusta
-  - Parannettu hymiöillä ja paremmalla muotoilulla luettavuuden lisäämiseksi
-  - Lisätty asianmukaiset viittaukset paikallisiin esimerkkitiedostoihin dokumentaatiossa
-  - Sisällytetty tuotantovalmiiden toteutusten ohjeistus ja parhaat käytännöt
+- **Dokumentaation rakenteen parannukset**:
+  - Lisättiin yleiskatsausosiot, joissa korostetaan modernisointia ja SDK-yhdenmukaisuutta
+  - Luettavuutta parannettiin emojeilla ja selkeämmällä muotoilulla
+  - Dokumentaatioon lisättiin asianmukaiset viittaukset paikallisiin esimerkkitiedostoihin
+  - Lisättiin tuotantokäyttöön sopivia toteutusohjeita ja parhaita käytäntöjä
 
-### Lisätty
-- Kattavat yleiskatsausosiot Module 08 tiedostoihin korostaen modernia SDK-integraatiota
-- Arkkitehtuurin kohokohdat korostaen kehittyneitä ominaisuuksia (moni-agenttijärjestelmät, älykäs reititys)
-- Suorat viittaukset paikallisiin esimerkkitoteutuksiin käytännön oppimista varten
-- Tuotantokäyttöönotto-ohjeistus valvonnalla ja virheenkäsittelymalleilla
-- Interaktiiviset Jupyterin muistikirjaesimerkit kehittyneillä ominaisuuksilla ja vertailuilla
+### Lisättiin
+- Moduulin 08 tiedostoihin kattavat yleiskatsausosiot, joissa nostetaan esiin moderni SDK-integraatio
+- Arkkitehtuurin kohokohdat, joissa esitellään edistyneitä ominaisuuksia (moniagenttijärjestelmät, älykäs reititys)
+- Suorat viittaukset paikallisiin esimerkkitoteutuksiin käytännön kokeilua varten
+- Tuotantoonviennin ohjeet sekä seuranta- ja virheenkäsittelymallit
+- Interaktiiviset Jupyter-muistikirjaesimerkit edistyneillä ominaisuuksilla ja vertailutesteillä
 
-### Korjattu
-- Yhtenäisyyden puutokset dokumentaation ja todellisten esimerkkitoteutusten välillä
-- Vanhentuneet SDK käyttömallit Module 08:ssa
-- Puuttuvat viittaukset kattavaan paikalliseen esimerkkikirjastoon
-- Epäjohdonmukaiset toteutuslähestymistavat eri osioissa
+### Korjattiin
+- Dokumentaation ja todellisten esimerkkitoteutusten väliset yhdenmukaisuusongelmat
+- Vanhentuneet SDK:n käyttötavat moduulissa 08
+- Kattavan paikallisen esimerkkikirjaston puuttuvat viittaukset
+- Epäjohdonmukaiset toteutustavat eri osioissa
 
 ---
 
 ## 2025-09-18
 
-### Lisätty
-- Module 08: Microsoft Foundry Local – Täydellinen kehittäjätyökalupakki
-  - Kuusi sessiota: asennus, Azure AI Foundry -integraatio, avoimen lähdekoodin mallit, huipputeknologian demot, agentit ja mallit työkalujen muodossa
-  - Suoritettavat esimerkit kansiossa `Module08/samples/01`–`06` Windowsin komentokehotteella
-    - `01` REST nopea chat (`chat_quickstart.py`)
-
-    - `02` SDK pika-aloitus OpenAI/Foundry Local- ja Azure OpenAI -tuella (`sdk_quickstart.py`)
-    - `03` CLI listaus ja vertailu (`list_and_bench.cmd`)
+### Lisättiin
+- Moduuli 08: Microsoft Foundry Local – täydellinen kehittäjän työkalupakki
+  - Kuusi osiota: käyttöönotto, Azure AI Foundry -integraatio, avoimen lähdekoodin mallit, huippuluokan demot, agentit ja mallit työkaluina
+  - Suoritettavat esimerkit kansiossa `Module08/samples/01`–`06` sekä Windowsin cmd-ohjeet
+    - `01` REST-pikakeskustelu (`chat_quickstart.py`)
+    - `02` SDK-pika-aloitus OpenAI:lla/Foundry Local- ja Azure OpenAI -tuki (`sdk_quickstart.py`)
+    - `03` CLI-luettelointi ja vertailutesti (`list_and_bench.cmd`)
     - `04` Chainlit-demo (`app.py`)
-    - `05` Multi-agentti-orchestrointi (`python -m samples.05.agents.coordinator`)
-    - `06` Models-as-Tools reititin (`router.py`)
-- Azure OpenAI -tuki Session 2 SDK-esimerkkissä ympäristömuuttujakonfiguraatiolla
-- `.vscode/settings.json` osoittamaan `Module08/.venv` ja parantamaan Python-analyysin resoluutiota
-- `.env` tiedosto `PYTHONPATH` vihjeellä VS Code/Pylance -tunnistusta varten
+    - `05` Moniagenttior orkestrointi (`python -m samples.05.agents.coordinator`)
+    - `06` Mallit työkaluna -reititin (`router.py`)
+- Azure OpenAI -tuki Session 2:n SDK-esimerkissä ympäristömuuttujamäärityksellä
+- `.vscode/settings.json` osoittamaan kohteeseen `Module08/.venv` ja parantamaan Python-analyysin ratkaisua
+- `.env` kanssa `PYTHONPATH` VS Coden vihje/Pylance-tietoisuus
 
-### Muutettu
-- Oletusmalli päivitetty `phi-4-mini`:ksi Module 08:n dokumentaatiossa ja esimerkeissä; jäljellä olevat `phi-3.5` maininnat poistettu Module 08:sta
-- Reititin (`Module08/samples/06/router.py`) parannukset:
-  - Päätepisteen haku `foundry service status` komennolla regex-analyysilla
-  - `/v1/models` terveystarkistus käynnistyksessä
-  - Ympäristömuuttujalla konfiguroitava mallirekisteri (`GENERAL_MODEL`, `REASONING_MODEL`, `CODE_MODEL`, `TOOL_REGISTRY` JSON)
-- Päivitetyt vaatimukset: `Module08/requirements.txt` sisältää nyt `openai` (yhdessä `requests` ja `chainlit` kanssa)
-- Chainlit-esimerkin ohjeistusta selkeytetty ja vianmääritys lisätty; tuonnin resoluutio työtilan asetuksilla
+### Muutettiin
+- Oletusmalliksi vaihdettiin `phi-4-mini` kaikkialla moduulin 08 dokumentaatiossa ja esimerkeissä; jäljellä olevat `phi-3.5` maininnat poistettiin moduulista 08
+- Reitittimen (`Module08/samples/06/router.py`) parannukset:
+  - Päätepisteiden haku käyttäen `foundry service status` säännöllisten lausekkeiden jäsennystä
+  - `/v1/models` käynnistyksen yhteydessä tehtävä kuntotarkistus
+  - Ympäristömuuttujilla määritettävä mallirekisteri (`GENERAL_MODEL`, `REASONING_MODEL`, `CODE_MODEL`, `TOOL_REGISTRY` JSON)
+- Vaatimukset päivitettiin: `Module08/requirements.txt` sisältää nyt `openai` (rinnalla `requests`, `chainlit`)
+- Chainlit-esimerkin ohjeita selkeytettiin ja vianmääritystä lisättiin; tuontien ratkaiseminen työtilan asetusten avulla
 
-### Korjattu
-- Ratkaistu tuontiongelmat:
-  - Reititin ei enää riipu olemattomasta `utils`-moduulista; funktiot inline-muodossa
-  - Koordinaattori käyttää suhteellista tuontia (`from .specialists import ...`) ja kutsutaan moduulipolun kautta
-  - VS Code/Pylance -konfiguraatio `chainlit` ja pakettituontien resoluutiota varten
-- Korjattu pieni kirjoitusvirhe `STUDY_GUIDE.md`:ssä ja lisätty Module 08:n kattavuus
+### Korjattiin
+- Tuontiongelmat ratkaistiin:
+  - Reititin ei enää ole riippuvainen olemattomasta `utils` moduulista; funktiot on sisällytetty suoraan
+  - Koordinaattori käyttää suhteellista tuontia (`from .specialists import ...`) ja se käynnistetään moduulipolun kautta
+  - VS Coden/Pylance-määritys, jolla ratkaistaan `chainlit` ja pakettien tuonnit
+- Korjattiin pieni kirjoitusvirhe tiedostossa `STUDY_GUIDE.md` ja lisättiin moduulin 08 kattavuus
 
-### Poistettu
-- Poistettu käyttämätön `Module08/infra/obs.py` ja tyhjä `infra/` hakemisto; havainnointimallit säilytetty valinnaisina dokumentaatiossa
+### Poistettiin
+- Poistettiin käyttämätön `Module08/infra/obs.py` ja tyhjä `infra/` hakemisto; havainnoitavuusmallit säilytettiin dokumentaatiossa valinnaisina
 
-### Siirretty
-- Yhdistetty Module 08 demot `Module08/samples` alle istuntokohtaisiin kansioihin
-  - Chainlit-sovellus siirretty `samples/04` kansioon
-  - Agentit siirretty `samples/05` ja lisätty `__init__.py` tiedostot pakettien resoluutiota varten
+### Siirrettiin
+- Moduulin 08 demot koottiin kansioon `Module08/samples` istuntokohtaisiin kansioihin
+  - Chainlit-sovellus siirrettiin kansioon `samples/04`
+  - Agentit siirrettiin kansioon `samples/05` ja lisättiin `__init__.py` tiedostot pakettien tuontien ratkaisemista varten
 
 ### Dokumentaatio
-- Module 08 istuntodokumentaatio ja kaikki esimerkkien README:t rikastettu Microsoft Learn- ja luotettujen toimittajien viitteillä
-- `Module08/README.md` päivitetty sisältämään Yleisnäkymä esimerkeistä, reitittimen konfiguraatio ja validointivinkkejä
-- `Module07/README.md` Windows Foundry Local -osio validoitu Learn-dokumentaation kanssa
-- `STUDY_GUIDE.md` päivitetty:
-  - Lisätty Module 08 yleiskatsaukseen, aikatauluihin ja etenemisen seurantalaskuriin
-  - Lisätty kattava Viitteet-osio (Foundry Local, Azure AI, Olive, ONNX Runtime, OpenVINO, MLX, Llama.cpp, vLLM, Ollama, AI Toolkit, Windows ML)
+- Moduulin 08 istuntojen dokumentaatioon ja kaikkien esimerkkien README-tiedostoihin lisättiin Microsoft Learnin ja luotettavien toimittajien viitteitä
+- `Module08/README.md` päivitettiin: siihen lisättiin esimerkkien yleiskatsaus, reitittimen määritys ja validointivinkkejä
+- `Module07/README.md` Windowsin Foundry Local -osio tarkistettiin Learn-dokumentaation perusteella
+- `STUDY_GUIDE.md` päivitettiin:
+  - Moduuli 08 lisättiin yleiskatsaukseen, aikatauluihin ja edistymisen seurantaan
+  - Lisättiin kattava Viitteet-osio (Foundry Local, Azure AI, Olive, ONNX Runtime, OpenVINO, MLX, Llama.cpp, vLLM, Ollama, AI Toolkit, Windows ML)
 
 ---
 
 ## Historiallinen (yhteenveto)
-- Kurssin arkkitehtuuri ja moduulit luotu (Moduulit 01–07)
-- Sisällön iteratiivinen modernisointi, muotoilun standardisointi ja tapaustutkimusten lisääminen
-- Optimointikehysten laajennettu kattavuus (Llama.cpp, Olive, OpenVINO, Apple MLX)
+- Kurssin rakenne ja moduulit määritettiin (Moduulit 01–07)
+- Sisällön iteratiivinen modernisointi, muotoilun yhdenmukaistaminen ja tapaustutkimusten lisääminen
+- Optimointikehysten kattavuutta laajennettiin (Llama.cpp, Olive, OpenVINO, Apple MLX)
 
-## Julkaisematon / Taustalla (ehdotukset)
-- Valinnaiset per-esimerkki 'savuttomat' testit Foundry Local -käytettävyyden varmistamiseksi
-- Käännösten tarkistus malliviittausten yhtenäistämiseksi (esim. `phi-4-mini`)
-- Lisää minimaalinen pyright-konfiguraatio, mikäli tiimit haluavat työtila-laajuista tiukkuutta
+## Julkaisematon / Kehitysjono (ehdotukset)
+- Valinnaiset näytekohtaiset savutestit Foundry Localin saatavuuden tarkistamiseen
+- Tarkista käännökset malliviittausten yhdenmukaistamiseksi (esim. `phi-4-mini`) tarvittaessa
+- Lisää minimaalinen pyright-määritys, jos tiimit haluavat tiukan tarkistuksen koko työtilassa
 
 ---
 

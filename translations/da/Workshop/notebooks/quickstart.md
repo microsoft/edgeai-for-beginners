@@ -1,14 +1,14 @@
-# Workshop Notebooks - Hurtig Start Guide
+# Workshop-notesbøger – Hurtig startvejledning
 
 ## Indholdsfortegnelse
 
-- [Forudsætninger](../../../../Workshop/notebooks)
-- [Initial Opsætning](../../../../Workshop/notebooks)
-- [Session 04: Model Sammenligning](../../../../Workshop/notebooks)
-- [Session 05: Multi-Agent Orkestrator](../../../../Workshop/notebooks)
-- [Session 06: Intent-Baseret Model Routing](../../../../Workshop/notebooks)
-- [Miljøvariabler](../../../../Workshop/notebooks)
-- [Almindelige Kommandoer](../../../../Workshop/notebooks)
+- [Forudsætninger](#prerequisites)
+- [Indledende opsætning](#initial-setup)
+- [Session 04: Sammenligning af modeller](#session-04-model-comparison)
+- [Session 05: Orkestrering med flere agenter](#session-05-multi-agent-orchestrator)
+- [Session 06: Intentsbaseret modelrouting](#session-06-intent-based-model-routing)
+- [Miljøvariabler](#environment-variables)
+- [Almindelige kommandoer](#common-commands)
 
 ---
 
@@ -27,7 +27,7 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**Bekræft Installation:**
+**Bekræft installationen:**
 ```bash
 foundry --version
 ```
@@ -39,108 +39,108 @@ cd Workshop
 pip install -r requirements.txt
 ```
 
-Eller installer individuelt:
+Eller installer enkeltvis:
 ```bash
-pip install foundry-local-sdk openai numpy requests
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy requests
 ```
 
 ---
 
-## Initial Opsætning
+## Indledende opsætning
 
-### Start Foundry Local Service
+### Start Foundry Local-tjenesten
 
-**Påkrævet før du kører nogen notebook:**
+**Påkrævet, før du kører en notesbog:**
 
 ```bash
 # Start the service
-foundry service start
+foundry server start
 
 # Verify it's running
-foundry service status
+foundry server status
 ```
 
 Forventet output:
 ```
 ✅ Service started successfully
-Endpoint: http://localhost:59959
+Endpoint: http://localhost:<port>
 ```
 
-### Download og Indlæs Modeller
+### Download og indlæs modeller
 
-Notebooks bruger disse modeller som standard:
+Notesbøgerne bruger som standard disse modeller:
 
 ```bash
 # Download models (first time only - may take several minutes)
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 foundry model download qwen2.5-0.5b
 
 # Load models into memory
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-### Bekræft Opsætning
+### Bekræft opsætningen
 
 ```bash
 # List loaded models
-foundry model ls
+foundry model list
 
 # Check service health
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
 ---
 
-## Session 04: Model Sammenligning
+## Session 04: Sammenligning af modeller
 
 ### Formål
-Sammenlign ydeevne mellem Small Language Models (SLM) og Large Language Models (LLM).
+Sammenlign ydeevnen mellem små sprogmodeller (SLM) og store sprogmodeller (LLM).
 
-### Hurtig Opsætning
+### Hurtig opsætning
 
 ```bash
 # Start service (if not already running)
-foundry service start
+foundry server start
 
 # Load required models
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
-### Kør Notebook
+### Kørsel af notesbogen
 
 1. **Åbn** `session04_model_compare.ipynb` i VS Code eller Jupyter
-2. **Genstart kernel** (Kernel → Restart Kernel)
+2. **Genstart kernen** (Kernel → Restart Kernel)
 3. **Kør alle celler** i rækkefølge
 
-### Nøglekonfiguration
+### Vigtige konfigurationsindstillinger
 
 **Standardmodeller:**
-- **SLM:** `phi-4-mini` (~4GB RAM, hurtigere)
-- **LLM:** `qwen2.5-3b` (~3GB RAM, hukommelsesoptimeret)
+- **SLM:** `phi-4-mini` (~4 GB RAM, hurtigere)
+- **LLM:** `qwen2.5-1.5b` (~3 GB RAM, hukommelsesoptimeret)
 
 **Miljøvariabler (valgfrit):**
 ```python
 import os
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 ```
 
-### Forventet Output
+### Forventet output
 
 ```
 ================================================================================
 COMPARISON SUMMARY
 ================================================================================
-Alias                Latency(s)      Tokens     Route               
+Alias                Latency(s)      Tokens     Route
 --------------------------------------------------------------------------------
-phi-4-mini           1.234           150        chat.completions    
-qwen2.5-3b           2.456           180        chat.completions    
+phi-4-mini           1.234           150        chat.completions
+qwen2.5-1.5b           2.456           180        chat.completions
 ================================================================================
 
 💡 SLM is 1.99x faster than LLM for this prompt
@@ -154,57 +154,57 @@ os.environ['SLM_ALIAS'] = 'phi-3.5-mini'
 os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 ```
 
-**Tilpasset prompt:**
+**Brugerdefineret prompt:**
 ```python
 os.environ['COMPARE_PROMPT'] = 'Explain quantum computing in simple terms'
 ```
 
-### Valideringscheckliste
+### Valideringstjekliste
 
-- [ ] Celle 12 viser korrekte modeller (phi-4-mini, qwen2.5-3b)
-- [ ] Celle 12 viser korrekt endpoint (port 59959)
-- [ ] Celle 16 diagnosticering passerer (✅ Service kører)
-- [ ] Celle 20 pre-flight check passerer (begge modeller ok)
-- [ ] Celle 22 sammenligning fuldføres med latenstider
-- [ ] Celle 24 validering viser 🎉 ALLE CHECKS PASSED!
+- [ ] Celle 12 viser de korrekte modeller (phi-4-mini, qwen2.5-1.5b)
+- [ ] Celle 12 viser det korrekte slutpunkt (port <port>)
+- [ ] Diagnostikken i celle 16 består (✅ Tjenesten kører)
+- [ ] Kontrollen før kørsel i celle 20 består (begge modeller er OK)
+- [ ] Sammenligningen i celle 22 fuldføres med latenstidsværdier
+- [ ] Valideringen i celle 24 viser 🎉 ALLE KONTROLLER BESTÅET!
 
 ### Tidsestimat
-- **Første kørsel:** 5-10 minutter (inklusive modeldownloads)
+- **Første kørsel:** 5-10 minutter (inklusive download af modeller)
 - **Efterfølgende kørsler:** 1-2 minutter
 
 ---
 
-## Session 05: Multi-Agent Orkestrator
+## Session 05: Orkestrering med flere agenter
 
 ### Formål
-Demonstrer multi-agent samarbejde ved hjælp af Foundry Local SDK - agenter arbejder sammen for at producere forbedrede outputs.
+Demonstrér samarbejde mellem flere agenter ved hjælp af Foundry Local SDK – agenterne arbejder sammen om at skabe forbedrede resultater.
 
-### Hurtig Opsætning
+### Hurtig opsætning
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load models
-foundry model run phi-4-mini  # Primary model
-foundry model run qwen2.5-7b  # Optional: higher quality editor
+foundry run phi-4-mini  # Primary model
+foundry run qwen2.5-7b  # Optional: higher quality editor
 ```
 
-### Kør Notebook
+### Kørsel af notesbogen
 
 1. **Åbn** `session05_agents_orchestrator.ipynb`
-2. **Genstart kernel**
+2. **Genstart kernen**
 3. **Kør alle celler** i rækkefølge
 
-### Nøglekonfiguration
+### Vigtige konfigurationsindstillinger
 
-**Standardopsætning (Samme Model for Begge Agenter):**
+**Standardopsætning (Samme model for begge agenter):**
 ```python
 PRIMARY_ALIAS = 'phi-4-mini'
 EDITOR_ALIAS = 'phi-4-mini'  # Uses same model
 ```
 
-**Avanceret Opsætning (Forskellige Modeller):**
+**Avanceret opsætning (Forskellige modeller):**
 ```python
 import os
 os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'     # Fast for research
@@ -225,7 +225,7 @@ Editor Agent (phi-4-mini or qwen2.5-7b)
 Final Output
 ```
 
-### Forventet Output
+### Forventet output
 
 ```
 ================================================================================
@@ -239,7 +239,7 @@ Output: • Edge AI processes data locally, reducing transmission...
 Output: Executive Summary: Edge AI enhances compliance by keeping data...
 
 [FINAL OUTPUT]
-Executive Summary: Edge AI enhances compliance by keeping sensitive data 
+Executive Summary: Edge AI enhances compliance by keeping sensitive data
 on-premises and reduces latency through local processing.
 
 [METADATA]
@@ -258,7 +258,7 @@ critic = Agent(
 )
 ```
 
-**Batch-testning:**
+**Batchtest:**
 ```python
 test_questions = [
     "What are benefits of local AI?",
@@ -276,39 +276,39 @@ for q in test_questions:
 
 ---
 
-## Session 06: Intent-Baseret Model Routing
+## Session 06: Intentsbaseret modelrouting
 
 ### Formål
-Intelligent routing af prompts til specialiserede modeller baseret på detekteret intent.
+Dirigér prompts intelligent til specialiserede modeller baseret på den registrerede hensigt.
 
-### Hurtig Opsætning
+### Hurtig opsætning
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load all routing models (CPU variants recommended)
-foundry model run phi-4-mini-cpu
-foundry model run qwen2.5-0.5b-cpu
-foundry model run phi-3.5-mini-cpu
+foundry run qwen3-0.6b
+foundry run phi-4-mini
+foundry run phi-3.5-mini
 ```
 
-**Bemærk:** Session 06 bruger som standard CPU-modeller for maksimal kompatibilitet.
+**Bemærk:** Session 06 bruger som standard CPU-modeller for at sikre maksimal kompatibilitet.
 
-### Kør Notebook
+### Kørsel af notesbogen
 
 1. **Åbn** `session06_models_router.ipynb`
-2. **Genstart kernel**
+2. **Genstart kernen**
 3. **Kør alle celler** i rækkefølge
 
-### Nøglekonfiguration
+### Vigtige konfigurationsindstillinger
 
 **Standardkatalog (CPU-modeller):**
 ```python
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
@@ -322,33 +322,33 @@ CATALOG = {
 }
 ```
 
-### Intent-detektering
+### Registrering af hensigt
 
-Routeren bruger regex-mønstre til at detektere intent:
+Routeren bruger regex-mønstre til at registrere hensigt:
 
-| Intent | Eksempler på Mønstre | Routed Til |
-|--------|----------------------|------------|
-| `code` | "refactor", "implement function" | phi-3.5-mini-cpu |
-| `classification` | "categorize", "classify this" | qwen2.5-0.5b-cpu |
-| `summarize` | "summarize", "tl;dr" | phi-4-mini-cpu |
-| `general` | Alt andet | phi-4-mini-cpu |
+| Hensigt | Eksempler på mønstre | Sendes til |
+|--------|-----------------|-----------|
+| `code` | "refactor", "implement function" | phi-3.5-mini |
+| `classification` | "categorize", "classify this" | qwen2.5-0.5b |
+| `summarize` | "summarize", "tl;dr" | qwen3-0.6b |
+| `general` | Alt andet | qwen3-0.6b |
 
-### Forventet Output
+### Forventet output
 
 ```
 ✓ Using CPU-optimized models (default configuration)
-  Models: phi-4-mini-cpu, qwen2.5-0.5b-cpu, phi-3.5-mini-cpu
+  Models: qwen3-0.6b, qwen2.5-0.5b, phi-3.5-mini
 
 Routing prompts to specialized models...
 ============================================================
 
 Prompt: Refactor this Python function for readability
-  Intent: code           | Model: phi-3.5-mini-cpu
+  Intent: code           | Model: phi-3.5-mini
   Output: Here's a refactored version...
   Tokens: 156
 
 Prompt: Categorize this email as urgent or normal
-  Intent: classification | Model: qwen2.5-0.5b-cpu
+  Intent: classification | Model: qwen2.5-0.5b
   Output: Category: Normal
   Tokens: 45
 
@@ -357,7 +357,7 @@ Prompt: Categorize this email as urgent or normal
 
 ### Tilpasning
 
-**Tilføj tilpasset intent:**
+**Tilføj brugerdefineret hensigt:**
 ```python
 import re
 
@@ -365,10 +365,10 @@ import re
 RULES.append((re.compile('translate|翻译', re.I), 'translation'))
 
 # Add capability to catalog
-CATALOG['phi-4-mini-cpu']['capabilities'].append('translation')
+CATALOG['qwen3-0.6b']['capabilities'].append('translation')
 ```
 
-**Aktiver token-tracking:**
+**Aktivér tokenregistrering:**
 ```python
 import os
 os.environ['SHOW_USAGE'] = '1'
@@ -376,64 +376,64 @@ os.environ['SHOW_USAGE'] = '1'
 
 ### Skift til GPU-modeller
 
-Hvis du har 8GB+ VRAM:
+Hvis du har mindst 8 GB VRAM:
 
-1. I **Celle #6**, kommenter CPU-kataloget ud
-2. Fjern kommentar fra GPU-kataloget
+1. I **celle #6**, skal du udkommentere CPU-kataloget
+2. Fjern kommentaren fra GPU-kataloget
 3. Indlæs GPU-modeller:
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-0.5b
-   foundry model run phi-3.5-mini
+   foundry run phi-4-mini
+   foundry run qwen2.5-0.5b
+   foundry run phi-3.5-mini
    ```
-4. Genstart kernel og kør notebook igen
+4. Genstart kernen, og kør notesbogen igen
 
 ### Tidsestimat
-- **Første kørsel:** 5-10 minutter (modelloading)
+- **Første kørsel:** 5-10 minutter (indlæsning af modeller)
 - **Efterfølgende kørsler:** 30-60 sekunder pr. test
 
 ---
 
 ## Miljøvariabler
 
-### Global Konfiguration
+### Global konfiguration
 
-Sæt før start af Jupyter/VS Code:
+Angiv før du starter Jupyter/VS Code:
 
 **Windows (Kommandoprompt):**
 ```cmd
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 set SHOW_USAGE=1
 set RETRY_ON_FAIL=1
 ```
 
 **Windows (PowerShell):**
 ```powershell
-$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:59959/v1"
+$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:<port>/v1"
 $env:SHOW_USAGE="1"
 $env:RETRY_ON_FAIL="1"
 ```
 
 **macOS/Linux:**
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+export FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 export SHOW_USAGE=1
 export RETRY_ON_FAIL=1
 ```
 
-### I-Notebook Konfiguration
+### Konfiguration i notesbogen
 
-Sæt i starten af enhver notebook:
+Angiv i starten af enhver notesbog:
 
 ```python
 import os
 
 # Foundry Local configuration
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 
 # Model selection
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 
 # Agent models
 os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'
@@ -447,75 +447,76 @@ os.environ['RETRY_BACKOFF'] = '2.0'  # Retry delay
 
 ---
 
-## Almindelige Kommandoer
+## Almindelige kommandoer
 
-### Servicehåndtering
+### Administration af tjenesten
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # View logs
-foundry service logs
+foundry server logs
 ```
 
-### Modelhåndtering
+### Administration af modeller
 
 ```bash
 # List all available models in catalog
-foundry model catalog
+foundry model list
 
 # List loaded models
-foundry model ls
+foundry model list
 
 # Download a model
 foundry model download phi-4-mini
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Unload a model
 foundry model unload phi-4-mini
 
 # Remove a model
-foundry model remove phi-4-mini
+foundry cache remove phi-4-mini
 
 # Get model info
 foundry model info phi-4-mini
 ```
 
-### Test af Endpoints
+### Test af slutpunkter
 
 ```bash
 # Check service health
-curl http://localhost:59959/health
+curl http://localhost:<port>/health
 
 # List available models via API
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 
 # Test model completion
-curl http://localhost:59959/v1/chat/completions \
+# Use the exact variant ID returned by /v1/models, not the catalog alias.
+curl http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "phi-4-mini",
+    "model": "qwen3-0.6b-generic-cpu:4",
     "messages": [{"role":"user","content":"Hello"}],
     "max_tokens": 50
   }'
 ```
 
-### Diagnostiske Kommandoer
+### Diagnostiske kommandoer
 
 ```bash
 # Check everything
 foundry --version
-foundry service status
-foundry model ls
+foundry server status
+foundry model list
 foundry device info
 
 # GPU status (NVIDIA)
@@ -527,96 +528,98 @@ foundry device info
 
 ---
 
-## Bedste Fremgangsmåder
+## Bedste praksis
 
-### Før Start af Enhver Notebook
+### Før du starter en notesbog
 
-1. **Tjek at service kører:**
+1. **Kontrollér, at tjenesten kører:**
    ```bash
-   foundry service status
+   foundry server status
    ```
 
-2. **Bekræft at modeller er indlæst:**
+2. **Bekræft, at modellerne er indlæst:**
    ```bash
-   foundry model ls
+   foundry model list
    ```
 
-3. **Genstart notebook kernel** hvis du kører igen
+3. **Genstart notesbogens kerne** hvis du kører igen
 
-4. **Ryd alle outputs** for en ren kørsel
+4. **Ryd alle output** for en ren kørsel
 
 ### Ressourcestyring
 
 1. **Brug CPU-modeller som standard** for kompatibilitet
-2. **Skift til GPU-modeller** kun hvis du har 8GB+ VRAM
-3. **Luk andre GPU-applikationer** før kørsel
-4. **Hold service kørende** mellem notebook-sessioner
-5. **Overvåg ressourceforbrug** med Task Manager / nvidia-smi
+2. **Skift til GPU-modeller** kun hvis du har mindst 8 GB VRAM
+3. **Luk andre GPU-programmer** før kørsel
+4. **Lad tjenesten køre** mellem notesbogssessioner
+5. **Overvåg ressourceforbruget** med Jobliste / nvidia-smi
 
 ### Fejlfinding
 
-1. **Tjek altid service først** før du fejlsøger kode
-2. **Genstart kernel** hvis du ser forældet konfiguration
-3. **Kør diagnostiske celler igen** efter ændringer
-4. **Tjek modelnavne** matcher det, der er indlæst
-5. **Bekræft endpoint-port** matcher servicestatus
+1. **Kontrollér altid tjenesten først** før du fejlsøger kode
+2. **Genstart kernen** hvis du ser forældet konfiguration
+3. **Kør de diagnostiske celler igen** efter ændringer
+4. **Kontrollér, at modelnavnene** stemmer overens med de indlæste modeller
+5. **Bekræft porten for slutpunktet** stemmer overens med tjenestens status
 
 ---
 
-## Hurtig Reference: Model Aliaser
+## Hurtig reference: modelaliasser
 
-### Almindelige Modeller
+### Almindelige modeller
 
-| Alias | Størrelse | Bedst Til | RAM/VRAM | Varianter |
-|-------|-----------|-----------|----------|-----------|
-| `phi-4-mini` | ~4B | Generel chat, opsummering | 4-6GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `phi-3.5-mini` | ~3.5B | Kodegenerering, refaktorering | 3-5GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `qwen2.5-3b` | ~3B | Generelle opgaver, effektiv | 3-4GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-1.5b` | ~1.5B | Hurtig, lavt ressourceforbrug | 2-3GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-0.5b` | ~0.5B | Klassifikation, minimalt ressourceforbrug | 1-2GB | `-cpu`, `-cuda-gpu` |
+| Alias | Størrelse | Bedst til | RAM/VRAM | Varianter |
+|-------|------|----------|----------|----------|
+| `phi-4-mini` | ~4B | Generel chat, opsummering | 4-6 GB | `-cpu`, `-cuda-gpu`, `-npu` |
+| `phi-3.5-mini` | ~3.5B | Kodegenerering, refaktorering | 3-5 GB | `-cpu`, `-cuda-gpu`, `-npu` |
+| `qwen2.5-1.5b` | ~3B | Generelle opgaver, effektiv | 3-4 GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-1.5b` | ~1.5B | Hurtig, få ressourcer | 2-3 GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-0.5b` | ~0.5B | Klassificering, minimalt ressourceforbrug | 1-2 GB | `-cpu`, `-cuda-gpu` |
 
-### Variantnavngivning
+### Navngivning af varianter
 
-- **Basenavn** (f.eks. `phi-4-mini`): Auto-vælger den bedste variant til din hardware
+- **Basisnavn** (f.eks. `phi-4-mini`): Vælger automatisk den bedste variant til din hardware
 - **`-cpu`**: CPU-optimeret, fungerer overalt
-- **`-cuda-gpu`**: NVIDIA GPU-optimeret, kræver 8GB+ VRAM
-- **`-npu`**: Qualcomm NPU-optimeret, kræver NPU-drivere
+- **`-cuda-gpu`**: Optimeret til NVIDIA GPU, kræver mindst 8 GB VRAM
+- **`-npu`**: Optimeret til Qualcomm NPU, kræver NPU-drivere
 
-**Anbefaling:** Brug basenavne (uden suffix) og lad Foundry Local auto-vælge den bedste variant.
+**Anbefaling:** Brug basisnavne (uden suffiks) og lad Foundry Local automatisk vælge den bedste variant.
 
 ---
 
-## Succeskriterier
+## Tegn på, at alt fungerer
 
 Du er klar, når du ser:
 
-✅ `foundry service status` viser "running"  
-✅ `foundry model ls` viser dine nødvendige modeller  
-✅ Service tilgængelig på det korrekte endpoint  
-✅ Health check returnerer 200 OK  
-✅ Notebook-diagnostiske celler passerer  
-✅ Ingen forbindelsesfejl i output  
+✅ `foundry server status` viser "running"
+✅ `foundry model list` viser de påkrævede modeller
+✅ Tjenesten er tilgængelig på det korrekte slutpunkt
+✅ Sundhedstjekket returnerer 200 OK
+✅ Notesbogens diagnostiske celler består
+✅ Ingen forbindelsesfejl i outputtet
 
 ---
 
-## Få Hjælp
+## Få hjælp
 
 ### Dokumentation
-- **Hovedrepository**: https://github.com/microsoft/Foundry-Local
+- **Hovedlager**: https://github.com/microsoft/Foundry-Local
 - **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- **CLI Reference**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
+- **CLI-reference**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
 - **Fejlfinding**: Se `troubleshooting.md` i denne mappe
 
-### GitHub Issues
+### GitHub-problemer
 - https://github.com/microsoft/Foundry-Local/issues
 - https://github.com/microsoft/edgeai-for-beginners/issues
 
 ---
 
-**Sidst Opdateret:** 8. oktober 2025  
-**Version:** Workshop Notebooks 2.0
+**Senest opdateret:** 8. oktober 2025
+**Version:** Workshop-notesbøger 2.0
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal det bemærkes, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os ikke ansvar for misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

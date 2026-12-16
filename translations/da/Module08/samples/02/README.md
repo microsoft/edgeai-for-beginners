@@ -1,25 +1,29 @@
-# Eksempel 02: OpenAI SDK Integration
+# Eksempel 02: OpenAI SDK-integration
 
-Demonstrerer avanceret integration med OpenAI Python SDK, der understøtter både Microsoft Foundry Local og Azure OpenAI med streaming-svar og korrekt fejlhåndtering.
+Viser avanceret integration med OpenAI Python SDK og understøtter både Microsoft Foundry Local og Azure OpenAI med streaming-svar og korrekt fejlhåndtering.
 
 ## Oversigt
 
-Dette eksempel fremhæver:
-- Problemfri skift mellem Foundry Local og Azure OpenAI
-- Streaming af chat-svar for bedre brugeroplevelse
+Dette eksempel viser:
+- Problemfrit skift mellem Foundry Local og Azure OpenAI
+- Streaming af chatfuldførelser for en bedre brugeroplevelse
 - Korrekt brug af FoundryLocalManager SDK
-- Robust fejlhåndtering og fallback-mekanismer
-- Produktionsklare kode-mønstre
+- Robust fejlhåndtering og reservefunktioner
+- Kodeeksempler, der er klar til produktion
+
+Azure-cloudstien bruger GA-versionen af Microsoft Foundry Models v1 API. Angiv
+ressourceendepunktet uden en sti; eksemplet tilføjer `/openai/v1/` og skal ikke
+kræve en `api-version` indstilling.
 
 ## Forudsætninger
 
-- **Foundry Local**: Installeret og kørende (til lokal inferens)
-- **Python**: Version 3.8 eller nyere med OpenAI SDK
-- **Azure OpenAI**: Gyldig endpoint og API-nøgle (til cloud-inferens)
+- **Foundry Local**: Installeret (SDK'et indlæser den valgte model og kan starte den valgfrie HTTP-tjeneste)
+- **Python**: 3.11–3.13 med de fælles Module08-afhængigheder og OpenAI SDK
+- **Azure OpenAI**: Gyldigt endepunkt og API-nøgle (til cloudinferens)
 
 ## Installation
 
-1. **Opsæt Python-miljø:**
+1. **Konfigurer Python-miljøet:**
    ```cmd
    cd Module08
    py -m venv .venv
@@ -31,10 +35,13 @@ Dette eksempel fremhæver:
    pip install -r requirements.txt
    ```
 
-3. **Start Foundry Local (til lokal tilstand):**
-   ```cmd
-   foundry model run phi-4-mini
-   ```
+3. **Vælg en lokal model (valgfrit):** indstil `MODEL` til et katalogalias; standardværdien er `qwen3-0.6b`.
+
+Streamingeksemplet advarer, når modellen ikke returnerer synlig tekst eller når sin
+outputgrænse. Et vellykket HTTP-svar betyder ikke altid, at svaret er komplet.
+Med standardmodellen Foundry Local Qwen3 tilføjer quickstarten den dokumenterede
+`/no_think` kontakt og bruger mindst 512 outputtokens, så den korte demo har plads
+til synlig tekst. Andre udbydere og modelaliaser beholder deres eksisterende indstillinger.
 
 ## Anvendelsesscenarier
 
@@ -43,16 +50,7 @@ Dette eksempel fremhæver:
 **Mulighed 1: Brug af FoundryLocalManager (Anbefalet)**
 ```cmd
 # Automatic service discovery and model management
-set MODEL=phi-4-mini
-python samples\02\sdk_quickstart.py
-```
-
-**Mulighed 2: Manuel konfiguration**
-```cmd
-# Manual endpoint configuration
-set BASE_URL=http://localhost:8000
-set MODEL=phi-4-mini
-set API_KEY=
+set MODEL=qwen3-0.6b
 python samples\02\sdk_quickstart.py
 ```
 
@@ -62,40 +60,43 @@ python samples\02\sdk_quickstart.py
 # Azure OpenAI configuration
 set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
 set MODEL=your-deployment-name
 python samples\02\sdk_quickstart.py
 ```
 
 ## Kodearkitektur
 
-### Client Factory Pattern
+### Klientfabriksmønster
 
-Eksemplet bruger en factory pattern til at oprette passende klienter:
+Eksemplet bruger et fabriksmønster til at oprette passende klienter:
 
 ```python
 def create_foundry_client():
-    """Create Foundry Local client with SDK management."""
-    manager = FoundryLocalManager(alias)
-    client = OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
-    )
-    return client, manager.get_model_info(alias).id
+    """Load a local model and create its OpenAI-compatible client."""
+    alias = os.environ.get("MODEL", "qwen3-0.6b")
+    FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-02"))
+    manager = FoundryLocalManager.instance
+    model = manager.catalog.get_model(alias)
+    model.download()
+    model.load()
+    manager.start_web_service()
+    client = OpenAI(base_url=f"{manager.urls[0]}/v1", api_key="none")
+    return client, model.id, manager, model
+
+# After local use: client.close(); manager.stop_web_service(); model.unload(); manager.close()
 
 def create_azure_client():
     """Create Azure OpenAI client."""
     client = OpenAI(
-        base_url=f"{endpoint}/openai",
-        api_key=api_key,
-        default_query={"api-version": api_version}
+        base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+        api_key=api_key
     )
     return client, model
 ```
 
 ### Streaming-svar
 
-Eksemplet demonstrerer streaming for realtids-generering af svar:
+Eksemplet viser streaming til generering af svar i realtid:
 
 ```python
 stream = client.chat.completions.create(
@@ -111,66 +112,62 @@ for chunk in stream:
 
 ## Miljøvariabler
 
-### Foundry Local Konfiguration
+### Konfiguration af Foundry Local
 
 | Variabel | Beskrivelse | Standard | Påkrævet |
-|----------|-------------|----------|----------|
-| `MODEL` | Model-alias der skal bruges | `phi-4-mini` | Nej |
-| `BASE_URL` | Foundry Local endpoint | `http://localhost:8000` | Nej |
-| `API_KEY` | API-nøgle (valgfri for lokal) | `""` | Nej |
+|----------|-------------|---------|----------|
+| `MODEL` | Foundry Local-alias eller Azure-implementeringsnavn | `qwen3-0.6b` | Nej |
 
-### Azure OpenAI Konfiguration
+### Konfiguration af Azure OpenAI
 
 | Variabel | Beskrivelse | Standard | Påkrævet |
-|----------|-------------|----------|----------|
-| `AZURE_OPENAI_ENDPOINT` | Azure OpenAI ressource endpoint | - | Ja |
+|----------|-------------|---------|----------|
+| `AZURE_OPENAI_ENDPOINT` | Azure OpenAI-ressourceendepunkt | - | Ja |
 | `AZURE_OPENAI_API_KEY` | Azure OpenAI API-nøgle | - | Ja |
-| `AZURE_OPENAI_API_VERSION` | API-version | `2024-08-01-preview` | Nej |
-| `MODEL` | Azure deployment navn | `your-deployment-name` | Ja |
+| `MODEL` | Azure-implementeringsnavn | `your-deployment-name` | Ja |
 
-## Avancerede Funktioner
+## Avancerede funktioner
 
-### Automatisk Service Discovery
+### Automatisk tjenesteidentifikation
 
-Eksemplet registrerer automatisk den passende service baseret på miljøvariabler:
+Eksemplet registrerer automatisk den relevante tjeneste ud fra miljøvariablerne:
 
-1. **Azure Mode**: Hvis `AZURE_OPENAI_ENDPOINT` og `AZURE_OPENAI_API_KEY` er sat
-2. **Foundry SDK Mode**: Hvis Foundry Local SDK er tilgængelig
-3. **Manuel Mode**: Fallback til manuel konfiguration
+1. **Azure-tilstand**: Hvis `AZURE_OPENAI_ENDPOINT` og `AZURE_OPENAI_API_KEY` er angivet
+2. **Foundry Local**: Bruges som standard, når Azure-legitimationsoplysninger ikke er konfigureret
 
 ### Fejlhåndtering
 
-- Smidig fallback fra SDK til manuel konfiguration
-- Klare fejlmeddelelser til fejlfinding
-- Korrekt undtagelseshåndtering for netværksproblemer
+- Tydelige fejlmeddelelser til fejlfinding
+- Tydelige fejlmeddelelser til fejlfinding
+- Korrekt undtagelseshåndtering ved netværksproblemer
 - Validering af påkrævede miljøvariabler
 
-## Ydeevneovervejelser
+## Ydelsesovervejelser
 
-### Lokal vs Cloud Trade-offs
+### Afvejninger mellem lokalt og cloud
 
 **Fordele ved Foundry Local:**
 - ✅ Ingen API-omkostninger
 - ✅ Databeskyttelse (ingen data forlader enheden)
-- ✅ Lav ventetid for understøttede modeller
+- ✅ Lav latenstid for understøttede modeller
 - ✅ Fungerer offline
 
 **Fordele ved Azure OpenAI:**
 - ✅ Adgang til de nyeste store modeller
 - ✅ Højere gennemløb
-- ✅ Ingen lokale computerkrav
-- ✅ Enterprise-grade SLA
+- ✅ Intet behov for lokal beregningskapacitet
+- ✅ SLA i virksomhedsklasse
 
 ## Fejlfinding
 
-### Almindelige Problemer
+### Almindelige problemer
 
-1. **"Kunne ikke bruge Foundry SDK" advarsel:**
+1. **Fejl ved import af SDK:**
    ```cmd
    pip install foundry-local-sdk
    ```
 
-2. **Azure autentificeringsfejl:**
+2. **Azure-godkendelsesfejl:**
    ```cmd
    # Verify your endpoint format
    echo %AZURE_OPENAI_ENDPOINT%
@@ -179,38 +176,37 @@ Eksemplet registrerer automatisk den passende service baseret på miljøvariable
 
 3. **Model ikke tilgængelig:**
    ```cmd
-   # For Foundry Local
-   foundry model list
-   foundry model run your-model-name
-   
    # For Azure OpenAI
    # Check your deployment name in Azure Portal
    ```
 
-### Sundhedstjek
+### Tilstandstjek
 
 ```cmd
-# Foundry Local
-foundry service status
-curl http://localhost:8000/v1/models
+# Foundry Local starts its optional HTTP service through the Python SDK.
 
 # Azure OpenAI
-curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/deployments?api-version=2024-08-01-preview"
+curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/v1/models"
 ```
 
-## Næste Skridt
+## Næste trin
 
 - **Eksempel 03**: Modelopdagelse og benchmarking
-- **Eksempel 04**: Opbygning af en Chainlit RAG-applikation
-- **Eksempel 05**: Multi-agent orkestrering
+- **Eksempel 04**: Oprettelse af en Chainlit RAG-applikation
+- **Eksempel 05**: Orkestrering af flere agenter
 - **Eksempel 06**: Routing af modeller som værktøjer
 
 ## Referencer
 
-- [Azure OpenAI Dokumentation](https://learn.microsoft.com/azure/ai-services/openai/)
-- [Foundry Local SDK Reference](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
-- [OpenAI Python SDK Dokumentation](https://github.com/openai/openai-python)
-- [Streaming Completions Guide](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/integrate-with-inference-sdks)
+- [Dokumentation til Azure OpenAI](https://learn.microsoft.com/azure/ai-services/openai/)
+- [Livscyklus for Microsoft Foundry Models v1 API](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
+- [Reference til Foundry Local SDK](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
+- [Dokumentation til OpenAI Python SDK](https://github.com/openai/openai-python)
+- [Vejledning til streaming af fuldførelser](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/integrate-with-inference-sdks)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

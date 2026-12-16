@@ -1,6 +1,6 @@
-# Istunto 3 Esimerkki: Mallien löytäminen ja nopea testaus
+# Istunto 3:n esimerkki: mallien etsiminen ja nopea vertailutesti
 
-Pieni apuväline mallien listaamiseen ja yhden käynnistämiseen yksityiskohtaisilla lokitiedoilla.
+Yksinkertainen apuohjelma, jolla voi luetella mallit ja käynnistää yhden niistä yksityiskohtaisilla lokeilla.
 
 ## Suorita (cmd.exe)
 ```cmd
@@ -15,3 +15,7 @@ samples\03\list_and_bench.cmd
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

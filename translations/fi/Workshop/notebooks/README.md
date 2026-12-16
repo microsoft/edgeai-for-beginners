@@ -1,78 +1,78 @@
 # Työpajan muistikirjat
 
-> **Interaktiiviset Jupyter-muistikirjat käytännön Edge AI -oppimiseen**
+> **Vuorovaikutteiset Jupyter-muistikirjat käytännön Edge AI -oppimiseen**
 >
-> Progressiiviset, omaan tahtiin etenevät opastusohjelmat, jotka rakentuvat peruschatin täydennyksistä kehittyneisiin moniedustusjärjestelmiin käyttäen Microsoft Foundry Local- ja pieniä kielimalleja.
+> Omaehtoisia ja vaiheittain eteneviä tutoriaaleja, jotka vievät peruschat-täydennyksistä edistyneisiin moniagenttijärjestelmiin Microsoft Foundry Localin ja pienten kielimallien avulla.
 
 ---
 
 ## 📖 Johdanto
 
-Tervetuloa **EdgeAI aloittelijoille -työpajan muistikirjat** -kokoelmaan. Nämä interaktiiviset Jupyter-muistikirjat tarjoavat käytännön oppimiskokemuksen, jossa kirjoitat, suoritat ja kokeilet Edge AI -koodia reaaliajassa.
+Tervetuloa **EdgeAI for Beginners -työpajan muistikirjojen** kokoelmaan. Nämä vuorovaikutteiset Jupyter-muistikirjat tarjoavat käytännönläheisen oppimiskokemuksen, jossa kirjoitat, suoritat ja kokeilet Edge AI -koodia reaaliajassa.
 
 ### Miksi Jupyter-muistikirjat?
 
-Perinteisiin opastusohjelmiin verrattuna nämä muistikirjat tarjoavat:
+Toisin kuin perinteiset tutoriaalit, nämä muistikirjat tarjoavat:
 
-- **Interaktiivinen oppiminen**: Suorita koodisoluja ja näe tulokset välittömästi
-- **Kokeilu**: Muokkaa parametreja ja seuraa muutoksia reaaliajassa
-- **Dokumentointi**: Riviselitteiset selitykset ja markdown-solut ohjaavat sinua konseptien läpi
-- **Toistettavuus**: Täydelliset toimintavalmiit esimerkit, joita voit käyttää ja hyödyntää uudelleen
-- **Visualisointi**: Näe suorituskykymittarit, upotukset ja tulokset sisällä
+- **Vuorovaikutteinen oppiminen**: Suorita koodisoluja ja näe tulokset heti
+- **Kokeileminen**: Muokkaa parametreja ja tarkkaile muutoksia reaaliajassa
+- **Dokumentaatio**: Käsitteitä selittävät kuvaukset ja Markdown-solut opastavat sinua
+- **Toistettavuus**: Täydelliset toimivat esimerkit, joihin voit palata ja joita voit käyttää uudelleen
+- **Visualisointi**: Tarkastele suorituskykymittareita, upotuksia ja tuloksia suoraan muistikirjassa
 
 ### Mikä tekee näistä muistikirjoista erityisiä?
 
-Jokainen muistikirja on suunniteltu noudattaen **tuotantovalmiita parhaita käytäntöjä**:
+Jokainen muistikirja on suunniteltu noudattamaan **tuotantokäyttöön valmiita parhaita käytäntöjä**:
 
-✅ **Laaja virheiden käsittely** - Sileä alasajo ja informatiiviset virheilmoitukset  
-✅ **Tyyppi- vihjeet & dokumentaatio** - Selkeät funktiosignatuurit ja docstringit  
-✅ **Suorituskyvyn seuranta** - Token-käytön seuranta ja viiveen mittaukset  
-✅ **Modulaarinen suunnittelu** - Uudelleenkäytettävät mallit, joita voit soveltaa projekteihisi  
-✅ **Progressiivinen monimutkaisuus** - Rakentuu aiemmille istunnoille järjestelmällisesti
+✅ **Kattava virheenkäsittely** – hallittu toiminnan heikkeneminen ja informatiiviset virheilmoitukset  
+✅ **Tyyppivihjeet ja dokumentaatio** – selkeät funktioiden määritykset ja dokumenttimerkkijonot  
+✅ **Suorituskyvyn seuranta** – tokenien käytön seuranta ja viiveiden mittaus  
+✅ **Modulaarinen rakenne** – uudelleenkäytettäviä malleja, joita voit soveltaa projekteissasi  
+✅ **Vaiheittain kasvava monimutkaisuus** – rakentuu järjestelmällisesti aiempien tapaamisten pohjalle
 
 ---
 
 ## 🎯 Oppimistavoitteet
 
-### Keskeiset taidot, joita kehität
+### Kehitettävät ydintaidot
 
-Näiden muistikirjojen avulla hallitset:
+Näiden muistikirjojen avulla opit hallitsemaan seuraavat asiat:
 
-1. **Paikallisten AI-palveluiden hallinta**
-   - Määritä ja hallitse Microsoft Foundry Local -palveluita
-   - Valitse ja lataa sopivat mallit laitteistollesi
-   - Seuraa resurssien käyttöä ja optimoi suorituskykyä
-   - Hallitse palveluiden löytämistä ja tilan tarkistusta
+1. **Paikallisten tekoälypalvelujen hallinta**
+   - Microsoft Foundry Local -palvelujen määrittäminen ja hallinta
+   - Laitteistollesi sopivien mallien valinta ja lataaminen
+   - Resurssien käytön seuranta ja suorituskyvyn optimointi
+   - Palvelujen etsimisen ja kunnon tarkistuksen käsittely
 
-2. **AI-sovellusten kehitys**
-   - Toteuta OpenAI-yhteensopivia chat-täydennyksiä paikallisesti
-   - Rakenna suoratoistoliittymiä paremman käyttäjäkokemuksen saavuttamiseksi
-   - Suunnittele tehokkaita kehotteita pienille kielimalleille
-   - Integroi paikalliset mallit sovelluksiin
+2. **Tekoälysovellusten kehittäminen**
+   - OpenAI-yhteensopivien chat-täydennysten toteuttaminen paikallisesti
+   - Suoratoistokäyttöliittymien rakentaminen käyttökokemuksen parantamiseksi
+   - Tehokkaiden kehotteiden suunnittelu pienille kielimalleille
+   - Paikallisten mallien integrointi sovelluksiin
 
-3. **Hakuavusteinen generaation (RAG)**
-   - Luo semanttinen haku vektoriupotuksilla
-   - Perusta LLM-vastaukset omakohtaisiin asiakirjoihin
-   - Arvioi RAG-laatua RAGAS-mittareilla
-   - Skaalaa prototyypistä tuotantoon
+3. **Hakuun perustuva generointi (RAG)**
+   - Semanttisen haun luominen vektoriupotusten avulla
+   - LLM-vastausten perustaminen toimialakohtaisiin asiakirjoihin
+   - RAG-laadun arviointi RAGAS-mittareilla
+   - Prototyypistä tuotantoon skaalaaminen
 
 4. **Suorituskyvyn optimointi**
-   - Vertaa useita malleja järjestelmällisesti
-   - Mittaa viivettä, läpimenonopeutta ja ensimmäisen tokenin aikaa
-   - Vertaa pieniä kielimalleja suuriin kielimalleihin
-   - Valitse optimaaliset mallit suorituskyvyn/laadun kompromisseihin perustuen
+   - Useiden mallien järjestelmällinen vertailuanalyysi
+   - Viiveen, läpimenon ja ensimmäisen tokenin ajan mittaaminen
+   - Pienten ja suurten kielimallien vertailu
+   - Optimaalisten mallien valinta suorituskyvyn perusteella/ja laadun välinen kompromissi
 
 5. **Moniagenttien orkestrointi**
-   - Suunnittele erikoistuneita agenteja eri tehtäviin
-   - Toteuta agenttimuisti ja kontekstinhallinta
-   - Koordinoi useita agenteja monimutkaisissa työtavoissa
-   - Rakenna koordinaattorimalleja agenttiyhteistyöhön
+   - Eri tehtäviin erikoistuneiden agenttien suunnittelu
+   - Agenttien muistin ja kontekstinhallinnan toteuttaminen
+   - Useiden agenttien koordinointi monimutkaisissa työnkuluissa
+   - Koordinaattorimallien rakentaminen agenttien yhteistyöhön
 
-6. **Älykäs mallin reititys**
-   - Toteuta intentioiden tunnistus ja kaavojen sovitus
-   - Reititä kyselyt automaattisesti oikeille malleille
-   - Rakenna monivaihepipeliet (suunnittele → suorita → hioa)
-   - Suunnittele skaalautuvia malli-työkaluina -arkkitehtuureja
+6. **Älykäs mallien reititys**
+   - Aikomusten tunnistuksen ja hahmontunnistuksen toteuttaminen
+   - Kyselyjen automaattinen reitittäminen sopiville malleille
+   - Monivaiheisten putkien rakentaminen (suunnittele → suorita → viimeistele)
+   - Skaalautuvien mallityökaluarkkitehtuurien suunnittelu
 
 ---
 
@@ -82,16 +82,16 @@ Näiden muistikirjojen avulla hallitset:
 
 | Muistikirja | Tuotos | Osoitetut taidot | Vaikeustaso |
 |----------|-------------|---------------------|------------|
-| **Istunto 01** | Chat-sovellus suoratoistolla | Palvelun pystytys, perus täydennykset, suoratoisto UX | ⭐ Aloittelija |
-| **Istunto 02 (RAG)** | RAG-pipeline arvioinnilla | Upotukset, semanttinen haku, laatumittarit | ⭐⭐ Keskitaso |
-| **Istunto 02 (Eval)** | RAG-laadun arvioija | RAGAS-mittarit, järjestelmällinen arviointi | ⭐⭐ Keskitaso |
-| **Istunto 03** | Monimallivertailu | Suorituskyvyn mittaaminen, mallien vertailu | ⭐⭐ Keskitaso |
-| **Istunto 04** | SLM vs LLM vertailu | Kompromissianalyysi, optimointistrategiat | ⭐⭐⭐ Edistynyt |
-| **Istunto 05** | Moniagenttien orkestroija | Agenttisuunnittelu, muisti, koordinointi | ⭐⭐⭐ Edistynyt |
-| **Istunto 06 (Reititin)** | Älykäs reititysjärjestelmä | Intentiotunnistus, mallin valinta | ⭐⭐⭐ Edistynyt |
-| **Istunto 06 (Pipeline)** | Monivaihepipelniit | Suunnittelu/suoritus/hionta-työt | ⭐⭐⭐ Edistynyt |
+| **Istunto 01** | Suoratoistava chat-sovellus | Palvelun määritys, perusvastaukset, suoratoiston käyttökokemus | ⭐ Aloittelija |
+| **Istunto 02 (RAG)** | RAG-putki ja arviointi | Upotukset, semanttinen haku, laatumittarit | ⭐⭐ Keskitaso |
+| **Istunto 02 (Arviointi)** | RAG-laadun arvioija | RAGAS-mittarit, järjestelmällinen arviointi | ⭐⭐ Keskitaso |
+| **Istunto 03** | Monimallivertailu | Suorituskyvyn mittaus, mallien vertailu | ⭐⭐ Keskitaso |
+| **Istunto 04** | Pienten ja suurten kielimallien vertailija | Kompromissien analyysi, optimointistrategiat | ⭐⭐⭐ Edistynyt |
+| **Istunto 05** | Moniagenttien orkestroija | Agenttien suunnittelu, muisti, koordinointi | ⭐⭐⭐ Edistynyt |
+| **Istunto 06 (Reititin)** | Älykäs reititysjärjestelmä | Aikomusten tunnistus, mallin valinta | ⭐⭐⭐ Edistynyt |
+| **Istunto 06 (Putki)** | Monivaiheinen putki | Suunnittele/suorita/viimeistele työnkulut | ⭐⭐⭐ Edistynyt |
 
-### Osaamisen eteneminen
+### Osaamisen kehittyminen
 
 ```
 Session 01 ────► Session 02 ────► Session 03 ────► Session 04 ────► Session 05-06
@@ -106,241 +106,240 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 
 ## 📅 Työpajan aikataulu
 
-### 🚀 Puolipäivän työpaja (3,5 tuntia)
+### 🚀 Puolen päivän työpaja (3,5 tuntia)
 
-**Täydellinen: Tiimikoulutukset, hackathonit, konferenssityöpajat**
+**Sopii erinomaisesti: tiimien koulutustilaisuuksiin, hackathoneihin ja konferenssityöpajoihin**
 
-| Aika | Kesto | Istunto | Aiheet | Aktiviteetit |
+| Aika | Kesto | Istunto | Aiheet | Tehtävät |
 |------|----------|---------|--------|------------|
-| **0:00** | 30 min | Asennus & Johdanto | Ympäristön asennus, Foundry Local -asennus | Asenna riippuvuudet, tarkista asennus |
-| **0:30** | 30 min | Istunto 01 | Perus chat-täydennykset, suoratoisto | Suorita muistikirja, muokkaa kehotteita |
-| **1:00** | 45 min | Istunto 02 | RAG-pipeline, upotukset, arviointi | Rakenna RAG-järjestelmä, testaa kyselyjä |
-| **1:45** | 15 min | Tauko | ☕ Kahvi & kysymykset | — |
-| **2:00** | 30 min | Istunto 03 | Monimallien vertailu | Vertaa 3+ mallia |
-| **2:30** | 30 min | Istunto 04 | SLM vs LLM kompromissit | Analysoi suorituskyky/laatu |
-| **3:00** | 30 min | Istunnot 05-06 | Moniagenttijärjestelmät & reititys | Tutki edistyneitä rakenteita |
+| **0:00** | 30 min | Asennus ja johdanto | Ympäristön määritys, Foundry Localin asennus | Asenna riippuvuudet ja varmista määritykset |
+| **0:30** | 30 min | Istunto 01 | Peruschat-täydennykset, suoratoisto | Suorita muistikirja ja muokkaa kehotteita |
+| **1:00** | 45 min | Istunto 02 | RAG-putki, upotukset, arviointi | Rakenna RAG-järjestelmä ja testaa kyselyitä |
+| **1:45** | 15 min | Tauko | ☕ Kahvia ja kysymyksiä | — |
+| **2:00** | 30 min | Istunto 03 | Monimallien vertailuanalyysi | Vertaa vähintään kolmea mallia |
+| **2:30** | 30 min | Istunto 04 | Pienten ja suurten kielimallien väliset kompromissit | Analysoi suorituskykyä/ja laatua |
+| **3:00** | 30 min | Istunnot 05–06 | Moniagenttijärjestelmät ja reititys | Tutustu edistyneisiin malleihin |
 
-**Tuloste**: Osallistujat saavat 6 toimivaa Edge AI -sovellusta ja tuotantovalmiita koodimalleja.
+**Tulos**: Osallistujat lähtevät mukanaan kuusi toimivaa Edge AI -sovellusta ja tuotantokäyttöön valmiita koodimalleja.
 
 ---
 
 ### 🎓 Koko päivän työpaja (6 tuntia)
 
-**Täydellinen: Syvälliseen koulutukseen, bootcampeihin, yliopistokursseille**
+**Sopii erinomaisesti: syventävään koulutukseen, intensiivikursseille ja yliopistokursseille**
 
-| Aika | Kesto | Istunto | Aiheet | Aktiviteetit |
+| Aika | Kesto | Istunto | Aiheet | Tehtävät |
 |------|----------|---------|--------|------------|
-| **0:00** | 45 min | Asennus & Teoria | Ympäristön asennus, Edge AI perusteet | Asenna, tarkista, keskustele käyttötapauksista |
-| **0:45** | 45 min | Istunto 01 | Chat-täydennysten syväsukellus | Toteuta perus- ja suoratoistochat |
-| **1:30** | 30 min | Tauko | ☕ Kahvi & verkostoituminen | — |
-| **2:00** | 60 min | Istunto 02 (molemmat) | RAG-pipeline + RAGAS-arviointi | Rakenna kokonainen RAG-järjestelmä |
-| **3:00** | 30 min | Käytännön harjoitus 1 | Räätälöity RAG omalle alalle | Sovella omiin asiakirjoihin |
+| **0:00** | 45 min | Aloitus ja teoria | Ympäristön määritys, Edge AI:n perusteet | Asenna ja varmista määritykset sekä keskustele käyttötapauksista |
+| **0:45** | 45 min | Istunto 01 | Syväsukellus chat-täydennyksiin | Toteuta peruschat ja suoratoistava chat |
+| **1:30** | 30 min | Tauko | ☕ Kahvia ja verkostoitumista | — |
+| **2:00** | 60 min | Istunto 02 (Molemmat) | RAG-putki ja RAGAS-arviointi | Rakenna täydellinen RAG-järjestelmä |
+| **3:00** | 30 min | Käytännön harjoitus 1 | Mukautettu RAG omalle toimialallesi | Sovella omiin asiakirjoihin |
 | **3:30** | 30 min | Lounas | 🍽️ | — |
-| **4:00** | 45 min | Istunto 03 | Vertailumenetelmät | Järjestelmällinen mallien vertailu |
-| **4:45** | 45 min | Istunto 04 | Optimointistrategiat | SLM vs LLM analyysi |
-| **5:30** | 60 min | Istunnot 05-06 | Edistynyt orkestrointi | Moniagenttijärjestelmät, reititys |
-| **6:30** | 30 min | Käytännön harjoitus 2 | Rakenna räätälöity agenttijärjestelmä | Suunnittele oma orkestroijasi |
+| **4:00** | 45 min | Istunto 03 | Vertailuanalyysin menetelmät | Järjestelmällinen mallien vertailu |
+| **4:45** | 45 min | Istunto 04 | Optimointistrategiat | Pienten ja suurten kielimallien analyysi |
+| **5:30** | 60 min | Istunnot 05–06 | Edistynyt orkestrointi | Moniagenttijärjestelmät, reititys |
+| **6:30** | 30 min | Käytännön harjoitus 2 | Rakenna mukautettu agenttijärjestelmä | Suunnittele oma orkestroijasi |
 
-**Tuloste**: Syvällinen ymmärrys Edge AI -malleista ja 2 räätälöityä projektia.
+**Tulos**: Syvällinen ymmärrys Edge AI -malleista sekä kaksi omaa projektia.
 
 ---
 
-### 📚 Omaehtoinen oppiminen (2 viikkoa)
+### 📚 Omaehtoinen opiskelu (2 viikkoa)
 
-**Täydellinen: Yksittäisille oppijoille, verkkokursseille, itseopiskeluun**
+**Sopii erinomaisesti: yksittäisille oppijoille, verkkokursseille ja itsenäiseen opiskeluun**
 
-#### 1. viikko: Perusteet (6 tuntia)
+#### Viikko 1: Perusteet (6 tuntia)
 
-| Päivä | Painopiste | Kesto | Muistikirjat | Kotitehtävät |
+| Päivä | Painopiste | Kesto | Muistikirjat | Kotitehtävä |
 |-----|-------|----------|-----------|----------|
-| **Ma** | Asennus & Perusteet | 1,5 h | Istunto 01 | Muokkaa kehotteita, testaa suoratoistoa |
-| **Ke** | RAG perusteet | 2 h | Istunto 02 (molemmat) | Lisää omat asiakirjasi |
-| **Pe** | Vertailu | 1,5 h | Istunto 03 | Vertaa lisämalleja |
-| **La** | Kertaus & Harjoittelu | 1 h | Kaikki 1. viikon | Suorita harjoituksia, korjaa virheitä |
+| **Ma** | Asennus ja perusteet | 1,5 h | Istunto 01 | Muokkaa kehotteita ja testaa suoratoistoa |
+| **Ke** | RAG:n perusteet | 2 h | Istunto 02 (molemmat) | Lisää omia asiakirjojasi |
+| **Pe** | Vertailuanalyysi | 1,5 h | Istunto 03 | Vertaa muita malleja |
+| **La** | Kertaus ja harjoittelu | 1 h | Koko viikko 1 | Tee harjoitukset ja selvitä virheitä |
 
-#### 2. viikko: Edistynyt (5 tuntia)
+#### Viikko 2: Edistyneet aiheet (5 tuntia)
 
-| Päivä | Painopiste | Kesto | Muistikirjat | Kotitehtävät |
+| Päivä | Painopiste | Kesto | Muistikirjat | Kotitehtävä |
 |-----|-------|----------|-----------|----------|
 | **Ma** | Optimointi | 1,5 h | Istunto 04 | Dokumentoi kompromissit |
-| **Ke** | Moniagenttijärjestelmät | 2 h | Istunto 05 | Suunnittele räätälöityjä agenteja |
+| **Ke** | Moniagenttijärjestelmät | 2 h | Istunto 05 | Suunnittele mukautettuja agentteja |
 | **Pe** | Älykäs reititys | 1,5 h | Istunto 06 (molemmat) | Rakenna reitityslogiikka |
-| **La** | Lopputyö | 2 h | Integraatio | Yhdistä useita malleja |
+| **La** | Lopputyö | 2 h | Integrointi | Yhdistä useita malleja |
 
-**Tuloste**: Edge AI -mallien hallinta ja portfolioprojekti.
+**Tulos**: Edge AI -mallien hallinta sekä portfoliossa esiteltävä projekti.
 
 ---
 
 ## 📔 Muistikirjojen kuvaukset
 
-### 📘 Istunto 01: Chat käynnistys
+### 📘 Istunto 01: Chatin alustus
 **Tiedosto**: `session01_chat_bootstrap.ipynb`  
-**Kesto**: 20-30 minuuttia  
-**Esitiedot**: Ei mitään  
-**Vaikeusaste**: ⭐ Aloittelija
+**Kesto**: 20–30 minuuttia  
+**Edellytykset**: Ei mitään  
+**Vaikeustaso**: ⭐ Aloittelija
 
 **Mitä opit**:
-- Asenna ja määritä Foundry Local Python SDK
-- Käytä `FoundryLocalManager` -luokkaa automaattiseen palveluiden löytämiseen
-- Toteuta perus chat-täydennyksiä OpenAI-yhteensopivalla API:lla
-- Rakenna suoratoistovastauksia paremman käyttäjäkokemuksen saavuttamiseksi
-- Käsittele virheitä ja palvelun poissaoloja hienovaraisesti
+- Foundry Local Python SDK:n asentaminen ja määrittäminen
+- Käytä `FoundryLocalManager` palvelun automaattiseen etsimiseen
+- Peruschat-täydennysten toteuttaminen OpenAI-yhteensopivalla API:lla
+- Suoratoistovastausten rakentaminen käyttökokemuksen parantamiseksi
+- Virheiden ja palvelun tavoittamattomuuden hallittu käsittely
 
-**Keskeiset konseptit**: Palvelun hallinta, chat-täydennykset, suoratoisto, virheiden käsittely
+**Keskeiset käsitteet**: Palvelunhallinta, chat-täydennykset, suoratoisto, virheenkäsittely
 
-**Rakennat**: Interaktiivisen chat-sovelluksen suoratoistolla
+**Mitä rakennat**: Vuorovaikutteinen chat-sovellus, jossa on suoratoistotuki
 
 ---
 
-### 📗 Istunto 02: RAG-pipeline
+### 📗 Istunto 02: RAG-putki
 **Tiedosto**: `session02_rag_pipeline.ipynb`  
-**Kesto**: 30-45 minuuttia  
-**Esitiedot**: Istunto 01  
-**Vaikeusaste**: ⭐⭐ Keskitaso
+**Kesto**: 30–45 minuuttia  
+**Edellytykset**: Istunto 01  
+**Vaikeustaso**: ⭐⭐ Keskitaso
 
 **Mitä opit**:
-- Toteuta Retrieval Augmented Generation (RAG) -malli
-- Luo vektoriupotuksia käyttäen lauseiden muuntajia
-- Rakenna semanttinen haku kosinietäisyydellä
-- Perusta LLM-vastaukset toimialakohtaisiin asiakirjoihin
-- Käsittele valinnaiset riippuvuudet import-tauluilla
+- Hakuun perustuvan generoinnin toteuttaminen (RAG) malli
+- Vektoriupotusten luominen sentence-transformers-kirjastolla
+- Semanttisen haun rakentaminen kosinien samankaltaisuuden avulla
+- LLM-vastausten perustaminen toimialan asiakirjoihin
+- Valinnaisten riippuvuuksien käsittely tuontitarkistusten avulla
 
-**Keskeiset konseptit**: RAG-arkkitehtuuri, upotukset, semanttinen haku, vektorietäisyys
+**Keskeiset käsitteet**: RAG-arkkitehtuuri, upotukset, semanttinen haku, vektorien samankaltaisuus
 
-**Rakennat**: Asiakirjoihin perustuvan kysymys-vastausjärjestelmän
+**Mitä rakennat**: Asiakirjoihin perustuva kysymys-vastausjärjestelmä
 
 ---
 
-### 📗 Istunto 02: RAG arviointi RAGAS:lla
+### 📗 Istunto 02: RAG-arviointi RAGASilla
 **Tiedosto**: `session02_rag_eval_ragas.ipynb`  
-**Kesto**: 30-45 minuuttia  
-**Esitiedot**: Istunto 02 RAG-pipeline  
-**Vaikeusaste**: ⭐⭐ Keskitaso
+**Kesto**: 30–45 minuuttia  
+**Edellytykset**: Istunto 02: RAG-putki  
+**Vaikeustaso**: ⭐⭐ Keskitaso
 
 **Mitä opit**:
-- Arvioi RAG-laatu alan standardeilla
-- Mittaa kontekstin relevanssia, vastauksen relevanssia, uskollisuutta
-- Käytä RAGAS-kehystä järjestelmälliseen arviointiin
-- Tunnista ja korjaa RAG-laadun ongelmia
-- Rakenna arviointiaineistot omalle toimialallesi
+- RAG-laadun arviointi alan standardimittareilla
+- Kontekstin relevanssin, vastauksen relevanssin ja uskollisuuden mittaaminen
+- RAGAS-kehyksen käyttö järjestelmälliseen arviointiin
+- RAG-laatuongelmien tunnistaminen ja korjaaminen
+- Arviointiaineistojen rakentaminen omalle toimialallesi
 
-**Keskeiset konseptit**: RAG-arviointi, RAGAS-mittarit, laadun mittaus, järjestelmällinen testaus
+**Keskeiset käsitteet**: RAG-arviointi, RAGAS-mittarit, laadun mittaaminen, järjestelmällinen testaus
 
-**Rakennat**: RAG-laadunarviointikehyksen
+**Mitä rakennat**: RAG-laadun arviointikehys
 
 ---
 
-### 📙 Istunto 03: OSS-mallien vertailu
+### 📙 Istunto 03: Avoimen lähdekoodin mallien vertailuanalyysi
 **Tiedosto**: `session03_benchmark_oss_models.ipynb`  
-**Kesto**: 30-45 minuuttia  
-**Esitiedot**: Istunto 01  
-**Vaikeusaste**: ⭐⭐ Keskitaso
+**Kesto**: 30–45 minuuttia  
+**Edellytykset**: Istunto 01  
+**Vaikeustaso**: ⭐⭐ Keskitaso
 
 **Mitä opit**:
-- Järjestelmällisesti vertaa useita malleja
-- Mittaa viivettä, läpimenoaikaa, ensimmäisen tokenin aikaa
-- Toteuta maltillinen virheensietomekanismi mallivirheille
-- Vertaa suorituskykyä malliperheiden välillä
-- Visualisoi ja analysoi vertailutuloksia
+- Useiden mallien järjestelmällinen vertailuanalyysi
+- Viiveen, läpimenon ja ensimmäisen tokenin ajan mittaaminen
+- Mallien toimintahäiriöiden hallitun käsittelyn toteuttaminen
+- Malliperheiden suorituskyvyn vertaaminen
+- Vertailuanalyysin tulosten visualisointi ja analysointi
 
-**Keskeiset konseptit**: Suorituskyvyn vertailu, viiveen mittaus, mallien vertailu, tilastollinen analyysi
+**Keskeiset käsitteet**: Suorituskyvyn vertailuanalyysi, viiveen mittaaminen, mallien vertailu, tilastollinen analyysi
 
-**Rakennat**: Monimallien vertailutyökalun
+**Mitä rakennat**: Monimallien vertailuanalyysipaketti
 
 ---
 
-### 📙 Istunto 04: Mallien vertailu (SLM vs LLM)
+### 📙 Istunto 04: Mallien vertailu (Pienet ja suuret kielimallit)
 **Tiedosto**: `session04_model_compare.ipynb`  
-**Kesto**: 30-45 minuuttia  
-**Esitiedot**: Istunnot 01, 03  
-**Vaikeusaste**: ⭐⭐⭐ Edistynyt
+**Kesto**: 30–45 minuuttia  
+**Edellytykset**: Istunnot 01 ja 03  
+**Vaikeustaso**: ⭐⭐⭐ Edistynyt
 
 **Mitä opit**:
-- Vertaa pieniä kielimalleja suuriin kielimalleihin
-- Analysoi suorituskyvyn ja laadun välisiä kompromisseja
-- Mittaa reunaolosuhteisiin sopivuuden mittareita
-- Valitse optimaaliset mallit käyttöönoton vaatimusten mukaan
-- Dokumentoi mallivalinnan päätöskriteerit
+- Pienten ja suurten kielimallien vertailu
+- Suorituskyvyn ja laadun välisten kompromissien analysointi
+- Reunalaitteille soveltuvuuden mittareiden mittaaminen
+- Optimaalisten mallien valinta käyttöönoton rajoitteiden mukaan
+- Mallin valintaperusteiden dokumentointi
 
-**Keskeiset konseptit**: Mallin valinta, kompromissianalyysi, optimointistrategiat, käyttöönoton suunnittelu
+**Keskeiset käsitteet**: Mallin valinta, kompromissien analyysi, optimointistrategiat, käyttöönoton suunnittelu
 
-**Rakennat**: SLM vs LLM vertailukehyksen
+**Mitä rakennat**: Pienten ja suurten kielimallien vertailukehys
 
 ---
 
 ### 📕 Istunto 05: Moniagenttien orkestroija
 **Tiedosto**: `session05_agents_orchestrator.ipynb`  
-**Kesto**: 45-60 minuuttia  
-**Esitiedot**: Istunnot 01-02  
-**Vaikeusaste**: ⭐⭐⭐ Edistynyt
+**Kesto**: 45–60 minuuttia  
+**Edellytykset**: Istunnot 01–02  
+**Vaikeustaso**: ⭐⭐⭐ Edistynyt
 
 **Mitä opit**:
-- Suunnittele erikoistuneita agenteja eri tehtäviin
-- Toteuta agentin muisti ja kontekstinhallinta
-- Rakenna koordinaattorimalleja agenttiyhteistyöhön
-- Käsittele agenttien välistä viestintää ja tehtävien siirtoja
-- Seuraa moniagenttijärjestelmän suorituskykyä
+- Eri tehtäviin erikoistuneiden agenttien suunnittelu
+- Agenttien muistin ja kontekstinhallinnan toteuttaminen
+- Koordinaattorimallien rakentaminen agenttien yhteistyöhön
+- Agenttien välisen viestinnän ja tehtävänsiirtojen hallinta
+- Moniagenttijärjestelmän suorituskyvyn seuranta
 
-**Keskeiset konseptit**: Agenttiarkkitehtuuri, koordinaattorimallit, muistin hallinta, agenttien orkestrointi
+**Keskeiset käsitteet**: Agenttiarkkitehtuuri, koordinaattorimallit, muistinhallinta, agenttien orkestrointi
 
-**Rakennat**: Moniagenttijärjestelmän koordinaattorilla ja erikoisasiantuntijoilla
+**Mitä rakennat**: Moniagenttijärjestelmä, jossa on koordinaattori ja erikoistuneita agentteja
 
 ---
 
-### 📕 Istunto 06: Mallin reititin
+### 📕 Istunto 06: Mallireititin
 **Tiedosto**: `session06_models_router.ipynb`  
-**Kesto**: 30-45 minuuttia  
-**Esitiedot**: Istunnot 01, 03  
-**Vaikeusaste**: ⭐⭐⭐ Edistynyt
+**Kesto**: 30–45 minuuttia  
+**Edellytykset**: Istunnot 01 ja 03  
+**Vaikeustaso**: ⭐⭐⭐ Edistynyt
 
 **Mitä opit**:
-- Toteuta intentiotunnistus ja kaavojen sovitus
-- Rakenna avainsanoihin perustuva mallin reititys
-- Reititä kyselyt automaattisesti sopiville malleille
-- Määritä monimallirekisterit
-- Seuraa reitityspäätöksiä ja suorituskykyä
+- Aikomusten tunnistuksen ja hahmontunnistuksen toteuttaminen
+- Avainsanoihin perustuvan mallireitityksen rakentaminen
+- Kyselyjen automaattinen reitittäminen sopiville malleille
+- Monimallirekisterien määrittäminen
+- Reitityspäätösten ja suorituskyvyn seuranta
 
-**Keskeiset konseptit**: Intentiotunnistus, mallin reititys, kaavojen sovitus, älykäs valinta
+**Keskeiset käsitteet**: Aikomusten tunnistus, mallireititys, hahmontunnistus, älykäs valinta
 
-**Rakennat**: Älykkään mallin reititysjärjestelmän
+**Mitä rakennat**: Älykäs mallien reititysjärjestelmä
 
 ---
 
-### 📕 Istunto 06: Monivaihepipeline
+### 📕 Istunto 06: Monivaiheinen putki
 **Tiedosto**: `session06_models_pipeline.ipynb`  
-**Kesto**: 30-45 minuuttia  
-**Esitiedot**: Istunnot 01, 06 Reititin  
-**Vaikeusaste**: ⭐⭐⭐ Edistynyt
+**Kesto**: 30–45 minuuttia  
+**Edellytykset**: Istunnot 01 ja 06: Reititin  
+**Vaikeustaso**: ⭐⭐⭐ Edistynyt
 
 **Mitä opit**:
-- Rakenna monivaiheisia AI-pipelineja (suunnittele → suorita → hio)
-- Integroi reititin älykkääseen mallin valintaan
-- Toteuta pipeline-virheiden käsittely ja palautuminen
-- Seuraa pipelinen suorituskykyä ja vaiheita
-- Suunnittele skaalautuvia malli-työkaluina -arkkitehtuureja
+- Monivaiheisten tekoälyputkien rakentaminen (suunnittele → suorita → viimeistele)
+- Reitittimen integrointi älykästä mallinvalintaa varten
+- Putken virheenkäsittelyn ja palautumisen toteuttaminen
+- Putken suorituskyvyn ja vaiheiden seuranta
+- Skaalautuvien mallityökaluarkkitehtuurien suunnittelu
 
+**Keskeiset käsitteet**: Putkiarkkitehtuuri, monivaiheinen käsittely, virheistä palautuminen, skaalautuvuusmallit
 
-**Keskeiset käsitteet**: Putkistoarkkitehtuuri, monivaiheinen käsittely, virheiden korjaus, skaalautuvuusmallit
-
-**Rakennat**: Monivaiheinen älykäs putkisto reitityksellä
+**Mitä rakennat**: Älykäs, reititystä hyödyntävä monivaiheinen putki
 
 ---
 
-## 🚀 Aloittaminen
+## 🚀 Aloitus
 
-### Vaatimukset
+### Edellytykset
 
 **Järjestelmävaatimukset**:
 - **Käyttöjärjestelmä**: Windows 10/11, macOS 11+ tai Linux (Ubuntu 20.04+)
-- **RAM-muisti**: Vähintään 8GB, suositus 16GB+
-- **Tallennustila**: 10GB+ vapaata tilaa malleille
-- **Laitteisto**: CPU, jossa AVX2; GPU (CUDA, Qualcomm NPU) valinnainen
+- **RAM-muisti**: vähintään 8 Gt, suositus 16 Gt tai enemmän
+- **Tallennustila**: malleille vähintään 10 Gt vapaata tilaa
+- **Laitteisto**: AVX2-yhteensopiva suoritin; näytönohjain (CUDA, Qualcomm NPU) valinnainen
 
 **Ohjelmistovaatimukset**:
-- **Python 3.8+** pipillä
-- **Jupyter Notebook** tai **VS Code** Jupyter-laajennuksella
-- **Microsoft Foundry Local** asennettuna ja konfiguroituna
-- **Git** (repositoriokloonausta varten)
+- **Python 3.11+** ja pip
+- **Jupyter Notebook** tai **VS Code** ja Jupyter-laajennus
+- **Microsoft Foundry Local** asennettuna ja määritettynä
+- **Git** (tietovaraston kloonaamista varten)
 
 ### Asennusvaiheet
 
@@ -357,7 +356,7 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**Tarkista asennus**:
+**Asennuksen tarkistaminen**:
 ```bash
 foundry --version
 ```
@@ -365,69 +364,82 @@ foundry --version
 #### 2. Määritä Python-ympäristö
 
 ```bash
-# Siirry Workshop-hakemistoon
+# Navigate to Workshop directory
 cd Workshop
 
-# Luo virtuaaliympäristö
+# Create virtual environment
 python -m venv .venv
 
-# Aktivoi virtuaaliympäristö
+# Activate virtual environment
 # Windows
 .venv\Scripts\activate
 # macOS/Linux
 source .venv/bin/activate
 
-# Asenna riippuvuudet
+# Install dependencies
 pip install -r requirements.txt
 ```
 
 #### 3. Käynnistä Foundry Local
 
 ```bash
-# Lataa malli (lataa automaattisesti tarvittaessa)
-foundry model run phi-4-mini
+# Load a model (auto-downloads if needed)
+foundry run phi-4-mini
 
-# Varmista, että palvelu on käynnissä
-foundry service status
+# Verify service is running
+foundry server status
 ```
 
 #### 4. Käynnistä Jupyter
 
 ```bash
-# Käynnistä Jupyter Notebook
+# Start Jupyter Notebook
 jupyter notebook notebooks/
 
-# Tai käytä VS Codea Jupyter-laajennuksella
+# Or use VS Code with Jupyter extension
 code notebooks/
 ```
 
-### Pikainen tarkistus
+### Pikatarkistus
 
-Suorita tämä Python-solu varmistaaksesi asetukset:
+Suorita tämä Python-solussa varmistaaksesi, että määritykset toimivat:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 import openai
 
-# Alusta hallinnoija (löytää palvelun automaattisesti)
-manager = FoundryLocalManager("phi-4-mini")
+# Initialize SDK and the optional OpenAI-compatible web service.
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
+)
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
 
-# Määritä OpenAI-asiakas
+# Resolve and load the catalog model.
+model = manager.catalog.get_model("phi-4-mini")
+if model is None:
+    raise ValueError("Model 'phi-4-mini' was not found in the catalog")
+model.download()
+model.load()
+manager.start_web_service()
+
+# Configure OpenAI client
 client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+    base_url=f"{manager.urls[0].rstrip('/')}/v1",
+    api_key="none"
 )
 
-# Testaa chatin täydennys
+# Test chat completion
 response = client.chat.completions.create(
-    model=manager.get_model_info("phi-4-mini").id,
+    model=model.id,
     messages=[{"role": "user", "content": "Hello!"}]
 )
 
 print(response.choices[0].message.content)
 ```
 
-**Odotettu tulos**: Tervehdysvastaus paikalliselta mallilta.
+**Odotettu tuloste**: Paikallisen mallin tervehdysvastaus.
 
 ---
 
@@ -436,159 +448,159 @@ print(response.choices[0].message.content)
 ### Ohjaajille
 
 **Ennen työpajaa**:
-- ✅ Lähetä asennusohjeet 1 viikkoa etukäteen
-- ✅ Testaa kaikki notebookit kohdelaitteistolla
-- ✅ Valmistele vianmääritysohje yleisiin ongelmiin
-- ✅ Varaa varamalleja valmiiksi (phi-3.5-mini, jos phi-4-mini epäonnistuu)
+- ✅ Lähetä asennusohjeet viikkoa etukäteen
+- ✅ Testaa kaikki muistikirjat kohdelaitteistolla
+- ✅ Valmistele yleisten ongelmien vianmääritysopas
+- ✅ Valmistele varamalleja (phi-3.5-mini, jos phi-4-mini ei toimi)
 - ✅ Perusta yhteinen chat-kanava kysymyksiä varten
 
 **Työpajan aikana**:
-- ✅ Aloita nopealla ympäristötarkistuksella (5 minuuttia)
-- ✅ Jaa vianmääritysmateriaalit heti
-- ✅ Kannusta kokeiluihin ja muokkauksiin
-- ✅ Käytä taukoja strategisesti (jokaisen kahden istunnon jälkeen)
-- ✅ TAs (oppaiden avustajat) valmiina yksilöapuun
+- ✅ Aloita tarkistamalla ympäristö nopeasti (5 minuuttia)
+- ✅ Jaa vianmääritysresurssit heti
+- ✅ Kannusta kokeilemaan ja tekemään muutoksia
+- ✅ Ajoita tauot tarkoituksenmukaisesti (kahden oppitunnin välein)
+- ✅ Varmista, että opetusavustajia on saatavilla henkilökohtaiseen opastukseen
 
 **Työpajan jälkeen**:
-- ✅ Jaa valmiit notebookit ja ratkaisut
+- ✅ Jaa toimivat muistikirjat ja ratkaisut kokonaisuudessaan
 - ✅ Tarjoa linkkejä lisäresursseihin
-- ✅ Luo palaute-kysely parannuksia varten
-- ✅ Tarjoa toimistoaikoja jatkokysymyksiä varten
+- ✅ Laadi palautekysely työpajan parantamiseksi
+- ✅ Järjestä vastaanottoaikoja jatkokysymyksiä varten
 
 ### Oppijoille
 
-**Optimoi oppimisesi**:
-- ✅ Suorita asennus valmiiksi ennen työpajan alkua
-- ✅ Suorita jokainen koodisolu itse (älä pelkästään lue)
+**Opi mahdollisimman paljon**:
+- ✅ Suorita käyttöönotto ennen työpajan alkua
+- ✅ Suorita jokainen koodisolu itse (älä vain lue)
 - ✅ Kokeile parametreja ja kehotteita
-- ✅ Tee muistiinpanoja oivalluksista ja huomioista
-- ✅ Kysy apua, jos jumitut (muutkin voivat olla samassa tilanteessa)
+- ✅ Kirjaa muistiin havainnot ja sudenkuopat
+- ✅ Kysy, jos jokin asia tuottaa vaikeuksia (muillakin on todennäköisesti sama kysymys)
 
-**Yleiset sudenkuopat**:
-- ❌ Ohita solujen suoritusjärjestys (suorita järjestyksessä)
-- ❌ Älä jätä virheilmoituksia huomiotta
-- ❌ Älä kiirehdi ymmärtämättä
-- ❌ Älä jätä markdown-selityksiä lukematta
-- ❌ Älä unohda tallentaa muokattuja notebookejasi
+**Yleisiä sudenkuoppia, joita kannattaa välttää**:
+- ❌ Koodisolujen suoritusjärjestyksen sivuuttaminen (suorita solut järjestyksessä)
+- ❌ Virheilmoitusten huolimaton lukeminen
+- ❌ Kiirehtiminen ilman asioiden ymmärtämistä
+- ❌ Markdown-selitysten sivuuttaminen
+- ❌ Muokattujen muistikirjojen tallentamatta jättäminen
 
-**Virheenkorjausvinkkejä**:
-1. **Palvelu ei käynnissä**: Tarkista `foundry service status`
-2. **Tuontivirheet**: Varmista, että virtuaaliympäristö on aktivoitu
-3. **Mallia ei löydy**: Suorita `foundry model ls` ladattujen mallien listaamiseksi
-4. **Hidas suorituskyky**: Tarkista RAM-käyttö, sulje muut sovellukset
-5. **Odottamattomat tulokset**: Käynnistä kernel uudelleen ja suorita kaikki solut alusta alkaen
+**Vianmääritysvinkkejä**:
+1. **Palvelu ei ole käynnissä**: Tarkista `foundry server status`
+2. **Tuonnin virheet**: Varmista, että virtuaaliympäristö on aktivoitu
+3. **Mallia ei löydy**: Suorita `foundry model list` luetellaksesi ladatut mallit
+4. **Hidas suorituskyky**: Tarkista RAM-muistin käyttö ja sulje muut sovellukset
+5. **Odottamattomat tulokset**: Käynnistä ydin uudelleen ja suorita kaikki solut alusta alkaen
 
 ---
 
 ## 🔗 Lisäresurssit
 
-### Työpajamateriaalit
+### Työpajan materiaalit
 
-- **[Työpajan pääopas](../Readme.md)** - Yleiskatsaus, oppimistavoitteet, uratulokset
-- **[Python-esimerkit](../../../../Workshop/samples)** - Vastaavat Python-skriptit kuhunkin istuntoon
-- **[Istunto-oppaat](../../../../Workshop)** - Yksityiskohtaiset markdown-oppaat (Session01-06)
-- **[Skriptit](../../../../Workshop/scripts)** - Vahvistus- ja testausvälineet
-- **[Vianmääritys](./TROUBLESHOOTING.md)** - Yleiset ongelmat ja ratkaisut
-- **[Pika-aloitus](./quickstart.md)** - Nopeutettu aloitusopas
+- **[Työpajan pääopas](../Readme.md)** - Yleiskatsaus, oppimistavoitteet ja uramahdollisuudet
+- **[Python-esimerkit](../../../../Workshop/samples)** - Kutakin osiota vastaavat Python-skriptit
+- **[Osio-oppaat](../../../../Workshop)** - Yksityiskohtaiset Markdown-oppaat (Session01-06)
+- **[Skriptit](../../../../Workshop/scripts)** - Tarkistus- ja testausapuohjelmat
+- **[Vianmääritys](./TROUBLESHOOTING.md)** - Yleiset ongelmat ja niiden ratkaisut
+- **[Pika-aloitus](./quickstart.md)** - Pikaopas alkuun pääsemiseen
 
 ### Dokumentaatio
 
-- **[Foundry Local Docs](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)** - Virallinen Microsoftin dokumentaatio
-- **[OpenAI Python SDK](https://github.com/openai/openai-python)** - OpenAI SDK -viite
-- **[Sentence Transformers](https://www.sbert.net/)** - Upotemallien dokumentaatio
-- **[RAGAS Framework](https://docs.ragas.io/)** - RAG-arviointimittarit
+- **[Foundry Local -dokumentaatio](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)** - Microsoftin virallinen dokumentaatio
+- **[OpenAI Python SDK](https://github.com/openai/openai-python)** - OpenAI SDK:n viiteopas
+- **[Sentence Transformers](https://www.sbert.net/)** - Upotusmallien dokumentaatio
+- **[RAGAS Framework](https://docs.ragas.io/)** - RAG-arvioinnin mittarit
 
 ### Yhteisö
 
-- **[GitHub Keskustelut](https://github.com/microsoft/edgeai-for-beginners/discussions)** - Kysy kysymyksiä, jaa projekteja
-- **[Azure AI Foundry Discord](https://discord.com/invite/ByRwuEEgH4)** - Reaaliaikainen yhteisötuki
-- **[Stack Overflow](https://stackoverflow.com/questions/tagged/foundry-local)** - Tekninen Q&A
+- **[GitHub-keskustelut](https://github.com/microsoft/edgeai-for-beginners/discussions)** - Esitä kysymyksiä ja jaa projekteja
+- **[Azure AI Foundry Discord](https://discord.com/invite/ByRwuEEgH4)** - Yhteisön reaaliaikainen tuki
+- **[Stack Overflow](https://stackoverflow.com/questions/tagged/foundry-local)** - Teknisiä kysymyksiä ja vastauksia
 
 ---
 
-## 🎯 Oppimispolun suositukset
+## 🎯 Suositellut oppimispolut
 
-### Aloittelijan polku (aloita tästä)
+### Aloittelijan polku (Aloita tästä)
 
-1. **Istunto 01** - Chat Bootstrap
-2. **Istunto 02** - RAG-putkisto
-3. **Istunto 03** - Vertailumallit
+1. **Osio 01** - Chatin käyttöönotto
+2. **Osio 02** - RAG-putki
+3. **Osio 03** - Mallien vertailuarviointi
 
-**Aika**: ~2 tuntia | **Painotus**: Peruskuviot
+**Kesto**: ~2 tuntia | **Painopiste**: Perusmallit
 
 ---
 
-### Keskitaso-polku
+### Keskitason polku
 
 1. Suorita aloittelijan polku
-2. **Istunto 02** - RAG-arviointi
-3. **Istunto 04** - Mallien vertailu
+2. **Osio 02** - RAG-arviointi
+3. **Osio 04** - Mallien vertailu
 
-**Aika**: ~4 tuntia | **Painotus**: Laatu ja optimointi
+**Kesto**: ~4 tuntia | **Painopiste**: Laatu ja optimointi
 
 ---
 
-### Edistynyt polku (kokonainen työpaja)
+### Edistyneen polku (Koko työpaja)
 
 1. Suorita keskitason polku
-2. **Istunto 05** - Moni-agenttien orkestroija
-3. **Istunto 06** - Mallien reititin
-4. **Istunto 06** - Monivaiheinen putkisto
+2. **Osio 05** - Moniagenttinen orkestroija
+3. **Osio 06** - Mallireititin
+4. **Osio 06** - Monivaiheinen putki
 
-**Aika**: ~6 tuntia | **Painotus**: Tuotantokuviot
+**Kesto**: ~6 tuntia | **Painopiste**: Tuotantokäytännöt
 
 ---
 
-### Räätälöity projektipolku
+### Oman projektin polku
 
-1. Suorita aloittelijan polku (Istunnot 01-03)
-2. Valitse YKSI edistynyt istunto tavoitteesi mukaan:
-   - **RAG-sovelluksen rakentaminen?** → Istunto 02 Arviointi
-   - **Suorituskyvyn optimointi?** → Istunto 04 Vertailu
-   - **Monimutkaiset työnkulut?** → Istunto 05 Orkestroija
-   - **Skaalautuva arkkitehtuuri?** → Istunto 06 Reititin + Putkisto
+1. Suorita aloittelijan polku (Osiot 01–03)
+2. Valitse tavoitteesi perusteella YKSI edistynyt osio:
+   - **RAG-sovelluksen rakentaminen?** → Osio 02: arviointi
+   - **Suorituskyvyn optimointi?** → Osio 04: vertailu
+   - **Monimutkaiset työnkulut?** → Osio 05: orkestroija
+   - **Skaalautuva arkkitehtuuri?** → Osio 06: reititin + putki
 
-**Aika**: ~3 tuntia | **Painotus**: Projektikohtaiset taidot
+**Kesto**: ~3 tuntia | **Painopiste**: Projektikohtaiset taidot
 
 ---
 
 ## 📊 Menestyksen mittarit
 
-Seuraa etenemistäsi näillä virstanpylväillä:
+Seuraa edistymistäsi näiden välitavoitteiden avulla:
 
-- [ ] **Asennus valmis** - Foundry Local käynnissä, kaikki riippuvuudet asennettu
-- [ ] **Ensimmäinen chat** - Istunto 01 suoritettu, suoratoistokeskustelu toimii
-- [ ] **RAG rakennettu** - Istunto 02 suoritettu, dokumenttien QA-järjestelmä toiminnassa
-- [ ] **Mallit vertailtu** - Istunto 03 suoritettu, suorituskykytiedot kerätty
-- [ ] **Kompromissit analysoitu** - Istunto 04 suoritettu, mallien valintakriteerit dokumentoitu
-- [ ] **Agentit orkestroitu** - Istunto 05 suoritettu, moni-agenttijärjestelmä toimii
-- [ ] **Reititys toteutettu** - Istunto 06 suoritettu, älykäs mallinvalinta toiminnassa
-- [ ] **Räätälöity projekti** - Sovellettu työpajan kuviot omaan käyttötapaukseen
+- [ ] **Käyttöönotto valmis** - Foundry Local on käynnissä ja kaikki riippuvuudet on asennettu
+- [ ] **Ensimmäinen chat** - Osio 01 suoritettu, suoratoistava chat toimii
+- [ ] **RAG rakennettu** - Osio 02 suoritettu, dokumenttien kysymys-vastausjärjestelmä toimii
+- [ ] **Mallit vertailtu** - Osio 03 suoritettu, suorituskykytiedot kerätty
+- [ ] **Kompromissit analysoitu** - Osio 04 suoritettu, mallin valintakriteerit dokumentoitu
+- [ ] **Agentit orkestroitu** - Osio 05 suoritettu, moniagenttijärjestelmä toimii
+- [ ] **Reititys toteutettu** - Osio 06 suoritettu, älykäs mallinvalinta toimii
+- [ ] **Oma projekti** - Sovella työpajan toimintamalleja omaan käyttötapaukseesi
 
 ---
 
 ## 🤝 Osallistuminen
 
-Löysitkö ongelman tai onko sinulla ehdotus? Otamme mielellämme vastaan osallistumisia!
+Löysitkö ongelman tai onko sinulla ehdotus? Otamme mielellämme vastaan osallistumista!
 
-- **Raportoi ongelmista**: [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues)
-- **Ehdota parannuksia**: [GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions)
-- **Lähetä PR:itä**: Noudata [Osallistumisohjeita](../../AGENTS.md)
+- **Ilmoita ongelmista**: [GitHub-ongelmat](https://github.com/microsoft/edgeai-for-beginners/issues)
+- **Ehdota parannuksia**: [GitHub-keskustelut](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- **Lähetä PR-pyyntöjä**: Tutustu [Osallistumisohjeet](../../AGENTS.md)
 
 ---
 
 ## 📄 Lisenssi
 
-Tämä työpaja on osa [EdgeAI for Beginners](https://github.com/microsoft/edgeai-for-beginners) -repositorion kokonaisuutta ja on lisensoitu [MIT-lisenssillä](../../../../LICENSE).
+Tämä työpaja on osa [EdgeAI for Beginners](https://github.com/microsoft/edgeai-for-beginners) -tietovarastoa, ja siihen sovelletaan [MIT-lisenssiä](../../../../LICENSE).
 
 ---
 
-**Valmis rakentamaan tuotantovalmiita reunalaskenta-AI-sovelluksia?**  
-**Aloita [Istunnosta 01: Chat Bootstrap](./session01_chat_bootstrap.ipynb) →**
+**Valmiina rakentamaan tuotantokelpoisia Edge AI -sovelluksia?**  
+**Aloita osiosta [Osio 01: Chatin käyttöönotto](./session01_chat_bootstrap.ipynb) →**
 
 ---
 
-*Viimeksi päivitetty: 8. lokakuuta 2025 | Työpajan versio: 2.0*
+*Päivitetty viimeksi: 8. lokakuuta 2025 | Työpajan versio: 2.0*
 
 ---
 

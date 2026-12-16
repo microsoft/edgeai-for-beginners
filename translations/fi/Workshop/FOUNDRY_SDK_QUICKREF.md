@@ -1,10 +1,13 @@
-# Foundry Local SDK - Pikaopas
+# Foundry Local SDK – pikaopas
+
+Esimerkit on tarkoitettu Foundry Local Python SDK:n versiolle 2.5.0. Tuote on yleisesti saatavilla, mutta PyPI
+luokittelee tämän Python-paketin alfavaiheeseen; Foundry Local CLI on esiversiossa.
 
 ## Asennus
 
 ```bash
-# Install SDK
-pip install foundry-local-sdk openai
+# Install the pinned Python SDK
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install Foundry Local service
 # Windows
@@ -19,42 +22,49 @@ brew install foundrylocal
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # List models
-foundry model ls
+foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 
 # Get model info
-foundry model info phi-4-mini
+foundry model info qwen3-0.6b
 ```
 
-## Peruskäyttömalli
+## Käytön perusmalli
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
-# Initialize manager (starts service if needed)
-alias = "phi-4-mini"
-manager = FoundryLocalManager(alias)
-
-# Create OpenAI-compatible client
-client = OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+alias = "qwen3-0.6b"
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
 )
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
 
-# Get model ID
-model_id = manager.get_model_info(alias).id
+# Download and load the catalog model.
+model = manager.catalog.get_model(alias)
+if model is None:
+    raise ValueError(f"Model {alias!r} was not found in the catalog")
+model.download()
+model.load()
+model_id = model.id
+
+# Start the optional service before reading its bound endpoint.
+manager.start_web_service()
+client = OpenAI(base_url=f"{manager.urls[0].rstrip('/')}/v1", api_key="none")
 
 # Chat completion
 response = client.chat.completions.create(
@@ -65,7 +75,7 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)
 ```
 
-## Suoratoistovastaus
+## Virtaava vastaus
 
 ```python
 stream = client.chat.completions.create(
@@ -79,7 +89,7 @@ for chunk in stream:
         print(chunk.choices[0].delta.content, end="", flush=True)
 ```
 
-## Workshop-työkalut (yksinkertaistettu)
+## Workshop Utils (yksinkertaistettu)
 
 ```python
 from workshop_utils import chat_once
@@ -110,33 +120,37 @@ os.environ['RETRY_ON_FAIL'] = '1'
 # Set retry delay
 os.environ['RETRY_BACKOFF'] = '2.0'
 
-# Custom endpoint
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:8000'
+# Connect to an existing local or remote service
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>'
+
+# Optional: bind the SDK-managed local service to a custom address
+os.environ['FOUNDRY_LOCAL_BIND_URL'] = 'http://127.0.0.1:<port>'
 ```
 
-## Yleiset mallialiaset
+## Yleisiä mallialiaksia
 
-| Alias | Koko | Paras käyttö |
-|-------|------|-------------|
-| `phi-4-mini` | ~4B | Yleinen, tiivistys |
-| `phi-3.5-mini` | ~3.5B | Koodi, uudelleenjärjestely |
-| `qwen2.5-0.5b` | ~0.5B | Nopea luokittelu |
-| `qwen2.5-coder-0.5b` | ~0.5B | Koodin generointi |
-| `gemma-2b` | ~2B | Luova kirjoittaminen |
+| Alias | Koko | Soveltuu parhaiten |
+|-------|------|----------|
+| `qwen3-0.6b` | 0,6B | Pienikokoinen keskustelumalli, joka toimii suorittimella |
+| `phi-4-mini` | ~4B | Yleiskäyttöön, tiivistämiseen |
+| `phi-3.5-mini` | ~3,5B | Koodiin, refaktorointiin |
+| `qwen2.5-0.5b` | ~0,5B | Nopeaan luokitteluun |
+| `qwen2.5-coder-0.5b` | ~0,5B | Koodin luomiseen |
+| `qwen3-1.7b` | 1,7B | Luovaan kirjoittamiseen |
 
-## Virheenkäsittely
+## Virheiden käsittely
 
 ```python
 from openai import OpenAIError
 
 try:
-    text, usage = chat_once('phi-4-mini', messages=[...])
+    text, usage = chat_once('qwen3-0.6b', messages=[...])
 except RuntimeError as e:
     print(f"Manager initialization failed: {e}")
-    print("Check: foundry service status")
+    print("Check: foundry server status")
 except OpenAIError as e:
     print(f"API call failed: {e}")
-    print("Check: foundry model ls")
+    print("Check: foundry model list")
 except Exception as e:
     print(f"Unexpected error: {e}")
 ```
@@ -146,33 +160,33 @@ except Exception as e:
 ### Yhteysvirhe
 ```bash
 # Check service
-foundry service status
+foundry server status
 
 # Restart
-foundry service stop
-foundry service start
+foundry server stop
+foundry server start
 
 # Test endpoint
-curl http://localhost:55769/health
+curl http://localhost:<port>/v1/models
 ```
 
 ### Mallia ei löydy
 ```bash
 # List available
-foundry model ls
+foundry model list
 
 # Download if needed
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 ```
 
 ### Tuontivirhe
 ```bash
 # Reinstall SDK
 pip uninstall foundry-local-sdk
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 ```
 
-## Edistynyt: Useita malleja
+## Edistynyt: useita malleja
 
 ```python
 from workshop_utils import get_client
@@ -195,13 +209,13 @@ for alias, (client, model_id) in clients.items():
     print(f"{alias}: {response.choices[0].message.content}")
 ```
 
-## Suorituskykyvinkit
+## Suorituskykyvinkkejä
 
-1. **Välimuistin käyttö**: Käytä uudelleen `FoundryLocalManager`-instansseja
+1. **Asiakasolioiden välimuisti**: Käytä uudelleen `FoundryLocalManager` instansseja
 2. **Eräpyynnöt**: Käsittele useita kehotteita peräkkäin
-3. **Säädä max_tokens**: Pienempi = nopeammat vastaukset
-4. **Esilataa mallit**: Lataa ennen tuotantokäyttöä
-5. **Seuraa käyttöä**: Tarkkaile tokeneita `SHOW_USAGE=1` avulla
+3. **Muuta max_tokens**: Pienempi arvo = nopeammat vastaukset
+4. **Lataa mallit valmiiksi**: Lataa mallit ennen tuotantokäyttöä
+5. **Seuraa käyttöä**: Seuraa tokeneita komennolla `SHOW_USAGE=1`
 
 ## Resurssit
 
@@ -216,16 +230,15 @@ for alias, (client, model_id) in clients.items():
 ```bash
 # Install everything
 winget install Microsoft.FoundryLocal
-pip install foundry-local-sdk openai
-
-# Start service
-foundry service start
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Test in Python
-python -c "from foundry_local import FoundryLocalManager; from openai import OpenAI; m = FoundryLocalManager('phi-4-mini'); c = OpenAI(base_url=m.endpoint, api_key=m.api_key); r = c.chat.completions.create(model=m.get_model_info('phi-4-mini').id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; from openai import OpenAI; web=Configuration.WebService(urls='http://127.0.0.1:0'); FoundryLocalManager.initialize(Configuration(app_name='workshop', web=web)); m=FoundryLocalManager.instance; model=m.catalog.get_model('qwen3-0.6b'); model.download(); model.load(); m.start_web_service(); c=OpenAI(base_url=m.urls[0]+'/v1', api_key='none'); r=c.chat.completions.create(model=model.id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
 ```
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

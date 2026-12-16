@@ -1,14 +1,14 @@
-# Workshop-muistikirjat - Pikaopas
+# Workshop Notebooks - pikaopas
 
 ## Sisällysluettelo
 
-- [Edellytykset](../../../../Workshop/notebooks)
-- [Alkuasetukset](../../../../Workshop/notebooks)
-- [Istunto 04: Mallien vertailu](../../../../Workshop/notebooks)
-- [Istunto 05: Moniagenttinen orkestrointi](../../../../Workshop/notebooks)
-- [Istunto 06: Aikomuspohjainen mallien reititys](../../../../Workshop/notebooks)
-- [Ympäristömuuttujat](../../../../Workshop/notebooks)
-- [Yleiset komennot](../../../../Workshop/notebooks)
+- [Edellytykset](#prerequisites)
+- [Alkuasetukset](#initial-setup)
+- [Sessio 04: Mallien vertailu](#session-04-model-comparison)
+- [Sessio 05: Moniagenttinen orkestroija](#session-05-multi-agent-orchestrator)
+- [Sessio 06: Aikomuspohjainen mallien reititys](#session-06-intent-based-model-routing)
+- [Ympäristömuuttujat](#environment-variables)
+- [Yleiset komennot](#common-commands)
 
 ---
 
@@ -27,7 +27,7 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**Vahvista asennus:**
+**Asennuksen tarkistaminen:**
 ```bash
 foundry --version
 ```
@@ -41,7 +41,7 @@ pip install -r requirements.txt
 
 Tai asenna yksitellen:
 ```bash
-pip install foundry-local-sdk openai numpy requests
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy requests
 ```
 
 ---
@@ -54,93 +54,93 @@ pip install foundry-local-sdk openai numpy requests
 
 ```bash
 # Start the service
-foundry service start
+foundry server start
 
 # Verify it's running
-foundry service status
+foundry server status
 ```
 
-Odotettu tulos:
+Odotettu tuloste:
 ```
 ✅ Service started successfully
-Endpoint: http://localhost:59959
+Endpoint: http://localhost:<port>
 ```
 
-### Lataa ja lataa mallit
+### Lataa ja ota mallit käyttöön
 
-Muistikirjat käyttävät oletuksena näitä malleja:
+Muistikirjat käyttävät oletusarvoisesti näitä malleja:
 
 ```bash
 # Download models (first time only - may take several minutes)
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 foundry model download qwen2.5-0.5b
 
 # Load models into memory
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-### Vahvista asetukset
+### Tarkista asetukset
 
 ```bash
 # List loaded models
-foundry model ls
+foundry model list
 
 # Check service health
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
 ---
 
-## Istunto 04: Mallien vertailu
+## Sessio 04: Mallien vertailu
 
 ### Tarkoitus
-Vertaa Small Language Models (SLM) ja Large Language Models (LLM) suorituskykyä.
+Vertaa pienten kielimallien suorituskykyä (SLM) ja suurten kielimallien suorituskykyyn (LLM).
 
-### Pika-asetus
+### Pika-asennus
 
 ```bash
 # Start service (if not already running)
-foundry service start
+foundry server start
 
 # Load required models
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
 ### Muistikirjan suorittaminen
 
-1. **Avaa** `session04_model_compare.ipynb` VS Codessa tai Jupyterissä
-2. **Käynnistä ydin uudelleen** (Kernel → Restart Kernel)
+1. **Avaa** `session04_model_compare.ipynb` VS Codessa tai Jupyterissa
+2. **Käynnistä ydin uudelleen** (Ydin → Käynnistä ydin uudelleen)
 3. **Suorita kaikki solut** järjestyksessä
 
-### Keskeiset asetukset
+### Tärkeät asetukset
 
 **Oletusmallit:**
-- **SLM:** `phi-4-mini` (~4GB RAM, nopeampi)
-- **LLM:** `qwen2.5-3b` (~3GB RAM, muistitehokas)
+- **SLM:** `phi-4-mini` (~4 Gt RAM-muistia, nopeampi)
+- **LLM:** `qwen2.5-1.5b` (~3 Gt RAM-muistia, optimoitu muistinkäyttöön)
 
 **Ympäristömuuttujat (valinnainen):**
 ```python
 import os
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 ```
 
-### Odotettu tulos
+### Odotettu tuloste
 
 ```
 ================================================================================
 COMPARISON SUMMARY
 ================================================================================
-Alias                Latency(s)      Tokens     Route               
+Alias                Latency(s)      Tokens     Route
 --------------------------------------------------------------------------------
-phi-4-mini           1.234           150        chat.completions    
-qwen2.5-3b           2.456           180        chat.completions    
+phi-4-mini           1.234           150        chat.completions
+qwen2.5-1.5b           2.456           180        chat.completions
 ================================================================================
 
 💡 SLM is 1.99x faster than LLM for this prompt
@@ -154,40 +154,40 @@ os.environ['SLM_ALIAS'] = 'phi-3.5-mini'
 os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 ```
 
-**Mukautettu kehotus:**
+**Mukautettu kehote:**
 ```python
 os.environ['COMPARE_PROMPT'] = 'Explain quantum computing in simple terms'
 ```
 
-### Vahvistuslista
+### Tarkistuslista
 
-- [ ] Solu 12 näyttää oikeat mallit (phi-4-mini, qwen2.5-3b)
-- [ ] Solu 12 näyttää oikean päätepisteen (portti 59959)
-- [ ] Solu 16 diagnostiikka onnistuu (✅ Palvelu käynnissä)
-- [ ] Solu 20 esitarkistus onnistuu (molemmat mallit ok)
-- [ ] Solu 22 vertailu valmistuu viivearvoilla
-- [ ] Solu 24 vahvistus näyttää 🎉 KAIKKI TARKISTUKSET ONNISTUIVAT!
+- [ ] Solu 12 näyttää oikeat mallit (phi-4-mini, qwen2.5-1.5b)
+- [ ] Solu 12 näyttää oikean päätepisteen (portti <port>)
+- [ ] Solun 16 diagnostiikka läpäistään (✅ Palvelu on käynnissä)
+- [ ] Solun 20 käynnistystä edeltävä tarkistus läpäistään (molemmat mallit kunnossa)
+- [ ] Solun 22 vertailu valmistuu ja näyttää viivearvot
+- [ ] Solun 24 tarkistus näyttää 🎉 KAIKKI TARKISTUKSET LÄPÄISTY!
 
-### Aika-arvio
-- **Ensimmäinen suoritus:** 5-10 minuuttia (sisältäen mallien lataukset)
-- **Seuraavat suoritukset:** 1-2 minuuttia
+### Arvioitu kesto
+- **Ensimmäinen suoritus:** 5–10 minuuttia (sisältäen mallien lataamisen)
+- **Seuraavat suoritukset:** 1–2 minuuttia
 
 ---
 
-## Istunto 05: Moniagenttinen orkestrointi
+## Sessio 05: Moniagenttinen orkestroija
 
 ### Tarkoitus
-Esittele moniagenttista yhteistyötä Foundry Local SDK:n avulla - agentit työskentelevät yhdessä tuottaakseen tarkennettuja tuloksia.
+Esitellään moniagenttista yhteistyötä Foundry Local SDK:n avulla – agentit työskentelevät yhdessä tuottaakseen viimeisteltyjä tuloksia.
 
-### Pika-asetus
+### Pika-asennus
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load models
-foundry model run phi-4-mini  # Primary model
-foundry model run qwen2.5-7b  # Optional: higher quality editor
+foundry run phi-4-mini  # Primary model
+foundry run qwen2.5-7b  # Optional: higher quality editor
 ```
 
 ### Muistikirjan suorittaminen
@@ -196,7 +196,7 @@ foundry model run qwen2.5-7b  # Optional: higher quality editor
 2. **Käynnistä ydin uudelleen**
 3. **Suorita kaikki solut** järjestyksessä
 
-### Keskeiset asetukset
+### Tärkeät asetukset
 
 **Oletusasetus (Sama malli molemmille agenteille):**
 ```python
@@ -204,7 +204,7 @@ PRIMARY_ALIAS = 'phi-4-mini'
 EDITOR_ALIAS = 'phi-4-mini'  # Uses same model
 ```
 
-**Edistynyt asetus (Eri mallit):**
+**Lisäasetukset (Eri mallit):**
 ```python
 import os
 os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'     # Fast for research
@@ -225,7 +225,7 @@ Editor Agent (phi-4-mini or qwen2.5-7b)
 Final Output
 ```
 
-### Odotettu tulos
+### Odotettu tuloste
 
 ```
 ================================================================================
@@ -239,7 +239,7 @@ Output: • Edge AI processes data locally, reducing transmission...
 Output: Executive Summary: Edge AI enhances compliance by keeping data...
 
 [FINAL OUTPUT]
-Executive Summary: Edge AI enhances compliance by keeping sensitive data 
+Executive Summary: Edge AI enhances compliance by keeping sensitive data
 on-premises and reduces latency through local processing.
 
 [METADATA]
@@ -248,7 +248,7 @@ Models used: {'researcher': 'phi-4-mini', 'editor': 'phi-4-mini'}
 
 ### Laajennukset
 
-**Lisää lisää agentteja:**
+**Lisää agentteja:**
 ```python
 critic = Agent(
     name='Critic',
@@ -270,30 +270,30 @@ for q in test_questions:
     print(result['final'])
 ```
 
-### Aika-arvio
-- **Ensimmäinen suoritus:** 3-5 minuuttia
-- **Seuraavat suoritukset:** 1-2 minuuttia per kysymys
+### Arvioitu kesto
+- **Ensimmäinen suoritus:** 3–5 minuuttia
+- **Seuraavat suoritukset:** 1–2 minuuttia kysymystä kohden
 
 ---
 
-## Istunto 06: Aikomuspohjainen mallien reititys
+## Sessio 06: Aikomuspohjainen mallien reititys
 
 ### Tarkoitus
-Reititä kehotukset älykkäästi erikoistuneille malleille havaittujen aikomusten perusteella.
+Ohjaa kehotteet älykkäästi erikoistuneille malleille havaitun aikomuksen perusteella.
 
-### Pika-asetus
+### Pika-asennus
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load all routing models (CPU variants recommended)
-foundry model run phi-4-mini-cpu
-foundry model run qwen2.5-0.5b-cpu
-foundry model run phi-3.5-mini-cpu
+foundry run qwen3-0.6b
+foundry run phi-4-mini
+foundry run phi-3.5-mini
 ```
 
-**Huom:** Istunto 06 käyttää oletuksena CPU-malleja maksimaalisen yhteensopivuuden vuoksi.
+**Huomautus:** Sessio 06 käyttää oletusarvoisesti suoritinyksiköllä toimivia malleja parhaan yhteensopivuuden varmistamiseksi.
 
 ### Muistikirjan suorittaminen
 
@@ -301,18 +301,18 @@ foundry model run phi-3.5-mini-cpu
 2. **Käynnistä ydin uudelleen**
 3. **Suorita kaikki solut** järjestyksessä
 
-### Keskeiset asetukset
+### Tärkeät asetukset
 
-**Oletuskatalogi (CPU-mallit):**
+**Oletusluettelo (Suoritinmallit):**
 ```python
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
-**Vaihtoehto (GPU-mallit):**
+**Vaihtoehto (Grafiikkasuoritinmallit):**
 ```python
 # Uncomment GPU catalog in Cell #6 if you have sufficient VRAM (8GB+)
 CATALOG = {
@@ -322,33 +322,33 @@ CATALOG = {
 }
 ```
 
-### Aikomusten tunnistus
+### Aikomuksen tunnistaminen
 
-Reititin käyttää regex-kuvioita aikomusten tunnistamiseen:
+Reititin tunnistaa aikomuksen säännöllisten lausekkeiden avulla:
 
-| Aikomus | Esimerkki kuvioita | Reititetty |
-|---------|--------------------|------------|
-| `code` | "refactor", "implement function" | phi-3.5-mini-cpu |
-| `classification` | "categorize", "classify this" | qwen2.5-0.5b-cpu |
-| `summarize` | "summarize", "tl;dr" | phi-4-mini-cpu |
-| `general` | Kaikki muu | phi-4-mini-cpu |
+| Aikomus | Esimerkkikuvioita | Reititetään mallille |
+|--------|-----------------|-----------|
+| `code` | "refactor", "implement function" | phi-3.5-mini |
+| `classification` | "categorize", "classify this" | qwen2.5-0.5b |
+| `summarize` | "summarize", "tl;dr" | qwen3-0.6b |
+| `general` | Kaikki muu | qwen3-0.6b |
 
-### Odotettu tulos
+### Odotettu tuloste
 
 ```
 ✓ Using CPU-optimized models (default configuration)
-  Models: phi-4-mini-cpu, qwen2.5-0.5b-cpu, phi-3.5-mini-cpu
+  Models: qwen3-0.6b, qwen2.5-0.5b, phi-3.5-mini
 
 Routing prompts to specialized models...
 ============================================================
 
 Prompt: Refactor this Python function for readability
-  Intent: code           | Model: phi-3.5-mini-cpu
+  Intent: code           | Model: phi-3.5-mini
   Output: Here's a refactored version...
   Tokens: 156
 
 Prompt: Categorize this email as urgent or normal
-  Intent: classification | Model: qwen2.5-0.5b-cpu
+  Intent: classification | Model: qwen2.5-0.5b
   Output: Category: Normal
   Tokens: 45
 
@@ -365,58 +365,58 @@ import re
 RULES.append((re.compile('translate|翻译', re.I), 'translation'))
 
 # Add capability to catalog
-CATALOG['phi-4-mini-cpu']['capabilities'].append('translation')
+CATALOG['qwen3-0.6b']['capabilities'].append('translation')
 ```
 
-**Ota käyttöön token-seuranta:**
+**Ota käyttöön tunnusten seuranta:**
 ```python
 import os
 os.environ['SHOW_USAGE'] = '1'
 ```
 
-### Siirtyminen GPU-malleihin
+### Siirtyminen grafiikkasuoritinmalleihin
 
-Jos sinulla on 8GB+ VRAM:
+Jos käytössäsi on vähintään 8 Gt VRAM-muistia:
 
-1. Solussa **#6**, kommentoi CPU-katalogi
-2. Poista GPU-katalogin kommentointi
-3. Lataa GPU-mallit:
+1. Kohdassa **solu #6**, kommentoi suoritinmallien luettelo pois käytöstä
+2. Poista kommentointi grafiikkasuoritinmallien luettelosta
+3. Lataa grafiikkasuoritinmallit:
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-0.5b
-   foundry model run phi-3.5-mini
+   foundry run phi-4-mini
+   foundry run qwen2.5-0.5b
+   foundry run phi-3.5-mini
    ```
 4. Käynnistä ydin uudelleen ja suorita muistikirja uudelleen
 
-### Aika-arvio
-- **Ensimmäinen suoritus:** 5-10 minuuttia (mallien lataus)
-- **Seuraavat suoritukset:** 30-60 sekuntia per testi
+### Arvioitu kesto
+- **Ensimmäinen suoritus:** 5–10 minuuttia (mallien lataaminen)
+- **Seuraavat suoritukset:** 30–60 sekuntia testiä kohden
 
 ---
 
 ## Ympäristömuuttujat
 
-### Globaalit asetukset
+### Yleiset asetukset
 
-Aseta ennen Jupyterin/VS Coden käynnistämistä:
+Aseta ennen Jupyterin käynnistämistä/VS Code:
 
 **Windows (Komentokehote):**
 ```cmd
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 set SHOW_USAGE=1
 set RETRY_ON_FAIL=1
 ```
 
 **Windows (PowerShell):**
 ```powershell
-$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:59959/v1"
+$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:<port>/v1"
 $env:SHOW_USAGE="1"
 $env:RETRY_ON_FAIL="1"
 ```
 
 **macOS/Linux:**
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+export FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 export SHOW_USAGE=1
 export RETRY_ON_FAIL=1
 ```
@@ -429,11 +429,11 @@ Aseta minkä tahansa muistikirjan alussa:
 import os
 
 # Foundry Local configuration
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 
 # Model selection
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 
 # Agent models
 os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'
@@ -453,38 +453,38 @@ os.environ['RETRY_BACKOFF'] = '2.0'  # Retry delay
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # View logs
-foundry service logs
+foundry server logs
 ```
 
 ### Mallien hallinta
 
 ```bash
 # List all available models in catalog
-foundry model catalog
+foundry model list
 
 # List loaded models
-foundry model ls
+foundry model list
 
 # Download a model
 foundry model download phi-4-mini
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Unload a model
 foundry model unload phi-4-mini
 
 # Remove a model
-foundry model remove phi-4-mini
+foundry cache remove phi-4-mini
 
 # Get model info
 foundry model info phi-4-mini
@@ -494,16 +494,17 @@ foundry model info phi-4-mini
 
 ```bash
 # Check service health
-curl http://localhost:59959/health
+curl http://localhost:<port>/health
 
 # List available models via API
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 
 # Test model completion
-curl http://localhost:59959/v1/chat/completions \
+# Use the exact variant ID returned by /v1/models, not the catalog alias.
+curl http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "phi-4-mini",
+    "model": "qwen3-0.6b-generic-cpu:4",
     "messages": [{"role":"user","content":"Hello"}],
     "max_tokens": 50
   }'
@@ -514,8 +515,8 @@ curl http://localhost:59959/v1/chat/completions \
 ```bash
 # Check everything
 foundry --version
-foundry service status
-foundry model ls
+foundry server status
+foundry model list
 foundry device info
 
 # GPU status (NVIDIA)
@@ -529,83 +530,83 @@ foundry device info
 
 ## Parhaat käytännöt
 
-### Ennen minkään muistikirjan aloittamista
+### Ennen minkään muistikirjan käynnistämistä
 
 1. **Tarkista, että palvelu on käynnissä:**
    ```bash
-   foundry service status
+   foundry server status
    ```
 
-2. **Vahvista, että mallit on ladattu:**
+2. **Varmista, että mallit on ladattu:**
    ```bash
-   foundry model ls
+   foundry model list
    ```
 
 3. **Käynnistä muistikirjan ydin uudelleen** jos suoritat uudelleen
 
-4. **Tyhjennä kaikki tulosteet** puhdasta suoritusta varten
+4. **Tyhjennä kaikki tulosteet** puhtaan suorituksen varmistamiseksi
 
 ### Resurssien hallinta
 
-1. **Käytä CPU-malleja oletuksena** yhteensopivuuden vuoksi
-2. **Vaihda GPU-malleihin** vain jos sinulla on 8GB+ VRAM
-3. **Sulje muut GPU-sovellukset** ennen suorittamista
+1. **Käytä oletusarvoisesti suoritinmalleja** yhteensopivuuden varmistamiseksi
+2. **Siirry grafiikkasuoritinmalleihin** vain jos VRAM-muistia on vähintään 8 Gt
+3. **Sulje muut grafiikkasuoritinta käyttävät sovellukset** ennen suorittamista
 4. **Pidä palvelu käynnissä** muistikirjaistuntojen välillä
-5. **Seuraa resurssien käyttöä** Task Managerilla / nvidia-smillä
+5. **Seuraa resurssien käyttöä** Tehtävienhallinnalla / nvidia-smi:llä
 
-### Vianetsintä
+### Vianmääritys
 
-1. **Tarkista aina palvelu ensin** ennen koodin vianetsintää
-2. **Käynnistä ydin uudelleen** jos näet vanhentuneen asetuksen
+1. **Tarkista aina ensin palvelu** ennen koodin virheiden selvittämistä
+2. **Käynnistä ydin uudelleen** jos asetukset vaikuttavat vanhentuneilta
 3. **Suorita diagnostiikkasolut uudelleen** muutosten jälkeen
-4. **Tarkista mallien nimet** vastaavat ladattuja
-5. **Vahvista päätepisteen portti** vastaa palvelun tilaa
+4. **Tarkista, että mallien nimet** vastaavat ladattuja malleja
+5. **Varmista, että päätepisteen portti** vastaa palvelun tilaa
 
 ---
 
-## Pikaopas: Mallialiaset
+## Pikaopas: Mallialiakset
 
 ### Yleiset mallit
 
-| Alias | Koko | Paras käyttö | RAM/VRAM | Variantit |
-|-------|------|-------------|----------|----------|
-| `phi-4-mini` | ~4B | Yleinen keskustelu, tiivistys | 4-6GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `phi-3.5-mini` | ~3.5B | Koodin generointi, refaktorointi | 3-5GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `qwen2.5-3b` | ~3B | Yleiset tehtävät, tehokas | 3-4GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-1.5b` | ~1.5B | Nopea, vähäiset resurssit | 2-3GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-0.5b` | ~0.5B | Luokittelu, minimaaliset resurssit | 1-2GB | `-cpu`, `-cuda-gpu` |
+| Alias | Koko | Sopii parhaiten | RAM/VRAM | Muunnelmat |
+|-------|------|----------|----------|----------|
+| `phi-4-mini` | ~4B | Yleinen keskustelu, tiivistäminen | 4–6 Gt | `-cpu`, `-cuda-gpu`, `-npu` |
+| `phi-3.5-mini` | ~3.5B | Koodin generointi, refaktorointi | 3–5 Gt | `-cpu`, `-cuda-gpu`, `-npu` |
+| `qwen2.5-1.5b` | ~3B | Yleiset tehtävät, tehokas | 3–4 Gt | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-1.5b` | ~1.5B | Nopea, vähän resursseja kuluttava | 2–3 Gt | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-0.5b` | ~0.5B | Luokittelu, hyvin vähän resursseja kuluttava | 1–2 Gt | `-cpu`, `-cuda-gpu` |
 
-### Varianttien nimeäminen
+### Muunnelmien nimeäminen
 
-- **Perusnimi** (esim. `phi-4-mini`): Valitsee automaattisesti parhaan variantin laitteistollesi
-- **`-cpu`**: CPU-optimoitu, toimii kaikkialla
-- **`-cuda-gpu`**: NVIDIA GPU optimoitu, vaatii 8GB+ VRAM
-- **`-npu`**: Qualcomm NPU optimoitu, vaatii NPU-ajurit
+- **Perusnimi** (esim. `phi-4-mini`): Valitsee automaattisesti laitteistollesi parhaiten sopivan muunnelman
+- **`-cpu`**: Suorittimelle optimoitu, toimii kaikkialla
+- **`-cuda-gpu`**: NVIDIA-grafiikkasuorittimelle optimoitu, vaatii vähintään 8 Gt VRAM-muistia
+- **`-npu`**: Qualcomm NPU:lle optimoitu, vaatii NPU-ajurit
 
-**Suositus:** Käytä perusnimiä (ilman jälkiliitettä) ja anna Foundry Localin valita automaattisesti paras variantti.
+**Suositus:** Käytä perusnimiä (ilman päätettä) ja anna Foundry Localin valita automaattisesti paras muunnelma.
 
 ---
 
 ## Onnistumisen merkit
 
-Olet valmis, kun näet:
+Kaikki on valmista, kun näet:
 
-✅ `foundry service status` näyttää "running"
-✅ `foundry model ls` näyttää tarvittavat mallisi
-✅ Palvelu käytettävissä oikeassa päätepisteessä
-✅ Terveystarkistus palauttaa 200 OK
-✅ Muistikirjan diagnostiikkasolut onnistuvat
-✅ Ei yhteysvirheitä tulosteessa
+✅ `foundry server status` näyttää tilan "running"
+✅ `foundry model list` näyttää tarvitsemasi mallit
+✅ Palveluun saa yhteyden oikeasta päätepisteestä
+✅ Kuntotarkistus palauttaa 200 OK
+✅ Muistikirjan diagnostiikkasolut läpäistään
+✅ Tulosteessa ei ole yhteysvirheitä
 
 ---
 
-## Apua saatavilla
+## Ohjeiden saaminen
 
 ### Dokumentaatio
-- **Päärepository:** https://github.com/microsoft/Foundry-Local
-- **Python SDK:** https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- **CLI-viite:** https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
-- **Vianetsintä:** Katso `troubleshooting.md` tässä hakemistossa
+- **Päätietovarasto**: https://github.com/microsoft/Foundry-Local
+- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **CLI-viite**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
+- **Vianmääritys**: Katso `troubleshooting.md` tästä hakemistosta
 
 ### GitHub-ongelmat
 - https://github.com/microsoft/Foundry-Local/issues
@@ -613,10 +614,12 @@ Olet valmis, kun näet:
 
 ---
 
-**Viimeksi päivitetty:** 8. lokakuuta 2025  
-**Versio:** Workshop-muistikirjat 2.0
+**Päivitetty viimeksi:** 8. lokakuuta 2025
+**Versio:** Workshop Notebooks 2.0
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

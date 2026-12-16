@@ -43,10 +43,10 @@ Denne workshopen støtter forskjellige maskinvarermiljøer:
 ## Hva du trenger
 
 ### Programvare-sjekkliste ✅
-- **Python 3.10+** (Ditt programmeringsspråk)
+- **Python 3.11+** (Programmeringsspråket ditt)
 - **Ollama** (Kjører AI-modeller på maskinen din)
-- **VS Code** (Din kodeeditor)
-- **Python-utvidelse** (Gjør VS Code smartere)
+- **VS Code** (Koderedigeringsprogrammet ditt)
+- **Python Extension** (Gjør VS Code smartere)
 - **Git** (For å hente kode)
 
 ### Maskinvare-sjekk 💻
@@ -58,11 +58,11 @@ Denne workshopen støtter forskjellige maskinvarermiljøer:
 
 ### Steg 1: Python Power-Up
 
-Sørg for at du har Python 3.10 eller nyere:
+Sørg for at du har Python 3.11 eller nyere:
 
 ```bash
 python --version
-# Skal vise Python 3.10.x eller høyere
+# Should show Python 3.11.x or higher
 ```
 
 Ingen Python? Last det ned fra [python.org](https://python.org) — det er gratis!
@@ -107,10 +107,19 @@ Alvorlig talt, nå er du klar til å rocke. La oss bygge litt AI-magi!
 Installer alle nødvendige avhengigheter for workshopen:
 
 ```bash
-pip install -r ./Installations/requirements.txt -U
+python -m pip install -r WorkshopForAgentic/code/Installations/requirements.txt
 ```
 
 *Dette vil installere Microsoft Agent Framework og alle nødvendige pakker. Ta en kaffe — første gangs oppsett kan ta noen minutter! ☕*
+
+Kjør denne kommandoen fra roten av repositoriet. Avhengighetskravene fastsetter kompatible Agent Framework
+og Ollama Python-versjoner; DevUI og Ollama-integrasjonen er forhåndsvisningspakker.
+Kopier `WorkshopForAgentic/code/.env.example` til `WorkshopForAgentic/code/.env`
+og angi `OLLAMA_CHAT_MODEL_ID` til `qwen3:8b`, som er oppført i
+[Ollamas modellbibliotek](https://ollama.com/library/qwen3). Søkeeksemplene
+trenger også en Ollama API-nøkkel i `OLLAMA_API_KEY`: nettsøk er en driftet
+tjeneste og sender søk til Ollama, selv om chatten kjører lokalt.
+Ikke legg nøkkelen inn i en commit. Start Ollama-serveren før du kjører eksemplene.
 
 ## Workshop-instruksjoner
 
@@ -144,6 +153,6 @@ Fant en feil? Har en idé? Legg inn en Issue eller PR! Vi digger fellesskapsvibb
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vennligst vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

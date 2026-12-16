@@ -1,49 +1,49 @@
 # AGENTS.md
 
-> **Udviklervejledning til bidrag til EdgeAI for begyndere**
+> **Udviklervejledning til bidrag til EdgeAI for Beginners**
 > 
-> Dette dokument giver omfattende information til udviklere, AI-agenter og bidragydere, der arbejder med dette repository. Det dækker opsætning, udviklingsarbejdsgange, test og bedste praksis.
+> Dette dokument indeholder omfattende oplysninger til udviklere, AI-agenter og bidragydere, der arbejder med dette repository. Det dækker opsætning, udviklingsarbejdsgange, test og bedste praksis.
 > 
-> **Sidst opdateret**: 30. oktober 2025 | **Dokumentversion**: 3.0
+> **Senest opdateret**: 12. december 2026 | **Dokumentversion**: 3.1
 
 ## Indholdsfortegnelse
 
-- [Projektoversigt](../..)
-- [Repository-struktur](../..)
-- [Forudsætninger](../..)
-- [Opsætningskommandoer](../..)
-- [Udviklingsarbejdsgang](../..)
-- [Testinstruktioner](../..)
-- [Retningslinjer for kodestil](../..)
-- [Retningslinjer for pull requests](../..)
-- [Oversættelsessystem](../..)
-- [Foundry Local-integration](../..)
-- [Bygning og udrulning](../..)
-- [Almindelige problemer og fejlfinding](../..)
-- [Yderligere ressourcer](../..)
-- [Projekt-specifikke noter](../..)
-- [Få hjælp](../..)
+- [Projektoversigt](#project-overview)
+- [Repositorystruktur](#repository-structure)
+- [Forudsætninger](#prerequisites)
+- [Opsætningskommandoer](#setup-commands)
+- [Udviklingsarbejdsgang](#development-workflow)
+- [Testinstruktioner](#testing-instructions)
+- [Retningslinjer for kodestil](#code-style-guidelines)
+- [Retningslinjer for pull requests](#pull-request-guidelines)
+- [Oversættelsessystem](#translation-system)
+- [Integration med Foundry Local](#foundry-local-integration)
+- [Build og udrulning](#build-and-deployment)
+- [Almindelige problemer og fejlfinding](#common-issues-and-troubleshooting)
+- [Yderligere ressourcer](#additional-resources)
+- [Projektspecifikke noter](#project-specific-notes)
+- [Få hjælp](#getting-help)
 
 ## Projektoversigt
 
-EdgeAI for begyndere er et omfattende uddannelsesrepository, der underviser i Edge AI-udvikling med Small Language Models (SLMs). Kurset dækker EdgeAI-grundlæggende, modeludrulning, optimeringsteknikker og produktionsklare implementeringer ved hjælp af Microsoft Foundry Local og forskellige AI-rammer.
+EdgeAI for Beginners er et omfattende undervisningsrepository, der lærer dig at udvikle Edge AI med små sprogmodeller (SLM'er). Kurset dækker grundlæggende EdgeAI, modelimplementering, optimeringsteknikker og produktionsklare implementeringer ved hjælp af Microsoft Foundry Local og forskellige AI-frameworks.
 
 **Nøgleteknologier:**
-- Python 3.8+ (primært sprog til AI/ML-eksempler)
+- Python 3.8+ til generelle eksempler; Python 3.11+ til eksempler med Foundry Local SDK
 - .NET C# (AI/ML-eksempler)
-- JavaScript/Node.js med Electron (til desktop-applikationer)
+- JavaScript/Node.js med Electron (til desktopprogrammer)
 - Microsoft Foundry Local SDK
 - Microsoft Windows ML 
 - VSCode AI Toolkit
 - OpenAI SDK
-- AI-rammer: LangChain, Semantic Kernel, Chainlit
+- AI-frameworks: LangChain, Semantic Kernel, Chainlit
 - Modeloptimering: Llama.cpp, Microsoft Olive, OpenVINO, Apple MLX
 
-**Repository-type:** Uddannelsesindhold med 8 moduler og 10 omfattende prøveapplikationer
+**Repositorytype:** Repository med undervisningsindhold, der indeholder 8 moduler og 10 omfattende eksempelprogrammer
 
-**Arkitektur:** Multi-modul læringssti med praktiske eksempler, der demonstrerer Edge AI-udrulningsmønstre
+**Arkitektur:** Læringsforløb med flere moduler og praktiske eksempler, der viser mønstre for implementering af edge AI
 
-## Repository-struktur
+## Repositorystruktur
 
 ```
 edgeai-for-beginners/
@@ -68,36 +68,36 @@ edgeai-for-beginners/
 
 ## Forudsætninger
 
-### Påkrævede værktøjer
+### Nødvendige værktøjer
 
-- **Python 3.8+** - Til AI/ML-eksempler og notebooks
-- **Node.js 16+** - Til Electron-prøveapplikation
-- **Git** - Til versionskontrol
-- **Microsoft Foundry Local** - Til at køre AI-modeller lokalt
+- **Python 3.11+** - Til eksempler med Foundry Local SDK 2.5.0; andre eksempler kan have deres egne krav
+- **Node.js 16+** - Til eksempelprogrammet med Electron
+- **Git** - Til versionsstyring
+- **Microsoft Foundry Local** - Til lokal kørsel af AI-modeller
 
 ### Anbefalede værktøjer
 
-- **Visual Studio Code** - Med Python-, Jupyter- og Pylance-udvidelser
-- **Windows Terminal** - For en bedre kommandolinjeoplevelse (Windows-brugere)
+- **Visual Studio Code** - Med udvidelserne Python, Jupyter og Pylance
+- **Windows Terminal** - Giver en bedre kommandolinjeoplevelse (Windows-brugere)
 - **Docker** - Til containerbaseret udvikling (valgfrit)
 
 ### Systemkrav
 
-- **RAM**: Minimum 8GB, 16GB+ anbefales til multi-model scenarier
-- **Lagerplads**: 10GB+ ledig plads til modeller og afhængigheder
-- **OS**: Windows 10/11, macOS 11+ eller Linux (Ubuntu 20.04+)
-- **Hardware**: CPU med AVX2-understøttelse; GPU (CUDA, Qualcomm NPU) valgfrit, men anbefales
+- **RAM**: 8 GB minimum, 16 GB+ anbefales til scenarier med flere modeller
+- **Lagerplads**: 10 GB+ ledig plads til modeller og afhængigheder
+- **Operativsystem**: Windows 10/11, macOS 11+ eller Linux (Ubuntu 20.04+)
+- **Hardware**: CPU med AVX2-understøttelse; GPU (CUDA, Qualcomm NPU) valgfrit, men anbefalet
 
-### Vidensforudsætninger
+### Forudsætninger for viden
 
 - Grundlæggende forståelse af Python-programmering
-- Fortrolighed med kommandolinjegrænseflader
-- Forståelse af AI/ML-koncepter (til prøveudvikling)
-- Git-arbejdsgange og pull request-processer
+- Kendskab til kommandolinjegrænseflader
+- Forståelse af AI/ML-begreber (til udvikling af eksempler)
+- Git-arbejdsgange og processer for pull requests
 
 ## Opsætningskommandoer
 
-### Repository-opsætning
+### Opsætning af repository
 
 ```bash
 # Clone the repository
@@ -107,7 +107,7 @@ cd edgeai-for-beginners
 # No build step required - this is primarily an educational content repository
 ```
 
-### Opsætning af Python-prøver (Modul08 og workshop-prøver)
+### Opsætning af Python-eksempler (Module08- og Workshop-eksempler)
 
 ```bash
 # Create and activate virtual environment
@@ -118,7 +118,7 @@ python -m venv .venv
 source .venv/bin/activate
 
 # Install Foundry Local SDK and dependencies
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install additional dependencies for Module08 samples
 cd Module08
@@ -129,7 +129,7 @@ cd ../Workshop
 pip install -r requirements.txt
 ```
 
-### Opsætning af Node.js-prøver (Prøve 08 - Windows Chat App)
+### Opsætning af Node.js-eksempel (Eksempel 08 – Chat-app til Windows)
 
 ```bash
 cd Module08/samples/08
@@ -145,63 +145,78 @@ npm run build
 npm run dist
 ```
 
-### Foundry Local-opsætning
+### Opsætning af Foundry Local
 
-Foundry Local er påkrævet for at køre prøverne. Download og installer fra det officielle repository:
+Foundry Local er nødvendigt for at køre eksemplerne. Download og installer fra det officielle repository:
 
 **Installation:**
 - **Windows**: `winget install Microsoft.FoundryLocal`
 - **macOS**: `brew tap microsoft/foundrylocal && brew install foundrylocal`
-- **Manuel**: Download fra [releases-siden](https://github.com/microsoft/Foundry-Local/releases)
+- **Manuel**: Download fra [udgivelsessiden](https://github.com/microsoft/Foundry-Local/releases)
 
 **Hurtig start:**
 ```bash
-# Run your first model (auto-downloads if needed)
-foundry model run phi-4-mini
+# Run a small model in the current Foundry Local catalog
+foundry run qwen3-0.6b
 
 # List available models
-foundry model ls
+foundry model list
 
 # Check service status
-foundry service status
+foundry server status
 ```
 
 **Bemærk**: Foundry Local vælger automatisk den bedste modelvariant til din hardware (CUDA GPU, Qualcomm NPU eller CPU).
 
+### GA-status og API-vejledning
+
+- Microsoft har annonceret, at Foundry Local er generelt tilgængeligt, men gå ikke ud fra, at alle SDK'er og værktøjer har samme livscyklus. Pr. 2026-12-13 er den nyeste Python-pakke `foundry-local-sdk` 2.5.0 klassificeret som Alpha på PyPI; den tidligere pakke 1.2.4 er også klassificeret som Alpha. Brug den fastlåste pakke 2.5.0 til disse eksempler, men beskriv dens Python-API som Alpha, indtil de officielle pakkemetadata angiver en GA-udgivelse.
+- Foundry Local CLI er Preview i Microsoft Learn. Den nyeste CLI-udgivelse er `cli-preview-0.14.0`; beskriv CLI-instruktioner som Preview, ikke GA.
+- Kursets Azure-skyeeksempler bruger den generelt tilgængelige Microsoft Foundry Models v1 OpenAI-kompatible API. Angiv basis-URL'en til `<resource-endpoint>/openai/v1/`; tilføj ikke en dateret `api-version` parameter. Kurset bruger i øjeblikket ikke `azure-ai-projects`, så tilføj den ikke som en ubrugt afhængighed.
+- Minimumsversionen af Python OpenAI-klienten i kursusmiljøer er `3.68.0`. Sørg for, at dette minimum stemmer overens i alle requirements-filer og install-celler i notebooks.
+
+Officielle statusreferencer:
+
+- [Meddelelse om GA for Foundry Local](https://devblogs.microsoft.com/foundry/foundry-local-ga/)
+- [Foundry Local Python SDK på PyPI](https://pypi.org/project/foundry-local-sdk/)
+- [Reference til Foundry Local CLI](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+- [Livscyklus for Microsoft Foundry Models v1 API](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
+- [OpenAI Python SDK på PyPI](https://pypi.org/project/openai/)
+
 ## Udviklingsarbejdsgang
 
-### Indholdsudvikling
+### Udvikling af indhold
 
-Dette repository indeholder primært **Markdown-uddannelsesindhold**. Når du foretager ændringer:
+Dette repository indeholder primært **undervisningsindhold i Markdown**. Følg disse retningslinjer, når du foretager ændringer:
 
-1. Rediger `.md`-filer i de relevante modulmapper
+1. Rediger `.md` filer i de relevante modulmapper
 2. Følg eksisterende formateringsmønstre
-3. Sørg for, at kodeeksempler er nøjagtige og testede
-4. Opdater tilsvarende oversat indhold, hvis nødvendigt (eller lad automatisering håndtere det)
+3. Sørg for, at kodeeksemplerne er korrekte og testede
+4. Opdater det tilsvarende oversatte indhold, hvis det er nødvendigt (eller lad automatiseringen håndtere det)
 
-### Udvikling af prøveapplikationer
+### Udvikling af eksempelprogrammer
 
-For Modul08 Python-prøver (prøver 01-07, 09-10):
+For Python-eksempler i Module08 (eksemplerne 01-07, 09-10):
 ```bash
 cd Module08
 python samples/01/chat_quickstart.py "Test message"
 ```
 
-For workshop Python-prøver:
+For Python-eksempler i Workshop:
 ```bash
 cd Workshop/samples/session01
 python chat_bootstrap.py "Test message"
 ```
 
-For Electron-prøve (prøve 08):
+For Electron-eksemplet (eksempel 08):
 ```bash
 cd Module08/samples/08
 npm run dev  # Development with hot reload
 ```
 
-### Test af prøveapplikationer
+### Test af eksempelprogrammer
 
-Python-prøver har ikke automatiserede tests, men kan valideres ved at køre dem:
+Python-eksemplerne har ikke automatiserede tests, men kan valideres ved at køre dem:
 ```bash
 # Test basic chat functionality
 python samples/01/chat_quickstart.py "Hello"
@@ -211,7 +226,7 @@ set MODEL=phi-4-mini
 python samples/02/openai_sdk_client.py
 ```
 
-Electron-prøven har testinfrastruktur:
+Electron-eksemplet har en testinfrastruktur:
 ```bash
 cd Module08/samples/08
 npm test           # Run unit tests
@@ -223,17 +238,17 @@ npm run lint       # Check code style
 
 ### Validering af indhold
 
-Repositoryet bruger automatiserede oversættelsesarbejdsgange. Ingen manuel test er påkrævet for oversættelser.
+Repositoryet bruger automatiserede oversættelsesarbejdsgange. Manuel test af oversættelser er ikke nødvendig.
 
-**Manuel validering for indholdsændringer:**
-1. Gennemse Markdown-visning ved at forhåndsvise `.md`-filer
-2. Bekræft, at alle links peger på gyldige mål
-3. Test eventuelle kodeuddrag inkluderet i dokumentationen
-4. Kontroller, at billeder indlæses korrekt
+**Manuel validering af indholdsændringer:**
+1. Gennemgå Markdown-gengivelsen ved at få vist `.md` filerne
+2. Kontrollér, at alle links fører til gyldige destinationer
+3. Test eventuelle kodestykker i dokumentationen
+4. Kontrollér, at billederne indlæses korrekt
 
-### Test af prøveapplikationer
+### Test af eksempelprogrammer
 
-**Modul08/prøver/08 (Electron-app) har omfattende tests:**
+**Module08/eksempler/08 (Electron-appen) har omfattende test:**
 ```bash
 cd Module08/samples/08
 
@@ -253,7 +268,7 @@ npm run test:e2e
 npm test -- --coverage
 ```
 
-**Python-prøver bør testes manuelt:**
+**Python-eksempler bør testes manuelt:**
 ```bash
 # Module08 samples
 python samples/01/chat_quickstart.py "Test prompt"
@@ -274,21 +289,21 @@ python test_samples.py      # Run smoke tests
 
 ### Markdown-indhold
 
-- Brug konsekvent overskriftshierarki (# til titel, ## til hovedafsnit, ### til underafsnit)
-- Inkluder kodeblokke med sprogangivelser: ```python, ```bash, ```javascript
-- Følg eksisterende formatering for tabeller, lister og fremhævning
-- Hold linjer læsbare (sigte efter ~80-100 tegn, men ikke strengt)
-- Brug relative links til interne referencer
+- Brug et ensartet hierarki for overskrifter (# til titel, ## til hovedafsnit, ### til underafsnit)
+- Brug kodeblokke med sprogangivelser: ```python, ```bash, ```javascript
+- Følg den eksisterende formatering af tabeller, lister og fremhævelser
+- Sørg for, at linjerne er læsevenlige (sigt efter ~80-100 tegn, men det er ikke et strengt krav)
+- Brug relative links til interne henvisninger
 
-### Python-kodestil
+### Retningslinjer for Python-kodestil
 
-- Følg PEP 8-konventioner
+- Følg PEP 8-konventionerne
 - Brug type hints, hvor det er relevant
-- Inkluder docstrings til funktioner og klasser
+- Skriv docstrings til funktioner og klasser
 - Brug meningsfulde variabelnavne
 - Hold funktioner fokuserede og korte
 
-### JavaScript/Node.js-kodestil
+### Retningslinjer for JavaScript/Node.js-kodestil
 
 ```bash
 # Electron sample follows ESLint configuration
@@ -299,30 +314,30 @@ npm run format      # Format with Prettier
 ```
 
 **Vigtige konventioner:**
-- ESLint-konfiguration leveret i prøve 08
-- Prettier til kodeformatering
-- Brug moderne ES6+ syntaks
+- ESLint-konfigurationen findes i eksempel 08
+- Brug Prettier til kodeformatering
+- Brug moderne ES6+-syntaks
 - Følg eksisterende mønstre i kodebasen
 
 ## Retningslinjer for pull requests
 
 ### Bidragsarbejdsgang
 
-1. **Fork repositoryet** og opret en ny gren fra `main`
-2. **Foretag dine ændringer** i henhold til kodestilsretningslinjerne
+1. **Opret en fork af repositoryet** og opret en ny gren fra `main`
+2. **Foretag dine ændringer** i overensstemmelse med retningslinjerne for kodestil
 3. **Test grundigt** ved hjælp af testinstruktionerne ovenfor
-4. **Commit med klare beskeder** i henhold til konventionelle commits-format
+4. **Commit med tydelige meddelelser** i overensstemmelse med formatet for Conventional Commits
 5. **Push til din fork** og opret en pull request
-6. **Svar på feedback** fra vedligeholdere under gennemgang
+6. **Svar på feedback** fra vedligeholderne under gennemgangen
 
-### Navngivningskonvention for grene
+### Konvention for navngivning af grene
 
-- `feature/<modul>-<beskrivelse>` - Til nye funktioner eller indhold
-- `fix/<modul>-<beskrivelse>` - Til fejlrettelser
-- `docs/<beskrivelse>` - Til dokumentationsforbedringer
-- `refactor/<beskrivelse>` - Til kodeomstrukturering
+- `feature/<module>-<description>` - Til nye funktioner eller nyt indhold
+- `fix/<module>-<description>` - Til fejlrettelser
+- `docs/<description>` - Til forbedringer af dokumentationen
+- `refactor/<description>` - Til refaktorering af kode
 
-### Commit-beskedsformat
+### Format for commit-meddelelser
 
 Følg [Conventional Commits](https://www.conventionalcommits.org/):
 
@@ -352,47 +367,47 @@ eller
 
 ### Adfærdskodeks
 
-Alle bidragydere skal følge [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/). Gennemgå venligst [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), før du bidrager.
+Alle bidragydere skal følge [Microsofts adfærdskodeks for open source](https://opensource.microsoft.com/codeofconduct/). Gennemgå venligst [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) før du bidrager.
 
 ### Før indsendelse
 
-**For indholdsændringer:**
-- Forhåndsvis alle ændrede Markdown-filer
-- Bekræft, at links og billeder fungerer
-- Kontroller for stave- og grammatikfejl
+**Ved indholdsændringer:**
+- Få vist alle ændrede Markdown-filer
+- Kontrollér, at links og billeder fungerer
+- Kontrollér, om der er stavefejl og grammatiske fejl
 
-**For ændringer i prøvekode (Modul08/prøver/08):**
+**Ved ændringer af eksempelkode (Module08/eksempler/08):**
 ```bash
 npm run lint
 npm test
 ```
 
-**For ændringer i Python-prøver:**
-- Test, at prøven kører korrekt
-- Bekræft, at fejlbehandling fungerer
-- Kontroller kompatibilitet med Foundry Local
+**Ved ændringer af Python-eksempler:**
+- Test, at eksemplet kører uden problemer
+- Kontrollér, at fejlhåndteringen fungerer
+- Kontrollér kompatibiliteten med Foundry Local
 
 ### Gennemgangsproces
 
-- Ændringer i uddannelsesindhold gennemgås for nøjagtighed og klarhed
-- Kodeprøver testes for funktionalitet
+- Ændringer af undervisningsindhold gennemgås med henblik på nøjagtighed og tydelighed
+- Eksempelkode testes for funktionalitet
 - Oversættelsesopdateringer håndteres automatisk af GitHub Actions
 
 ## Oversættelsessystem
 
 **VIGTIGT:** Dette repository bruger automatiseret oversættelse via GitHub Actions.
 
-- Oversættelser findes i `/translations/`-mappen (50+ sprog)
-- Automatiseret via `co-op-translator.yml`-arbejdsgang
-- **REDIGER IKKE oversættelsesfiler manuelt** - de vil blive overskrevet
+- Oversættelser findes i mappen `/translations/` mappe (over 50 sprog)
+- Automatiseret via arbejdsgangen `co-op-translator.yml` arbejdsgang
+- **Rediger IKKE oversættelsesfiler manuelt** - de bliver overskrevet
 - Rediger kun engelske kildefiler i rod- og modulmapper
-- Oversættelser genereres automatisk ved push til `main`-grenen
+- Oversættelser genereres automatisk ved push til grenen `main` gren
 
-## Foundry Local-integration
+## Integration med Foundry Local
 
-De fleste Modul08-prøver kræver, at Microsoft Foundry Local kører.
+De fleste Module08-eksempler kræver, at Microsoft Foundry Local kører.
 
-### Installation & opsætning
+### Installation og opsætning
 
 **Installer Foundry Local:**
 ```bash
@@ -406,91 +421,95 @@ brew install foundrylocal
 
 **Installer Python SDK:**
 ```bash
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 ### Start Foundry Local
 ```bash
-# Start service and run a model (auto-downloads if needed)
-foundry model run phi-3.5-mini
-
-# Or use model aliases for automatic hardware optimization
-foundry model run phi-4-mini
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-coder-0.5b
+# Start the runtime and run a small model from the current catalog
+foundry run qwen3-0.6b
 
 # Check service status
-foundry service status
+foundry server status
 
 # List available models
-foundry model ls
+foundry model list
 ```
 
-### SDK-brug (Python)
+### Brug af SDK (Python)
 ```python
-from foundry_local import FoundryLocalManager
-import openai
-
-# Use model alias for automatic hardware optimization
-alias = "phi-4-mini"
-
-# Create manager (auto-starts service and loads model)
-manager = FoundryLocalManager(alias)
-
-# Configure OpenAI client for local Foundry service
-client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+from foundry_local_sdk import (
+    ChatSession,
+    Configuration,
+    FoundryLocalManager,
+    MessageItem,
+    Request,
+    TextItem,
 )
 
-# Use the model
-response = client.chat.completions.create(
-    model=manager.get_model_info(alias).id,
-    messages=[{"role": "user", "content": "Hello!"}]
-)
+FoundryLocalManager.initialize(Configuration(app_name="EdgeAIForBeginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise RuntimeError("The qwen3-0.6b alias is not available in this catalog.")
+model.download()
+model.load()
+
+with ChatSession(model) as session:
+    with Request().add_item(MessageItem.user("Hello!")) as request:
+        with session.process_request(request) as response:
+            for item in response:
+                if isinstance(item, TextItem):
+                    print(item.text)
+
+model.unload()
+manager.close()
 ```
 
-### Verificering af Foundry Local
+### Bekræft, at Foundry Local fungerer
 ```bash
 # Service status and endpoint
-foundry service status
+foundry server status
 
-# List loaded models (REST API)
-curl http://localhost:<port>/v1/models
+# List loaded models (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 
-# Note: Port is displayed when running 'foundry service status'
+# Note: Port is displayed when running 'foundry server status'
 ```
 
-### Miljøvariabler til prøver
+### Miljøvariabler til eksempler
 
-De fleste prøver bruger disse miljøvariabler:
+De fleste eksempler bruger disse miljøvariabler:
 ```bash
 # Foundry Local configuration
-# Note: The SDK (FoundryLocalManager) automatically detects endpoint
-set MODEL=phi-4-mini  # or phi-3.5-mini, qwen2.5-0.5b, qwen2.5-coder-0.5b
-set API_KEY=            # Not required for local usage
+# Model alias used by the local samples
+set MODEL=qwen3-0.6b
+# The in-process SDK does not require an API key. HTTP samples may use a
+# placeholder key when they explicitly start the optional local web service.
+set API_KEY=none
 
-# Manual endpoint (if not using SDK)
-# Port is shown via 'foundry service status'
-set BASE_URL=http://localhost:<port>
+# Optional HTTP endpoint (only for samples using the web service).
+# Replace PORT with the port reported by the running service.
+set BASE_URL=http://localhost:PORT
 
-# For Azure OpenAI fallback (optional)
-set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
-set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
+# Microsoft Foundry project clients use this endpoint with Microsoft Entra ID.
+set FOUNDRY_PROJECT_ENDPOINT=https://your-resource.services.ai.azure.com/api/projects/your-project
+
+# OpenAI-compatible Microsoft Foundry endpoints accept a key or bearer token.
+set AZURE_INFERENCE_CREDENTIAL=your-key-or-token
 ```
 
-**Bemærk**: Når du bruger `FoundryLocalManager`, håndterer SDK'en automatisk tjenesteopdagelse og modelloading. Modelaliaser (som `phi-3.5-mini`) sikrer, at den bedste variant vælges til din hardware.
+**Bemærk**: Foundry Local SDK 2.5.0 kører som standard inferens i processen. Eksempler, der bruger OpenAI-kompatibel HTTP, skal starte den valgfrie webtjeneste eksplicit og bruge den rapporterede URL. Katalogaliaser og tilgængelige varianter afhænger af hardwaren og kan ændre sig over tid. Python-pakken er klassificeret som Alpha; CLI'en er Preview.
 
-## Bygning og udrulning
+## Build og udrulning
 
-### Indholdsudrulning
+### Udrulning af indhold
 
-Dette repository er primært dokumentation - ingen byggeproces kræves for indhold.
+Dette repository består primært af dokumentation – indholdet kræver ingen buildproces.
 
-### Bygning af prøveapplikationer
+### Build af eksempelprogrammer
 
-**Electron-applikation (Modul08/prøver/08):**
+**Electron-program (Module08/eksempler/08):**
 ```bash
 cd Module08/samples/08
 
@@ -507,39 +526,39 @@ npm run dist
 npm run pack
 ```
 
-**Python-prøver:**
-Ingen byggeproces - prøver køres direkte med Python-fortolkeren.
+**Python-eksempler:**
+Ingen buildproces – eksemplerne køres direkte med Python-fortolkeren.
 
 ## Almindelige problemer og fejlfinding
 
-> **Tip**: Tjek [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues) for kendte problemer og løsninger.
+> **Tip**: Se [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues) for kendte problemer og løsninger.
 
-### Kritiske problemer (blokerende)
+### Kritiske problemer (Blokerende)
 
 #### Foundry Local kører ikke
-**Problem:** Prøver fejler med forbindelsesfejl
+**Problem:** Eksemplerne fejler med forbindelsesfejl
 
 **Løsning:**
 ```bash
 # Check if service is running
-foundry service status
+foundry server status
 
 # Start service with a model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Or explicitly start service
-foundry service start
+foundry server start
 
 # List loaded models
-foundry model ls
+foundry model list
 
-# Verify via REST API (port shown in 'foundry service status')
-curl http://localhost:<port>/v1/models
+# Verify via REST API (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 ```
 
-### Almindelige problemer (moderat)
+### Almindelige problemer (Moderat)
 
-#### Problemer med Python-virtuelt miljø
+#### Problemer med Python-virtuelle miljøer
 **Problem:** Fejl ved import af moduler
 
 **Løsning:**
@@ -554,8 +573,8 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-#### Problemer med Electron-bygning
-**Problem:** npm install eller byggefejl
+#### Problemer med Electron-build
+**Problem:** Fejl ved npm install eller build
 
 **Løsning:**
 ```bash
@@ -566,25 +585,25 @@ rm -rf node_modules package-lock.json
 npm install
 ```
 
-### Arbejdsgangsproblemer (mindre)
+### Problemer med arbejdsgangen (Mindre)
 
-#### Konflikter i oversættelsesarbejdsgang
-**Problem:** Oversættelses-PR konflikter med dine ændringer
+#### Konflikter i oversættelsesarbejdsgangen
+**Problem:** Oversættelses-PR er i konflikt med dine ændringer
 
 **Løsning:**
 - Rediger kun engelske kildefiler
-- Lad den automatiserede oversættelsesarbejdsgang håndtere oversættelser
-- Hvis der opstår konflikter, så flet `main` ind i din gren, efter at oversættelserne er flettet
+- Lad den automatiserede oversættelsesarbejdsgang håndtere oversættelserne
+- Hvis der opstår konflikter, skal du flette `main` ind i din gren, efter at oversættelserne er flettet
 
-#### Fejl ved modeldownload
+#### Problemer med modeldownload
 **Problem:** Foundry Local kan ikke downloade modeller
 
 **Løsning:**
 ```bash
 # Check internet connectivity
 # Clear model cache and retry
-foundry model remove <model-alias>
-foundry model run <model-alias>
+foundry cache remove <model-alias>
+foundry run <model-alias>
 
 # Check available disk space (models can be 2-16GB)
 # Verify firewall settings allow downloads
@@ -592,108 +611,110 @@ foundry model run <model-alias>
 
 ## Yderligere ressourcer
 
-### Læringsstier
-- **Begyndersti:** Moduler 01-02 (7-9 timer)
-- **Mellemtrin:** Moduler 03-04 (9-11 timer)
-- **Avanceret sti:** Moduler 05-07 (12-15 timer)
-- **Ekspertsti:** Modul 08 (8-10 timer)
-- **Hands-On Workshop:** Workshop-materialer (6-8 timer)
+### Læringsforløb
+- **Begynderforløb:** Moduler 01-02 (7-9 timer)
+- **Mellemniveauforløb:** Moduler 03-04 (9-11 timer)
+- **Avanceret forløb:** Moduler 05-07 (12-15 timer)
+- **Ekspertforløb:** Module 08 (8-10 timer)
+- **Praktisk workshop:** Workshopmaterialer (6-8 timer)
 
-### Nøgleindhold i moduler
-- **Modul01:** EdgeAI-grundlæggende og virkelige casestudier
-- **Modul02:** Small Language Model (SLM)-familier og arkitekturer
-- **Modul03:** Lokale og cloud-udrulningsstrategier
-- **Modul04:** Modeloptimering med flere rammer (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
-- **Modul05:** SLMOps - produktionsdrift
-- **Modul06:** AI-agenter og funktionskald
-- **Modul07:** Platform-specifikke implementeringer
-- **Modul08:** Foundry Local-værktøjssæt med 10 omfattende prøver
+### Vigtigt modulindhold
+- **Module01:** Grundlæggende EdgeAI og virkelige eksempler
+- **Module02:** Små sprogmodeller (SLM) familier og arkitekturer
+- **Module03:** Strategier for lokal udrulning og udrulning i skyen
+- **Module04:** Modeloptimering med flere frameworks (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
+- **Module05:** SLMOps – drift i produktion
+- **Module06:** AI-agenter og funktionskald
+- **Module07:** Platformsspecifikke implementeringer
+- **Module08:** Foundry Local-værktøjskasse med 10 omfattende eksempler
 
 ### Eksterne afhængigheder
-- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - Lokal AI-model runtime med OpenAI-kompatibel API
+- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - Lokalt AI-modelruntime med OpenAI-kompatibel API
   - [Dokumentation](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-  - [Python SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/python)
+  - [Python SDK 2.5.0](https://github.com/microsoft/Foundry-Local/blob/releases/rel-2.5.0/sdk_v2/python/README.md)
   - [JavaScript SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/javascript)
-- [Llama.cpp](https://github.com/ggml-org/llama.cpp) - Optimeringsramme
-- [Microsoft Olive](https://microsoft.github.io/Olive/) - Modeloptimeringsværktøj
-- [OpenVINO](https://docs.openvino.ai/) - Intels optimeringsværktøj
+- [Llama.cpp](https://github.com/ggml-org/llama.cpp) - Optimeringsframework
+- [Microsoft Olive](https://microsoft.github.io/Olive/) - Værktøjssæt til modeloptimering
+- [OpenVINO](https://docs.openvino.ai/) - Intels optimeringsværktøjssæt
 
-## Projekt-specifikke noter
+## Projektspecifikke bemærkninger
 
-### Modul08-prøveapplikationer
+### Eksempelprogrammer til Module08
 
-Repositoryet inkluderer 10 omfattende prøveapplikationer:
+Arkivet indeholder 10 omfattende eksempelprogrammer:
 
-1. **01-REST Chat Quickstart** - Grundlæggende OpenAI SDK-integration
+1. **01-REST Chat Quickstart** - Grundlæggende integration af OpenAI SDK
 2. **02-OpenAI SDK Integration** - Avancerede SDK-funktioner
-3. **03-Model Discovery & Benchmarking** - Værktøjer til model-sammenligning
+3. **03-Model Discovery & Benchmarking** - Værktøjer til sammenligning af modeller
 4. **04-Chainlit RAG Application** - Retrieval-augmented generation
-5. **05-Multi-Agent Orchestration** - Grundlæggende agentkoordinering
-6. **06-Models-as-Tools Router** - Intelligent model-routing
-7. **07-Direct API Client** - Lav-niveau API-integration
-8. **08-Windows 11 Chat App** - Native Electron desktop-applikation
-9. **09-Advanced Multi-Agent System** - Kompleks agentkoordinering
-10. **10-Foundry Tools Framework** - LangChain/Semantic Kernel integration
+5. **05-Multi-Agent Orchestration** - Grundlæggende koordinering af agenter
+6. **06-Models-as-Tools Router** - Intelligent modelrouting
+7. **07-Direct API Client** - Integration på lavt API-niveau
+8. **08-Windows 11 Chat App** - Indbygget Electron-skrivebordsprogram
+9. **09-Advanced Multi-Agent System** - Kompleks orkestrering af agenter
+10. **10-Foundry Tools Framework** - LangChain/integration med Semantic Kernel
 
-### Workshop Eksempelapplikationer
+### Eksempelprogrammer til workshoppen
 
-Workshoppen inkluderer 6 progressive sessioner med praktiske implementeringer:
+Workshoppen indeholder 6 trinvise sessioner med praktiske implementeringer:
 
-1. **Session 01** - Chat bootstrap med Foundry Local integration
-2. **Session 02** - RAG pipeline og evaluering med RAGAS
-3. **Session 03** - Benchmarking af open-source modeller
-4. **Session 04** - Model sammenligning og valg
-5. **Session 05** - Multi-agent orkestreringssystemer
-6. **Session 06** - Model routing og pipeline management
+1. **Session 01** - Opstart af chat med Foundry Local-integration
+2. **Session 02** - RAG-pipeline og evaluering med RAGAS
+3. **Session 03** - Benchmarking af open source-modeller
+4. **Session 04** - Sammenligning og udvælgelse af modeller
+5. **Session 05** - Systemer til orkestrering af flere agenter
+6. **Session 06** - Modelrouting og pipelineadministration
 
-Hver prøve demonstrerer forskellige aspekter af edge AI-udvikling med Foundry Local.
+Hvert eksempel demonstrerer forskellige aspekter af udvikling af edge-AI med Foundry Local.
 
-### Ydeevneovervejelser
+### Overvejelser om ydeevne
 
-- SLM'er er optimeret til edge-implementering (2-16GB RAM)
-- Lokal inferens giver svartider på 50-500ms
-- Kvantiseringsteknikker opnår 75% størrelsesreduktion med 85% ydeevnebevarelse
-- Realtids-samtaleegenskaber med lokale modeller
+- SLM'er er optimeret til edge-implementering (2-16 GB RAM)
+- Lokal inferens giver svartider på 50-500 ms
+- Kvantiseringsmetoder giver en størrelsesreduktion på 75 % med en bevarelse af ydeevnen på 85 %
+- Mulighed for samtaler i realtid med lokale modeller
 
-### Sikkerhed og Privatliv
+### Sikkerhed og beskyttelse af personlige oplysninger
 
-- Al behandling sker lokalt - ingen data sendes til skyen
-- Velegnet til applikationer med følsomme data (sundhedsvæsen, finans)
-- Opfylder krav til datasuverænitet
+- Al behandling foregår lokalt – ingen data sendes til skyen
+- Velegnet til applikationer, hvor beskyttelse af personlige oplysninger er vigtig (sundhedsvæsen, finans)
+- Opfylder kravene til datasuverænitet
 - Foundry Local kører udelukkende på lokal hardware
 
-## Få Hjælp
+## Få hjælp
 
 ### Dokumentation
 
-- **Hoved README**: [README.md](README.md) - Repository oversigt og læringsveje
-- **Studieguide**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - Læringsressourcer og tidslinje
-- **Support**: [SUPPORT.md](SUPPORT.md) - Hvordan man får hjælp
-- **Sikkerhed**: [SECURITY.md](SECURITY.md) - Rapportering af sikkerhedsproblemer
+- **Primær README**: [README.md](README.md) - Oversigt over arkivet og læringsforløb
+- **Studievejledning**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - Læringsressourcer og tidsplan
+- **Support**: [SUPPORT.md](SUPPORT.md) - Sådan får du hjælp
+- **Sikkerhed**: [SECURITY.md](SECURITY.md) - Indberetning af sikkerhedsproblemer
 
-### Fællesskabsstøtte
+### Support fra fællesskabet
 
-- **GitHub Issues**: [Rapportér fejl eller anmod om funktioner](https://github.com/microsoft/edgeai-for-beginners/issues)
-- **GitHub Diskussioner**: [Stil spørgsmål og del idéer](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- **GitHub Issues**: [Indberet fejl eller anmod om funktioner](https://github.com/microsoft/edgeai-for-beginners/issues)
+- **GitHub Discussions**: [Stil spørgsmål, og del idéer](https://github.com/microsoft/edgeai-for-beginners/discussions)
 - **Foundry Local Issues**: [Tekniske problemer med Foundry Local](https://github.com/microsoft/Foundry-Local/issues)
 
 ### Kontakt
 
 - **Vedligeholdere**: Se [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
-- **Sikkerhedsproblemer**: Følg ansvarlig rapportering i [SECURITY.md](SECURITY.md)
-- **Microsoft Support**: For virksomhedssupport, kontakt Microsoft kundeservice
+- **Sikkerhedsproblemer**: Følg ansvarlig offentliggørelse i [SECURITY.md](SECURITY.md)
+- **Microsoft Support**: Kontakt Microsofts kundeservice for at få virksomhedssupport
 
-### Yderligere Ressourcer
+### Yderligere ressourcer
 
-- **Microsoft Learn**: [AI og Machine Learning Læringsveje](https://learn.microsoft.com/training/browse/?products=ai-services)
-- **Foundry Local Dokumentation**: [Officielle Dokumenter](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-- **Fællesskabsprøver**: Tjek [GitHub Diskussioner](https://github.com/microsoft/edgeai-for-beginners/discussions) for bidrag fra fællesskabet
-
----
-
-**Dette er et uddannelsesrepository fokuseret på at undervise i Edge AI-udvikling. Det primære bidragsmønster er at forbedre uddannelsesindhold og tilføje/forbedre prøveapplikationer, der demonstrerer Edge AI-koncepter.**
+- **Microsoft Learn**: [Læringsforløb inden for AI og maskinlæring](https://learn.microsoft.com/training/browse/?products=ai-services)
+- **Dokumentation til Foundry Local**: [Officiel dokumentation](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
+- **Eksempler fra fællesskabet**: Se [GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions) for bidrag fra fællesskabet
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal det bemærkes, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi er ikke ansvarlige for eventuelle misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+**Dette er et undervisningsarkiv med fokus på at lære udvikling af Edge AI. Det primære bidragsmønster er at forbedre undervisningsindholdet og tilføje/at forbedre eksempelprogrammer, der demonstrerer Edge AI-begreber.**
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

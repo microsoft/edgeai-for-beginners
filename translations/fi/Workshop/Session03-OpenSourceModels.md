@@ -27,7 +27,7 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 macOS / Linux:
@@ -35,14 +35,13 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 Kun suoritat vertailuja macOS:sta Windows-palvelimella, aseta:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-
 
 ## Demo (30 min)
 
@@ -53,25 +52,23 @@ export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
 foundry model list
 
 # Download a set of comparison targets
-foundry model download mistral-7b
-foundry model download gemma-2-2b
+foundry model download mistral-7b-v0.2
+foundry model download qwen3-1.7b
 foundry model download qwen2.5-0.5b
 
 # Verify cache
 foundry cache list
 ```
 
-
 ### 2. Suorita ja tee nopea tarkistus (5 min)
 
 ```powershell
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-0.5b --prompt "List three benefits of local inference."
+foundry run qwen2.5-0.5b
+foundry complete qwen2.5-0.5b "List three benefits of local inference."
 
-foundry model run mistral-7b
-foundry model run mistral-7b --prompt "Explain retrieval augmented generation in one paragraph."
+foundry run mistral-7b-v0.2
+foundry complete mistral-7b-v0.2 "Explain retrieval augmented generation in one paragraph."
 ```
-
 
 ### 3. Vertailuskripti (8 min)
 
@@ -89,14 +86,14 @@ from openai import OpenAI
 
 MODELS = [
     "qwen2.5-0.5b",
-    "gemma-2-2b",
-    "mistral-7b",
+    "qwen3-1.7b",
+    "mistral-7b-v0.2",
 ]
 
 PROMPT = "Explain the principle of retrieval augmented generation in 2 sentences."
 ROUNDS = 3
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def run_round(model: str):
     start = time.time()
@@ -145,7 +142,6 @@ Suorita:
 python samples/03-oss-models/benchmark_models.py
 ```
 
-
 ### 4. Vertaa suorituskykyä (5 min)
 
 Keskustele kompromisseista: latausaika, muistin käyttö (seuraa Task Manageria / `nvidia-smi` / käyttöjärjestelmän resurssimonitoria), tulosten laatu vs. nopeus. Käytä Python-vertailuskriptiä (istunto 3) viiveen ja läpäisyn mittaamiseen; toista GPU-kiihdytyksen ollessa käytössä.
@@ -166,8 +162,8 @@ Paranna olemassa olevaa esimerkkiä:
 
 ```powershell
 foundry cache list
-foundry model run qwen2.5-0.5b
-curl http://localhost:5273/v1/models
+foundry run qwen2.5-0.5b
+curl http://localhost:<port>/v1/models
 ```
 
 Kaikkien kohdemallien tulisi näkyä ja vastata testikehotteeseen.
@@ -222,11 +218,11 @@ https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
 ## Vianetsintä
 
-| Ongelma | Syynä | Korjaus |
-|---------|-------|--------|
-| OOM mistral-7b:ssä | Riittämätön RAM/GPU | Lopeta muut mallit; kokeile pienempää varianttia |
-| Hidas ensimmäinen vastaus | Kylmä lataus | Pidä lämpimänä kevyellä kehotteella säännöllisesti |
-| Lataus keskeytyy | Verkkoyhteyden epävakaus | Yritä uudelleen; esilataa hiljaisina aikoina |
+| Ongelma | Syy | Korjaus |
+|-------|-------|-----|
+| Muisti loppuu mallia mistral-7b-v0.2 käytettäessä | Riittämätön RAM-muisti/GPU | Pysäytä muut mallit; kokeile pienempää versiota |
+| Ensimmäinen vastaus on hidas | Kylmäkäynnistyslataus | Pidä malli lämpimänä säännöllisellä kevyellä kehotteella |
+| Lataus jumittuu | Verkkoyhteyden epävakaus | Yritä uudelleen; esilataa ruuhka-ajan ulkopuolella |
 
 ## Viitteet
 
@@ -277,6 +273,6 @@ Käytä staattista listaa satunnaisten kehotteiden sijaan vertailukelpoisten met
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

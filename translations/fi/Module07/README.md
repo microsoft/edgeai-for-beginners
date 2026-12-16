@@ -1,171 +1,175 @@
 # Luku 07: EdgeAI-esimerkit
 
-Edge AI yhdistää tekoälyn ja reunalaskennan, mahdollistaen älykkään tiedonkäsittelyn suoraan laitteilla ilman pilviyhteyttä. Tässä luvussa tarkastellaan viittä erilaista EdgeAI-toteutusta eri alustoilla ja kehyksillä, jotka osoittavat tekoälymallien monipuolisuuden ja tehon reunalaitteilla.
+Edge AI tarkoittaa tekoälyn ja reunalaskennan yhdistymistä, mikä mahdollistaa älykkään käsittelyn suoraan laitteissa ilman pilviyhteyttä. Tässä luvussa esitellään viisi erilaista EdgeAI-toteutusta eri alustoilla ja ohjelmistokehyksillä sekä näytetään reunalla suoritettavien tekoälymallien monipuolisuus ja tehokkuus.
 
-## 1. EdgeAI NVIDIA Jetson Orin Nanolla
+## 1. EdgeAI NVIDIA Jetson Orin Nanossa
 
-NVIDIA Jetson Orin Nano on merkittävä edistysaskel saavutettavassa reunalaskennassa, tarjoten jopa 67 TOPS:n tekoälysuorituskyvyn kompaktissa, luottokortin kokoisessa muodossa. Tämä tehokas EdgeAI-alusta tuo generatiivisen tekoälyn kehittämisen harrastajien, opiskelijoiden ja ammattilaisten ulottuville.
+NVIDIA Jetson Orin Nano on merkittävä läpimurto helposti saatavilla olevassa reunalaskennassa: se tarjoaa jopa 67 TOPS:n tekoälytehon luottokortin kokoisessa kompaktissa muodossa. Tämä tehokas edge AI -alusta tuo generatiivisen tekoälyn kehityksen kaikkien ulottuville – harrastajille, opiskelijoille ja ammattikehittäjille.
 
-### Keskeiset ominaisuudet
-- Jopa 67 TOPS tekoälysuorituskykyä—1,7-kertainen parannus edeltäjään verrattuna
-- 1024 CUDA-ydintä ja jopa 32 Tensor-ydintä tekoälykäsittelyyn
-- 6-ytiminen Arm Cortex-A78AE v8.2 64-bittinen prosessori, jonka maksimitaajuus on 1,5 GHz
-- Hinta vain 249 dollaria, tarjoten kehittäjille, opiskelijoille ja harrastajille edullisen ja saavutettavan alustan
+### Tärkeimmät ominaisuudet
+- Tarjoaa jopa 67 TOPS:n tekoälytehon – 1,7-kertaisen parannuksen edeltäjäänsä verrattuna
+- 1024 CUDA-ydintä ja jopa 32 Tensor-ydintä tekoälyn käsittelyyn
+- 6-ytiminen Arm Cortex-A78AE v8.2 64-bittinen suoritin, jonka enimmäistaajuus on 1,5 GHz
+- Hinta on vain $249, mikä tarjoaa kehittäjille, opiskelijoille ja tekijöille edullisimman ja helpoimmin saatavilla olevan alustan
 
 ### Sovellukset
-Jetson Orin Nano loistaa modernien generatiivisten tekoälymallien, kuten visio-transformerien, suurten kielimallien ja visio-kielimallien, suorittamisessa. Se on erityisesti suunniteltu GenAI-käyttötapauksiin, ja nyt voit ajaa useita LLM-malleja kämmenen kokoisella laitteella. Suosittuja käyttökohteita ovat tekoälyohjatut robotit, älykkäät dronet, älykkäät kamerat ja autonomiset reunalaitteet.
+Jetson Orin Nano soveltuu erinomaisesti nykyaikaisten generatiivisten tekoälymallien, kuten vision transformer -mallien, suurten kielimallien ja näkö-kielimallien suorittamiseen. Se on suunniteltu erityisesti GenAI-käyttötapauksiin, ja nyt useita LLM-malleja voi suorittaa kämmenlaitteella. Suosittuja käyttökohteita ovat tekoälypohjainen robotiikka, älydroonit, älykkäät kamerat ja autonomiset reunalaitteet.
 
-**Lue lisää**: [NVIDIA:n Jetson Orin Nano SuperComputer: Seuraava suuri askel EdgeAI:ssa](https://medium.com/data-science-in-your-pocket/nvidias-jetson-orin-nano-supercomputer-the-next-big-thing-in-edgeai-e9eff687ae62)
+**Lue lisää**: [NVIDIA Jetson Orin Nano SuperComputer: EdgeAI:n seuraava suuri edistysaskel](https://medium.com/data-science-in-your-pocket/nvidias-jetson-orin-nano-supercomputer-the-next-big-thing-in-edgeai-e9eff687ae62)
 
-## 2. EdgeAI mobiilisovelluksissa .NET MAUI:lla ja ONNX Runtime GenAI:lla
+## 2. EdgeAI mobiilisovelluksissa .NET MAUIlla ja ONNX Runtime GenAIlla
 
-Tämä ratkaisu näyttää, kuinka Generatiivinen tekoäly ja suuret kielimallit (LLM:t) voidaan integroida alustariippumattomiin mobiilisovelluksiin käyttämällä .NET MAUI:ta (Multi-platform App UI) ja ONNX Runtime GenAI:ta. Tämä lähestymistapa mahdollistaa .NET-kehittäjille kehittyneiden tekoälyohjattujen mobiilisovellusten rakentamisen, jotka toimivat natiivisti Android- ja iOS-laitteilla.
+Tämä ratkaisu havainnollistaa generatiivisen tekoälyn ja suurten kielimallien integrointia (LLM-mallit) monialustaisiin mobiilisovelluksiin .NET MAUIn (Multi-platform App UI -käyttöliittymän) ja ONNX Runtime GenAIn avulla. Tällä lähestymistavalla .NET-kehittäjät voivat rakentaa kehittyneitä tekoälypohjaisia mobiilisovelluksia, jotka toimivat natiivisti Android- ja iOS-laitteissa.
 
-### Keskeiset ominaisuudet
-- Rakennettu .NET MAUI -kehyksen päälle, tarjoten yhden koodipohjan sekä Android- että iOS-sovelluksille
-- ONNX Runtime GenAI -integraatio mahdollistaa generatiivisten tekoälymallien suorittamisen suoraan mobiililaitteilla
-- Tukee erilaisia mobiililaitteille räätälöityjä laitteistokiihdyttimiä, kuten CPU:ta, GPU:ta ja erikoistuneita mobiilitekoälyprosessoreita
-- Alustakohtaiset optimoinnit, kuten CoreML iOS:lle ja NNAPI Androidille ONNX Runtime -alustan kautta
-- Toteuttaa koko generatiivisen tekoälyprosessin, mukaan lukien esikäsittely, jälkikäsittely, inferenssi, logits-käsittely, haku ja näytteenotto sekä KV-välimuistin hallinta
+### Tärkeimmät ominaisuudet
+- Perustuu .NET MAUI -ohjelmistokehykseen, joka tarjoaa yhden koodikannan sekä Android- että iOS-sovelluksille
+- ONNX Runtime GenAI -integrointi mahdollistaa generatiivisten tekoälymallien suorittamisen suoraan mobiililaitteissa
+- Tukee mobiililaitteille sovitettuja erilaisia laitteistokiihdyttimiä, kuten suoritinta, grafiikkasuoritinta ja erikoistuneita mobiililaitteiden tekoälyprosessoreita
+- Alustakohtaiset optimoinnit, kuten iOS:n CoreML ja Androidin NNAPI, ONNX Runtimen kautta
+- Toteuttaa generatiivisen tekoälyn koko käsittelyketjun, mukaan lukien esikäsittelyn ja jälkikäsittelyn, päättelyn, logits-käsittelyn, haun ja näytteenoton sekä KV-välimuistin hallinnan
 
-### Kehityksen hyödyt
-.NET MAUI -lähestymistapa antaa kehittäjille mahdollisuuden hyödyntää olemassa olevia C#- ja .NET-taitojaan rakentaessaan alustariippumattomia tekoälysovelluksia. ONNX Runtime GenAI -kehys tukee useita mallirakenteita, kuten Llama, Mistral, Phi, Gemma ja monia muita. Optimoidut ARM64-ytimet nopeuttavat INT4-kvantisoinnin matriisikertolaskuja, varmistaen tehokkaan suorituskyvyn mobiililaitteilla samalla kun säilytetään tuttu .NET-kehityskokemus.
+### Kehityksen edut
+.NET MAUI -lähestymistavan ansiosta kehittäjät voivat hyödyntää aiempaa C# - ja .NET-osaamistaan rakentaessaan monialustaisia tekoälysovelluksia. ONNX Runtime GenAI -ohjelmistokehys tukee useita mallirakenteita, kuten Llamaa, Mistralia, Phiä ja Gemmaa sekä monia muita. Optimoidut ARM64-ytimet nopeuttavat INT4-kvantisointiin perustuvaa matriisikertolaskua ja takaavat tehokkaan suorituskyvyn mobiililaitteissa säilyttäen samalla tutun .NET-kehityskokemuksen.
 
 ### Käyttötapaukset
-Tämä ratkaisu sopii kehittäjille, jotka haluavat rakentaa tekoälyohjattuja mobiilisovelluksia .NET-teknologioilla, mukaan lukien älykkäät chatbotit, kuvantunnistussovellukset, kielikäännöstyökalut ja personoidut suositusjärjestelmät, jotka toimivat täysin laitteessa parannetun yksityisyyden ja offline-toiminnallisuuden takaamiseksi.
+Tämä ratkaisu sopii kehittäjille, jotka haluavat rakentaa .NET-teknologioita hyödyntäviä tekoälypohjaisia mobiilisovelluksia, kuten älykkäitä chatbotteja, kuvantunnistussovelluksia, käännöstyökaluja ja yksilöllisiä suosittelujärjestelmiä. Ne toimivat kokonaan laitteessa, mikä parantaa tietosuojaa ja mahdollistaa käytön ilman verkkoyhteyttä.
 
 **Lue lisää**: [.NET MAUI ONNX Runtime GenAI -esimerkki](https://github.com/microsoft/onnxruntime-genai/tree/jialli/genny-maui/examples/csharp/GennyMaui)
 
-## 3. EdgeAI Azurella ja Small Language Models Engine -ratkaisulla
+## 3. EdgeAI Azuren Small Language Models Enginellä
 
-Microsoftin Azure-pohjainen EdgeAI-ratkaisu keskittyy pienten kielimallien (SLM) tehokkaaseen käyttöönottoon pilvi-reuna-hybridialustoilla. Tämä lähestymistapa yhdistää pilvipalveluiden laajuiset tekoälypalvelut ja reunalaskennan vaatimukset.
+Microsoftin Azure-pohjainen EdgeAI-ratkaisu keskittyy pienten kielimallien käyttöönottoon (SLM-mallit) tehokkaasti pilven ja reunan yhdistävissä hybridipohjaisissa ympäristöissä. Tämä lähestymistapa kuroa umpeen pilvipohjaisten tekoälypalvelujen ja reunakäyttöönoton vaatimusten välistä kuilua.
 
 ### Arkkitehtuurin edut
-- Saumaton integraatio Azure AI -palveluiden kanssa
-- SLM/LLM- ja multimodaalimallien suorittaminen laitteessa ja pilvessä ONNX Runtime -alustalla
+- Saumaton integrointi Azure AI -palveluihin
+- Suorita SLM-/ja LLM-malleja sekä multimodaalisia malleja laitteessa ja pilvessä ONNX Runtimen avulla
 - Optimoitu yritystason käyttöönottoon
-- Jatkuva mallien päivitys ja hallinta
+- Tuki jatkuville mallipäivityksille ja hallinnalle
 
 ### Käyttötapaukset
-Azure EdgeAI -toteutus loistaa tilanteissa, joissa tarvitaan yritystason tekoälyn käyttöönottoa pilvihallintakyvyillä. Näitä ovat esimerkiksi älykäs asiakirjojen käsittely, reaaliaikainen analytiikka ja hybridit tekoälytyönkulut, jotka hyödyntävät sekä pilvi- että reunalaskentaresursseja.
+Azure EdgeAI -toteutus soveltuu erinomaisesti tilanteisiin, joissa tarvitaan yritystason tekoälyn käyttöönottoa ja pilvipohjaista hallintaa. Tällaisia käyttötapauksia ovat älykäs asiakirjojen käsittely, reaaliaikainen analytiikka ja hybridit tekoälyn työnkulut, joissa hyödynnetään sekä pilvi- että reunalaskennan resursseja.
 
 **Lue lisää**: [Azure EdgeAI SLM Engine](https://github.com/microsoft/onnxruntime-genai/tree/main/examples/slm_engine)
 
 ## [4. EdgeAI Windows ML:llä](./windowdeveloper.md)
 
-Windows ML on Microsoftin huipputason ajonaikainen ympäristö, joka on optimoitu suorituskykyiseen mallien suorittamiseen laitteessa ja yksinkertaiseen käyttöönottoon. Se toimii Windows AI Foundryn perustana. Tämä alusta mahdollistaa tekoälyohjattujen Windows-sovellusten luomisen, jotka hyödyntävät PC-laitteiston koko kirjoa.
+Windows ML on Microsoftin huippuluokan suorituskykyiseen laitteessa tapahtuvaan mallipäättelyyn ja yksinkertaistettuun käyttöönottoon optimoitu suoritusympäristö, joka toimii Windows AI Foundryn perustana. Tämän alustan avulla kehittäjät voivat luoda tekoälypohjaisia Windows-sovelluksia, jotka hyödyntävät tietokoneen koko laitteistovalikoimaa.
 
 ### Alustan ominaisuudet
-- Toimii kaikilla Windows 11 -tietokoneilla, joissa on versio 24H2 (koontiversio 26100) tai uudempi
-- Toimii kaikilla x64- ja ARM64-PC-laitteilla, myös niillä, joissa ei ole NPU:ta tai GPU:ta
-- Mahdollistaa omien mallien tuomisen ja tehokkaan käyttöönoton AMD-, Intel-, NVIDIA- ja Qualcomm-ekosysteemissä, mukaan lukien CPU, GPU ja NPU
-- Infrastruktuuri-API:en ansiosta kehittäjien ei tarvitse luoda useita sovellusversioita eri laitteistoille
+- Toimii kaikissa Windows 11 -tietokoneissa, joissa on versio 24H2 (koontiversio 26100) tai uudempi
+- Toimii kaikissa x64- ja ARM64-tietokonelaitteissa, myös tietokoneissa, joissa ei ole NPU:ta tai GPU:ta
+- Kehittäjät voivat käyttää omia mallejaan ja ottaa ne tehokkaasti käyttöön koko piikumppanien ekosysteemissä, johon kuuluvat AMD, Intel, NVIDIA ja Qualcomm, ja joka kattaa suorittimet, grafiikkasuorittimet ja NPU:t
+- Infrastruktuurin ohjelmointirajapintojen ansiosta kehittäjien ei enää tarvitse luoda sovelluksestaan useita koontiversioita eri piirien kohdentamista varten
 
-### Kehittäjän hyödyt
-Windows ML abstrahoi laitteiston ja suoritusympäristöt, joten voit keskittyä koodin kirjoittamiseen. Lisäksi Windows ML päivittyy automaattisesti tukemaan uusimpia NPU-, GPU- ja CPU-laitteita niiden julkaisun myötä. Alusta tarjoaa yhtenäisen kehyksen tekoälyn kehittämiseen Windows-laitteiden monimuotoisessa ekosysteemissä.
+### Kehittäjien edut
+Windows ML abstrahoi laitteiston ja suorituspalveluntarjoajat, joten voit keskittyä koodin kirjoittamiseen. Lisäksi Windows ML päivittyy automaattisesti tukemaan uusimpia NPU:ita, GPU:ita ja suorittimia heti niiden tullessa saataville. Alusta tarjoaa yhtenäisen tekoälyn kehitysympäristön Windows-laitteiden monimuotoisessa ekosysteemissä.
 
 **Lue lisää**: 
-- [Windows ML -yleiskatsaus](https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview)
-- [Windows EdgeAI -kehitysopas](./windowdeveloper.md) - Kattava opas Windows EdgeAI-kehitykseen
+- [Windows ML:n yleiskatsaus](https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview)
+- [Windows EdgeAI -kehitysopas](./windowdeveloper.md) - Kattava opas Windowsin Edge AI -kehitykseen
 
 ## [5. EdgeAI Foundry Local -sovelluksilla](./foundrylocal.md)
 
-Foundry Local mahdollistaa Windows- ja Mac-kehittäjille Retrieval Augmented Generation (RAG) -sovellusten rakentamisen paikallisia resursseja hyödyntäen .NET:ssä, yhdistäen paikalliset kielimallit ja semanttisen haun ominaisuudet. Tämä lähestymistapa tarjoaa yksityisyyttä korostavia tekoälyratkaisuja, jotka toimivat täysin paikallisessa infrastruktuurissa.
+Foundry Localin avulla Windows- ja Mac-kehittäjät voivat rakentaa hakuavusteisen generoinnin (RAG) sovelluksia hyödyntämällä paikallisia resursseja .NETissä. Siinä yhdistyvät paikalliset kielimallit ja semanttisen haun ominaisuudet. Tämä lähestymistapa tarjoaa tietosuojaa painottavia tekoälyratkaisuja, jotka toimivat kokonaan paikallisessa infrastruktuurissa.
 
 ### Tekninen arkkitehtuuri
-- Yhdistää Phi-kielimallin, paikalliset upotukset ja Semantic Kernelin RAG-skenaarion luomiseksi
-- Käyttää upotuksia vektoreina (liukulukuarvojen taulukoina), jotka edustavat sisällön semanttista merkitystä
-- Semantic Kernel toimii pääorkestroijana, integroimalla Phi:n ja älykkäät komponentit saumattoman RAG-putken luomiseksi
-- Tukee paikallisia vektorikantoja, kuten SQLite ja Qdrant
+- Yhdistää Phi-kielimallin, paikalliset upotukset ja Semantic Kernelin RAG-käyttötapauksen toteuttamiseksi
+- Käyttää upotuksia vektoreina (taulukot) liukulukuarvoja, jotka kuvaavat sisältöä ja sen semanttista merkitystä
+- Semantic Kernel toimii pääorkestroijana ja yhdistää Phin ja Smart Componentsin saumattomaksi RAG-käsittelyputkeksi
+- Tuki paikallisille vektoritietokannoille, kuten SQLitelle ja Qdrantille
 
-### Toteutuksen hyödyt
-RAG eli Retrieval Augmented Generation tarkoittaa yksinkertaisesti "tiedon hakemista ja sen lisäämistä kehotteeseen". Tämä paikallinen toteutus varmistaa tietosuojan samalla kun se tarjoaa älykkäitä vastauksia, jotka perustuvat mukautettuihin tietokantoihin. Lähestymistapa on erityisen arvokas yrityksille, jotka tarvitsevat tietosuvereniteettia ja offline-toimintakykyä.
+### Toteutuksen edut
+RAG eli hakuavusteinen generointi on vain hienompi tapa sanoa: ”etsi jotakin tietoa ja lisää se kehotteeseen”. Tämä paikallinen toteutus varmistaa tietosuojan ja tuottaa samalla älykkäitä vastauksia, jotka perustuvat mukautettuihin tietokantoihin. Lähestymistapa on erityisen arvokas yrityskäytössä, jossa edellytetään tietojen hallintaa omassa ympäristössä ja mahdollisuutta toimia ilman verkkoyhteyttä.
 
 **Lue lisää**: 
 - [Foundry Local](./foundrylocal.md)
-- [Foundry Local RAG -esimerkit](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag)
+- [Foundry Localin RAG-esimerkit](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag)
 
 ### Windows Foundry Local
 
-Microsoft Foundry Local tarjoaa OpenAI-yhteensopivan REST-palvelimen, jota ONNX Runtime käyttää mallien suorittamiseen paikallisesti Windowsissa. Alla on nopea, validoitu yhteenveto; katso viralliset dokumentit saadaksesi täydelliset tiedot.
+Microsoft Foundry Local tarjoaa ONNX Runtimen käyttämän OpenAI-yhteensopivan REST-palvelimen mallien paikalliseen suorittamiseen Windowsissa. Alla on lyhyt, tarkistettu yhteenveto; katso kaikki yksityiskohdat virallisista ohjeista.
 
-- Aloita: https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started
+- Aloitus: https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started
 - Arkkitehtuuri: https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture
-- CLI-viite: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
-- Täydellinen Windows-opas tässä repossa: [foundrylocal.md](./foundrylocal.md)
+- Komentorivityökalun viite: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
+- Koko Windows-opas tässä repositoriossa: [foundrylocal.md](./foundrylocal.md)
 
-Asenna tai päivitä Windowsissa (cmd.exe):
+Asennus tai päivitys Windowsissa (cmd.exe):
 ```cmd
 winget install Microsoft.FoundryLocal
 winget upgrade --id Microsoft.FoundryLocal
 foundry --version
 ```
 
-Tutki CLI-kategorioita:
+Tutustu komentorivityökalun luokkiin:
 ```cmd
 foundry model --help
-foundry service --help
+foundry server --help
 foundry cache --help
 ```
 
-Suorita malli ja löydä dynaaminen päätepiste:
+Suorita malli ja selvitä dynaaminen päätepiste:
 ```cmd
-foundry model run gpt-oss-20b
-foundry service status
+foundry run qwen3-0.6b
+foundry server status
 ```
 
-Nopea REST-tarkistus mallien listaamiseksi (korvaa PORT tilasta):
+Windows Foundry Localin version 2.5.0 esimerkissä `qwen3-0.6b` on komentorivityökalun alias. Mallien ja muunnelmien saatavuus voi riippua kohdelaitteesta; katso [Foundry Local -oppaasta](./foundrylocal.md) luettelon tiedot.
+
+Nopea REST-tarkistus mallien luettelemiseksi (korvaa PORT tilan tulosteella):
 ```cmd
 curl -s http://localhost:PORT/v1/models
 ```
 
 Vinkkejä:
-- SDK-integraatio: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
-- Tuo oma malli (käännä): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
+- SDK-integrointi: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
+- Käytä omaa malliasi (koonti): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
 
-## Windows EdgeAI -kehitysresurssit
+## Windowsin EdgeAI-kehitysresurssit
 
-Windows-alustaa erityisesti tavoitteleville kehittäjille olemme luoneet kattavan oppaan, joka kattaa koko Windows EdgeAI -ekosysteemin. Tämä resurssi tarjoaa yksityiskohtaista tietoa Windows AI Foundrysta, mukaan lukien API:t, työkalut ja parhaat käytännöt EdgeAI-kehitykseen Windowsilla.
+Erityisesti Windows-alustalle sovelluskehitystä tekeville olemme luoneet kattavan oppaan, joka käsittelee koko Windows EdgeAI -ekosysteemiä. Resurssi sisältää yksityiskohtaista tietoa Windows AI Foundrysta, mukaan lukien ohjelmointirajapinnat, työkalut ja parhaat käytännöt EdgeAI-kehitykseen Windowsissa.
 
 ### Windows AI Foundry -alusta
-Windows AI Foundry -alusta tarjoaa kattavan työkalujen ja API:en valikoiman, joka on erityisesti suunniteltu EdgeAI-kehitykseen Windows-laitteilla. Tämä sisältää erikoistuen NPU-kiihdytetyille laitteistoille, Windows ML -integraation ja alustakohtaiset optimointitekniikat.
+Windows AI Foundry -alusta tarjoaa kattavan työkalujen ja ohjelmointirajapintojen valikoiman, joka on suunniteltu erityisesti Edge AI -kehitykseen Windows-laitteissa. Se sisältää erityisen tuen NPU-kiihdytteisille laitteille, Windows ML -integroinnin ja alustakohtaiset optimointitekniikat.
 
-**Kattava opas**: [Windows EdgeAI -kehitysopas](../windowdeveloper.md)
+**Kattava opas**: [Windows EdgeAI -kehitysopas](./windowdeveloper.md)
 
-Tämä opas kattaa:
-- Windows AI Foundry -alustan yleiskatsauksen ja komponentit
-- Phi Silica API tehokkaaseen inferenssiin NPU-laitteistolla
-- Tietokonenäkö-API:t kuvankäsittelyyn ja OCR:ään
-- Windows ML -ajonaikaisen ympäristön integraation ja optimoinnin
+Tämä opas käsittelee seuraavia aiheita:
+- Windows AI Foundry -alustan yleiskatsaus ja osat
+- Phi Silica -ohjelmointirajapinta tehokkaaseen päättelyyn NPU-laitteistolla
+- Konenäön ohjelmointirajapinnat kuvankäsittelyyn ja OCR-tekstintunnistukseen
+- Windows ML -suoritusympäristön integrointi ja optimointi
 - Foundry Local CLI paikalliseen kehitykseen ja testaukseen
-- Laitteisto-optimointistrategiat Windows-laitteille
+- Windows-laitteiden laitteisto-optimoinnin strategiat
 - Käytännön toteutusesimerkit ja parhaat käytännöt
 
-### [AI Toolkit EdgeAI-kehitykseen](./aitoolkit.md)
-Visual Studio Codea käyttäville kehittäjille AI Toolkit -laajennus tarjoaa kattavan kehitysympäristön, joka on erityisesti suunniteltu EdgeAI-sovellusten rakentamiseen, testaamiseen ja käyttöönottoon. Tämä työkalu virtaviivaistaa koko EdgeAI-kehitystyönkulun VS Code -ympäristössä.
+### [AI Toolkit Edge AI -kehitykseen](./aitoolkit.md)
+Visual Studio Codea käyttäville kehittäjille AI Toolkit -laajennus tarjoaa kattavan kehitysympäristön, joka on suunniteltu erityisesti Edge AI -sovellusten rakentamiseen, testaamiseen ja käyttöönottoon. Tämä työkalupakki sujuvoittaa koko Edge AI -kehitystyönkulkua VS Codessa.
 
-**Kehitysopas**: [AI Toolkit EdgeAI-kehitykseen](./aitoolkit.md)
+**Kehitysopas**: [AI Toolkit Edge AI -kehitykseen](./aitoolkit.md)
 
-AI Toolkit -opas kattaa:
-- Mallien löytäminen ja valinta reunakäyttöön
-- Paikalliset testaus- ja optimointityönkulut
-- ONNX- ja Ollama-integraatio reunamalleille
-- Mallien muunnos- ja kvantisointitekniikat
-- Agenttien kehitys reunaskenaarioihin
+AI Toolkit -opas käsittelee seuraavia aiheita:
+- Mallien etsiminen ja valinta reunakäyttöönottoa varten
+- Paikallisen testauksen ja optimoinnin työnkulut
+- ONNX- ja Ollama-integrointi reunamalleille
+- Mallien muuntamis- ja kvantisointitekniikat
+- Agenttien kehittäminen reunakäyttöön
 - Suorituskyvyn arviointi ja seuranta
 - Käyttöönoton valmistelu ja parhaat käytännöt
 
 ## Yhteenveto
 
-Nämä viisi EdgeAI-toteutusta osoittavat reunalaskennan tekoälyratkaisujen kypsyyden ja monimuotoisuuden. Laitteistokiihdytetyistä reunalaitteista, kuten Jetson Orin Nano, ohjelmistokehyksiin, kuten ONNX Runtime GenAI ja Windows ML, kehittäjillä on ennennäkemättömiä mahdollisuuksia älykkäiden sovellusten käyttöönottoon reunalla.
+Nämä viisi EdgeAI-toteutusta osoittavat, kuinka kypsiä ja monipuolisia reunalaskennan tekoälyratkaisut ovat nykyään. Jetson Orin Nanon kaltaisista laitteistokiihdytteisistä reunalaitteista ohjelmistokehyksiin, kuten ONNX Runtime GenAI ja Windows ML, kehittäjillä on ennennäkemättömän paljon vaihtoehtoja älykkäiden sovellusten käyttöönottoon reunalla. 
 
-Yhteinen piirre näissä alustoissa on tekoälyominaisuuksien demokratisointi, joka tekee kehittyneestä koneoppimisesta saavutettavaa kehittäjille eri taitotasoilla ja käyttötapauksissa. Olipa kyseessä mobiilisovellusten, työpöytäsovellusten tai sulautettujen järjestelmien rakentaminen, nämä EdgeAI-ratkaisut tarjoavat perustan seuraavan sukupolven älykkäille sovelluksille, jotka toimivat tehokkaasti ja yksityisesti reunalla.
+Kaikkia näitä alustoja yhdistää tekoälyominaisuuksien tuominen kaikkien ulottuville. Näin kehittynyt koneoppiminen on eritasoisten kehittäjien saatavilla erilaisiin käyttötapauksiin. Rakennatpa sitten mobiilisovelluksia, työpöytäohjelmistoja tai sulautettuja järjestelmiä, nämä EdgeAI-ratkaisut tarjoavat perustan seuraavan sukupolven älykkäille sovelluksille, jotka toimivat tehokkaasti ja yksityisyyttä kunnioittaen reunalla.
 
-Jokainen alusta tarjoaa ainutlaatuisia etuja: Jetson Orin Nano laitteistokiihdytettyyn reunalaskentaan, ONNX Runtime GenAI alustariippumattomaan mobiilikehitykseen, Azure EdgeAI yritystason pilvi-reuna-integraatioon, Windows ML Windows-natiiveihin sovelluksiin ja Foundry Local yksityisyyttä korostaviin RAG-toteutuksiin. Yhdessä ne muodostavat kattavan ekosysteemin EdgeAI-kehitykseen.
+Kukin alusta tarjoaa omat etunsa: Jetson Orin Nano laitteistokiihdytteiseen reunalaskentaan, ONNX Runtime GenAI monialustaiseen mobiilikehitykseen, Azure EdgeAI yrityskäyttöön tarkoitettuun pilven ja reunan integrointiin, Windows ML natiivien Windows-sovellusten kehitykseen ja Foundry Local tietosuojaa painottaviin RAG-toteutuksiin. Yhdessä ne muodostavat kattavan EdgeAI-kehitysekosysteemin.
 
-[Seuraava AI Toolkit](aitoolkit.md)
+[Seuraavaksi: AI Toolkit](aitoolkit.md)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,24 +1,24 @@
-# Esimerkki 04: Tuotantovalmiit chat-sovellukset Chainlitillä
+# Esimerkki 04: tuotantokäyttöön tarkoitetut keskustelusovellukset Chainlitillä
 
-Kattava esimerkki, joka esittelee useita lähestymistapoja tuotantovalmiiden chat-sovellusten rakentamiseen Microsoft Foundry Localin avulla. Mukana modernit verkkokäyttöliittymät, suoratoistovastaukset ja huippuluokan selainteknologiat.
+Kattava esimerkki, jossa esitellään useita tapoja rakentaa tuotantokäyttöön soveltuvia keskustelusovelluksia Microsoft Foundry Localin avulla. Esimerkissä käytetään moderneja verkkokäyttöliittymiä, suoratoistovastauksia ja huipputason selaintekniikoita.
 
 ## Sisältö
 
-- **🚀 Chainlit Chat -sovellus** (`app.py`): Tuotantovalmiit chat-sovellukset suoratoistolla
-- **🌐 WebGPU Demo** (`webgpu-demo/`): Selaimessa toimiva AI-päättely laitteistokiihdytyksellä
-- **🎨 Open WebUI -integraatio** (`open-webui-guide.md`): Ammattimainen ChatGPT-tyylinen käyttöliittymä
-- **📚 Opetuksellinen muistikirja** (`chainlit_app.ipynb`): Interaktiiviset oppimateriaalit
+- **🚀 Chainlit-keskustelusovellus** (`app.py`): Tuotantokäyttöön valmis keskustelusovellus suoratoistolla
+- **🌐 WebGPU-demo** (`webgpu-demo/`): selainpohjainen tekoälypäättely laitteistokiihdytyksellä
+- **🎨 Open WebUI -integraatio** (`open-webui-guide.md`): ammattimainen, ChatGPT:n kaltainen käyttöliittymä
+- **📚 Opetuskäyttöön tarkoitettu muistikirja** (`chainlit_app.ipynb`): vuorovaikutteista oppimateriaalia
 
 ## Pika-aloitus
 
-### 1. Chainlit Chat -sovellus
+### 1. Chainlit-keskustelusovellus
 
 ```cmd
 # Navigate to Module08 directory
 cd Module08
 
 # Start your model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Run Chainlit app (using port 8080 to avoid conflicts)
 chainlit run samples\04\app.py -w --port 8080
@@ -38,12 +38,12 @@ python -m http.server 5173
 
 Avautuu osoitteessa: `http://localhost:5173`
 
-### 3. Open WebUI -asennus
+### 3. Open WebUI -määritys
 
 ```cmd
 # Run Open WebUI with Docker
 docker run -d --name open-webui -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
@@ -52,36 +52,37 @@ Avautuu osoitteessa: `http://localhost:3000`
 
 ## Arkkitehtuurimallit
 
-### Paikallinen vs pilvipohjainen päätösmatriisi
+### Paikallisen ja pilvipalvelun valintamatriisi
 
-| Tilanne | Suositus | Peruste |
-|---------|----------|---------|
-| **Tietosensitiiviset tiedot** | 🏠 Paikallinen (Foundry) | Tiedot eivät koskaan poistu laitteelta |
-| **Monimutkainen päättely** | ☁️ Pilvi (Azure OpenAI) | Pääsy suurempiin malleihin |
-| **Reaaliaikainen chat** | 🏠 Paikallinen (Foundry) | Alhaisempi viive, nopeammat vastaukset |
-| **Dokumenttianalyysi** | 🔄 Hybridi | Paikallinen tiedon poimintaan, pilvi analyysiin |
-| **Koodin generointi** | 🏠 Paikallinen (Foundry) | Yksityisyys + erikoistuneet mallit |
-| **Tutkimustehtävät** | ☁️ Pilvi (Azure OpenAI) | Laaja tietopohja tarpeen |
+| Käyttötapaus | Suositus | Perustelu |
+|----------|----------------|--------|
+| **Tietosuojan kannalta arkaluonteiset tiedot** | 🏠 Paikallinen (Foundry) | Tiedot eivät koskaan poistu laitteesta |
+| **Monimutkainen päättely** | ☁️ Pilvipalvelu (Azure OpenAI) | Käytettävissä suuremmat mallit |
+| **Reaaliaikainen keskustelu** | 🏠 Paikallinen (Foundry) | Pienempi viive ja nopeammat vastaukset |
+| **Asiakirjojen analysointi** | 🔄 Hybridi | Paikallisesti poimintaan, pilvipalvelussa analysointiin |
+| **Koodin generointi** | 🏠 Paikallinen (Foundry) | Tietosuoja + erikoistuneet mallit |
+| **Tutkimustehtävät** | ☁️ Pilvipalvelu (Azure OpenAI) | Tarvitaan laaja tietopohja |
 
-### Teknologiavertailu
+### Teknologioiden vertailu
 
 | Teknologia | Käyttötapaus | Edut | Haitat |
-|------------|--------------|------|--------|
-| **Chainlit** | Python-kehittäjät, nopea prototyyppaus | Helppo asennus, suoratoistotuki | Vain Python |
-| **WebGPU** | Maksimaalinen yksityisyys, offline-tilanteet | Selaimen oma, ei palvelinta tarvitaan | Rajoitettu mallikoko |
-| **Open WebUI** | Tuotantokäyttö, tiimit | Ammattimainen käyttöliittymä, käyttäjähallinta | Vaatii Dockerin |
+|------------|----------|------|------|
+| **Chainlit** | Python-kehittäjät, nopea prototypointi | Helppo käyttöönotto, suoratoiston tuki | Vain Python |
+| **WebGPU** | Mahdollisimman hyvä tietosuoja, offline-käyttö | Natiivi selaimessa, palvelinta ei tarvita | Mallin koko on rajallinen |
+| **Open WebUI** | Tuotantokäyttöönotto, tiimit | Ammattimainen käyttöliittymä, käyttäjien hallinta | Edellyttää Dockeria |
 
-## Esivaatimukset
+## Edellytykset
 
-- **Foundry Local**: Asennettu ja käynnissä ([Lataa](https://aka.ms/foundry-local-installer))
-- **Python**: Versio 3.10+ virtuaaliympäristöllä
-- **Malli**: Vähintään yksi ladattu (`foundry model run phi-4-mini`)
+- **Foundry Local**: Asennettuna ja käynnissä ([Lataa](https://aka.ms/foundry-local-installer))
+- **Python**: 3.11–3.13 virtuaaliympäristössä
+- **Chainlit**: 2.12.0, asennettu komennolla `Module08/requirements.txt`
+- **Malli**: Yhteensopiva paikallinen malli, kuten `qwen3-0.6b`
 - **Selain**: Chrome/Edge WebGPU-tuella demoja varten
-- **Docker**: Open WebUI:lle (valinnainen)
+- **Docker**: Open WebUI:ta varten (valinnainen)
 
-## Asennus ja käyttöönotto
+## Asennus ja määritys
 
-### 1. Python-ympäristön asennus
+### 1. Python-ympäristön määritys
 
 ```cmd
 # Navigate to Module08 directory
@@ -95,32 +96,32 @@ py -m venv .venv
 pip install -r requirements.txt
 ```
 
-### 2. Foundry Local -asennus
+### 2. Foundry Localin määritys
 
 ```cmd
 # Verify Foundry Local installation
 foundry --version
 
 # Start the service
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Verify model is running
-foundry service ps
+foundry status
 ```
 
 ## Esimerkkisovellukset
 
-### Chainlit Chat -sovellus
+### Chainlit-keskustelusovellus
 
 **Ominaisuudet:**
-- 🚀 **Reaaliaikainen suoratoisto**: Tokenit näkyvät niiden generoinnin aikana
-- 🛡️ **Vahva virheenkäsittely**: Sulava heikentyminen ja palautuminen
-- 🎨 **Moderni käyttöliittymä**: Ammattimainen chat-käyttöliittymä valmiina
-- 🔧 **Joustava konfigurointi**: Ympäristömuuttujat ja automaattinen tunnistus
-- 📱 **Responsiivinen suunnittelu**: Toimii sekä työpöydällä että mobiililaitteilla
+- 🚀 **Reaaliaikainen suoratoisto**: Tunnukset tulevat näkyviin sitä mukaa kuin niitä luodaan
+- 🛡️ **Vankka virheenkäsittely**: Hallittu toiminnan heikkeneminen ja palautuminen
+- 🎨 **Moderni käyttöliittymä**: Ammattimainen keskustelukäyttöliittymä heti käyttövalmiina
+- 🔧 **Joustava määritys**: Ympäristömuuttujat ja automaattinen tunnistus
+- 📱 **Mukautuva suunnittelu**: Toimii pöytäkoneilla ja mobiililaitteilla
 
 **Pika-aloitus:**
 ```cmd
@@ -132,7 +133,7 @@ set MODEL=qwen2.5-7b
 chainlit run samples\04\app.py -w --port 8080
 
 # Manual endpoint configuration
-set BASE_URL=http://localhost:51211
+set BASE_URL=http://localhost:<port>
 set API_KEY=your-api-key
 chainlit run samples\04\app.py -w --port 8080
 ```
@@ -140,13 +141,13 @@ chainlit run samples\04\app.py -w --port 8080
 ### WebGPU-selaindemo
 
 **Ominaisuudet:**
-- 🌐 **Selaimen oma AI**: Ei palvelinta tarvitaan, toimii täysin selaimessa
-- ⚡ **WebGPU-kiihdytys**: Laitteistokiihdytys, kun saatavilla
-- 🔒 **Maksimaalinen yksityisyys**: Tiedot eivät koskaan poistu laitteeltasi
+- 🌐 **Selaimessa toimiva tekoäly**: Palvelinta ei tarvita, kaikki toimii suoraan selaimessa
+- ⚡ **WebGPU-kiihdytys**: Laitteistokiihdytys käytettävissä olevilla laitteilla
+- 🔒 **Mahdollisimman hyvä tietosuoja**: Tiedot eivät koskaan poistu laitteestasi
 - 🎯 **Ei asennusta**: Toimii missä tahansa yhteensopivassa selaimessa
-- 🔄 **Sulava varajärjestelmä**: Siirtyy CPU:lle, jos WebGPU ei ole saatavilla
+- 🔄 **Hallittu varatoiminto**: Siirtyy käyttämään suoritinta, jos WebGPU ei ole käytettävissä
 
-**Käynnistys:**
+**Suoritus:**
 ```cmd
 cd samples\04\webgpu-demo
 python -m http.server 5173
@@ -156,47 +157,47 @@ python -m http.server 5173
 ### Open WebUI -integraatio
 
 **Ominaisuudet:**
-- 🎨 **ChatGPT-tyylinen käyttöliittymä**: Ammattimainen, tuttu UI
-- 👥 **Monen käyttäjän tuki**: Käyttäjätilit ja keskusteluhistoria
-- 📁 **Tiedostojen käsittely**: Lataa ja analysoi dokumentteja
-- 🔄 **Mallin vaihto**: Helppo vaihto eri mallien välillä
-- 🐳 **Docker-asennus**: Tuotantovalmis konttiasennus
+- 🎨 **ChatGPT:n kaltainen käyttöliittymä**: Ammattimainen ja tuttu käyttöliittymä
+- 👥 **Usean käyttäjän tuki**: Käyttäjätilit ja keskusteluhistoria
+- 📁 **Tiedostojen käsittely**: Lataa ja analysoi asiakirjoja
+- 🔄 **Mallin vaihtaminen**: Helppo vaihtaa eri mallien välillä
+- 🐳 **Käyttöönotto Dockerilla**: Tuotantokäyttöön valmis kontitettuun ympäristöön perustuva määritys
 
 **Pika-asennus:**
 ```cmd
 docker run -d --name open-webui -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
-## Konfigurointiviite
+## Määritysopas
 
 ### Ympäristömuuttujat
 
-| Muuttuja | Kuvaus | Oletus | Esimerkki |
-|----------|--------|--------|-----------|
-| `MODEL` | Käytettävä mallialias | `phi-4-mini` | `qwen2.5-7b` |
-| `BASE_URL` | Foundry Local -päätepiste | Automaattisesti tunnistettu | `http://localhost:51211` |
-| `API_KEY` | API-avain (valinnainen paikalliselle) | `""` | `your-api-key` |
+| Muuttuja | Kuvaus | Oletusarvo | Esimerkki |
+|----------|-------------|---------|----------|
+| `MODEL` | Käytettävä mallin alias | `phi-4-mini` | `qwen2.5-7b` |
+| `BASE_URL` | Foundry Local -päätepiste | Tunnistetaan automaattisesti | `http://localhost:<port>` |
+| `API_KEY` | API-avain (valinnainen paikallisessa käytössä) | `""` | `your-api-key` |
 
 ## Vianmääritys
 
-### Yleiset ongelmat
+### Yleisiä ongelmia
 
 **Chainlit-sovellus:**
 
 1. **Palvelu ei ole käytettävissä:**
    ```cmd
    # Check Foundry Local status
-   foundry service status
-   foundry service ps
+   foundry server status
+   foundry status
    
-   # Validate API endpoint (note: port 51211)
-   curl http://localhost:51211/v1/models
+   # Validate API endpoint; replace <port> with the value from `foundry server status`.
+   curl http://localhost:<port>/v1/models
    ```
 
-2. **Porttikonfliktit:**
+2. **Porttiristiriidat:**
    ```cmd
    # Check what's using port 8080
    netstat -ano | findstr :8080
@@ -217,20 +218,20 @@ docker run -d --name open-webui -p 3000:8080 \
 
 **WebGPU-demo:**
 
-1. **WebGPU ei tuettu:**
-   - Päivitä Chrome/Edge versioon 113+
+1. **WebGPU ei ole tuettu:**
+   - Päivitä Chrome/tai Edge-versioon 113 tai uudempaan
    - Ota WebGPU käyttöön: `chrome://flags/#enable-unsafe-webgpu`
-   - Tarkista GPU-tila: `chrome://gpu`
-   - Demo siirtyy automaattisesti CPU:lle
+   - Tarkista näytönohjaimen tila: `chrome://gpu`
+   - Demo siirtyy automaattisesti käyttämään suoritinta
 
 2. **Mallin latausvirheet:**
-   - Varmista internet-yhteys mallin latausta varten
-   - Tarkista selaimen konsoli CORS-virheiden varalta
-   - Varmista, että palvelet HTTP:n kautta (ei file://)
+   - Varmista, että internet-yhteys toimii mallin lataamista varten
+   - Tarkista selaimen konsolista CORS-virheet
+   - Varmista, että sisältöä tarjotaan HTTP:n kautta (ei file:-protokollan kautta//)
 
 **Open WebUI:**
 
-1. **Yhteys kielletty:**
+1. **Yhteyttä ei voitu muodostaa:**
    ```cmd
    # Check Docker is running
    docker --version
@@ -245,20 +246,20 @@ docker run -d --name open-webui -p 3000:8080 \
 2. **Mallit eivät näy:**
    ```cmd
    # Verify Foundry Local endpoint
-   curl http://localhost:51211/v1/models
+   curl http://localhost:<port>/v1/models
    
    # Restart Open WebUI
    docker restart open-webui
    ```
 
-### Vahvistuslista
+### Tarkistuslista
 
 ```cmd
 # ✅ 1. Foundry Local Setup
 foundry --version                    # Should show version
-foundry service status               # Should show "running"
+foundry server status               # Should show "running"
 foundry model list                   # Should show loaded models
-curl http://localhost:51211/v1/models  # Should return JSON
+curl http://localhost:<port>/v1/models  # Should return JSON
 
 # ✅ 2. Python Environment  
 python --version                     # Should be 3.10+
@@ -276,26 +277,26 @@ chainlit run samples\04\app.py -w --port 8080  # Should open browser
 ### Suorituskyvyn optimointi
 
 **Chainlit:**
-- Käytä suoratoistoa paremman koetun suorituskyvyn saavuttamiseksi
-- Toteuta yhteyspoolaus korkeaan samanaikaisuuteen
-- Välimuistita mallivastaukset toistuvia kyselyitä varten
-- Seuraa muistinkäyttöä suurten keskusteluhistorioiden kanssa
+- Käytä suoratoistoa, jotta suorituskyky vaikuttaa paremmalta
+- Ota käyttöön yhteyksien yhdistäminen suuren samanaikaisuuden hallintaan
+- Tallenna mallin vastaukset välimuistiin toistuvia kyselyitä varten
+- Seuraa muistinkäyttöä, kun keskusteluhistoria on laaja
 
 **WebGPU:**
-- Käytä WebGPU:ta maksimaalisen yksityisyyden ja nopeuden saavuttamiseksi
-- Toteuta mallin kvantisointi pienempiä malleja varten
-- Käytä Web Workers -työntekijöitä taustaprosessointiin
-- Välimuistita käännetyt mallit selaimen tallennustilaan
+- Käytä WebGPU:ta tietosuojan ja nopeuden maksimoimiseksi
+- Toteuta mallien kvantisointi pienempiä malleja varten
+- Käytä Web Workereita taustakäsittelyyn
+- Tallenna käännetyt mallit selaimen tallennustilaan välimuistiksi
 
 **Open WebUI:**
-- Käytä pysyviä volyymeja keskusteluhistorian tallentamiseen
-- Määritä resurssirajoitukset Docker-kontille
-- Toteuta varmuuskopiointistrategiat käyttäjätietoja varten
-- Aseta käänteinen välityspalvelin SSL-päätteen toteuttamiseksi
+- Käytä pysyviä taltioita keskusteluhistorian tallentamiseen
+- Määritä Docker-kontin resurssirajat
+- Toteuta käyttäjätietojen varmuuskopiointikäytännöt
+- Määritä käänteisvälityspalvelin SSL-yhteyden päättämistä varten
 
 ### Integraatiomallit
 
-**Paikallinen/pilvihybridi:**
+**Paikallinen hybridi/Pilvipalvelu:**
 ```python
 # Route based on complexity and privacy requirements
 async def intelligent_routing(prompt: str, metadata: dict):
@@ -307,7 +308,7 @@ async def intelligent_routing(prompt: str, metadata: dict):
         return await foundry_local_completion(prompt)  # Default local
 ```
 
-**Monimodaalinen putkisto:**
+**Monimuotoinen käsittelyputki:**
 ```python
 # Combine different AI capabilities
 async def analyze_document(file_path: str):
@@ -326,40 +327,42 @@ async def analyze_document(file_path: str):
 
 ## Tuotantokäyttöönotto
 
-### Tietoturva
+### Tietoturvaan liittyviä huomioita
 
-- **API-avaimet**: Käytä ympäristömuuttujia, älä koskaan kovakoodaa
-- **Verkko**: Käytä HTTPS:ää tuotannossa, harkitse VPN:ää tiimin käyttöön
-- **Pääsynhallinta**: Toteuta autentikointi Open WebUI:lle
-- **Tietosuoja**: Tarkista, mitkä tiedot pysyvät paikallisina ja mitkä menevät pilveen
+- **API-avaimet**: Käytä ympäristömuuttujia, älä koskaan kirjoita avaimia suoraan koodiin
+- **Verkko**: Käytä tuotannossa HTTPS-yhteyttä ja harkitse VPN-yhteyttä tiimin käyttöön
+- **Käyttöoikeuksien hallinta**: Ota käyttöön Open WebUI:n todennus
+- **Tietosuoja**: Tarkista, mitkä tiedot pysyvät paikallisina ja mitkä siirtyvät pilvipalveluun
 - **Päivitykset**: Pidä Foundry Local ja kontit ajan tasalla
 
-### Seuranta ja ylläpito
+### Valvonta ja ylläpito
 
-- **Terveystarkistukset**: Toteuta päätepisteiden seuranta
-- **Lokit**: Keskitetty lokien hallinta kaikista komponenteista
-- **Metrikka**: Seuraa vasteaikoja, virheprosentteja, resurssien käyttöä
-- **Varmuuskopiointi**: Säännöllinen keskustelutietojen ja konfiguraatioiden varmuuskopiointi
+- **Kuntotarkistukset**: Ota käyttöön päätepisteiden valvonta
+- **Lokitus**: Keskitä kaikkien komponenttien lokit
+- **Mittarit**: Seuraa vasteaikoja, virhetiheyksiä ja resurssien käyttöä
+- **Varmuuskopiointi**: Varmuuskopioi keskustelutiedot ja määritykset säännöllisesti
 
 ## Viitteet ja resurssit
 
-### Dokumentaatio
-- [Chainlit-dokumentaatio](https://docs.chainlit.io/) - Täydellinen kehysopas
-- [Foundry Local -dokumentaatio](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) - Microsoftin viralliset ohjeet
-- [ONNX Runtime Web](https://onnxruntime.ai/docs/get-started/with-javascript/web.html) - WebGPU-integraatio
-- [Open WebUI -dokumentaatio](https://docs.openwebui.com/) - Edistynyt konfigurointi
+### Ohjeet
+- [Chainlit-dokumentaatio](https://docs.chainlit.io/) – Kattava kehysopas
+- [Foundry Local -dokumentaatio](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) – Microsoftin viralliset ohjeet
+- [ONNX Runtime Web](https://onnxruntime.ai/docs/get-started/with-javascript/web.html) – WebGPU-integraatio
+- [Open WebUI -dokumentaatio](https://docs.openwebui.com/) – Edistynyt määritys
 
 ### Esimerkkitiedostot
-- [`app.py`](../../../../../Module08/samples/04/app.py) - Tuotantovalmiit Chainlit-sovellukset
-- [`chainlit_app.ipynb`](./chainlit_app.ipynb) - Opetuksellinen muistikirja
-- [`webgpu-demo/`](../../../../../Module08/samples/04/webgpu-demo) - Selaimessa toimiva AI-päättely
-- [`open-webui-guide.md`](./open-webui-guide.md) - Täydellinen Open WebUI -asennus
+- [`app.py`](../../../../../Module08/samples/04/app.py) – Tuotantokäyttöön tarkoitettu Chainlit-sovellus
+- [`chainlit_app.ipynb`](./chainlit_app.ipynb) – Opetuskäyttöön tarkoitettu muistikirja
+- [`webgpu-demo/`](../../../../../Module08/samples/04/webgpu-demo) – Selainpohjainen tekoälypäättely
+- [`open-webui-guide.md`](./open-webui-guide.md) – Open WebUI:n täydellinen määritys
 
-### Liittyvät esimerkit
-- [Session 4 -dokumentaatio](../../04.CuttingEdgeModels.md) - Täydellinen session opas
-- [Foundry Local -esimerkit](https://github.com/microsoft/foundry-local/tree/main/samples) - Viralliset esimerkit
+### Aiheeseen liittyvät esimerkit
+- [Istunnon 4 dokumentaatio](../../04.CuttingEdgeModels.md) – Istunnon täydellinen opas
+- [Foundry Local -esimerkit](https://github.com/microsoft/foundry-local/tree/main/samples) – Viralliset esimerkit
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
