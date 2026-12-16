@@ -1,10 +1,10 @@
-# Multi-Agent Orchestration System - Foundry Local
+# Systém orchestrácie viacerých agentov – Foundry Local
 
-Pokročilý systém viacerých agentov poháňaný Microsoft Foundry Local, ktorý demonštruje koordináciu inteligentných agentov, špecializované delegovanie úloh a vzory spolupráce pri riešení problémov.
+Pokročilý systém viacerých agentov založený na Microsoft Foundry Local, ktorý predstavuje inteligentnú koordináciu agentov, delegovanie špecializovaných úloh a vzory kolaboratívneho riešenia problémov.
 
 ## Prehľad
 
-Táto ukážka predstavuje, ako vytvoriť sofistikované systémy AI agentov pomocou Foundry Local, implementujúc oficiálne vzory Microsoftu pre volanie funkcií, orchestráciu agentov a spolupracujúce AI pracovné postupy.
+Táto ukážka demonštruje, ako vytvárať sofistikované systémy agentov umelej inteligencie pomocou Foundry Local a implementovať oficiálne vzory spoločnosti Microsoft pre volanie funkcií, orchestráciu agentov a kolaboratívne pracovné postupy umelej inteligencie.
 
 ## Architektúra
 
@@ -31,45 +31,45 @@ Táto ukážka predstavuje, ako vytvoriť sofistikované systémy AI agentov pom
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-## Kľúčové vlastnosti
+## Kľúčové funkcie
 
-### 🤖 **Koordinácia inteligentných agentov**
+### 🤖 **Inteligentná koordinácia agentov**
 - Dynamická analýza úloh a výber agentov
-- Automatické rozdelenie pracovnej záťaže
+- Automatické rozdeľovanie pracovnej záťaže
 - Agregácia a syntéza výsledkov
 - Protokoly komunikácie medzi agentmi
 
 ### 🔧 **Špecializované typy agentov**
-- **Code Expert**: Programovanie, ladenie, kontrola kódu
-- **Data Analyst**: Spracovanie dát, vizualizácia, analýza
-- **Research Assistant**: Zber informácií, sumarizácia
-- **Writing Specialist**: Tvorba obsahu, úpravy, dokumentácia
-- **Problem Solver**: Komplexné uvažovanie, rozhodovanie
+- **Odborník na kód**: Programovanie, ladenie, kontrola kódu
+- **Analytik údajov**: Spracovanie údajov, vizualizácia, poznatky
+- **Výskumný asistent**: Zhromažďovanie informácií, sumarizácia
+- **Špecialista na písanie**: Tvorba obsahu, úpravy, dokumentácia
+- **Riešiteľ problémov**: Komplexné uvažovanie, rozhodovanie
 
 ### ⚡ **Pokročilé volanie funkcií**
-- Vzory volania funkcií Microsoft Foundry Local
+- Vzory volania funkcií v Microsoft Foundry Local
 - Typovo bezpečné definície nástrojov
 - Automatická validácia parametrov
-- Riešenie chýb a obnova
-- Prepojenie a skladanie nástrojov
+- Spracovanie chýb a obnova
+- Reťazenie a skladanie nástrojov
 
 ### 🎯 **Inteligentné smerovanie úloh**
 - Klasifikácia a analýza zámerov
-- Zladenie schopností agentov
-- Optimalizácia záťaže
-- Riešenie záložných a redundantných situácií
+- Priraďovanie schopností agentov
+- Vyvažovanie záťaže a optimalizácia
+- Spracovanie náhradných riešení a redundancie
 
 ## Predpoklady
 
-### Požiadavky na systém
-- **Python**: 3.9+ s podporou asyncio
-- **Pamäť**: Odporúča sa 16GB+ pre viacerých agentov
-- **Úložisko**: 15GB+ pre viaceré modely
-- **CPU/GPU**: Viacjadrový procesor, odporúča sa GPU
+### Systémové požiadavky
+- **Python**: 3.11–3.13 s podporou asyncio
+- **Pamäť**: Pre viacero agentov sa odporúča aspoň 16 GB
+- **Úložisko**: Aspoň 15 GB pre viacero modelov
+- **Procesor/Grafický procesor**: Viacjadrový procesor, odporúča sa grafický procesor
 
 ### Závislosti
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
 ### Nastavenie Foundry Local
@@ -78,15 +78,12 @@ pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# Download recommended models for agents
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# The SDK resolves, downloads, and loads each selected catalog alias when the sample starts.
 ```
 
-## Rýchly štart
+## Rýchly začiatok
 
-### 1. Základný pracovný postup viacerých agentov
+### 1. Základný pracovný postup s viacerými agentmi
 ```python
 from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 
@@ -94,8 +91,8 @@ from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 orchestrator = AgentOrchestrator()
 
 # Add specialized agents
-await orchestrator.add_agent(CodeAgent("phi-4-mini"))
-await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
+await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
+await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
 
 # Execute a complex task
 result = await orchestrator.execute_task(
@@ -208,9 +205,9 @@ orchestrator.register_tools(tools)
     └── test_integration.py    # Integration tests
 ```
 
-## Detailný pohľad na typy agentov
+## Podrobný prehľad typov agentov
 
-### 1. Agent Code Expert
+### 1. Agent – odborník na kód
 ```python
 class CodeAgent(BaseAgent):
     """Expert in programming, debugging, and code review."""
@@ -233,7 +230,7 @@ class CodeAgent(BaseAgent):
         """Perform comprehensive code review."""
 ```
 
-### 2. Agent Research Assistant
+### 2. Agent – výskumný asistent
 ```python
 class ResearchAgent(BaseAgent):
     """Specialized in information gathering and analysis."""
@@ -256,7 +253,7 @@ class ResearchAgent(BaseAgent):
         """Verify factual claims."""
 ```
 
-### 3. Agent Data Analyst
+### 3. Agent na analýzu údajov
 ```python
 class DataAgent(BaseAgent):
     """Expert in data processing and analysis."""
@@ -355,24 +352,36 @@ def define_foundry_tools():
     ]
 
 # Integration with Foundry Local
+from foundry_local_sdk import Configuration, FoundryLocalManager
+
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-09"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+
 async def setup_function_calling():
     tools = define_foundry_tools()
     
-    # Configure Foundry Local for function calling
-    client = openai.OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
+    # Use the resolved variant ID for OpenAI-compatible requests.
+    client = openai.AsyncOpenAI(
+        base_url=f"{manager.urls[0]}/v1",
+        api_key="none"
     )
     
     # Use tools in conversation
     response = await client.chat.completions.create(
-        model=manager.get_model_info("phi-4-mini").id,
+        model=model.id,
         messages=[
             {"role": "user", "content": "Analyze this Python code for quality issues"}
         ],
         tools=[{"type": "function", "function": tool} for tool in tools],
         tool_choice="auto"
     )
+    await client.close()
+
+# After all calls finish: manager.stop_web_service(); model.unload(); manager.close()
 ```
 
 ## Pokročilé funkcie koordinácie
@@ -428,10 +437,10 @@ class QualityController:
 ```python
 # Distribute models across agents for optimal resource usage
 model_allocation = {
-    "code_tasks": "phi-4-mini",
-    "research_tasks": "qwen2.5-coder-0.5b", 
+    "code_tasks": "qwen3-0.6b",
+    "research_tasks": "qwen2.5-0.5b",
     "analysis_tasks": "phi-3.5-mini",
-    "general_tasks": "phi-4-mini"
+    "general_tasks": "qwen3-0.6b"
 }
 
 orchestrator.configure_model_allocation(model_allocation)
@@ -472,8 +481,8 @@ async def software_development_workflow():
     
     # Initialize orchestrator with specialized agents
     orchestrator = AgentOrchestrator()
-    await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
-    await orchestrator.add_agent(CodeAgent("phi-4-mini"))
+    await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
+    await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
     await orchestrator.add_agent(DataAgent("phi-3.5-mini"))
     
     # Define the development task
@@ -522,7 +531,7 @@ async def comprehensive_research():
     return final_report
 ```
 
-### Príklad 3: Riešenie problémov
+### Príklad 3: Sedenie na riešenie problémov
 ```python
 async def collaborative_problem_solving():
     """Multi-agent collaborative problem solving."""
@@ -562,13 +571,13 @@ async def collaborative_problem_solving():
 # Configure individual agents
 agent_configs = {
     "CodeAgent": {
-        "model": "phi-4-mini",
+        "model": "qwen3-0.6b",
         "temperature": 0.3,
         "max_tokens": 2000,
         "specialization_level": "expert"
     },
     "ResearchAgent": {
-        "model": "qwen2.5-coder-0.5b",
+        "model": "qwen2.5-0.5b",
         "temperature": 0.7,
         "max_tokens": 1500,
         "research_depth": "comprehensive"
@@ -622,48 +631,52 @@ print(f"Factual Accuracy: {quality_report.accuracy_score}")
 print(f"Completeness: {quality_report.completeness_score}")
 ```
 
-## Výsledky učenia
+## Čo sa naučíte
 
-Po dokončení tejto ukážky budete rozumieť:
+Po dokončení tejto ukážky budete rozumieť týmto témam:
 
-1. **Architektúre systému viacerých agentov**
+1. **Architektúra systému viacerých agentov**
    - Vzory koordinácie agentov
-   - Stratégie rozdelenia úloh
+   - Stratégie rozdeľovania úloh
    - Techniky syntézy výsledkov
-   - Správa kontextu medzi agentmi
+   - Správa kontextu naprieč agentmi
 
-2. **Integrácii Microsoft Foundry Local**
+2. **Integrácia Microsoft Foundry Local**
    - Implementácia volania funkcií
    - Vzory integrácie nástrojov
    - Orchestrácia viacerých modelov
    - Optimalizácia výkonu
 
-3. **Pokročilej AI orchestrácii**
+3. **Pokročilá orchestrácia umelej inteligencie**
    - Návrh a vykonávanie pracovných postupov
    - Mechanizmy zabezpečenia kvality
-   - Riešenie chýb a obnova
-   - Úvahy o škálovateľnosti
+   - Spracovanie chýb a obnova
+   - Aspekty škálovateľnosti
 
-4. **Návrhu produkčného systému**
+4. **Návrh produkčného systému**
    - Monitorovanie a analytika
    - Správa konfigurácie
-   - Najlepšie postupy bezpečnosti
+   - Osvedčené bezpečnostné postupy
    - Ladenie výkonu
 
 ## Ďalšie kroky
 
-- **Ukážka 10**: Foundry Local ako integrácia nástrojov
+- **Ukážka 10**: Integrácia Foundry Local ako nástroja
 - **Pokročilé témy**: Vývoj vlastných agentov
 - **Škálovanie**: Distribuované systémy agentov
-- **Integrácia**: Integrácia pracovných postupov v podnikoch
+- **Integrácia**: Integrácia s podnikovými pracovnými postupmi
 
 ## Prispievanie
 
-Pozrite si hlavné pokyny v repozitári pre inštrukcie k prispievaniu.
+Pokyny na prispievanie nájdete v hlavných pokynoch k úložisku.
 
 ## Licencia
 
-Táto ukážka nasleduje rovnakú licenciu ako projekt Microsoft Foundry Local.
+Táto ukážka sa riadi rovnakou licenciou ako projekt Microsoft Foundry Local.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

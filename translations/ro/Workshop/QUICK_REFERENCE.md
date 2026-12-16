@@ -1,15 +1,15 @@
-# Mostre Workshop - Carte de Referință Rapidă
+# Exemple pentru workshopuri - fișă de referință rapidă
 
 **Ultima actualizare**: 8 octombrie 2025
 
 ---
 
-## 🚀 Start Rapid
+## 🚀 Pornire rapidă
 
 ```bash
 # 1. Ensure Foundry Local is running
-foundry service status
-foundry model run phi-4-mini
+foundry server status
+foundry run qwen3-0.6b
 
 # 2. Install dependencies
 pip install -r Workshop/requirements.txt
@@ -21,52 +21,55 @@ python -m session01.chat_bootstrap "What is edge AI?"
 
 ---
 
-## 📂 Prezentare Generală a Mostrelor
+## 📂 Prezentare generală a exemplelor
 
-| Sesiune | Mostră | Scop | Timp |
-|---------|--------|------|------|
-| 01 | `chat_bootstrap.py` | Chat de bază + streaming | ~30s |
-| 02 | `rag_pipeline.py` | RAG cu embeddings | ~45s |
-| 02 | `rag_eval_ragas.py` | Evaluare RAG | ~60s |
-| 03 | `benchmark_oss_models.py` | Benchmarking modele | ~2m |
-| 04 | `model_compare.py` | SLM vs LLM | ~45s |
-| 05 | `agents_orchestrator.py` | Sistem multi-agent | ~60s |
-| 06 | `models_router.py` | Rutare intenții | ~45s |
-| 06 | `models_pipeline.py` | Pipeline multi-pas | ~60s |
+| Sesiune | Exemplu | Scop | Durată |
+|---------|--------|---------|------|
+| 01 | `chat_bootstrap.py` | Conversație de bază + transmitere în flux | ~30 s |
+| 02 | `rag_pipeline.py` | RAG cu încorporări | ~45 s |
+| 02 | `rag_eval_ragas.py` | Evaluare RAG | ~60 s |
+| 03 | `benchmark_oss_models.py` | Evaluarea comparativă a modelelor | ~2 min |
+| 04 | `model_compare.py` | SLM vs. LLM | ~45 s |
+| 05 | `agents_orchestrator.py` | Sistem cu mai mulți agenți | ~60 s |
+| 06 | `models_router.py` | Rutarea intențiilor | ~45 s |
+| 06 | `models_pipeline.py` | Flux cu mai mulți pași | ~60 s |
 
 ---
 
-## 🛠️ Variabile de Mediu
+## 🛠️ Variabile de mediu
 
 ### Esențiale
 ```bash
 # Choose model
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
-# Override endpoint (optional)
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Connect to an existing service (optional)
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
+
+# Or bind the local SDK service to a custom port
+set FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Show token usage
 set SHOW_USAGE=1
 ```
 
-### Specifice Sesiunii
+### Specifice sesiunii
 ```bash
 # Session 02: RAG
 set RAG_QUESTION="What is local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 
 # Session 03: Benchmarking
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 set BENCH_STREAM=1
 
 # Session 04: Comparison
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 
 # Session 05: Agents
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_QUESTION="Why use edge AI?"
 
 # Session 06: Pipeline
@@ -75,7 +78,7 @@ set PIPELINE_TASK="Your task here"
 
 ---
 
-## ✅ Validare & Testare
+## ✅ Validare și testare
 
 ```bash
 # Validate syntax and imports
@@ -95,38 +98,38 @@ python scripts/test_samples.py --verbose
 
 ## 🐛 Depanare
 
-### Eroare de Conexiune
+### Eroare de conexiune
 ```bash
 # Check Foundry Local
-foundry service status
+foundry server status
 
 # Start if needed
-foundry service start
-foundry model run phi-4-mini
+foundry server start
+foundry run qwen3-0.6b
 ```
 
-### Eroare de Import
+### Eroare la import
 ```bash
 # Install missing dependencies
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 
 # Or install all
 pip install -r Workshop/requirements.txt
 ```
 
-### Modelul Nu a Fost Găsit
+### Modelul nu a fost găsit
 ```bash
 # List available models
-foundry model ls
+foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 ```
 
-### Performanță Lentă
+### Performanță lentă
 ```bash
 # Use smaller model
-set FOUNDRY_LOCAL_ALIAS=qwen2.5-0.5b
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
 # Reduce benchmark rounds
 set BENCH_ROUNDS=1
@@ -134,9 +137,9 @@ set BENCH_ROUNDS=1
 
 ---
 
-## 📖 Modele Comune
+## 📖 Modele uzuale
 
-### Chat de Bază
+### Conversație de bază
 ```python
 from workshop_utils import chat_once
 
@@ -148,7 +151,7 @@ text, usage = chat_once(
 )
 ```
 
-### Obține Client
+### Obținerea clientului
 ```python
 from workshop_utils import get_client
 
@@ -158,17 +161,17 @@ manager, client, model_id = get_client(
 )
 ```
 
-### Gestionarea Erorilor
+### Gestionarea erorilor
 ```python
 try:
     manager, client, model_id = get_client(alias)
 except Exception as e:
     print(f"[ERROR] Failed: {e}")
-    print("[INFO] Check: foundry service status")
+    print("[INFO] Check: foundry server status")
     sys.exit(1)
 ```
 
-### Streaming
+### Transmitere în flux
 ```python
 stream = client.chat.completions.create(
     model=model_id,
@@ -183,60 +186,61 @@ for chunk in stream:
 
 ---
 
-## 📊 Selectarea Modelului
+## 📊 Selectarea modelului
 
-| Model | Dimensiune | Cel Mai Bun Pentru | Viteză |
-|-------|------------|--------------------|-------|
-| `qwen2.5-0.5b` | 0.5B | Clasificare rapidă | ⚡⚡⚡ |
-| `qwen2.5-coder-0.5b` | 0.5B | Generare rapidă de cod | ⚡⚡⚡ |
-| `gemma-2-2b` | 2B | Scriere creativă | ⚡⚡ |
-| `phi-3.5-mini` | 3.5B | Cod, refactorizare | ⚡⚡ |
-| `phi-4-mini` | 4B | General, sumarizare | ⚡⚡ |
+| Model | Dimensiune | Potrivit pentru | Viteză |
+|-------|------|----------|-------|
+| `qwen2.5-0.5b` | 0,5B | Clasificare rapidă | ⚡⚡⚡ |
+| `qwen2.5-coder-0.5b` | 0,5B | Generare rapidă de cod | ⚡⚡⚡ |
+| `qwen3-1.7b` | 1,7B | Scriere creativă | ⚡⚡ |
+| `phi-3.5-mini` | 3,5B | Cod, refactorizare | ⚡⚡ |
+| `qwen3-0.6b` | 0,6B | Uz general, rezumate | ⚡⚡⚡ |
+| `phi-4-mini` | 4B | Uz general, rezumate | ⚡⚡ |
 | `qwen2.5-7b` | 7B | Raționament complex | ⚡ |
 
 ---
 
 ## 🔗 Resurse
 
-- **Documentație SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- **Referință Rapidă**: `Workshop/FOUNDRY_SDK_QUICKREF.md`
+- **Documentația SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **Ghid rapid**: `Workshop/FOUNDRY_SDK_QUICKREF.md`
 
 ---
 
 ## 💡 Sfaturi
 
-1. **Cache pentru clienți**: `workshop_utils` face caching pentru tine
-2. **Folosește modele mai mici**: Începe cu `qwen2.5-0.5b` pentru testare
-3. **Activează statistici de utilizare**: Setează `SHOW_USAGE=1` pentru a urmări token-urile
-4. **Procesare în loturi**: Procesează mai multe prompturi secvențial
-5. **Redu max_tokens**: Scade latența pentru răspunsuri rapide
+1. **Puneți clienții în cache**: `workshop_utils` păstrează cache-urile pentru dvs.
+2. **Folosiți modele mai mici**: Începeți cu `qwen3-0.6b` pentru testare
+3. **Activați statisticile de utilizare**: Setați `SHOW_USAGE=1` pentru a urmări tokenurile
+4. **Procesare în loturi**: Procesați mai multe solicitări secvențial
+5. **Valoare mai mică pentru max_tokens**: Reduce latența pentru răspunsuri rapide
 
 ---
 
-## 🎯 Fluxuri de Lucru Mostre
+## 🎯 Fluxuri de lucru exemplificative
 
-### Testează Tot
+### Testați totul
 ```bash
 python scripts/validate_samples.py
 python scripts/test_samples.py --quick
 ```
 
-### Benchmarking Modele
+### Evaluați comparativ modelele
 ```bash
 cd samples
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 python -m session03.benchmark_oss_models
 ```
 
-### Pipeline RAG
+### Flux RAG
 ```bash
 cd samples
 set RAG_QUESTION="What is RAG?"
 python -m session02.rag_pipeline
 ```
 
-### Sistem Multi-Agent
+### Sistem cu mai mulți agenți
 ```bash
 cd samples
 set AGENT_QUESTION="Why edge AI for healthcare?"
@@ -245,18 +249,18 @@ python -m session05.agents_orchestrator
 
 ---
 
-**Ajutor Rapid**: Rulează orice mostră cu `--help` din directorul `samples` sau verifică docstring-ul:
+**Ajutor rapid**: Rulați orice exemplu cu `--help` din directorul `samples` sau consultați docstring-ul:
 ```bash
 python -c "import session01.chat_bootstrap; help(session01.chat_bootstrap)"
 ```
 
 ---
 
-**Toate mostrele actualizate în octombrie 2025 cu cele mai bune practici Foundry Local SDK** ✨
+**Toate exemplele au fost actualizate în octombrie 2025, conform celor mai bune practici pentru Foundry Local SDK** ✨
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa maternă ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

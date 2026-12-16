@@ -1,38 +1,38 @@
-# Foundry Local като интеграция на инструменти
+# Интегриране на Foundry Local като инструменти
 
-Изчерпателна рамка за интегриране на Microsoft Foundry Local като извикваеми инструменти в по-големи приложения, следвайки официалните модели на Microsoft за интеграция на инструменти с AI.
+Изчерпателна рамка за интегриране на Microsoft Foundry Local като извикваеми инструменти в по-големи приложения, следвайки официалните модели на Microsoft за интеграция на ИИ чрез инструменти.
 
 ## Общ преглед
 
-Този пример демонстрира как да се предоставят модели на Foundry Local като многократно използваеми инструменти, които могат да бъдат интегрирани в съществуващи приложения, работни процеси и среди за разработка. Той показва препоръчаните от Microsoft модели за интеграция на инструменти и извикване на функции.
+Този пример показва как моделите на Foundry Local да бъдат предоставяни като инструменти за многократна употреба, които могат да се интегрират в съществуващи приложения, работни процеси и среди за разработка. Представени са препоръчителните от Microsoft модели за интегриране на инструменти и извикване на функции.
 
-## Основни концепции
+## Основни понятия
 
-### 🔧 **Архитектура, ориентирана към инструменти**
+### 🔧 **Архитектура с приоритет на инструментите**
 - Модели на Foundry Local като извикваеми функции
 - Стандартизирани интерфейси и схеми за инструменти
 - Безпроблемна интеграция със съществуващи кодови бази
-- Типово безопасни дефиниции и валидиране на инструменти
+- Типобезопасни дефиниции и валидиране на инструменти
 
 ### ⚡ **Модели за извикване на функции**
-- Имплементация на извикване на функции в Microsoft Foundry Local
-- Дефиниции на инструменти, съвместими с OpenAI
-- Автоматична валидиране и конвертиране на параметри
-- Управление на грешки и форматиране на отговори
+- Реализация на извикването на функции в Microsoft Foundry Local
+- Съвместими с OpenAI дефиниции на инструменти
+- Автоматично валидиране и преобразуване на параметри
+- Обработка на грешки и форматиране на отговори
 
 ### 🔌 **Рамки за интеграция**
-- **Интеграция с LangChain**: Нативна поддръжка на инструменти в LangChain
+- **Интеграция с LangChain**: Вградена поддръжка на инструменти в LangChain
 - **Semantic Kernel**: Функции на Microsoft Semantic Kernel
-- **REST API**: Инструменти, базирани на HTTP крайни точки
-- **CLI инструменти**: Интеграция с команден ред
+- **REST API**: Крайни точки за инструменти, базирани на HTTP
+- **CLI инструменти**: Интеграция с интерфейс на командния ред
 - **Jupyter Notebooks**: Интерактивни инструменти за разработка
 
-### 🎯 **Модели за използване**
+### 🎯 **Модели на употреба**
 - Инструменти за анализ и генериране на код
-- Обработка и обобщение на съдържание
+- Обработка и обобщаване на съдържание
 - Анализ и визуализация на данни
-- Изследване и извличане на информация
-- Системи за подпомагане на вземане на решения
+- Проучване и извличане на информация
+- Системи за подпомагане на вземането на решения
 
 ## Архитектура
 
@@ -66,23 +66,23 @@
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-## Предварителни условия
+## Предварителни изисквания
 
 ### Системни изисквания
-- **Python**: 3.9+ с поддръжка на asyncio
+- **Python**: 3.11–3.13 с поддръжка на asyncio
 - **Node.js**: v18+ (за интеграции с JavaScript)
-- **Памет**: Препоръчително 12GB+
-- **Съхранение**: 10GB+ за модели и инструменти
+- **Памет**: Препоръчват се 12 GB или повече
+- **Хранилище**: 10 GB или повече за модели и инструменти
 
 ### Основни зависимости
 ```bash
-pip install foundry-local-sdk openai langchain semantic-kernel fastapi uvicorn typer rich
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" langchain semantic-kernel fastapi uvicorn typer rich
 ```
 
-### Специфични зависимости за рамки
+### Зависимости, специфични за рамката
 ```bash
 # LangChain integration
-pip install langchain-openai langchain-community
+pip install langchain-openai
 
 # Semantic Kernel integration  
 pip install semantic-kernel
@@ -104,7 +104,7 @@ from foundry_tools import FoundryTool, FoundryToolRegistry
 @FoundryTool(
     name="code_analyzer",
     description="Analyze code quality and suggest improvements",
-    model="phi-4-mini"
+    model="qwen3-0.6b"
 )
 async def analyze_code(code: str, language: str = "python") -> dict:
     """Analyze code and return quality metrics and suggestions."""
@@ -129,7 +129,7 @@ from foundry_tools.langchain import FoundryLangChainTool
 class CodeAnalyzerTool(FoundryLangChainTool):
     name = "code_analyzer"
     description = "Analyze code quality using Foundry Local"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     async def _arun(self, code: str, language: str = "python") -> str:
         return await self.foundry_call({
@@ -137,15 +137,19 @@ class CodeAnalyzerTool(FoundryLangChainTool):
             "language": language
         })
 
-# Use with LangChain agents
-from langchain.agents import initialize_agent, AgentType
+# Use with a LangChain 1.x agent
+from langchain.agents import create_agent
+from langchain_openai import ChatOpenAI
 
-tools = [CodeAnalyzerTool()]
-agent = initialize_agent(
-    tools=tools,
-    llm=None,  # Uses Foundry Local
-    agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION
+llm = ChatOpenAI(
+    model=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    base_url="http://localhost:<port>/v1",
+    api_key="none",
 )
+agent = create_agent(model=llm, tools=[CodeAnalyzerTool()])
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze: def hello(): print('world')"}]
+})
 ```
 
 ### 3. Интеграция с REST API
@@ -234,7 +238,7 @@ from typing import List, Dict, Any
 @FoundryTool(
     name="summarize_content",
     description="Summarize long-form content into key points",
-    model="phi-4-mini",
+    model="qwen3-0.6b",
     parameters={
         "content": {"type": "string", "description": "Content to summarize"},
         "max_points": {"type": "integer", "description": "Maximum summary points", "default": 5},
@@ -277,7 +281,7 @@ class CodeAnalysisTool(BaseFoundryTool):
     
     name = "advanced_code_analyzer"
     description = "Perform comprehensive code analysis"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     def __init__(self):
         super().__init__()
@@ -316,7 +320,7 @@ class CodeAnalysisTool(BaseFoundryTool):
         pass
 ```
 
-### 3. Инструменти за стрийминг
+### 3. Инструменти с поточно предаване
 ```python
 from foundry_tools import StreamingFoundryTool
 from typing import AsyncGenerator
@@ -324,7 +328,7 @@ from typing import AsyncGenerator
 @StreamingFoundryTool(
     name="code_generator",
     description="Generate code with real-time streaming",
-    model="qwen2.5-coder-0.5b"
+    model="qwen2.5-0.5b"
 )
 async def generate_code(
     specification: str,
@@ -369,39 +373,31 @@ async def generate_code(
 
 ### Интеграция с LangChain
 ```python
-from langchain.agents import AgentExecutor, create_openai_functions_agent
-from langchain.prompts import ChatPromptTemplate
+from langchain.agents import create_agent
 from foundry_tools.langchain import FoundryToolkit
 
 # Create Foundry-powered toolkit
 toolkit = FoundryToolkit()
-toolkit.add_tool("code_analyzer", model="phi-4-mini")
+toolkit.add_tool("code_analyzer", model="qwen3-0.6b")
 toolkit.add_tool("content_summarizer", model="qwen2.5-0.5b") 
 toolkit.add_tool("research_assistant", model="phi-3.5-mini")
 
-# Create agent with Foundry tools
-prompt = ChatPromptTemplate.from_messages([
-    ("system", "You are a helpful assistant with access to Foundry Local tools."),
-    ("user", "{input}"),
-    ("assistant", "{agent_scratchpad}")
-])
-
-agent = create_openai_functions_agent(
-    llm=toolkit.get_llm(),  # Uses Foundry Local as LLM
+# Create a LangChain 1.x agent with Foundry tools
+agent = create_agent(
+    model=toolkit.get_llm(),  # Uses Foundry Local as LLM
     tools=toolkit.get_tools(),
-    prompt=prompt
+    system_prompt="You are a helpful assistant with access to Foundry Local tools.",
 )
 
-agent_executor = AgentExecutor(agent=agent, tools=toolkit.get_tools())
-
 # Use the agent
-result = await agent_executor.ainvoke({
-    "input": "Analyze this Python code and summarize any issues you find"
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze this Python code and summarize any issues you find"}]
 })
 ```
 
-### Интеграция с Semantic Kernel
+### Интеграция със Semantic Kernel
 ```python
+from openai import AsyncOpenAI
 from semantic_kernel import Kernel
 from semantic_kernel.connectors.ai.open_ai import OpenAIChatCompletion
 from foundry_tools.semantic_kernel import FoundryKernelPlugin
@@ -409,28 +405,27 @@ from foundry_tools.semantic_kernel import FoundryKernelPlugin
 # Initialize kernel with Foundry Local
 kernel = Kernel()
 
-# Add Foundry Local as chat service
+# Add Foundry Local as chat service through its OpenAI-compatible endpoint
 foundry_service = OpenAIChatCompletion(
     service_id="foundry_chat",
-    ai_model_id="phi-4-mini",
-    api_key="not-needed",
-    base_url="http://localhost:5273/v1"
+    ai_model_id=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    async_client=AsyncOpenAI(base_url="http://localhost:<port>/v1", api_key="none"),
 )
 kernel.add_service(foundry_service)
 
 # Create and add Foundry plugin
 foundry_plugin = FoundryKernelPlugin()
-foundry_plugin.add_function("analyze_code", model="phi-4-mini")
+foundry_plugin.add_function("analyze_code", model="qwen3-0.6b")
 foundry_plugin.add_function("summarize_text", model="qwen2.5-0.5b")
 
 kernel.add_plugin(foundry_plugin, plugin_name="foundry_tools")
 
 # Use in Semantic Kernel workflows
 result = await kernel.invoke(
-    "foundry_tools", 
-    "analyze_code",
+    plugin_name="foundry_tools",
+    function_name="analyze_code",
     code="def hello(): print('world')",
-    language="python"
+    language="python",
 )
 ```
 
@@ -488,7 +483,7 @@ async def health_check():
     }
 ```
 
-### Интеграция с команден ред
+### Интеграция с командния ред
 ```python
 import typer
 from rich.console import Console
@@ -563,7 +558,7 @@ if __name__ == "__main__":
 
 ## Разширени модели
 
-### 1. Композиция на инструменти
+### 1. Композиране на инструменти
 ```python
 from foundry_tools import CompositeFoundryTool
 
@@ -586,7 +581,7 @@ async def comprehensive_code_review(code: str, language: str = "python") -> Dict
     return await call_tool("analysis_synthesizer", analyses=analyses)
 ```
 
-### 2. Инструменти, осъзнаващи контекста
+### 2. Инструменти с отчитане на контекста
 ```python
 from foundry_tools.context import ContextAwareFoundryTool
 
@@ -612,7 +607,7 @@ class ProjectAnalyzerTool(ContextAwareFoundryTool):
         pass
 ```
 
-### 3. Свързване на инструменти
+### 3. Свързване на инструменти във верига
 ```python
 from foundry_tools.chains import FoundryToolChain
 
@@ -630,7 +625,7 @@ result = await doc_processing_chain.execute({
 })
 ```
 
-## Оптимизация на производителността
+## Оптимизиране на производителността
 
 ### 1. Стратегии за кеширане
 ```python
@@ -653,14 +648,14 @@ async def cached_code_analyzer(code: str) -> Dict[str, Any]:
     pass
 ```
 
-### 2. Управление на пулове от модели
+### 2. Управление на пул от модели
 ```python
 from foundry_tools.pool import ModelPoolConfig
 
 pool_config = ModelPoolConfig(
     models={
-        "phi-4-mini": {"instances": 2, "priority": "high"},
-        "qwen2.5-coder-0.5b": {"instances": 1, "priority": "medium"},
+        "qwen3-0.6b": {"instances": 2, "priority": "high"},
+        "qwen2.5-0.5b": {"instances": 1, "priority": "medium"},
         "phi-3.5-mini": {"instances": 1, "priority": "low"}
     },
     load_balancing="round_robin",
@@ -671,7 +666,7 @@ pool_config = ModelPoolConfig(
 registry = FoundryToolRegistry(model_pool_config=pool_config)
 ```
 
-### 3. Партидна обработка
+### 3. Пакетна обработка
 ```python
 from foundry_tools.batch import BatchProcessor
 
@@ -694,9 +689,9 @@ async def batch_code_analysis(code_files: List[str]) -> List[Dict[str, Any]]:
     return results
 ```
 
-## Мониторинг и наблюдение
+## Наблюдение и видимост
 
-### 1. Метрики за инструменти
+### 1. Показатели за инструменти
 ```python
 from foundry_tools.monitoring import ToolMetrics
 
@@ -707,7 +702,7 @@ print(f"Success rate: {metrics.success_rate}%")
 print(f"Cache hit rate: {metrics.cache_hit_rate}%")
 ```
 
-### 2. Мониторинг на здравето
+### 2. Наблюдение на състоянието
 ```python
 from foundry_tools.health import HealthMonitor
 
@@ -737,46 +732,50 @@ print(f"Peak usage time: {usage_report.peak_usage_time}")
 
 ## Резултати от обучението
 
-След завършване на този пример, ще разберете:
+След като завършите този пример, ще разбирате:
 
 1. **Модели за интеграция на инструменти**
-   - Дизайн на инструменти, базирани на функции и класове
-   - Модели за интеграция на Microsoft Foundry Local
-   - Валидиране на схеми и типова безопасност
-   - Управление на грешки и възстановяване
+   - Проектиране на инструменти, базирани на функции и класове
+   - Модели за интеграция с Microsoft Foundry Local
+   - Валидиране на схеми и безопасност на типовете
+   - Обработка на грешки и възстановяване
 
 2. **Интеграция с рамки**
    - Разработка на инструменти за LangChain
-   - Интеграция на функции в Semantic Kernel
+   - Интегриране на функции със Semantic Kernel
    - Интеграция с рамки за REST API
-   - Разработка на приложения с команден ред
+   - Разработка на CLI приложения
 
-3. **Съображения за продукция**
-   - Стратегии за оптимизация на производителността
+3. **Съображения за продукционна среда**
+   - Стратегии за оптимизиране на производителността
    - Кеширане и управление на ресурси
-   - Мониторинг и наблюдение
+   - Наблюдение и видимост
    - Сигурност и валидиране
 
 4. **Разширени модели за инструменти**
-   - Композиция и свързване на инструменти
-   - Обработка, осъзнаваща контекста
-   - Партидни и стрийминг операции
+   - Композиране и свързване на инструменти във верига
+   - Обработка с отчитане на контекста
+   - Пакетни и поточни операции
    - Разработка на персонализирани интеграции
 
 ## Следващи стъпки
 
 - **Проекти за интеграция**: Създайте персонализирани интеграции с предпочитаните от вас рамки
 - **Разработка на инструменти**: Създайте специализирани инструменти за вашата област
-- **Настройка на производителността**: Оптимизирайте за вашите специфични случаи на употреба
-- **Разгръщане в продукция**: Скалирайте инструменти за корпоративна употреба
+- **Настройка на производителността**: Оптимизирайте за конкретните си случаи на употреба
+- **Внедряване в продукционна среда**: Мащабирайте инструментите за корпоративна употреба
 
-## Принос
+## Принос към проекта
 
-Вижте указанията за принос в основното хранилище.
+Вижте указанията в основното хранилище за инструкции за принос към проекта.
 
 ## Лиценз
 
-Този пример следва същия лиценз като проекта Microsoft Foundry Local.
+Този пример използва същия лиценз като проекта Microsoft Foundry Local.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Отказ от отговорност**:
+Този документ е преведен с помощта на AI преводачески услуга [Co-op Translator](https://github.com/Azure/co-op-translator). Въпреки че се стремим към точност, моля имайте предвид, че автоматизираните преводи могат да съдържат грешки или неточности. Оригиналният документ на неговия роден език трябва да се счита за авторитетен източник. За критична информация се препоръчва професионален човешки превод. Ние не носим отговорност за каквито и да е недоразумения или неправилни тълкувания, произтичащи от използването на този превод.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

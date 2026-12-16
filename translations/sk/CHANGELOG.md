@@ -1,313 +1,341 @@
-# Zoznam zmien
+# Záznam zmien
 
-Všetky významné zmeny v EdgeAI pre Začiatočníkov sú tu zdokumentované. Tento projekt používa zápisy založené na dátume a štýl Keep a Changelog (Pridané, Zmenené, Opravené, Odstránené, Dokumentácia, Presunuté).
+Všetky významné zmeny v projekte EdgeAI for Beginners sú zdokumentované tu. Tento projekt používa záznamy podľa dátumu a štýl Keep a Changelog (Pridané, Zmenené, Opravené, Odstránené, Dokumentácia, Presunuté).
+
+## 2026-12-13
+
+### Zmenené
+- Migrovali sme príklady cloudových služieb Azure z datovaného `2024-08-01-preview` endpointu na všeobecne dostupné rozhranie Microsoft Foundry Models v1 API na `/openai/v1/`.
+- Aktualizovali sme minimálnu verziu Python OpenAI SDK na 3.68.0 v požiadavkách kurzu aj v príkladoch inštalácie.
+- Zdokumentovali sme, že Foundry Local je všeobecne dostupný produkt, zatiaľ čo jeho aktuálny balík Python SDK je naďalej vo fáze Alpha na PyPI a jeho CLI zostáva vo fáze Preview; kurz si ponecháva pripnutie k najnovšiemu balíku Pythonu, pretože nebolo overené žiadne všeobecne dostupné vydanie Python SDK.
+- Aktualizovali sme pripnuté verzie závislostí Workshopu na najnovšie vydania podporujúce minimálnu verziu Pythonu 3.11 kurzu: datasets 5.2.0, NumPy 2.4.6, pandas 3.1.2, scikit-learn 1.9.1 a Rich 15.0.0. NumPy 2.5 a scikit-learn 1.10 vyžadujú Python 3.12.
+- Aktualizovali sme `requests` verziu pripnutú v Module08 na 2.34.2.
+- Migrovali sme ukážku RAGAS zo Session 2 workshopu a notebook z ukončených `ragas.metrics` inštancií a `evaluate()` volania na `ragas.metrics.collections` s `llm_factory`.
+- Aktualizovali sme príklady LangChain a Semantic Kernel v ukážke 10 modulu Module08 na LangChain 1.x `create_agent` a `async_client` a kľúčové argumenty Semantic Kernel `kernel.invoke` a zvýšili zodpovedajúce minimálne požadované verzie.
+
+### Odstránené
+- Odstránili sme zastaraný `asyncio` backport PyPI z ukážok 09 a 10 modulu Module08; `asyncio` je súčasťou Pythonu.
+- Odstránili sme nepoužívanú závislosť `langchain-community` z ukážky 10 modulu Module08.
+
+## 2026-12-12
+
+### Zmenené
+- Aktualizovali sme príklady CLI Foundry Local tak, aby používali aktuálne `foundry run`, `foundry server`, a príkazy vyrovnávacej pamäte modelov/.
+- Vysvetlili sme, že Foundry Local prideľuje dynamický port a že ukážky majú používať endpoint zobrazený príkazom `foundry server status`.
+- Odstránili sme nepodložené tvrdenia o celkovej dĺžke kurzu a výkone Phi Silica.
+- Aktualizovali sme pokyny pre Gemma a Qwen tak, aby rozlišovali medzi dostupnými váhami modelu a licenčnými podmienkami a odkazovali na aktuálne karty modelov.
+
+### Opravené
+- Opravili sme párovanie importov vo validačnom skripte Workshopu a chybu syntaxe Pythonu.
+- Aktualizovali sme testovací spúšťač Workshopu tak, aby spúšťal ukážky ako moduly a používal aktuálne príkazy na zistenie stavu Foundry Local.
+- Opravili sme linter CLI pre Markdown tak, aby povoľoval podporované `foundry model info`, `download`a `unload` príkazy; obnovili sme ich príklady v angličtine a pridali regresné testy.
+- Aktualizovali sme závislosť Chainlit v ukážke chatu Module08 na aktuálne opravené vydanie.
 
 ## 2025-10-30
 
-### Pridané - Modul06 AI Agentov komplexné vylepšenie
+### Pridané – komplexné vylepšenie AI agentov modulu Module06
 - **Integrácia Microsoft Agent Framework** (`Module06/01.IntroduceAgent.md`):
-  - Kompletná sekcia o Microsoft Agent Framework pre produkčne pripravený vývoj agentov
-  - Podrobné integračné vzory s Foundry Local pre edge nasadenie
-  - Príklady multi-agent orchestrácie so špecializovanými SLM modelmi
-  - Podnikové vzory nasadenia s manažmentom zdrojov a monitorovaním
-  - Funkcie zabezpečenia a dodržiavania predpisov pre edge agent systémy
-  - Reálne príklady implementácie (retail, zdravotníctvo, zákaznícky servis)
+  - Kompletná sekcia o Microsoft Agent Framework pre vývoj agentov pripravených na produkčné nasadenie
+  - Podrobné vzory integrácie s Foundry Local na nasadenie na okraji siete
+  - Príklady orchestrácie viacerých agentov so špecializovanými modelmi SLM
+  - Vzory podnikových nasadení so správou zdrojov a monitorovaním
+  - Funkcie zabezpečenia a súladu pre agentové systémy na okraji siete
+  - Príklady implementácií z praxe (maloobchod, zdravotníctvo, zákaznícka podpora)
 
-- **Stratégie produkčného nasadenia SLM agentov**:
-  - **Foundry Local**: Kompletná dokumentácia podnikovej úrovne edge AI runtime s inštaláciou, konfiguráciou a produkčnými vzormi
-  - **Ollama**: Vylepšené komunitné nasadenie s komplexným monitorovaním a správou modelov
-  - **VLLM**: Výkonný inference engine s pokročilými optimalizačnými technikami a podnikateľskými funkciami
-  - Kontrolné zoznamy nasadenia a porovnávacie tabuľky pre všetky tri platformy
+- **Stratégie nasadzovania SLM agentov do produkcie**:
+  - **Foundry Local**: Kompletná dokumentácia podnikového runtime prostredia edge AI vrátane inštalácie, konfigurácie a vzorov pre produkčné nasadenie
+  - **Ollama**: Vylepšené nasadzovanie zamerané na komunitu s komplexným monitorovaním a správou modelov
+  - **VLLM**: Vysokovýkonný inferenčný engine s pokročilými optimalizačnými technikami a podnikovými funkciami
+  - Kontrolné zoznamy pre produkčné nasadenie a porovnávacie tabuľky pre všetky tri platformy
 
-- **Vylepšenie edge-optimalizovaných SLM frameworkov**:
-  - **ONNX Runtime**: Nová komplexná sekcia pre multiplatformové nasadenie SLM agentov
-  - Univerzálne nasadzovacie vzory pre Windows, Linux, macOS, iOS a Android
+- **Vylepšenie rámcov SLM optimalizovaných pre edge**:
+  - **ONNX Runtime**: Nová komplexná sekcia pre nasadzovanie SLM agentov naprieč platformami
+  - Univerzálne vzory nasadzovania v systémoch Windows, Linux, macOS, iOS a Android
   - Možnosti hardvérovej akcelerácie (CPU, GPU, NPU) s automatickou detekciou
-  - Produkčne pripravené funkcie a agent-specifické optimalizácie
+  - Funkcie pripravené na produkčné nasadenie a optimalizácie špecifické pre agentov
   - Kompletné príklady implementácie s integráciou Microsoft Agent Framework
 
 - **Referencie a ďalšie čítanie**:
-  - Komplexná knižnica zdrojov s viac než 100 autoritatívnymi zdrojmi
-  - Kľúčové výskumné články o AI agentoch a malých jazykových modeloch
-  - Oficiálna dokumentácia všetkých veľkých frameworkov a nástrojov
-  - Priemyselné správy, analýzy trhu a technické benchmarky
+  - Komplexná knižnica zdrojov s viac než 100 dôveryhodnými zdrojmi
+  - Kľúčové výskumné práce o AI agentoch a malých jazykových modeloch
+  - Oficiálna dokumentácia všetkých hlavných rámcov a nástrojov
+  - Odvetvové správy, analýzy trhu a technické benchmarky
   - Vzdelávacie zdroje, konferencie a komunitné fóra
-  - Štandardy, špecifikácie a rámce dodržiavania predpisov
+  - Normy, špecifikácie a rámce súladu
 
-### Zmenené - Modernizácia obsahu Modulu06
-- **Vylepšené vzdelávacie ciele**: Pridaná majstrovská znalosť Microsoft Agent Framework a schopnosti edge nasadenia
-- **Produkčné zameranie**: Posun od konceptuálneho k implementačne pripravenému s produkčnými príkladmi
-- **Príklady kódu**: Aktualizované všetky príklady na moderné vzory SDK a najlepšie praktiky
-- **Architektonické vzory**: Pridané hierarchické agentové architektúry a koordinácia edge-to-cloud
-- **Optimalizácia výkonu**: Vylepšené o manažment zdrojov a odporúčania pre automatické škálovanie
+### Zmenené – modernizácia obsahu modulu Module06
+- **Vylepšené vzdelávacie ciele**: Pridané zvládnutie Microsoft Agent Framework a schopnosti nasadzovania na okraji siete
+- **Zameranie na produkčné nasadenie**: Posun od koncepčných pokynov k pokynom pripraveným na implementáciu s príkladmi z produkcie
+- **Príklady kódu**: Aktualizované všetky príklady, aby používali moderné vzory SDK a osvedčené postupy
+- **Architektonické vzory**: Pridané hierarchické architektúry agentov a koordinácia medzi okrajom siete a cloudom
+- **Optimalizácia výkonu**: Vylepšené odporúčaniami na správu zdrojov a automatické škálovanie
 
-### Dokumentácia - Vylepšenie štruktúry Modulu06
-- **Komplexné pokrytie Agent Frameworku**: Od základných konceptov po podnikové nasadenie
-- **Stratégie produkčného nasadenia**: Kompletné návody pre Foundry Local, Ollama a VLLM
-- **Optimalizácia naprieč platformami**: Pridaný ONNX Runtime pre univerzálne nasadenie
-- **Knižnica zdrojov**: Rozsiahle odkazy pre pokračujúce učenie a implementáciu
+### Dokumentácia – vylepšenie štruktúry modulu Module06
+- **Komplexné pokrytie Agent Framework**: Od základných konceptov po podnikové nasadenie
+- **Stratégie produkčného nasadzovania**: Kompletné príručky pre Foundry Local, Ollama a VLLM
+- **Optimalizácia naprieč platformami**: Pridaný ONNX Runtime na univerzálne nasadzovanie
+- **Knižnica zdrojov**: Rozsiahle referencie na ďalšie vzdelávanie a implementáciu
 
-### Pridané - Aktualizácia dokumentácie protokolu Model Context Protocol (MCP) v Module06
-- **Modernizácia úvodu MCP** (`Module06/03.IntroduceMCP.md`):
-  - Aktualizované podľa najnovších špecifikácií MCP z modelcontextprotocol.io (verzia 2025-06-18)
-  - Pridaná oficiálna USB-C analógia pre štandardizované AI aplikácie
-  - Aktualizovaná sekcia architektúry s oficiálnym dvojvrstvovým dizajnom (Data Layer + Transport Layer)
-  - Vylepšená dokumentácia základných primitív so serverovými primitívmi (Nástroje, Zdroje, Výzvy) a klientskými primitívmi (Sampling, Elicitation, Logging)
+### Pridané – aktualizácia dokumentácie Model Context Protocol modulu Module06 (MCP) Aktualizácia dokumentácie
+- **Modernizácia úvodu do MCP** (`Module06/03.IntroduceMCP.md`):
+  - Aktualizované podľa najnovších špecifikácií MCP zo stránky modelcontextprotocol.io (verzia z 2025-06-18)
+  - Pridaná oficiálna analógia s USB-C pre štandardizované prepojenia aplikácií umelej inteligencie
+  - Aktualizovaná sekcia architektúry podľa oficiálneho dvojvrstvového návrhu (Dátová vrstva + transportná vrstva)
+  - Vylepšená dokumentácia základných primitív o primitívy servera (Nástroje, zdroje, výzvy) a primitívy klienta (Vzorkovanie, vyžiadanie informácií, zaznamenávanie)
 
-- **Komplexné MCP referencie a zdroje**:
-  - Pridaný odkaz na **MCP pre začiatočníkov** (https://aka.ms/mcp-for-beginners) 
-  - Oficiálna MCP dokumentácia a špecifikácie (modelcontextprotocol.io)
-  - Vývojové zdroje vrátane MCP Inspector a referenčných implementácií
+- **Komplexné referencie a zdroje MCP**:
+  - Pridaný odkaz na **MCP pre začiatočníkov** odkaz (https://aka.ms/mcp-for-beginners) 
+  - Oficiálna dokumentácia a špecifikácie MCP (modelcontextprotocol.io)
+  - Zdroje pre vývoj vrátane MCP Inspector a referenčných implementácií
   - Technické štandardy (JSON-RPC 2.0, JSON Schema, OpenAPI, Server-Sent Events)
 
 
-### Pridané - Integrácia Qualcomm QNN v Module04
-- **Nová Sekcia 7: Qualcomm QNN Optimalizačný balík** (`Module04/05.QualcommQNN.md`):
-  - Kompletný 400+ riadkový návod pokrývajúci Qualcomm unified AI inference framework
-  - Podrobný prehľad heterogénneho výpočtu (Hexagon NPU, Adreno GPU, Kryo CPU)
-  - Hardvérový-aware optimalizácie pre Snapdragon platformy s inteligentným rozdelením záťaže
-  - Pokročilé kvantizačné techniky (INT8, INT16, mixed-precision) pre mobilné nasadenie
-  - Energeticky efektívna optimalizácia inferencie pre batériou napájané zariadenia a realtime aplikácie
-  - Kompletný inštalačný návod s nastavením QNN SDK a konfiguráciou prostredia
-  - Praktické príklady: konverzia PyTorch na QNN, multi-backend optimalizácia, generovanie kontextového binárneho súboru
-  - Pokročilé vzory použitia: vlastná konfigurácia backendu, dynamická kvantizácia, profilovanie výkonu
+### Pridané – integrácia Qualcomm QNN do modulu Module04
+- **Nová sekcia 7: Qualcomm QNN Optimization Suite** (`Module04/05.QualcommQNN.md`):
+  - Komplexná príručka s viac než 400 riadkami o zjednotenom inferenčnom rámci AI od Qualcommu
+  - Podrobné pokrytie heterogénnych výpočtov (Hexagon NPU, Adreno GPU, Kryo CPU)
+  - Hardvérovo orientovaná optimalizácia pre platformy Snapdragon s inteligentným rozdeľovaním úloh
+  - Pokročilé techniky kvantizácie (INT8, INT16, zmiešaná presnosť) pre nasadenie v mobilných zariadeniach
+  - Optimalizácia energeticky úspornej inferencie pre zariadenia napájané batériou a aplikácie v reálnom čase
+  - Kompletná príručka inštalácie s nastavením QNN SDK a konfiguráciou prostredia
+  - Praktické príklady: konverzia PyTorch na QNN, optimalizácia viacerých backendov, generovanie kontextových binárnych súborov
+  - Pokročilé vzory používania: vlastná konfigurácia backendu, dynamická kvantizácia, profilovanie výkonu
   - Komplexná sekcia riešenia problémov a komunitné zdroje
 
-- **Vylepšená štruktúra Modulu04**:
-  - Aktualizovaný README.md s 7 progresívnymi sekciami (predtým 6)
-  - Pridaný Qualcomm QNN do tabuľky benchmarkov výkonu (5-15x zrýchlenie, 50-80% zníženie pamäte)
-  - Komplexné vzdelávacie výsledky pre mobilné AI nasadenie a optimalizáciu spotreby energie
+- **Vylepšená štruktúra modulu Module04**:
+  - Aktualizovaný súbor README.md so 7 postupne nadväzujúcimi sekciami (predtým 6)
+  - Pridaný Qualcomm QNN do tabuľky výkonnostných benchmarkov (Zrýchlenie výkonu 5- až 15-násobne, zníženie využitia pamäte o 50 až 80 %)
+  - Komplexné vzdelávacie výsledky pre nasadzovanie AI v mobilných zariadeniach a optimalizáciu spotreby energie
 
-### Zmenené - Aktualizácie dokumentácie Modulu04
+### Zmenené – aktualizácie dokumentácie modulu Module04
 - **Vylepšenie dokumentácie Microsoft Olive** (`Module04/03.MicrosoftOlive.md`):
-  - Pridaná kompletná sekcia "Olive Recipes Repository" s viac než 100 predpripravenými optimalizačnými receptami
-  - Podrobný prehľad podporovaných rodín modelov (Phi, Llama, Qwen, Gemma, Mistral, DeepSeek)
-  - Praktické príklady použitia na prispôsobovanie receptov a komunitné príspevky
-  - Vylepšené benchmarky výkonu a integračné návody
+  - Pridaná komplexná sekcia „Olive Recipes Repository“ s viac než 100 vopred pripravenými optimalizačnými receptami
+  - Podrobné pokrytie podporovaných rodín modelov (Phi, Llama, Qwen, Gemma, Mistral, DeepSeek)
+  - Praktické príklady prispôsobovania receptov a príspevkov komunity
+  - Vylepšené benchmarkmi výkonu a pokynmi na integráciu
 
-- **Premiestnenie sekcií v Module04**:
-  - Apple MLX presunutý na Sekciu 5 (predtým Sekcia 6)
-  - Workflow Synthesis presunutý na Sekciu 6 (predtým Sekcia 7)  
-  - Qualcomm QNN zaradený ako Sekcia 7 (špecializované zameranie na mobilné/edge)
-  - Aktualizované všetky odkazy na súbory a navigačné linky podľa zmien
+- **Zmena poradia sekcií v module Module04**:
+  - Apple MLX presunutý do sekcie 5 (predtým sekcia 6)
+  - Syntéza pracovných postupov presunutá do sekcie 6 (predtým sekcia 7)  
+  - Qualcomm QNN zaradený ako sekcia 7 (špecializované mobilné/zameranie na edge)
+  - Zodpovedajúcim spôsobom aktualizované všetky odkazy na súbory a navigačné odkazy
 
-### Opravené - Validácia vzoriek Workshopu
-- **Validácia a oprava chat_bootstrap.py**:
-  - Opravený poškodený import (`util.util.workshop_utils` → `util.workshop_utils`)
-  - Vytvorený chýbajúci `__init__.py` v balíku util pre správne rozpoznanie Python modulu
-  - Nainštalované potrebné závislosti (openai, foundry-local-sdk) v conda prostredí
-  - Úspešná validácia spustenia vzorky s použitím predvolených aj vlastných promptov
-  - Potvrdená integrácia so službou Foundry Local a načítanie modelu (phi-4-mini s CUDA optimalizáciou)
+### Opravené – overovanie ukážok Workshopu
+- **chat_bootstrapoverovanie a oprava súboru .py**:
+  - Opravený poškodený príkaz import (`util.util.workshop_utils` → `util.workshop_utils`)
+  - Vytvorený chýbajúci súbor `__init__.py` v balíku util na správne rozpoznávanie modulov Pythonu
+  - Nainštalované požadované závislosti (openai, foundry-local-sdk) v prostredí conda
+  - Úspešne overené spustenie ukážky s predvolenými aj vlastnými výzvami
+  - Potvrdená integrácia so službou Foundry Local a načítavaním modelov (phi-4-mini s optimalizáciou CUDA)
 
-### Dokumentácia - Komplexné aktualizácie navigácie
-- **Kompletná rekonštrukcia README.md Modulu04**:
-  - Pridaný Qualcomm QNN ako hlavný optimalizačný framework vedľa OpenVINO, Olive, MLX
-  - Aktualizované výukové výsledky kapitol s mobilným AI nasadením a optimalizáciou spotreby
-  - Vylepšená tabuľka porovnania výkonu s metrikami QNN a prípadmi použitia na mobilné/edge
-  - Zachovaná logická postupnosť od podnikových riešení po platformovo špecifické optimalizácie
+### Dokumentácia – aktualizácie komplexnej príručky
+- **Kompletná reštrukturalizácia súboru README.md modulu Module04**:
+  - Pridaný Qualcomm QNN ako hlavný optimalizačný rámec popri OpenVINO, Olive a MLX
+  - Aktualizované vzdelávacie výsledky kapitoly o nasadzovaní AI v mobilných zariadeniach a optimalizácii spotreby energie
+  - Vylepšená tabuľka porovnania výkonu o metriky QNN a mobilné/prípady použitia na okraji siete
+  - Zachovaný logický postup od podnikových riešení po optimalizácie špecifické pre platformy
 
 - **Krížové odkazy a navigácia**:
-  - Aktualizované všetky interné odkazy a referencie súborov na nové číslovanie sekcií
-  - Rozšírený popis workflow synthesis o mobilné, desktopové a cloudové prostredia
-  - Pridané komplexné odkazy na Qualcomm developerský ekosystém
+  - Aktualizované všetky interné odkazy a odkazy na súbory podľa nového číslovania sekcií
+  - Vylepšený opis syntézy pracovných postupov, ktorý zahŕňa mobilné, desktopové a cloudové prostredia
+  - Pridané komplexné odkazy na zdroje ekosystému pre vývojárov Qualcommu
 
 ## 2025-10-08
 
-### Pridané - Komplexná aktualizácia Workshopu
-- **Kompletné prepísanie README.md Workshopu**:
-  - Pridané komplexné predstavenie vysvetľujúce hodnotovú ponuku Edge AI (súkromie, výkon, náklady)
-  - Vytvorených 6 základných vzdelávacích cieľov s detailnými kompetenciami
-  - Pridaná tabuľka výsledkov učenia s výstupmi a maticou kompetencií
-  - Zaradená sekcia zručností pripravených na kariéru pre priemyselnú relevantnosť
-  - Pridaný rýchly úvod s predpokladmi a nastavením v 3 krokoch
-  - Vytvorené tabuľky zdrojov pre Python vzorky (8 súborov s časmi spustenia)
-  - Pridaná tabuľka Jupyter notebookov (8 notebookov s hodnoteniami náročnosti)
-  - Vytvorená tabuľka dokumentácie (7 kľúčových dokumentov s "Použiť keď" odporúčaniami)
-  - Pridané odporúčania študijných ciest pre rozličné úrovne zručností
+### Pridané – komplexná aktualizácia Workshopu
+- **Kompletné prepísanie súboru README.md Workshopu**:
+  - Pridaný komplexný úvod vysvetľujúci prínosy Edge AI (súkromie, výkon, náklady)
+  - Vytvorených 6 hlavných vzdelávacích cieľov s podrobnými kompetenciami
+  - Pridaná tabuľka vzdelávacích výsledkov s výstupmi a maticou kompetencií
+  - Zahrnutá sekcia zručností relevantných pre pracovné uplatnenie
+  - Pridaná stručná úvodná príručka s predpokladmi a nastavením v 3 krokoch
+  - Vytvorené tabuľky zdrojov pre ukážky v Pythone (8 súborov s časmi spustenia)
+  - Pridaná tabuľka notebookov Jupyter (8 notebookov s hodnotením náročnosti)
+  - Vytvorená tabuľka dokumentácie (7 kľúčových dokumentov s pokynmi „Kedy použiť“)
+  - Pridané odporúčania pre vzdelávacie cesty s rôznou úrovňou náročnosti
 
-- **Validácia a testovacia infraštruktúra Workshopu**:
-  - Vytvorený `scripts/validate_samples.py` - Komplexný nástroj na validáciu syntaxe, importov a najlepších praktík
-  - Vytvorený `scripts/test_samples.py` - Smoke test pre všetky Python vzorky
-  - Pridaná dokumentácia validácie do `scripts/README.md`
+- **Infraštruktúra na overovanie a testovanie Workshopu**:
+  - Vytvorený súbor `scripts/validate_samples.py` – komplexný nástroj na overovanie syntaxe, importov a osvedčených postupov
+  - Vytvorený súbor `scripts/test_samples.py` – spúšťač testov všetkých ukážok v Pythone
+  - Pridaná dokumentácia overovania do súboru `scripts/README.md`
 
 - **Komplexná dokumentácia**:
-  - Vytvorený `SAMPLES_UPDATE_SUMMARY.md` - 400+ riadkový detailný návod pokrývajúci všetky vylepšenia
-  - Vytvorený `UPDATE_COMPLETE.md` - Výkonný súhrn dokončenia aktualizácie
-  - Vytvorený `QUICK_REFERENCE.md` - Rýchla referenčná karta Workshopu
+  - Vytvorený súbor `SAMPLES_UPDATE_SUMMARY.md` – podrobná príručka s viac než 400 riadkami, ktorá pokrýva všetky vylepšenia
+  - Vytvorený súbor `UPDATE_COMPLETE.md` – súhrn aktualizácie pre vedenie
+  - Vytvorený súbor `QUICK_REFERENCE.md` – stručná referenčná karta Workshopu
 
-### Zmenené - Modernizácia Python vzoriek Workshopu
-- **Aktualizované všetky 8 Python vzoriek podľa najlepších praktík**:
-  - Vylepšené zachytávanie chýb pomocou try-except blokov okolo všetkých I/O operácií
+### Zmenené – modernizácia ukážok Pythonu Workshopu
+- **Všetkých 8 ukážok v Pythone aktualizovaných podľa osvedčených postupov**:
+  - Vylepšené spracovanie chýb pomocou blokov try-except okolo všetkých operácií I/O
   - Pridané typové anotácie a komplexné docstringy
-  - Implementovaný konzistentný vzor logovania [INFO]/[ERROR]/[RESULT]
-  - Ochrana voliteľných importov s inštalačnými nápovedami
-  - Zlepšená spätná väzba používateľovi vo všetkých vzorkách
+  - Implementovaný jednotný vzor [INFO]/[ERROR]/[RESULT] zaznamenávania INFO/ERROR/RESULT
+  - Voliteľné importy zabezpečené upozorneniami na inštaláciu
+  - Vylepšená spätná väzba pre používateľa vo všetkých ukážkach
 
 - **session01/chat_bootstrap.py**:
-  - Vylepšená inicializácia klienta s komplexnými chybovými správami
-  - Vylepšené zachytávanie chýb pri streamovaní s validáciou chunkov
+  - Vylepšená inicializácia klienta s komplexnými chybovými hláseniami
+  - Vylepšené spracovanie chýb pri streamovaní s overovaním častí
   - Pridané lepšie spracovanie výnimiek pri nedostupnosti služby
 
 - **session02/rag_pipeline.py**:
-  - Pridané obmedzenia importu pre sentence-transformers s inštalačnými nápovedami
-  - Vylepšené zachytávanie chýb pre embedding a generovanie
-  - Zlepšené formátovanie výstupu so štruktúrovanými výsledkami
+  - Pridaná ochrana importov pre sentence-transformers s pokynmi na inštaláciu
+  - Vylepšené spracovanie chýb pri operáciách vkladania a generovania
+  - Vylepšené formátovanie výstupu pomocou štruktúrovaných výsledkov
 
 - **session02/rag_eval_ragas.py**:
-  - Ochrana voliteľných importov (ragas, datasets) s užívateľsky prívetivými chybovými správami
-  - Pridané spracovanie chýb pri vyhodnocovacích metriách
-  - Vylepšené formátovanie výstupu hodnotiacich výsledkov
+  - Zabezpečené voliteľné importy (ragas, datasets) pomocou používateľsky zrozumiteľných chybových hlásení
+  - Pridané spracovanie chýb pre metriky vyhodnocovania
+  - Vylepšené formátovanie výstupu pre výsledky vyhodnotenia
 
 - **session03/benchmark_oss_models.py**:
-  - Implementované elegantné zlyhanie (pokračovanie napriek chybám modelu)
-  - Pridané detailné reportovanie priebehu a spracovanie chýb na model
-  - Vylepšený výpočet štatistík s komplexným zotavením z chýb
+  - Implementované plynulé zníženie úrovne funkčnosti (pokračuje aj pri zlyhaní modelu)
+  - Pridané podrobné informovanie o priebehu a spracovanie chýb pre jednotlivé modely
+  - Vylepšený výpočet štatistík komplexným zotavením po chybách
 
 - **session04/model_compare.py**:
-  - Pridané typové hinty (návratové typy Tuple)
-  - Vylepšené formátovanie výstupu so štruktúrovanými JSON výsledkami
-  - Implementované spracovanie chýb na model s obnovou
+  - Pridané typové anotácie (Návratové typy Tuple)
+  - Vylepšené formátovanie výstupu pomocou štruktúrovaných výsledkov JSON
+  - Implementované spracovanie chýb a zotavenie pre jednotlivé modely
 
 - **session05/agents_orchestrator.py**:
-  - Vylepšená metóda Agent.act() s komplexnými docstringami
-  - Pridané spracovanie chýb pipeline s logovaním na jednotlivých fázach
-  - Zlepšená správa pamäte a sledovanie stavu
+  - Vylepšený Agent.act() o komplexné docstringy
+  - Pridané spracovanie chýb v pipeline so zaznamenávaním jednotlivých fáz
+  - Vylepšená správa pamäte a sledovanie stavu
 
 - **session06/models_router.py**:
-  - Vylepšená dokumentácia funkcií pre všetky komponenty routovania
-  - Pridané detailné logovanie vo funkcii route()
-  - Zlepšený testovací výstup so štruktúrovanými výsledkami
+  - Vylepšená dokumentácia funkcií všetkých komponentov smerovania
+  - Pridané podrobné zaznamenávanie do funkcie route() funkcia
+  - Vylepšený výstup testov pomocou štruktúrovaných výsledkov
 
 - **session06/models_pipeline.py**:
-  - Pridané spracovanie chýb do pomocnej funkcie chat()
-  - Vylepšená pipeline() s logovaním fáz a reportovaním priebehu
-  - Zlepšená main() s komplexným zotavením z chýb
+  - Pridané spracovanie chýb do funkcie chat() pomocná funkcia
+  - Vylepšená pipeline() o zaznamenávanie jednotlivých fáz a informovanie o priebehu
+  - Vylepšená hlavná funkcia() o komplexné zotavenie po chybách
 
-### Dokumentácia - Vylepšenie Workshop dokumentácie
-- Aktualizovaný hlavný README.md so sekciou Workshop zdôrazňujúcou praktickú študijnú cestu
-- Vylepšený STUDY_GUIDE.md s komplexnou sekciou Workshop vrátane:
-  - vzdelávacích cieľov a zameraných oblastí štúdia
-  - otázok na sebahodnotenie
-  - praktických cvičení s odhadmi času
-  - časového rozvrhnutia pre intenzívne a čiastočné štúdium
+### Dokumentácia – vylepšenie dokumentácie Workshopu
+- Aktualizovaný hlavný súbor README.md o sekciu Workshopu zdôrazňujúcu praktickú vzdelávaciu cestu
+- Vylepšený súbor STUDY_GUIDE.md o komplexnú sekciu Workshopu, ktorá zahŕňa:
+  - Vzdelávacie ciele a oblasti štúdia
+  - Otázky na sebahodnotenie
+  - Praktické cvičenia s odhadovaným časom
+  - Rozvrhnutie času na sústredené aj čiastočné štúdium
   - Pridaný Workshop do šablóny sledovania pokroku
-- Aktualizovaný návod na rozdelenie času z 20 hodín na 30 hodín (vrátane Workshopu)
-- Pridané popisy vzoriek Workshopu a vzdelávacie výsledky do README
+- Aktualizovaná príručka časového rozvrhnutia z 20 hodín na 30 hodín (vrátane Workshopu)
+- Do súboru README pridané opisy ukážok Workshopu a vzdelávacie výsledky
 
 ### Opravené
-- Riešenie nekonzistentných vzorov spracovania chýb vo vzorkách Workshopu
-- Opravené chyby s voliteľnými závislosťami importu s adekvátnymi ochranami
-- Opravené chýbajúce typové hinty v kritických funkciách
-- Vylepšená spätná väzba používateľovi pri chybových scenároch
-- Opravené problémy validácie s komplexnou testovacou infraštruktúrou
+- Vyriešené nejednotné vzory spracovania chýb v ukážkach Workshopu
+- Opravené chyby importu voliteľných závislostí pomocou správnych ochranných kontrol
+- Opravené chýbajúce typové anotácie v kľúčových funkciách
+- Vyriešená nedostatočná spätná väzba pre používateľa pri chybových situáciách
+- Opravené problémy s overovaním pomocou komplexnej testovacej infraštruktúry
 
 ---
 
 ## 2025-09-23
 
-### Zmenené - Veľká modernizácia Modulu 08
-- **Komplexné zosúladenie s repozitárom Microsoft Foundry-Local**
-  - Aktualizované všetky príklady kódu na použitie moderného `FoundryLocalManager` a integrácie OpenAI SDK
-  - Nahradené zastarané manuálne volania `requests` správnym použitím SDK
-  - Zosúladené implementačné vzory s oficiálnou Microsoft dokumentáciou a príkladmi
+### Zmenené – modernizácia hlavného modulu 08
+- **Komplexné zosúladenie so vzormi repozitára Microsoft Foundry-Local**
+  - Aktualizované všetky ukážky kódu tak, aby používali moderné `FoundryLocalManager` a integráciu OpenAI SDK
+  - Nahradené zastarané manuálne `requests` volania správnym používaním SDK
+  - Implementačné vzory zosúladené s oficiálnou dokumentáciou a ukážkami spoločnosti Microsoft
 
-- **Modernizácia 05.AIPoweredAgents.md**:
-  - Aktualizovaná multi-agent orchestrácia na použitie moderných SDK vzorov
-  - Vylepšená implementácia koordinátora s pokročilými funkciami (smyčky spätnej väzby, monitorovanie výkonu)
-  - Pridané komplexné spracovanie chýb a kontrola stavu služieb
-  - Integrované správne odkazy na lokálne vzorky (`samples/05/multi_agent_orchestration.ipynb`)
-  - Aktualizované príklady volania funkcií na použitie moderného parametra `tools` namiesto zastaraného `functions`
-  - Pridané produkčne pripravené vzory s monitorovaním a sledovaním štatistík
+- **Modernizácia súboru 05.AIPoweredAgents.md**:
+  - Orchestrácia viacerých agentov aktualizovaná tak, aby používala moderné vzory SDK
+  - Implementácia koordinátora vylepšená o pokročilé funkcie (spätnoväzbové slučky, monitorovanie výkonu)
+  - Pridané komplexné spracovanie chýb a kontroly stavu služieb
+  - Integrované správne odkazy na lokálne ukážky (`samples/05/multi_agent_orchestration.ipynb`)
+  - Aktualizované ukážky volania funkcií tak, aby používali moderný `tools` parameter namiesto zastaraného `functions`
+  - Pridané vzory pripravené na produkčné nasadenie s monitorovaním a sledovaním štatistík
 
-- **Kompletné prepísanie 06.ModelsAsTools.md**:
-  - Nahradený základný registrovací nástroj inteligentnou implementáciou routera modelov
-  - Pridaný výber modelu na základe kľúčových slov pre rôzne typy úloh (všeobecné, odôvodňovanie, kód, kreativita)
+- **Kompletné prepracovanie súboru 06.ModelsAsTools.md**:
+  - Základný register nástrojov nahradený inteligentným smerovačom modelov
+  - Pridaný výber modelu na základe kľúčových slov pre rôzne typy úloh (všeobecné, uvažovanie, kód, tvorivé úlohy)
   - Integrovaná konfigurácia založená na prostredí s flexibilným priraďovaním modelov
   - Vylepšené o komplexné monitorovanie stavu služieb a spracovanie chýb
-  - Pridané produkčné vzory nasadenia s monitorovaním požiadaviek a sledovaním výkonu
+  - Pridané vzory pre produkčné nasadenie s monitorovaním požiadaviek a sledovaním výkonu
   - Zosúladené s lokálnou implementáciou v `samples/06/router.py` a `samples/06/model_router.ipynb`
 
-- **Zlepšenia štruktúry dokumentácie**:
-  - Pridané prehľadové sekcie zdôrazňujúce modernizáciu a zosúladenie so SDK
-  - Vylepšené pomocou emotikonov a lepšieho formátovania pre lepšiu čitateľnosť
-  - Pridané správne odkazy na lokálne vzorky v celej dokumentácii
-  - Zahrnuté pokyny pre produkčne pripravené implementácie a najlepšie praktiky
+- **Vylepšenia štruktúry dokumentácie**:
+  - Pridané úvodné časti, ktoré zdôrazňujú modernizáciu a zosúladenie s SDK
+  - Vylepšené o emotikony a prehľadnejšie formátovanie na zvýšenie čitateľnosti
+  - V celej dokumentácii pridané správne odkazy na lokálne ukážkové súbory
+  - Zahrnuté pokyny a osvedčené postupy pre implementáciu pripravenú na produkčné nasadenie
 
 ### Pridané
-- Komplexné prehľadové sekcie v súboroch Modulu 08 zdôrazňujúce modernú integráciu SDK
-- Architektonické zvýraznenie pokročilých funkcií (multi-agent systémy, inteligentné routovanie)
-- Priame odkazy na lokálne implementácie vzorov pre praktickú skúsenosť
-- Pokyny pre produkčné nasadenie s monitorovaním a vzormi spracovania chýb
-- Interaktívne Jupyter notebook príklady s pokročilými funkciami a benchmarkami
+- Komplexné úvodné časti v súboroch modulu 08, ktoré zdôrazňujú integráciu moderného SDK
+- Prehľad architektúry s pokročilými funkciami (systémy s viacerými agentmi, inteligentné smerovanie)
+- Priame odkazy na lokálne ukážkové implementácie na praktické vyskúšanie
+- Pokyny pre produkčné nasadenie so vzormi monitorovania a spracovania chýb
+- Interaktívne ukážky poznámkových blokov Jupyter s pokročilými funkciami a porovnávacími testami
 
 ### Opravené
-- Nesúlady medzi dokumentáciou a skutočnými implementáciami vzoriek
-- Zastaralé vzory používania SDK v celom Module 08
-- Chýbajúce odkazy na komplexnú miestnu knižnicu vzoriek
-- Nekonzistentné prístupy v implementácii v rôznych sekciách
+- Nesúlady medzi dokumentáciou a skutočnými ukážkovými implementáciami
+- Zastarané vzory používania SDK v celom module 08
+- Chýbajúce odkazy na rozsiahlu knižnicu lokálnych ukážok
+- Nejednotné prístupy k implementácii v rôznych častiach
 
 ---
 
 ## 2025-09-18
 
 ### Pridané
-- Modul 08: Microsoft Foundry Local – Kompletný vývojársky toolkit
-  - Šesť sekcií: nastavenie, integrácia Azure AI Foundry, open-source modely, moderné demo, agenti a modely ako nástroje
-  - Spustiteľné vzorky pod `Module08/samples/01`–`06` s inštrukciami pre Windows cmd
-    - `01` Rýchly REST chat (`chat_quickstart.py`)
-
-    - `02` Rýchly štart SDK s podporou OpenAI/Foundry Local a Azure OpenAI (`sdk_quickstart.py`)
-    - `03` CLI list-and-bench (`list_and_bench.cmd`)
-    - `04` Demo Chainlit (`app.py`)
+- Modul 08: Microsoft Foundry Local – kompletná súprava nástrojov pre vývojárov
+  - Šesť lekcií: nastavenie, integrácia Azure AI Foundry, modely s otvoreným zdrojovým kódom, špičkové ukážky, agenti a modely ako nástroje
+  - Spustiteľné ukážky v `Module08/samples/01`–`06` s pokynmi pre Windows cmd
+    - `01` Rýchly chat cez REST (`chat_quickstart.py`)
+    - `02` Rýchly štart SDK s OpenAI/Podpora Foundry Local a Azure OpenAI (`sdk_quickstart.py`)
+    - `03` Zoznamovanie a porovnávanie výkonu cez CLI (`list_and_bench.cmd`)
+    - `04` Ukážka Chainlit (`app.py`)
     - `05` Orchestrácia viacerých agentov (`python -m samples.05.agents.coordinator`)
-    - `06` Router typu Models-as-Tools (`router.py`)
-- Podpora Azure OpenAI v ukážke Session 2 SDK s konfiguráciou cez premenné prostredia
-- `.vscode/settings.json` nasmerované na `Module08/.venv` pre lepšie vyhodnocovanie Python analyzátorom
-- `.env` s náznakom `PYTHONPATH` pre podporu vo VS Code/Pylance
+    - `06` Smerovač modelov ako nástrojov (`router.py`)
+- Podpora Azure OpenAI v ukážke SDK z lekcie 2 s konfiguráciou premenných prostredia
+- `.vscode/settings.json` na nastavenie odkazu na `Module08/.venv` a zlepšenie rozpoznávania Pythonu pri analýze
+- `.env` s `PYTHONPATH` tipom pre VS Code/s ohľadom na Pylance
 
 ### Zmenené
-- Predvolený model aktualizovaný na `phi-4-mini` v dokumentácii a ukážkach Modulu 08; odstránené posledné zmienky o `phi-3.5` v rámci Modulu 08
-- Vylepšenia routera (`Module08/samples/06/router.py`):
-  - Objavovanie endpointov cez `foundry service status` s regex parsovaním
-  - Kontrola zdravia `/v1/models` pri štarte
-  - Registrácia modelov konfigurovateľná cez prostredie (`GENERAL_MODEL`, `REASONING_MODEL`, `CODE_MODEL`, `TOOL_REGISTRY` JSON)
-- Aktualizované požiadavky: `Module08/requirements.txt` teraz obsahuje `openai` (spolu s `requests`, `chainlit`)
-- Upravené usmernenie pre Chainlit ukážku a pridané riešenie problémov; vyriešenie importov cez nastavenia pracovného priestoru
+- Predvolený model aktualizovaný na `phi-4-mini` v dokumentácii a ukážkach modulu 08; odstránené zostávajúce `phi-3.5` zmienky v module 08
+- Vylepšenia smerovača (`Module08/samples/06/router.py`) vylepšenia:
+  - Zisťovanie koncových bodov cez `foundry service status` s analýzou regulárnym výrazom
+  - `/v1/models` kontrola stavu pri spustení
+  - Register modelov konfigurovateľný cez premenné prostredia (`GENERAL_MODEL`, `REASONING_MODEL`, `CODE_MODEL`, `TOOL_REGISTRY` JSON)
+- Aktualizované požiadavky: `Module08/requirements.txt` teraz zahŕňa `openai` (popri `requests`, `chainlit`)
+- Pokyny k ukážke Chainlit spresnené a doplnené o riešenie problémov; rozpoznávanie importov cez nastavenia pracovného priestoru
 
 ### Opravené
-- Riešené problémy s importmi:
-  - Router už nezávisí na neexistujúcom module `utils`; funkcie sú vložené priamo
-  - Koordinátor používa relatívny import (`from .specialists import ...`) a je spúšťaný cez cestu modulu
-  - Konfigurácia VS Code/Pylance pre vyriešenie importov `chainlit` a balíčkov
-- Opravená drobná preklep v `STUDY_GUIDE.md` a pridané pokrytie Modulu 08
+- Vyriešené problémy s importmi:
+  - Smerovač už nezávisí od neexistujúceho modulu `utils` ; funkcie sú vložené priamo
+  - Koordinátor používa relatívny import (`from .specialists import ...`) a spúšťa sa cez cestu k modulu
+  - VS Code/Konfigurácia Pylance na rozpoznávanie `chainlit` a importov balíkov
+- Opravený drobný preklep v `STUDY_GUIDE.md` a pridané pokrytie modulu 08
 
 ### Odstránené
-- Vymazaný nepoužívaný súbor `Module08/infra/obs.py` a odstránený prázdny adresár `infra/`; vzory sledovania zostávajú voliteľné v dokumentácii
+- Odstránený nepoužívaný `Module08/infra/obs.py` a prázdny adresár odstránený `infra/` ; vzory observability zostali v dokumentácii ako voliteľné
 
 ### Presunuté
-- Demo ukážky Modulu 08 zlúčené pod `Module08/samples` zoradené podľa čísla session
-  - Chainlit aplikácia presunutá do `samples/04`
-  - Agenti presunutí do `samples/05` a pridané súbory `__init__.py` pre vyriešenie balíkov
+- Ukážky modulu 08 zlúčené pod `Module08/samples` s priečinkami označenými číslami lekcií
+  - Aplikácia Chainlit presunutá do `samples/04`
+  - Agenti presunutí do `samples/05` a pridané `__init__.py` súbory na rozpoznávanie balíkov
 
 ### Dokumentácia
-- Dokumenty Modulu 08 a všetky sample README rozšírené o odkazy na Microsoft Learn a dôveryhodných dodávateľov
-- `Module08/README.md` aktualizované s prehľadom sample, konfiguráciou routera a tipmi na validáciu
-- Sekcia Windows Foundry Local v `Module07/README.md` overená podľa Learn dokumentácie
-- `STUDY_GUIDE.md` aktualizovaný:
-  - Pridaný Modul 08 do prehľadu, harmonogramov, sledovača pokroku
-  - Pridaná komplexná sekcia Referencie (Foundry Local, Azure AI, Olive, ONNX Runtime, OpenVINO, MLX, Llama.cpp, vLLM, Ollama, AI Toolkit, Windows ML)
+- Dokumentácia lekcií modulu 08 a všetky súbory README k ukážkam doplnené o odkazy na Microsoft Learn a dôveryhodných dodávateľov
+- `Module08/README.md` aktualizované o prehľad ukážok, konfiguráciu smerovača a tipy na overenie
+- `Module07/README.md` Časť Foundry Local pre Windows overená podľa dokumentácie Learn
+- `STUDY_GUIDE.md` aktualizované:
+  - Modul 08 pridaný do prehľadu, harmonogramov a nástroja na sledovanie pokroku
+  - Pridaná komplexná časť Referencie (Foundry Local, Azure AI, Olive, ONNX Runtime, OpenVINO, MLX, Llama.cpp, vLLM, Ollama, AI Toolkit, Windows ML)
 
 ---
 
-## História (zhrnutie)
+## Historický (prehľad)
 - Stanovená architektúra kurzu a moduly (Moduly 01–07)
-- Iteratívna modernizácia obsahu, štandardizácia formátovania a pridanie prípadových štúdií
+- Postupná modernizácia obsahu, štandardizácia formátovania a pridané prípadové štúdie
 - Rozšírené pokrytie optimalizačných rámcov (Llama.cpp, Olive, OpenVINO, Apple MLX)
 
-## Nezverejnené / backlog (návrhy)
-- Voliteľné základné testy pre každý sample na overenie dostupnosti Foundry Local
-- Prekontrolovať preklady na zladenie odkazov na modely (napr. `phi-4-mini`), kde je to vhodné
-- Pridať minimálnu pyright konfiguráciu, ak tímy uprednostnia prísnosť v celom pracovnom priestore
+## Nevydané / Nevybavené úlohy (návrhy)
+- Voliteľné testy dymovej skúšky pre jednotlivé ukážky na overenie dostupnosti Foundry Local
+- Skontrolovať preklady a zosúladiť odkazy na modely (napr. `phi-4-mini`) tam, kde je to vhodné
+- Pridať minimálnu konfiguráciu pyright, ak tímy uprednostňujú prísne kontroly v celom pracovnom priestore
 
 ---
 

@@ -1,39 +1,39 @@
 # Skripty workshopu
 
-Tento adresár obsahuje automatizačné a podporné skripty používané na udržanie kvality a konzistencie materiálov workshopu.
+Tento adresár obsahuje automatizačné a podporné skripty používané na udržiavanie kvality a konzistentnosti materiálov workshopu.
 
 ## Obsah
 
 | Súbor | Účel |
-|-------|------|
-| `lint_markdown_cli.py` | Kontroluje bloky kódu v markdown súboroch, aby zabránil používanie zastaraných príkazových vzorov Foundry Local CLI. |
-| `export_benchmark_markdown.py` | Spúšťa benchmark latencie pre viacero modelov a generuje správy vo formáte Markdown + JSON. |
+|------|---------|
+| `lint_markdown_cli.py` | Kontroluje bloky kódu Markdown a blokuje zastarané vzory príkazov Foundry Local CLI. |
+| `export_benchmark_markdown.py` | Spúšťa benchmark latencie viacerých modelov a vytvára reporty Markdown a JSON. |
 
-## 1. Kontrola vzorov Markdown CLI
+## 1. Kontrola vzorov CLI v Markdowne
 
-`lint_markdown_cli.py` prehľadáva všetky `.md` súbory, ktoré nie sú prekladmi, a hľadá nepovolené vzory príkazov Foundry Local CLI **v rámci ohraničených blokov kódu** (``` ... ```). Informačný text môže stále spomínať zastarané príkazy pre historický kontext.
+`lint_markdown_cli.py` kontroluje všetky súbory okrem prekladových `.md` súbory, či neobsahujú nepovolené vzory Foundry Local CLI **v ohraničených blokoch kódu** (``` ... ```). Vysvetľujúci text môže na historické účely naďalej spomínať zastarané príkazy.
 
-### Zastarané vzory (blokované v rámci blokov kódu)
+### Zastarané vzory (Blokované v ohraničených blokoch kódu)
 
-Kontrola blokuje zastarané vzory CLI. Používajte moderné alternatívy.
+Kontrolný skript blokuje zastarané vzory CLI. Namiesto nich používajte moderné alternatívy.
 
-### Požadované náhrady
-| Zastarané | Používajte namiesto |
-|-----------|---------------------|
-| `foundry model chat <a> "..."` | `foundry model run <a> --prompt "..."` |
-| `foundry model list --running` | `foundry model list` |
-| `foundry model list --cached` | `foundry cache list` |
+### Povinné náhrady
+| Zastarané | Použite namiesto toho |
+|------------|-------------|
+| `foundry model chat <a> "..."` | `foundry complete <a> "..."` |
+| `foundry model list` | `foundry model list` |
+| `foundry cache list` | `foundry cache list` |
 | `foundry model stats` | Skript benchmarku + systémové nástroje (`Task Manager`, `nvidia-smi`) |
 | `foundry model benchmark` | `samples/session03/benchmark_oss_models.py` |
-| `foundry model list --available` | `foundry model list` |
+| `foundry model list` | `foundry model list` |
 
-### Výstupné kódy
+### Návratové kódy
 | Kód | Význam |
-|-----|--------|
+|------|---------|
 | 0 | Neboli zistené žiadne porušenia |
-| 1 | Boli nájdené jeden alebo viac zastaraných vzorov |
+| 1 | Našli sa jeden alebo viaceré zastarané vzory |
 
-### Spustenie lokálne
+### Spúšťanie lokálne
 Z koreňového adresára repozitára (odporúčané):
 
 Windows (PowerShell):
@@ -46,21 +46,21 @@ macOS / Linux:
 python Workshop/scripts/lint_markdown_cli.py --verbose
 ```
 
-### Pre-commit hook (voliteľné)
+### Hook pred potvrdením (Voliteľné)
 ```bash
 echo "python Workshop/scripts/lint_markdown_cli.py" > .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 ```
-Toto blokuje commity, ktoré zavádzajú zastarané vzory.
+Zablokuje potvrdenia, ktoré zavádzajú zastarané vzory.
 
 ### Integrácia CI
-Workflow GitHub Action (`.github/workflows/markdown-cli-lint.yml`) spúšťa kontrolu pri každom pushi a pull requeste do vetiev `main` a `Reactor`. Zlyhané úlohy musia byť opravené pred zlúčením.
+Workflow GitHub Actions (`.github/workflows/markdown-cli-lint.yml`) spúšťa kontrolu pri každom odoslaní a žiadosti o začlenenie do `main` a `Reactor` vetiev. Neúspešné úlohy treba pred zlúčením opraviť.
 
-### Pridanie nových zastaraných vzorov
+### Pridávanie nových zastaraných vzorov
 1. Otvorte `lint_markdown_cli.py`.
-2. Pridajte dvojicu `(regex, suggestion)` do zoznamu `DEPRECATED`. Použite surový reťazec a zahrňte hranice slov `\b`, kde je to vhodné.
-3. Spustite kontrolu lokálne na overenie detekcie.
-4. Commitnite a pushnite; CI bude vynucovať nové pravidlo.
+2. Pridajte n-ticu `(regex, suggestion)` do `DEPRECATED` zoznamu. Použite surový reťazec a podľa potreby zahrňte `\b` hranice slov.
+3. Spustite kontrolný skript lokálne a overte, či vzor zachytí.
+4. Potvrďte zmeny a odošlite ich; CI bude nové pravidlo vynucovať.
 
 Príklad pridania:
 ```python
@@ -68,27 +68,27 @@ DEPRECATED.append((r"\\bfoundry\\s+experimental\\s+foo\\b", "Remove experimental
 ```
 
 ### Povolenie vysvetľujúcich zmienok
-Keďže sa kontrolujú iba ohraničené bloky kódu, môžete bezpečne popísať zastarané príkazy v naratívnom texte. Ak *musíte* ukázať príkazy v ohraničenom bloku pre kontrast, pridajte blok bez trojitých spätných úvodzoviek (napr. odsadenie alebo citáciu) alebo ich prepíšte do pseudo formy.
+Keďže sa kontrolujú iba ohraničené bloky kódu, zastarané príkazy môžete bezpečne opisovať v bežnom texte. Ak ich *musíte* pre porovnanie uviesť v ohraničenom bloku, pridajte blok **bez** trojitých spätných apostrofov (napríklad odsadením alebo citovaním) alebo ich prepíšte do pseudokódu.
 
-### Preskočenie konkrétnych súborov (pokročilé)
-Ak je to potrebné, umiestnite staršie príklady do samostatného súboru mimo repozitára alebo ich premenujte na iné rozšírenie počas prípravy. Úmyselné preskočenia pre preložené kópie sú automatické (cesty obsahujúce `translations`).
+### Vynechávanie konkrétnych súborov (Pokročilé)
+V prípade potreby zabaľte staršie príklady do samostatného súboru mimo repozitára alebo počas prípravy premenujte súbor na inú príponu. Vynechávanie preložených kópií je automatické (cesty obsahujúce `translations`).
 
 ### Riešenie problémov
 | Problém | Príčina | Riešenie |
-|---------|---------|----------|
-| Kontrola označí riadok, ktorý ste upravili | Regex je príliš všeobecný | Zúžte vzor pridaním ďalších hraníc slov (`\b`) alebo kotiev |
-| CI zlyhá, ale lokálne prejde | Rôzna verzia Pythonu alebo neuložené zmeny | Spustite lokálne znova, uistite sa, že pracovný strom je čistý, skontrolujte verziu Pythonu vo workflow (3.11) |
-| Potrebujete dočasne obísť | Núdzová oprava | Aplikujte opravu okamžite po tom; zvážte použitie dočasnej vetvy a následný PR (vyhnite sa pridávaniu obchádzkových prepínačov) |
+|-------|-------|-----------|
+| Kontrolný skript označí riadok, ktorý ste aktualizovali | Regulárny výraz je príliš široký | Zúžte vzor pridaním ďalšej hranice slova (`\b`) alebo kotiev |
+| CI zlyhá, ale lokálne kontrola prejde | Iná verzia Pythonu alebo neuložené zmeny | Spustite kontrolu lokálne znova, uistite sa, že pracovný strom je čistý, a skontrolujte verziu Pythonu vo workflow (3.11) |
+| Potrebujete dočasne obísť kontrolu | Núdzová oprava | Opravte to okamžite potom; zvážte použitie dočasnej vetvy a následnej žiadosti o začlenenie (vyhnite sa pridávaniu prepínačov na obídenie kontroly) |
 
-### Dôvody
-Udržiavanie dokumentácie v súlade s *aktuálnym* stabilným rozhraním CLI zabraňuje problémom na workshope, vyhýba sa zmätku účastníkov a centralizuje meranie výkonu prostredníctvom udržiavaných Python skriptov namiesto zastaraných príkazov CLI.
+### Odôvodnenie
+Udržiavanie dokumentácie v súlade s *aktuálnym* stabilným rozhraním CLI predchádza problémom počas workshopu a zmätku medzi účastníkmi a centralizuje meranie výkonu pomocou udržiavaných skriptov Python namiesto postupne sa meniacich podpríkazov CLI.
 
 ---
-Udržiavané ako súčasť nástrojového reťazca kvality workshopu. Pre vylepšenia (napr. automatické opravy návrhov alebo generovanie HTML správ) otvorte issue alebo odošlite PR.
+Udržiava sa ako súčasť nástrojov na zabezpečenie kvality workshopu. Ak chcete navrhnúť vylepšenia (napríklad návrhy automatických opráv alebo generovanie reportov HTML), otvorte problém alebo odošlite žiadosť o začlenenie.
 
-## 2. Skript na validáciu vzoriek
+## 2. Skript na validáciu ukážok
 
-`validate_samples.py` overuje všetky Python súbory vzoriek z hľadiska syntaxe, importov a dodržiavania najlepších praktík.
+`validate_samples.py` overuje syntax, importy a dodržiavanie osvedčených postupov vo všetkých ukážkových súboroch Pythonu.
 
 ### Použitie
 ```bash
@@ -110,20 +110,20 @@ python scripts/validate_samples.py --summary
 - ✅ Prítomnosť požadovaných importov
 - ✅ Implementáciu spracovania chýb (podrobný režim)
 - ✅ Použitie typových anotácií (podrobný režim)
-- ✅ Dokumentáciu funkcií (podrobný režim)
+- ✅ Dokumentačné reťazce funkcií (podrobný režim)
 - ✅ Odkazy na SDK (podrobný režim)
 
-### Environmentálne premenné
-- `SKIP_IMPORT_CHECK=1` - Preskočiť validáciu importov
-- `SKIP_SYNTAX_CHECK=1` - Preskočiť validáciu syntaxe
+### Premenné prostredia
+- `SKIP_IMPORT_CHECK=1` - Preskočiť kontrolu importov
+- `SKIP_SYNTAX_CHECK=1` - Preskočiť kontrolu syntaxe
 
-### Výstupné kódy
-- `0` - Všetky vzorky prešli validáciou
-- `1` - Jedna alebo viac vzoriek zlyhala
+### Návratové kódy
+- `0` - Všetky ukážky úspešne prešli validáciou
+- `1` - Jedna alebo viaceré ukážky neprešli validáciou
 
-## 3. Skript na testovanie vzoriek
+## 3. Spúšťač testov ukážok
 
-`test_samples.py` spúšťa testy na všetkých vzorkách, aby overil, že sa vykonávajú bez chýb.
+`test_samples.py` spúšťa testy základnej funkčnosti vo všetkých ukážkach a overuje, či sa vykonajú bez chýb.
 
 ### Použitie
 ```bash
@@ -141,35 +141,35 @@ python scripts/test_samples.py --verbose
 ```
 
 ### Predpoklady
-- Spustená služba Foundry Local: `foundry service start`
-- Načítané modely: `foundry model run phi-4-mini`
+- Spustená služba Foundry Local: `foundry server start`
+- Načítané modely: `foundry run phi-4-mini`
 - Nainštalované závislosti: `pip install -r requirements.txt`
 
 ### Čo testuje
-- ✅ Vzorka sa môže vykonať bez runtime chýb
-- ✅ Generuje požadovaný výstup
+- ✅ Ukážku možno spustiť bez chýb počas behu
+- ✅ Vygeneruje sa požadovaný výstup
 - ✅ Správne spracovanie chýb pri zlyhaní
-- ✅ Výkon (čas vykonania)
+- ✅ Výkon (čas vykonávania)
 
-### Environmentálne premenné
-- `FOUNDRY_LOCAL_ALIAS=phi-4-mini` - Model na testovanie
-- `TEST_TIMEOUT=30` - Časový limit na vzorku v sekundách
+### Premenné prostredia
+- `FOUNDRY_LOCAL_ALIAS=phi-4-mini` - Model použitý na testovanie
+- `TEST_TIMEOUT=30` - Časový limit v sekundách pre každú ukážku
 
 ### Očakávané zlyhania
-Niektoré testy môžu zlyhať, ak nie sú nainštalované voliteľné závislosti (napr. `ragas`, `sentence-transformers`). Nainštalujte ich pomocou:
+Niektoré testy môžu zlyhať, ak nie sú nainštalované voliteľné závislosti (napr. `ragas`, `sentence-transformers`). Nainštalujte pomocou:
 ```bash
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 ```
 
-### Výstupné kódy
+### Návratové kódy
 - `0` - Všetky testy prešli
 - `1` - Jeden alebo viac testov zlyhalo
 
-## 4. Exportér benchmarkov do Markdownu
+## 4. Exportér benchmarku do Markdownu
 
 Skript: `export_benchmark_markdown.py`
 
-Generuje reprodukovateľnú tabuľku výkonu pre sadu modelov.
+Vytvára reprodukovateľnú tabuľku výkonu pre skupinu modelov.
 
 ### Použitie
 ```powershell
@@ -177,29 +177,31 @@ python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b" --p
 ```
 
 ### Výstupy
-| Súbor | Popis |
-|-------|-------|
-| `benchmark_report.md` | Tabuľka vo formáte Markdown (priemer, p95, tokeny/sekunda, voliteľne prvý token) |
-| `benchmark_report.json` | Surové metriky pre porovnanie a históriu |
+| Súbor | Opis |
+|------|-------------|
+| `benchmark_report.md` | Tabuľka Markdown (priemer, p95, tokeny/sekundy, voliteľne čas do prvého tokenu) |
+| `benchmark_report.json` | Pole nespracovaných metrík na porovnávanie rozdielov a uchovávanie histórie |
 
 ### Možnosti
-| Parameter | Popis | Predvolená hodnota |
-|-----------|-------|--------------------|
-| `--models` | Modelové aliasy oddelené čiarkou | (povinné) |
+| Príznak | Opis | Predvolená hodnota |
+|------|-------------|---------|
+| `--models` | Aliasy modelov oddelené čiarkami | (povinné) |
 | `--prompt` | Prompt použitý v každom kole | (povinné) |
 | `--rounds` | Počet kôl na model | 3 |
 | `--output` | Výstupný súbor Markdown | `benchmark_report.md` |
 | `--json` | Výstupný súbor JSON | `benchmark_report.json` |
-| `--fail-on-empty` | Ne-nulový výstup, ak všetky benchmarky zlyhajú | vypnuté |
+| `--fail-on-empty` | Ukončenie s nenulovým kódom, ak zlyhajú všetky benchmarky | vypnuté |
 
-Environmentálna premenná `BENCH_STREAM=1` pridáva meranie latencie prvého tokenu.
+Premenná prostredia `BENCH_STREAM=1` pridáva meranie latencie prvého tokenu.
 
 ### Poznámky
-- Používa `workshop_utils` na konzistentné spúšťanie modelov a cachovanie.
-- Ak je spustený z iného pracovného adresára, skript sa pokúsi nájsť `workshop_utils` pomocou alternatívnych ciest.
-- Pre porovnanie GPU: spustite raz, aktivujte akceleráciu cez CLI konfiguráciu, spustite znova a porovnajte JSON.
+- Opätovne používa `workshop_utils` na konzistentné zavádzanie modelov a ukladanie do vyrovnávacej pamäte.
+- Ak sa skript spustí z iného pracovného adresára, pokúsi sa nájsť `workshop_utils`.
+- Na porovnanie GPU: spustite raz, povoľte akceleráciu v konfigurácii CLI, spustite znova a porovnajte súbory JSON.
 
 ---
 
-**Zrieknutie sa zodpovednosti**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,30 +1,30 @@
-# Sesiunea 6: Foundry Local – Modele ca Instrumente
+# Sesiunea 6: Foundry Local – Modelele ca instrumente
 
 ## Rezumat
 
-Tratați modelele ca instrumente compozabile într-un strat operațional AI local. Această sesiune arată cum să conectați mai multe apeluri specializate SLM/LLM, să direcționați selectiv sarcinile și să expuneți o suprafață SDK unificată aplicațiilor. Veți construi un router de modele ușor + un planificator de sarcini, îl veți integra într-un script de aplicație și veți contura calea de scalare către Azure AI Foundry pentru sarcini de producție.
+Tratați modelele ca instrumente compozabile într-un strat local de operare AI. Această sesiune arată cum să conectați mai multe SLM-uri specializate/apeluri LLM, să direcționați selectiv sarcini și să expuneți aplicațiilor o interfață SDK unificată. Veți crea un router de modele și un planificator de sarcini ușor, le veți integra într-un script de aplicație și veți schița calea de scalare către Azure AI Foundry pentru sarcini de producție.
 
 ## Obiective de învățare
 
 - **Conceptualizați** modelele ca instrumente atomice cu capabilități declarate
-- **Direcționați** cererile pe baza intenției / scorului euristic
-- **Conectați** ieșirile în sarcini multi-pas (decompoziție → rezolvare → rafinare)
-- **Integrați** un API client unificat pentru aplicațiile downstream
-- **Scalați** designul către cloud (același contract compatibil OpenAI)
+- **Direcționați** cererile pe baza intenției / evaluării euristice
+- **Conectați** rezultatele de-a lungul sarcinilor în mai mulți pași (descompunere → rezolvare → rafinare)
+- **Integrați** un API client unificat pentru aplicațiile din aval
+- **Scalați** designul către cloud (același contract compatibil cu OpenAI)
 
 ## Cerințe preliminare
 
-- Finalizarea sesiunilor 1–5
-- Mai multe modele locale în cache (de exemplu, `phi-4-mini`, `deepseek-coder-1.3b`, `qwen2.5-0.5b`)
+- Sesiunile 1–5 finalizate
+- Mai multe modele locale în cache (de exemplu, `phi-4-mini`, `qwen2.5-coder-0.5b`, `qwen2.5-0.5b`)
 
-### Fragment de mediu cross-platform
+### Fragment de configurare multiplatformă
 
 Windows PowerShell:
 ```powershell
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 macOS / Linux:
@@ -32,18 +32,17 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-Acces la servicii remote/VM de pe macOS:
+Acces la serviciul VM la distanță din/macOS:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
+## Fluxul demonstrației (30 min)
 
-## Flux Demo (30 min)
-
-### 1. Declarația capabilităților instrumentului (5 min)
+### 1. Declararea capabilităților instrumentelor (5 min)
 
 Creați `samples/06-tools/models_catalog.py`:
 
@@ -53,7 +52,7 @@ CATALOG = {
     "capabilities": ["general", "reasoning", "summarize"],
     "priority": 2
   },
-  "deepseek-coder-1.3b": {
+  "qwen2.5-coder-0.5b": {
     "capabilities": ["code", "refactor", "explain_code"],
     "priority": 1
   },
@@ -64,8 +63,7 @@ CATALOG = {
 }
 ```
 
-
-### 2. Detectarea intenției și direcționare (8 min)
+### 2. Detectarea și direcționarea intenției (8 min)
 
 Creați `samples/06-tools/router.py`:
 
@@ -76,7 +74,7 @@ from openai import OpenAI
 from models_catalog import CATALOG
 import re
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 INTENT_RULES = [
   (re.compile(r"code|function|refactor|bug|optimi", re.I), "code"),
@@ -104,13 +102,26 @@ def select_model(intent: str) -> str:
 def run(prompt: str):
     intent = detect_intent(prompt)
     model = select_model(intent)
+    messages = [{"role": "user", "content": prompt}]
+    max_tokens = 400
+    if "qwen3" in model.casefold():
+        # Ask Qwen3 for a direct answer and leave room for visible text.
+        messages[0]["content"] += "\n/no_think"
+        max_tokens = max(max_tokens, 512)
+
     resp = client.chat.completions.create(
         model=model,
-        messages=[{"role": "user", "content": prompt}],
-        max_tokens=400,
+        messages=messages,
+        max_tokens=max_tokens,
         temperature=0.5
     )
-    return {"intent": intent, "model": model, "output": resp.choices[0].message.content}
+    choice = resp.choices[0]
+    output = choice.message.content or ""
+    if choice.finish_reason == "length":
+        print("[WARN] The response may be incomplete because it reached its output limit.")
+    elif not output.strip():
+        print("[WARN] The model returned no visible answer.")
+    return {"intent": intent, "model": model, "output": output}
 
 if __name__ == "__main__":
     tests = [
@@ -123,8 +134,7 @@ if __name__ == "__main__":
         print(f"Prompt: {t}\nModel: {r['model']} (intent={r['intent']})\nOutput: {r['output'][:160]}...\n")
 ```
 
-
-### 3. Conectarea sarcinilor multi-pas (7 min)
+### 3. Conectarea sarcinilor în mai mulți pași (7 min)
 
 Creați `samples/06-tools/pipeline.py`:
 
@@ -134,7 +144,7 @@ Creați `samples/06-tools/pipeline.py`:
 from openai import OpenAI
 from router import detect_intent, select_model
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def chat(model, content, temp=0.4):
     r = client.chat.completions.create(
@@ -166,76 +176,74 @@ if __name__ == '__main__':
     print("FINAL:\n", result['final'][:400])
 ```
 
-
-### 4. Proiect de început: Adaptarea `06-models-as-tools` (5 min)
+### 4. Proiect inițial: adaptați `06-models-as-tools` (5 min)
 
 Îmbunătățiri:
-- Adăugați suport pentru streaming de token-uri (actualizare progresivă a interfeței)
-- Adăugați scorarea încrederii: suprapunere lexicală sau rubrică de prompt
-- Exportați JSON de urmărire (intenție → model → latență → utilizare token-uri)
-- Implementați reutilizarea cache-ului pentru subpași repetați
+- Adăugați suport pentru transmiterea în flux a tokenurilor (actualizare progresivă a interfeței)
+- Adăugați evaluarea nivelului de încredere: suprapunere lexicală sau rubrică pentru prompt
+- Exportați JSON-ul de urmărire (intenție → model → latență → utilizarea tokenurilor)
+- Implementați reutilizarea cache-ului pentru subpașii repetați
 
 ### 5. Calea de scalare către Azure (5 min)
 
-| Strat | Local (Foundry) | Cloud (Azure AI Foundry) | Strategie de tranziție |
-|-------|-----------------|--------------------------|-------------------------|
-| Direcționare | Python euristic | Microserviciu durabil | Containerizare și implementare API |
-| Modele | SLM-uri în cache | Implementări gestionate | Maparea numelor locale la ID-uri de implementare |
-| Observabilitate | Statistici CLI/manual | Jurnalizare centrală și metrici | Adăugarea evenimentelor structurate de urmărire |
-| Securitate | Doar gazdă locală | Autentificare Azure / rețea | Introducerea unui seif de chei pentru secrete |
-| Cost | Resurse dispozitiv | Facturare consum | Adăugarea limitelor de buget |
+| Nivel | Local (Foundry) | Cloud (Azure AI Foundry) | Strategia de tranziție |
+|-------|-----------------|--------------------------|---------------------|
+| Direcționare | Python euristic | Microserviciu durabil | Containerizați și implementați API-ul |
+| Modele | SLM-uri în cache | Implementări gestionate | Asociați numele locale cu ID-urile implementărilor |
+| Observabilitate | Statistici CLI/manuală | Jurnalizare și metrici centralizate | Adăugați evenimente de urmărire structurate |
+| Securitate | Doar gazdă locală | Autentificare Azure / rețelistică | Introduceți un seif de chei pentru secrete |
+| Cost | Resursele dispozitivului | Facturare în funcție de consum | Adăugați limite de buget |
 
-## Lista de verificare pentru validare
+## Listă de verificare pentru validare
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run deepseek-coder-1.3b
+foundry run phi-4-mini
+foundry run qwen2.5-coder-0.5b
 python samples/06-tools/router.py
 python samples/06-tools/pipeline.py
 ```
 
-Așteptați selecția modelului bazată pe intenție și ieșirea finală rafinată.
+Așteptați-vă la selectarea modelului pe baza intenției și la un rezultat final rafinat.
 
 ## Depanare
 
-| Problemă | Cauză | Soluție |
-|----------|-------|---------|
-| Toate sarcinile direcționate către același model | Reguli slabe | Îmbunătățiți setul de regex INTENT_RULES |
-| Pipeline-ul eșuează la mijlocul pasului | Model lipsă încărcat | Rulați `foundry model run <model>` |
-| Coeziune scăzută a ieșirii | Fază de rafinare lipsă | Adăugați un pas de sumarizare/validare |
+| Problemă | Cauză | Remediere |
+|---------|-------|-----|
+| Toate sarcinile sunt direcționate către același model | Reguli slabe | Îmbogățiți INTENT_RULES setul de expresii regex |
+| Pipeline-ul eșuează la mijlocul unui pas | Modelul nu este încărcat | Rulați `foundry run <model>` |
+| Coerență redusă a rezultatelor | Lipsește etapa de rafinare | Adăugați o etapă de rezumare/de validare |
 
 ## Referințe
 
-- Foundry Local SDK: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- Documentație Azure AI Foundry: https://learn.microsoft.com/azure/ai-foundry
-- Modele de calitate pentru prompturi: Vezi Sesiunea 2
+- SDK-ul Foundry Local: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- Documentația Azure AI Foundry: https://learn.microsoft.com/azure/ai-foundry
+- Tipare pentru calitatea prompturilor: consultați Sesiunea 2
 
 ---
 
 **Durata sesiunii**: 30 min  
-**Dificultate**: Expert
+**Dificultate**: Avansat
 
-## Scenariu de exemplu și mapare workshop
+## Scenariu exemplu și corespondența cu atelierul
 
-| Scripturi / Notebooks Workshop | Scenariu | Obiectiv | Sursă Dataset / Catalog |
-|--------------------------------|----------|----------|--------------------------|
-| `samples/session06/models_router.py` / `notebooks/session06_models_router.ipynb` | Asistent pentru dezvoltatori care gestionează prompturi cu intenții mixte (refactorizare, sumarizare, clasificare) | Intenție euristică → direcționare alias model cu utilizare token-uri | `CATALOG` inline + regex `RULES` |
-| `samples/session06/models_pipeline.py` / `notebooks/session06_models_pipeline.ipynb` | Planificare multi-pas și rafinare pentru sarcini complexe de asistență la codare | Decompoziție → execuție specializată → pas de rafinare sumarizare | Același `CATALOG`; pași derivați din ieșirea planului |
+| Scripturi de atelier / Notebooks | Scenariu | Obiectiv | Set de date / Sursa catalogului |
+|------------------------------|----------|-----------|---------------------------|
+| `samples/session06/models_router.py` / `notebooks/session06_models_router.ipynb` | Asistent pentru dezvoltatori care gestionează prompturi cu intenții mixte (refactorizare, rezumare, clasificare) | Direcționarea euristică de la intenție la aliasul modelului, cu utilizarea tokenurilor | Încorporat `CATALOG` + regex `RULES` |
+| `samples/session06/models_pipeline.py` / `notebooks/session06_models_pipeline.ipynb` | Planificare și rafinare în mai mulți pași pentru o sarcină complexă de asistență la programare | Descompunere → execuție specializată → etapă de rafinare prin rezumare | Același `CATALOG`; pași derivați din rezultatul planificării |
 
-### Narațiunea scenariului
-Un instrument de productivitate pentru inginerie primește sarcini eterogene: refactorizare cod, sumarizare note arhitecturale, clasificare feedback. Pentru a minimiza latența și utilizarea resurselor, un model general mic planifică și sumarizează, un model specializat pe cod se ocupă de refactorizare, iar un model ușor capabil de clasificare etichetează feedback-ul. Scriptul pipeline demonstrează conectarea + rafinarea; scriptul router izolează direcționarea adaptivă a unui singur prompt.
+### Descrierea scenariului
+Un instrument pentru creșterea productivității în inginerie primește sarcini diverse: refactorizarea codului, rezumarea notelor de arhitectură, clasificarea feedbackului. Pentru a minimiza latența și utilizarea resurselor, un model general de dimensiuni mici planifică și rezumă, un model specializat în cod gestionează refactorizarea, iar un model ușor, capabil de clasificare, etichetează feedbackul. Scriptul pipeline-ului demonstrează conectarea și rafinarea; scriptul routerului izolează direcționarea adaptivă a unui singur prompt.
 
-### Snapshot Catalog
+### Instantaneu al catalogului
 ```python
 CATALOG = {
     "phi-4-mini": {"capabilities": ["general", "summarize"], "priority": 2},
-    "deepseek-coder-1.3b": {"capabilities": ["code", "refactor"], "priority": 1},
+    "qwen2.5-coder-0.5b": {"capabilities": ["code", "refactor"], "priority": 1},
     "qwen2.5-0.5b": {"capabilities": ["classification", "fast"], "priority": 3}
 }
 ```
 
-
-### Exemple de prompturi de test
+### Prompturi de testare exemplificative
 ```json
 [
     "Refactor this Python function for readability",
@@ -245,9 +253,8 @@ CATALOG = {
 ]
 ```
 
-
-### Extensie de urmărire (opțional)
-Adăugați linii JSON de urmărire per-pas pentru `models_pipeline.py`:
+### Extensia urmăririi (Opțional)
+Adăugați linii JSON de urmărire pentru fiecare pas, pentru `models_pipeline.py`:
 ```python
 trace.append({
     "step": step_idx,
@@ -258,26 +265,25 @@ trace.append({
 })
 ```
 
-
-### Euristică de escaladare (idee)
-Dacă planul conține cuvinte cheie precum "optimize", "security" sau lungimea pasului > 280 caractere → escaladare la un model mai mare (de exemplu, `gpt-oss-20b`) doar pentru acel pas.
+### Euristică de escaladare (Idee)
+Dacă planul conține cuvinte-cheie precum „optimizează”, „securitate” sau dacă lungimea pasului > depășește 280 de caractere → escaladați la un model mai mare (de exemplu, `gpt-oss-20b`) doar pentru acel pas.
 
 ### Îmbunătățiri opționale
 
-| Zonă | Îmbunătățire | Valoare | Indiciu |
-|------|--------------|---------|---------|
-| Cache | Reutilizarea managerului + obiectelor client | Latență mai mică, mai puțin overhead | Utilizați `workshop_utils.get_client` |
-| Metrici de utilizare | Capturați token-uri și latența per-pas | Profilare și optimizare | Cronometrați fiecare apel direcționat; stocați în lista de urmărire |
-| Direcționare adaptivă | Conștient de încredere / cost | Compromis calitate-cost mai bun | Adăugați scorare: dacă promptul > N caractere sau regex-ul se potrivește domeniului → escaladare la model mai mare |
-| Registru dinamic de capabilități | Catalog reîncărcabil dinamic | Fără redeploy la restart | Încărcați `catalog.json` la runtime; urmăriți timestamp-ul fișierului |
-| Strategie de fallback | Robusteză în caz de eșecuri | Disponibilitate mai mare | Încercați primar → pe excepție fallback alias |
-| Pipeline streaming | Feedback timpuriu | Îmbunătățire UX | Stream fiecare pas și buffer pentru intrarea finală de rafinare |
-| Vectori de intenție | Direcționare mai nuanțată | Precizie mai mare a intenției | Embed prompt, cluster și mapare centroid → capabilitate |
-| Export de urmărire | Lanț auditabil | Conformitate/raportare | Emiteți linii JSON: pas, intenție, model, latență_ms, token-uri |
-| Simulare cost | Estimare pre-cloud | Planificare buget | Atribuiți costuri notionale/token per model și agregați per sarcină |
-| Mod determinist | Reproducibilitate | Benchmarking stabil | Env: `temperature=0`, număr fix de pași |
+| Domeniu | Îmbunătățire | Valoare | Indicație |
+|------|-------------|-------|------|
+| Memorare în cache | Reutilizați managerul și obiectele client | Latență mai mică, cheltuieli suplimentare reduse | Folosiți `workshop_utils.get_client` |
+| Metrici de utilizare | Capturați tokenurile și latența fiecărui pas | Profilare și optimizare | Cronometrați fiecare apel direcționat; stocați-l în lista de urmărire |
+| Direcționare adaptivă | Nivel de încredere / sensibilă la costuri | Compromis mai bun între calitate și cost | Adăugați evaluarea: dacă promptul > are N caractere sau se potrivește cu un domeniu prin regex → escaladați la un model mai mare |
+| Registru dinamic de capabilități | Reîncărcați catalogul fără repornire | Fără repornire sau redeploy | Încărcați `catalog.json` în timpul execuției; monitorizați marcajul temporal al fișierului |
+| Strategie de rezervă | Robustețe în caz de defecțiuni | Disponibilitate mai mare | Încercați principalul → la excepție, folosiți aliasul de rezervă |
+| Pipeline de transmitere în flux | Feedback timpuriu | Îmbunătățirea experienței utilizatorului | Transmiteți în flux fiecare pas și stocați temporar intrarea finală pentru rafinare |
+| Încorporări vectoriale pentru intenție | Direcționare mai nuanțată | Precizie mai mare a intenției | Încorporați promptul, grupați și asociați centrul → capabilitatea |
+| Exportul urmăririi | Lanț verificabil | Raportare/de conformitate | Emiteți linii JSON: pas, intenție, model, latency_ms, tokenuri |
+| Simularea costurilor | Estimare înainte de trecerea în cloud | Planificarea bugetului | Atribuiți un cost ipotetic/per token pentru fiecare model și agregați-l pentru fiecare sarcină |
+| Mod determinist | Reproductibilitatea rezultatelor | Evaluare comparativă stabilă | Mediu: `temperature=0`, număr fix de pași |
 
-#### Exemplu de structură de urmărire
+#### Exemplu de structură a urmăririi
 
 ```python
 trace.append({
@@ -289,7 +295,6 @@ trace.append({
 })
 ```
 
-
 #### Schiță de escaladare adaptivă
 
 ```python
@@ -298,8 +303,7 @@ if len(prompt) > 280 or 'compliance' in prompt.lower():
     alias = 'gpt-oss-20b'
 ```
 
-
-#### Reîncărcare dinamică a catalogului de modele
+#### Reîncărcarea la cald a catalogului de modele
 
 ```python
 import json, time, os
@@ -316,5 +320,7 @@ def get_catalog():
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de oameni. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

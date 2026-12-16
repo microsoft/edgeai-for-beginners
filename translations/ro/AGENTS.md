@@ -1,36 +1,36 @@
 # AGENTS.md
 
-> **Ghid pentru dezvoltatori care contribuie la EdgeAI pentru începători**
+> **Ghidul dezvoltatorului pentru contribuția la EdgeAI pentru începători**
 > 
-> Acest document oferă informații detaliate pentru dezvoltatori, agenți AI și colaboratori care lucrează cu acest depozit. Acesta acoperă configurarea, fluxurile de lucru de dezvoltare, testarea și cele mai bune practici.
+> Acest document oferă informații cuprinzătoare pentru dezvoltatori, agenți AI și contribuitori care lucrează cu acest depozit. Acoperă configurarea, fluxurile de lucru pentru dezvoltare, testarea și cele mai bune practici.
 > 
-> **Ultima actualizare**: 30 octombrie 2025 | **Versiunea documentului**: 3.0
+> **Ultima actualizare**: 12 decembrie 2026 | **Versiunea documentului**: 3.1
 
 ## Cuprins
 
-- [Prezentare generală a proiectului](../..)
-- [Structura depozitului](../..)
-- [Prerechizite](../..)
-- [Comenzi de configurare](../..)
-- [Flux de lucru de dezvoltare](../..)
-- [Instrucțiuni de testare](../..)
-- [Ghiduri de stil pentru cod](../..)
-- [Ghiduri pentru cererile de pull](../..)
-- [Sistem de traducere](../..)
-- [Integrarea locală Foundry](../..)
-- [Construire și implementare](../..)
-- [Probleme comune și depanare](../..)
-- [Resurse suplimentare](../..)
-- [Note specifice proiectului](../..)
-- [Obținerea ajutorului](../..)
+- [Prezentarea proiectului](#project-overview)
+- [Structura depozitului](#repository-structure)
+- [Cerințe preliminare](#prerequisites)
+- [Comenzi de configurare](#setup-commands)
+- [Fluxul de lucru pentru dezvoltare](#development-workflow)
+- [Instrucțiuni de testare](#testing-instructions)
+- [Ghid de stil pentru cod](#code-style-guidelines)
+- [Ghid pentru solicitările de modificare](#pull-request-guidelines)
+- [Sistemul de traducere](#translation-system)
+- [Integrarea Foundry Local](#foundry-local-integration)
+- [Compilare și implementare](#build-and-deployment)
+- [Probleme frecvente și depanare](#common-issues-and-troubleshooting)
+- [Resurse suplimentare](#additional-resources)
+- [Note specifice proiectului](#project-specific-notes)
+- [Cum puteți obține ajutor](#getting-help)
 
-## Prezentare generală a proiectului
+## Prezentarea proiectului
 
-EdgeAI pentru începători este un depozit educațional cuprinzător care predă dezvoltarea Edge AI cu modele de limbaj mici (SLM). Cursul acoperă fundamentele EdgeAI, implementarea modelelor, tehnici de optimizare și implementări pregătite pentru producție utilizând Microsoft Foundry Local și diverse cadre AI.
+EdgeAI pentru începători este un depozit educațional cuprinzător care predă dezvoltarea Edge AI cu modele lingvistice mici (SLM-uri). Cursul acoperă elementele fundamentale EdgeAI, implementarea modelelor, tehnici de optimizare și implementări pregătite pentru producție, utilizând Microsoft Foundry Local și diverse cadre AI.
 
-**Tehnologii cheie:**
-- Python 3.8+ (limbaj principal pentru exemple AI/ML)
-- .NET C# (exemple AI/ML)
+**Tehnologii-cheie:**
+- Python 3.8+ pentru exemple generale; Python 3.11+ pentru exemplele Foundry Local SDK
+- .NET C# (AI/Exemple de ML)
 - JavaScript/Node.js cu Electron (pentru aplicații desktop)
 - Microsoft Foundry Local SDK
 - Microsoft Windows ML 
@@ -39,9 +39,9 @@ EdgeAI pentru începători este un depozit educațional cuprinzător care predă
 - Cadre AI: LangChain, Semantic Kernel, Chainlit
 - Optimizarea modelelor: Llama.cpp, Microsoft Olive, OpenVINO, Apple MLX
 
-**Tip depozit:** Depozit de conținut educațional cu 8 module și 10 aplicații de exemplu cuprinzătoare
+**Tipul depozitului:** Depozit cu conținut educațional, cu 8 module și 10 aplicații demonstrative cuprinzătoare
 
-**Arhitectură:** Parcurs de învățare multi-modul cu exemple practice care demonstrează modele de implementare Edge AI
+**Arhitectură:** Traseu de învățare cu mai multe module și exemple practice care demonstrează modele de implementare Edge AI
 
 ## Structura depozitului
 
@@ -66,34 +66,34 @@ edgeai-for-beginners/
 └── imgs/                  # Course images and assets
 ```
 
-## Prerechizite
+## Cerințe preliminare
 
 ### Instrumente necesare
 
-- **Python 3.8+** - Pentru exemple AI/ML și notebook-uri
-- **Node.js 16+** - Pentru aplicația de exemplu Electron
-- **Git** - Pentru controlul versiunilor
-- **Microsoft Foundry Local** - Pentru rularea modelelor AI local
+- **Python 3.11+** - Pentru exemplele Foundry Local SDK 2.5.0; alte exemple pot avea propriile cerințe
+- **Node.js 16+** - Pentru aplicația demonstrativă Electron
+- **Git** - Pentru gestionarea versiunilor
+- **Microsoft Foundry Local** - Pentru rularea locală a modelelor AI
 
 ### Instrumente recomandate
 
 - **Visual Studio Code** - Cu extensiile Python, Jupyter și Pylance
 - **Windows Terminal** - Pentru o experiență mai bună în linia de comandă (utilizatorii Windows)
-- **Docker** - Pentru dezvoltare containerizată (opțional)
+- **Docker** - Pentru dezvoltarea în containere (opțional)
 
 ### Cerințe de sistem
 
-- **RAM**: minim 8GB, recomandat 16GB+ pentru scenarii multi-model
-- **Spațiu de stocare**: minim 10GB spațiu liber pentru modele și dependențe
-- **OS**: Windows 10/11, macOS 11+ sau Linux (Ubuntu 20.04+)
-- **Hardware**: CPU cu suport AVX2; GPU (CUDA, Qualcomm NPU) opțional, dar recomandat
+- **RAM**: Minimum 8 GB, se recomandă 16 GB+ pentru scenarii cu mai multe modele
+- **Stocare**: Peste 10 GB de spațiu liber pentru modele și dependențe
+- **Sistem de operare**: Windows 10/11, macOS 11+ sau Linux (Ubuntu 20.04+)
+- **Hardware**: CPU cu suport AVX2; GPU (CUDA, NPU Qualcomm) opțional, dar recomandat
 
-### Prerechizite de cunoștințe
+### Cunoștințe preliminare
 
-- Înțelegerea de bază a programării în Python
+- Înțelegere de bază a programării în Python
 - Familiaritate cu interfețele de linie de comandă
-- Înțelegerea conceptelor AI/ML (pentru dezvoltarea exemplelor)
-- Fluxuri de lucru Git și procese de cereri de pull
+- Înțelegerea conceptelor/AI/ML (pentru dezvoltarea exemplelor)
+- Fluxuri de lucru Git și procese pentru solicitările de modificare
 
 ## Comenzi de configurare
 
@@ -107,7 +107,7 @@ cd edgeai-for-beginners
 # No build step required - this is primarily an educational content repository
 ```
 
-### Configurarea exemplelor Python (Module08 și exemple Workshop)
+### Configurarea exemplelor Python (Exemplele Module08 și Workshop)
 
 ```bash
 # Create and activate virtual environment
@@ -118,7 +118,7 @@ python -m venv .venv
 source .venv/bin/activate
 
 # Install Foundry Local SDK and dependencies
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install additional dependencies for Module08 samples
 cd Module08
@@ -129,7 +129,7 @@ cd ../Workshop
 pip install -r requirements.txt
 ```
 
-### Configurarea exemplelor Node.js (Exemplu 08 - Aplicație Chat Windows)
+### Configurarea exemplelor Node.js (Exemplul 08 - Aplicație de chat Windows)
 
 ```bash
 cd Module08/samples/08
@@ -147,41 +147,56 @@ npm run dist
 
 ### Configurarea Foundry Local
 
-Foundry Local este necesar pentru a rula exemplele. Descărcați și instalați din depozitul oficial:
+Foundry Local este necesar pentru rularea exemplelor. Descărcați-l și instalați-l din depozitul oficial:
 
 **Instalare:**
 - **Windows**: `winget install Microsoft.FoundryLocal`
 - **macOS**: `brew tap microsoft/foundrylocal && brew install foundrylocal`
-- **Manual**: Descărcați de pe [pagina de lansări](https://github.com/microsoft/Foundry-Local/releases)
+- **Manual**: Descărcați de pe [pagina de versiuni](https://github.com/microsoft/Foundry-Local/releases)
 
-**Start rapid:**
+**Pornire rapidă:**
 ```bash
-# Run your first model (auto-downloads if needed)
-foundry model run phi-4-mini
+# Run a small model in the current Foundry Local catalog
+foundry run qwen3-0.6b
 
 # List available models
-foundry model ls
+foundry model list
 
 # Check service status
-foundry service status
+foundry server status
 ```
 
-**Notă**: Foundry Local selectează automat cea mai bună variantă de model pentru hardware-ul dvs. (GPU CUDA, NPU Qualcomm sau CPU).
+**Notă**: Foundry Local selectează automat cea mai potrivită variantă de model pentru hardware-ul dvs. (GPU CUDA, NPU Qualcomm sau CPU).
 
-## Flux de lucru de dezvoltare
+### Starea GA și recomandări pentru API
+
+- Microsoft a anunțat disponibilitatea generală a Foundry Local, dar nu presupuneți că fiecare SDK sau instrument are același ciclu de viață. La data de 2026-12-13, cel mai recent pachet Python, `foundry-local-sdk` 2.5.0, este clasificat ca Alpha pe PyPI; și pachetul anterior 1.2.4 este clasificat ca Alpha. Utilizați pachetul 2.5.0 fixat pentru aceste exemple, dar descrieți API-ul său Python ca Alpha până când metadatele oficiale ale pachetului indică o versiune GA.
+- CLI-ul Foundry Local este în versiune Preview în Microsoft Learn. Cea mai recentă versiune a CLI-ului este `cli-preview-0.14.0`; descrieți instrucțiunile pentru CLI ca Preview, nu ca GA.
+- Exemplele cloud Azure din curs utilizează API-ul Microsoft Foundry Models v1 compatibil cu OpenAI, disponibil în general. Setați URL-ul de bază la `<resource-endpoint>/openai/v1/`; nu adăugați un parametru `api-version` . Cursul nu utilizează în prezent `azure-ai-projects`, așadar nu-l adăugați ca dependență neutilizată.
+- Versiunea minimă a clientului OpenAI pentru Python în mediile cursului este `3.68.0`. Păstrați această versiune minimă consecventă în fișierele requirements și în celulele de instalare ale notebook-urilor.
+
+Referințe oficiale privind starea:
+
+- [Anunțul GA pentru Foundry Local](https://devblogs.microsoft.com/foundry/foundry-local-ga/)
+- [Foundry Local Python SDK pe PyPI](https://pypi.org/project/foundry-local-sdk/)
+- [Referința CLI Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+- [Ciclul de viață al API-ului Microsoft Foundry Models v1](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
+- [OpenAI Python SDK pe PyPI](https://pypi.org/project/openai/)
+
+## Fluxul de lucru pentru dezvoltare
 
 ### Dezvoltarea conținutului
 
-Acest depozit conține în principal **conținut educațional Markdown**. Când faceți modificări:
+Acest depozit conține în principal **conținut educațional Markdown**. La efectuarea modificărilor:
 
-1. Editați fișierele `.md` în directoarele de module corespunzătoare
-2. Urmați modelele de formatare existente
+1. Editați fișierele `.md` din directoarele de module corespunzătoare
+2. Urmați tiparele de formatare existente
 3. Asigurați-vă că exemplele de cod sunt corecte și testate
-4. Actualizați conținutul tradus corespunzător, dacă este necesar (sau lăsați automatizarea să se ocupe de asta)
+4. Actualizați conținutul tradus corespunzător dacă este necesar (sau lăsați automatizarea să se ocupe de acest lucru)
 
-### Dezvoltarea aplicațiilor de exemplu
+### Dezvoltarea aplicațiilor demonstrative
 
-Pentru exemplele Python din Module08 (exemple 01-07, 09-10):
+Pentru exemplele Python din Module08 (exemplele 01-07, 09-10):
 ```bash
 cd Module08
 python samples/01/chat_quickstart.py "Test message"
@@ -193,13 +208,13 @@ cd Workshop/samples/session01
 python chat_bootstrap.py "Test message"
 ```
 
-Pentru exemplul Electron (exemplu 08):
+Pentru exemplul Electron (exemplul 08):
 ```bash
 cd Module08/samples/08
 npm run dev  # Development with hot reload
 ```
 
-### Testarea aplicațiilor de exemplu
+### Testarea aplicațiilor demonstrative
 
 Exemplele Python nu au teste automate, dar pot fi validate prin rularea lor:
 ```bash
@@ -211,7 +226,7 @@ set MODEL=phi-4-mini
 python samples/02/openai_sdk_client.py
 ```
 
-Exemplul Electron are infrastructură de testare:
+Exemplul Electron dispune de infrastructură de testare:
 ```bash
 cd Module08/samples/08
 npm test           # Run unit tests
@@ -223,17 +238,17 @@ npm run lint       # Check code style
 
 ### Validarea conținutului
 
-Depozitul utilizează fluxuri de lucru automate de traducere. Nu este necesară testarea manuală pentru traduceri.
+Depozitul utilizează fluxuri de lucru automate pentru traducere. Nu este necesară testarea manuală a traducerilor.
 
 **Validare manuală pentru modificările de conținut:**
-1. Revizuiți redarea Markdown prin previzualizarea fișierelor `.md`
-2. Verificați dacă toate linkurile indică destinații valide
-3. Testați orice fragmente de cod incluse în documentație
+1. Verificați randarea Markdown previzualizând fișierele `.md` fișierele
+2. Verificați dacă toate linkurile indică spre destinații valide
+3. Testați fragmentele de cod incluse în documentație
 4. Verificați dacă imaginile se încarcă corect
 
-### Testarea aplicațiilor de exemplu
+### Testarea aplicațiilor demonstrative
 
-**Module08/exemple/08 (aplicația Electron) are teste cuprinzătoare:**
+**Module08/exemplele/08 (aplicația Electron) are teste cuprinzătoare:**
 ```bash
 cd Module08/samples/08
 
@@ -270,25 +285,25 @@ python validate_samples.py  # Validate syntax and imports
 python test_samples.py      # Run smoke tests
 ```
 
-## Ghiduri de stil pentru cod
+## Ghid de stil pentru cod
 
 ### Conținut Markdown
 
-- Utilizați o ierarhie consistentă a titlurilor (# pentru titlu, ## pentru secțiuni principale, ### pentru subsecțiuni)
+- Utilizați o ierarhie consecventă a titlurilor (# pentru titlu, ## pentru secțiunile principale, ### pentru subsecțiuni)
 - Includeți blocuri de cod cu specificatori de limbaj: ```python, ```bash, ```javascript
-- Urmați formatarea existentă pentru tabele, liste și accentuări
-- Păstrați liniile lizibile (aproximativ 80-100 de caractere, dar nu strict)
-- Utilizați linkuri relative pentru referințe interne
+- Respectați formatarea existentă pentru tabele, liste și evidențieri
+- Păstrați liniile ușor de citit (vizați ~80-100 de caractere, fără ca aceasta să fie o regulă strictă)
+- Utilizați linkuri relative pentru referințele interne
 
 ### Stilul codului Python
 
-- Urmați convențiile PEP 8
-- Utilizați indicii de tip acolo unde este cazul
-- Includeți docstrings pentru funcții și clase
-- Folosiți nume de variabile semnificative
-- Păstrați funcțiile concentrate și concise
+- Respectați convențiile PEP 8
+- Utilizați adnotări de tipuri atunci când este cazul
+- Includeți docstring-uri pentru funcții și clase
+- Utilizați nume de variabile descriptive
+- Păstrați funcțiile concise și concentrate
 
-### Stilul codului JavaScript/Node.js
+### Stilul codului JavaScript/și Node.js
 
 ```bash
 # Electron sample follows ESLint configuration
@@ -298,33 +313,33 @@ npm run lint:fix    # Auto-fix style issues
 npm run format      # Format with Prettier
 ```
 
-**Convenții cheie:**
+**Convenții-cheie:**
 - Configurația ESLint este furnizată în exemplul 08
 - Prettier pentru formatarea codului
 - Utilizați sintaxa modernă ES6+
-- Urmați modelele existente în baza de cod
+- Respectați tiparele existente în baza de cod
 
-## Ghiduri pentru cererile de pull
+## Ghid pentru solicitările de modificare
 
-### Flux de lucru pentru contribuții
+### Fluxul de contribuție
 
-1. **Fork depozitul** și creați o nouă ramură din `main`
-2. **Faceți modificările** urmând ghidurile de stil pentru cod
-3. **Testați temeinic** utilizând instrucțiunile de testare de mai sus
-4. **Faceți commit cu mesaje clare** urmând formatul convențional pentru commit-uri
-5. **Push către fork-ul dvs.** și creați o cerere de pull
-6. **Răspundeți la feedback** de la mentori în timpul revizuirii
+1. **Creați un fork al depozitului** și creați o ramură nouă pornind de la `main`
+2. **Efectuați modificările** respectând ghidul de stil pentru cod
+3. **Testați temeinic** folosind instrucțiunile de testare de mai sus
+4. **Creați commit-uri cu mesaje clare** respectând formatul Conventional Commits
+5. **Încărcați modificările în fork-ul dvs.** și creați o solicitare de modificare
+6. **Răspundeți la feedback** primit de la responsabilii cu întreținerea în timpul revizuirii
 
 ### Convenția de denumire a ramurilor
 
-- `feature/<module>-<description>` - Pentru funcționalități noi sau conținut
-- `fix/<module>-<description>` - Pentru corectarea erorilor
-- `docs/<description>` - Pentru îmbunătățirea documentației
+- `feature/<module>-<description>` - Pentru funcționalități sau conținut nou
+- `fix/<module>-<description>` - Pentru remedieri de erori
+- `docs/<description>` - Pentru îmbunătățiri ale documentației
 - `refactor/<description>` - Pentru refactorizarea codului
 
-### Formatul mesajului de commit
+### Formatul mesajelor de commit
 
-Urmați [Conventional Commits](https://www.conventionalcommits.org/):
+Respectați formatul [Conventional Commits](https://www.conventionalcommits.org/):
 
 ```
 <type>(<scope>): <description>
@@ -350,47 +365,47 @@ sau
 [Module08/samples/XX] Description for sample changes
 ```
 
-### Cod de conduită
+### Codul de conduită
 
-Toți colaboratorii trebuie să urmeze [Codul de conduită Microsoft Open Source](https://opensource.microsoft.com/codeofconduct/). Vă rugăm să consultați [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) înainte de a contribui.
+Toți contribuitorii trebuie să respecte [Codul de conduită Microsoft Open Source](https://opensource.microsoft.com/codeofconduct/). Vă rugăm să consultați [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) înainte de a contribui.
 
-### Înainte de a trimite
+### Înainte de trimitere
 
-**Pentru modificările de conținut:**
+**Pentru modificări de conținut:**
 - Previzualizați toate fișierele Markdown modificate
 - Verificați dacă linkurile și imaginile funcționează
-- Verificați pentru greșeli de tipar și erori gramaticale
+- Verificați dacă există greșeli de scriere și erori gramaticale
 
-**Pentru modificările codului de exemplu (Module08/exemple/08):**
+**Pentru modificări ale codului din exemple (Module08/exemplele/08):**
 ```bash
 npm run lint
 npm test
 ```
 
-**Pentru modificările exemplelor Python:**
+**Pentru modificări ale exemplelor Python:**
 - Testați dacă exemplul rulează cu succes
-- Verificați dacă gestionarea erorilor funcționează
+- Verificați dacă tratarea erorilor funcționează
 - Verificați compatibilitatea cu Foundry Local
 
 ### Procesul de revizuire
 
-- Modificările de conținut educațional sunt revizuite pentru acuratețe și claritate
-- Exemplele de cod sunt testate pentru funcționalitate
-- Actualizările de traducere sunt gestionate automat de GitHub Actions
+- Modificările conținutului educațional sunt revizuite pentru acuratețe și claritate
+- Exemplele de cod sunt testate din punctul de vedere al funcționalității
+- Actualizările traducerilor sunt gestionate automat de GitHub Actions
 
-## Sistem de traducere
+## Sistemul de traducere
 
 **IMPORTANT:** Acest depozit utilizează traducerea automată prin GitHub Actions.
 
-- Traducerile se află în directorul `/translations/` (50+ limbi)
-- Automatizate prin fluxul de lucru `co-op-translator.yml`
+- Traducerile se află în directorul `/translations/` director (peste 50 de limbi)
+- Automatizate prin fluxul de lucru `co-op-translator.yml` fluxul de lucru
 - **NU editați manual fișierele de traducere** - acestea vor fi suprascrise
-- Editați doar fișierele sursă în engleză din directoarele rădăcină și module
-- Traducerile sunt generate automat la push către ramura `main`
+- Editați numai fișierele sursă în limba engleză din rădăcină și din directoarele modulelor
+- Traducerile sunt generate automat la trimiterea modificărilor către ramura `main` ramură
 
-## Integrarea locală Foundry
+## Integrarea Foundry Local
 
-Majoritatea exemplelor din Module08 necesită rularea Microsoft Foundry Local.
+Majoritatea exemplelor Module08 necesită ca Microsoft Foundry Local să ruleze.
 
 ### Instalare și configurare
 
@@ -404,61 +419,62 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**Instalați SDK-ul Python:**
+**Instalați Python SDK:**
 ```bash
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 ### Pornirea Foundry Local
 ```bash
-# Start service and run a model (auto-downloads if needed)
-foundry model run phi-3.5-mini
-
-# Or use model aliases for automatic hardware optimization
-foundry model run phi-4-mini
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-coder-0.5b
+# Start the runtime and run a small model from the current catalog
+foundry run qwen3-0.6b
 
 # Check service status
-foundry service status
+foundry server status
 
 # List available models
-foundry model ls
+foundry model list
 ```
 
 ### Utilizarea SDK-ului (Python)
 ```python
-from foundry_local import FoundryLocalManager
-import openai
-
-# Use model alias for automatic hardware optimization
-alias = "phi-4-mini"
-
-# Create manager (auto-starts service and loads model)
-manager = FoundryLocalManager(alias)
-
-# Configure OpenAI client for local Foundry service
-client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+from foundry_local_sdk import (
+    ChatSession,
+    Configuration,
+    FoundryLocalManager,
+    MessageItem,
+    Request,
+    TextItem,
 )
 
-# Use the model
-response = client.chat.completions.create(
-    model=manager.get_model_info(alias).id,
-    messages=[{"role": "user", "content": "Hello!"}]
-)
+FoundryLocalManager.initialize(Configuration(app_name="EdgeAIForBeginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise RuntimeError("The qwen3-0.6b alias is not available in this catalog.")
+model.download()
+model.load()
+
+with ChatSession(model) as session:
+    with Request().add_item(MessageItem.user("Hello!")) as request:
+        with session.process_request(request) as response:
+            for item in response:
+                if isinstance(item, TextItem):
+                    print(item.text)
+
+model.unload()
+manager.close()
 ```
 
 ### Verificarea Foundry Local
 ```bash
 # Service status and endpoint
-foundry service status
+foundry server status
 
-# List loaded models (REST API)
-curl http://localhost:<port>/v1/models
+# List loaded models (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 
-# Note: Port is displayed when running 'foundry service status'
+# Note: Port is displayed when running 'foundry server status'
 ```
 
 ### Variabile de mediu pentru exemple
@@ -466,31 +482,34 @@ curl http://localhost:<port>/v1/models
 Majoritatea exemplelor utilizează aceste variabile de mediu:
 ```bash
 # Foundry Local configuration
-# Note: The SDK (FoundryLocalManager) automatically detects endpoint
-set MODEL=phi-4-mini  # or phi-3.5-mini, qwen2.5-0.5b, qwen2.5-coder-0.5b
-set API_KEY=            # Not required for local usage
+# Model alias used by the local samples
+set MODEL=qwen3-0.6b
+# The in-process SDK does not require an API key. HTTP samples may use a
+# placeholder key when they explicitly start the optional local web service.
+set API_KEY=none
 
-# Manual endpoint (if not using SDK)
-# Port is shown via 'foundry service status'
-set BASE_URL=http://localhost:<port>
+# Optional HTTP endpoint (only for samples using the web service).
+# Replace PORT with the port reported by the running service.
+set BASE_URL=http://localhost:PORT
 
-# For Azure OpenAI fallback (optional)
-set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
-set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
+# Microsoft Foundry project clients use this endpoint with Microsoft Entra ID.
+set FOUNDRY_PROJECT_ENDPOINT=https://your-resource.services.ai.azure.com/api/projects/your-project
+
+# OpenAI-compatible Microsoft Foundry endpoints accept a key or bearer token.
+set AZURE_INFERENCE_CREDENTIAL=your-key-or-token
 ```
 
-**Notă**: Când utilizați `FoundryLocalManager`, SDK-ul gestionează automat descoperirea serviciilor și încărcarea modelelor. Aliasurile modelelor (cum ar fi `phi-3.5-mini`) asigură selectarea celei mai bune variante pentru hardware-ul dvs.
+**Notă**: Foundry Local SDK 2.5.0 rulează inferența în proces în mod implicit. Exemplele care utilizează HTTP compatibil cu OpenAI trebuie să pornească explicit serviciul web opțional și să utilizeze URL-ul raportat de acesta. Aliasurile din catalog și variantele disponibile depind de hardware și se pot modifica în timp. Pachetul Python este clasificat ca Alpha; CLI-ul este Preview.
 
-## Construire și implementare
+## Compilare și implementare
 
 ### Implementarea conținutului
 
-Acest depozit este în principal documentație - nu este necesar un proces de construire pentru conținut.
+Acest depozit este în principal documentație — nu este necesar niciun proces de compilare pentru conținut.
 
-### Construirea aplicațiilor de exemplu
+### Compilarea aplicațiilor demonstrative
 
-**Aplicația Electron (Module08/exemple/08):**
+**Aplicația Electron (Module08/exemplele/08):**
 ```bash
 cd Module08/samples/08
 
@@ -507,40 +526,40 @@ npm run dist
 npm run pack
 ```
 
-**Exemplele Python:**
-Nu este necesar un proces de construire - exemplele sunt rulate direct cu interpretul Python.
+**Exemple Python:**
+Nu este necesar niciun proces de compilare — exemplele se rulează direct cu interpretul Python.
 
-## Probleme comune și depanare
+## Probleme frecvente și depanare
 
-> **Sfat**: Verificați [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues) pentru probleme cunoscute și soluții.
+> **Sfat**: Consultați [problemele de pe GitHub](https://github.com/microsoft/edgeai-for-beginners/issues) pentru probleme cunoscute și soluții.
 
-### Probleme critice (blocante)
+### Probleme critice (Blocante)
 
 #### Foundry Local nu rulează
-**Problemă:** Exemplele eșuează cu erori de conexiune
+**Problemă:** Exemplele eșuează cu erori de conectare
 
 **Soluție:**
 ```bash
 # Check if service is running
-foundry service status
+foundry server status
 
 # Start service with a model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Or explicitly start service
-foundry service start
+foundry server start
 
 # List loaded models
-foundry model ls
+foundry model list
 
-# Verify via REST API (port shown in 'foundry service status')
-curl http://localhost:<port>/v1/models
+# Verify via REST API (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 ```
 
-### Probleme comune (moderate)
+### Probleme frecvente (Moderate)
 
 #### Probleme cu mediul virtual Python
-**Problemă:** Erori la importul modulelor
+**Problemă:** Erori de importare a modulelor
 
 **Soluție:**
 ```bash
@@ -554,8 +573,8 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-#### Probleme la construirea Electron
-**Problemă:** npm install sau eșecuri la construire
+#### Probleme de compilare Electron
+**Problemă:** Eșecuri la npm install sau la compilare
 
 **Soluție:**
 ```bash
@@ -566,25 +585,25 @@ rm -rf node_modules package-lock.json
 npm install
 ```
 
-### Probleme de flux de lucru (minore)
+### Probleme cu fluxul de lucru (Minore)
 
-#### Conflicte în fluxul de lucru de traducere
-**Problemă:** PR-ul de traducere intră în conflict cu modificările dvs.
+#### Conflicte în fluxul de traducere
+**Problemă:** Solicitarea de modificare pentru traducere intră în conflict cu modificările dvs.
 
 **Soluție:**
-- Editați doar fișierele sursă în engleză
-- Lăsați fluxul de lucru automat de traducere să gestioneze traducerile
-- Dacă apar conflicte, îmbinați `main` în ramura dvs. după ce traducerile sunt îmbinate
+- Editați numai fișierele sursă în limba engleză
+- Lăsați fluxul automat de traducere să gestioneze traducerile
+- Dacă apar conflicte, îmbinați `main` în ramura dvs. după îmbinarea traducerilor
 
 #### Eșecuri la descărcarea modelelor
-**Problemă:** Foundry Local nu reușește să descarce modele
+**Problemă:** Foundry Local nu reușește să descarce modelele
 
 **Soluție:**
 ```bash
 # Check internet connectivity
 # Clear model cache and retry
-foundry model remove <model-alias>
-foundry model run <model-alias>
+foundry cache remove <model-alias>
+foundry run <model-alias>
 
 # Check available disk space (models can be 2-16GB)
 # Verify firewall settings allow downloads
@@ -592,86 +611,86 @@ foundry model run <model-alias>
 
 ## Resurse suplimentare
 
-### Parcursuri de învățare
-- **Parcurs pentru începători:** Modulele 01-02 (7-9 ore)
-- **Parcurs intermediar:** Modulele 03-04 (9-11 ore)
-- **Parcurs avansat:** Modulele 05-07 (12-15 ore)
-- **Parcurs expert:** Modulul 08 (8-10 ore)
-- **Atelier practic:** Materiale de atelier (6-8 ore)
+### Trasee de învățare
+- **Traseu pentru începători:** Modulele 01-02 (7-9 ore)
+- **Traseu intermediar:** Modulele 03-04 (9-11 ore)
+- **Traseu avansat:** Modulele 05-07 (12-15 ore)
+- **Traseu de expert:** Modulul 08 (8-10 ore)
+- **Atelier practic:** Materialele atelierului (6-8 ore)
 
-### Conținut cheie al modulelor
-- **Modulul01:** Fundamentele EdgeAI și studii de caz reale
-- **Modulul02:** Familii și arhitecturi de modele de limbaj mici (SLM)
-- **Modulul03:** Strategii de implementare locală și în cloud
-- **Modulul04:** Optimizarea modelelor cu mai multe cadre (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
-- **Modulul05:** SLMOps - operațiuni de producție
-- **Modulul06:** Agenți AI și apelarea funcțiilor
-- **Modulul07:** Implementări specifice platformei
-- **Modulul08:** Toolkit Foundry Local cu 10 exemple cuprinzătoare
+### Conținutul principal al modulelor
+- **Module01:** Elemente fundamentale EdgeAI și studii de caz din lumea reală
+- **Module02:** Modele lingvistice mici (SLM) familii și arhitecturi
+- **Module03:** Strategii de implementare locală și în cloud
+- **Module04:** Optimizarea modelelor cu mai multe cadre de lucru (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
+- **Module05:** SLMOps - operațiuni în producție
+- **Module06:** Agenți AI și apelarea funcțiilor
+- **Module07:** Implementări specifice platformei
+- **Module08:** Setul de instrumente Foundry Local cu 10 exemple cuprinzătoare
 
 ### Dependențe externe
-- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - Runtime local pentru modele AI cu API compatibil OpenAI
+- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - Mediu de execuție pentru modele AI locale, cu API compatibil cu OpenAI
   - [Documentație](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-  - [SDK Python](https://github.com/microsoft/Foundry-Local/tree/main/sdk/python)
+  - [SDK Python 2.5.0](https://github.com/microsoft/Foundry-Local/blob/releases/rel-2.5.0/sdk_v2/python/README.md)
   - [SDK JavaScript](https://github.com/microsoft/Foundry-Local/tree/main/sdk/javascript)
 - [Llama.cpp](https://github.com/ggml-org/llama.cpp) - Cadru de optimizare
-- [Microsoft Olive](https://microsoft.github.io/Olive/) - Toolkit de optimizare a modelelor
-- [OpenVINO](https://docs.openvino.ai/) - Toolkit de optimizare Intel
+- [Microsoft Olive](https://microsoft.github.io/Olive/) - Set de instrumente pentru optimizarea modelelor
+- [OpenVINO](https://docs.openvino.ai/) - Setul de instrumente de optimizare Intel
 
 ## Note specifice proiectului
 
-### Aplicații de exemplu din Modulul08
+### Aplicații exemplu pentru Module08
 
-Depozitul include 10 aplicații de exemplu cuprinzătoare:
+Depozitul include 10 aplicații exemplu cuprinzătoare:
 
-1. **01-REST Chat Quickstart** - Integrare de bază OpenAI SDK
+1. **01-REST Chat Quickstart** - Integrare de bază cu SDK-ul OpenAI
 2. **02-OpenAI SDK Integration** - Funcționalități avansate ale SDK-ului
-3. **03-Model Discovery & Benchmarking** - Instrumente de comparare a modelelor
-4. **04-Chainlit RAG Application** - Generare augmentată prin recuperare
-5. **05-Multi-Agent Orchestration** - Coordonarea de bază a agenților
+3. **03-Model Discovery & Benchmarking** - Instrumente pentru compararea modelelor
+4. **04-Chainlit RAG Application** - Generare augmentată prin regăsire
+5. **05-Multi-Agent Orchestration** - Coordonare de bază a agenților
 6. **06-Models-as-Tools Router** - Rutare inteligentă a modelelor
-7. **07-Direct API Client** - Integrare API la nivel scăzut
+7. **07-Direct API Client** - Integrare API de nivel inferior
 8. **08-Windows 11 Chat App** - Aplicație desktop nativă Electron
 9. **09-Advanced Multi-Agent System** - Orchestrare complexă a agenților
-10. **10-Cadrul de Instrumente Foundry** - Integrarea LangChain/Semantic Kernel
+10. **10-Foundry Tools Framework** - LangChain/integrare Semantic Kernel
 
-### Aplicații Exemple din Workshop
+### Aplicații exemplu pentru atelier
 
-Workshop-ul include 6 sesiuni progresive cu implementări practice:
+Atelierul include 6 sesiuni progresive, cu implementări practice:
 
-1. **Sesiunea 01** - Configurarea inițială a chat-ului cu integrarea Foundry Local
+1. **Sesiunea 01** - Inițializarea chatului cu integrare Foundry Local
 2. **Sesiunea 02** - Pipeline RAG și evaluare cu RAGAS
-3. **Sesiunea 03** - Testarea performanței modelelor open-source
-4. **Sesiunea 04** - Compararea și selecția modelelor
+3. **Sesiunea 03** - Evaluarea comparativă a modelelor open-source
+4. **Sesiunea 04** - Compararea și selectarea modelelor
 5. **Sesiunea 05** - Sisteme de orchestrare multi-agent
 6. **Sesiunea 06** - Rutarea modelelor și gestionarea pipeline-urilor
 
-Fiecare exemplu demonstrează diferite aspecte ale dezvoltării AI la margine cu Foundry Local.
+Fiecare exemplu demonstrează diferite aspecte ale dezvoltării AI la marginea rețelei cu Foundry Local.
 
-### Considerații de Performanță
+### Considerații privind performanța
 
-- SLM-urile sunt optimizate pentru implementare la margine (2-16GB RAM)
-- Inferența locală oferă timpi de răspuns de 50-500ms
-- Tehnicile de cuantizare reduc dimensiunea cu 75% păstrând 85% din performanță
+- SLM-urile sunt optimizate pentru implementarea la marginea rețelei (2–16 GB RAM)
+- Inferența locală oferă timpi de răspuns de 50–500 ms
+- Tehnicile de cuantizare reduc dimensiunea cu 75%, păstrând 85% din performanță
 - Capacități de conversație în timp real cu modele locale
 
-### Securitate și Confidențialitate
+### Securitate și confidențialitate
 
-- Toată procesarea are loc local - niciun fel de date nu sunt trimise în cloud
+- Toată procesarea are loc local - nu se trimit date în cloud
 - Potrivit pentru aplicații sensibile la confidențialitate (sănătate, finanțe)
-- Respectă cerințele de suveranitate a datelor
-- Foundry Local funcționează complet pe hardware local
+- Îndeplinește cerințele privind suveranitatea datelor
+- Foundry Local rulează integral pe hardware local
 
-## Obținerea Ajutorului
+## Obțineți ajutor
 
 ### Documentație
 
-- **README Principal**: [README.md](README.md) - Prezentare generală a depozitului și căi de învățare
-- **Ghid de Studiu**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - Resurse de învățare și cronologie
-- **Suport**: [SUPPORT.md](SUPPORT.md) - Cum să obțineți ajutor
+- **README principal**: [README.md](README.md) - Prezentarea depozitului și trasee de învățare
+- **Ghid de studiu**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - Resurse de învățare și calendar
+- **Asistență**: [SUPPORT.md](SUPPORT.md) - Cum să obțineți ajutor
 - **Securitate**: [SECURITY.md](SECURITY.md) - Raportarea problemelor de securitate
 
-### Suport Comunitar
+### Asistență comunitară
 
 - **Probleme GitHub**: [Raportați erori sau solicitați funcționalități](https://github.com/microsoft/edgeai-for-beginners/issues)
 - **Discuții GitHub**: [Puneți întrebări și împărtășiți idei](https://github.com/microsoft/edgeai-for-beginners/discussions)
@@ -679,21 +698,23 @@ Fiecare exemplu demonstrează diferite aspecte ale dezvoltării AI la margine cu
 
 ### Contact
 
-- **Responsabili**: Consultați [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
-- **Probleme de Securitate**: Urmați dezvăluirea responsabilă în [SECURITY.md](SECURITY.md)
-- **Suport Microsoft**: Pentru suport enterprise, contactați serviciul de relații cu clienții Microsoft
+- **Responsabili de mentenanță**: Consultați [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
+- **Probleme de securitate**: Urmați procedura de divulgare responsabilă din [SECURITY.md](SECURITY.md)
+- **Asistență Microsoft**: Pentru asistență pentru companii, contactați serviciul de relații cu clienții Microsoft
 
-### Resurse Suplimentare
+### Resurse suplimentare
 
-- **Microsoft Learn**: [Căi de învățare AI și Machine Learning](https://learn.microsoft.com/training/browse/?products=ai-services)
-- **Documentația Foundry Local**: [Documentație Oficială](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-- **Exemple Comunitare**: Consultați [Discuții GitHub](https://github.com/microsoft/edgeai-for-beginners/discussions) pentru contribuțiile comunității
-
----
-
-**Acesta este un depozit educațional axat pe predarea dezvoltării AI la margine. Modelul principal de contribuție este îmbunătățirea conținutului educațional și adăugarea/îmbunătățirea aplicațiilor exemplu care demonstrează concepte AI la margine.**
+- **Microsoft Learn**: [Trasee de învățare despre AI și învățarea automată](https://learn.microsoft.com/training/browse/?products=ai-services)
+- **Documentație Foundry Local**: [Documentația oficială](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
+- **Exemple ale comunității**: Consultați [Discuții GitHub](https://github.com/microsoft/edgeai-for-beginners/discussions) pentru contribuții din partea comunității
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa maternă ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+**Acesta este un depozit educațional axat pe predarea dezvoltării AI la marginea rețelei. Principalul mod de a contribui este îmbunătățirea conținutului educațional și adăugarea/și îmbunătățirea aplicațiilor exemplu care demonstrează concepte AI la marginea rețelei.**
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

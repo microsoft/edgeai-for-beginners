@@ -27,7 +27,7 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 macOS / Linux:
@@ -35,14 +35,13 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 При бенчмаркинг от macOS към Windows хост услуга, задайте:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-
 
 ## Демонстрационен поток (30 минути)
 
@@ -53,25 +52,23 @@ export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
 foundry model list
 
 # Download a set of comparison targets
-foundry model download mistral-7b
-foundry model download gemma-2-2b
+foundry model download mistral-7b-v0.2
+foundry model download qwen3-1.7b
 foundry model download qwen2.5-0.5b
 
 # Verify cache
 foundry cache list
 ```
 
-
 ### 2. Изпълнение и бърза проверка (5 минути)
 
 ```powershell
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-0.5b --prompt "List three benefits of local inference."
+foundry run qwen2.5-0.5b
+foundry complete qwen2.5-0.5b "List three benefits of local inference."
 
-foundry model run mistral-7b
-foundry model run mistral-7b --prompt "Explain retrieval augmented generation in one paragraph."
+foundry run mistral-7b-v0.2
+foundry complete mistral-7b-v0.2 "Explain retrieval augmented generation in one paragraph."
 ```
-
 
 ### 3. Скрипт за бенчмарк (8 минути)
 
@@ -89,14 +86,14 @@ from openai import OpenAI
 
 MODELS = [
     "qwen2.5-0.5b",
-    "gemma-2-2b",
-    "mistral-7b",
+    "qwen3-1.7b",
+    "mistral-7b-v0.2",
 ]
 
 PROMPT = "Explain the principle of retrieval augmented generation in 2 sentences."
 ROUNDS = 3
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def run_round(model: str):
     start = time.time()
@@ -145,7 +142,6 @@ if __name__ == "__main__":
 python samples/03-oss-models/benchmark_models.py
 ```
 
-
 ### 4. Сравнение на производителността (5 минути)
 
 Обсъдете компромисите: време за зареждане, използване на памет (наблюдавайте Task Manager / `nvidia-smi` / монитор за ресурси на ОС), качество на изхода спрямо скорост. Използвайте Python скрипта за бенчмарк (Сесия 3) за латентност и пропускателна способност; повторете след активиране на GPU ускорение.
@@ -166,8 +162,8 @@ python samples/03-oss-models/benchmark_models.py
 
 ```powershell
 foundry cache list
-foundry model run qwen2.5-0.5b
-curl http://localhost:5273/v1/models
+foundry run qwen2.5-0.5b
+curl http://localhost:<port>/v1/models
 ```
 
 Всички целеви модели трябва да се появят и да отговорят на заявка за чат.
@@ -179,11 +175,9 @@ curl http://localhost:5273/v1/models
 | `samples/session03/benchmark_oss_models.py` / `notebooks/session03_benchmark_oss_models.ipynb` | Екип за платформа на ръба, избиращ стандартен SLM за вграден обобщител | Създаване на сравнение на латентност + p95 + токени/секунда между кандидатите | Вградена променлива `PROMPT` + списък `BENCH_MODELS` в средата |
 
 ### Разказ за сценария
-
 Екипът за продуктово инженерство трябва да избере стандартен лек модел за обобщение за функция за офлайн бележки от срещи. Те изпълняват контролирани детерминистични бенчмаркове (temperature=0) върху фиксиран набор от подканващи (вижте примера по-долу) и събират метрики за латентност и пропускателна способност с и без GPU ускорение.
 
 ### Примерен JSON за набор от подканващи (разширяем)
-
 ```json
 [
     "Explain the principle of retrieval augmented generation in 2 sentences.",
@@ -225,10 +219,10 @@ https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 ## Отстраняване на проблеми
 
 | Проблем | Причина | Решение |
-|---------|---------|---------|
-| OOM на mistral-7b | Недостатъчна RAM/GPU | Спрете други модели; опитайте по-малък вариант |
-| Бавен първи отговор | Студено зареждане | Поддържайте топло с периодична лека подканваща |
-| Затруднения при изтегляне | Нестабилност на мрежата | Опитайте отново; предварително изтегляне извън пиковите часове |
+|-------|-------|-----|
+| OOM при mistral-7b-v0.2 | Недостатъчно RAM/GPU | Спрете другите модели; опитайте по-малък вариант |
+| Бавен първи отговор | Студено зареждане | Поддържайте модела в готовност с периодична лека заявка |
+| Изтеглянето спира | Нестабилна мрежа | Опитайте отново; изтеглете предварително в часове с по-малко натоварване |
 
 ## Референции
 
@@ -264,7 +258,6 @@ with open("benchmark_report.md", "w") as f:
                 f.write(f"|{row['alias']}|{row['latency_avg']:.2f}|{row['latency_p95']:.2f}|{(row.get('tokens_per_sec_avg') or 0):.1f}|\n")
 ```
 
-
 #### Пример за детерминистичен набор от подканващи
 
 ```json
@@ -280,6 +273,6 @@ with open("benchmark_report.md", "w") as f:
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Отказ от отговорност**:  
-Този документ е преведен с помощта на AI услуга за превод [Co-op Translator](https://github.com/Azure/co-op-translator). Въпреки че се стремим към точност, моля, имайте предвид, че автоматизираните преводи може да съдържат грешки или неточности. Оригиналният документ на неговия роден език трябва да се счита за авторитетен източник. За критична информация се препоръчва професионален човешки превод. Ние не носим отговорност за каквито и да е недоразумения или погрешни интерпретации, произтичащи от използването на този превод.
+**Отказ от отговорност**:
+Този документ е преведен с помощта на AI преводачески услуга [Co-op Translator](https://github.com/Azure/co-op-translator). Въпреки че се стремим към точност, моля имайте предвид, че автоматизираните преводи могат да съдържат грешки или неточности. Оригиналният документ на неговия роден език трябва да се счита за авторитетен източник. За критична информация се препоръчва професионален човешки превод. Ние не носим отговорност за каквито и да е недоразумения или неправилни тълкувания, произтичащи от използването на този превод.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

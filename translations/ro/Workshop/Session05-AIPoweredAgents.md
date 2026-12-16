@@ -1,31 +1,31 @@
-# Sesiunea 5: Construiește rapid agenți AI cu Foundry Local
+# Sesiunea 5: Creați rapid agenți cu inteligență artificială folosind Foundry Local
 
 ## Rezumat
 
-Proiectează și orchestrează agenți AI cu mai multe roluri, utilizând runtime-ul Foundry Local, care oferă latență redusă și protecția confidențialității. Vei defini rolurile agenților, strategiile de memorie, modelele de invocare a instrumentelor și graficele de execuție. Sesiunea introduce modele de structurare pe care le poți extinde cu Chainlit sau LangGraph. Proiectul de început extinde arhitectura existentă a agenților pentru a adăuga persistența memoriei și cârlige de evaluare.
+Proiectați și orchestrați agenți IA cu roluri multiple, folosind mediul de execuție Foundry Local, cu latență redusă și protejarea confidențialității. Veți defini rolurile agenților, strategiile de memorie, tiparele de invocare a instrumentelor și grafurile de execuție. Sesiunea prezintă tipare de structurare pe care le puteți extinde cu Chainlit sau LangGraph. Proiectul de pornire extinde exemplul existent de arhitectură a agenților pentru a adăuga persistența memoriei și puncte de extensie pentru evaluare.
 
 ## Obiective de învățare
 
-- **Definirea rolurilor**: Prompteri de sistem și limitele capacităților
-- **Implementarea memoriei**: Pe termen scurt (conversație), pe termen lung (vector / fișier), scratchpad-uri efemere
+- **Definirea rolurilor**: Instrucțiuni de sistem și limite de capabilitate
+- **Implementarea memoriei**: Pe termen scurt (conversație), pe termen lung (vectorial / fișier), blocnotesuri temporare
 - **Structurarea fluxurilor de lucru**: Pași secvențiali, ramificați și paraleli ai agenților
-- **Integrarea instrumentelor**: Model de invocare a funcțiilor ușoare
-- **Evaluare**: Urmărire de bază + scorarea rezultatelor bazată pe rubrici
+- **Integrarea instrumentelor**: Tipar simplu de apelare a instrumentelor prin funcții
+- **Evaluare**: Urmărire de bază și evaluarea rezultatelor pe baza unei grile
 
 ## Cerințe preliminare
 
-- Finalizarea sesiunilor 1–4
+- Sesiunile 1–4 parcurse
 - Python cu `foundry-local-sdk`, `openai`, opțional `chainlit`
-- Modele locale funcționale (cel puțin `phi-4-mini`)
+- Modele locale în execuție (cel puțin `qwen3-0.6b`)
 
-### Fragment de mediu cross-platform
+### Fragment de configurare multiplatformă
 
 Windows:
 ```powershell
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 macOS:
@@ -33,20 +33,19 @@ macOS:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-Dacă rulezi agenți de pe macOS împotriva unui serviciu gazdă Windows la distanță:
+Dacă rulați agenți din macOS către un serviciu gazdă Windows la distanță:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-
 
 ## Fluxul demonstrației (30 min)
 
-### 1. Definirea rolurilor agenților și memoriei (7 min)
+### 1. Definirea rolurilor agenților și a memoriei (7 min)
 
-Creează `samples/05-agents/agents_core.py`:
+Creați `samples/05-agents/agents_core.py`:
 
 ```python
 #!/usr/bin/env python3
@@ -56,7 +55,7 @@ from dataclasses import dataclass, field
 from typing import List, Dict, Any, Callable
 import time, json
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 @dataclass
 class AgentMessage:
@@ -80,7 +79,7 @@ class Agent:
         msgs += [ {"role": m.role, "content": m.content} for m in recent ]
         return msgs
 
-    def act(self, user_input: str, model: str = "phi-4-mini", temperature: float=0.4):
+    def act(self, user_input: str, model: str = "qwen3-0.6b", temperature: float=0.4):
         self.remember("user", user_input)
         resp = client.chat.completions.create(
             model=model,
@@ -112,17 +111,15 @@ if __name__ == "__main__":
     demo()
 ```
 
-
-### 2. Model de structurare CLI (3 min)
+### 2. Tipar de structurare prin CLI (3 min)
 
 ```powershell
 python samples/05-agents/agents_core.py
 ```
 
-
 ### 3. Adăugarea invocării instrumentelor (7 min)
 
-Extinde cu `samples/05-agents/tools.py`:
+Extindeți cu `samples/05-agents/tools.py`:
 
 ```python
 from datetime import datetime
@@ -141,18 +138,18 @@ TOOLS = {
 }
 ```
 
-Modifică `agents_core.py` pentru a permite sintaxa simplă a instrumentelor: utilizatorul scrie `#tool:get_time`, iar agentul extinde ieșirea instrumentului în context înainte de generare.
+Modificați `agents_core.py` pentru a permite o sintaxă simplă a instrumentelor: utilizatorul scrie `#tool:get_time` iar agentul adaugă rezultatul instrumentului în context înainte de generare.
 
 ### 4. Flux de lucru orchestrat (6 min)
 
-Creează `samples/05-agents/orchestrator.py`:
+Creați `samples/05-agents/orchestrator.py`:
 
 ```python
 from agents_core import researcher, writer, Agent
 from tools import TOOLS
 from openai import OpenAI
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def inject_tools(agent: Agent, user_input: str) -> str:
     if user_input.startswith('#tool:'):
@@ -175,34 +172,33 @@ if __name__ == '__main__':
         print(f"== {k.upper()} ==\n{v}\n")
 ```
 
+### 5. Proiect de pornire: extinderea `05-agent-architecture` (7 min)
 
-### 5. Proiect de început: Extinde `05-agent-architecture` (7 min)
+Adăugați:
+1. Strat de memorie persistentă (de ex., adăugarea conversațiilor în format JSON Lines)
+2. Grilă simplă de evaluare: acuratețe factuală / claritate / substituenți de stil
+3. Interfață Chainlit opțională (două file: conversație și urmăriri)
+4. Mașină de stări în stil LangGraph, opțională (dacă adăugați o dependență) pentru decizii de ramificare
 
-Adaugă:
-1. Strat de memorie persistentă (de exemplu, adăugarea liniilor JSON ale conversațiilor)
-2. Rubrică simplă de evaluare: factualitate / claritate / stil
-3. Interfață frontală opțională Chainlit (două file: conversație și urme)
-4. Mașină de stare în stil LangGraph opțională (dacă se adaugă dependența) pentru decizii ramificate
-
-## Lista de verificare pentru validare
+## Listă de verificare a validării
 
 ```powershell
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 python samples/05-agents/orchestrator.py
 ```
 
-Așteaptă ieșirea structurată a conductei cu nota de injecție a instrumentului.
+Așteptați-vă la un rezultat de flux structurat, cu o notă despre inserarea instrumentelor.
 
 ## Prezentare generală a strategiilor de memorie
 
-| Strat       | Scop                | Exemplu               |
-|-------------|---------------------|-----------------------|
-| Pe termen scurt | Continuitatea dialogului | Ultimele N mesaje     |
-| Episodic    | Amintirea sesiunii  | JSON per sesiune      |
-| Semantic    | Recuperare pe termen lung | Stoc de vectori cu rezumate |
-| Scratchpad  | Pași de raționament | Lanț de gânduri inline (privat) |
+| Strat | Scop | Exemplu |
+|-------|---------|---------|
+| Pe termen scurt | Continuitatea dialogului | Ultimele N mesaje |
+| Episodică | Reamintirea sesiunii | JSON pentru fiecare sesiune |
+| Semantică | Regăsire pe termen lung | Magazin vectorial cu rezumate |
+| Blocnotes | Pași de raționament | Lanț de gândire în linie (privat) |
 
-## Cârlige de evaluare (conceptual)
+## Puncte de extensie pentru evaluare (Conceptual)
 
 ```python
 evaluation = {
@@ -214,18 +210,17 @@ evaluation = {
 }
 ```
 
-
 ## Depanare
 
-| Problemă             | Cauză                     | Rezolvare                     |
-|----------------------|---------------------------|--------------------------------|
-| Răspunsuri repetitive | Fereastra de context prea mare/mică | Ajustează parametrul ferestrei de memorie |
-| Instrumentul nu este invocat | Sintaxă greșită            | Folosește formatul `#tool:tool_name` |
-| Orchestrare lentă    | Mai multe modele reci     | Rulează prompturi de încălzire înainte |
+| Problemă | Cauză | Soluție |
+|-------|------|------------|
+| Răspunsuri repetitive | Fereastra de context este prea mare/mică | Ajustați parametrul ferestrei de memorie |
+| Instrumentul nu a fost invocat | Sintaxă greșită | Folosiți `#tool:tool_name` formatul |
+| Orchestrare lentă | Mai multe modele pornite la rece | Rulați în prealabil solicitări de încălzire |
 
 ## Referințe
 
-- Foundry Local SDK: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- SDK Foundry Local: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 - LangGraph (concept opțional): https://github.com/langchain-ai/langgraph
 - Chainlit: https://docs.chainlit.io
 
@@ -234,29 +229,25 @@ evaluation = {
 **Durata sesiunii**: 30 min  
 **Dificultate**: Avansat
 
-## Scenariu exemplu și mapare workshop
+## Scenariu demonstrativ și corespondența cu atelierul
 
-| Script workshop | Scenariu | Obiectiv | Exemplu de prompt |
-|-----------------|----------|----------|-------------------|
-| `samples/session05/agents_orchestrator.py` / `notebooks/session05_agents_orchestrator.ipynb` | Bot de cercetare a cunoștințelor care produce rezumate prietenoase pentru executivi | Conductă cu doi agenți (cercetare → rafinare editorială) cu modele distincte opționale | Explică de ce inferența locală este importantă pentru conformitate. |
-| (Extins) conceptul `tools.py` | Adaugă instrumente de estimare a timpului și token-urilor | Demonstrează modelul de invocare ușoară a instrumentelor | #tool:get_time |
+| Scenariul atelierului | Scenariu | Obiectiv | Exemplu de solicitare |
+|-----------------|----------|-----------|----------------|
+| `samples/session05/agents_orchestrator.py` / `notebooks/session05_agents_orchestrator.ipynb` | Bot de cercetare a cunoștințelor, care produce rezumate potrivite pentru directori | Flux cu doi agenți (cercetare → rafinare editorială) cu modele distincte opționale | Explicați de ce contează inferența la margine pentru conformitate. |
+| (Extins) `tools.py` concept | Adăugați instrumente pentru estimarea timpului și a numărului de tokenuri | Demonstrați tiparul simplu de invocare a instrumentelor | #instrument:get_time |
 
-### Narațiunea scenariului
+### Descrierea scenariului
+Echipa de documentație privind conformitatea are nevoie de rezumate interne rapide, bazate pe cunoștințe locale, fără a trimite ciornele către servicii cloud. Un agent de cercetare adună puncte concise și factuale; un agent editor le reformulează pentru claritate adresată directorilor. Se pot atribui aliasuri distincte modelelor pentru a optimiza latența (SLM rapid) față de rafinarea stilistică (un model mai mare doar când este necesar).
 
-Echipa de documentare pentru conformitate are nevoie de rezumate interne rapide, obținute din cunoștințe locale, fără a trimite schițele către servicii cloud. Un agent cercetător adună puncte factuale concise; un agent editor rescrie pentru claritate executivă. Aliasuri de modele distincte pot fi atribuite pentru a optimiza latența (SLM rapid) vs rafinarea stilistică (model mai mare doar când este necesar).
-
-### Exemplu de mediu multi-model
-
+### Exemplu de mediu cu mai multe modele
 ```powershell
 cd Workshop/samples
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_MODEL_EDITOR=gpt-oss-20b
 python -m session05.agents_orchestrator
 ```
 
-
-### Structura urmelor (opțional)
-
+### Structura urmăririi (Opțional)
 ```json
 {
     "step": 1,
@@ -264,28 +255,28 @@ python -m session05.agents_orchestrator
     "latency_ms": 412.3,
     "tokens_in": 22,
     "tokens_out": 168,
-    "model": "phi-4-mini"
+    "model": "qwen3-0.6b"
 }
 ```
 
-Persistă fiecare pas într-un fișier JSONL pentru scorarea ulterioară bazată pe rubrici.
+Salvați fiecare pas într-un fișier JSONL pentru evaluarea ulterioară pe baza grilei.
 
 ### Îmbunătățiri opționale
 
-| Temă              | Îmbunătățire            | Beneficiu              | Schiță de implementare       |
-|-------------------|-------------------------|------------------------|------------------------------|
-| Roluri multi-model | Modele distincte per agent (`AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR`) | Specializare și viteză | Selectează variabile de mediu alias, apelează `chat_once` cu alias per rol |
-| Urme structurate  | Urmă JSON a fiecărui act(tool,input,latency,tokens) | Debugging și evaluare | Adaugă dict la o listă; scrie `.jsonl` la final |
-| Persistența memoriei | Context de dialog reîncărcabil | Continuitatea sesiunii | Salvează `Agent.memory` în `sessions/<ts>.json` |
-| Registru de instrumente | Descoperire dinamică a instrumentelor | Extensibilitate | Menține dict-ul `TOOLS` și introspectează numele/descrierea |
-| Retry și Backoff | Lanțuri lungi robuste | Reducerea eșecurilor tranzitorii | Învelește `act` cu try/except + backoff exponențial |
-| Scorarea rubricii | Etichete calitative automate | Urmărirea îmbunătățirilor | Trecere secundară promptând modelul: "Evaluează claritatea 1-5" |
-| Memorie vectorială | Recuperare semantică | Context bogat pe termen lung | Încorporează rezumate, recuperează top-k în mesajul sistemului |
-| Răspunsuri în flux | Răspuns perceput mai rapid | Îmbunătățirea UX | Folosește streaming odată disponibil și elimină tokenii parțiali |
-| Teste deterministe | Control regresiv | CI stabil | Rulează cu `temperature=0`, semințe de prompt fixe |
-| Ramificare paralelă | Explorare mai rapidă | Debit | Folosește `concurrent.futures` pentru pași independenți ai agenților |
+| Temă | Îmbunătățire | Beneficiu | Schiță de implementare |
+|-------|------------|---------|-----------------------|
+| Roluri cu mai multe modele | Modele distincte pentru fiecare agent (`AGENT_MODEL_PRIMARY`, `AGENT_MODEL_EDITOR`) | Specializare și viteză | Selectați aliasul din variabilele de mediu, apelați `chat_once` cu aliasul corespunzător rolului |
+| Urmăriri structurate | Urmărire JSON pentru fiecare acțiune(instrument, intrare, latență, tokenuri) | Depanare și evaluare | Adăugați dicționarul într-o listă; scrieți `.jsonl` la final |
+| Persistența memoriei | Context de dialog reîncărcabil | Continuitatea sesiunii | Salvați `Agent.memory` în `sessions/<ts>.json` |
+| Registru de instrumente | Descoperirea dinamică a instrumentelor | Extensibilitate | Mențineți `TOOLS` dicționarul și inspectați numele/descriere |
+| Reîncercări și pauze progresive | Lanțuri lungi robuste | Reducerea erorilor tranzitorii | Încadrați `act` cu try/except + pauză exponențială |
+| Evaluare pe baza grilei | Etichete calitative automatizate | Urmărirea îmbunătățirilor | Solicitarea unui model într-o a doua etapă: „Evaluați claritatea de la 1 la 5” |
+| Memorie vectorială | Reamintire semantică | Context bogat pe termen lung | Încorporați rezumatele și preluați primele k rezultate în mesajul de sistem |
+| Răspunsuri în flux | Răspuns perceput mai rapid | Îmbunătățirea experienței utilizatorului | Folosiți fluxul de date când devine disponibil și transmiteți tokenurile parțiale |
+| Teste deterministe | Controlul regresiilor | CI stabilă | Rulați cu `temperature=0`, semințe fixe pentru solicitări |
+| Ramificare paralelă | Explorare mai rapidă | Debit | Folosiți `concurrent.futures` pentru pașii independenți ai agenților |
 
-#### Exemplu de înregistrare a urmelor
+#### Exemplu de înregistrare a urmăririi
 
 ```python
 trace.append({
@@ -297,17 +288,18 @@ trace.append({
 })
 ```
 
-
-#### Prompt simplu de evaluare
+#### Solicitare simplă de evaluare
 
 ```python
 score_prompt = f"Rate clarity (1-5) ONLY as a number for this answer:\n{answer}"
 rating, _ = chat_once(PRIMARY_ALIAS, messages=[{"role":"user","content":score_prompt}], max_tokens=4, temperature=0)
 ```
 
-Persistă perechile (`answer`, `rating`) pentru a construi un grafic istoric al calității.
+Salvați (`answer`, `rating`) perechi pentru a construi un grafic istoric al calității.
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa maternă ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

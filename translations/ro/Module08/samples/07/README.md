@@ -1,15 +1,15 @@
 # Foundry Local ca exemplu de API
 
-Acest exemplu demonstrează cum să utilizați Microsoft Foundry Local ca serviciu REST API fără a depinde de SDK-ul OpenAI. Prezintă modele de integrare directă prin HTTP pentru control și personalizare maxime.
+Acest exemplu utilizează SDK-ul Python Foundry Local v2 pentru a încărca modele din catalog și a porni serviciul HTTP opțional, apoi demonstrează modele de integrare HTTP directă.
 
 ## Prezentare generală
 
-Bazat pe modelele oficiale Microsoft Foundry Local, acest exemplu oferă:
-- Integrare directă REST API cu FoundryLocalManager
-- Implementare personalizată a clientului HTTP
-- Gestionarea modelelor și monitorizarea stării de sănătate
-- Gestionarea răspunsurilor în flux și non-flux
-- Manevrare erori și logică de retry pregătite pentru producție
+Pe baza modelelor oficiale Foundry Local de la Microsoft, acest exemplu oferă:
+- Integrare directă cu API-ul REST prin FoundryLocalManager
+- Implementarea unui client HTTP personalizat
+- Gestionarea modelelor și monitorizarea stării de funcționare
+- Gestionarea răspunsurilor în flux și fără flux
+- Gestionarea erorilor și logica de reîncercare, gata pentru producție
 
 ## Cerințe preliminare
 
@@ -21,8 +21,9 @@ Bazat pe modelele oficiale Microsoft Foundry Local, acest exemplu oferă:
 
 2. **Dependențe Python**
    ```bash
-   pip install foundry-local-sdk requests asyncio aiohttp
+   pip install foundry-local-sdk==2.5.0 requests aiohttp
    ```
+   Utilizați Python 3.11–3.13 împreună cu cerințele partajate din Module08.
 
 ## Arhitectură
 
@@ -36,57 +37,56 @@ Bazat pe modelele oficiale Microsoft Foundry Local, acest exemplu oferă:
 └─────────────────┘    └──────────────────┘    └─────────────────┘
 ```
 
-## Funcționalități cheie
+## Caracteristici principale
 
-### 1. **Integrare directă HTTP**
-- Apeluri REST API pure fără dependențe de SDK
-- Autentificare și anteturi personalizate
-- Control complet asupra gestionării cererilor/răspunsurilor
+### 1. **Integrare HTTP directă**
+- Apeluri REST simple, fără dependențe de SDK
+- Autentificare și antete personalizate
+- Control deplin asupra gestionării/cererilor și răspunsurilor
 
 ### 2. **Gestionarea modelelor**
-- Încărcare și descărcare dinamică a modelelor
-- Monitorizarea stării de sănătate și verificări de status
-- Colectarea metricilor de performanță
+- Încărcarea și descărcarea dinamică a modelelor
+- Monitorizarea stării de funcționare și verificări de stare
+- Colectarea indicatorilor de performanță
 
-### 3. **Modele de producție**
-- Mecanisme de retry cu backoff exponențial
-- Circuit breaker pentru toleranță la erori
-- Logare și monitorizare cuprinzătoare
+### 3. **Modele pentru producție**
+- Mecanisme de reîncercare cu interval de așteptare exponențial
+- Întrerupător de circuit pentru toleranță la erori
+- Jurnalizare și monitorizare cuprinzătoare
 
 ### 4. **Gestionarea flexibilă a răspunsurilor**
 - Răspunsuri în flux pentru aplicații în timp real
-- Procesare în loturi pentru scenarii cu debit mare
-- Parsare și validare personalizată a răspunsurilor
+- Procesare în loturi pentru scenarii cu debit ridicat
+- Analizarea și validarea personalizată a răspunsurilor
 
 ## Exemple de utilizare
 
 ### Integrare API de bază
 ```python
-from api_client import FoundryAPIClient
+from api_client import CompletionRequest, FoundryAPIClient, ResponseStatus
 
-# Initialize the API client
-client = FoundryAPIClient()
-
-# Simple completion
-response = await client.complete(
-    prompt="Explain quantum computing",
-    model="phi-4-mini",
-    max_tokens=500
-)
-print(response.content)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    response = await client.complete(
+        CompletionRequest(prompt="Explain quantum computing", max_tokens=500)
+    )
+    if response.status != ResponseStatus.SUCCESS:
+        raise RuntimeError(response.error_message)
+    print(response.content)
 ```
 
-### Integrare în flux
+### Integrare cu transmitere în flux
 ```python
 # Stream responses for real-time applications
-async for chunk in client.stream_complete(
-    prompt="Write a story about AI",
-    model="phi-4-mini"
-):
-    print(chunk.content, end="", flush=True)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    async for chunk in client.stream_complete(
+        CompletionRequest(prompt="Write a story about AI", stream=True)
+    ):
+        if chunk.status != ResponseStatus.SUCCESS:
+            raise RuntimeError(chunk.error_message)
+        print(chunk.content, end="", flush=True)
 ```
 
-### Monitorizarea stării de sănătate
+### Monitorizarea stării de funcționare
 ```python
 # Check service health
 health = await client.health_check()
@@ -113,17 +113,17 @@ print(f"Memory Usage: {health.memory_usage}")
     └── test_integration.py   # Integration tests
 ```
 
-## Integrarea Microsoft Foundry Local
+## Integrarea cu Microsoft Foundry Local
 
-Acest exemplu urmează modelele oficiale Microsoft:
+Acest exemplu urmează modelul SDK-ului Python Foundry Local v2.5.0:
 
-1. **Integrare SDK**: Utilizează `FoundryLocalManager` pentru gestionarea serviciilor
-2. **Endpoint-uri REST**: Apeluri directe către `/v1/chat/completions` și alte endpoint-uri
-3. **Autentificare**: Gestionarea corespunzătoare a cheilor API pentru servicii locale
-4. **Gestionarea modelelor**: Listarea catalogului, descărcarea și modelele de încărcare
-5. **Manevrare erori**: Coduri de eroare și răspunsuri recomandate de Microsoft
+1. **Integrarea SDK-ului**: Inițializează `Configuration` și utilizează `FoundryLocalManager` singleton-ul
+2. **Puncte finale REST**: Apeluri directe către `/v1/chat/completions` și către alte puncte finale
+3. **Autentificare**: Utilizează valoarea cheii API a serviciului local `none`
+4. **Gestionarea modelelor**: Căutarea în catalog, descărcarea, încărcarea și descărcarea modelelor prin intermediul handle-urilor acestora
+5. **Gestionarea erorilor**: Coduri și răspunsuri de eroare recomandate de Microsoft
 
-## Începeți
+## Primii pași
 
 1. **Instalați dependențele**
    ```bash
@@ -135,12 +135,12 @@ Acest exemplu urmează modelele oficiale Microsoft:
    python examples/basic_usage.py
    ```
 
-3. **Încercați fluxul**
+3. **Încercați transmiterea în flux**
    ```bash
    python examples/streaming.py
    ```
 
-4. **Configurare pentru producție**
+4. **Configurarea pentru producție**
    ```bash
    python examples/production.py
    ```
@@ -148,67 +148,63 @@ Acest exemplu urmează modelele oficiale Microsoft:
 ## Configurare
 
 Variabile de mediu pentru personalizare:
-- `FOUNDRY_MODEL`: Modelul implicit utilizat (implicit: "phi-4-mini")
-- `FOUNDRY_TIMEOUT`: Timeout-ul cererii în secunde (implicit: 30)
-- `FOUNDRY_RETRIES`: Numărul de încercări de retry (implicit: 3)
-- `FOUNDRY_LOG_LEVEL`: Nivelul de logare (implicit: "INFO")
+- `FOUNDRY_MODEL`: Modelul implicit de utilizat (implicit: "qwen3-0.6b")
+- `FOUNDRY_TIMEOUT`: Expirarea solicitării în secunde (implicit: 30)
+- `FOUNDRY_RETRIES`: Numărul de încercări de reîncercare (implicit: 3)
+- `FOUNDRY_LOG_LEVEL`: Nivelul de jurnalizare (implicit: "INFO")
 
 ## Cele mai bune practici
 
-1. **Gestionarea conexiunilor**: Reutilizați conexiunile HTTP pentru performanță mai bună
-2. **Manevrare erori**: Implementați logică de retry corespunzătoare cu backoff exponențial
-3. **Monitorizarea resurselor**: Urmăriți utilizarea memoriei modelului și performanța
-4. **Securitate**: Utilizați autentificare corespunzătoare chiar și pentru servicii locale
-5. **Testare**: Includeți teste unitare și de integrare
+1. **Gestionarea conexiunilor**: Reutilizați conexiunile HTTP pentru performanțe mai bune
+2. **Gestionarea erorilor**: Implementați o logică adecvată de reîncercare cu interval de așteptare exponențial
+3. **Monitorizarea resurselor**: Urmăriți utilizarea memoriei de către modele și performanța acestora
+4. **Securitate**: Utilizați autentificarea adecvată chiar și pentru serviciile locale
+5. **Testare**: Includeți atât teste unitare, cât și teste de integrare
 
 ## Depanare
 
-### Probleme comune
+### Probleme frecvente
 
-**Serviciul nu rulează**
+**Serviciul nu răspunde**
 ```bash
-# Check Foundry Local status
-foundry status
-
-# Start if needed
-foundry start
+# The sample starts the optional service and reads its URL from manager.urls.
 ```
 
 **Probleme la încărcarea modelului**
 ```bash
-# List available models
-foundry model list
-
-# Download specific model
-foundry model download phi-4-mini
+# Inspect aliases with manager.catalog.list_models(); the sample downloads the selected alias.
 ```
 
 **Erori de conexiune**
-- Verificați dacă Foundry Local rulează pe portul corect
-- Verificați setările firewall-ului
-- Asigurați-vă că anteturile de autentificare sunt corecte
+- Verificați dacă aliasul modelului selectat există în catalogul SDK-ului
+- Verificați setările paravanului de protecție
+- Asigurați-vă că antetele de autentificare sunt configurate corect
 
 ## Optimizarea performanței
 
-1. **Pooling de conexiuni**: Utilizați obiecte de sesiune pentru cereri multiple
-2. **Operațiuni asincrone**: Folosiți asyncio pentru cereri concurente
-3. **Caching**: Cache pentru răspunsurile modelelor unde este potrivit
-4. **Monitorizare**: Urmăriți timpii de răspuns și ajustați timeout-urile
+1. **Gruparea conexiunilor**: Utilizați obiecte de sesiune pentru mai multe solicitări
+2. **Operații asincrone**: Utilizați asyncio pentru solicitări concurente
+3. **Memorarea în cache**: Memorați în cache răspunsurile modelelor, acolo unde este cazul
+4. **Monitorizare**: Urmăriți timpii de răspuns și ajustați expirările
 
-## Rezultate de învățare
+## Rezultatele învățării
 
-După finalizarea acestui exemplu, veți înțelege:
-- Integrarea directă REST API cu Foundry Local
-- Modele de implementare personalizată a clientului HTTP
-- Manevrare erori și monitorizare pregătite pentru producție
+După parcurgerea acestui exemplu, veți înțelege:
+- Integrarea directă cu API-ul REST Foundry Local
+- Modele de implementare a unui client HTTP personalizat
+- Gestionarea erorilor și monitorizarea, gata pentru producție
 - Arhitectura serviciului Microsoft Foundry Local
-- Tehnici de optimizare a performanței pentru servicii AI locale
+- Tehnici de optimizare a performanței pentru serviciile AI locale
 
-## Pași următori
+## Pașii următori
 
-- Explorați Exemplul 08: Aplicație de chat Windows 11
-- Încercați Exemplul 09: Orchestrare multi-agent
-- Aflați din Exemplul 10: Foundry Local ca integrare de instrumente
+- Explorați exemplul 08: Aplicație de chat pentru Windows 11
+- Încercați exemplul 09: Orchestrarea mai multor agenți
+- Aflați despre exemplul 10: Foundry Local ca integrare de instrumente
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

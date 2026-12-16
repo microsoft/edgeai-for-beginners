@@ -10,22 +10,21 @@ python podcast_app.py
 
 ## Postup práce
 
-1. **Uvítanie** - Aplikácia pozdraví používateľa
-2. **Vstup témy** - Používateľ zadá tému pre podcast
-3. **Agent na vyhľadávanie** - Vyhľadáva relevantné informácie
-4. **Agent na generovanie scenára** - Vytvára podcastový scenár
-5. **Kontrola** - Používateľ si scenár prezrie a schváli/odmietne
-6. **Uloženie** - Schválený scenár je uložený do `podcast.md`
+1. **Vitajte** - Aplikácia pozdraví používateľa
+2. **Zadanie témy** - Používateľ zadá tému podcastu
+3. **Agent vyhľadávania** - Vyhľadá relevantné informácie
+4. **Agent na generovanie scenára** - Vytvorí scenár podcastu
+5. **Kontrola** - Používateľ skontroluje a schváli/zamietne scenár
+6. **Uloženie** - Schválený scenár sa uloží do `podcast.txt`
 
 ## Požiadavky
 
-- Python 3.12+
-- agent_framework
-- Všetky závislosti z 02.WorkflowDevUI
+- Python 3.11+ a balíky v `code/Installations/requirements.txt`
+- Model Ollama a konfigurácia prostredia opísané v súbore README workshopu
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Zrieknutie sa zodpovednosti**:
-Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, berte prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre dôležité informácie sa odporúča profesionálny preklad vykonaný človekom. Nezodpovedáme za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

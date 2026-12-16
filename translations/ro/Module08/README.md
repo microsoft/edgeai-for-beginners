@@ -1,55 +1,55 @@
-# Modulul 08: Practică cu Microsoft Foundry Local - Kit complet pentru dezvoltatori
+# Modulul 08: Practică cu Microsoft Foundry Local - set complet de instrumente pentru dezvoltatori
 
 ## Prezentare generală
 
-[Microsoft Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) reprezintă generația următoare în dezvoltarea AI la margine, oferind dezvoltatorilor instrumente puternice pentru a construi, implementa și scala aplicații AI local, menținând în același timp integrarea fluidă cu Azure AI Foundry. Acest modul acoperă în detaliu Foundry Local, de la instalare până la dezvoltarea avansată a agenților.
+[Microsoft Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) reprezintă următoarea generație de dezvoltare AI la edge, oferind dezvoltatorilor instrumente puternice pentru a crea, implementa și scala aplicații AI local, menținând în același timp integrarea fără întreruperi cu Azure AI Foundry. Acest modul prezintă în detaliu Foundry Local, de la instalare până la dezvoltarea avansată de agenți.
 
-**Tehnologii cheie:**
-- Microsoft Foundry Local CLI și SDK
-- Integrare cu Azure AI Foundry
+**Tehnologii-cheie:**
+- CLI și SDK-ul Microsoft Foundry Local
+- Integrarea cu Azure AI Foundry
 - Inferență de modele pe dispozitiv
-- Cache local de modele și optimizare
+- Memorarea locală în cache și optimizarea modelelor
 - Arhitecturi bazate pe agenți
 
 ## Obiective de învățare
 
-Prin completarea acestui modul, vei:
+După parcurgerea acestui modul, veți putea:
 
-- **Stăpâni Foundry Local**: Instala, configura și optimiza pentru dezvoltarea pe Windows 11
-- **Implementa modele diverse**: Rula modele phi, qwen, deepseek și GPT local folosind comenzi CLI
-- **Construi soluții de producție**: Crea aplicații AI cu inginerie avansată a prompturilor și integrare de date
-- **Valorifica ecosistemul open-source**: Integra modele Hugging Face și contribuții comunitare
-- **Dezvolta agenți AI**: Construi agenți inteligenți cu capacități de ancorare și orchestrare
-- **Implementa modele de întreprindere**: Crea soluții AI modulare și scalabile pentru implementare în producție
+- **Stăpâni Foundry Local**: Să instalați, configurați și optimizați mediul de dezvoltare pentru Windows 11
+- **Implementa modele diverse**: Să rulați local modele phi, qwen, deepseek și GPT folosind comenzi CLI
+- **Crea soluții pentru producție**: Să creați aplicații AI folosind tehnici avansate de inginerie a prompturilor și integrarea datelor
+- **Folosi ecosistemul open-source**: Să integrați modele Hugging Face și contribuții ale comunității
+- **Dezvolta agenți AI**: Să creați agenți inteligenți cu capacități de ancorare și orchestrare
+- **Implementa tipare pentru întreprinderi**: Să creați soluții AI modulare și scalabile, gata de implementare în producție
 
-## Structura sesiunii
+## Structura sesiunilor
 
 ### [1: Introducere în Foundry Local](./01.FoundryLocalSetup.md)
-**Focus**: Instalare, configurare CLI, implementare de modele și optimizare hardware
+**Obiectiv**: Instalare, configurarea CLI-ului, implementarea modelelor și optimizarea hardware-ului
 
-**Subiecte cheie**: Instalare completă • Comenzi CLI • Cache de modele • Accelerare hardware • Implementare multi-model
+**Subiecte-cheie**: Instalare completă • Comenzi CLI • Memorarea modelelor în cache • Accelerare hardware • Implementarea mai multor modele
 
-**Exemplu**: [REST Chat Quickstart](./samples/01/README.md) • [Integrare OpenAI SDK](./samples/02/README.md) • [Descoperire și benchmarking modele](./samples/03/README.md)
+**Exemplu**: [Pornire rapidă pentru chat REST](./samples/01/README.md) • [Integrarea SDK-ului OpenAI](./samples/02/README.md) • [Descoperirea și evaluarea comparativă a modelelor](./samples/03/README.md)
 
 **Durată**: 2-3 ore | **Nivel**: Începător
 
 ---
 
-### [2: Construirea soluțiilor AI cu Azure AI Foundry](./02.AzureAIFoundryIntegration.md)
-**Focus**: Inginerie avansată a prompturilor, integrare de date și conectivitate cloud
+### [2: Creați soluții AI cu Azure AI Foundry](./02.AzureAIFoundryIntegration.md)
+**Obiectiv**: Ingineria avansată a prompturilor, integrarea datelor și conectivitatea la cloud
 
-**Subiecte cheie**: Inginerie a prompturilor • Integrare de date • Fluxuri de lucru Azure • Optimizare performanță • Monitorizare
+**Subiecte-cheie**: Ingineria prompturilor • Integrarea datelor • Fluxuri de lucru Azure • Optimizarea performanței • Monitorizare
 
-**Exemplu**: [Aplicație Chainlit RAG](./samples/04/README.md)
+**Exemplu**: [Aplicație RAG Chainlit](./samples/04/README.md)
 
 **Durată**: 2-3 ore | **Nivel**: Intermediar
 
 ---
 
 ### [3: Modele open-source în Foundry Local](./03.OpenSourceModels.md)
-**Focus**: Integrare Hugging Face, strategii BYOM și modele comunitare
+**Obiectiv**: Integrarea Hugging Face, strategii BYOM și modele ale comunității
 
-**Subiecte cheie**: Integrare Hugging Face • Bring-your-own-model • Perspective Model Mondays • Contribuții comunitare • Selecție de modele
+**Subiecte-cheie**: Integrarea Hugging Face • Aduceți-vă propriul model • Perspective din Model Mondays • Contribuții ale comunității • Selectarea modelelor
 
 **Exemplu**: [Orchestrare multi-agent](./samples/05/README.md)
 
@@ -57,21 +57,21 @@ Prin completarea acestui modul, vei:
 
 ---
 
-### [4: Explorarea modelelor de ultimă generație](./04.CuttingEdgeModels.md)
-**Focus**: LLM-uri vs SLM-uri, implementare EdgeAI și demonstrații avansate
+### [4: Explorați modele de ultimă generație](./04.CuttingEdgeModels.md)
+**Obiectiv**: LLM-uri vs SLM-uri, implementarea EdgeAI și demonstrații avansate
 
-**Subiecte cheie**: Comparare modele • Inferență la margine vs cloud • Phi + ONNX Runtime • Aplicație Chainlit RAG • Optimizare WebGPU
+**Subiecte-cheie**: Compararea modelelor • Inferență la edge vs în cloud • Phi + ONNX Runtime • Aplicație RAG Chainlit • Optimizare WebGPU
 
-**Exemplu**: [Router pentru modele ca instrumente](./samples/06/README.md)
+**Exemplu**: [Router Models-as-Tools](./samples/06/README.md)
 
 **Durată**: 3-4 ore | **Nivel**: Avansat
 
 ---
 
-### [5: Construirea rapidă a agenților AI](./05.AIPoweredAgents.md)
-**Focus**: Arhitecturi de agenți, prompturi de sistem, ancorare și orchestrare
+### [5: Creați rapid agenți bazați pe AI](./05.AIPoweredAgents.md)
+**Obiectiv**: Arhitecturi de agenți, prompturi de sistem, ancorare și orchestrare
 
-**Subiecte cheie**: Modele de design pentru agenți • Inginerie a prompturilor de sistem • Tehnici de ancorare • Sisteme multi-agent • Implementare în producție
+**Subiecte-cheie**: Tipare de proiectare a agenților • Ingineria prompturilor de sistem • Tehnici de ancorare • Sisteme multi-agent • Implementare în producție
 
 **Exemplu**: [Orchestrare multi-agent](./samples/05/README.md) • [Sistem multi-agent avansat](./samples/09/README.md)
 
@@ -80,20 +80,20 @@ Prin completarea acestui modul, vei:
 ---
 
 ### [6: Foundry Local - Modele ca instrumente](./06.ModelsAsTools.md)
-**Focus**: Soluții AI modulare, scalare la nivel de întreprindere și modele de producție
+**Obiectiv**: Soluții AI modulare, scalare la nivel de întreprindere și tipare pentru producție
 
-**Subiecte cheie**: Modele ca instrumente • Implementare pe dispozitiv • Integrare SDK/API • Arhitecturi de întreprindere • Strategii de scalare
+**Subiecte-cheie**: Modele ca instrumente • Implementare pe dispozitiv • SDK/Integrare API • Arhitecturi pentru întreprinderi • Strategii de scalare
 
-**Exemplu**: [Router pentru modele ca instrumente](./samples/06/README.md) • [Framework Foundry Tools](./samples/10/README.md)
+**Exemplu**: [Router Models-as-Tools](./samples/06/README.md) • [Cadrul Foundry Tools](./samples/10/README.md)
 
 **Durată**: 3-4 ore | **Nivel**: Expert
 
 ---
 
-### [7: Modele de integrare directă API](./samples/07/README.md)
-**Focus**: Integrare pură REST API fără dependențe SDK pentru control maxim
+### [7: Tipare de integrare directă a API-urilor](./samples/07/README.md)
+**Obiectiv**: Integrare REST API pură, fără dependențe de SDK, pentru control maxim
 
-**Subiecte cheie**: Implementare client HTTP • Autentificare personalizată • Monitorizare sănătate modele • Răspunsuri în streaming • Gestionare erori în producție
+**Subiecte-cheie**: Implementarea unui client HTTP • Autentificare personalizată • Monitorizarea stării modelelor • Răspunsuri în flux continuu • Gestionarea erorilor în producție
 
 **Exemplu**: [Client API direct](./samples/07/README.md)
 
@@ -101,10 +101,10 @@ Prin completarea acestui modul, vei:
 
 ---
 
-### [8: Aplicație de chat nativă Windows 11](./samples/08/README.md)
-**Focus**: Construirea aplicațiilor moderne de chat native cu integrare Foundry Local
+### [8: Aplicație nativă de chat pentru Windows 11](./samples/08/README.md)
+**Obiectiv**: Crearea de aplicații moderne de chat native, cu integrare Foundry Local
 
-**Subiecte cheie**: Dezvoltare Electron • Fluent Design System • Integrare nativă Windows • Streaming în timp real • Design interfață chat
+**Subiecte-cheie**: Dezvoltare Electron • Fluent Design System • Integrare nativă Windows • Flux continuu în timp real • Proiectarea interfeței de chat
 
 **Exemplu**: [Aplicație de chat Windows 11](./samples/08/README.md)
 
@@ -112,10 +112,10 @@ Prin completarea acestui modul, vei:
 
 ---
 
-### [9: Orchestrare avansată multi-agent](./samples/09/README.md)
-**Focus**: Coordonarea sofisticată a agenților, delegarea sarcinilor specializate și fluxuri de lucru AI colaborative
+### [9: Orchestrare multi-agent avansată](./samples/09/README.md)
+**Obiectiv**: Coordonarea sofisticată a agenților, delegarea sarcinilor specializate și fluxuri de lucru AI colaborative
 
-**Subiecte cheie**: Coordonare inteligentă a agenților • Modele de apelare funcții • Comunicare între agenți • Orchestrare fluxuri de lucru • Mecanisme de asigurare a calității
+**Subiecte-cheie**: Coordonarea inteligentă a agenților • Tipare de apelare a funcțiilor • Comunicare între agenți • Orchestrarea fluxurilor de lucru • Mecanisme de asigurare a calității
 
 **Exemplu**: [Sistem multi-agent avansat](./samples/09/README.md)
 
@@ -123,129 +123,133 @@ Prin completarea acestui modul, vei:
 
 ---
 
-### [10: Foundry Local ca framework de instrumente](./samples/10/README.md)
-**Focus**: Arhitectură orientată pe instrumente pentru integrarea Foundry Local în aplicații și framework-uri existente
+### [10: Foundry Local ca un cadru de instrumente](./samples/10/README.md)
+**Obiectiv**: Arhitectură axată pe instrumente pentru integrarea Foundry Local în aplicații și cadre existente
 
-**Subiecte cheie**: Integrare LangChain • Funcții Semantic Kernel • Framework-uri REST API • Instrumente CLI • Integrare Jupyter • Modele de implementare în producție
+**Subiecte-cheie**: Integrare LangChain • Funcții Semantic Kernel • Cadre REST API • Instrumente CLI • Integrare Jupyter • Tipare de implementare în producție
 
-**Exemplu**: [Framework Foundry Tools](./samples/10/README.md)
+**Exemplu**: [Cadrul Foundry Tools](./samples/10/README.md)
 
 **Durată**: 4-5 ore | **Nivel**: Expert
 
 ## Cerințe preliminare
 
+În mod implicit, Foundry Local atribuie un port dinamic. Exemplele Python care folosesc versiunea v2 a
+SDK-ului pornesc serviciul HTTP opțional și citesc adresa URL a acestuia de la `manager.urls`; clienții externi
+ar putea avea nevoie de portul indicat de `foundry server status`.
+
 ### Cerințe de sistem
-- **Sistem de operare**: Windows 11 (22H2 sau mai recent)
-- **Memorie**: 16GB RAM (32GB recomandat pentru modele mai mari)
-- **Stocare**: 50GB spațiu liber pentru cache de modele
-- **Hardware**: Dispozitiv cu NPU recomandat (PC Copilot+), GPU opțional
+- **Sistem de operare**: Windows 11 (versiunea 22H2 sau o versiune ulterioară)
+- **Memorie**: 16 GB RAM (Se recomandă 32 GB pentru modele mai mari)
+- **Stocare**: 50 GB spațiu liber pentru memorarea modelelor în cache
+- **Hardware**: Se recomandă un dispozitiv cu NPU (Copilot+ PC), GPU opțional
 - **Rețea**: Internet de mare viteză pentru descărcarea inițială a modelelor
 
 ### Mediu de dezvoltare
 - Visual Studio Code cu extensia AI Toolkit
-- Python 3.10+ și pip
+- Python 3.11–3.13 și pip (compatibile cu cerințele comune ale Modulului 08)
 - Git pentru controlul versiunilor
 - PowerShell sau Command Prompt
-- Azure CLI (opțional pentru integrare cloud)
+- Azure CLI (opțional pentru integrarea în cloud)
 
-### Cunoștințe necesare
-- Înțelegere de bază a conceptelor AI/ML
-- Familiaritate cu linia de comandă
-- Noțiuni de bază de programare în Python
+### Cunoștințe preliminare
+- Înțelegere de bază a AI/și a conceptelor ML
+- Familiarizare cu linia de comandă
+- Noțiuni de bază despre programarea în Python
 - Concepte REST API
-- Cunoștințe de bază despre prompturi și inferență de modele
+- Cunoștințe de bază despre prompturi și inferența modelelor
 
-## Cronologia modulului
+## Calendarul modulului
 
-**Timp estimat total**: 30-38 ore
+**Estimarea totală a secțiunilor**: 28-38 de ore dacă se adună estimările pentru toate cele zece secțiuni. Mai multe secțiuni reutilizează aceleași exemple, așadar această sumă nu reprezintă timpul necesar pentru a parcurge o singură dată fiecare exemplu unic.
 
-| Sesiune | Domeniu de focus | Exemple | Timp | Complexitate |
-|---------|------------------|---------|------|-------------|
-|  1 | Configurare & Baze | 01, 02, 03 | 2-3 ore | Începător |
+| Sesiune | Domeniu de interes | Exemple | Durată | Complexitate |
+|---------|------------|---------|------|------------|
+|  1 | Configurare și noțiuni de bază | 01, 02, 03 | 2-3 ore | Începător |
 |  2 | Soluții AI | 04 | 2-3 ore | Intermediar |
-|  3 | Open Source | 05 | 2-3 ore | Intermediar |
+|  3 | Open-source | 05 | 2-3 ore | Intermediar |
 |  4 | Modele avansate | 06 | 3-4 ore | Avansat |
 |  5 | Agenți AI | 05, 09 | 3-4 ore | Avansat |
-|  6 | Instrumente de întreprindere | 06, 10 | 3-4 ore | Expert |
-|  7 | Integrare directă API | 07 | 2-3 ore | Intermediar |
-|  8 | Aplicație chat Windows 11 | 08 | 3-4 ore | Avansat |
+|  6 | Instrumente pentru întreprinderi | 06, 10 | 3-4 ore | Expert |
+|  7 | Integrare API directă | 07 | 2-3 ore | Intermediar |
+|  8 | Aplicație de chat pentru Windows 11 | 08 | 3-4 ore | Avansat |
 |  9 | Multi-agent avansat | 09 | 4-5 ore | Expert |
-| 10 | Framework de instrumente | 10 | 4-5 ore | Expert |
+| 10 | Cadru de instrumente | 10 | 4-5 ore | Expert |
 
-## Resurse cheie
+## Resurse-cheie
 
 **Documentație oficială:**
-- [Microsoft Foundry Local GitHub](https://github.com/microsoft/Foundry-Local) - Cod sursă și exemple oficiale
-- [Documentație Azure AI Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/) - Ghid complet de configurare și utilizare
-- [Seria Model Mondays](https://aka.ms/model-mondays) - Evidențieri și tutoriale săptămânale despre modele
+- [GitHub Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - Cod sursă și exemple oficiale
+- [Documentația Azure AI Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/) - Ghid complet de configurare și utilizare
+- [Seria Model Mondays](https://aka.ms/model-mondays) - Noutăți săptămânale despre modele și tutoriale
 
-**Comunitate & Suport:**
-- [Discuții Foundry Local](https://github.com/microsoft/Foundry-Local/discussions) - Întrebări și cereri de funcționalități din comunitate
-- [Comunitatea Microsoft AI Developer](https://techcommunity.microsoft.com/category/artificialintelligence) - Noutăți și bune practici
+**Comunitate și asistență:**
+- [Discuții despre Foundry Local](https://github.com/microsoft/Foundry-Local/discussions) - Întrebări și răspunsuri ale comunității și solicitări de funcționalități
+- [Comunitatea Microsoft AI Developer](https://techcommunity.microsoft.com/category/artificialintelligence) - Cele mai recente știri și bune practici
 
-## Rezultate de învățare
+## Rezultatele învățării
 
-După finalizarea acestui modul, vei fi pregătit să:
+După parcurgerea acestui modul, veți putea:
 
-### Stăpânire tehnică
-- **Implementa și gestiona**: Instalări Foundry Local în medii de dezvoltare și producție
-- **Integra modele**: Lucrează fără probleme cu diverse familii de modele de la Microsoft, Hugging Face și surse comunitare
-- **Construi aplicații**: Creează aplicații AI pregătite pentru producție cu funcționalități avansate și optimizări
-- **Dezvolta agenți**: Implementează agenți AI sofisticați cu ancorare, raționament și integrare de instrumente
+### Competențe tehnice
+- **Implementa și gestiona**: instalări Foundry Local în medii de dezvoltare și producție
+- **Integra modele**: Lucra fără probleme cu diverse familii de modele de la Microsoft, Hugging Face și comunitate
+- **Crea aplicații**: Crea aplicații AI pregătite pentru producție, cu funcționalități și optimizări avansate
+- **Dezvolta agenți**: Implementa agenți AI sofisticați, cu ancorare, raționament și integrarea instrumentelor
 
 ### Înțelegere strategică
-- **Decizii arhitecturale**: Ia decizii informate între implementarea locală vs cloud
-- **Optimizare performanță**: Optimizează performanța inferenței pe diferite configurații hardware
-- **Scalare la nivel de întreprindere**: Proiectează aplicații care se extind de la prototipuri locale la implementări de întreprindere
-- **Confidențialitate și securitate**: Implementează soluții AI care protejează confidențialitatea prin inferență locală
+- **Decizii de arhitectură**: Alege în cunoștință de cauză între implementarea locală și cea în cloud
+- **Optimizarea performanței**: Optimiza performanța inferenței pentru diverse configurații hardware
+- **Scalare la nivel de întreprindere**: Proiecta aplicații scalabile de la prototipuri locale până la implementări la nivel de întreprindere
+- **Confidențialitate și securitate**: Implementa soluții AI care protejează confidențialitatea prin inferență locală
 
 ### Capacități de inovare
-- **Prototipare rapidă**: Construiește și testează rapid concepte de aplicații AI pe toate cele 10 modele de exemplu
-- **Integrare comunitară**: Valorifică modele open-source și contribuie la ecosistem
-- **Modele avansate**: Implementează modele AI de ultimă generație, inclusiv RAG, agenți și integrare de instrumente
-- **Stăpânirea framework-urilor**: Integrare la nivel expert cu LangChain, Semantic Kernel, Chainlit și Electron
-- **Implementare în producție**: Implementare soluții AI scalabile de la prototipuri locale la sisteme de întreprindere
-- **Dezvoltare pregătită pentru viitor**: Construiește aplicații pregătite pentru tehnologii și modele AI emergente
+- **Prototipare rapidă**: Crea și testa rapid concepte de aplicații AI pentru toate cele 10 tipare de exemple
+- **Integrarea în comunitate**: Folosi modele open-source și contribui la ecosistem
+- **Tipare avansate**: Implementa tipare AI de ultimă generație, inclusiv RAG, agenți și integrarea instrumentelor
+- **Stăpânirea cadrelor de lucru**: Integrare la nivel de expert cu LangChain, Semantic Kernel, Chainlit și Electron
+- **Implementare în producție**: Implementa soluții AI scalabile, de la prototipuri locale la sisteme pentru întreprinderi
+- **Dezvoltare pregătită pentru viitor**: Crea aplicații pregătite pentru tehnologiile și tiparele AI emergente
 
-## Începe acum
+## Primii pași
 
-1. **Configurare mediu**: Asigură-te că ai Windows 11 cu hardware recomandat (vezi Cerințe preliminare)
-2. **Instalează Foundry Local**: Urmează Sesiunea 1 pentru instalare și configurare completă
-3. **Rulează Exemplul 01**: Începe cu integrarea de bază REST API pentru a verifica configurarea
-4. **Progresează prin exemple**: Completează exemplele 01-10 pentru stăpânire completă
+1. **Configurarea mediului**: Asigurați-vă că aveți Windows 11 și hardware-ul recomandat (consultați Cerințele preliminare)
+2. **Instalarea Foundry Local**: Urmați Sesiunea 1 pentru instalarea și configurarea completă
+3. **Rulați exemplul 01**: Începeți cu integrarea de bază REST API pentru a verifica instalarea
+4. **Parcurgeți exemplele în ordine**: Parcurgeți exemplele 01-10 pentru a dobândi competențe cuprinzătoare
 
-## Metrice de succes
+## Indicatori de succes
 
-Monitorizează progresul tău prin toate cele 10 exemple cuprinzătoare:
+Urmăriți-vă progresul prin toate cele 10 exemple cuprinzătoare:
 
-### Nivel de bază (Exemple 01-03)
-- [ ] Instalează și configurează cu succes Foundry Local
-- [ ] Completează integrarea REST API (Exemplul 01)
-- [ ] Implementează compatibilitatea OpenAI SDK (Exemplul 02)
-- [ ] Realizează descoperirea și benchmarking-ul modelelor (Exemplul 03)
+### Nivel de bază (Exemplele 01-03)
+- [ ] Instalați și configurați cu succes Foundry Local
+- [ ] Finalizați integrarea REST API (Exemplul 01)
+- [ ] Implementați compatibilitatea cu SDK-ul OpenAI (Exemplul 02)
+- [ ] Efectuați descoperirea și evaluarea comparativă a modelelor (Exemplul 03)
 
-### Nivel de aplicație (Exemple 04-06)
-- [ ] Implementează și rulează cel puțin 4 familii de modele diferite
-- [ ] Construiește o aplicație funcțională RAG chat (Exemplul 04)
-- [ ] Creează un sistem de orchestrare multi-agent (Exemplul 05)
-- [ ] Implementează rutarea inteligentă a modelelor (Exemplul 06)
+### Nivel de aplicație (Exemplele 04-06)
+- [ ] Implementați și rulați cel puțin 4 familii diferite de modele
+- [ ] Creați o aplicație funcțională de chat RAG (Exemplul 04)
+- [ ] Creați un sistem de orchestrare multi-agent (Exemplul 05)
+- [ ] Implementați rutarea inteligentă a modelelor (Exemplul 06)
 
-### Nivel de integrare avansată (Exemple 07-10)
-- [ ] Construiește un client API pregătit pentru producție (Exemplul 07)
-- [ ] Dezvoltă o aplicație de chat nativă Windows 11 (Exemplul 08)
-- [ ] Implementează un sistem multi-agent avansat (Exemplul 09)
-- [ ] Creează un framework de instrumente cuprinzător (Exemplul 10)
+### Nivel de integrare avansată (Exemplele 07-10)
+- [ ] Creați un client API pregătit pentru producție (Exemplul 07)
+- [ ] Dezvoltați o aplicație de chat nativă pentru Windows 11 (Exemplul 08)
+- [ ] Implementați un sistem multi-agent avansat (Exemplul 09)
+- [ ] Creați un cadru de instrumente cuprinzător (Exemplul 10)
 
-### Indicatori de stăpânire
-- [ ] Rulează cu succes toate cele 10 exemple fără erori
-- [ ] Personalizează cel puțin 3 exemple pentru cazuri de utilizare specifice
-- [ ] Implementează 2+ exemple în medii similare producției
-- [ ] Contribuie cu îmbunătățiri sau extensii la codul exemplu
-- [ ] Integrează modelele Foundry Local în proiecte personale/profesionale
+### Indicatori ai stăpânirii subiectului
+- [ ] Rulați cu succes toate cele 10 exemple fără erori
+- [ ] Adaptați cel puțin 3 exemple pentru cazuri de utilizare specifice
+- [ ] Implementați peste 2 exemple în medii similare producției
+- [ ] Contribuiți cu îmbunătățiri sau extensii la codul exemplelor
+- [ ] Integrați tiparele Foundry Local în proiecte/personale sau profesionale
 
-## Ghid de start rapid - Toate cele 10 exemple
+## Ghid de pornire rapidă - toate cele 10 exemple
 
-### Configurare mediu (Necesar pentru toate exemplele)
+### Configurarea mediului (Necesară pentru toate exemplele)
 
 ```powershell
 # 1. Clone and navigate to Module08
@@ -261,50 +265,41 @@ pip install -r requirements.txt
 # 4. Install Foundry Local (if not already installed)
 winget install Microsoft.FoundryLocal
 
-# 5. Verify Foundry Local installation
+# 5. Verify Foundry Local and its catalog
 foundry --version
-foundry model list
+foundry model ls
 ```
 
 ### Exemple de bază (01-06)
 
-**Exemplul 01: REST Chat Quickstart**
+**Exemplul 01: Pornire rapidă pentru chat REST**
 ```powershell
-# Start Foundry Local service
-foundry model run phi-4-mini
-
-# Run REST chat demo
+# The SDK downloads/loads its catalog model and starts the optional HTTP service.
 python samples/01/chat_quickstart.py
 ```
 
-**Exemplul 02: Integrare OpenAI SDK**
+**Exemplul 02: Integrarea SDK-ului OpenAI**
 ```powershell
-# Ensure model is running
-foundry status
-
 # Run SDK demo
 python samples/02/sdk_quickstart.py
 ```
 
-**Exemplul 03: Descoperire și benchmarking modele**
+**Exemplul 03: Descoperirea și evaluarea comparativă a modelelor**
 ```powershell
 # Run comprehensive model testing
 samples/03/list_and_bench.cmd
 
 # Or run individual components
-foundry model list --available
-foundry model download qwen2.5-0.5b
-foundry model benchmark phi-4-mini
+foundry model ls
+foundry run qwen2.5-0.5b
+python Workshop/samples/session03/benchmark_oss_models.py
 ```
 
-**Exemplul 04: Aplicație Chainlit RAG**
+**Exemplul 04: Aplicație RAG Chainlit**
 ```powershell
-# Install Chainlit dependencies
-pip install chainlit langchain chromadb
-
 # Start RAG chat application
 chainlit run samples/04/app.py -w
-# Opens browser at http://localhost:8000
+# Opens browser at http://localhost:<port>
 ```
 
 **Exemplul 05: Orchestrare multi-agent**
@@ -316,12 +311,11 @@ python -m samples.05.agents.coordinator
 python samples/05/examples/specialists_demo.py
 ```
 
-**Exemplul 06: Router pentru modele ca instrumente**
+**Exemplul 06: Router Models-as-Tools**
 ```powershell
-# Configure environment
-set BASE_URL=http://localhost:8000
-set GENERAL_MODEL=phi-4-mini
-set CODE_MODEL=qwen2.5-7b
+# Optional catalog alias overrides
+set GENERAL_MODEL=qwen3-0.6b
+set CODE_MODEL=qwen2.5-0.5b
 
 # Run intelligent router
 python samples/06/router.py "Analyze this Python code for performance issues"
@@ -380,7 +374,7 @@ python examples/complex_workflow.py
 python examples/interactive_demo.py
 ```
 
-**Exemplul 10: Framework Foundry Tools**
+**Eșantionul 10: Foundry Tools Framework**
 ```powershell
 # Navigate to sample directory
 cd samples/10
@@ -405,32 +399,24 @@ jupyter notebook examples/jupyter_notebook.ipynb
 python examples/langchain_demo.py
 ```
 
-### Rezolvarea problemelor comune
+### Depanarea problemelor frecvente
 
-**Erori de conexiune Foundry Local**
+**Erori de conectare la Foundry Local**
 ```powershell
 # Check service status
-foundry status
+foundry model ls
 
 # Restart if needed
 foundry restart
 
 # Verify endpoint accessibility
-curl http://localhost:5273/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
-**Probleme de încărcare modele**
+**Probleme la încărcarea modelelor**
 ```powershell
-# Check available models
-foundry model list --cached
-
-# Download missing models
-foundry model download phi-4-mini
-foundry model download qwen2.5-0.5b
-
-# Force reload if needed
-foundry model unload --all
-foundry model run phi-4-mini
+# Inspect catalog aliases with `foundry model ls`; Python SDK samples download
+# and load their selected models through their catalog model handles.
 ```
 
 **Probleme de dependențe**
@@ -445,16 +431,19 @@ npm install
 ```
 
 ## Rezumat
-Acest modul reprezintă vârful dezvoltării AI la margine, combinând instrumentele de nivel enterprise de la Microsoft cu flexibilitatea și inovația ecosistemului open-source. Stăpânind Foundry Local prin toate cele 10 exemple cuprinzătoare, veți fi poziționat în avangarda dezvoltării aplicațiilor AI.
 
-**Calea completă de învățare:**
-- **Fundament** (Exemplele 01-03): Integrarea API-urilor și gestionarea modelelor
-- **Aplicații** (Exemplele 04-06): RAG, agenți și rutare inteligentă
-- **Avansat** (Exemplele 07-10): Cadre de producție și integrare enterprise
+Acest modul reprezintă avangarda dezvoltării inteligenței artificiale la marginea rețelei, combinând instrumentele Microsoft de nivel enterprise cu flexibilitatea și inovația ecosistemului open-source. Stăpânind Foundry Local prin toate cele 10 eșantioane cuprinzătoare, vei fi în avangarda dezvoltării aplicațiilor de inteligență artificială.
 
-Pentru integrarea Azure OpenAI (Sesiunea 2), consultați fișierele README individuale ale exemplelor pentru variabilele de mediu necesare și setările versiunii API.
+**Parcurs complet de învățare:**
+- **Fundamente** (Eșantioanele 01-03): integrarea API-urilor și gestionarea modelelor
+- **Aplicații** (Eșantioanele 04-06): RAG, agenți și rutare inteligentă 
+- **Avansat** (Eșantioanele 07-10): cadre de producție și integrare enterprise
+
+Pentru integrarea Azure OpenAI (Sesiunea 2), consultă fișierele README ale fiecărui eșantion pentru variabilele de mediu necesare și setările versiunii API.
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

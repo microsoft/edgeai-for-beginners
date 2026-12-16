@@ -1,113 +1,115 @@
-# Capitolul 02: Fundamentele Modelelor de Limbaj Mici
+# Capitolul 02: Fundamentele modelelor lingvistice mici 
 
-Acest capitol fundamental cuprinzător oferă o explorare esențială a Modelelor de Limbaj Mici (SLM), acoperind principii teoretice, strategii practice de implementare și soluții de implementare pregătite pentru producție. Capitolul stabilește baza critică de cunoștințe pentru înțelegerea arhitecturilor AI moderne eficiente și a implementării lor strategice în diverse medii computaționale.
+Acest capitol cuprinzător de bază oferă o explorare esențială a modelelor lingvistice mici (SLM-uri), prezentând principii teoretice, strategii practice de implementare și soluții de implementare pregătite pentru producție. Capitolul stabilește baza de cunoștințe esențială pentru înțelegerea arhitecturilor moderne de IA eficiente și a implementării lor strategice în diverse medii de calcul.
 
-## Arhitectura Capitolului și Cadru de Învățare Progresivă
+## Arhitectura capitolului și cadrul de învățare progresivă
 
-### **[Secțiunea 1: Fundamentele Familiei de Modele Microsoft Phi](./01.PhiFamily.md)**
-Secțiunea de deschidere introduce familia de modele revoluționară Phi de la Microsoft, demonstrând cum modelele compacte și eficiente obțin performanțe remarcabile, menținând în același timp cerințe computaționale semnificativ reduse. Această secțiune fundamentală acoperă:
+### **[Secțiunea 1: Fundamentele familiei de modele Microsoft Phi](./01.PhiFamily.md)**
+Secțiunea introductivă prezintă revoluționara familie de modele Phi de la Microsoft și arată cum modelele compacte și eficiente obțin performanțe remarcabile, necesitând în același timp mult mai puține resurse de calcul. Această secțiune fundamentală cuprinde:
 
-- **Evoluția Filosofiei de Design**: Explorare cuprinzătoare a dezvoltării familiei Phi de la Phi-1 la Phi-4, subliniind metodologia revoluționară de antrenare "calitate de manual" și scalarea în timpul inferenței
-- **Arhitectură Centrată pe Eficiență**: Analiză detaliată a optimizării eficienței parametrilor, capacităților de integrare multimodală și optimizărilor specifice hardware pentru CPU, GPU și dispozitive edge
-- **Capabilități Specializate**: Acoperire aprofundată a variantelor specifice domeniului, inclusiv Phi-4-mini-reasoning pentru sarcini matematice, Phi-4-multimodal pentru procesarea viziune-limbaj și Phi-3-Silica pentru implementarea integrată în Windows 11
+- **Evoluția filosofiei de proiectare**: O explorare cuprinzătoare a dezvoltării familiei Phi de la Microsoft, de la Phi-1 la Phi-4, cu accent pe metodologia revoluționară de antrenare bazată pe „calitatea de manual” și pe scalarea la momentul inferenței
+- **Arhitectură axată pe eficiență**: Analiză detaliată a optimizării eficienței parametrilor, a capacităților de integrare multimodală și a optimizărilor specifice hardware-ului, pentru CPU, GPU și dispozitive edge
+- **Capacități specializate**: Prezentare aprofundată a variantelor de modele Phi, precum și o introducere separată în Phi Silica și API-ul Windows acceptat de acesta
 
-Această secțiune stabilește principiul fundamental conform căruia eficiența modelului și capabilitatea pot coexista prin metodologii inovatoare de antrenare și optimizare arhitecturală.
+Această secțiune stabilește principiul fundamental conform căruia eficiența și capabilitățile modelelor pot coexista datorită unor metodologii inovatoare de antrenare și optimizării arhitecturale.
 
-### **[Secțiunea 2: Fundamentele Familiei Qwen](./02.QwenFamily.md)**
-A doua secțiune trece la abordarea open-source cuprinzătoare a Alibaba, demonstrând cum modelele transparente și accesibile pot obține performanțe competitive, menținând în același timp flexibilitatea implementării. Zonele cheie de interes includ:
+### **[Secțiunea 2: Fundamentele familiei Qwen](./02.QwenFamily.md)**
+A doua secțiune prezintă familia de modele Qwen de la Alibaba și gama de ponderi disponibile. Verificați licența variantei specifice de model înainte de a o utiliza sau redistribui. Printre principalele subiecte se numără:
 
-- **Excelență Open Source**: Explorare cuprinzătoare a evoluției Qwen de la Qwen 1.0 la Qwen3, subliniind antrenarea la scară masivă (36 trilioane de tokeni) și capabilitățile multilingve în 119 limbi
-- **Arhitectură Avansată de Raționament**: Acoperire detaliată a capabilităților inovatoare "mod de gândire" ale Qwen3, implementări de tip mixture-of-experts și variante specializate pentru codare (Qwen-Coder) și matematică (Qwen-Math)
-- **Opțiuni Scalabile de Implementare**: Analiză aprofundată a intervalelor de parametri de la 0.5B la 235B, permițând scenarii de implementare de la dispozitive mobile la clustere enterprise
+- **Prezentarea familiei de modele**: Introducere în anumite generații Qwen și capabilitățile lor documentate
+- **Arhitectură avansată de raționare**: Prezentare detaliată a capabilităților inovatoare de „mod de gândire” ale Qwen3, a implementărilor cu amestec de experți și a variantelor specializate pentru programare (Qwen-Coder) și matematică (Qwen-Math)
+- **Opțiuni de implementare scalabile**: Analiză aprofundată a intervalelor de la 0,5B la 235B de parametri, care permit scenarii de implementare de la dispozitive mobile până la clustere enterprise
 
-Această secțiune subliniază democratizarea tehnologiei AI prin accesibilitatea open-source, menținând în același timp caracteristici de performanță competitive.
+Această secțiune pune accentul pe alegerea modelului, opțiunile de implementare și importanța verificării fișei modelului și a licenței fiecărei variante.
 
-### **[Secțiunea 3: Fundamentele Familiei Gemma](./03.GemmaFamily.md)**
-A treia secțiune explorează abordarea cuprinzătoare a Google pentru AI multimodal open-source, evidențiind cum dezvoltarea bazată pe cercetare poate oferi capabilități AI accesibile, dar puternice. Această secțiune acoperă:
+### **[Secțiunea 3: Fundamentele familiei Gemma](./03.GemmaFamily.md)**
+A treia secțiune prezintă modelele Gemma cu ponderi deschise de la Google, disponibile în baza Termenilor Gemma de la Google. Această secțiune cuprinde:
 
-- **Inovație Bazată pe Cercetare**: Acoperire cuprinzătoare a arhitecturilor Gemma 3 și Gemma 3n, cu tehnologia revoluționară Per-Layer Embeddings (PLE) și strategii de optimizare mobile-first
-- **Excelență Multimodală**: Explorare detaliată a integrării viziune-limbaj, capabilităților de procesare audio și funcțiilor de apelare care permit experiențe AI cuprinzătoare
-- **Arhitectură Mobile-First**: Analiză aprofundată a realizărilor revoluționare de eficiență ale Gemma 3n, oferind performanțe de 2B-4B parametri cu amprente de memorie de doar 2-3GB
+- **Inovație bazată pe cercetare**: Prezentare cuprinzătoare a arhitecturilor Gemma 3 și Gemma 3n, care includ inovația Per-Layer Embeddings (PLE) și strategii de optimizare concepute în primul rând pentru dispozitive mobile
+- **Excelență multimodală**: Explorare detaliată a integrării viziune-limbaj, a capacităților de procesare audio și a funcțiilor de apelare a funcțiilor, care permit experiențe IA complete
+- **Modele orientate către dispozitive mobile**: Prezentare generală a variantelor Gemma 3n și atenționare privind verificarea cerințelor de memorie specifice mediului de execuție
 
-Această secțiune demonstrează cum cercetarea de vârf poate fi transformată în soluții AI practice și accesibile, care permit noi categorii de aplicații.
+Această secțiune arată cum cercetarea de ultimă oră poate fi transpusă în soluții IA practice și accesibile, care permit apariția unor noi categorii de aplicații.
 
-### **[Secțiunea 4: Fundamentele Familiei BitNET](./04.BitNETFamily.md)**
-A patra secțiune prezintă abordarea revoluționară a Microsoft pentru cuantificarea la 1-bit, reprezentând frontiera implementării AI ultra-eficiente. Această secțiune avansată acoperă:
+### **[Secțiunea 4: Fundamentele familiei BitNET](./04.BitNETFamily.md)**
+A patra secțiune prezintă abordarea revoluționară a Microsoft privind cuantizarea pe 1 bit, aflată în avangarda implementării IA ultraeficiente. Această secțiune avansată cuprinde:
 
-- **Cuantificare Revoluționară**: Explorare cuprinzătoare a cuantificării la 1.58-bit folosind greutăți ternare {-1, 0, +1}, obținând accelerări de 1.37x până la 6.17x cu reducerea energiei de 55-82%
-- **Cadru de Inferență Optimizat**: Acoperire detaliată a implementării bitnet.cpp de la [https://github.com/microsoft/BitNet](https://github.com/microsoft/BitNet), kerneluri specializate și optimizări cross-platform care oferă câștiguri de eficiență fără precedent
-- **Leadership AI Sustenabil**: Analiză aprofundată a beneficiilor de mediu, capabilităților democratizate de implementare și noilor scenarii de aplicații permise de eficiența extremă
+- **Cuantizare revoluționară**: Explorare cuprinzătoare a cuantizării pe 1,58 biți folosind ponderi ternare {-1, 0, +1}, obținând accelerări de 1,37x până la 6,17x, cu o reducere a consumului de energie de 55–82%
+- **Cadru de inferență optimizat**: Prezentare detaliată a implementării bitnet.cpp de la [https://github.com/microsoft/BitNet](https://github.com/microsoft/BitNet), a nucleelor specializate și a optimizărilor multiplatformă, care oferă câștiguri de eficiență fără precedent
+- **Leadership în IA sustenabilă**: Analiză aprofundată a beneficiilor de mediu, a capacităților de implementare democratizate și a noilor scenarii de utilizare posibile datorită eficienței extreme
 
-Această secțiune demonstrează cum tehnicile revoluționare de cuantificare pot îmbunătăți dramatic eficiența AI, menținând în același timp performanțe competitive.
+Această secțiune arată cum tehnicile revoluționare de cuantizare pot îmbunătăți considerabil eficiența IA, menținând în același timp performanțe competitive.
 
-### **[Secțiunea 5: Fundamentele Modelului Microsoft Mu](./05.mumodel.md)**
-A cincea secțiune explorează modelul revoluționar Mu de la Microsoft, conceput special pentru implementarea pe dispozitive în Windows. Această secțiune specializată acoperă:
+### **[Secțiunea 5: Fundamentele modelului Microsoft Mu](./05.mumodel.md)**
+A cincea secțiune explorează modelul Mu revoluționar de la Microsoft, conceput special pentru implementarea pe dispozitive Windows. Această secțiune specializată cuprinde:
 
-- **Arhitectură Centrată pe Dispozitiv**: Explorare cuprinzătoare a modelului specializat pe dispozitiv al Microsoft, integrat în dispozitivele Windows 11
-- **Integrare în Sistem**: Analiză detaliată a integrării profunde în Windows 11, evidențiind cum AI poate îmbunătăți funcționalitatea sistemului prin implementare nativă
-- **Design Centrat pe Confidențialitate**: Acoperire aprofundată a funcționării offline, procesării locale și arhitecturii centrate pe confidențialitate care păstrează datele utilizatorului pe dispozitiv
+- **Arhitectură concepută în primul rând pentru dispozitiv**: Explorare cuprinzătoare a modelului specializat Microsoft, integrat în dispozitivele Windows 11 și conceput pentru rulare locală
+- **Integrarea în sistem**: Analiză detaliată a integrării profunde în Windows 11, care arată cum IA poate îmbunătăți funcționalitatea sistemului prin implementare nativă
+- **Proiectare care protejează confidențialitatea**: Prezentare aprofundată a funcționării offline, a procesării locale și a arhitecturii axate pe confidențialitate, care păstrează datele utilizatorului pe dispozitiv
 
-Această secțiune demonstrează cum modelele specializate pot îmbunătăți funcționalitatea sistemului de operare Windows 11, menținând confidențialitatea și performanța.
+Această secțiune prezintă Phi Silica pentru dezvoltarea pe Windows. Disponibilitatea și accelerarea depind de versiunea Windows și de dispozitivul acceptat; consultați documentația oficială înainte de a alege o țintă de implementare.
 
-### **[Secțiunea 6: Fundamentele Phi-Silica](./06.phisilica.md)**
-Secțiunea finală examinează Phi-Silica de la Microsoft, un model de limbaj ultra-eficient integrat în Windows 11 pentru PC-uri Copilot+ cu hardware NPU. Această secțiune avansată acoperă:
+### **[Secțiunea 6: Fundamentele Phi Silica](./06.phisilica.md)**
+Secțiunea de încheiere prezintă Phi Silica de la Microsoft, un model pentru rulare locală, disponibil prin API-urile Windows AI pe dispozitivele acceptate. Această secțiune cuprinde:
 
-- **Metrice Remarcabile de Eficiență**: Analiză cuprinzătoare a capacităților de performanță remarcabile ale Phi-Silica, oferind 650 de tokeni pe secundă cu doar 1.5 wați de consum de energie
-- **Optimizare NPU**: Explorare detaliată a arhitecturii specializate concepute pentru Unități de Procesare Neurală în PC-urile Windows 11 Copilot+
-- **Integrare pentru Dezvoltatori**: Acoperire aprofundată a integrării Windows App SDK, tehnicilor de inginerie a prompturilor și celor mai bune practici pentru implementarea Phi-Silica în aplicațiile Windows 11
+- **Compatibilitatea dispozitivelor**: Cum să verificați cerințele actuale pentru Windows și hardware
+- **Performanță**: De ce măsurătorile depind de dispozitiv, de sarcina de lucru și de utilizarea unui NPU sau GPU pentru inferență
+- **Integrarea pentru dezvoltatori**: Linkuri către API-ul Windows AI acceptat și exemplele sale actuale
 
-Această secțiune stabilește vârful arhitecturilor de modele de limbaj optimizate pentru hardware, evidențiind cum arhitecturile de modele specializate combinate cu hardware neural dedicat pot oferi performanțe AI excepționale pe dispozitivele de consum Windows 11.
+Această secțiune face trimitere la documentația Windows actuală, fără a presupune valori fixe pentru viteză sau consumul de energie ori o interfață API neschimbată.
 
-## Rezultate Cuprinzătoare ale Învățării
+## Obiective cuprinzătoare de învățare
 
-După finalizarea acestui capitol fundamental, cititorii vor obține stăpânirea:
+La finalizarea acestui capitol fundamental, cititorii vor dobândi competențe avansate în:
 
-1. **Înțelegerea Arhitecturală**: Comprehensiune profundă a diferitelor filozofii de design SLM și implicațiile lor pentru scenariile de implementare
-2. **Echilibrul Performanță-Eficiență**: Capacități strategice de luare a deciziilor pentru selectarea arhitecturilor de modele adecvate pe baza constrângerilor computaționale și cerințelor de performanță
-3. **Flexibilitate în Implementare**: Înțelegerea compromisurilor între optimizarea proprietară (Phi), accesibilitatea open-source (Qwen), inovația bazată pe cercetare (Gemma) și eficiența revoluționară (BitNET)
-4. **Perspectivă Pregătită pentru Viitor**: Perspective asupra tendințelor emergente în arhitectura AI eficientă și implicațiile lor pentru strategiile de implementare de generație următoare
+1. **Înțelegerea arhitecturilor**: Înțelegerea aprofundată a diferitelor filosofii de proiectare a SLM-urilor și a implicațiilor acestora pentru scenariile de implementare
+2. **Echilibrul dintre performanță și eficiență**: Capacitatea de a lua decizii strategice pentru alegerea arhitecturilor de model adecvate, în funcție de constrângerile de calcul și de cerințele de performanță
+3. **Flexibilitatea implementării**: Compararea capabilităților modelelor, a cerințelor hardware și a condițiilor licențelor pentru familiile Phi, Qwen, Gemma, BitNet și μModel
+4. **O perspectivă pregătită pentru viitor**: Perspective asupra tendințelor emergente în arhitecturile IA eficiente și a implicațiilor acestora pentru strategiile de implementare de generație următoare
 
-## Focalizare pe Implementare Practică
+## Accent pe implementarea practică
 
-Capitolul menține o orientare practică puternică pe tot parcursul, incluzând:
+Capitolul păstrează o puternică orientare practică pe tot parcursul său și include:
 
-- **Exemple Complete de Cod**: Exemple de implementare pregătite pentru producție pentru fiecare familie de modele, inclusiv proceduri de fine-tuning, strategii de optimizare și configurații de implementare
-- **Benchmarking Cuprinzător**: Comparări detaliate ale performanței între diferite arhitecturi de modele, incluzând metrici de eficiență, evaluări ale capabilităților și optimizarea cazurilor de utilizare
-- **Securitate Enterprise**: Implementări de securitate de grad de producție, strategii de monitorizare și cele mai bune practici pentru implementare fiabilă
-- **Integrare în Framework-uri**: Ghid practic pentru integrarea cu framework-uri populare, inclusiv Hugging Face Transformers, vLLM, ONNX Runtime și instrumente de optimizare specializate
+- **Exemple complete de cod**: Exemple de implementare pregătite pentru producție pentru fiecare familie de modele, inclusiv proceduri de ajustare fină, strategii de optimizare și configurații de implementare
+- **Evaluare comparativă cuprinzătoare**: Comparații detaliate ale performanței între diferite arhitecturi de model, inclusiv indicatori de eficiență, evaluări ale capabilităților și optimizări pentru cazuri de utilizare
+- **Securitate enterprise**: Implementări de securitate de nivel producție, strategii de monitorizare și bune practici pentru o implementare fiabilă
+- **Integrarea cadrelor software**: Îndrumări practice pentru integrarea cu cadre software populare, inclusiv Hugging Face Transformers, vLLM, ONNX Runtime și instrumente specializate de optimizare
 
-## Foaie de Parcurs Strategică Tehnologică
+## Foaie de parcurs strategică pentru tehnologie
 
 Capitolul se încheie cu o analiză orientată spre viitor a:
 
-- **Evoluției Arhitecturale**: Tendințe emergente în designul și optimizarea modelelor eficiente
-- **Integrarea Hardware**: Progrese în acceleratoarele AI specializate și impactul lor asupra strategiilor de implementare
-- **Dezvoltarea Ecosistemului**: Eforturi de standardizare și îmbunătățiri ale interoperabilității între diferite familii de modele
-- **Adoptarea Enterprise**: Considerații strategice pentru planificarea implementării AI în organizații
+- **Evoluția arhitecturilor**: Tendințe emergente în proiectarea și optimizarea eficientă a modelelor
+- **Integrarea hardware-ului**: Progrese în acceleratoarele IA specializate și impactul acestora asupra strategiilor de implementare
+- **Dezvoltarea ecosistemului**: Eforturi de standardizare și îmbunătățiri ale interoperabilității între diferite familii de modele
+- **Adopția în mediul enterprise**: Considerații strategice pentru planificarea implementării IA la nivel organizațional
 
-## Scenarii de Aplicații în Lumea Reală
+## Scenarii de utilizare din lumea reală
 
-Fiecare secțiune oferă o acoperire cuprinzătoare a aplicațiilor practice:
+Fiecare secțiune prezintă în detaliu aplicațiile practice:
 
-- **Computing Mobil și Edge**: Strategii de implementare optimizate pentru medii cu resurse limitate
-- **Aplicații Enterprise**: Soluții scalabile pentru inteligența de afaceri, automatizare și servicii pentru clienți
-- **Tehnologie Educațională**: AI accesibil pentru învățare personalizată și generare de conținut
-- **Implementare Globală**: Aplicații AI multilingve și interculturale
+- **Calcul mobil și edge**: Strategii de implementare optimizate pentru medii cu resurse limitate
+- **Aplicații enterprise**: Soluții scalabile pentru business intelligence, automatizare și servicii pentru clienți
+- **Tehnologie educațională**: IA accesibilă pentru învățare personalizată și generarea de conținut
+- **Implementare globală**: Aplicații IA multilingve și interculturale
 
-## Standarde de Excelență Tehnică
+## Standarde de excelență tehnică
 
-Capitolul subliniază implementarea pregătită pentru producție prin:
+Capitolul pune accent pe implementarea pregătită pentru producție prin:
 
-- **Stăpânirea Optimizării**: Tehnici avansate de cuantificare, optimizare a inferenței și gestionare a resurselor
-- **Monitorizarea Performanței**: Colectarea cuprinzătoare a metricilor, sisteme de alertare și analize ale performanței
-- **Implementarea Securității**: Măsuri de securitate de grad enterprise, protecția confidențialității și cadre de conformitate
-- **Planificarea Scalabilității**: Strategii de scalare orizontală și verticală pentru cerințele computaționale în creștere
+- **Stăpânirea optimizării**: Tehnici avansate de cuantizare, optimizarea inferenței și gestionarea resurselor
+- **Monitorizarea performanței**: Colectarea cuprinzătoare a indicatorilor, sisteme de alertare și analize ale performanței
+- **Implementarea securității**: Măsuri de securitate de nivel enterprise, protecția confidențialității și cadre de conformitate
+- **Planificarea scalabilității**: Strategii de scalare orizontală și verticală pentru cerințe de calcul în creștere
 
-Acest capitol fundamental servește ca o condiție esențială pentru strategiile avansate de implementare SLM, stabilind atât înțelegerea teoretică, cât și capabilitățile practice necesare pentru implementarea cu succes. Acoperirea cuprinzătoare asigură că cititorii sunt bine pregătiți să ia decizii arhitecturale informate și să implementeze soluții AI robuste și eficiente care să răspundă cerințelor specifice ale organizației lor, pregătindu-se în același timp pentru dezvoltările tehnologice viitoare.
+Acest capitol fundamental constituie o condiție prealabilă esențială pentru strategiile avansate de implementare a SLM-urilor, stabilind atât înțelegerea teoretică, cât și capabilitățile practice necesare unei implementări reușite. Prezentarea cuprinzătoare îi pregătește pe cititori să ia decizii arhitecturale informate și să implementeze soluții IA robuste și eficiente, care să răspundă cerințelor specifice ale organizației și să îi pregătească totodată pentru evoluțiile tehnologice viitoare.
 
-Capitolul face legătura între cercetarea AI de vârf și realitățile implementării practice, subliniind că arhitecturile moderne SLM pot oferi performanțe excepționale, menținând în același timp eficiența operațională, rentabilitatea și sustenabilitatea mediului.
+Capitolul face legătura între cercetarea IA de ultimă oră și realitățile implementării practice, subliniind că arhitecturile moderne de SLM pot oferi performanțe excepționale, menținând totodată eficiența operațională, rentabilitatea și sustenabilitatea ecologică.
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

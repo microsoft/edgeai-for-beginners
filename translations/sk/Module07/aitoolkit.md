@@ -10,7 +10,7 @@ Tento sprievodca vás prevedie základnými konceptmi, nástrojmi a osvedčeným
 
 ## Prehľad
 
-Nástrojový balík AI pre Visual Studio Code je výkonné rozšírenie, ktoré zjednodušuje vývoj agentov a tvorbu AI aplikácií. Balík poskytuje rozsiahle možnosti preskúmania, vyhodnocovania a nasadenia AI modelov z rôznych poskytovateľov — vrátane Anthropic, OpenAI, GitHub, Google — pričom podporuje aj lokálne spúšťanie modelov pomocou ONNX a Ollama.
+AI Toolkit pre Visual Studio Code je výkonné rozšírenie, ktoré zjednodušuje vývoj agentov a tvorbu aplikácií umelej inteligencie. Súprava nástrojov ponúka komplexné možnosti na skúmanie, vyhodnocovanie a nasadzovanie modelov umelej inteligencie od poskytovateľov, ako sú Microsoft Foundry Models, Anthropic, OpenAI a Google, a zároveň podporuje lokálne spúšťanie modelov pomocou ONNX a Ollama.
 
 Čo odlišuje nástrojový balík AI, je jeho komplexný prístup k celému životnému cyklu vývoja AI. Na rozdiel od tradičných nástrojov AI, ktoré sa zameriavajú na jednotlivé aspekty, nástrojový balík AI poskytuje integrované prostredie pokrývajúce objavovanie modelov, experimentovanie, vývoj agentov, hodnotenie a nasadenie — všetko v známom prostredí VS Code.
 
@@ -53,10 +53,10 @@ Na konci tohto sprievodcu budete schopní:
 ## Kľúčové funkcie pre vývoj Edge AI
 
 ### 1. Katalóg modelov a objavovanie
-- **Podpora viacerých poskytovateľov**: Prezerať a pristupovať k AI modelom od Anthropic, OpenAI, GitHub, Google a ďalších poskytovateľov
-- **Integrácia lokálnych modelov**: Zjednodušené objavovanie ONNX a Ollama modelov pre edge nasadenie
-- **GitHub modely**: Priama integrácia s hostovaním modelov GitHub pre zjednodušený prístup
-- **Porovnanie modelov**: Porovnávať modely vedľa seba, aby ste našli optimálnu rovnováhu pre obmedzenia edge zariadení
+- **Podpora viacerých poskytovateľov**: Prehliadajte a používajte modely AI od Microsoft Foundry Models, Anthropic, OpenAI, Google a ďalších poskytovateľov
+- **Integrácia lokálnych modelov**: Zjednodušené vyhľadávanie modelov ONNX a Ollama na nasadenie na okrajových zariadeniach
+- **Microsoft Foundry Models**: Pripojte sa k nasadeným modelom pomocou koncového bodu projektu Foundry a kľúča API alebo overenia Microsoft Entra
+- **Porovnávanie modelov**: Porovnajte modely vedľa seba a nájdite optimálnu rovnováhu vzhľadom na obmedzenia okrajových zariadení
 
 ### 2. Interaktívne hriště
 - **Interaktívne testovacie prostredie**: Rýchle experimentovanie s možnosťami modelov v kontrolovanom prostredí
@@ -190,11 +190,11 @@ Nainštalujte rozšírenie AI Toolkit priamo z Visual Studio Code Marketplace:
 - **Nástroje na hardvérovú akceleráciu**: CUDA, OpenVINO alebo platformovo špecifické akcelerátory
 
 ### Počiatočná konfigurácia
-1. **Aktivácia rozšírenia**: Otvorte VS Code a overte, či sa nástrojový balík AI zobrazuje v Paneli aktivít
-2. **Nastavenie poskytovateľa modelov**: Nakonfigurujte prístup k poskytovateľom modelov ako GitHub, OpenAI, Anthropic alebo iným
-3. **Lokálne prostredie**: Nastavte Python prostredie a nainštalujte potrebné balíčky
-4. **Hardvérová akcelerácia**: Nakonfigurujte GPU/NPU akceleráciu ak je k dispozícii
-5. **Integrácia MCP**: Nastavte MCP servery podľa potreby
+1. **Aktivácia rozšírenia**: Otvorte VS Code a overte, či sa AI Toolkit zobrazuje na paneli aktivít
+2. **Nastavenie poskytovateľov modelov**: Nakonfigurujte prístup k Microsoft Foundry Models, OpenAI, Anthropic alebo iným poskytovateľom modelov
+3. **Lokálne prostredie**: Nastavte prostredie Pythonu a nainštalujte požadované balíky
+4. **Hardvérová akcelerácia**: Nakonfigurujte GPU/Akcelerácia NPU, ak je dostupná
+5. **Integrácia MCP**: V prípade potreby nastavte servery Model Context Protocol
 
 ### Kontrolný zoznam pri prvom nastavení
 - [ ] Rozšírenie AI Toolkit nainštalované a aktivované
@@ -208,27 +208,64 @@ Nainštalujte rozšírenie AI Toolkit priamo z Visual Studio Code Marketplace:
 
 ### Rýchly štart
 
-Odporúčame začať s modelmi hosťovanými na GitHub pre najplynulejší zážitok:
+Microsoft Foundry Models je odporúčaný spôsob používania cloudových modelov v tejto príručke. GitHub Models bol 30. júla 2026 ukončený, takže jeho playground, katalóg a inferenčné API už nie sú dostupné. Namiesto toho použite koncový bod projektu Foundry a kľúč API alebo autentifikáciu Microsoft Entra.
 
-1. **Inštalácia**: Postupujte podľa [inštalačného sprievodcu](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) na nastavenie nástrojového balíka AI pre vaše zariadenie
-2. **Objavovanie modelov**: V rozšírení v zobrazení stromu vyberte **CATALOG > Models** pre preskúmanie dostupných modelov
-3. **GitHub modely**: Začnite s modelmi hosťovanými na GitHub pre optimálnu integráciu
-4. **Testovanie na Hrišti**: Z akéhokoľvek modelového karty vyberte **Try in Playground** na začiatok experimentovania s možnosťami modelu
+1. **Inštalácia**: Postupujte podľa [sprievodcu inštaláciou](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) a nastavte AI Toolkit pre svoje zariadenie
+2. **Vyhľadávanie modelov**: V stromovom zobrazení rozšírenia vyberte **KATALÓG > Modely** a preskúmajte dostupné modely
+3. **Pripojenie k Foundry**: V zobrazení Chat vyberte **Spravovať jazykové modely**, vyberte **Pridať modely** > **Azure**, a zadajte koncový bod projektu Foundry a kľúč API podľa pokynov v príručke k migrácii.
+4. **Testovanie v prostredí Playground**: Na karte ľubovoľného modelu vyberte **Vyskúšať v prostredí Playground** a začnite experimentovať s možnosťami modelu
+
+Koncový bod projektu Foundry a koncový bod zdroja kompatibilného s OpenAI sú rôzne adresy URL. Koncový bod projektu má tvar `https://<resource>.services.ai.azure.com/api/projects/<project>` a používa sa so súpravou SDK pre projekty Foundry. Súprava SDK OpenAI sa namiesto toho pripája k `https://<resource>.openai.azure.com/openai/v1/`.
+
+Napríklad súprava SDK projektu Foundry môže používať overovanie Microsoft Entra:
+
+```python
+import os
+from azure.ai.projects import AIProjectClient
+from azure.identity import DefaultAzureCredential
+
+project = AIProjectClient(
+    endpoint=os.environ["PROJECT_ENDPOINT"],
+    credential=DefaultAzureCredential(),
+)
+openai = project.get_openai_client()
+```
+
+V prípade aplikácií, ktoré používajú OpenAI SDK priamo, nastavte `model` na názov nasadenia. Nastavte `AZURE_INFERENCE_CREDENTIAL` na kľúč rozhrania Foundry API alebo namiesto toho použite poskytovateľa tokenov Microsoft Entra.
+
+**Politika kontroly nasadenia:** Táto kontrola vyžaduje minimálne osem mesiacov zostávajúcej životnosti od 12. decembra 2026. Nasadzujte iba presný model Microsoft Foundry GA/verzia/ponuka/región, ak oficiálne dôkazy o životnom cykle ukazujú, že nebude vyradený pred 12. augustom 2027. Skontrolujte aktuálny [harmonogram vyraďovania modelov Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) a [dostupnosť regiónov](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability). Dátum vyradenia neskorší než hraničný dátum nedokazuje, že dátum zastarania bude neskorší. Ak zdroje nepotvrdzujú požadovanú dobu zostávajúcej životnosti, ponechajte nasadenie ako zástupný symbol a netvrďte, že spĺňa požiadavky.
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://<resource>.openai.azure.com/openai/v1/",
+    api_key=os.environ["AZURE_INFERENCE_CREDENTIAL"],
+)
+
+response = client.chat.completions.create(
+    model="<deployment-name>",
+    messages=[{"role": "user", "content": "Hello!"}],
+)
+print(response.choices[0].message.content)
+```
+
+Tým sa zachováva známy pracovný postup OpenAI SDK: koncový bod zdroja identifikuje zdroj Foundry, premenná prostredia poskytuje kľúč a `model` označuje nasadenie. Podrobnosti o migrácii nájdete v témach [Migrácia z GitHub Models na Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models), [Začíname so súpravou Microsoft Foundry SDK](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code), a [Migrácia na OpenAI SDK](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration).
 
 ### Krok za krokom vývoj Edge AI
 
 #### Krok 1: Preskúmanie a výber modelu
-1. Otvorte zobrazenie nástrojového balíka AI v Paneli aktivít VS Code
-2. Prezrite Katalóg modelov pre modely vhodné pre edge nasadenie
-3. Filtrovať podľa poskytovateľa (GitHub, ONNX, Ollama) podľa vašich edge požiadaviek
-4. Použiť **Try in Playground** na okamžité testovanie schopností modelu
+1. Otvorte zobrazenie AI Toolkit na paneli aktivít vo VS Code
+2. Prehliadajte katalóg modelov a nájdite modely vhodné na nasadenie na okrajových zariadeniach
+3. Filtrovať podľa poskytovateľa (Microsoft Foundry Models, ONNX, Ollama) podľa vašich požiadaviek na nasadenie na okrajových zariadeniach
+4. Použite **Vyskúšať v Playgroundu** na okamžité otestovanie možností modelu
 
 #### Krok 2: Vývoj agenta
 1. Použiť **Staviteľ promptov (Agentov)** na vytvorenie agentov optimalizovaných pre edge
 2. Generovať úvodné prompty pomocou opisov v prirodzenom jazyku
 3. Iterovať a doladiť prompty na základe odpovedí modelu
 4. Integrovať MCP nástroje pre rozšírené schopnosti agentov
-
 
 #### Krok 3: Testovanie a hodnotenie
 1. Použite **Hromadné spustenie** na testovanie viacerých promptov naprieč vybranými modelmi
@@ -260,8 +297,9 @@ Dokumentáciu: Sprievodcov a tutoriály na pomoc užívateľom pochopiť funkcie
 Predpoklady
 
 - Visual Studio Code
-- AI Toolkit pre Visual Studio Code
-- GitHub jemnozrnný osobný prístupový token (PAT)
+- AI Toolkit for Visual Studio Code
+- Koncový bod projektu Microsoft Foundry
+- Kľúč rozhrania API Foundry alebo overovanie Microsoft Entra
 - Foundry Local
 
 ## Najlepšie postupy pre vývoj Edge AI
@@ -360,9 +398,14 @@ Predpoklady
 
 ### Oficiálna dokumentácia
 - [Dokumentácia pre vývojárov AI Toolkit](https://aka.ms/AIToolkit/doc)
-- [Príručka inštalácie a nastavenia](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)
-- [Dokumentácia VS Code Intelligent Apps](https://code.visualstudio.com/docs/intelligentapps)
-- [Dokumentácia Model Context Protocol (MCP)](https://modelcontextprotocol.io/)
+- [Sprievodca inštaláciou a nastavením](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)
+- [Dokumentácia k inteligentným aplikáciám vo VS Code](https://code.visualstudio.com/docs/intelligentapps)
+- [Migrujte z GitHub Models na Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models)
+- [Koncové body Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/endpoints)
+- [Harmonogram vyraďovania modelov Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule)
+- [Migrujte z Azure AI Inference SDK na OpenAI SDK](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration)
+- [Začíname s Microsoft Foundry SDK](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code)
+- [Protokol kontextu modelu (MCP) Dokumentácia](https://modelcontextprotocol.io/)
 
 ### Komunita a podpora
 - [GitHub repozitár AI Toolkit](https://github.com/microsoft/vscode-ai-toolkit)
@@ -390,7 +433,7 @@ Predpoklady
 
 ## Záver
 
-AI Toolkit pre Visual Studio Code predstavuje komplexnú platformu pre moderný AI vývoj, ktorá poskytuje zjednodušené možnosti vývoja agentov, čo je obzvlášť cenné pre aplikácie Edge AI. S rozsiahlym katalógom modelov podporujúcim poskytovateľov ako Anthropic, OpenAI, GitHub a Google, v kombinácii s lokálnym spustením prostredníctvom ONNX a Ollama, toolkit ponúka flexibilitu potrebnú pre rôzne scenáre nasadenia na okraji.
+AI Toolkit for Visual Studio Code predstavuje komplexnú platformu na moderný vývoj AI, ktorá ponúka zjednodušené možnosti vývoja agentov, obzvlášť užitočné pre aplikácie Edge AI. Vďaka katalógu modelov podporujúcemu poskytovateľov, ako sú Microsoft Foundry Models, Anthropic, OpenAI a Google, a možnosti lokálneho spúšťania prostredníctvom ONNX a Ollama ponúka táto súprava nástrojov flexibilitu potrebnú pre rôzne scenáre nasadenia na okraji siete.
 
 Silou toolkitu je integrovaný prístup — od objavovania a experimentovania s modelmi v Playground, cez sofistikovaný vývoj agentov s Prompt Builderom, komplexnú možnosť hodnotenia až po bezproblémovú integráciu nástroja MCP. Pre vývojárov Edge AI to znamená rýchle prototypovanie a testovanie AI agentov pred nasadením na okraji, s možnosťou rýchlej iterácie a optimalizácie pre prostredia s obmedzenými zdrojmi.
 

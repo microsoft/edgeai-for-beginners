@@ -1,10 +1,10 @@
-# Príručka konfigurácie prostredia
+# Sprievodca konfiguráciou prostredia
 
 ## Prehľad
 
-Ukážky Workshopu používajú premenné prostredia na konfiguráciu, ktoré sú centralizované v súbore `.env` v koreňovom adresári repozitára. To umožňuje jednoduché prispôsobenie bez úprav kódu.
+Ukážky Workshopu používajú na konfiguráciu premenné prostredia, ktoré sú sústredené v súbore `.env` v koreňovom adresári repozitára. Vďaka tomu možno nastavenia jednoducho prispôsobiť bez úprav kódu.
 
-## Rýchly štart
+## Rýchly začiatok
 
 ### 1. Overte predpoklady
 
@@ -13,13 +13,13 @@ Ukážky Workshopu používajú premenné prostredia na konfiguráciu, ktoré s�
 foundry --version
 
 # Check service is running
-foundry service status
+foundry server status
 
 # Load a model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 ```
 
-### 2. Konfigurácia prostredia
+### 2. Nakonfigurujte prostredie
 
 Súbor `.env` je už nakonfigurovaný s rozumnými predvolenými hodnotami. Väčšina používateľov nebude musieť nič meniť.
 
@@ -30,16 +30,16 @@ notepad .env  # Windows
 nano .env     # macOS/Linux
 ```
 
-### 3. Použitie konfigurácie
+### 3. Použite konfiguráciu
 
-**Pre Python skripty:**
+**Pre skripty Python:**
 ```bash
 cd Workshop/samples
 python -m session01.chat_bootstrap "Your question here"
 # Environment variables automatically loaded
 ```
 
-**Pre notebooky:**
+**Pre zápisníky:**
 ```python
 # Restart kernel after .env changes
 # Variables are loaded when cells execute
@@ -49,163 +49,166 @@ python -m session01.chat_bootstrap "Your question here"
 
 ### Základná konfigurácia
 
-| Premenná | Predvolená hodnota | Popis |
-|----------|--------------------|-------|
-| `FOUNDRY_LOCAL_ALIAS` | `phi-4-mini` | Predvolený model pre ukážky |
-| `FOUNDRY_LOCAL_ENDPOINT` | (prázdne) | Prekrytie koncového bodu služby |
-| `PYTHONPATH` | Cesty Workshopu | Cesta pre vyhľadávanie Python modulov |
+| Premenná | Predvolená hodnota | Opis |
+|----------|---------|-------------|
+| `FOUNDRY_LOCAL_ALIAS` | `qwen3-0.6b` | Predvolený model pre ukážky |
+| `FOUNDRY_LOCAL_ENDPOINT` | (prázdna) | Pripojenie k existujúcej službe kompatibilnej s OpenAI |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | Voliteľná adresa URL na naviazanie webovej služby lokálnej súpravy SDK |
+| `PYTHONPATH` | Cesty Workshopu | Cesta vyhľadávania modulov Python |
 
 **Kedy nastaviť FOUNDRY_LOCAL_ENDPOINT:**
 - Vzdialená inštancia Foundry Local
-- Vlastná konfigurácia portu
-- Oddelenie vývoja/produkcie
+- Pre hostiteľov mimo lokálnej slučky použite HTTPS; HTTP je povolené iba pre localhost alebo IP adresu lokálnej slučky.
 
 **Príklad:**
 ```bash
-# Local custom port
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Local custom bind port
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Remote instance
-FOUNDRY_LOCAL_ENDPOINT=http://192.168.1.50:5273/v1
+FOUNDRY_LOCAL_ENDPOINT=https://192.168.1.50:<port>/v1
 ```
 
-### Premenné špecifické pre reláciu
+### Premenné špecifické pre jednotlivé relácie
 
 #### Relácia 02: RAG Pipeline
 | Premenná | Predvolená hodnota | Účel |
-|----------|--------------------|------|
-| `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Model pre embedding |
+|----------|---------|---------|
+| `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Model na vkladanie |
 | `RAG_QUESTION` | Predkonfigurované | Testovacia otázka |
 
-#### Relácia 03: Benchmarking
+#### Relácia 03: Porovnávanie výkonu
 | Premenná | Predvolená hodnota | Účel |
-|----------|--------------------|------|
-| `BENCH_MODELS` | `phi-4-mini,qwen2.5-0.5b` | Modely na benchmarking |
-| `BENCH_ROUNDS` | `3` | Počet iterácií na model |
-| `BENCH_PROMPT` | Predkonfigurované | Testovací prompt |
-| `BENCH_STREAM` | `0` | Meranie latencie prvého tokenu |
+|----------|---------|---------|
+| `BENCH_MODELS` | `qwen3-0.6b,qwen2.5-0.5b` | Modely na porovnanie výkonu |
+| `BENCH_ROUNDS` | `3` | Počet iterácií pre každý model |
+| `BENCH_PROMPT` | Predkonfigurované | Testovacia výzva |
+| `BENCH_STREAM` | `0` | Meranie latencie do prvého tokenu |
 
-#### Relácia 04: Porovnanie modelov
+#### Relácia 04: Porovnávanie modelov
 | Premenná | Predvolená hodnota | Účel |
-|----------|--------------------|------|
-| `SLM_ALIAS` | `phi-4-mini` | Malý jazykový model |
+|----------|---------|---------|
+| `SLM_ALIAS` | `qwen3-0.6b` | Malý jazykový model |
 | `LLM_ALIAS` | `qwen2.5-7b` | Veľký jazykový model |
-| `COMPARE_PROMPT` | Predkonfigurované | Prompt na porovnanie |
-| `COMPARE_RETRIES` | `2` | Počet pokusov o opakovanie |
+| `COMPARE_PROMPT` | Predkonfigurované | Výzva na porovnanie |
+| `COMPARE_RETRIES` | `2` | Počet opakovaných pokusov |
 
 #### Relácia 05: Orchestrácia viacerých agentov
 | Premenná | Predvolená hodnota | Účel |
-|----------|--------------------|------|
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | Model výskumného agenta |
-| `AGENT_MODEL_EDITOR` | `phi-4-mini` | Model editora agenta |
+|----------|---------|---------|
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | Model výskumného agenta |
+| `AGENT_MODEL_EDITOR` | `qwen3-0.6b` | Model editora |
 | `AGENT_QUESTION` | Predkonfigurované | Testovacia otázka |
 
 ### Konfigurácia spoľahlivosti
 
 | Premenná | Predvolená hodnota | Účel |
-|----------|--------------------|------|
-| `SHOW_USAGE` | `1` | Tlač spotreby tokenov |
-| `RETRY_ON_FAIL` | `1` | Povolenie logiky opakovania |
-| `RETRY_BACKOFF` | `1.0` | Meškanie pri opakovaní (sekundy) |
+|----------|---------|---------|
+| `SHOW_USAGE` | `1` | Vypísať využitie tokenov |
+| `RETRY_ON_FAIL` | `1` | Povoliť logiku opakovaných pokusov |
+| `RETRY_BACKOFF` | `1.0` | Oneskorenie opakovaného pokusu (sekundy) |
 
 ## Bežné konfigurácie
 
-### Nastavenie pre vývoj (rýchla iterácia)
+### Vývojové nastavenie (Rýchla iterácia)
 ```bash
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-SLM_ALIAS=phi-4-mini
-LLM_ALIAS=phi-4-mini
-BENCH_MODELS=phi-4-mini
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+SLM_ALIAS=qwen3-0.6b
+LLM_ALIAS=qwen3-0.6b
+BENCH_MODELS=qwen3-0.6b
 SHOW_USAGE=1
 ```
 
-### Nastavenie pre produkciu (zameranie na kvalitu)
+### Produkčné nastavenie (Dôraz na kvalitu)
 ```bash
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-SLM_ALIAS=phi-4-mini
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+SLM_ALIAS=qwen3-0.6b
 LLM_ALIAS=qwen2.5-7b
 AGENT_MODEL_PRIMARY=phi-4-mini
 AGENT_MODEL_EDITOR=qwen2.5-7b
 SHOW_USAGE=0
 ```
 
-### Nastavenie pre benchmarking
+### Nastavenie na porovnávanie výkonu
 ```bash
-BENCH_MODELS=phi-4-mini,qwen2.5-0.5b,qwen2.5-7b
+BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b,qwen2.5-7b
 BENCH_ROUNDS=5
 BENCH_STREAM=1
 ```
 
 ### Špecializácia viacerých agentov
 ```bash
-AGENT_MODEL_PRIMARY=phi-4-mini        # Fast for research
+AGENT_MODEL_PRIMARY=qwen3-0.6b        # Small default model
 AGENT_MODEL_EDITOR=qwen2.5-7b         # Quality for editing
 ```
 
 ### Vzdialený vývoj
 ```bash
-FOUNDRY_LOCAL_ENDPOINT=http://dev-server.local:5273/v1
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
+FOUNDRY_LOCAL_ENDPOINT=https://dev-server.local:<port>/v1
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 ```
 
 ## Odporúčané modely
 
-### Podľa použitia
+### Podľa prípadu použitia
 
-**Všeobecné účely:**
+**Na všeobecné použitie:**
 - `phi-4-mini` - Vyvážená kvalita a rýchlosť
 
 **Rýchle odpovede:**
 - `qwen2.5-0.5b` - Veľmi rýchly, vhodný na klasifikáciu
-- `phi-4-mini` - Rýchly s dobrou kvalitou
+- `phi-4-mini` - Rýchly a kvalitný
 
 **Vysoká kvalita:**
-- `qwen2.5-7b` - Najlepšia kvalita, vyššie nároky na zdroje
-- `phi-4-mini` - Dobrá kvalita, nižšie nároky na zdroje
+- `qwen2.5-7b` - Najvyššia kvalita, vyššie nároky na zdroje
+- `phi-4-mini` - Dobrá kvalita pri nižších nárokoch na zdroje
 
 **Generovanie kódu:**
-- `deepseek-coder-1.3b` - Špecializovaný na kód
-- `phi-4-mini` - Všeobecné účely kódovania
+- `qwen2.5-coder-0.5b` - Špecializovaný na kód
+- `phi-4-mini` - Programovanie na všeobecné použitie
 
-### Podľa dostupnosti zdrojov
+### Podľa dostupných zdrojov
 
-**Nízke zdroje (< 8GB RAM):**
+**Málo zdrojov (< 8 GB RAM):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=qwen2.5-0.5b
 SLM_ALIAS=qwen2.5-0.5b
 LLM_ALIAS=phi-4-mini
 ```
 
-**Stredné zdroje (8-16GB RAM):**
+**Stredné zdroje (8 – 16 GB RAM):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=phi-4-mini
 SLM_ALIAS=phi-4-mini
 LLM_ALIAS=qwen2.5-7b
 ```
 
-**Vysoké zdroje (16GB+ RAM):**
+**Veľa zdrojov (16 GB+ RAM):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=qwen2.5-7b
 SLM_ALIAS=phi-4-mini
 LLM_ALIAS=qwen2.5-14b
 ```
 
-## Pokročilá konfigurácia
+## Rozšírená konfigurácia
 
 ### Vlastné koncové body
 
 ```bash
-# Development environment
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Connect to an existing service
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 
-# Staging environment
-FOUNDRY_LOCAL_ENDPOINT=http://staging.internal:5273/v1
+# Remote staging service
+FOUNDRY_LOCAL_ENDPOINT=https://staging.internal:<port>/v1
 
-# Production environment
-FOUNDRY_LOCAL_ENDPOINT=http://prod.internal:5273/v1
+# Remote production service
+FOUNDRY_LOCAL_ENDPOINT=https://prod.internal:<port>/v1
+
+# To change the local SDK service's listening address instead:
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 ```
 
-### Teplota a vzorkovanie (prekrytie v kóde)
+### Teplota a vzorkovanie (Prepísať v kóde)
 
 ```python
 # In your scripts/notebooks
@@ -222,8 +225,11 @@ FOUNDRY_LOCAL_ALIAS=phi-4-mini
 # Configure Azure for production fallback
 AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 AZURE_OPENAI_API_KEY=your-key-here
-AZURE_OPENAI_API_VERSION=2024-08-01-preview
 ```
+
+Ukážky Azure cloudu používajú všeobecne dostupné rozhranie Foundry Models v1 API na
+`<AZURE_OPENAI_ENDPOINT>/openai/v1/`; nie je potrebné žiadne nastavenie s dátumovou verziou `api-version` .
+Pozrite si [životný cyklus rozhrania v1 API](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle).
 
 ## Riešenie problémov
 
@@ -232,7 +238,7 @@ AZURE_OPENAI_API_VERSION=2024-08-01-preview
 **Príznaky:**
 - Skripty používajú nesprávne modely
 - Chyby pripojenia
-- Premenné nie sú rozpoznané
+- Premenné sa nerozpoznávajú
 
 **Riešenia:**
 ```bash
@@ -253,31 +259,31 @@ pwd  # Should be in Workshop or repository root
 ### Problémy s pripojením k službe
 
 **Príznaky:**
-- Chyby "Connection refused"
-- "Služba nie je dostupná"
+- Chyby „Pripojenie odmietnuté“
+- „Služba nie je dostupná“
 - Chyby časového limitu
 
 **Riešenia:**
 ```bash
 # 1. Check service status
-foundry service status
+foundry server status
 
 # 2. Start if not running
-foundry service start
+foundry server start
 
 # 3. Verify endpoint
 # Check port in status output
-foundry service status | grep "Port"
+foundry server status | grep "Port"
 
 # 4. Update .env if needed
 FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ```
 
-### Model nebol nájdený
+### Model sa nenašiel
 
 **Príznaky:**
-- Chyby "Model nebol nájdený"
-- "Alias nie je rozpoznaný"
+- Chyby „Model sa nenašiel“
+- „Alias sa nerozpoznal“
 
 **Riešenia:**
 ```bash
@@ -285,7 +291,7 @@ FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 foundry model list
 
 # 2. Load required model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # 3. Update .env with available model
 FOUNDRY_LOCAL_ALIAS=<available-model>
@@ -294,7 +300,7 @@ FOUNDRY_LOCAL_ALIAS=<available-model>
 ### Chyby importu
 
 **Príznaky:**
-- Chyby "Modul nebol nájdený"
+- Chyby „Modul sa nenašiel“
 
 **Riešenia:**
 
@@ -331,32 +337,40 @@ print(f"  AGENT_MODEL_PRIMARY: {os.getenv('AGENT_MODEL_PRIMARY')}")
 print(f"  AGENT_MODEL_EDITOR: {os.getenv('AGENT_MODEL_EDITOR')}")
 ```
 
-### Testovanie pripojenia Foundry Local
+### Testovanie pripojenia k Foundry Local
 
 ```python
 # test_connection.py
 import os
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 
-alias = os.getenv('FOUNDRY_LOCAL_ALIAS', 'phi-4-mini')
-endpoint = os.getenv('FOUNDRY_LOCAL_ENDPOINT')
+alias = os.getenv('FOUNDRY_LOCAL_ALIAS', 'qwen3-0.6b')
+endpoint = os.getenv('FOUNDRY_LOCAL_BIND_URL', 'http://127.0.0.1:0').rstrip('/')
+if endpoint.endswith('/v1'):
+    endpoint = endpoint[:-3]
 
 try:
-    if endpoint:
-        manager = FoundryLocalManager(alias, endpoint=endpoint)
-    else:
-        manager = FoundryLocalManager(alias)
-    
-    print(f"✓ Connected to {manager.endpoint}")
-    print(f"✓ Model: {manager.get_model_info(alias).id}")
-    print(f"✓ Available models: {len(manager.list_models())}")
+    config = Configuration(
+        app_name="edgeai-for-beginners-workshop",
+        web=Configuration.WebService(urls=endpoint),
+    )
+    FoundryLocalManager.initialize(config)
+    manager = FoundryLocalManager.instance
+    model = manager.catalog.get_model(alias)
+    if model is None:
+        raise ValueError(f"Model {alias!r} was not found in the catalog")
+    model.download()
+    model.load()
+    manager.start_web_service()
+    print(f"✓ Connected to {manager.urls[0]}/v1")
+    print(f"✓ Model: {model.id}")
 except Exception as e:
     print(f"✗ Connection failed: {e}")
 ```
 
-## Najlepšie bezpečnostné postupy
+## Osvedčené bezpečnostné postupy
 
-### 1. Nikdy nekomitujte tajné údaje
+### 1. Nikdy nezverejňujte tajné údaje v repozitári
 
 ```bash
 # .gitignore should include:
@@ -373,7 +387,7 @@ except Exception as e:
 .env.production   # Production config (secure storage)
 ```
 
-### 3. Rotujte API kľúče
+### 3. Pravidelne obmieňajte kľúče API
 
 ```bash
 # For Azure OpenAI or other cloud services
@@ -383,33 +397,36 @@ except Exception as e:
 ### 4. Používajte konfiguráciu špecifickú pre prostredie
 
 ```bash
-# Development
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:5273/v1
+# Connect to an existing development service
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
+
+# Or bind the local SDK web service to a custom port
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Production (use secrets management)
 FOUNDRY_LOCAL_ENDPOINT=${PROD_FOUNDRY_ENDPOINT}
 ```
 
-## Dokumentácia SDK
+## Dokumentácia súpravy SDK
 
 - **Hlavný repozitár**: https://github.com/microsoft/Foundry-Local
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
-- **API dokumentácia**: Skontrolujte repozitár SDK pre najnovšie informácie
+- **Súprava SDK pre Python**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **Dokumentácia API**: Najnovšie informácie nájdete v repozitári súpravy SDK
 
 ## Ďalšie zdroje
 
-- `QUICK_START.md` - Príručka pre začiatok
-- `Workshop/samples/*/README.md` - Príručky špecifické pre ukážky
+- `QUICK_START.md` - Sprievodca prvými krokmi
+- `Workshop/samples/*/README.md` - Sprievodcovia pre jednotlivé ukážky
 
 ---
 
 **Posledná aktualizácia**: 2025-01-08  
 **Verzia**: 2.0  
-**SDK**: Foundry Local Python SDK (najnovšia)
+**Súprava SDK**: Foundry Local Python SDK 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Zrieknutie sa zodpovednosti**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nenesieme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

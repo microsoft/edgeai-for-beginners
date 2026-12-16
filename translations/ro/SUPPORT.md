@@ -1,17 +1,21 @@
-# Suport
+# Asistență
 
-## Cum să raportezi probleme și să obții ajutor  
+## Cum să raportați probleme și să obțineți ajutor  
 
-Acest proiect folosește GitHub Issues pentru a urmări erorile și cererile de funcționalități. Te rugăm să cauți problemele existente înainte de a raporta altele noi, pentru a evita duplicarea. Pentru probleme noi, raportează eroarea sau cererea de funcționalitate ca o nouă problemă.
+Acest proiect folosește GitHub Issues pentru a urmări erorile și solicitările de funcționalități. Vă rugăm să căutați problemele existente 
+înainte de a crea probleme noi, pentru a evita duplicatele. Pentru probleme noi, trimiteți eroarea sau 
+solicitarea de funcționalitate ca issue nou.
 
-Pentru ajutor și întrebări legate de utilizarea acestui proiect, te rugăm:
-- Să verifici [Azure AI Foundry Discord](https://discord.com/invite/ByRwuEEgH4), unde se adună experți și alți dezvoltatori.
+Pentru ajutor și întrebări despre utilizarea acestui proiect, vă rugăm:
+- Consultați [Azure AI Foundry Discord](https://discord.com/invite/ByRwuEEgH4) unde se reunesc experți și alți dezvoltatori
 
-## Politica de suport Microsoft  
+## Politica de asistență Microsoft  
 
-Suportul pentru proiectul Model Context Protocol (MCP) pentru Începători este limitat la resursele enumerate mai sus.
+Asistența pentru Model Context Protocol (MCP) pentru începători este limitată la resursele enumerate mai sus.
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,24 +1,24 @@
-# Ghid Rapid pentru Workshop
+# Ghid de pornire rapidă pentru atelier
 
 ## Cerințe preliminare
 
-### 1. Instalează Foundry Local
+### 1. Instalați Foundry Local
 
-Urmează ghidul oficial de instalare:  
+Urmați ghidul oficial de instalare:
 https://github.com/microsoft/Foundry-Local
 
 ```bash
 # Start Foundry Local service
-foundry service start
+foundry server start
 
-# Load a model (phi-4-mini recommended for workshop)
-foundry model run phi-4-mini
+# Load a small CPU-capable model
+foundry run qwen3-0.6b
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
-### 2. Instalează Dependențele Python
+### 2. Instalați dependențele Python
 
 Din directorul Workshop:
 
@@ -36,31 +36,31 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Rularea Exemplelor din Workshop
+## Rularea exemplelor din atelier
 
-### Sesiunea 01: Chat de Bază
+### Sesiunea 01: Chat de bază
 
 ```bash
 cd Workshop/samples
 python -m session01.chat_bootstrap "What are the benefits of local AI?"
 ```
 
-**Variabile de Mediu:**  
+**Variabile de mediu:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 ```
 
-### Sesiunea 02: Pipeline RAG
+### Sesiunea 02: Flux RAG
 
 ```bash
 cd Workshop/samples
 python -m session02.rag_pipeline
 ```
 
-**Variabile de Mediu:**  
+**Variabile de mediu:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set RAG_QUESTION="Why use RAG with local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 ```
@@ -74,118 +74,118 @@ python -m session02.rag_eval_ragas
 
 **Notă**: Necesită dependențe suplimentare instalate prin `requirements.txt`
 
-### Sesiunea 03: Benchmarking
+### Sesiunea 03: Evaluare comparativă
 
 ```bash
 cd Workshop/samples
 python -m session03.benchmark_oss_models
 ```
 
-**Variabile de Mediu:**  
+**Variabile de mediu:**
 ```bash
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=5
 set BENCH_PROMPT="Explain RAG briefly"
 set BENCH_STREAM=1
 ```
 
-**Output**: JSON cu latență, throughput și metrici pentru primul token
+**Rezultat**: JSON cu valori pentru latență, debit și timpul până la primul token
 
-### Sesiunea 04: Compararea Modelului
+### Sesiunea 04: Compararea modelelor
 
 ```bash
 cd Workshop/samples
 python -m session04.model_compare
 ```
 
-**Variabile de Mediu:**  
+**Variabile de mediu:**
 ```bash
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 set COMPARE_PROMPT="List 5 benefits of local AI inference"
 ```
 
-### Sesiunea 05: Orchestrarea Multi-Agent
+### Sesiunea 05: Orchestrarea mai multor agenți
 
 ```bash
 cd Workshop/samples
 python -m session05.agents_orchestrator
 ```
 
-**Variabile de Mediu:**  
+**Variabile de mediu:**
 ```bash
-set AGENT_MODEL_PRIMARY=phi-4-mini
-set AGENT_MODEL_EDITOR=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
+set AGENT_MODEL_EDITOR=qwen3-0.6b
 set AGENT_QUESTION="Explain why edge AI matters for compliance"
 ```
 
-### Sesiunea 06: Router de Model
+### Sesiunea 06: Router de modele
 
 ```bash
 cd Workshop/samples
 python -m session06.models_router
 ```
 
-**Testează logica de rutare** cu mai multe intenții (cod, sumarizare, clasificare)
+**Testează logica de rutare** cu mai multe intenții (cod, rezumare, clasificare)
 
-### Sesiunea 06: Pipeline
+### Sesiunea 06: Flux de procesare
 
 ```bash
 python -m session06.models_pipeline
 ```
 
-**Pipeline complex în mai mulți pași** cu planificare, execuție și rafinare
+**Flux complex de procesare în mai mulți pași** cu planificare, execuție și rafinare
 
 ## Scripturi
 
-### Export Raport de Benchmark
+### Exportarea raportului de evaluare comparativă
 
 ```bash
 cd Workshop/scripts
 python export_benchmark_markdown.py \
-    --models "phi-4-mini,qwen2.5-0.5b" \
+    --models "qwen3-0.6b,qwen2.5-0.5b" \
     --prompt "Explain RAG briefly" \
     --rounds 3 \
     --output benchmark_report.md
 ```
 
-**Output**: Tabel Markdown + metrici JSON
+**Rezultat**: Tabel Markdown + valori JSON
 
-### Lint pentru Modele CLI Markdown
+### Modele CLI pentru verificarea sintaxei Markdown
 
 ```bash
 python lint_markdown_cli.py --verbose
 ```
 
-**Scop**: Detectează modele CLI depășite în documentație
+**Scop**: Detectează modele CLI învechite în documentație
 
 ## Testare
 
-### Teste de Verificare
+### Teste de verificare rapidă
 
 ```bash
 cd Workshop
 python -m tests.smoke
 ```
 
-**Teste**: Funcționalitatea de bază a exemplelor cheie
+**Testează**: Funcționalitatea de bază a exemplelor cheie
 
 ## Depanare
 
-### Serviciul Nu Rulează
+### Serviciul nu rulează
 
 ```bash
 # Check status
-foundry service status
+foundry server status
 
 # Start if not running
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
-### Erori la Importul Modulului
+### Erori la importul modulelor
 
 ```bash
 # Ensure virtual environment is activated
@@ -196,91 +196,93 @@ source .venv/bin/activate  # macOS/Linux
 pip install -r requirements.txt
 ```
 
-### Erori de Conexiune
+### Erori de conexiune
 
 ```bash
 # Check endpoint
-foundry service status
+foundry server status
 
 # Set explicit endpoint if needed
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ```
 
-### Modelul Nu a Fost Găsit
+### Modelul nu a fost găsit
 
 ```bash
 # List available models
 foundry model list
 
 # Download and run a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
-## Referință pentru Variabile de Mediu
+## Referința variabilelor de mediu
 
-### Configurație de Bază
-| Variabilă | Implicit | Descriere |
-|-----------|----------|-----------|
-| `FOUNDRY_LOCAL_ALIAS` | Variază | Alias-ul modelului utilizat |
-| `FOUNDRY_LOCAL_ENDPOINT` | Auto | Suprascrie endpoint-ul serviciului |
-| `SHOW_USAGE` | `0` | Afișează statistici de utilizare a token-urilor |
+### Configurația de bază
+| Variabilă | Valoare implicită | Descriere |
+|----------|---------|-------------|
+| `FOUNDRY_LOCAL_ALIAS` | Variază | Aliasul modelului de utilizat |
+| `FOUNDRY_LOCAL_ENDPOINT` | (gol) | Conectare la un serviciu OpenAI compatibil existent |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | URL opțional de asociere a serviciului SDK local |
+| `SHOW_USAGE` | `0` | Afișează statistici privind utilizarea tokenurilor |
 | `RETRY_ON_FAIL` | `1` | Activează logica de reîncercare |
-| `RETRY_BACKOFF` | `1.0` | Întârzierea inițială pentru reîncercare (secunde) |
+| `RETRY_BACKOFF` | `1.0` | Întârzierea inițială dintre reîncercări (secunde) |
 
-### Specific Sesiunii
-| Variabilă | Implicit | Descriere |
-|-----------|----------|-----------|
+### Specifice sesiunii
+| Variabilă | Valoare implicită | Descriere |
+|----------|---------|-------------|
 | `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Model de încorporare |
-| `RAG_QUESTION` | Vezi exemplu | Întrebarea de test RAG |
+| `RAG_QUESTION` | Consultați exemplul | Întrebare de testare RAG |
 | `BENCH_MODELS` | Variază | Modele separate prin virgulă |
-| `BENCH_ROUNDS` | `3` | Iterații de benchmark |
-| `BENCH_PROMPT` | Vezi exemplu | Prompt de benchmark |
-| `BENCH_STREAM` | `0` | Măsoară latența primului token |
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | Modelul principal al agentului |
-| `AGENT_MODEL_EDITOR` | Primar | Modelul editorului agentului |
-| `SLM_ALIAS` | `phi-4-mini` | Model de limbaj mic |
-| `LLM_ALIAS` | `qwen2.5-7b` | Model de limbaj mare |
-| `COMPARE_PROMPT` | Vezi exemplu | Prompt de comparație |
+| `BENCH_ROUNDS` | `3` | Iterații de evaluare comparativă |
+| `BENCH_PROMPT` | Consultați exemplul | Prompt de evaluare comparativă |
+| `BENCH_STREAM` | `0` | Măsoară latența până la primul token |
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | Modelul agentului principal |
+| `AGENT_MODEL_EDITOR` | Principal | Modelul agentului editor |
+| `SLM_ALIAS` | `qwen3-0.6b` | Model lingvistic mic |
+| `LLM_ALIAS` | `qwen2.5-7b` | Model lingvistic mare |
+| `COMPARE_PROMPT` | Consultați exemplul | Prompt de comparație |
 
-## Modele Recomandate
+## Modele recomandate
 
-### Dezvoltare & Testare
-- **phi-4-mini** - Calitate și viteză echilibrate
+### Dezvoltare și testare
+- **qwen3-0.6b** - Punct de pornire modest, compatibil cu CPU
+- **phi-4-mini** - Echilibru între calitate și viteză
 - **qwen2.5-0.5b** - Foarte rapid pentru clasificare
-- **gemma-2-2b** - Calitate bună, viteză moderată
+- **qwen3-1.7b** - Opțiune Qwen 3 mai mare
 
-### Scenarii de Producție
-- **phi-4-mini** - Scop general
-- **deepseek-coder-1.3b** - Generare de cod
-- **qwen2.5-7b** - Răspunsuri de calitate înaltă
+### Scenarii de producție
+- **phi-4-mini** - De uz general
+- **qwen2.5-coder-0.5b** - Generare de cod
+- **qwen2.5-7b** - Răspunsuri de înaltă calitate
 
-## Documentație SDK
+## Documentația SDK
 
-- **Foundry Local**: https://github.com/microsoft/Foundry-Local  
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
+- **Foundry Local**: https://github.com/microsoft/Foundry-Local
+- **SDK Python**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
-## Obținerea Ajutorului
+## Obținerea ajutorului
 
-1. Verifică statusul serviciului: `foundry service status`  
-2. Vizualizează logurile: Verifică logurile serviciului Foundry Local  
-3. Consultă documentația SDK: https://github.com/microsoft/Foundry-Local  
-4. Revizuiește codul exemplu: Toate exemplele au docstring-uri detaliate  
+1. Verificați starea serviciului: `foundry server status`
+2. Vizualizați jurnalele: verificați jurnalele serviciului Foundry Local
+3. Consultați documentația SDK: https://github.com/microsoft/Foundry-Local
+4. Examinați codul exemplificativ: toate exemplele au docstring-uri detaliate
 
-## Pași Următori
+## Pașii următori
 
-1. Completează toate sesiunile workshop-ului în ordine  
-2. Experimentează cu modele diferite  
-3. Modifică exemplele pentru cazurile tale de utilizare  
+1. Parcurgeți toate sesiunile atelierului în ordine
+2. Experimentați cu diferite modele
+3. Modificați exemplele pentru cazurile dvs. de utilizare
 
 ---
 
 **Ultima actualizare**: 2025-01-08  
-**Versiunea Workshop-ului**: Ultima  
-**SDK**: Foundry Local Python SDK
+**Versiunea atelierului**: Cea mai recentă  
+**SDK**: SDK-ul Python Foundry Local 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de oameni. Nu ne asumăm responsabilitatea pentru neînțelegerile sau interpretările greșite care pot apărea din utilizarea acestei traduceri.
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

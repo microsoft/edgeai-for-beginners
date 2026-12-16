@@ -2,11 +2,11 @@
 
 ![Úvod do Edge AI](../../translated_images/sk/cover.eb18d1b9605d754b.webp)
 
-Vitajte na vašej ceste do sveta **Edge Artificial Intelligence** – revolučného prístupu, ktorý prináša silu AI priamo tam, kde sa vytvárajú dáta a kde je potrebné robiť rozhodnutia. Tento úvod vám poskytne základy na pochopenie, prečo Edge AI predstavuje budúcnosť inteligentného výpočtového výkonu a ako zvládnuť jeho implementáciu.
+Vitajte na svojej ceste k **umelej inteligencii na okraji siete** – revolučnému prístupu, ktorý prináša možnosti AI priamo tam, kde vznikajú údaje a kde treba prijímať rozhodnutia. Tento úvod vám poskytne základy na pochopenie toho, prečo Edge AI predstavuje budúcnosť inteligentných výpočtov a ako zvládnuť jej implementáciu.
 
 ## Čo je Edge AI?
 
-Edge AI predstavuje zásadný posun od tradičného spracovania AI v cloude k **lokálnej inteligencii na zariadení**. Namiesto odosielania dát na vzdialené servery spracováva Edge AI informácie priamo na zariadeniach na okraji siete – smartfónoch, IoT senzoroch, priemyselných zariadeniach, autonómnych vozidlách a zabudovaných systémoch.
+Edge AI predstavuje zásadný posun od tradičného spracovania AI v cloude k **lokálnej inteligencii priamo v zariadení**. Namiesto odosielania údajov na vzdialené servery spracúva Edge AI informácie priamo v zariadeniach na okraji siete – smartfónoch, senzoroch IoT, priemyselných zariadeniach, autonómnych vozidlách a vstavaných systémoch.
 
 ### Paradigma Edge AI
 
@@ -15,196 +15,197 @@ Traditional AI:     Device → Cloud → Processing → Response → Device
 Edge AI:           Device → Local Processing → Immediate Response
 ```
 
-Tento posun eliminuje potrebu komunikácie s cloudom, čo umožňuje:
-- **Okamžité reakcie** (latencia pod milisekundu)
-- **Zvýšenú ochranu súkromia** (dáta neopúšťajú zariadenie)
-- **Spoľahlivú prevádzku** (funguje aj bez internetového pripojenia)
-- **Znížené náklady** (minimálne využitie šírky pásma a cloudového výpočtového výkonu)
+Keď aplikácia vykonáva inferenciu lokálne namiesto volania cloudovej služby, môže sa vyhnúť spätnému prenosu cez sieť:
+- **Nižšia latencia** keď sú model a potrebné údaje dostupné lokálne; skutočný čas odozvy závisí od zariadenia a pracovnej záťaže
+- **Väčšia kontrola nad údajmi** pretože aplikácia ich môže spracovať lokálne namiesto odoslania do cloudovej služby
+- **Prevádzka bez pripojenia** keď aplikácia, model a jeho závislosti nevyžadujú sieťové pripojenie
+- **Menej prenášaných údajov** a potenciálne nižšie využitie cloudových výpočtových zdrojov, ktoré treba zvážiť v súvislosti s nákladmi na miestny hardvér, energiu a údržbu
 
-## Prečo je Edge AI dôležitý práve teraz
+## Prečo je Edge AI dôležitá práve teraz
 
-### Dokonalá búrka inovácií
+### Dokonalá súhra inovácií
 
-Tri technologické trendy sa spojili, aby Edge AI nebol len možný, ale nevyhnutný:
+Spojením troch technologických trendov sa Edge AI stala nielen možnou, ale aj nevyhnutnou:
 
-1. **Revolúcia hardvéru**: Moderné čipsety (Apple Silicon, Qualcomm Snapdragon, NVIDIA Jetson) obsahujú AI akceleráciu v kompaktných, energeticky efektívnych balíkoch
-2. **Optimalizácia modelov**: Malé jazykové modely (SLMs) ako Phi-4, Gemma a Mistral poskytujú 80-90% výkonu veľkých modelov pri 10-20% ich veľkosti
-3. **Reálne požiadavky**: Priemysel vyžaduje okamžitú, súkromnú a spoľahlivú AI, ktorú cloudové riešenia nedokážu poskytnúť
+1. **Hardvérová revolúcia**: Moderné čipové súpravy (Apple Silicon, Qualcomm Snapdragon, NVIDIA Jetson) dnes prinášajú akceleráciu AI do kompaktných a energeticky úsporných zariadení
+2. **Optimalizácia modelov**: Malé jazykové modely (SLM) môžu znížiť nároky na nasadenie, no kvalita a spotreba zdrojov závisia od modelu, úlohy, hardvéru a spôsobu optimalizácie
+3. **Potreby reálneho sveta**: Odvetvia potrebujú okamžitú, súkromnú a spoľahlivú AI, ktorú cloudové riešenia nedokážu poskytnúť
 
-### Kritické obchodné faktory
+### Kľúčové obchodné faktory
 
 **Ochrana súkromia a súlad s predpismi**
-- Zdravotníctvo: Dáta pacientov musia zostať na mieste (súlad s HIPAA)
-- Financie: Spracovanie transakcií vyžaduje suverenitu dát
-- Výroba: Vlastné procesy potrebujú ochranu pred zverejnením
+- Zdravotníctvo: Chrániť informácie o pacientoch a dodržiavať požiadavky platné pre danú organizáciu a nasadenie
+- Financie: Uplatňovať požiadavky na správu a umiestnenie údajov pri spracovaní transakcií
+- Výroba: Chrániť prevádzkové a dôverné údaje pred neoprávneným prístupom
 
 **Požiadavky na výkon**
-- Autonómne vozidlá: Životne dôležité rozhodnutia v milisekundách
+- Autonómne vozidlá: Rozhodnutia dôležité pre život v priebehu milisekúnd
 - Priemyselná automatizácia: Kontrola kvality a monitorovanie bezpečnosti v reálnom čase
-- Hranie hier a AR/VR: Pohlcujúce zážitky vyžadujú nulovú vnímateľnú latenciu
+- Hry a AR/VR: Pohlcujúce zážitky vyžadujú nulovú vnímateľnú latenciu
 
 **Ekonomická efektívnosť**
-- Telekomunikácie: Lokálne spracovanie miliónov IoT senzorových údajov
-- Maloobchod: Analýza v obchodoch bez obrovských nákladov na šírku pásma
-- Inteligentné mestá: Distribuovaná inteligencia na tisícoch zariadení
+- Telekomunikácie: Lokálne spracovanie miliónov údajov zo senzorov IoT
+- Maloobchod: Analýza priamo v predajni bez vysokých nákladov na prenos dát
+- Inteligentné mestá: Distribuovaná inteligencia naprieč tisíckami zariadení
 
-## Odvetvia transformované Edge AI
+## Odvetvia, ktoré mení Edge AI
 
 ### 🏭 **Výroba a Priemysel 4.0**
-- **Prediktívna údržba**: AI modely na priemyselných zariadeniach predpovedajú poruchy skôr, než nastanú
-- **Kontrola kvality**: Detekcia chýb v reálnom čase na výrobných linkách
-- **Monitorovanie bezpečnosti**: Okamžitá detekcia nebezpečenstva a reakcia
-- **Dodávateľský reťazec**: Inteligentné riadenie zásob na každom uzle
+- **Prediktívna údržba**: Modely AI v priemyselných zariadeniach predpovedajú poruchy skôr, než nastanú
+- **Kontrola kvality**: Detekcia chýb na výrobných linkách v reálnom čase
+- **Monitorovanie bezpečnosti**: Okamžitá detekcia nebezpečenstva a reakcia naň
+- **Dodávateľský reťazec**: Inteligentné riadenie zásob v každom uzle
 
-**Reálny dopad**: Siemens využíva Edge AI na prediktívnu údržbu, čím znižuje prestoje o 30-50% a náklady na údržbu o 25%.
+**Príklad použitia**: Lokálny model môže analyzovať údaje zo senzorov zariadenia a pomôcť upozorniť na stavy, ktoré má preveriť tím údržby.
 
-### 🏥 **Zdravotníctvo a medicínske zariadenia**
-- **Diagnostické zobrazovanie**: Analýza röntgenových a MRI snímok pomocou AI priamo na mieste
-- **Monitorovanie pacientov**: Neustále hodnotenie zdravia prostredníctvom nositeľných zariadení
-- **Asistencia pri operáciách**: Usmernenie v reálnom čase počas zákrokov
+### 🏥 **Zdravotníctvo a zdravotnícke pomôcky**
+- **Diagnostické zobrazovanie**: Analýza röntgenových a MRI snímok pomocou AI priamo v mieste poskytovania zdravotnej starostlivosti
+- **Monitorovanie pacientov**: Priebežné hodnotenie zdravotného stavu prostredníctvom nositeľných zariadení
+- **Pomoc pri chirurgických zákrokoch**: Navádzanie v reálnom čase počas zákrokov
 - **Objavovanie liekov**: Lokálne spracovanie molekulárnych simulácií
 
-**Reálny dopad**: Edge AI riešenia od Philips umožňujú rádiológom diagnostikovať stavy o 40% rýchlejšie pri zachovaní 99% presnosti.
+**Príklad použitia**: Zobrazovací proces môže spúšťať model v blízkosti zariadenia a pomôcť uprednostniť snímky na klinické posúdenie. Každé klinické použitie vyžaduje primerané overenie a dohľad.
 
 ### 🚗 **Autonómne systémy a doprava**
-- **Autonómne vozidlá**: Rozhodovanie v zlomkoch sekundy pre navigáciu a bezpečnosť
-- **Riadenie dopravy**: Inteligentné riadenie križovatiek a optimalizácia toku
-- **Prevádzka flotily**: Optimalizácia trás a monitorovanie stavu vozidiel v reálnom čase
+- **Samojazdiace vozidlá**: Rozhodovanie v zlomkoch sekundy pri navigácii a zaistení bezpečnosti
+- **Riadenie dopravy**: Inteligentné riadenie križovatiek a dopravného toku
+- **Prevádzka vozového parku**: Optimalizácia trás a monitorovanie stavu vozidiel v reálnom čase
 - **Logistika**: Autonómne skladové roboty a doručovacie systémy
 
-**Reálny dopad**: Systém Full Self-Driving od Tesly spracováva senzorové údaje lokálne, pričom robí viac ako 40 rozhodnutí za sekundu pre bezpečnú autonómnu navigáciu.
+**Príklad použitia**: Vozidlo môže lokálne spracúvať údaje zo senzorov na podporu navigácie a funkcií asistencie vodiča. Bezpečnostne kritické systémy vyžadujú dôkladné overenie.
 
 ### 🏙️ **Inteligentné mestá a infraštruktúra**
 - **Verejná bezpečnosť**: Detekcia hrozieb a reakcia na núdzové situácie v reálnom čase
-- **Riadenie energie**: Optimalizácia inteligentných sietí a integrácia obnoviteľných zdrojov
-- **Monitorovanie životného prostredia**: Sledovanie kvality ovzdušia, hluku a klimatických zmien
-- **Urbanistické plánovanie**: Analýza toku dopravy a optimalizácia infraštruktúry
+- **Riadenie energetiky**: Optimalizácia inteligentných sietí a integrácia obnoviteľných zdrojov energie
+- **Monitorovanie životného prostredia**: Sledovanie kvality ovzdušia, hluku a klímy
+- **Územné plánovanie**: Analýza dopravného toku a optimalizácia infraštruktúry
 
-**Reálny dopad**: Iniciatíva inteligentného mesta v Singapure využíva viac ako 100 000 Edge AI senzorov na riadenie dopravy, čím znižuje čas dochádzania o 25%.
+**Príklad použitia**: Dopravný systém môže lokálne spracúvať údaje z kamier alebo senzorov a zdieľať iba informácie potrebné na riadenie dopravy.
 
-### 📱 **Spotrebiteľská technológia a mobilné zariadenia**
-- **AI na smartfónoch**: Vylepšená fotografia, hlasoví asistenti a personalizácia
-- **Inteligentné domy**: Automatizácia a bezpečnostné systémy
-- **Nositeľné zariadenia**: Monitorovanie zdravia a optimalizácia fitness
-- **Hranie hier**: Vylepšenie grafiky v reálnom čase a optimalizácia hrania
+### 📱 **Spotrebiteľské technológie a mobilné zariadenia**
+- **AI v smartfónoch**: Vylepšená fotografia, hlasoví asistenti a prispôsobenie používateľovi
+- **Inteligentná domácnosť**: Inteligentná automatizácia a bezpečnostné systémy
+- **Nositeľné zariadenia**: Monitorovanie zdravia a optimalizácia kondície
+- **Hry**: Vylepšovanie grafiky a optimalizácia hrania v reálnom čase
 
-**Reálny dopad**: Neural Engine od Apple spracováva 15,8 bilióna operácií za sekundu lokálne, čo umožňuje funkcie ako preklad v reálnom čase a výpočtová fotografia.
+**Príklad použitia**: Telefóny a počítače môžu lokálne spúšťať obrazové a jazykové modely pre funkcie, ako sú vylepšovanie obrázkov alebo preklad.
 
-## Malé jazykové modely: Motor Edge AI
+## Malé jazykové modely: motor Edge AI
 
-### Čo sú malé jazykové modely (SLMs)?
+### Čo sú malé jazykové modely (SLM)?
 
-SLMs sú **komprimované, optimalizované verzie** veľkých jazykových modelov, špeciálne navrhnuté pre nasadenie na okraji siete:
+Malé jazykové modely (SLM) sú jazykové modely navrhnuté alebo upravené tak, aby využívali menej zdrojov než mnohé veľké jazykové modely. Ich veľkosť a možnosti sa líšia podľa modelu:
 
-- **Phi-4**: 14B parametrov, optimalizovaný na logické uvažovanie a generovanie kódu
-- **Gemma 2B/7B**: Efektívne modely od Google pre rôzne NLP úlohy
-- **Mistral-7B**: Výkonný model s komerčne priateľskou licenciou
-- **Qwen Series**: Multijazykové modely od Alibaba optimalizované pre mobilné nasadenie
+- **Phi-4**: Člen rodiny modelov s 14 miliardami parametrov, určený na uvažovanie a jazykové úlohy
+- **Gemma 3**: Rodina modelov od spoločnosti Google s rôznymi veľkosťami a možnosťami jednotlivých variantov
+- **Mistral**: Rodina jazykových modelov; overte si licenciu a požiadavky na nasadenie vybraného modelu
+- **Qwen**: Viacjazyčná rodina modelov, ktorej možnosti a licencie sa líšia podľa verzie
 
 ### Výhody SLM
 
-| Schopnosť | Veľké jazykové modely | Malé jazykové modely |
-|-----------|-----------------------|-----------------------|
-| **Veľkosť** | 70B-405B parametrov | 1B-14B parametrov |
-| **Pamäť** | 40-200GB RAM | 2-16GB RAM |
-| **Rýchlosť inferencie** | 2-10 sekúnd | 50-500ms |
-| **Nasadenie** | High-end servery | Smartfóny, zabudované zariadenia |
-| **Náklady** | $1000s/mesiac | Jednorazové náklady na hardvér |
-| **Ochrana súkromia** | Dáta odosielané do cloudu | Spracovanie zostáva lokálne |
+| Vlastnosť | Veľké jazykové modely | Malé jazykové modely |
+|------------|----------------------|----------------------|
+| **Veľkosť** | Často veľké, ale líši sa podľa modelu | Často menšie, ale líši sa podľa modelu |
+| **Pamäť** | Závisí od modelu, kontextu a konfigurácie obsluhy | Závisí od modelu, kvantizácie, kontextu a behového prostredia |
+| **Rýchlosť inferencie** | Zmerajte ju pre daný model a pracovnú záťaž | Zmerajte ju na cieľovom zariadení a pri cieľovej pracovnej záťaži |
+| **Nasadenie** | Zvyčajne sa hostujú na serveroch | Môžu bežať na počítačoch, telefónoch alebo vstavaných zariadeniach, ktoré spĺňajú ich požiadavky |
+| **Náklady** | Môžu zahŕňať priebežné náklady na hosting a používanie | Odpadá časť nákladov na cloudovú inferenciu, stále sa však využíva miestny hardvér a energia |
+| **Ochrana súkromia** | Spôsob spracovania údajov závisí od služby a konfigurácie | Pri lokálnom spracovaní môžu údaje zostať v zariadení, ak je aplikácia takto nakonfigurovaná |
 
-### Realita výkonu
+### Overenie skutočného výkonu
 
-Moderné SLMs dosahujú pozoruhodné schopnosti:
-- **90% výkonu GPT-3.5** v mnohých úlohách
-- **Konverzácia v reálnom čase**
-- **Generovanie a ladenie kódu**
-- **Multijazykový preklad**
-- **Analýza a sumarizácia dokumentov**
+SLM dokážu vykonávať užitočné úlohy aj na zariadeniach s obmedzenými zdrojmi, no neexistuje jediný údaj o výkone, ktorý by platil pre všetky modely a úlohy. Porovnávajte kandidátov na reprezentatívnych vstupoch a merajte latenciu, kvalitu a spotrebu zdrojov na hardvéri, na ktorom plánujete nasadenie.
 
-## Ciele učenia
+V závislosti od modelu a behového prostredia môžu aplikácie SLM podporovať konverzáciu, pomoc s kódom, preklad a sumarizáciu dokumentov.
 
-Po absolvovaní kurzu EdgeAI pre začiatočníkov budete schopní:
+## Ciele vzdelávania
+
+Po absolvovaní kurzu EdgeAI pre začiatočníkov budete vedieť:
 
 ### 🎯 **Základné znalosti**
-- Pochopiť technické a obchodné faktory za adopciou Edge AI
-- Porovnať architektúry Edge AI a cloud AI a ich vhodné použitie
-- Identifikovať charakteristiky a schopnosti rôznych rodín SLM
+- Porozumieť technickým a obchodným faktorom, ktoré podporujú zavádzanie Edge AI
+- Porovnať architektúry AI na okraji siete a v cloude a ich vhodné prípady použitia
+- Určiť vlastnosti a možnosti rôznych rodín SLM
 - Analyzovať hardvérové požiadavky na nasadenie Edge AI
 
 ### 🛠️ **Technické zručnosti**
-- Nasadiť SLMs na rôznych platformách (Windows, mobilné, zabudované, hybridné cloud-edge)
-- Optimalizovať modely pre obmedzenia Edge pomocou kvantizácie, prerezávania a kompresie
-- Implementovať produkčne pripravené Edge AI aplikácie s monitorovaním a škálovaním
-- Vytvárať systémy s viacerými agentmi a rámce na volanie funkcií pre komplexné pracovné postupy
+- Nasadzovať SLM na rôzne platformy (Windows, mobilné zariadenia, vstavané systémy, hybridné riešenia cloud–okraj siete)
+- Optimalizovať modely s ohľadom na obmedzenia zariadení na okraji siete pomocou kvantizácie, prerezávania a kompresie
+- Implementovať produkčné aplikácie Edge AI s monitorovaním a škálovaním
+- Vytvárať viacagentové systémy a rámce na volanie funkcií pre zložité pracovné postupy
 
 ### 🏗️ **Praktická implementácia**
 - Vytvárať chatovacie aplikácie s lokálnym prepínaním modelov a správou konverzácií
-- Vyvíjať systémy RAG (Retrieval-Augmented Generation) s lokálnym spracovaním dokumentov
-- Budovať smerovače modelov, ktoré inteligentne vyberajú medzi špecializovanými AI modelmi
-- Navrhovať API rámce so streamovaním, monitorovaním zdravia a spracovaním chýb
+- Vyvíjať systémy RAG (generovania rozšíreného vyhľadávaním) s lokálnym spracovaním dokumentov
+- Vytvárať smerovače modelov, ktoré inteligentne vyberajú medzi špecializovanými modelmi AI
+- Navrhovať rámce API so streamovaním, monitorovaním stavu a spracovaním chýb
 
 ### 🚀 **Nasadenie do produkcie**
-- Zriadiť SLMOps pipeline pre verziovanie, testovanie a nasadenie modelov
-- Implementovať bezpečnostné osvedčené postupy pre Edge AI aplikácie
-- Navrhovať škálovateľné architektúry, ktoré vyvažujú spracovanie na okraji a v cloude
-- Vytvárať stratégie monitorovania a údržby pre produkčné Edge AI systémy
+- Zavádzať procesy SLMOps na správu verzií, testovanie a nasadzovanie modelov
+- Uplatňovať osvedčené bezpečnostné postupy v aplikáciách Edge AI
+- Navrhovať škálovateľné architektúry, ktoré vyvažujú spracovanie na okraji siete a v cloude
+- Vytvárať stratégie monitorovania a údržby produkčných systémov Edge AI
 
-## Výsledky učenia
+## Výsledky vzdelávania
 
 Po absolvovaní kurzu budete pripravení:
 
-### **Technická zdatnosť**
-✅ **Nasadiť produkčne pripravené Edge AI riešenia** na Windows, mobilné a zabudované platformy  
-✅ **Optimalizovať AI modely pre obmedzenia Edge** dosahujúc 75% zníženie veľkosti pri zachovaní 85% výkonu  
-✅ **Budovať inteligentné systémy agentov** s volaním funkcií a orchestráciou viacerých modelov  
-✅ **Vytvárať škálovateľné hybridné architektúry Edge-Cloud** pre podnikové aplikácie  
+### **Technická odbornosť**
+✅ **Nasadzovať produkčné riešenia Edge AI** na platformách Windows, mobilných a vstavaných platformách  
+✅ **Vyhodnocovať optimalizáciu modelov s ohľadom na obmedzenia zariadení na okraji siete**, vrátane jej vplyvu na veľkosť, latenciu a kvalitu úloh
+✅ **Vytvárať inteligentné agentové systémy** s volaním funkcií a orchestráciou viacerých modelov  
+✅ **Vytvárať škálovateľné hybridné architektúry na okraji siete a v cloude** pre podnikové aplikácie
 
-### **Aplikácie v priemysle**
-✅ **Navrhovať riešenia pre výrobu** na prediktívnu údržbu a kontrolu kvality  
-✅ **Vyvíjať zdravotnícke aplikácie** s ochranou súkromia pri spracovaní dát pacientov  
-✅ **Budovať automobilové systémy** na rozhodovanie v reálnom čase a bezpečnosť  
-✅ **Vytvárať infraštruktúru inteligentných miest** na monitorovanie dopravy, bezpečnosti a životného prostredia  
+### **Priemyselné aplikácie**
+✅ **Navrhovať výrobné riešenia** na prediktívnu údržbu a kontrolu kvality  
+✅ **Vyvíjať zdravotnícke aplikácie** so spracovaním údajov o pacientoch v súlade s požiadavkami na ochranu súkromia  
+✅ **Vytvárať automobilové systémy** na rozhodovanie v reálnom čase a zaistenie bezpečnosti  
+✅ **Vytvárať infraštruktúru inteligentných miest** na monitorovanie dopravy, bezpečnosti a životného prostredia
 
-### **Kariérny rozvoj**
-✅ **EdgeAI Solutions Architect**: Navrhovať komplexné stratégie Edge AI  
-✅ **ML Engineer (Edge Specialization)**: Optimalizovať a nasadzovať modely pre prostredie Edge  
-✅ **IoT AI Developer**: Vytvárať inteligentné IoT systémy s lokálnym spracovaním  
-✅ **Mobile AI Developer**: Budovať AI-poháňané mobilné aplikácie s lokálnou inferenciou  
+### **Kariérny rast**
+✅ **Architekt riešení EdgeAI**: Navrhovať komplexné stratégie Edge AI  
+✅ **Inžinier strojového učenia (špecializácia na Edge AI)**: Optimalizovať a nasadzovať modely v prostrediach na okraji siete  
+✅ **Vývojár AI pre IoT**: Vytvárať inteligentné systémy IoT s lokálnym spracovaním  
+✅ **Vývojár mobilnej AI**: Vytvárať mobilné aplikácie s AI a lokálnou inferenciou
 
-## Architektúra kurzu
+## Štruktúra kurzu
 
-Tento kurz nasleduje **progresívny prístup k zvládnutiu**:
+Tento kurz využíva **postupný prístup k osvojovaniu zručností**:
 
-### **Fáza 1: Základy** (Moduly 01-02)
-Budovanie konceptuálneho porozumenia a skúmanie rodín modelov
+### **Fáza 1: Základy** (Moduly 01 – 02)
+Vybudujte si koncepčné porozumenie a preskúmajte rodiny modelov
 
-### **Fáza 2: Implementácia** (Moduly 03-04) 
-Zvládnutie techník nasadenia a optimalizácie
+### **Fáza 2: Implementácia** (Moduly 03 – 04) 
+Osvojte si techniky nasadzovania a optimalizácie
 
-### **Fáza 3: Produkcia** (Moduly 05-06)
-Naučenie sa SLMOps a pokročilých rámcov agentov
+### **Fáza 3: Produkcia** (Moduly 05 – 06)
+Naučte sa SLMOps a pokročilé agentové rámce
 
-### **Fáza 4: Špecializácia** (Moduly 07-08)
-Implementácia špecifická pre platformu a komplexné vzorové aplikácie
+### **Fáza 4: Špecializácia** (Moduly 07 – 08)
+Implementácia špecifická pre platformy a komplexné ukážky
 
-## Metriky úspechu
+## Kritériá úspechu
 
 Sledujte svoj pokrok pomocou týchto konkrétnych výsledkov:
 
-- **Projekty v portfóliu**: 10+ produkčne pripravených aplikácií naprieč rôznymi odvetviami
-- **Výkonnostné benchmarky**: Modely bežiace s <500ms časom inferencie na Edge zariadeniach
-- **Ciele nasadenia**: Aplikácie bežiace na Windows, mobilných a zabudovaných platformách
-- **Pripravenosť pre podniky**: Riešenia s monitorovaním, škálovaním a bezpečnostnými rámcami
+- **Projekty do portfólia**: Dokončite a zdokumentujte jednu alebo viac ukážkových aplikácií
+- **Výkonnostné testy**: Zmerajte latenciu modelu a spotrebu zdrojov na zvolenom zariadení na okraji siete
+- **Cieľové platformy**: Aplikácie fungujúce na platformách Windows, mobilných a vstavaných platformách
+- **Pripravenosť na podnikové nasadenie**: Riešenia s rámcami na monitorovanie, škálovanie a zabezpečenie
 
-## Začíname
+## Ako začať
 
-Pripravení transformovať svoje chápanie nasadenia AI? Vaša cesta začína s **[Module 01: EdgeAI Fundamentals](./Module01/README.md)**, kde preskúmate technické základy, ktoré umožňujú Edge AI, a preskúmate reálne prípadové štúdie od lídrov v priemysle.
+Ste pripravení zmeniť svoje chápanie nasadzovania AI? Vaša cesta sa začína modulom **[01: Základy EdgeAI](./Module01/README.md)**, v ktorom preskúmate technické základy umožňujúce Edge AI a prípadové štúdie z praxe od popredných spoločností v odvetví.
 
-**Ďalší krok**: [📚 Module 01 - EdgeAI Fundamentals →](./Module01/README.md)
-
----
-
-**Budúcnosť AI je lokálna, okamžitá a súkromná. Zvládnite Edge AI a vytvorte ďalšiu generáciu inteligentných aplikácií.**
+**Ďalší krok**: [📚 Modul 01 – Základy EdgeAI →](./Module01/README.md)
 
 ---
 
+**Budúcnosť AI je lokálna, okamžitá a súkromná. Osvojte si Edge AI a vytvárajte ďalšiu generáciu inteligentných aplikácií.**
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

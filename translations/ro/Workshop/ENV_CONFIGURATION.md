@@ -1,211 +1,214 @@
-# Ghid de Configurare a Mediului
+# Ghid de configurare a mediului
 
-## Prezentare Generală
+## Prezentare generală
 
-Exemplele din Workshop utilizează variabile de mediu pentru configurare, centralizate în fișierul `.env` aflat la rădăcina depozitului. Acest lucru permite personalizarea ușoară fără a modifica codul.
+Exemplele Workshop folosesc variabile de mediu pentru configurare, centralizate în fișierul `.env` din rădăcina depozitului. Astfel, personalizarea este simplă și nu necesită modificarea codului.
 
-## Start Rapid
+## Pornire rapidă
 
-### 1. Verifică Prerechizitele
+### 1. Verificați cerințele preliminare
 
 ```bash
 # Check Foundry Local is installed
 foundry --version
 
 # Check service is running
-foundry service status
+foundry server status
 
 # Load a model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 ```
 
-### 2. Configurează Mediul
+### 2. Configurați mediul
 
-Fișierul `.env` este deja configurat cu valori implicite rezonabile. Majoritatea utilizatorilor nu vor trebui să schimbe nimic.
+Fișierul `.env` este deja configurat cu valori implicite adecvate. Majoritatea utilizatorilor nu vor trebui să schimbe nimic.
 
-**Opțional**: Revizuiește și personalizează setările:
+**Opțional**: Examinați și personalizați setările:
 ```bash
 # Edit .env file
 notepad .env  # Windows
 nano .env     # macOS/Linux
 ```
 
-### 3. Aplică Configurarea
+### 3. Aplicați configurația
 
-**Pentru Scripturi Python:**
+**Pentru scripturile Python:**
 ```bash
 cd Workshop/samples
 python -m session01.chat_bootstrap "Your question here"
 # Environment variables automatically loaded
 ```
 
-**Pentru Notebook-uri:**
+**Pentru notebook-uri:**
 ```python
 # Restart kernel after .env changes
 # Variables are loaded when cells execute
 ```
 
-## Referință pentru Variabilele de Mediu
+## Referință pentru variabilele de mediu
 
-### Configurare de Bază
+### Configurația de bază
 
-| Variabilă | Implicit | Descriere |
-|-----------|----------|-----------|
-| `FOUNDRY_LOCAL_ALIAS` | `phi-4-mini` | Model implicit pentru exemple |
-| `FOUNDRY_LOCAL_ENDPOINT` | (gol) | Suprascrie endpoint-ul serviciului |
-| `PYTHONPATH` | Căi Workshop | Calea de căutare a modulelor Python |
+| Variabilă | Valoare implicită | Descriere |
+|----------|---------|-------------|
+| `FOUNDRY_LOCAL_ALIAS` | `qwen3-0.6b` | Model implicit pentru exemple |
+| `FOUNDRY_LOCAL_ENDPOINT` | (gol) | Conectare la un serviciu OpenAI compatibil existent |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | Adresa URL opțională de legare a serviciului web al SDK-ului local |
+| `PYTHONPATH` | Căile Workshop | Calea de căutare a modulelor Python |
 
-**Când să setezi FOUNDRY_LOCAL_ENDPOINT:**
+**Când se setează FOUNDRY_LOCAL_ENDPOINT:**
 - Instanță Foundry Local la distanță
-- Configurare port personalizată
-- Separare dezvoltare/producție
+- Folosiți HTTPS pentru gazdele care nu sunt de tip loopback; HTTP este acceptat doar pentru localhost sau pentru o adresă IP loopback.
 
 **Exemplu:**
 ```bash
-# Local custom port
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Local custom bind port
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Remote instance
-FOUNDRY_LOCAL_ENDPOINT=http://192.168.1.50:5273/v1
+FOUNDRY_LOCAL_ENDPOINT=https://192.168.1.50:<port>/v1
 ```
 
-### Variabile Specifice Sesiunii
+### Variabile specifice sesiunii
 
 #### Sesiunea 02: Pipeline RAG
-| Variabilă | Implicit | Scop |
-|-----------|----------|------|
+| Variabilă | Valoare implicită | Scop |
+|----------|---------|---------|
 | `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Model de încorporare |
-| `RAG_QUESTION` | Pre-configurat | Întrebare de test |
+| `RAG_QUESTION` | Preconfigurat | Întrebare de test |
 
-#### Sesiunea 03: Benchmarking
-| Variabilă | Implicit | Scop |
-|-----------|----------|------|
-| `BENCH_MODELS` | `phi-4-mini,qwen2.5-0.5b` | Modele pentru benchmarking |
+#### Sesiunea 03: Evaluarea performanței
+| Variabilă | Valoare implicită | Scop |
+|----------|---------|---------|
+| `BENCH_MODELS` | `qwen3-0.6b,qwen2.5-0.5b` | Modele de evaluat |
 | `BENCH_ROUNDS` | `3` | Iterații per model |
-| `BENCH_PROMPT` | Pre-configurat | Prompt de test |
-| `BENCH_STREAM` | `0` | Măsoară latența primului token |
+| `BENCH_PROMPT` | Preconfigurat | Prompt de test |
+| `BENCH_STREAM` | `0` | Măsurarea latenței până la primul token |
 
-#### Sesiunea 04: Compararea Modelului
-| Variabilă | Implicit | Scop |
-|-----------|----------|------|
-| `SLM_ALIAS` | `phi-4-mini` | Model de limbaj mic |
-| `LLM_ALIAS` | `qwen2.5-7b` | Model de limbaj mare |
-| `COMPARE_PROMPT` | Pre-configurat | Prompt de comparație |
-| `COMPARE_RETRIES` | `2` | Încercări de reîncercare |
+#### Sesiunea 04: Compararea modelelor
+| Variabilă | Valoare implicită | Scop |
+|----------|---------|---------|
+| `SLM_ALIAS` | `qwen3-0.6b` | Model lingvistic mic |
+| `LLM_ALIAS` | `qwen2.5-7b` | Model lingvistic mare |
+| `COMPARE_PROMPT` | Preconfigurat | Prompt de comparare |
+| `COMPARE_RETRIES` | `2` | Încercări repetate |
 
-#### Sesiunea 05: Orchestrare Multi-Agent
-| Variabilă | Implicit | Scop |
-|-----------|----------|------|
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | Model agent cercetător |
-| `AGENT_MODEL_EDITOR` | `phi-4-mini` | Model agent editor |
-| `AGENT_QUESTION` | Pre-configurat | Întrebare de test |
+#### Sesiunea 05: Orchestrarea mai multor agenți
+| Variabilă | Valoare implicită | Scop |
+|----------|---------|---------|
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | Modelul agentului de cercetare |
+| `AGENT_MODEL_EDITOR` | `qwen3-0.6b` | Modelul agentului editor |
+| `AGENT_QUESTION` | Preconfigurat | Întrebare de test |
 
-### Configurare Fiabilitate
+### Configurația fiabilității
 
-| Variabilă | Implicit | Scop |
-|-----------|----------|------|
-| `SHOW_USAGE` | `1` | Afișează utilizarea token-urilor |
-| `RETRY_ON_FAIL` | `1` | Activează logica de reîncercare |
-| `RETRY_BACKOFF` | `1.0` | Întârziere reîncercare (secunde) |
+| Variabilă | Valoare implicită | Scop |
+|----------|---------|---------|
+| `SHOW_USAGE` | `1` | Afișarea utilizării tokenurilor |
+| `RETRY_ON_FAIL` | `1` | Activarea logicii de reîncercare |
+| `RETRY_BACKOFF` | `1.0` | Întârziere între reîncercări (secunde) |
 
-## Configurări Comune
+## Configurații uzuale
 
-### Configurare pentru Dezvoltare (Iterație Rapidă)
+### Configurare pentru dezvoltare (Iterare rapidă)
 ```bash
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-SLM_ALIAS=phi-4-mini
-LLM_ALIAS=phi-4-mini
-BENCH_MODELS=phi-4-mini
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+SLM_ALIAS=qwen3-0.6b
+LLM_ALIAS=qwen3-0.6b
+BENCH_MODELS=qwen3-0.6b
 SHOW_USAGE=1
 ```
 
-### Configurare pentru Producție (Focus pe Calitate)
+### Configurare pentru producție (Accent pe calitate)
 ```bash
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-SLM_ALIAS=phi-4-mini
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+SLM_ALIAS=qwen3-0.6b
 LLM_ALIAS=qwen2.5-7b
 AGENT_MODEL_PRIMARY=phi-4-mini
 AGENT_MODEL_EDITOR=qwen2.5-7b
 SHOW_USAGE=0
 ```
 
-### Configurare pentru Benchmarking
+### Configurare pentru evaluarea performanței
 ```bash
-BENCH_MODELS=phi-4-mini,qwen2.5-0.5b,qwen2.5-7b
+BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b,qwen2.5-7b
 BENCH_ROUNDS=5
 BENCH_STREAM=1
 ```
 
-### Specializare Multi-Agent
+### Specializare pentru mai mulți agenți
 ```bash
-AGENT_MODEL_PRIMARY=phi-4-mini        # Fast for research
+AGENT_MODEL_PRIMARY=qwen3-0.6b        # Small default model
 AGENT_MODEL_EDITOR=qwen2.5-7b         # Quality for editing
 ```
 
-### Dezvoltare la Distanță
+### Dezvoltare la distanță
 ```bash
-FOUNDRY_LOCAL_ENDPOINT=http://dev-server.local:5273/v1
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
+FOUNDRY_LOCAL_ENDPOINT=https://dev-server.local:<port>/v1
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 ```
 
-## Modele Recomandate
+## Modele recomandate
 
-### După Scop
+### În funcție de scenariu
 
-**Scop General:**
-- `phi-4-mini` - Echilibru între calitate și viteză
+**Scop general:**
+- `phi-4-mini` - Calitate și viteză echilibrate
 
-**Răspunsuri Rapide:**
-- `qwen2.5-0.5b` - Foarte rapid, bun pentru clasificare
-- `phi-4-mini` - Rapid cu calitate bună
+**Răspunsuri rapide:**
+- `qwen2.5-0.5b` - Foarte rapid, potrivit pentru clasificare
+- `phi-4-mini` - Rapid și de bună calitate
 
-**Calitate Ridicată:**
-- `qwen2.5-7b` - Cea mai bună calitate, consum mai mare de resurse
-- `phi-4-mini` - Calitate bună, resurse mai reduse
+**Calitate ridicată:**
+- `qwen2.5-7b` - Cea mai bună calitate, cu un consum mai mare de resurse
+- `phi-4-mini` - Calitate bună, cu un consum mai mic de resurse
 
-**Generare Cod:**
-- `deepseek-coder-1.3b` - Specializat pentru cod
-- `phi-4-mini` - Codare generală
+**Generare de cod:**
+- `qwen2.5-coder-0.5b` - Specializat pentru cod
+- `phi-4-mini` - Programare de uz general
 
-### După Disponibilitatea Resurselor
+### În funcție de resursele disponibile
 
-**Resurse Reduse (< 8GB RAM):**
+**Resurse limitate (< 8 GB RAM):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=qwen2.5-0.5b
 SLM_ALIAS=qwen2.5-0.5b
 LLM_ALIAS=phi-4-mini
 ```
 
-**Resurse Medii (8-16GB RAM):**
+**Resurse medii (8–16 GB RAM):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=phi-4-mini
 SLM_ALIAS=phi-4-mini
 LLM_ALIAS=qwen2.5-7b
 ```
 
-**Resurse Mari (16GB+ RAM):**
+**Resurse abundente (16 GB+ RAM):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=qwen2.5-7b
 SLM_ALIAS=phi-4-mini
 LLM_ALIAS=qwen2.5-14b
 ```
 
-## Configurare Avansată
+## Configurare avansată
 
-### Endpoint-uri Personalizate
+### Puncte finale personalizate
 
 ```bash
-# Development environment
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Connect to an existing service
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 
-# Staging environment
-FOUNDRY_LOCAL_ENDPOINT=http://staging.internal:5273/v1
+# Remote staging service
+FOUNDRY_LOCAL_ENDPOINT=https://staging.internal:<port>/v1
 
-# Production environment
-FOUNDRY_LOCAL_ENDPOINT=http://prod.internal:5273/v1
+# Remote production service
+FOUNDRY_LOCAL_ENDPOINT=https://prod.internal:<port>/v1
+
+# To change the local SDK service's listening address instead:
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 ```
 
-### Temperatură și Sampling (Suprascriere în Cod)
+### Temperatură și eșantionare (Suprascriere în cod)
 
 ```python
 # In your scripts/notebooks
@@ -213,7 +216,7 @@ os.environ['TEMPERATURE'] = '0.7'
 os.environ['TOP_P'] = '0.9'
 ```
 
-### Configurare Hibridă Azure OpenAI
+### Configurare hibridă Azure OpenAI
 
 ```bash
 # Use local for development
@@ -222,17 +225,20 @@ FOUNDRY_LOCAL_ALIAS=phi-4-mini
 # Configure Azure for production fallback
 AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 AZURE_OPENAI_API_KEY=your-key-here
-AZURE_OPENAI_API_VERSION=2024-08-01-preview
 ```
+
+Exemplele pentru cloudul Azure folosesc API-ul Foundry Models v1, disponibil în general, la adresa
+`<AZURE_OPENAI_ENDPOINT>/openai/v1/`; nu este necesară o setare cu dată `api-version` pentru versiune.
+Consultați [ciclul de viață al API-ului v1](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle).
 
 ## Depanare
 
-### Variabile de Mediu Neîncărcate
+### Variabilele de mediu nu sunt încărcate
 
 **Simptome:**
 - Scripturile folosesc modele greșite
 - Erori de conexiune
-- Variabile nerecunoscute
+- Variabilele nu sunt recunoscute
 
 **Soluții:**
 ```bash
@@ -250,34 +256,34 @@ dir .env     # Windows
 pwd  # Should be in Workshop or repository root
 ```
 
-### Probleme de Conexiune la Serviciu
+### Probleme de conectare la serviciu
 
 **Simptome:**
-- Erori "Connection refused"
-- "Serviciu indisponibil"
-- Erori de timeout
+- Erori „Conexiune refuzată”
+- „Serviciul nu este disponibil”
+- Erori de expirare a conexiunii
 
 **Soluții:**
 ```bash
 # 1. Check service status
-foundry service status
+foundry server status
 
 # 2. Start if not running
-foundry service start
+foundry server start
 
 # 3. Verify endpoint
 # Check port in status output
-foundry service status | grep "Port"
+foundry server status | grep "Port"
 
 # 4. Update .env if needed
 FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ```
 
-### Modelul Nu Este Găsit
+### Modelul nu a fost găsit
 
 **Simptome:**
-- Erori "Model not found"
-- "Alias nerecunoscut"
+- Erori „Modelul nu a fost găsit”
+- „Aliasul nu este recunoscut”
 
 **Soluții:**
 ```bash
@@ -285,16 +291,16 @@ FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 foundry model list
 
 # 2. Load required model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # 3. Update .env with available model
 FOUNDRY_LOCAL_ALIAS=<available-model>
 ```
 
-### Erori de Import
+### Erori de import
 
 **Simptome:**
-- Erori "Module not found"
+- Erori „Modulul nu a fost găsit”
 
 **Soluții:**
 
@@ -307,9 +313,9 @@ source .venv/bin/activate  # macOS/Linux
 pip install -r requirements.txt
 ```
 
-## Testarea Configurării
+## Testarea configurației
 
-### Verifică Încărcarea Mediului
+### Verificarea încărcării mediului
 
 ```python
 # test_env.py
@@ -331,32 +337,40 @@ print(f"  AGENT_MODEL_PRIMARY: {os.getenv('AGENT_MODEL_PRIMARY')}")
 print(f"  AGENT_MODEL_EDITOR: {os.getenv('AGENT_MODEL_EDITOR')}")
 ```
 
-### Testează Conexiunea Foundry Local
+### Testarea conexiunii la Foundry Local
 
 ```python
 # test_connection.py
 import os
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 
-alias = os.getenv('FOUNDRY_LOCAL_ALIAS', 'phi-4-mini')
-endpoint = os.getenv('FOUNDRY_LOCAL_ENDPOINT')
+alias = os.getenv('FOUNDRY_LOCAL_ALIAS', 'qwen3-0.6b')
+endpoint = os.getenv('FOUNDRY_LOCAL_BIND_URL', 'http://127.0.0.1:0').rstrip('/')
+if endpoint.endswith('/v1'):
+    endpoint = endpoint[:-3]
 
 try:
-    if endpoint:
-        manager = FoundryLocalManager(alias, endpoint=endpoint)
-    else:
-        manager = FoundryLocalManager(alias)
-    
-    print(f"✓ Connected to {manager.endpoint}")
-    print(f"✓ Model: {manager.get_model_info(alias).id}")
-    print(f"✓ Available models: {len(manager.list_models())}")
+    config = Configuration(
+        app_name="edgeai-for-beginners-workshop",
+        web=Configuration.WebService(urls=endpoint),
+    )
+    FoundryLocalManager.initialize(config)
+    manager = FoundryLocalManager.instance
+    model = manager.catalog.get_model(alias)
+    if model is None:
+        raise ValueError(f"Model {alias!r} was not found in the catalog")
+    model.download()
+    model.load()
+    manager.start_web_service()
+    print(f"✓ Connected to {manager.urls[0]}/v1")
+    print(f"✓ Model: {model.id}")
 except Exception as e:
     print(f"✗ Connection failed: {e}")
 ```
 
-## Practici de Securitate Recomandate
+## Cele mai bune practici de securitate
 
-### 1. Nu Comite Niciodată Secrete
+### 1. Nu publicați niciodată secretele în depozit
 
 ```bash
 # .gitignore should include:
@@ -365,7 +379,7 @@ except Exception as e:
 *.key
 ```
 
-### 2. Folosește Fișiere .env Separate
+### 2. Folosiți fișiere .env separate
 
 ```bash
 .env              # Default configuration
@@ -373,18 +387,21 @@ except Exception as e:
 .env.production   # Production config (secure storage)
 ```
 
-### 3. Rotește Cheile API
+### 3. Rotiți cheile API
 
 ```bash
 # For Azure OpenAI or other cloud services
 # Regularly rotate keys and update .env
 ```
 
-### 4. Folosește Configurări Specifice Mediului
+### 4. Folosiți o configurație specifică mediului
 
 ```bash
-# Development
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:5273/v1
+# Connect to an existing development service
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
+
+# Or bind the local SDK web service to a custom port
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Production (use secrets management)
 FOUNDRY_LOCAL_ENDPOINT=${PROD_FOUNDRY_ENDPOINT}
@@ -392,24 +409,24 @@ FOUNDRY_LOCAL_ENDPOINT=${PROD_FOUNDRY_ENDPOINT}
 
 ## Documentația SDK
 
-- **Depozit Principal**: https://github.com/microsoft/Foundry-Local
-- **SDK Python**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
-- **Documentație API**: Verifică depozitul SDK pentru cele mai recente informații
+- **Depozitul principal**: https://github.com/microsoft/Foundry-Local
+- **SDK Python**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **Documentația API**: Consultați depozitul SDK pentru cele mai recente informații
 
-## Resurse Suplimentare
+## Resurse suplimentare
 
-- `QUICK_START.md` - Ghid de început
+- `QUICK_START.md` - Ghid de inițiere
 - `Workshop/samples/*/README.md` - Ghiduri specifice exemplelor
 
 ---
 
-**Ultima Actualizare**: 2025-01-08  
+**Ultima actualizare**: 2025-01-08  
 **Versiune**: 2.0  
-**SDK**: Foundry Local Python SDK (latest)
+**SDK**: Foundry Local Python SDK 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa maternă ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

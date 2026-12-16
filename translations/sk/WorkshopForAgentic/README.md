@@ -43,11 +43,11 @@ Tento workshop podporuje rôzne hardvérové prostredia:
 ## Čo Budeš Potrebovať
 
 ### Softvérový zoznam ✅
-- **Python 3.10+** (tvoj programovací jazyk)
-- **Ollama** (beží AI modely lokálne na tvojom stroji)
-- **VS Code** (tvoj kódový editor)
-- **Python Extension** (zlepší VS Code)
-- **Git** (na získanie kódu)
+- **Python 3.11+** (Váš programovací jazyk)
+- **Ollama** (Spúšťa modely umelej inteligencie vo vašom počítači)
+- **VS Code** (Váš editor kódu)
+- **Rozšírenie Python** (Robí VS Code inteligentnejším)
+- **Git** (Na získavanie kódu)
 
 ### Hardvérové minimum 💻
 - **Môžem to spustiť?**: 8GB RAM, 10GB voľného miesta (funguje, môže byť pomalé)
@@ -58,11 +58,11 @@ Tento workshop podporuje rôzne hardvérové prostredia:
 
 ### Krok 1: Python Nabíjačka
 
-Uisti sa, že máš Python 3.10 alebo novší:
+Uistite sa, že máte Python 3.11 alebo novší:
 
 ```bash
 python --version
-# Malo by zobraziť Python 3.10.x alebo novší
+# Should show Python 3.11.x or higher
 ```
 
 Nemáš Python? Stiahni si ho na [python.org](https://python.org) — je zadarmo!
@@ -107,10 +107,19 @@ Seriózne, môžeš začať čarovať s AI!
 Nainštaluj všetky potrebné závislosti pre workshop:
 
 ```bash
-pip install -r ./Installations/requirements.txt -U
+python -m pip install -r WorkshopForAgentic/code/Installations/requirements.txt
 ```
 
 *Inštaluje Microsoft Agent Framework a všetky potrebné balíčky. Daj si kávu — prvé nastavenie môže chvíľu trvať! ☕*
+
+Spustite tento príkaz z koreňového adresára repozitára. Závislosti pripínajú kompatibilné vydania Agent Framework
+a Ollama Python; DevUI a integrácia Ollama sú balíky vo fáze preview.
+Skopírujte `WorkshopForAgentic/code/.env.example` do `WorkshopForAgentic/code/.env`
+a nastavte `OLLAMA_CHAT_MODEL_ID` na `qwen3:8b`, ktorý je uvedený v
+[Knižnici modelov Ollama](https://ollama.com/library/qwen3). Príklady vyhľadávania
+vyžadujú tiež kľúč API pre Ollama v `OLLAMA_API_KEY`: webové vyhľadávanie je hostovaná
+služba a odosiela vyhľadávacie dopyty do Ollama, hoci chat prebieha lokálne.
+Nikdy neukladajte svoj kľúč do repozitára. Pred spustením príkladov spustite server Ollama.
 
 ## Pokyny k Workshopu
 
@@ -144,6 +153,6 @@ Našiel si chybu? Máš nápad? Vytvor issue alebo PR! Milujeme komunitu. ✨
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Zrieknutie sa zodpovednosti**:  
-Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, berte prosím na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nezodpovedáme za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

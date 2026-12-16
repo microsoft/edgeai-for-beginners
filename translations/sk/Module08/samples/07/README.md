@@ -1,17 +1,17 @@
-# Foundry Local ako API ukážka
+# Foundry Local ako ukážka API
 
-Táto ukážka demonštruje, ako používať Microsoft Foundry Local ako REST API službu bez závislosti na OpenAI SDK. Ukazuje priame integračné vzory cez HTTP pre maximálnu kontrolu a prispôsobenie.
+Táto ukážka používa Python SDK Foundry Local v2 na načítanie modelov z katalógu a spustenie voliteľnej služby HTTP a následne ukazuje možnosti priamej integrácie cez HTTP.
 
 ## Prehľad
 
-Na základe oficiálnych vzorov Microsoft Foundry Local táto ukážka poskytuje:
-- Priamu integráciu REST API s FoundryLocalManager
-- Vlastnú implementáciu HTTP klienta
+Táto ukážka vychádza z oficiálnych postupov Microsoftu pre Foundry Local a ponúka:
+- Priamu integráciu s REST API pomocou FoundryLocalManager
+- Vlastnú implementáciu klienta HTTP
 - Správu modelov a monitorovanie stavu
-- Spracovanie odpovedí v režime streamovania aj bez streamovania
-- Pripravené na produkciu: spracovanie chýb a logika opakovania
+- Spracovanie streamovaných odpovedí aj odpovedí bez streamovania
+- Ošetrenie chýb a logiku opakovania požiadaviek pripravené na produkčné použitie
 
-## Predpoklady
+## Požiadavky
 
 1. **Inštalácia Foundry Local**
    ```powershell
@@ -19,10 +19,11 @@ Na základe oficiálnych vzorov Microsoft Foundry Local táto ukážka poskytuje
    winget install Microsoft.FoundryLocal
    ```
 
-2. **Python závislosti**
+2. **Závislosti Pythonu**
    ```bash
-   pip install foundry-local-sdk requests asyncio aiohttp
+   pip install foundry-local-sdk==2.5.0 requests aiohttp
    ```
+   Používajte Python 3.11–3.13 so zdieľanými požiadavkami Module08.
 
 ## Architektúra
 
@@ -36,54 +37,53 @@ Na základe oficiálnych vzorov Microsoft Foundry Local táto ukážka poskytuje
 └─────────────────┘    └──────────────────┘    └─────────────────┘
 ```
 
-## Kľúčové vlastnosti
+## Kľúčové funkcie
 
-### 1. **Priama HTTP integrácia**
-- Čisté REST API volania bez závislosti na SDK
-- Vlastná autentifikácia a hlavičky
-- Plná kontrola nad spracovaním požiadaviek a odpovedí
+### 1. **Priama integrácia cez HTTP**
+- Čisté volania REST API bez závislostí od SDK
+- Vlastné overovanie a hlavičky
+- Plná kontrola nad požiadavkami/a spracovaním odpovedí
 
 ### 2. **Správa modelov**
-- Dynamické načítanie a odstraňovanie modelov
-- Monitorovanie stavu a kontrola zdravia
-- Zber výkonnostných metrík
+- Dynamické načítavanie a uvoľňovanie modelov
+- Monitorovanie stavu a kontroly stavu
+- Zhromažďovanie výkonnostných metrík
 
-### 3. **Produkčné vzory**
+### 3. **Postupy pre produkčné prostredie**
 - Mechanizmy opakovania s exponenciálnym oneskorením
-- Circuit breaker pre odolnosť voči chybám
-- Komplexné logovanie a monitorovanie
+- Istič na zabezpečenie odolnosti voči chybám
+- Komplexné zaznamenávanie a monitorovanie
 
 ### 4. **Flexibilné spracovanie odpovedí**
 - Streamované odpovede pre aplikácie v reálnom čase
-- Batch spracovanie pre scenáre s vysokou priepustnosťou
-- Vlastné parsovanie a validácia odpovedí
+- Dávkové spracovanie pre scenáre s vysokou priepustnosťou
+- Vlastné parsovanie a overovanie odpovedí
 
 ## Príklady použitia
 
-### Základná API integrácia
+### Základná integrácia API
 ```python
-from api_client import FoundryAPIClient
+from api_client import CompletionRequest, FoundryAPIClient, ResponseStatus
 
-# Initialize the API client
-client = FoundryAPIClient()
-
-# Simple completion
-response = await client.complete(
-    prompt="Explain quantum computing",
-    model="phi-4-mini",
-    max_tokens=500
-)
-print(response.content)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    response = await client.complete(
+        CompletionRequest(prompt="Explain quantum computing", max_tokens=500)
+    )
+    if response.status != ResponseStatus.SUCCESS:
+        raise RuntimeError(response.error_message)
+    print(response.content)
 ```
 
-### Streamovaná integrácia
+### Integrácia streamovania
 ```python
 # Stream responses for real-time applications
-async for chunk in client.stream_complete(
-    prompt="Write a story about AI",
-    model="phi-4-mini"
-):
-    print(chunk.content, end="", flush=True)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    async for chunk in client.stream_complete(
+        CompletionRequest(prompt="Write a story about AI", stream=True)
+    ):
+        if chunk.status != ResponseStatus.SUCCESS:
+            raise RuntimeError(chunk.error_message)
+        print(chunk.content, end="", flush=True)
 ```
 
 ### Monitorovanie stavu
@@ -113,34 +113,34 @@ print(f"Memory Usage: {health.memory_usage}")
     └── test_integration.py   # Integration tests
 ```
 
-## Integrácia Microsoft Foundry Local
+## Integrácia s Microsoft Foundry Local
 
-Táto ukážka nasleduje oficiálne vzory Microsoftu:
+Táto ukážka sa riadi vzorom Python SDK Foundry Local v2.5.0:
 
-1. **SDK integrácia**: Používa `FoundryLocalManager` na správu služieb
-2. **REST endpointy**: Priame volania na `/v1/chat/completions` a ďalšie endpointy
-3. **Autentifikácia**: Správne spracovanie API kľúčov pre lokálne služby
-4. **Správa modelov**: Zoznam katalógu, sťahovanie a načítanie modelov
-5. **Spracovanie chýb**: Odporúčané chybové kódy a odpovede od Microsoftu
+1. **Integrácia SDK**: Inicializuje `Configuration` a používa `FoundryLocalManager` singleton
+2. **Koncové body REST**: Priame volania na `/v1/chat/completions` a ďalšie koncové body
+3. **Overovanie**: Používa hodnotu kľúča API lokálnej služby `none`
+4. **Správa modelov**: Vyhľadanie v katalógu, stiahnutie, načítanie a uvoľnenie pomocou obslužných objektov modelov
+5. **Ošetrenie chýb**: Kódy chýb a odpovede odporúčané spoločnosťou Microsoft
 
 ## Začíname
 
-1. **Inštalujte závislosti**
+1. **Inštalácia závislostí**
    ```bash
    pip install -r requirements.txt
    ```
 
-2. **Spustite základný príklad**
+2. **Spustenie základného príkladu**
    ```bash
    python examples/basic_usage.py
    ```
 
-3. **Vyskúšajte streamovanie**
+3. **Vyskúšanie streamovania**
    ```bash
    python examples/streaming.py
    ```
 
-4. **Produkčné nastavenie**
+4. **Nastavenie pre produkčné prostredie**
    ```bash
    python examples/production.py
    ```
@@ -148,67 +148,63 @@ Táto ukážka nasleduje oficiálne vzory Microsoftu:
 ## Konfigurácia
 
 Premenné prostredia na prispôsobenie:
-- `FOUNDRY_MODEL`: Predvolený model na použitie (predvolené: "phi-4-mini")
+- `FOUNDRY_MODEL`: Predvolený model, ktorý sa má použiť (predvolené: "qwen3-0.6b")
 - `FOUNDRY_TIMEOUT`: Časový limit požiadavky v sekundách (predvolené: 30)
 - `FOUNDRY_RETRIES`: Počet pokusov o opakovanie (predvolené: 3)
-- `FOUNDRY_LOG_LEVEL`: Úroveň logovania (predvolené: "INFO")
+- `FOUNDRY_LOG_LEVEL`: Úroveň zaznamenávania (predvolené: "INFO")
 
-## Najlepšie postupy
+## Osvedčené postupy
 
-1. **Správa pripojení**: Opätovné použitie HTTP pripojení pre lepší výkon
-2. **Spracovanie chýb**: Implementujte správnu logiku opakovania s exponenciálnym oneskorením
-3. **Monitorovanie zdrojov**: Sledujte využitie pamäte modelu a výkon
-4. **Bezpečnosť**: Používajte správnu autentifikáciu aj pre lokálne služby
-5. **Testovanie**: Zahrňte jednotkové aj integračné testy
+1. **Správa pripojení**: Opätovne používajte pripojenia HTTP, aby ste dosiahli lepší výkon
+2. **Ošetrenie chýb**: Implementujte správnu logiku opakovania s exponenciálnym oneskorením
+3. **Monitorovanie zdrojov**: Sledujte využitie pamäte modelmi a ich výkon
+4. **Zabezpečenie**: Používajte správne overovanie aj pri lokálnych službách
+5. **Testovanie**: Zahŕňajte testy jednotiek aj integračné testy
 
 ## Riešenie problémov
 
 ### Bežné problémy
 
-**Služba nebeží**
+**Služba neodpovedá**
 ```bash
-# Check Foundry Local status
-foundry status
-
-# Start if needed
-foundry start
+# The sample starts the optional service and reads its URL from manager.urls.
 ```
 
 **Problémy s načítaním modelu**
 ```bash
-# List available models
-foundry model list
-
-# Download specific model
-foundry model download phi-4-mini
+# Inspect aliases with manager.catalog.list_models(); the sample downloads the selected alias.
 ```
 
 **Chyby pripojenia**
-- Overte, či Foundry Local beží na správnom porte
-- Skontrolujte nastavenia firewallu
-- Uistite sa, že používate správne autentifikačné hlavičky
+- Skontrolujte, či vybratý alias modelu existuje v katalógu SDK
+- Skontrolujte nastavenia brány firewall
+- Uistite sa, že sú nastavené správne hlavičky overovania
 
 ## Optimalizácia výkonu
 
-1. **Pooling pripojení**: Používajte objekty session pre viacero požiadaviek
-2. **Asynchrónne operácie**: Využívajte asyncio pre súbežné požiadavky
-3. **Caching**: Cacheujte odpovede modelu, kde je to vhodné
-4. **Monitorovanie**: Sledujte časy odpovedí a upravujte časové limity
+1. **Združovanie pripojení**: Pri viacerých požiadavkách používajte objekty relácie
+2. **Asynchrónne operácie**: Využívajte asyncio na súbežné požiadavky
+3. **Ukladanie do vyrovnávacej pamäte**: V prípade potreby ukladajte odpovede modelu do vyrovnávacej pamäte
+4. **Monitorovanie**: Sledujte časy odozvy a podľa potreby upravujte časové limity
 
-## Výsledky učenia
+## Čo sa naučíte
 
 Po dokončení tejto ukážky budete rozumieť:
 - Priamej integrácii REST API s Foundry Local
-- Vzorom implementácie vlastného HTTP klienta
-- Produkčnému spracovaniu chýb a monitorovaniu
+- Vzorom implementácie vlastného klienta HTTP
+- Ošetrovaniu chýb a monitorovaniu pripraveným na produkčné použitie
 - Architektúre služby Microsoft Foundry Local
-- Technikám optimalizácie výkonu pre lokálne AI služby
+- Technikám optimalizácie výkonu lokálnych služieb AI
 
 ## Ďalšie kroky
 
-- Preskúmajte Ukážku 08: Chat aplikácia pre Windows 11
-- Vyskúšajte Ukážku 09: Orchestrácia viacerých agentov
-- Naučte sa Ukážku 10: Foundry Local ako integrácia nástrojov
+- Preskúmajte ukážku 08: Chatovacia aplikácia pre Windows 11
+- Vyskúšajte ukážku 09: Orchestrácia viacerých agentov
+- Pozrite si ukážku 10: Foundry Local ako integrácia nástrojov
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

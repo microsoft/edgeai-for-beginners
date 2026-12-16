@@ -10,7 +10,7 @@ AI Toolkit за Visual Studio Code преодолява тази разлика,
 
 ## Обзор
 
-AI Toolkit за Visual Studio Code е мощно разширение, което улеснява разработката на агенти и създаването на AI приложения. Инструментът предоставя комплексни възможности за изследване, оценка и внедряване на AI модели от широка гама доставчици — включително Anthropic, OpenAI, GitHub, Google — като поддържа и изпълнение на локални модели чрез ONNX и Ollama.
+AI Toolkit for Visual Studio Code е мощно разширение, което улеснява разработването на агенти и създаването на приложения с изкуствен интелект. Инструментариумът предоставя цялостни възможности за проучване, оценяване и внедряване на AI модели от доставчици като Microsoft Foundry Models, Anthropic, OpenAI и Google, като същевременно поддържа локално изпълнение на модели с помощта на ONNX и Ollama.
 
 Това, което отличава AI Toolkit, е неговият цялостен подход към целия жизнен цикъл на AI разработката. За разлика от традиционните инструменти, които се фокусират върху отделни аспекти, AI Toolkit предлага интегрирана среда, която покрива откриването на модели, експерименти, разработката на агенти, оценката и внедряването — всичко в добре познатата среда на VS Code.
 
@@ -53,10 +53,10 @@ AI Toolkit за Visual Studio Code е мощно разширение, коет�
 ## Основни функции за разработка на Edge AI
 
 ### 1. Каталог и откриване на модели
-- **Многодоставъчна поддръжка**: Преглеждайте и достъпвайте AI модели от Anthropic, OpenAI, GitHub, Google и други доставчици
-- **Локална интеграция на модели**: Оптимизирано откриване на ONNX и Ollama модели за edge внедряване
-- **GitHub модели**: Директна интеграция с хостинг на модели в GitHub за опростен достъп
-- **Сравнение на модели**: Сравнете модели един до друг, за да намерите оптималния баланс предвид ограниченията на edge устройствата
+- **Поддръжка на множество доставчици**: Разглеждайте и използвайте AI модели от Microsoft Foundry Models, Anthropic, OpenAI, Google и други доставчици
+- **Интеграция на локални модели**: Опростено откриване на ONNX и Ollama модели за внедряване на периферни устройства
+- **Microsoft Foundry Models**: Свързвайте се с внедрени модели чрез крайна точка на проект във Foundry и API ключ или удостоверяване с Microsoft Entra
+- **Сравнение на модели**: Сравнявайте модели един до друг, за да откриете оптималния баланс за ограниченията на периферните устройства
 
 ### 2. Интерактивен Playground
 - **Интерактивна тестова среда**: Бързи експерименти с възможностите на моделите в контролирана среда
@@ -190,11 +190,11 @@ AI Toolkit за Visual Studio Code е мощно разширение, коет�
 - **Инструменти за хардуерно ускорение**: CUDA, OpenVINO или платформа-специфични ускорители
 
 ### Начална конфигурация
-1. **Активиране на разширението**: Отворете VS Code и проверете дали AI Toolkit се показва в лентата с дейности
-2. **Настройка на доставчици на модели**: Конфигурирайте достъп до GitHub, OpenAI, Anthropic или други доставчици на модели
-3. **Локална среда**: Настройте Python средата и инсталирайте необходимите пакети
-4. **Хардуерно ускорение**: Конфигурирайте GPU/NPU ускорение ако е налично
-5. **Интеграция MCP**: Настройте Model Context Protocol сървъри, ако е необходимо
+1. **Активиране на разширението**: Отворете VS Code и проверете дали AI Toolkit се показва в лентата за дейности
+2. **Настройка на доставчик на модели**: Конфигурирайте достъпа до модели на Microsoft Foundry, OpenAI, Anthropic или други доставчици на модели
+3. **Локална среда**: Настройте среда на Python и инсталирайте необходимите пакети
+4. **Хардуерно ускорение**: Конфигурирайте GPU/ускорение с NPU, ако е налично
+5. **Интеграция с MCP**: Настройте сървъри на Model Context Protocol, ако е необходимо
 
 ### Контролен списък за първоначална настройка
 - [ ] AI Toolkit разширението е инсталирано и активирано
@@ -208,27 +208,64 @@ AI Toolkit за Visual Studio Code е мощно разширение, коет�
 
 ### Бързо ръководство за започване
 
-Препоръчваме да започнете с модели, хоствани от GitHub, за най-гладко преживяване:
+Microsoft Foundry Models е препоръчваният път за използване на облачни модели в това ръководство. GitHub Models прекрати работа на 30 юли 2026 г., така че неговата среда за експериментиране, каталогът и API за инференция вече не са достъпни. Вместо това използвайте крайната точка на проекта във Foundry и API ключ или удостоверяване с Microsoft Entra.
 
-1. **Инсталация**: Следвайте [ръководството за инсталация](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup), за да настроите AI Toolkit за вашето устройство
-2. **Откриване на модели**: От дървото на разширението изберете **CATALOG > Models** за разглеждане на наличните модели
-3. **GitHub модели**: Започнете с модели, хоствани от GitHub за оптимална интеграция
-4. **Тестване в Playground**: От всяка карта на модел изберете **Try in Playground**, за да започнете експериментиране с възможностите на модела
+1. **Инсталиране**: Следвайте [ръководството за инсталиране](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup) за да настроите AI Toolkit за вашето устройство
+2. **Откриване на модели**: От изгледа с дървовидната структура на разширението изберете **КАТАЛОГ > Модели** за да разгледате наличните модели
+3. **Свързване с Foundry**: В изгледа „Чат“ изберете **Управление на езиковите модели**, изберете **Добавяне на модели** > **Azure**, и въведете крайната точка на проекта Foundry и API ключа, както е описано в ръководството за миграция.
+4. **Тестване в Playground**: От всяка карта на модел изберете **Изпробвайте в Playground** за да започнете да експериментирате с възможностите на модела
+
+Крайната точка на проекта Foundry и крайната точка на ресурса, съвместима с OpenAI, са различни URL адреси. Крайната точка на проекта има вида `https://<resource>.services.ai.azure.com/api/projects/<project>` и се използва с SDK за проекти на Foundry. Вместо това OpenAI SDK се свързва към `https://<resource>.openai.azure.com/openai/v1/`.
+
+Например SDK за проект на Foundry може да използва удостоверяване с Microsoft Entra:
+
+```python
+import os
+from azure.ai.projects import AIProjectClient
+from azure.identity import DefaultAzureCredential
+
+project = AIProjectClient(
+    endpoint=os.environ["PROJECT_ENDPOINT"],
+    credential=DefaultAzureCredential(),
+)
+openai = project.get_openai_client()
+```
+
+За приложения, които използват директно OpenAI SDK, задайте `model` на името на внедряването. Задайте `AZURE_INFERENCE_CREDENTIAL` на API ключа за Foundry или вместо това използвайте доставчик на токени за Microsoft Entra.
+
+**Политика за преглед на разгръщането:** Този преглед изисква поне осем месеца оставащ срок, считано от 12 декември 2026 г. Разгръщайте само точно съвпадащ GA модел на Microsoft Foundry/версия/предложение/регион, когато официалните данни за жизнения цикъл показват, че той няма да бъде обявен за остарял преди 12 август 2027 г. Проверете актуалния [график за извеждане от употреба на модели на Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) и [наличност на региона](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability). Дата за извеждане от употреба след крайния срок не доказва, че датата на обявяване за остарял е по-късна. Ако източниците не потвърждават изисквания период, оставете разгръщането като заместител и не твърдете, че то отговаря на изискванията.
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://<resource>.openai.azure.com/openai/v1/",
+    api_key=os.environ["AZURE_INFERENCE_CREDENTIAL"],
+)
+
+response = client.chat.completions.create(
+    model="<deployment-name>",
+    messages=[{"role": "user", "content": "Hello!"}],
+)
+print(response.choices[0].message.content)
+```
+
+Това запазва познатия работен процес с OpenAI SDK: крайната точка на ресурса идентифицира ресурса на Foundry, променливата на средата предоставя ключа, а `model` задава името на внедряването. За подробности относно миграцията вижте [Мигриране от GitHub Models към Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models), [Първи стъпки с Microsoft Foundry SDK](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code), както и [Мигриране към OpenAI SDK](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration).
 
 ### Стъпка по стъпка разработка на Edge AI
 
 #### Стъпка 1: Изследване и избор на модел
-1. Отворете изгледа на AI Toolkit в лентата с дейности на VS Code
-2. Разгледайте каталога с модели за подходящи за edge внедряване модели
-3. Филтрирайте по доставчик (GitHub, ONNX, Ollama) според вашите edge изисквания
-4. Използвайте **Try in Playground**, за да тествате възможностите на моделите незабавно
+1. Отворете изгледа AI Toolkit в лентата за дейности на VS Code
+2. Разгледайте каталога с модели, за да намерите модели, подходящи за внедряване на периферни устройства
+3. Филтрирайте по доставчик (Microsoft Foundry Models, ONNX, Ollama) според вашите изисквания за периферни устройства
+4. Използвайте **Изпробвайте в Playground** за да тествате незабавно възможностите на модела
 
 #### Стъпка 2: Разработка на агенти
 1. Използвайте **Prompt (Agent) Builder**, за да създавате AI агенти, оптимизирани за edge
 2. Генерирайте начални подсказки с естествен език
 3. Итерирайте и усъвършенствайте подсказките на база отговорите на моделите
 4. Интегрирайте MCP инструменти за разширени възможности на агентите
-
 
 #### Стъпка 3: Тестване и Оценка
 1. Използвайте **Bulk Run** за тестване на множество заявки при избрани модели
@@ -260,8 +297,9 @@ AI Toolkit за Visual Studio Code е мощно разширение, коет�
 Предварителни изисквания
 
 - Visual Studio Code
-- AI Toolkit за Visual Studio Code
-- Токен за лично достъп от GitHub с подробен контрол (PAT)
+- AI Toolkit for Visual Studio Code
+- Крайна точка на проекта в Microsoft Foundry
+- API ключ за Foundry или удостоверяване чрез Microsoft Entra
 - Foundry Local
 
 ## Най-добри практики за разработка на Edge AI
@@ -361,8 +399,13 @@ AI Toolkit за Visual Studio Code е мощно разширение, коет�
 ### Официална документация
 - [Документация за разработчици на AI Toolkit](https://aka.ms/AIToolkit/doc)
 - [Ръководство за инсталиране и настройка](https://code.visualstudio.com/docs/intelligentapps/overview#_install-and-setup)
-- [Документация за VS Code Intelligent Apps](https://code.visualstudio.com/docs/intelligentapps)
-- [Документация за Model Context Protocol (MCP)](https://modelcontextprotocol.io/)
+- [Документация за интелигентни приложения във VS Code](https://code.visualstudio.com/docs/intelligentapps)
+- [Мигриране от GitHub Models към Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/quickstart-github-models)
+- [Крайни точки на Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/endpoints)
+- [График за извеждане от употреба на модели в Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule)
+- [Мигриране от Azure AI Inference SDK към OpenAI SDK](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-inference-to-openai-migration)
+- [Първи стъпки с Microsoft Foundry SDK](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code)
+- [Протокол за контекст на модел (MCP) Документация](https://modelcontextprotocol.io/)
 
 ### Общност и поддръжка
 - [GitHub репозиторий на AI Toolkit](https://github.com/microsoft/vscode-ai-toolkit)
@@ -390,7 +433,7 @@ AI Toolkit за Visual Studio Code е мощно разширение, коет�
 
 ## Заключение
 
-AI Toolkit за Visual Studio Code представлява цялостна платформа за модерна AI разработка, предоставяйки оптимизирани възможности за разработка на агенти, които са особено ценни за приложения на Edge AI. С обширния си каталог от модели, поддържащ доставчици като Anthropic, OpenAI, GitHub и Google, комбиниран с локално изпълнение чрез ONNX и Ollama, инструментариумът предлага необходимата гъвкавост за разнообразни сценарии на разгръщане на ръба.
+AI Toolkit for Visual Studio Code представлява цялостна платформа за съвременна разработка на ИИ, предоставяща опростени възможности за разработване на агенти, които са особено ценни за приложения с Edge AI. С каталог от модели, поддържащ доставчици като Microsoft Foundry Models, Anthropic, OpenAI и Google, в съчетание с локално изпълнение чрез ONNX и Ollama, инструментариумът предлага необходимата гъвкавост за разнообразни сценарии за внедряване на периферни устройства.
 
 Силата на инструмента е в интегрирания му подход — от откриване и експериментиране с модели в Playground до усъвършенствана разработка на агенти с Prompt Builder, обширни възможности за оценка и безпроблемна интеграция с инструменти MCP. За разработчиците на Edge AI това означава бързо прототипиране и тестване на AI агенти преди разгръщане на ръба, с възможност за бърза итерация и оптимизация за среди с ограничени ресурси.
 
