@@ -1,15 +1,15 @@
-# 工作坊範例 - 快速參考卡
+# 工作坊範例－快速參考卡
 
-**最後更新**: 2025年10月8日
+<strong>最後更新日期</strong>: 2025 年 10 月 8 日
 
 ---
 
-## 🚀 快速開始
+## 🚀 快速入門
 
 ```bash
 # 1. Ensure Foundry Local is running
-foundry service status
-foundry model run phi-4-mini
+foundry server status
+foundry run qwen3-0.6b
 
 # 2. Install dependencies
 pip install -r Workshop/requirements.txt
@@ -21,52 +21,55 @@ python -m session01.chat_bootstrap "What is edge AI?"
 
 ---
 
-## 📂 範例概覽
+## 📂 範例總覽
 
-| 課程 | 範例 | 目的 | 時間 |
-|------|------|------|------|
-| 01 | `chat_bootstrap.py` | 基本聊天 + 串流 | ~30秒 |
-| 02 | `rag_pipeline.py` | RAG 與嵌入 | ~45秒 |
-| 02 | `rag_eval_ragas.py` | RAG 評估 | ~60秒 |
-| 03 | `benchmark_oss_models.py` | 模型基準測試 | ~2分鐘 |
-| 04 | `model_compare.py` | SLM vs LLM | ~45秒 |
-| 05 | `agents_orchestrator.py` | 多代理系統 | ~60秒 |
-| 06 | `models_router.py` | 意圖路由 | ~45秒 |
-| 06 | `models_pipeline.py` | 多步驟管道 | ~60秒 |
+| 場次 | 範例 | 用途 | 時間 |
+|---------|--------|---------|------|
+| 01 | `chat_bootstrap.py` | 基本聊天與串流 | ~30 秒 |
+| 02 | `rag_pipeline.py` | 使用嵌入的 RAG | ~45 秒 |
+| 02 | `rag_eval_ragas.py` | RAG 評估 | ~60 秒 |
+| 03 | `benchmark_oss_models.py` | 模型基準測試 | ~2 分鐘 |
+| 04 | `model_compare.py` | 小型語言模型與大型語言模型 | ~45 秒 |
+| 05 | `agents_orchestrator.py` | 多代理系統 | ~60 秒 |
+| 06 | `models_router.py` | 意圖路由 | ~45 秒 |
+| 06 | `models_pipeline.py` | 多步驟管線 | ~60 秒 |
 
 ---
 
 ## 🛠️ 環境變數
 
-### 必需
+### 必要項目
 ```bash
 # Choose model
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
-# Override endpoint (optional)
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Connect to an existing service (optional)
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
+
+# Or bind the local SDK service to a custom port
+set FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Show token usage
 set SHOW_USAGE=1
 ```
 
-### 特定課程
+### 依場次設定
 ```bash
 # Session 02: RAG
 set RAG_QUESTION="What is local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 
 # Session 03: Benchmarking
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 set BENCH_STREAM=1
 
 # Session 04: Comparison
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 
 # Session 05: Agents
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_QUESTION="Why use edge AI?"
 
 # Session 06: Pipeline
@@ -98,35 +101,35 @@ python scripts/test_samples.py --verbose
 ### 連線錯誤
 ```bash
 # Check Foundry Local
-foundry service status
+foundry server status
 
 # Start if needed
-foundry service start
-foundry model run phi-4-mini
+foundry server start
+foundry run qwen3-0.6b
 ```
 
 ### 匯入錯誤
 ```bash
 # Install missing dependencies
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 
 # Or install all
 pip install -r Workshop/requirements.txt
 ```
 
-### 模型未找到
+### 找不到模型
 ```bash
 # List available models
-foundry model ls
+foundry model list
 
 # Download model
-foundry model download phi-4-mini
+foundry model download qwen3-0.6b
 ```
 
-### 性能緩慢
+### 效能緩慢
 ```bash
 # Use smaller model
-set FOUNDRY_LOCAL_ALIAS=qwen2.5-0.5b
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
 # Reduce benchmark rounds
 set BENCH_ROUNDS=1
@@ -148,7 +151,7 @@ text, usage = chat_once(
 )
 ```
 
-### 獲取客戶端
+### 取得用戶端
 ```python
 from workshop_utils import get_client
 
@@ -164,7 +167,7 @@ try:
     manager, client, model_id = get_client(alias)
 except Exception as e:
     print(f"[ERROR] Failed: {e}")
-    print("[INFO] Check: foundry service status")
+    print("[INFO] Check: foundry server status")
     sys.exit(1)
 ```
 
@@ -186,12 +189,13 @@ for chunk in stream:
 ## 📊 模型選擇
 
 | 模型 | 大小 | 最適用途 | 速度 |
-|------|------|----------|------|
+|-------|------|----------|-------|
 | `qwen2.5-0.5b` | 0.5B | 快速分類 | ⚡⚡⚡ |
-| `qwen2.5-coder-0.5b` | 0.5B | 快速代碼生成 | ⚡⚡⚡ |
-| `gemma-2-2b` | 2B | 創意寫作 | ⚡⚡ |
-| `phi-3.5-mini` | 3.5B | 代碼、重構 | ⚡⚡ |
-| `phi-4-mini` | 4B | 通用、摘要 | ⚡⚡ |
+| `qwen2.5-coder-0.5b` | 0.5B | 快速程式碼生成 | ⚡⚡⚡ |
+| `qwen3-1.7b` | 1.7B | 創意寫作 | ⚡⚡ |
+| `phi-3.5-mini` | 3.5B | 程式碼、重構 | ⚡⚡ |
+| `qwen3-0.6b` | 0.6B | 一般用途、摘要 | ⚡⚡⚡ |
+| `phi-4-mini` | 4B | 一般用途、摘要 | ⚡⚡ |
 | `qwen2.5-7b` | 7B | 複雜推理 | ⚡ |
 
 ---
@@ -199,37 +203,37 @@ for chunk in stream:
 ## 🔗 資源
 
 - **SDK 文件**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- **快速參考**: `Workshop/FOUNDRY_SDK_QUICKREF.md`
+- <strong>快速參考</strong>: `Workshop/FOUNDRY_SDK_QUICKREF.md`
 
 ---
 
 ## 💡 提示
 
-1. **緩存客戶端**: `workshop_utils` 為您緩存
-2. **使用較小的模型**: 測試時先使用 `qwen2.5-0.5b`
-3. **啟用使用統計**: 設置 `SHOW_USAGE=1` 以追蹤 token 使用情況
-4. **批量處理**: 依次處理多個提示
-5. **降低 max_tokens**: 減少延遲以獲得快速響應
+1. <strong>快取用戶端</strong>: `workshop_utils` 會為您快取
+2. <strong>使用較小的模型</strong>: 先從 `qwen3-0.6b` 開始測試
+3. <strong>啟用使用量統計</strong>: 設定 `SHOW_USAGE=1` 以追蹤權杖
+4. <strong>批次處理</strong>: 依序處理多個提示
+5. **降低 max_tokens**: 可降低延遲，快速回應
 
 ---
 
 ## 🎯 範例工作流程
 
-### 測試所有內容
+### 測試所有項目
 ```bash
 python scripts/validate_samples.py
 python scripts/test_samples.py --quick
 ```
 
-### 基準測試模型
+### 模型基準測試
 ```bash
 cd samples
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 python -m session03.benchmark_oss_models
 ```
 
-### RAG 管道
+### RAG 管線
 ```bash
 cd samples
 set RAG_QUESTION="What is RAG?"
@@ -245,18 +249,18 @@ python -m session05.agents_orchestrator
 
 ---
 
-**快速幫助**: 從 `samples` 目錄運行任何範例並使用 `--help`，或查看文檔字符串:
+<strong>快速說明</strong>: 使用 `--help` 目錄中的 `samples` 執行任何範例，或查看文件字串：
 ```bash
 python -c "import session01.chat_bootstrap; help(session01.chat_bootstrap)"
 ```
 
 ---
 
-**所有範例已於2025年10月更新，採用 Foundry Local SDK 最佳實踐** ✨
+**所有範例均於 2025 年 10 月更新，遵循 Foundry Local SDK 最佳實務** ✨
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們致力於提供準確的翻譯，請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵信息，建議使用專業人工翻譯。我們對因使用此翻譯而產生的任何誤解或誤釋不承擔責任。
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

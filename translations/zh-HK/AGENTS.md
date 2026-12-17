@@ -1,49 +1,49 @@
 # AGENTS.md
 
-> **初學者貢獻 EdgeAI 的開發者指南**
+> **EdgeAI for Beginners 開發者貢獻指南**
 > 
-> 本文件為開發者、AI代理及貢獻者提供全面的資訊，涵蓋設置、開發流程、測試及最佳實踐。
+> 本文為在此存放庫工作的開發者、AI 代理程式及貢獻者提供全面資訊，涵蓋環境設定、開發工作流程、測試及最佳實務。
 > 
-> **最後更新日期**：2025年10月30日 | **文件版本**：3.0
+> <strong>最後更新日期</strong>: 2026 年 12 月 12 日 | <strong>文件版本</strong>: 3.1
 
 ## 目錄
 
-- [項目概述](../..)
-- [倉庫結構](../..)
-- [先決條件](../..)
-- [設置指令](../..)
-- [開發流程](../..)
-- [測試說明](../..)
-- [代碼風格指南](../..)
-- [拉取請求指南](../..)
-- [翻譯系統](../..)
-- [Foundry Local 集成](../..)
-- [構建與部署](../..)
-- [常見問題及故障排除](../..)
-- [其他資源](../..)
-- [項目特定備註](../..)
-- [獲取幫助](../..)
+- [專案概覽](#project-overview)
+- [存放庫結構](#repository-structure)
+- [先決條件](#prerequisites)
+- [設定指令](#setup-commands)
+- [開發工作流程](#development-workflow)
+- [測試指引](#testing-instructions)
+- [程式碼風格指引](#code-style-guidelines)
+- [Pull Request 指引](#pull-request-guidelines)
+- [翻譯系統](#translation-system)
+- [Foundry Local 整合](#foundry-local-integration)
+- [建置及部署](#build-and-deployment)
+- [常見問題及疑難排解](#common-issues-and-troubleshooting)
+- [其他資源](#additional-resources)
+- [專案專屬備註](#project-specific-notes)
+- [取得協助](#getting-help)
 
-## 項目概述
+## 專案概覽
 
-EdgeAI for Beginners 是一個全面的教育性倉庫，旨在教授使用小型語言模型（SLM）進行邊緣AI開發。課程涵蓋EdgeAI基礎知識、模型部署、優化技術及使用Microsoft Foundry Local和各種AI框架進行生產級實現。
+EdgeAI for Beginners 是一個全面的教育存放庫，透過 Small Language Models (（SLM）)教授 Edge AI 開發。課程涵蓋 EdgeAI 基礎知識、模型部署、最佳化技術，以及使用 Microsoft Foundry Local 和各種 AI 架構進行可供正式環境使用的實作。
 
-**核心技術：**
-- Python 3.8+（AI/ML範例的主要語言）
-- .NET C#（AI/ML範例）
-- JavaScript/Node.js 與 Electron（桌面應用程式）
+**主要技術:**
+- 一般範例使用 Python 3.8+；Foundry Local SDK 範例使用 Python 3.11+
+- .NET C# (AI/ML 範例)
+- JavaScript/使用 Electron 的 Node.js (桌面應用程式)
 - Microsoft Foundry Local SDK
 - Microsoft Windows ML 
 - VSCode AI Toolkit
 - OpenAI SDK
-- AI框架：LangChain、Semantic Kernel、Chainlit
-- 模型優化：Llama.cpp、Microsoft Olive、OpenVINO、Apple MLX
+- AI 架構：LangChain、Semantic Kernel、Chainlit
+- 模型最佳化：Llama.cpp、Microsoft Olive、OpenVINO、Apple MLX
 
-**倉庫類型：** 教育內容倉庫，包含8個模組及10個全面的範例應用程式
+**存放庫類型:** 教育內容存放庫，包含 8 個模組及 10 個全面的範例應用程式
 
-**架構：** 多模組學習路徑，提供展示邊緣AI部署模式的實用範例
+**架構:** 多模組學習路徑，透過實用範例展示 Edge AI 部署模式
 
-## 倉庫結構
+## 存放庫結構
 
 ```
 edgeai-for-beginners/
@@ -68,36 +68,36 @@ edgeai-for-beginners/
 
 ## 先決條件
 
-### 必需工具
+### 必要工具
 
-- **Python 3.8+** - 用於AI/ML範例及筆記本
-- **Node.js 16+** - 用於Electron範例應用程式
+- **Python 3.11+** - 適用於 Foundry Local SDK 2.5.0 範例；其他範例可能有各自的需求
+- **Node.js 16+** - 適用於 Electron 範例應用程式
 - **Git** - 用於版本控制
-- **Microsoft Foundry Local** - 用於本地運行AI模型
+- **Microsoft Foundry Local** - 用於在本機執行 AI 模型
 
-### 推薦工具
+### 建議使用的工具
 
-- **Visual Studio Code** - 配備Python、Jupyter及Pylance擴展
-- **Windows Terminal** - 提供更好的命令行體驗（Windows用戶）
-- **Docker** - 用於容器化開發（可選）
+- **Visual Studio Code** - 配合 Python、Jupyter 及 Pylance 擴充功能使用
+- **Windows Terminal** - 提供更佳的命令列使用體驗 (Windows 使用者)
+- **Docker** - 用於容器化開發 (（可選）)
 
-### 系統要求
+### 系統需求
 
-- **RAM**：最低8GB，推薦16GB以上以支持多模型場景
-- **存儲**：至少10GB可用空間，用於模型及依賴項
-- **操作系統**：Windows 10/11、macOS 11+ 或 Linux (Ubuntu 20.04+)
-- **硬件**：支持AVX2的CPU；GPU（CUDA、Qualcomm NPU）可選但推薦
+- **RAM**: 最低 8GB；多模型情境建議使用 16GB 或以上
+- <strong>儲存空間</strong>: 模型及相依項目需要 10GB 或以上的可用空間
+- <strong>作業系統</strong>: Windows 10/11、macOS 11+ 或 Linux (Ubuntu 20.04+)
+- <strong>硬件</strong>: 支援 AVX2 的 CPU；GPU (CUDA、Qualcomm NPU) （可選，但建議使用）
 
-### 知識要求
+### 知識先決條件
 
-- 基本的Python編程知識
-- 熟悉命令行界面
-- 理解AI/ML概念（用於範例開發）
-- Git工作流程及拉取請求過程
+- 具備 Python 程式設計基礎知識
+- 熟悉命令列介面
+- 了解 AI/ML 概念 (以便開發範例)
+- Git 工作流程及 pull request 程序
 
-## 設置指令
+## 設定指令
 
-### 倉庫設置
+### 存放庫設定
 
 ```bash
 # Clone the repository
@@ -107,7 +107,7 @@ cd edgeai-for-beginners
 # No build step required - this is primarily an educational content repository
 ```
 
-### Python範例設置（模組08及工作坊範例）
+### Python 範例設定 (Module08 及 Workshop 範例)
 
 ```bash
 # Create and activate virtual environment
@@ -118,7 +118,7 @@ python -m venv .venv
 source .venv/bin/activate
 
 # Install Foundry Local SDK and dependencies
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install additional dependencies for Module08 samples
 cd Module08
@@ -129,7 +129,7 @@ cd ../Workshop
 pip install -r requirements.txt
 ```
 
-### Node.js範例設置（範例08 - Windows聊天應用程式）
+### Node.js 範例設定 (範例 08 - Windows 聊天應用程式)
 
 ```bash
 cd Module08/samples/08
@@ -145,63 +145,78 @@ npm run build
 npm run dist
 ```
 
-### Foundry Local設置
+### Foundry Local 設定
 
-Foundry Local是運行範例所需的工具。請從官方倉庫下載並安裝：
+執行範例需要 Foundry Local。請從官方存放庫下載並安裝：
 
-**安裝：**
-- **Windows**：`winget install Microsoft.FoundryLocal`
-- **macOS**：`brew tap microsoft/foundrylocal && brew install foundrylocal`
-- **手動**：從[發布頁面](https://github.com/microsoft/Foundry-Local/releases)下載
+**安裝:**
+- **Windows**: `winget install Microsoft.FoundryLocal`
+- **macOS**: `brew tap microsoft/foundrylocal && brew install foundrylocal`
+- <strong>手動</strong>: 從以下位置下載 [發行版本頁面](https://github.com/microsoft/Foundry-Local/releases)
 
-**快速開始：**
+**快速入門:**
 ```bash
-# Run your first model (auto-downloads if needed)
-foundry model run phi-4-mini
+# Run a small model in the current Foundry Local catalog
+foundry run qwen3-0.6b
 
 # List available models
-foundry model ls
+foundry model list
 
 # Check service status
-foundry service status
+foundry server status
 ```
 
-**注意**：Foundry Local會自動選擇最適合您硬件的模型版本（CUDA GPU、Qualcomm NPU或CPU）。
+<strong>注意</strong>: Foundry Local 會自動為你的硬件選擇最佳模型變體 (CUDA GPU、Qualcomm NPU 或 CPU).
 
-## 開發流程
+### 正式發佈狀態及 API 指引
+
+- Microsoft 宣佈 Foundry Local 已正式發佈，但不要假設每個 SDK 或工具都處於相同的生命週期階段。截至 2026-12-13，最新的 Python 套件 `foundry-local-sdk` 2.5.0 在 PyPI 上仍被分類為 Alpha；較早的 1.2.4 套件亦被分類為 Alpha。這些範例使用固定版本 2.5.0 套件，但在官方套件中繼資料標明 GA 版本之前，請將其 Python API 描述為 Alpha。
+- Foundry Local CLI 在 Microsoft Learn 上標示為 Preview。最新的 CLI 版本為 `cli-preview-0.14.0`；請將 CLI 指示描述為 Preview，而非 GA。
+- 課程中的 Azure 雲端範例使用已正式推出、與 OpenAI 相容的 Microsoft Foundry Models v1 API。請將基礎 URL 設為 `<resource-endpoint>/openai/v1/`；不要加入有日期的 `api-version` 參數。課程目前不會使用 `azure-ai-projects`，因此不要將它加入為未使用的相依項目。
+- 課程環境中 Python OpenAI 用戶端的最低版本為 `3.68.0`。請確保 requirements 檔案及 notebook 安裝儲存格中的最低版本一致。
+
+官方狀態參考資料：
+
+- [Foundry Local 正式推出公告](https://devblogs.microsoft.com/foundry/foundry-local-ga/)
+- [PyPI 上的 Foundry Local Python SDK](https://pypi.org/project/foundry-local-sdk/)
+- [Foundry Local CLI 參考資料](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+- [Microsoft Foundry Models v1 API 生命週期](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
+- [PyPI 上的 OpenAI Python SDK](https://pypi.org/project/openai/)
+
+## 開發工作流程
 
 ### 內容開發
 
-本倉庫主要包含**Markdown教育內容**。進行更改時：
+此存放庫主要包含 **Markdown 教育內容**. 進行變更時：
 
-1. 編輯適當模組目錄中的`.md`文件
+1. 編輯適當模組目錄中的 `.md` 檔案
 2. 遵循現有的格式模式
-3. 確保代碼範例準確且已測試
-4. 必要時更新相應的翻譯內容（或由自動化處理）
+3. 確保程式碼範例準確並經過測試
+4. 如有需要，更新相應的翻譯內容 (或交由自動化處理)
 
 ### 範例應用程式開發
 
-對於模組08的Python範例（範例01-07, 09-10）：
+對於 Module08 Python 範例 (範例 01-07、09-10):
 ```bash
 cd Module08
 python samples/01/chat_quickstart.py "Test message"
 ```
 
-對於工作坊Python範例：
+對於 Workshop Python 範例：
 ```bash
 cd Workshop/samples/session01
 python chat_bootstrap.py "Test message"
 ```
 
-對於Electron範例（範例08）：
+對於 Electron 範例 (範例 08):
 ```bash
 cd Module08/samples/08
 npm run dev  # Development with hot reload
 ```
 
-### 測試範例應用程式
+### 範例應用程式測試
 
-Python範例沒有自動化測試，但可以通過運行進行驗證：
+Python 範例沒有自動化測試，但可透過執行範例進行驗證：
 ```bash
 # Test basic chat functionality
 python samples/01/chat_quickstart.py "Hello"
@@ -211,7 +226,7 @@ set MODEL=phi-4-mini
 python samples/02/openai_sdk_client.py
 ```
 
-Electron範例有測試基礎設施：
+Electron 範例設有測試基礎架構：
 ```bash
 cd Module08/samples/08
 npm test           # Run unit tests
@@ -219,21 +234,21 @@ npm run test:e2e   # Run end-to-end tests
 npm run lint       # Check code style
 ```
 
-## 測試說明
+## 測試指引
 
 ### 內容驗證
 
-倉庫使用自動化翻譯工作流程。翻譯無需手動測試。
+此存放庫使用自動化翻譯工作流程。翻譯無需手動測試。
 
-**內容更改的手動驗證：**
-1. 通過預覽`.md`文件檢查Markdown渲染
-2. 確保所有鏈接指向有效目標
-3. 測試文檔中包含的代碼片段
-4. 確保圖片正確加載
+**內容變更的手動驗證:**
+1. 預覽以下檔案，檢查 Markdown 呈現效果： `.md` 檔案
+2. 確認所有連結都指向有效的目標
+3. 測試文件中的所有程式碼片段
+4. 檢查圖片是否正確載入
 
 ### 範例應用程式測試
 
-**模組08/範例/08（Electron應用程式）具有全面的測試：**
+**Module08/範例/08 (Electron 應用程式) 設有全面的測試:**
 ```bash
 cd Module08/samples/08
 
@@ -253,7 +268,7 @@ npm run test:e2e
 npm test -- --coverage
 ```
 
-**Python範例需手動測試：**
+**Python 範例應手動測試:**
 ```bash
 # Module08 samples
 python samples/01/chat_quickstart.py "Test prompt"
@@ -270,25 +285,25 @@ python validate_samples.py  # Validate syntax and imports
 python test_samples.py      # Run smoke tests
 ```
 
-## 代碼風格指南
+## 程式碼風格指引
 
-### Markdown內容
+### Markdown 內容
 
-- 使用一致的標題層次結構（# 用於標題，## 用於主要部分，### 用於子部分）
-- 包含帶有語言指定的代碼塊：```python, ```bash, ```javascript
-- 遵循現有的表格、列表及強調格式
-- 保持行可讀性（目標約80-100字符，但不嚴格）
-- 對內部引用使用相對鏈接
+- 使用一致的標題層級 (# 用於標題、 ## 用於主要章節、 ### 用於子章節)
+- 加入指定語言的程式碼區塊： ```python, ```bash、 ```javascript
+- 表格、清單及強調格式遵循現有格式
+- 確保行文易讀 (目標為 ~80-100 個字元，但不作硬性規定)
+- 內部參考使用相對連結
 
-### Python代碼風格
+### Python 程式碼風格
 
-- 遵循PEP 8規範
-- 適當使用類型提示
-- 為函數及類添加文檔字符串
-- 使用有意義的變量名稱
-- 保持函數專注且簡潔
+- 遵循 PEP 8 慣例
+- 適當時使用型別提示
+- 為函式及類別加入 docstring
+- 使用有意義的變數名稱
+- 讓函式維持精簡並專注於單一用途
 
-### JavaScript/Node.js代碼風格
+### JavaScript/Node.js 程式碼風格
 
 ```bash
 # Electron sample follows ESLint configuration
@@ -298,33 +313,33 @@ npm run lint:fix    # Auto-fix style issues
 npm run format      # Format with Prettier
 ```
 
-**主要規範：**
-- 範例08提供了ESLint配置
-- 使用Prettier進行代碼格式化
-- 使用現代ES6+語法
-- 遵循代碼庫中的現有模式
+**主要慣例:**
+- 範例 08 中提供 ESLint 設定
+- 使用 Prettier 格式化程式碼
+- 使用現代 ES6+ 語法
+- 遵循程式碼庫中的現有模式
 
-## 拉取請求指南
+## Pull Request 指引
 
-### 貢獻流程
+### 貢獻工作流程
 
-1. **Fork倉庫**並從`main`創建新分支
-2. **進行更改**，遵循代碼風格指南
-3. **根據上述測試說明進行全面測試**
-4. **使用清晰的消息提交**，遵循常規提交格式
-5. **推送到您的Fork**並創建拉取請求
-6. **回應維護者在審核過程中的反饋**
+1. **Fork 此存放庫** 並從 `main`
+2. <strong>建立新分支</strong> 按照程式碼風格指引進行變更
+3. <strong>徹底測試</strong> 並遵循上述測試指引
+4. <strong>以清晰的訊息提交</strong> 並遵循 Conventional Commits 格式
+5. **推送至你的 fork** 並建立 pull request
+6. <strong>回應</strong> 維護者在審查期間提出的意見
 
-### 分支命名規範
+### 分支命名慣例
 
-- `feature/<module>-<description>` - 用於新功能或內容
-- `fix/<module>-<description>` - 用於修復錯誤
-- `docs/<description>` - 用於文檔改進
-- `refactor/<description>` - 用於代碼重構
+- `feature/<module>-<description>` - 新功能或內容
+- `fix/<module>-<description>` - 錯誤修正
+- `docs/<description>` - 文件改進
+- `refactor/<description>` - 程式碼重構
 
-### 提交消息格式
+### 提交訊息格式
 
-遵循[常規提交](https://www.conventionalcommits.org/)：
+遵循 [Conventional Commits](https://www.conventionalcommits.org/):
 
 ```
 <type>(<scope>): <description>
@@ -334,7 +349,7 @@ npm run format      # Format with Prettier
 [optional footer]
 ```
 
-**示例：**
+**範例:**
 ```
 feat(Module08): add intent-based routing notebook
 docs(AGENTS): update Foundry Local setup instructions
@@ -350,51 +365,51 @@ fix(samples/08): resolve Electron build issue
 [Module08/samples/XX] Description for sample changes
 ```
 
-### 行為準則
+### 行為守則
 
-所有貢獻者必須遵守[Microsoft開源行為準則](https://opensource.microsoft.com/codeofconduct/)。請在貢獻前查看[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。
+所有貢獻者必須遵守 [Microsoft 開源行為守則](https://opensource.microsoft.com/codeofconduct/)。請在貢獻前 [CODE_OF_CONDUCT閱讀 .md](CODE_OF_CONDUCT.md) 。
 
 ### 提交前
 
-**對於內容更改：**
-- 預覽所有修改的Markdown文件
-- 驗證鏈接及圖片是否正常
-- 檢查拼寫及語法錯誤
+**內容變更:**
+- 預覽所有已修改的 Markdown 檔案
+- 確認連結及圖片正常運作
+- 檢查錯字及文法錯誤
 
-**對於範例代碼更改（模組08/範例/08）：**
+**範例程式碼變更 (Module08/範例/08):**
 ```bash
 npm run lint
 npm test
 ```
 
-**對於Python範例更改：**
-- 測試範例是否成功運行
-- 驗證錯誤處理是否正常
-- 檢查與Foundry Local的兼容性
+**Python 範例變更:**
+- 測試範例能否成功執行
+- 確認錯誤處理正常運作
+- 檢查與 Foundry Local 的相容性
 
-### 審核流程
+### 審查流程
 
-- 教育內容更改需審核準確性及清晰度
-- 代碼範例需測試功能性
-- 翻譯更新由GitHub Actions自動處理
+- 教育內容變更會接受準確性及清晰度審查
+- 程式碼範例會進行功能測試
+- 翻譯更新由 GitHub Actions 自動處理
 
 ## 翻譯系統
 
-**重要事項：** 本倉庫使用GitHub Actions進行自動化翻譯。
+**重要:** 此存放庫透過 GitHub Actions 自動翻譯。
 
-- 翻譯存放於`/translations/`目錄（支持50+語言）
-- 通過`co-op-translator.yml`工作流程自動化完成
-- **請勿手動編輯翻譯文件** - 它們將被覆蓋
-- 僅編輯根目錄及模組目錄中的英文源文件
-- 翻譯會在推送到`main`分支時自動生成
+- 翻譯位於 `/translations/` 目錄 (50 多種語言)
+- 透過 `co-op-translator.yml` 工作流程自動處理
+- <strong>請勿手動編輯翻譯檔案</strong> - 這些檔案會被覆寫
+- 只編輯根目錄及模組目錄中的英文來源檔案
+- 翻譯會在推送至 `main` 分支時自動產生
 
-## Foundry Local 集成
+## Foundry Local 整合
 
-大多數模組08範例需要運行Microsoft Foundry Local。
+大部分 Module08 範例都需要 Foundry Local 正在執行。
 
-### 安裝及設置
+### 安裝及設定
 
-**安裝Foundry Local：**
+**安裝 Foundry Local:**
 ```bash
 # Windows
 winget install Microsoft.FoundryLocal
@@ -404,93 +419,97 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**安裝Python SDK：**
+**安裝 Python SDK:**
 ```bash
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-### 啟動Foundry Local
+### 啟動 Foundry Local
 ```bash
-# Start service and run a model (auto-downloads if needed)
-foundry model run phi-3.5-mini
-
-# Or use model aliases for automatic hardware optimization
-foundry model run phi-4-mini
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-coder-0.5b
+# Start the runtime and run a small model from the current catalog
+foundry run qwen3-0.6b
 
 # Check service status
-foundry service status
+foundry server status
 
 # List available models
-foundry model ls
+foundry model list
 ```
 
-### SDK使用（Python）
+### SDK 用法 (Python)
 ```python
-from foundry_local import FoundryLocalManager
-import openai
-
-# Use model alias for automatic hardware optimization
-alias = "phi-4-mini"
-
-# Create manager (auto-starts service and loads model)
-manager = FoundryLocalManager(alias)
-
-# Configure OpenAI client for local Foundry service
-client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+from foundry_local_sdk import (
+    ChatSession,
+    Configuration,
+    FoundryLocalManager,
+    MessageItem,
+    Request,
+    TextItem,
 )
 
-# Use the model
-response = client.chat.completions.create(
-    model=manager.get_model_info(alias).id,
-    messages=[{"role": "user", "content": "Hello!"}]
-)
+FoundryLocalManager.initialize(Configuration(app_name="EdgeAIForBeginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise RuntimeError("The qwen3-0.6b alias is not available in this catalog.")
+model.download()
+model.load()
+
+with ChatSession(model) as session:
+    with Request().add_item(MessageItem.user("Hello!")) as request:
+        with session.process_request(request) as response:
+            for item in response:
+                if isinstance(item, TextItem):
+                    print(item.text)
+
+model.unload()
+manager.close()
 ```
 
-### 驗證Foundry Local
+### 驗證 Foundry Local
 ```bash
 # Service status and endpoint
-foundry service status
+foundry server status
 
-# List loaded models (REST API)
-curl http://localhost:<port>/v1/models
+# List loaded models (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 
-# Note: Port is displayed when running 'foundry service status'
+# Note: Port is displayed when running 'foundry server status'
 ```
 
-### 範例的環境變量
+### 範例的環境變數
 
-大多數範例使用以下環境變量：
+大部分範例都會使用以下環境變數：
 ```bash
 # Foundry Local configuration
-# Note: The SDK (FoundryLocalManager) automatically detects endpoint
-set MODEL=phi-4-mini  # or phi-3.5-mini, qwen2.5-0.5b, qwen2.5-coder-0.5b
-set API_KEY=            # Not required for local usage
+# Model alias used by the local samples
+set MODEL=qwen3-0.6b
+# The in-process SDK does not require an API key. HTTP samples may use a
+# placeholder key when they explicitly start the optional local web service.
+set API_KEY=none
 
-# Manual endpoint (if not using SDK)
-# Port is shown via 'foundry service status'
-set BASE_URL=http://localhost:<port>
+# Optional HTTP endpoint (only for samples using the web service).
+# Replace PORT with the port reported by the running service.
+set BASE_URL=http://localhost:PORT
 
-# For Azure OpenAI fallback (optional)
-set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
-set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
+# Microsoft Foundry project clients use this endpoint with Microsoft Entra ID.
+set FOUNDRY_PROJECT_ENDPOINT=https://your-resource.services.ai.azure.com/api/projects/your-project
+
+# OpenAI-compatible Microsoft Foundry endpoints accept a key or bearer token.
+set AZURE_INFERENCE_CREDENTIAL=your-key-or-token
 ```
 
-**注意**：使用`FoundryLocalManager`時，SDK會自動處理服務發現及模型加載。模型別名（如`phi-3.5-mini`）確保選擇最適合您硬件的版本。
+<strong>注意</strong>: Foundry Local SDK 2.5.0 預設會在程序內執行推論。使用 OpenAI 相容 HTTP 的範例必須明確啟動可選的 Web 服務，並使用該服務回報的 URL。目錄別名及可用變體會因硬件而異，亦可能隨時間變更。Python 套件被分類為 Alpha；CLI 則為 Preview。
 
-## 構建與部署
+## 建置及部署
 
 ### 內容部署
 
-本倉庫主要是文檔內容 - 無需進行構建過程。
+此存放庫主要是文件，因此內容無需建置程序。
 
-### 範例應用程式構建
+### 範例應用程式建置
 
-**Electron應用程式（模組08/範例/08）：**
+**Electron 應用程式 (Module08/範例/08):**
 ```bash
 cd Module08/samples/08
 
@@ -507,42 +526,42 @@ npm run dist
 npm run pack
 ```
 
-**Python範例：**
-無需構建過程 - 範例直接使用Python解釋器運行。
+**Python 範例:**
+無需建置程序，可直接使用 Python 解譯器執行範例。
 
-## 常見問題及故障排除
+## 常見問題及疑難排解
 
-> **提示**：查看[GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues)以了解已知問題及解決方案。
+> <strong>提示</strong>: 查看 [GitHub 問題](https://github.com/microsoft/edgeai-for-beginners/issues) 以了解已知問題及解決方法。
 
-### 嚴重問題（阻塞）
+### 嚴重問題 (阻塞性)
 
-#### Foundry Local未運行
-**問題：** 範例因連接錯誤而失敗
+#### Foundry Local 未有執行
+**問題:** 範例因連線錯誤而無法執行
 
-**解決方案：**
+**解決方法:**
 ```bash
 # Check if service is running
-foundry service status
+foundry server status
 
 # Start service with a model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Or explicitly start service
-foundry service start
+foundry server start
 
 # List loaded models
-foundry model ls
+foundry model list
 
-# Verify via REST API (port shown in 'foundry service status')
-curl http://localhost:<port>/v1/models
+# Verify via REST API (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 ```
 
-### 常見問題（中等）
+### 常見問題 (中等)
 
-#### Python虛擬環境問題
-**問題：** 模組導入錯誤
+#### Python 虛擬環境問題
+**問題:** 模組匯入錯誤
 
-**解決方案：**
+**解決方法:**
 ```bash
 # Ensure virtual environment is activated
 # Windows
@@ -554,10 +573,10 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-#### Electron構建問題
-**問題：** npm安裝或構建失敗
+#### Electron 建置問題
+**問題:** npm install 或建置失敗
 
-**解決方案：**
+**解決方法:**
 ```bash
 cd Module08/samples/08
 # Clean install
@@ -566,25 +585,25 @@ rm -rf node_modules package-lock.json
 npm install
 ```
 
-### 工作流程問題（輕微）
+### 工作流程問題 (輕微)
 
 #### 翻譯工作流程衝突
-**問題：** 翻譯PR與您的更改發生衝突
+**問題:** 翻譯 PR 與你的變更發生衝突
 
-**解決方案：**
-- 僅編輯英文源文件
+**解決方法:**
+- 只編輯英文來源檔案
 - 讓自動化翻譯工作流程處理翻譯
-- 如果發生衝突，在翻譯合併後將`main`合併到您的分支
+- 如發生衝突，請在翻譯合併後將 `main` 合併至你的分支
 
 #### 模型下載失敗
-**問題：** Foundry Local無法下載模型
+**問題:** Foundry Local 無法下載模型
 
-**解決方案：**
+**解決方法:**
 ```bash
 # Check internet connectivity
 # Clear model cache and retry
-foundry model remove <model-alias>
-foundry model run <model-alias>
+foundry cache remove <model-alias>
+foundry run <model-alias>
 
 # Check available disk space (models can be 2-16GB)
 # Verify firewall settings allow downloads
@@ -593,107 +612,109 @@ foundry model run <model-alias>
 ## 其他資源
 
 ### 學習路徑
-- **初學者路徑：** 模組01-02（7-9小時）
-- **中級路徑：** 模組03-04（9-11小時）
-- **高級路徑：** 模組05-07（12-15小時）
-- **專家路徑：** 模組08（8-10小時）
-- **實踐工作坊：** 工作坊材料（6-8小時）
+- **初學者路徑:** 模組 01-02 (7-9 小時)
+- **中級路徑:** 模組 03-04 (9-11 小時)
+- **進階路徑:** 模組 05-07 (12-15 小時)
+- **專家路徑:** 模組 08 (8-10 小時)
+- **實作工作坊:** 工作坊教材 (6-8 小時)
 
-### 核心模組內容
-- **模組01：** EdgeAI基礎知識及實際案例研究
-- **模組02：** 小型語言模型（SLM）家族及架構
-- **模組03：** 本地及雲端部署策略
-- **模組04：** 使用多種框架進行模型優化（Llama.cpp、Microsoft Olive、OpenVINO、Qualcomm QNN、Apple MLX）
-- **模組05：** SLMOps - 生產運營
-- **模組06：** AI代理及函數調用
-- **模組07：** 平台特定實現
-- **模組08：** Foundry Local工具包及10個全面範例
+### 主要模組內容
+- **Module01:** EdgeAI 基礎知識及真實案例研究
+- **Module02:** Small Language Model (（SLM）) 系列及架構
+- **Module03:** 本機及雲端部署策略
+- **Module04:** 使用多種框架進行模型最佳化 (Llama.cpp、Microsoft Olive、OpenVINO、Qualcomm QNN、Apple MLX)
+- **Module05:** SLMOps - 生產環境營運
+- **Module06:** AI 代理及函式呼叫
+- **Module07:** 平台專屬實作
+- **Module08:** Foundry Local 工具組，包含 10 個全面的範例
 
-### 外部依賴項
-- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - 本地AI模型運行時，兼容OpenAI API
-  - [文檔](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-  - [Python SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/python)
+### 外部相依項目
+- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - 與 OpenAI 相容 API 的本機 AI 模型執行階段
+  - [文件](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
+  - [Python SDK 2.5.0](https://github.com/microsoft/Foundry-Local/blob/releases/rel-2.5.0/sdk_v2/python/README.md)
   - [JavaScript SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/javascript)
-- [Llama.cpp](https://github.com/ggml-org/llama.cpp) - 優化框架
-- [Microsoft Olive](https://microsoft.github.io/Olive/) - 模型優化工具包
-- [OpenVINO](https://docs.openvino.ai/) - Intel的優化工具包
+- [Llama.cpp](https://github.com/ggml-org/llama.cpp) - 最佳化框架
+- [Microsoft Olive](https://microsoft.github.io/Olive/) - 模型最佳化工具組
+- [OpenVINO](https://docs.openvino.ai/) - Intel 的最佳化工具組
 
-## 項目特定備註
+## 專案專屬備註
 
-### 模組08範例應用程式
+### Module08 範例應用程式
 
-倉庫包含10個全面的範例應用程式：
+此存放庫包含 10 個全面的範例應用程式：
 
-1. **01-REST聊天快速入門** - 基本OpenAI SDK集成
-2. **02-OpenAI SDK集成** - 高級SDK功能
-3. **03-模型發現及基準測試** - 模型比較工具
-4. **04-Chainlit RAG應用程式** - 檢索增強生成
-5. **05-多代理協調** - 基本代理協作
-6. **06-模型作為工具路由器** - 智能模型路由
-7. **07-直接API客戶端** - 低級API集成
-8. **08-Windows 11聊天應用程式** - 原生Electron桌面應用程式
-9. **09-高級多代理系統** - 複雜代理協作
-10. **10-Foundry 工具框架** - LangChain/Semantic Kernel 整合
+1. **01-REST Chat Quickstart** - 基本 OpenAI SDK 整合
+2. **02-OpenAI SDK Integration** - 進階 SDK 功能
+3. **03-Model Discovery & Benchmarking** - 模型比較工具
+4. **04-Chainlit RAG Application** - 檢索增強生成
+5. **05-Multi-Agent Orchestration** - 基本代理協調
+6. **06-Models-as-Tools Router** - 智能模型路由
+7. **07-Direct API Client** - 低階 API 整合
+8. **08-Windows 11 Chat App** - 原生 Electron 桌面應用程式
+9. **09-Advanced Multi-Agent System** - 複雜的代理協調
+10. **10-Foundry Tools Framework** - LangChain/Semantic Kernel 整合
 
-### 工作坊範例應用
+### 工作坊範例應用程式
 
-工作坊包含 6 個循序漸進的課程，並提供實際應用：
+工作坊包含 6 個循序漸進的環節，並提供實際實作：
 
-1. **課程 01** - 使用 Foundry Local 整合進行聊天啟動
-2. **課程 02** - 使用 RAGAS 進行 RAG 管道和評估
-3. **課程 03** - 開源模型的基準測試
-4. **課程 04** - 模型比較與選擇
-5. **課程 05** - 多代理協作系統
-6. **課程 06** - 模型路由與管道管理
+1. **環節 01** - 使用 Foundry Local 整合來啟動聊天功能
+2. **環節 02** - 使用 RAGAS 建立 RAG 管線及進行評估
+3. **環節 03** - 為開放原始碼模型進行基準測試
+4. **環節 04** - 模型比較及選擇
+5. **環節 05** - 多代理協調系統
+6. **環節 06** - 模型路由及管線管理
 
-每個範例展示了使用 Foundry Local 進行邊緣 AI 開發的不同方面。
+每個範例都展示 Foundry Local 邊緣 AI 開發的不同方面。
 
-### 性能考量
+### 效能考量
 
-- SLMs 已針對邊緣部署進行優化（2-16GB RAM）
-- 本地推理提供 50-500ms 的響應時間
-- 量化技術實現 75% 的大小縮減，並保留 85% 的性能
-- 使用本地模型進行即時對話
+- SLM 經過最佳化，適合邊緣部署 (2-16GB RAM)
+- 本機推論的回應時間為 50-500 毫秒
+- 量化技術可將大小縮減 75%，同時保留 85% 的效能
+- 透過本機模型實現即時對話功能
 
-### 安全性與隱私
+### 安全性及私隱
 
-- 所有處理均在本地進行 - 無需將數據發送至雲端
-- 適用於隱私敏感型應用（如醫療、金融）
-- 符合數據主權要求
-- Foundry Local 完全在本地硬件上運行
+- 所有處理程序均在本機進行，不會將資料傳送至雲端
+- 適用於對私隱敏感的應用程式 (醫療保健、金融)
+- 符合資料主權要求
+- Foundry Local 完全在本機硬件上執行
 
-## 尋求幫助
+## 取得協助
 
 ### 文件
 
-- **主要 README**: [README.md](README.md) - 資料庫概述與學習路徑
-- **學習指南**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - 學習資源與時間表
-- **支援**: [SUPPORT.md](SUPPORT.md) - 如何獲得幫助
-- **安全性**: [SECURITY.md](SECURITY.md) - 報告安全問題
+- **主要 README**: [README.md](README.md) - 存放庫概覽及學習路徑
+- <strong>學習指南</strong>: [STUDY_GUIDE.md](STUDY_GUIDE.md) - 學習資源及時間表
+- <strong>支援</strong>: [SUPPORT.md](SUPPORT.md) - 如何取得協助
+- <strong>安全性</strong>: [SECURITY.md](SECURITY.md) - 回報安全性問題
 
 ### 社群支援
 
-- **GitHub 問題**: [回報錯誤或提出功能需求](https://github.com/microsoft/edgeai-for-beginners/issues)
-- **GitHub 討論**: [提出問題並分享想法](https://github.com/microsoft/edgeai-for-beginners/discussions)
-- **Foundry Local 問題**: [Foundry Local 的技術問題](https://github.com/microsoft/Foundry-Local/issues)
+- **GitHub Issues**: [回報錯誤或提出功能要求](https://github.com/microsoft/edgeai-for-beginners/issues)
+- **GitHub Discussions**: [提出問題及分享想法](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- **Foundry Local Issues**: [Foundry Local 的技術問題](https://github.com/microsoft/Foundry-Local/issues)
 
 ### 聯絡方式
 
-- **維護者**: 請參閱 [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
-- **安全問題**: 按照 [SECURITY.md](SECURITY.md) 中的負責披露流程
+- <strong>維護者</strong>: 請參閱 [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
+- <strong>安全性問題</strong>: 請依照以下文件所述的負責任披露流程 [SECURITY.md](SECURITY.md)
 - **Microsoft 支援**: 如需企業支援，請聯絡 Microsoft 客戶服務
 
 ### 其他資源
 
-- **Microsoft Learn**: [AI 和機器學習學習路徑](https://learn.microsoft.com/training/browse/?products=ai-services)
+- **Microsoft Learn**: [AI 及機器學習學習路徑](https://learn.microsoft.com/training/browse/?products=ai-services)
 - **Foundry Local 文件**: [官方文件](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-- **社群範例**: 查看 [GitHub 討論](https://github.com/microsoft/edgeai-for-beginners/discussions) 了解社群貢獻
+- <strong>社群範例</strong>: 請查看 [GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions) 以了解社群貢獻
 
 ---
 
-**這是一個專注於教學邊緣 AI 開發的教育性資料庫。主要的貢獻模式是改進教育內容以及新增/增強展示邊緣 AI 概念的範例應用。**
+**這是一個以教授 Edge AI 開發為重點的教育存放庫。主要的貢獻方式是改進教育內容，以及新增/展示 Edge AI 概念的範例應用程式.**
 
 ---
 
-**免責聲明**：  
-此文件已使用人工智能翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們致力於提供準確的翻譯，請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要信息，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或誤釋不承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

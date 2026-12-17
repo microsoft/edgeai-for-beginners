@@ -1,94 +1,94 @@
-# 工作坊腳本
+# 工作坊指令碼
 
-此目錄包含用於維護工作坊材料質量和一致性的自動化和支持腳本。
+此目錄包含用於維持工作坊教材質素和一致性的自動化及支援指令碼。
 
 ## 內容
 
-| 文件 | 用途 |
-|------|------|
-| `lint_markdown_cli.py` | 檢查 Markdown 代碼塊中已棄用的 Foundry Local CLI 命令模式。 |
-| `export_benchmark_markdown.py` | 執行多模型延遲基準測試並生成 Markdown + JSON 報告。 |
+| 檔案 | 用途 |
+|------|---------|
+| `lint_markdown_cli.py` | 檢查 Markdown 程式碼圍欄，以阻止已棄用的 Foundry Local CLI 指令模式。 |
+| `export_benchmark_markdown.py` | 執行多模型延遲基準測試，並輸出 Markdown 和 JSON 報告。 |
 
-## 1. Markdown CLI 模式檢查器
+## 1. Markdown CLI 模式檢查工具
 
-`lint_markdown_cli.py` 會掃描所有非翻譯的 `.md` 文件，檢查 **代碼塊內**（``` ... ```）不允許的 Foundry Local CLI 模式。信息性文字仍可提及已棄用的命令以提供歷史背景。
+`lint_markdown_cli.py` 掃描所有非翻譯 `.md` 檔案，找出不允許的 Foundry Local CLI 模式 <strong>圍欄程式碼區塊內</strong> (``` ... ```)。說明文字仍可為歷史背景而提及已棄用的指令。
 
-### 已棄用模式（代碼塊內禁止）
+### 已棄用模式 (在程式碼圍欄內禁止)
 
-檢查器會阻止使用已棄用的 CLI 模式。請使用現代替代方案。
+此檢查工具會阻止已棄用的 CLI 模式。請改用較新的替代方案。
 
-### 必須替換
-| 已棄用 | 替代方案 |
-|--------|----------|
-| `foundry model chat <a> "..."` | `foundry model run <a> --prompt "..."` |
-| `foundry model list --running` | `foundry model list` |
-| `foundry model list --cached` | `foundry cache list` |
-| `foundry model stats` | 基準測試腳本 + 系統工具（`Task Manager`, `nvidia-smi`） |
+### 必須替換的項目
+| 已棄用 | 改用 |
+|------------|-------------|
+| `foundry model chat <a> "..."` | `foundry complete <a> "..."` |
+| `foundry model list` | `foundry model list` |
+| `foundry cache list` | `foundry cache list` |
+| `foundry model stats` | 基準測試指令碼及系統工具 (`Task Manager`, `nvidia-smi`) |
 | `foundry model benchmark` | `samples/session03/benchmark_oss_models.py` |
-| `foundry model list --available` | `foundry model list` |
+| `foundry model list` | `foundry model list` |
 
-### 退出代碼
+### 結束代碼
 | 代碼 | 含義 |
-|------|------|
-| 0 | 未檢測到違規 |
-| 1 | 檢測到一個或多個已棄用模式 |
+|------|---------|
+| 0 | 未偵測到違規項目 |
+| 1 | 找到一個或多個已棄用模式 |
 
-### 本地運行
-從倉庫根目錄（推薦）：
+### 本機執行
+在儲存庫根目錄執行 (建議):
 
 Windows (PowerShell):
 ```powershell
 python Workshop\scripts\lint_markdown_cli.py --verbose
 ```
 
-macOS / Linux:
+macOS / Linux：
 ```bash
 python Workshop/scripts/lint_markdown_cli.py --verbose
 ```
 
-### 預提交鉤子（可選）
+### 提交前掛鈎 (可選)
 ```bash
 echo "python Workshop/scripts/lint_markdown_cli.py" > .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 ```
-此操作會阻止引入已棄用模式的提交。
+這會阻止提交引入已棄用的模式。
 
-### CI 集成
-GitHub Action 工作流（`.github/workflows/markdown-cli-lint.yml`）會在每次推送和拉取請求到 `main` 和 `Reactor` 分支時運行檢查器。失敗的任務必須在合併前修復。
+### CI 整合
+GitHub Action 工作流程 (`.github/workflows/markdown-cli-lint.yml`) 會在每次推送和提取要求時執行檢查工具，以檢查 `main` 和 `Reactor` 分支。合併前必須修正失敗的工作。
 
-### 添加新的已棄用模式
-1. 打開 `lint_markdown_cli.py`。
-2. 將元組 `(regex, suggestion)` 添加到 `DEPRECATED` 列表中。使用原始字符串並在適當位置包含 `\b` 單詞邊界。
-3. 本地運行檢查器以驗證檢測。
+### 新增已棄用模式
+1. 開啟 `lint_markdown_cli.py`.
+2. 新增一個元組 `(regex, suggestion)` 至 `DEPRECATED` 清單。使用原始字串，並在適當位置加入 `\b` 字詞邊界。
+3. 在本機執行檢查工具，以確認能偵測到該模式。
 4. 提交並推送；CI 會強制執行新規則。
 
-示例添加：
+新增範例：
 ```python
 DEPRECATED.append((r"\\bfoundry\\s+experimental\\s+foo\\b", "Remove experimental foo usage"))
 ```
 
-### 允許解釋性提及
-由於僅強制代碼塊，因此可以在敘述文字中安全地描述已棄用的命令。如果您*必須*在代碼塊中顯示它們以進行對比，請添加一個**不使用**三個反引號的代碼塊（例如，縮進或引用）或重寫為偽形式。
+### 容許說明性提及
+由於只會對圍欄程式碼區塊執行檢查，因此你可以在敘述文字中安全地描述已棄用的指令。如果你 <em>必須</em> 在圍欄內展示它們以作對比，請加入一個圍欄區塊 <strong>而不使用</strong> 三個反引號 (例如，縮排或加上引號) 或改寫成偽代碼形式。
 
-### 跳過特定文件（高級）
-如有需要，可將舊版示例包裹在倉庫外的單獨文件中，或在草稿期間重命名為其他擴展名。翻譯副本的有意跳過是自動的（包含 `translations` 的路徑）。
+### 略過特定檔案 (進階)
+如有需要，可在編寫期間將舊版範例放在儲存庫以外的獨立檔案中，或以不同副檔名重新命名。翻譯副本會自動略過 (包含以下內容的路徑 `translations`).
 
 ### 疑難排解
-| 問題 | 原因 | 解決方案 |
-|------|------|----------|
-| 檢查器標記了您更新的行 | 正則表達式過於寬泛 | 使用額外的單詞邊界（`\b`）或錨點縮小模式 |
-| CI 失敗但本地通過 | Python 版本不同或未提交的更改 | 本地重新運行，確保工作樹乾淨，檢查工作流 Python 版本（3.11） |
-| 需要臨時繞過 | 緊急修復 | 修復後立即應用；考慮使用臨時分支和後續 PR（避免添加繞過開關） |
+| 問題 | 原因 | 解決方法 |
+|-------|-------|-----------|
+| 檢查工具標示了你已更新的行 | 正規表示式範圍過廣 | 透過加入額外的字詞邊界收窄模式 (`\b`) 或錨點 |
+| CI 失敗，但本機通過 | Python 版本不同，或有未提交的變更 | 在本機重新執行、確保工作目錄乾淨，並檢查工作流程使用的 Python 版本 (3.11) |
+| 需要暫時繞過檢查 | 緊急修補 | 立即套用修正；可考慮使用臨時分支，並建立後續 PR (避免加入繞過開關) |
 
-### 理由
-保持文檔與*當前*穩定的 CLI 表面一致可避免工作坊中的摩擦，減少學員的困惑，並通過維護的 Python 腳本集中性能測量，而不是使用分散的 CLI 子命令。
+### 原因
+讓文件與 <em>目前</em> 穩定的 CLI 功能保持一致，可避免工作坊運作受阻和學員混淆，並透過持續維護的 Python 指令碼集中進行效能測量，避免 CLI 子指令逐漸偏離。
 
 ---
-作為工作坊質量工具鏈的一部分進行維護。如需增強功能（例如自動修復建議或 HTML 報告生成），請開啟問題或提交 PR。
+作為工作坊質素工具鏈的一部分維護。如需改進 (例如自動修正建議或產生 HTML 報告)，請開啟 issue 或提交 PR。
 
-## 2. 示例驗證腳本
+## 2. 範例驗證指令碼
 
-`validate_samples.py` 驗證所有 Python 示例文件的語法、導入和最佳實踐合規性。
+`validate_samples.py` 驗證所有 Python 範例檔案的語法、匯入項目及最佳實務合規情況。
 
 ### 用法
 ```bash
@@ -105,25 +105,25 @@ python scripts/validate_samples.py --verbose
 python scripts/validate_samples.py --summary
 ```
 
-### 檢查內容
-- ✅ Python 語法有效性
-- ✅ 必需的導入是否存在
-- ✅ 錯誤處理實現（詳細模式）
-- ✅ 類型提示使用（詳細模式）
-- ✅ 函數文檔字符串（詳細模式）
-- ✅ SDK 參考鏈接（詳細模式）
+### 檢查項目
+- ✅ Python 語法有效
+- ✅ 已包含所需匯入項目
+- ✅ 已實作錯誤處理 (詳細模式)
+- ✅ 已使用類型提示 (詳細模式)
+- ✅ 函式文件字串 (詳細模式)
+- ✅ SDK 參考連結 (詳細模式)
 
-### 環境變量
-- `SKIP_IMPORT_CHECK=1` - 跳過導入驗證
-- `SKIP_SYNTAX_CHECK=1` - 跳過語法驗證
+### 環境變數
+- `SKIP_IMPORT_CHECK=1` - 略過匯入驗證
+- `SKIP_SYNTAX_CHECK=1` - 略過語法驗證
 
-### 退出代碼
-- `0` - 所有示例通過驗證
-- `1` - 一個或多個示例未通過
+### 結束代碼
+- `0` - 所有範例均通過驗證
+- `1` - 一個或多個範例驗證失敗
 
-## 3. 示例測試運行器
+## 3. 範例測試執行器
 
-`test_samples.py` 對所有示例進行冒煙測試，以驗證它們是否能正常執行。
+`test_samples.py` 對所有範例執行冒煙測試，以確認它們能正常執行而不會出錯。
 
 ### 用法
 ```bash
@@ -141,65 +141,67 @@ python scripts/test_samples.py --verbose
 ```
 
 ### 先決條件
-- Foundry Local 服務正在運行：`foundry service start`
-- 模型已加載：`foundry model run phi-4-mini`
-- 依賴已安裝：`pip install -r requirements.txt`
+- Foundry Local 服務正在執行： `foundry server start`
+- 模型已載入： `foundry run phi-4-mini`
+- 依賴項目已安裝： `pip install -r requirements.txt`
 
-### 測試內容
-- ✅ 示例能否正常執行且無運行時錯誤
-- ✅ 是否生成所需輸出
-- ✅ 失敗時的正確錯誤處理
-- ✅ 性能（執行時間）
+### 測試項目
+- ✅ 範例可執行而不會出現執行時錯誤
+- ✅ 已產生所需輸出
+- ✅ 失敗時會妥善處理錯誤
+- ✅ 效能 (執行時間)
 
-### 環境變量
+### 環境變數
 - `FOUNDRY_LOCAL_ALIAS=phi-4-mini` - 用於測試的模型
-- `TEST_TIMEOUT=30` - 每個示例的超時時間（秒）
+- `TEST_TIMEOUT=30` - 每個範例的逾時秒數
 
-### 預期失敗
-如果未安裝可選依賴（例如 `ragas`, `sentence-transformers`），某些測試可能會失敗。安裝方式：
+### 預期的失敗情況
+若未安裝可選依賴項目，部分測試可能會失敗 (例如， `ragas`, `sentence-transformers`)。請使用以下指令安裝：
 ```bash
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 ```
 
-### 退出代碼
-- `0` - 所有測試通過
+### 結束代碼
+- `0` - 所有測試均通過
 - `1` - 一個或多個測試失敗
 
-## 4. 基準 Markdown 導出器
+## 4. 基準測試 Markdown 匯出工具
 
-腳本：`export_benchmark_markdown.py`
+指令碼： `export_benchmark_markdown.py`
 
-生成一組模型的可重現性能表。
+為一組模型產生可重現的效能表格。
 
 ### 用法
 ```powershell
 python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b" --prompt "Explain retrieval augmented generation briefly." --rounds 3 --output benchmark_report.md
 ```
 
-### 輸出
-| 文件 | 描述 |
-|------|------|
-| `benchmark_report.md` | Markdown 表格（平均值、p95、每秒令牌數、可選首令牌） |
-| `benchmark_report.json` | 用於差異和歷史記錄的原始指標數組 |
+### 輸出內容
+| 檔案 | 說明 |
+|------|-------------|
+| `benchmark_report.md` | Markdown 表格 (平均值、p95、tokens/秒；可選首個 token) |
+| `benchmark_report.json` | 用於差異比較及記錄歷史的原始指標陣列 |
 
 ### 選項
-| 標誌 | 描述 | 默認值 |
-|------|------|--------|
-| `--models` | 逗號分隔的模型別名 | （必需） |
-| `--prompt` | 每輪使用的提示 | （必需） |
-| `--rounds` | 每個模型的輪次 | 3 |
-| `--output` | Markdown 輸出文件 | `benchmark_report.md` |
-| `--json` | JSON 輸出文件 | `benchmark_report.json` |
-| `--fail-on-empty` | 如果所有基準測試失敗則退出非零 | 關閉 |
+| 旗標 | 說明 | 預設值 |
+|------|-------------|---------|
+| `--models` | 以逗號分隔的模型別名 | (必需) |
+| `--prompt` | 每輪使用的提示 | (必需) |
+| `--rounds` | 每個模型的輪數 | 3 |
+| `--output` | Markdown 輸出檔案 | `benchmark_report.md` |
+| `--json` | JSON 輸出檔案 | `benchmark_report.json` |
+| `--fail-on-empty` | 所有基準測試均失敗時傳回非零結束代碼 | 關閉 |
 
-環境變量 `BENCH_STREAM=1` 添加首令牌延遲測量。
+環境變數 `BENCH_STREAM=1` 會加入首個 token 延遲測量。
 
-### 注意事項
-- 重用 `workshop_utils` 以保持模型啟動和緩存的一致性。
-- 如果從不同的工作目錄運行，腳本會嘗試路徑回退以定位 `workshop_utils`。
-- GPU 比較：運行一次，通過 CLI 配置啟用加速，重新運行並比較 JSON。
+### 備註
+- 重用 `workshop_utils` 以確保模型啟動及快取方式一致。
+- 若從其他工作目錄執行，指令碼會嘗試使用備用路徑來尋找 `workshop_utils`.
+- 如要比較 GPU 效能：先執行一次，透過 CLI 設定啟用加速，再重新執行並比較 JSON 差異。
 
 ---
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們努力確保翻譯的準確性，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵信息，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或誤釋不承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

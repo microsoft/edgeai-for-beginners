@@ -2,265 +2,266 @@
 
 ## 簡介
 
-歡迎來到 Windows Edge AI 開發指南！這是一份全面的指南，幫助您利用 Microsoft 的 Windows AI Foundry 平台，構建基於設備端 AI 的智能應用程式。本指南專為希望將尖端的 Edge AI 功能整合到應用程式中的 Windows 開發者設計，同時充分利用 Windows 硬體加速的優勢。
+歡迎使用 Windows Edge AI 開發指南！本指南將全面引導您使用 Microsoft 的 Windows AI Foundry 平台，建置善用裝置端 AI 強大功能的智慧型應用程式。本指南專為 Windows 開發人員設計，協助您將尖端 Edge AI 功能整合至應用程式，同時充分運用各種 Windows 硬體加速功能。
 
 ### Windows AI 的優勢
 
-Windows AI Foundry 提供了一個統一、可靠且安全的平台，支持完整的 AI 開發生命周期——從模型選擇和微調到優化和部署，涵蓋 CPU、GPU、NPU 和混合雲架構。此平台通過以下方式使 AI 開發更加普及：
+Windows AI Foundry 是一個統一、可靠且安全的平台，支援完整的 AI 開發者生命週期，從模型選擇與微調，到 CPU、GPU、NPU 及混合雲端架構上的最佳化與部署皆涵蓋在內。此平台提供以下功能，讓 AI 開發更加普及：
 
-- **硬體抽象**：可無縫部署於 AMD、Intel、NVIDIA 和 Qualcomm 的晶片上
-- **設備端智能**：完全在本地硬體上運行，保護隱私的 AI
-- **性能優化**：針對 Windows 硬體配置預先優化的模型
-- **企業級準備**：生產級的安全性和合規功能
+- <strong>硬體抽象化</strong>: 可在 AMD、Intel、NVIDIA 和 Qualcomm 晶片上順暢部署
+- <strong>裝置端智慧</strong>: 完全在本機硬體上執行，保護隱私的 AI
+- <strong>效能最佳化</strong>: 針對 Windows 硬體組態預先最佳化的模型
+- <strong>適用於企業</strong>: 企業級安全性與合規性功能
 
-### Windows ML
-Windows 機器學習 (ML) 使 C#、C++ 和 Python 開發者能夠通過 ONNX Runtime 在 Windows PC 上本地運行 ONNX AI 模型，並自動管理不同硬體（CPU、GPU、NPU）的執行提供者。[ONNX Runtime](https://onnxruntime.ai/docs/) 可與 PyTorch、Tensorflow/Keras、TFLite、scikit-learn 和其他框架的模型一起使用。
+### Windows ML 
+Windows Machine Learning (ML) 可讓 C#、C++ 與 Python 開發人員透過 ONNX Runtime，在 Windows 電腦上於本機執行 ONNX AI 模型，並自動管理不同硬體的執行提供者 (CPU、GPU、NPU). [ONNX Runtime](https://onnxruntime.ai/docs/) 可搭配 PyTorch、Tensorflow/Keras、TFLite、scikit-learn 及其他架構的模型使用。
 
-![WindowsML 一個圖示，展示 ONNX 模型通過 Windows ML 到達 NPU、GPU 和 CPU 的過程。](https://learn.microsoft.com/en-us/windows/ai/images/winml-diagram.png)
 
-Windows ML 提供了一個 Windows 全域共享的 ONNX Runtime 副本，以及動態下載執行提供者 (EPs) 的能力。
+![WindowsML 示意圖：ONNX 模型經由 Windows ML 執行，接著使用 NPU、GPU 和 CPU。](https://learn.microsoft.com/en-us/windows/ai/images/winml-diagram.png)
 
-### 為什麼選擇 Windows 作為 Edge AI 平台？
+Windows ML 提供 Windows 全系統共用的 ONNX Runtime 複本，並可動態下載執行提供者 (EP).
 
-**通用硬體支持**  
-Windows ML 提供自動硬體優化，覆蓋整個 Windows 生態系統，確保您的 AI 應用程式無論底層晶片架構如何都能最佳運行。
+### 為什麼選擇 Windows 進行 Edge AI 開發？
 
-**集成 AI 運行時**  
-內建的 Windows ML 推理引擎消除了複雜的設置需求，使開發者能專注於應用程式邏輯，而非基礎設施問題。
+<strong>廣泛支援各種硬體</strong>
+Windows ML 可在整個 Windows 生態系統中自動最佳化硬體，確保 AI 應用程式不論底層晶片架構為何，都能發揮最佳效能。
 
-**Copilot+ PC 優化**  
-專為配備專用神經處理單元 (NPU) 的下一代 Windows 設備設計的 API，提供卓越的性能與功耗比。
+**整合式 AI 執行階段**
+內建的 Windows ML 推論引擎免除複雜的設定需求，讓開發人員能專注於應用程式邏輯，而非基礎架構問題。
 
-**開發者生態系統**  
-豐富的工具，包括 Visual Studio 集成、全面的文檔和範例應用程式，加速開發週期。
+**針對 Copilot+ PC 進行最佳化**
+專為新一代 Windows 裝置設計的 API，這些裝置配備專用神經網路處理器 (NPU) 提供出色的每瓦效能。
+
+<strong>開發人員生態系統</strong>
+提供豐富的工具，包括 Visual Studio 整合、完整的文件及範例應用程式，協助加快開發週期。
 
 ## 學習目標
 
-完成此 Windows Edge AI 開發指南後，您將掌握在 Windows 平台上構建生產級 AI 應用程式的核心技能。
+完成本 Windows Edge AI 開發指南後，您將掌握在 Windows 平台上建置可投入正式環境的 AI 應用程式所需的核心技能。
 
 ### 核心技術能力
 
-**Windows AI Foundry 精通**  
-- 理解 Windows AI Foundry 平台的架構和組件  
-- 掌握 Windows 生態系統中的完整 AI 開發生命周期  
-- 實施設備端 AI 應用程式的安全最佳實踐  
-- 優化應用程式以適應不同的 Windows 硬體配置  
+**精通 Windows AI Foundry**
+- 了解 Windows AI Foundry 平台的架構與元件
+- 熟悉 Windows 生態系統中的完整 AI 開發生命週期
+- 為裝置端 AI 應用程式實作安全性最佳實務
+- 針對不同 Windows 硬體組態最佳化應用程式
 
-**API 集成專業知識**  
-- 精通 Windows AI API，用於文本、視覺和多模態應用程式  
-- 實現 Phi Silica 語言模型集成，用於文本生成和推理  
-- 使用內建的圖像處理 API 部署計算機視覺功能  
-- 使用 LoRA（低秩適應）技術自定義預訓練模型  
+**API 整合專業知識**
+- 精通適用於文字、視覺及多模態應用程式的 Windows AI API
+- 整合 Phi Silica 語言模型，以進行文字生成與推理
+- 使用內建影像處理 API 部署電腦視覺功能
+- 使用 LoRA 自訂預先訓練的模型 (低秩適應) 技術
 
-**Foundry Local 實施**  
-- 瀏覽、評估和部署開源語言模型，使用 Foundry Local CLI  
-- 理解模型優化和量化以進行本地部署  
-- 實現無需網路連接的離線 AI 功能  
-- 管理模型生命周期和生產環境中的更新  
+**Foundry Local 實作**
+- 使用 Foundry Local CLI 瀏覽、評估及部署開放原始碼語言模型
+- 了解本機部署的模型最佳化與量化
+- 實作不需網際網路連線即可運作的離線 AI 功能
+- 在正式環境中管理模型生命週期與更新
 
-**Windows ML 部署**  
-- 使用 Windows ML 將自定義 ONNX 模型引入 Windows 應用程式  
-- 利用 CPU、GPU 和 NPU 架構的自動硬體加速  
-- 實現資源利用率最佳化的實時推理  
-- 為多樣化的 Windows 設備類別設計可擴展的 AI 應用程式  
+**Windows ML 部署**
+- 使用 Windows ML 將自訂 ONNX 模型導入 Windows 應用程式
+- 善用 CPU、GPU 和 NPU 架構的自動硬體加速
+- 以最佳資源使用率實作即時推論
+- 為各種 Windows 裝置類別設計可擴充的 AI 應用程式
 
 ### 應用程式開發技能
 
-**跨平台 Windows 開發**  
-- 使用 .NET MAUI 構建 AI 驅動的應用程式，實現通用 Windows 部署  
-- 將 AI 功能整合到 Win32、UWP 和漸進式 Web 應用程式中  
-- 實現適應 AI 處理狀態的響應式 UI 設計  
-- 使用適當的用戶體驗模式處理異步 AI 操作  
+**跨平台 Windows 開發**
+- 使用 .NET MAUI 建置 AI 驅動的應用程式，部署至各種 Windows 裝置
+- 將 AI 功能整合至 Win32、UWP 和漸進式 Web 應用程式
+- 實作能配合 AI 處理狀態調整的回應式 UI 設計
+- 以完善的使用者體驗模式處理非同步 AI 作業
 
-**性能優化**  
-- 分析和優化不同硬體配置下的 AI 推理性能  
-- 為大型語言模型實現高效的內存管理  
-- 設計能根據可用硬體能力優雅降級的應用程式  
-- 為常用的 AI 操作應用緩存策略  
+<strong>效能最佳化</strong>
+- 分析並最佳化不同硬體組態上的 AI 推論效能
+- 為大型語言模型實作有效率的記憶體管理
+- 設計能依可用硬體功能妥善調整效能的應用程式
+- 為常用的 AI 作業套用快取策略
 
-**生產準備**  
-- 實施全面的錯誤處理和回退機制  
-- 設計 AI 應用程式性能的遙測和監控  
-- 為本地 AI 模型存儲和執行應用安全最佳實踐  
-- 規劃企業和消費者應用程式的部署策略  
+<strong>正式環境就緒</strong>
+- 實作完整的錯誤處理與備援機制
+- 為 AI 應用程式效能設計遙測與監控
+- 為本機 AI 模型的儲存與執行套用安全性最佳實務
+- 為企業與消費者應用程式規劃部署策略
 
-### 商業和策略理解
+### 商業與策略理解
 
-**AI 應用程式架構**  
-- 設計在本地和雲端 AI 處理之間優化的混合架構  
-- 評估模型大小、準確性和推理速度之間的權衡  
-- 規劃在保持隱私的同時實現智能的數據流架構  
-- 實施隨著用戶需求擴展的成本效益 AI 解決方案  
+**AI 應用程式架構**
+- 設計可在本機與雲端 AI 處理之間取得最佳平衡的混合式架構
+- 評估模型大小、準確度與推論速度之間的取捨
+- 規劃能維護隱私並提供智慧功能的資料流程架構
+- 實作可隨使用者需求擴充且符合成本效益的 AI 解決方案
 
-**市場定位**  
-- 理解 Windows 原生 AI 應用程式的競爭優勢  
-- 識別設備端 AI 提供卓越用戶體驗的使用案例  
-- 為 AI 增強的 Windows 應用程式制定市場策略  
-- 將應用程式定位於 Windows 生態系統的優勢  
+<strong>市場定位</strong>
+- 了解 Windows 原生 AI 應用程式的競爭優勢
+- 找出裝置端 AI 能提供更佳使用者體驗的應用情境
+- 為 AI 強化的 Windows 應用程式制定上市策略
+- 讓應用程式善用 Windows 生態系統的優勢
 
 ## Windows App SDK AI 範例
 
-Windows App SDK 提供了全面的範例，展示了 AI 在多種框架和部署場景中的整合。這些範例是理解 Windows AI 開發模式的重要參考。
+Windows App SDK 提供完整的範例，展示如何在多種架構與部署情境中整合 AI。這些範例是了解 Windows AI 開發模式的重要參考。
 
 ### Windows AI Foundry 範例
 
-| 範例 | 框架 | 重點領域 | 主要功能 |
-|------|------|----------|----------|
-| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry/cs-winui) | C# WinUI 3 | Windows AI API 整合 | 完整的 WinUI 應用程式，展示 Windows AI API、ARM64 優化、打包部署 |
+| 範例 | 架構 | 重點領域 | 主要功能 |
+|--------|-----------|------------|-------------|
+| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry/cs-winui) | C# WinUI 3 | Windows AI API 整合 | 完整的 WinUI 應用程式，示範 Windows AI API、ARM64 最佳化及封裝部署 |
 
-**主要技術：**  
-- Windows AI API  
-- WinUI 3 框架  
-- ARM64 平台優化  
-- Copilot+ PC 兼容性  
-- 打包應用程式部署  
+**主要技術:**
+- Windows AI API
+- WinUI 3 架構
+- ARM64 平台最佳化
+- 相容於 Copilot+ PC
+- 封裝應用程式部署
 
-**先決條件：**  
-- 建議使用 Windows 11 和 Copilot+ PC  
-- Visual Studio 2022  
-- ARM64 構建配置  
-- Windows App SDK 1.8.1+  
+**先決條件:**
+- 建議使用搭載 Copilot+ PC 的 Windows 11
+- Visual Studio 2022
+- ARM64 建置組態
+- Windows App SDK 1.8.1 以上版本
 
 ### Windows ML 範例
 
 #### C++ 範例
 
 | 範例 | 類型 | 重點領域 | 主要功能 |
-|------|------|----------|----------|
-| [CppConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | 控制台應用程式 | 基本 Windows ML | EP 探索、命令行選項、模型編譯 |
-| [CppConsoleDesktop.FrameworkDependent](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | 控制台應用程式 | 框架部署 | 共享運行時、更小的部署佔用 |
-| [CppConsoleDesktop.SelfContained](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | 控制台應用程式 | 自包含部署 | 獨立部署，無運行時依賴 |
-| [CppConsoleDll](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | DLL | 庫使用 | WindowsML 在共享庫中的使用，內存管理 |
-| [CppResnetBuildDemo](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | 演示 | ResNet 教程 | 模型轉換、EP 編譯、Build 2025 教程 |
+|--------|------|------------|-------------|
+| [CppConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | 主控台應用程式 | Windows ML 基本功能 | EP 探索、命令列選項、模型編譯 |
+| [CppConsoleDesktop.FrameworkDependent](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | 主控台應用程式 | 架構相依部署 | 共用執行階段、較小的部署大小 |
+| [CppConsoleDesktop.SelfContained](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | 主控台應用程式 | 獨立部署 | 獨立部署，不需執行階段相依項目 |
+| [CppConsoleDll](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | DLL | 程式庫使用方式 | 在共用程式庫中使用 WindowsML、記憶體管理 |
+| [CppResnetBuildDemo](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | 示範 | ResNet 教學課程 | 模型轉換、EP 編譯、Build 2025 教學課程 |
 
 #### C# 範例
 
-**控制台應用程式**
+<strong>主控台應用程式</strong>
 
 | 範例 | 類型 | 重點領域 | 主要功能 |
-|------|------|----------|----------|
-| [CSharpConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | 控制台應用程式 | 基本 C# 整合 | 共享助手使用、命令行界面 |
-| [ResnetBuildDemoCS](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | 演示 | ResNet 教程 | 模型轉換、EP 編譯、Build 2025 教程 |
+|--------|------|------------|-------------|
+| [CSharpConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | 主控台應用程式 | 基本 C# 整合 | 使用共用輔助程式、命令列介面 |
+| [ResnetBuildDemoCS](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | 示範 | ResNet 教學課程 | 模型轉換、EP 編譯、Build 2025 教學課程 |
 
 **GUI 應用程式**
 
-| 範例 | 框架 | 重點領域 | 主要功能 |
-|------|------|----------|----------|
-| [cs-wpf](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-wpf) | WPF | 桌面 GUI | 使用 WPF 界面的圖像分類 |
-| [cs-winforms](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winforms) | Windows Forms | 傳統 GUI | 使用 Windows Forms 的圖像分類 |
-| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winui) | WinUI 3 | 現代 GUI | 使用 WinUI 3 界面的圖像分類 |
+| 範例 | 架構 | 重點領域 | 主要功能 |
+|--------|-----------|------------|-------------|
+| [cs-wpf](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-wpf) | WPF | 桌面 GUI | 使用 WPF 介面進行影像分類 |
+| [cs-winforms](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winforms) | Windows Forms | 傳統 GUI | 使用 Windows Forms 進行影像分類 |
+| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winui) | WinUI 3 | 新式 GUI | 使用 WinUI 3 介面進行影像分類 |
 
 #### Python 範例
 
 | 範例 | 語言 | 重點領域 | 主要功能 |
-|------|------|----------|----------|
-| [SqueezeNetPython](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/python) | Python | 圖像分類 | WinML Python 綁定，批量圖像處理 |
+|--------|----------|------------|-------------|
+| [SqueezeNetPython](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/python) | Python | 影像分類 | WinML Python 繫結、批次影像處理 |
 
-### 範例先決條件
+### 範例的先決條件
 
-**系統要求：**  
-- 運行版本 24H2（build 26100）或更高版本的 Windows 11 PC  
-- Visual Studio 2022，包含 C++ 和 .NET 工作負載  
-- Windows App SDK 1.8.1 或更高版本  
-- Python 3.10-3.13，用於 x64 和 ARM64 設備上的 Python 範例  
+**系統需求:**
+- 執行 24H2 版 Windows 11 的電腦 (組建 26100) 或更新版本
+- 安裝含 C++ 和 .NET 工作負載的 Visual Studio 2022
+- Windows App SDK 1.8.1 或更新版本
+- 在 x64 和 ARM64 裝置上執行 Python 範例需使用 Python 3.10-3.13
 
-**Windows AI Foundry 特定要求：**  
-- 建議使用 Copilot+ PC 以獲得最佳性能  
-- Windows AI 範例的 ARM64 構建配置  
-- 需要包身份（不再支持未打包的應用程式）  
+**Windows AI Foundry 特定需求:**
+- 建議使用 Copilot+ PC，以獲得最佳效能
+- Windows AI 範例需採用 ARM64 建置組態
+- 必須具備套件識別 (不再支援未封裝的應用程式)
 
-### 通用範例工作流程
+### 常見範例工作流程
 
-大多數 Windows ML 範例遵循以下標準模式：
+大多數 Windows ML 範例都遵循以下標準模式：
 
-1. **初始化環境** - 創建 ONNX Runtime 環境  
-2. **註冊執行提供者** - 探索並註冊可用的硬體加速器（CPU、GPU、NPU）  
-3. **加載模型** - 加載 ONNX 模型，可選擇為目標硬體編譯  
-4. **預處理輸入** - 將圖像/數據轉換為模型輸入格式  
-5. **運行推理** - 執行模型並獲得預測結果  
-6. **處理結果** - 應用 softmax 並顯示最高預測結果  
+1. <strong>初始化環境</strong> - 建立 ONNX Runtime 環境
+2. <strong>註冊執行提供者</strong> - 探索並註冊可用的硬體加速器 (CPU、GPU、NPU)
+3. <strong>載入模型</strong> - 載入 ONNX 模型，並可選擇針對目標硬體進行編譯
+4. <strong>預先處理輸入</strong> - 將影像/資料轉換成模型輸入格式
+5. <strong>執行推論</strong> - 執行模型並取得預測結果
+6. <strong>處理結果</strong> - 套用 softmax 並顯示最高分的預測結果
 
-### 使用的模型文件
+### 使用的模型檔案
 
-| 模型 | 用途 | 是否包含 | 備註 |
-|------|------|----------|------|
-| SqueezeNet | 輕量級圖像分類 | ✅ 包含 | 預訓練，隨時可用 |
-| ResNet-50 | 高準確率圖像分類 | ❌ 需要轉換 | 使用 [AI 工具包](https://code.visualstudio.com/docs/intelligentapps/modelconversion) 進行轉換 |
+| 模型 | 用途 | 是否隨附 | 備註 |
+|-------|---------|----------|-------|
+| SqueezeNet | 輕量型影像分類 | ✅ 隨附 | 已預先訓練，可直接使用 |
+| ResNet-50 | 高準確度影像分類 | ❌ 需要轉換 | 使用 [AI Toolkit](https://code.visualstudio.com/docs/intelligentapps/modelconversion) 進行轉換 |
 
-### 硬體支持
+### 硬體支援
 
-所有範例都能自動檢測並利用可用硬體：  
-- **CPU** - 所有 Windows 設備的通用支持  
-- **GPU** - 自動檢測並優化可用的圖形硬體  
-- **NPU** - 在支持的設備（Copilot+ PC）上利用神經處理單元  
+所有範例都會自動偵測並運用可用硬體：
+- **CPU** - 支援所有 Windows 裝置
+- **GPU** - 自動偵測可用的圖形硬體並進行最佳化
+- **NPU** - 利用支援裝置上的神經網路處理器 (Copilot+ PC)
 
-## Windows AI Foundry 平台組件
+## Windows AI Foundry 平台元件
 
 ### 1. Windows AI API
 
-Windows AI API 提供即用型 AI 功能，基於設備端模型，針對 Copilot+ PC 設備進行效率和性能優化，且設置需求極低。
+Windows AI API 提供由裝置端模型驅動的即用型 AI 功能，針對 Copilot+ PC 裝置上的效率與效能進行最佳化，且只需極少的設定。
 
 #### 核心 API 類別
 
-**Phi Silica 語言模型**  
-- 小型但功能強大的語言模型，用於文本生成和推理  
-- 針對實時推理進行優化，功耗極低  
-- 支持使用 LoRA 技術進行自定義微調  
-- 與 Windows 語義搜索和知識檢索集成  
+**Phi Silica 語言模型**
+- 小巧但功能強大的語言模型，可用於文字生成與推理
+- 針對即時推論進行最佳化，耗電量極低
+- 支援使用 LoRA 技術進行自訂微調
+- 與 Windows 語意搜尋及知識擷取整合
 
-**計算機視覺 API**  
-- **文本識別 (OCR)**：高準確率地從圖像中提取文本  
-- **圖像超分辨率**：使用本地 AI 模型提升圖像質量  
-- **圖像分割**：識別並隔離圖像中的特定物體  
-- **圖像描述**：為視覺內容生成詳細的文本描述  
-- **物體擦除**：使用 AI 驅動的修復功能移除圖像中的不需要物體  
+**電腦視覺 API**
+- **文字辨識 (OCR)**: 以高準確度從影像中擷取文字
+- <strong>影像超解析度</strong>: 使用本機 AI 模型放大影像
+- <strong>影像分割</strong>: 識別並隔離影像中的特定物件
+- <strong>影像描述</strong>: 為視覺內容產生詳細的文字描述
+- <strong>物件移除</strong>: 使用 AI 修補技術從影像中移除不需要的物件
 
-**多模態功能**  
-- **視覺-語言整合**：結合文本和圖像理解  
-- **語義搜索**：支持自然語言查詢多媒體內容  
-- **知識檢索**：使用本地數據構建智能搜索體驗  
+<strong>多模態功能</strong>
+- <strong>視覺與語言整合</strong>: 結合文字和影像理解能力
+- <strong>語意搜尋</strong>: 支援以自然語言查詢多媒體內容
+- <strong>知識擷取</strong>: 使用本機資料打造智慧搜尋體驗
 
 ### 2. Foundry Local
 
-Foundry Local 為開發者提供快速訪問 Windows Silicon 上即用型開源語言模型的能力，支持瀏覽、測試、交互和在本地應用程式中部署模型。
+Foundry Local 讓開發人員能快速存取 Windows Silicon 上可立即使用的開放原始碼語言模型，並可瀏覽、測試、互動及將模型部署至本機應用程式。
 
 #### Foundry Local 範例應用程式
 
-[Foundry Local 存儲庫](https://github.com/microsoft/Foundry-Local/tree/main/samples) 提供了多種編程語言和框架的全面範例，展示了各種整合模式和使用案例。
+此 [Foundry Local 存放庫](https://github.com/microsoft/Foundry-Local/tree/main/samples) 提供多種程式語言與架構的完整範例，展示各種整合模式與應用情境。
 
-| 範例 | 語言/框架 | 重點領域 | 主要功能 |
-|------|----------|----------|----------|
-| [dotNET/rag](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag) | C# / .NET | RAG 實施 | 語義內核集成、Qdrant 向量存儲、JINA 嵌入、文檔攝取、流式聊天 |
-| [electron/foundry-chat](https://github.com/microsoft/Foundry-Local/tree/main/samples/electron/foundry-chat) | JavaScript / Electron | 桌面聊天應用程式 | 跨平台聊天、本地/雲模型切換、OpenAI SDK 集成、實時流式傳輸 |
-| [js/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/js/hello-foundry-local) | JavaScript / Node.js | 基本整合 | 簡單的 SDK 使用、模型初始化、基本聊天功能 |
-| [python/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/python/hello-foundry-local) | Python | 基本整合 | Python SDK 使用、流式響應、OpenAI 兼容 API |
-| [rust/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/rust/hello-foundry-local) | Rust | 系統整合 | 低階 SDK 使用、非同步操作、reqwest HTTP 客戶端 |
+| 範例 | 語言/架構 | 重點領域 | 主要功能 |
+|--------|-------------------|------------|-------------|
+| [dotNET/rag](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag) | C# / .NET | RAG 實作 | 整合 Semantic Kernel、Qdrant 向量儲存、JINA 嵌入、文件匯入、串流聊天 |
+| [electron/foundry-chat](https://github.com/microsoft/Foundry-Local/tree/main/samples/electron/foundry-chat) | JavaScript / Electron | 桌面聊天應用程式 | 跨平台聊天、本機與/雲端模型切換、OpenAI SDK 整合、即時串流 |
+| [js/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/js/hello-foundry-local) | JavaScript / Node.js | 基本整合 | 簡易 SDK 使用方式、模型初始化、基本聊天功能 |
+| [python/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/python/hello-foundry-local) | Python | 基本整合 | Python SDK 使用方式、串流回應、相容於 OpenAI 的 API |
+| [rust/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/rust/hello-foundry-local) | Rust | 系統整合 | 低階 SDK 使用方式、非同步作業、reqwest HTTP 用戶端 |
 
-#### 根據使用案例分類的範例
+#### 依應用情境分類的範例
 
 **RAG (檢索增強生成)**
-- **dotNET/rag**: 使用 Semantic Kernel、Qdrant 向量資料庫和 JINA 嵌入的完整 RAG 實現
-- **架構**: 文件導入 → 文本分塊 → 向量嵌入 → 相似性搜索 → 上下文感知回應
-- **技術**: Microsoft.SemanticKernel、Qdrant.Client、BERT ONNX 嵌入、串流聊天完成
+- **dotNET/rag**: 使用 Semantic Kernel、Qdrant 向量資料庫及 JINA 嵌入的完整 RAG 實作
+- <strong>架構</strong>: 文件匯入 → 文字分塊 → 向量嵌入 → 相似度搜尋 → 根據情境提供回應
+- <strong>技術</strong>: Microsoft.SemanticKernel、Qdrant.Client、BERT ONNX 嵌入、串流聊天完成
 
-**桌面應用程式**
-- **electron/foundry-chat**: 支援本地/雲端模型切換的生產級聊天應用程式
-- **功能**: 模型選擇器、串流回應、錯誤處理、跨平台部署
-- **架構**: Electron 主進程、IPC 通訊、安全的預加載腳本
+<strong>桌面應用程式</strong>
+- **electron/foundry-chat**: 可在本機與/雲端模型之間切換的正式環境就緒聊天應用程式
+- <strong>功能</strong>: 模型選取器、串流回應、錯誤處理、跨平台部署
+- <strong>架構</strong>: Electron 主程序、IPC 通訊、安全的預先載入指令碼
 
 **SDK 整合範例**
-- **JavaScript (Node.js)**: 基本模型互動和串流回應
-- **Python**: 使用 OpenAI 相容 API 的非同步串流
-- **Rust**: 使用 reqwest 和 tokio 進行非同步操作的低階整合
+- **JavaScript (Node.js)**: 基本模型互動與串流回應
+- **Python**: 使用相容於 OpenAI 的 API，並搭配非同步串流
+- **Rust**: 使用 reqwest 和 tokio 進行低階整合與非同步作業
 
 #### Foundry Local 範例的先決條件
 
 **系統需求:**
 - 已安裝 Foundry Local 的 Windows 11
-- JavaScript/Electron 範例需要 Node.js v16+
-- C# 範例需要 .NET 8.0+
-- Python 範例需要 Python 3.10+
-- Rust 範例需要 Rust 1.70+
+- JavaScript 需使用 Node.js v16+/Electron 範例
+- C# 需使用 .NET 8.0+# 範例
+- Python 範例需使用 Python 3.10+
+- Rust 範例需使用 Rust 1.70+
 
 **安裝:**
 ```powershell
@@ -272,7 +273,7 @@ foundry --version
 foundry model list
 ```
 
-#### 特定範例的設置
+#### 特定範例的設定
 
 **dotNET RAG 範例:**
 ```powershell
@@ -302,8 +303,8 @@ npm start
 
 **JavaScript/Python/Rust 範例:**
 ```powershell
-# Download model (example with phi-3.5-mini)
-foundry model run phi-3.5-mini
+# Download model (confirmed Windows v2.5.0 small-chat alias)
+foundry run qwen3-0.6b
 
 # Run respective sample
 node src/app.js          # JavaScript
@@ -313,332 +314,332 @@ cargo run               # Rust
 
 #### 主要功能
 
-**模型目錄**
-- 全面收錄經過優化的開源模型
-- 模型針對 CPU、GPU 和 NPU 進行優化，可立即部署
-- 支援熱門模型系列，包括 Llama、Mistral、Phi 和專業領域模型
+<strong>模型目錄</strong>
+- 豐富且經過預先最佳化的開放原始碼模型集合
+- 針對 CPU、GPU 和 NPU 最佳化的模型，可立即部署
+- 支援熱門模型系列，包括 Llama、Mistral、Phi，以及專門領域模型
 
 **CLI 整合**
 - 用於模型管理和部署的命令列介面
-- 自動化優化和量化工作流程
-- 與熱門開發環境和 CI/CD 管道整合
+- 自動化最佳化和量化工作流程
+- 與熱門開發環境和 CI/CD 管線整合
 
-**本地部署**
-- 完全離線操作，無需雲端依賴
-- 支援自訂模型格式和配置
-- 高效的模型服務，具備自動硬體優化功能
+<strong>本機部署</strong>
+- 完全離線運作，不依賴雲端
+- 支援自訂模型格式和設定
+- 透過自動硬體最佳化有效率地提供模型服務
 
 ### 3. Windows ML
 
-Windows ML 是 Windows 上的核心 AI 平台和整合推理運行時，允許開發者高效地在廣泛的 Windows 硬體生態系統中部署自訂模型。
+Windows ML 是 Windows 上的核心 AI 平台和整合式推論執行階段，讓開發人員能在廣泛的 Windows 硬體生態系統中有效率地部署自訂模型。
 
 #### 架構優勢
 
-**通用硬體支援**
-- 自動優化 AMD、Intel、NVIDIA 和 Qualcomm 晶片
+<strong>通用硬體支援</strong>
+- 自動針對 AMD、Intel、NVIDIA 和 Qualcomm 晶片最佳化
 - 支援 CPU、GPU 和 NPU 執行，並可透明切換
-- 硬體抽象層，消除平台特定的優化工作
+- 硬體抽象層可免除平台專屬的最佳化工作
 
-**模型靈活性**
-- 支援 ONNX 模型格式，並可自動從熱門框架轉換
-- 使用生產級效能部署自訂模型
-- 與現有的 Windows 應用程式架構整合
+<strong>模型彈性</strong>
+- 支援 ONNX 模型格式，並可自熱門架構自動轉換
+- 以正式環境等級的效能部署自訂模型
+- 與現有 Windows 應用程式架構整合
 
-**企業整合**
-- 與 Windows 安全性和合規框架相容
+<strong>企業整合</strong>
+- 相容於 Windows 安全性和法規遵循架構
 - 支援企業部署和管理工具
-- 與 Windows 設備管理和監控系統整合
+- 與 Windows 裝置管理和監控系統整合
 
 ## 開發工作流程
 
-### 階段 1: 環境設置與工具配置
+### 階段 1：環境設定與工具組態
 
-**開發環境準備**
+<strong>準備開發環境</strong>
 1. 安裝包含 C++ 和 .NET 工作負載的 Visual Studio 2022
-2. 安裝 Windows App SDK 1.8.1 或更高版本
-3. 配置 Windows AI Foundry CLI 工具
-4. 設置 Visual Studio Code 的 AI Toolkit 擴展
-5. 建立效能分析和監控工具
-6. 確保 ARM64 構建配置以優化 Copilot+ PC
+2. 安裝 Windows App SDK 1.8.1 或更新版本
+3. 設定 Windows AI Foundry CLI 工具
+4. 設定 Visual Studio Code 的 AI Toolkit 擴充功能
+5. 準備效能分析和監控工具
+6. 確保 ARM64 組建組態，以針對 Copilot+ PC 進行最佳化
 
-**範例庫設置**
-1. 克隆 [Windows App SDK Samples repository](https://github.com/microsoft/WindowsAppSDK-Samples)
-2. 導航至 `Samples/WindowsAIFoundry/cs-winui` 以獲取 Windows AI API 範例
-3. 導航至 `Samples/WindowsML` 以獲取全面的 Windows ML 範例
-4. 查看目標平台的 [構建需求](https://learn.microsoft.com/windows/apps/windows-app-sdk/system-requirements)
+<strong>範例存放庫設定</strong>
+1. 複製 [Windows App SDK Samples 存放庫](https://github.com/microsoft/WindowsAppSDK-Samples)
+2. 瀏覽至 `Samples/WindowsAIFoundry/cs-winui` 以查看 Windows AI API 範例
+3. 瀏覽至 `Samples/WindowsML` 以查看完整的 Windows ML 範例
+4. 檢閱 [組建需求](https://learn.microsoft.com/windows/apps/windows-app-sdk/system-requirements) 以確認適用於目標平台的需求
 
-**AI 開發畫廊探索**
-- 探索範例應用程式和參考實現
-- 使用互動演示測試 Windows AI API
-- 查看源代碼以學習最佳實踐和模式
-- 確定與您特定使用案例相關的範例
+**探索 AI Dev Gallery**
+- 探索範例應用程式和參考實作
+- 透過互動式示範測試 Windows AI API
+- 檢閱原始程式碼，了解最佳做法和模式
+- 找出適合特定使用情境的範例
 
-### 階段 2: 模型選擇與整合
+### 階段 2：模型選取與整合
 
-**需求分析**
+<strong>需求分析</strong>
 - 定義 AI 功能的功能需求
-- 確立效能限制和優化目標
-- 評估隱私和安全需求
-- 規劃部署架構和擴展策略
+- 設定效能限制和最佳化目標
+- 評估隱私權和安全性需求
+- 規劃部署架構和擴充策略
 
-**模型評估**
-- 使用 Foundry Local 測試適合您使用案例的開源模型
-- 根據自訂模型需求對 Windows AI API 進行基準測試
-- 評估模型大小、準確性和推理速度之間的權衡
-- 使用選定模型原型化整合方法
+<strong>模型評估</strong>
+- 使用 Foundry Local 測試適用於您使用情境的開放原始碼模型
+- 根據自訂模型需求評測 Windows AI API
+- 評估模型大小、準確度和推論速度之間的取捨
+- 以選定的模型製作整合方式的原型
 
-### 階段 3: 應用程式開發
+### 階段 3：應用程式開發
 
-**核心整合**
-- 實現 Windows AI API 整合，並進行適當的錯誤處理
-- 設計適應 AI 處理工作流程的用戶界面
-- 實現模型推理的緩存和優化策略
-- 添加 AI 運行效能的遙測和監控
+<strong>核心整合</strong>
+- 實作 Windows AI API 整合，並妥善處理錯誤
+- 設計可配合 AI 處理工作流程的使用者介面
+- 為模型推論實作快取和最佳化策略
+- 新增遙測和監控，以追蹤 AI 作業效能
 
-**測試與驗證**
-- 在不同的 Windows 硬體配置上測試應用程式
-- 驗證各種負載條件下的效能指標
-- 實現 AI 功能可靠性的自動化測試
-- 進行用戶體驗測試，檢查 AI 增強功能
+<strong>測試與驗證</strong>
+- 在不同的 Windows 硬體組態上測試應用程式
+- 在各種負載條件下驗證效能指標
+- 為 AI 功能實作自動化測試，確保其可靠性
+- 針對 AI 增強功能進行使用者體驗測試
 
-### 階段 4: 優化與部署
+### 階段 4：最佳化與部署
 
-**效能優化**
-- 在目標硬體配置上分析應用程式效能
-- 優化記憶體使用和模型加載策略
-- 根據可用硬體功能實現自適應行為
-- 為不同的效能場景微調用戶體驗
+<strong>效能最佳化</strong>
+- 分析應用程式在各種目標硬體組態上的效能
+- 最佳化記憶體用量和模型載入策略
+- 根據可用硬體功能實作自適應行為
+- 針對不同的效能情境微調使用者體驗
 
-**生產部署**
-- 打包應用程式，包含適當的 AI 模型依賴項
-- 實現模型和應用程式邏輯的更新機制
-- 配置生產環境的監控和分析
+<strong>正式環境部署</strong>
+- 將應用程式連同必要的 AI 模型相依項目封裝
+- 為模型和應用程式邏輯實作更新機制
+- 為正式環境設定監控和分析
 - 規劃企業和消費者部署的推出策略
 
-## 實際實現範例
+## 實際實作範例
 
-### 範例 1: 智能文件處理應用程式
+### 範例 1：智慧文件處理應用程式
 
-構建一個使用多種 AI 功能處理文件的 Windows 應用程式：
+建置 Windows 應用程式，運用多項 AI 功能處理文件：
 
-**使用技術:**
-- Phi Silica 用於文件摘要和問答
-- OCR API 用於從掃描文件中提取文本
-- 圖像描述 API 用於圖表和圖形分析
-- 自訂 ONNX 模型用於文件分類
+**使用的技術:**
+- 使用 Phi Silica 摘要文件並回答問題
+- 使用 OCR API 從掃描文件擷取文字
+- 使用影像描述 API 分析圖表和示意圖
+- 使用自訂 ONNX 模型分類文件
 
-**實現方法:**
-- 設計具有可插拔 AI 組件的模組化架構
-- 為大型文件批次實現非同步處理
-- 添加進度指示器和長時間運行操作的取消支援
-- 包括敏感文件處理的離線功能
+**實作方式:**
+- 設計可插接 AI 元件的模組化架構
+- 為大型文件批次實作非同步處理
+- 為長時間執行的作業加入進度指示器和取消支援
+- 為敏感文件處理提供離線功能
 
-### 範例 2: 零售庫存管理系統
+### 範例 2：零售庫存管理系統
 
-創建一個適用於零售應用的 AI 驅動庫存系統：
+為零售應用程式建立 AI 驅動的庫存系統：
 
-**使用技術:**
-- 圖像分割用於產品識別
-- 自訂視覺模型用於品牌和類別分類
-- Foundry Local 部署的專業零售語言模型
+**使用的技術:**
+- 使用影像分割識別產品
+- 使用自訂視覺模型分類品牌和類別
+- 使用 Foundry Local 部署專用零售語言模型
 - 與現有 POS 和庫存系統整合
 
-**實現方法:**
-- 構建實時產品掃描的相機整合
-- 實現條碼和視覺產品識別
-- 使用本地語言模型添加自然語言庫存查詢
-- 設計適用於多店部署的可擴展架構
+**實作方式:**
+- 建置相機整合功能，以即時掃描產品
+- 實作條碼和視覺產品辨識
+- 使用本機語言模型新增自然語言庫存查詢
+- 設計可供多家門市部署的可擴充架構
 
-### 範例 3: 醫療文檔助手
+### 範例 3：醫療文件助理
 
-開發一個保護隱私的醫療文檔工具：
+開發保護隱私的醫療文件工具：
 
-**使用技術:**
-- Phi Silica 用於醫療筆記生成和臨床決策支援
-- OCR 用於數字化手寫醫療記錄
-- 通過 Windows ML 部署的自訂醫療語言模型
-- 用於醫療知識檢索的本地向量存儲
+**使用的技術:**
+- 使用 Phi Silica 產生醫療紀錄並提供臨床決策支援
+- 使用 OCR 將手寫醫療紀錄數位化
+- 透過 Windows ML 部署自訂醫療語言模型
+- 使用本機向量儲存體擷取醫療知識
 
-**實現方法:**
-- 確保完全離線操作以保護患者隱私
-- 實現醫學術語驗證和建議
-- 添加符合監管要求的審計日誌
-- 設計與現有電子健康記錄系統的整合
+**實作方式:**
+- 確保完全離線運作，以保護病患隱私
+- 實作醫療術語驗證和建議功能
+- 新增稽核記錄以符合法規要求
+- 設計與現有電子健康紀錄系統的整合
 
-## 效能優化策略
+## 效能最佳化策略
 
 ### 硬體感知開發
 
-**NPU 優化**
-- 設計應用程式以利用 Copilot+ PC 上的 NPU 功能
-- 在無 NPU 的設備上實現優雅的 GPU/CPU 回退
-- 優化模型格式以適應 NPU 特定的加速
+**NPU 最佳化**
+- 設計應用程式以運用 Copilot+ PC 上的 NPU 功能
+- 實作平順的 GPU 備援/在沒有 NPU 的裝置上改用 CPU
+- 針對 NPU 專用加速最佳化模型格式
 - 監控 NPU 使用率和熱特性
 
-**記憶體管理**
-- 實現高效的模型加載和緩存策略
-- 使用記憶體映射來減少大型模型的啟動時間
-- 為資源受限設備設計記憶體友好的應用程式
-- 實現模型量化以優化記憶體使用
+<strong>記憶體管理</strong>
+- 實作有效率的模型載入和快取策略
+- 對大型模型使用記憶體對應，以縮短啟動時間
+- 為資源受限的裝置設計節省記憶體的應用程式
+- 實作模型量化以最佳化記憶體使用
 
-**電池效率**
-- 優化 AI 操作以最小化功耗
-- 根據電池狀態實現自適應處理
-- 為持續的 AI 操作設計高效的背景處理
-- 使用電源分析工具優化能耗
+<strong>電池效率</strong>
+- 最佳化 AI 作業，以盡可能降低耗電量
+- 根據電池狀態實作自適應處理
+- 為持續執行的 AI 作業設計有效率的背景處理
+- 使用電源分析工具最佳化能源使用
 
-### 可擴展性考量
+### 擴充性考量
 
-**多執行緒**
-- 設計執行緒安全的 AI 操作以進行並行處理
-- 實現高效的工作分配以利用可用核心
-- 使用 async/await 模式進行非阻塞 AI 操作
-- 為不同硬體配置規劃執行緒池優化
+<strong>多執行緒</strong>
+- 為並行處理設計具執行緒安全性的 AI 作業
+- 在可用核心之間有效率地分配工作
+- 使用 async/await 模式，以非封鎖方式執行 AI 作業
+- 針對不同硬體組態規劃執行緒集區最佳化
 
-**緩存策略**
-- 為常用的 AI 操作實現智能緩存
-- 設計模型更新的緩存失效策略
-- 為昂貴的預處理操作實現持久緩存
-- 為多用戶場景實現分佈式緩存
+<strong>快取策略</strong>
+- 為常用的 AI 作業實作智慧型快取
+- 為模型更新設計快取失效策略
+- 為成本高昂的前置處理作業使用持續性快取
+- 為多使用者情境實作分散式快取
 
-## 安全性與隱私最佳實踐
+## 安全性和隱私權最佳做法
 
 ### 資料保護
 
-**本地處理**
-- 確保敏感資料不會離開本地設備
-- 為 AI 模型和臨時資料實現安全存儲
-- 使用 Windows 安全功能進行應用程式沙盒化
-- 為存儲的模型和中間處理結果應用加密
+<strong>本機處理</strong>
+- 確保敏感資料絕不離開本機裝置
+- 為 AI 模型和暫存資料實作安全儲存
+- 使用 Windows 安全性功能為應用程式建立沙箱
+- 為儲存的模型和中間處理結果加密
 
-**模型安全性**
-- 在加載和執行之前驗證模型完整性
-- 實現安全的模型更新機制
-- 使用簽名模型以防止篡改
-- 為模型文件和配置應用訪問控制
+<strong>模型安全性</strong>
+- 載入和執行前驗證模型完整性
+- 實作安全的模型更新機制
+- 使用已簽署的模型以防止遭到竄改
+- 為模型檔案和組態套用存取控制
 
-### 合規考量
+### 法規遵循考量
 
-**法規對齊**
+<strong>法規遵循</strong>
 - 設計應用程式以符合 GDPR、HIPAA 和其他法規要求
-- 為 AI 決策過程實現審計日誌
-- 提供 AI 生成結果的透明性功能
-- 允許用戶控制 AI 資料處理
+- 為 AI 決策流程實作稽核記錄
+- 為 AI 產生的結果提供透明度功能
+- 讓使用者能控制 AI 資料處理
 
-**企業安全**
-- 與 Windows 企業安全政策整合
-- 支援通過企業管理工具進行管理部署
-- 為 AI 功能實現基於角色的訪問控制
-- 提供 AI 功能的管理控制
+<strong>企業安全性</strong>
+- 與 Windows 企業安全性原則整合
+- 支援透過企業管理工具進行受管理部署
+- 為 AI 功能實作以角色為基礎的存取控制
+- 為 AI 功能提供系統管理控制項
 
-## 疑難排解與除錯
+## 疑難排解與偵錯
 
 ### 常見開發挑戰
 
-**構建配置問題**
-- 確保 Windows AI API 範例的 ARM64 平台配置
-- 驗證 Windows App SDK 版本相容性 (需要 1.8.1+)
-- 檢查是否正確配置了套件身份 (Windows AI API 所需)
-- 驗證構建工具是否支援目標框架版本
+<strong>組建組態問題</strong>
+- 確保 Windows AI API 範例使用 ARM64 平台組態
+- 確認 Windows App SDK 版本相容性 (需要 1.8.1+)
+- 確認已正確設定套件識別 (Windows AI API 必要條件)
+- 確認組建工具支援目標架構版本
 
-**模型加載問題**
+<strong>模型載入問題</strong>
 - 驗證 ONNX 模型是否與 Windows ML 相容
-- 檢查模型文件的完整性和格式要求
-- 驗證特定模型的硬體能力需求
-- 除錯模型加載期間的記憶體分配問題
-- 確保硬體加速的執行提供者註冊
+- 檢查模型檔案完整性和格式需求
+- 確認特定模型的硬體功能需求
+- 偵錯模型載入期間的記憶體配置問題
+- 確保已註冊硬體加速的執行提供者
 
-**部署模式考量**
-- **自包含模式**: 完全支援，但部署大小較大
-- **框架依賴模式**: 體積較小，但需要共享運行時
-- **未打包應用程式**: 不再支援 Windows AI API
-- 使用 `dotnet run -p:Platform=ARM64 -p:SelfContained=true` 進行自包含 ARM64 部署
+<strong>部署模式考量</strong>
+- <strong>獨立模式</strong>: 完全支援，但部署大小較大
+- <strong>架構相依模式</strong>: 佔用空間較小，但需要共用執行階段
+- <strong>未封裝的應用程式</strong>: Windows AI API 已不再支援
+- 使用 `dotnet run -p:Platform=ARM64 -p:SelfContained=true` 進行獨立 ARM64 部署
 
-**效能問題**
-- 在不同硬體配置上分析應用程式效能
-- 識別 AI 處理管道中的瓶頸
-- 優化資料預處理和後處理操作
-- 實現效能監控和警報
+<strong>效能問題</strong>
+- 分析應用程式在不同硬體組態上的效能
+- 找出 AI 處理管線中的瓶頸
+- 最佳化資料前置處理和後置處理作業
+- 實作效能監控和警示
 
-**整合困難**
-- 使用適當的錯誤處理除錯 API 整合問題
-- 驗證輸入資料格式和預處理要求
-- 徹底測試邊界情況和錯誤條件
-- 實現全面的日誌記錄以除錯生產問題
+<strong>整合困難</strong>
+- 妥善處理錯誤並偵錯 API 整合問題
+- 驗證輸入資料格式和前置處理需求
+- 徹底測試邊界案例和錯誤狀況
+- 實作完整記錄，以偵錯正式環境問題
 
-### 除錯工具與技術
+### 偵錯工具和技巧
 
 **Visual Studio 整合**
-- 使用 AI Toolkit 除錯器進行模型執行分析
-- 實現 AI 操作的效能分析
-- 使用適當的異常處理除錯非同步 AI 操作
-- 使用記憶體分析工具進行優化
+- 使用 AI Toolkit 偵錯工具分析模型執行
+- 為 AI 作業實作效能分析
+- 妥善處理例外狀況，以偵錯非同步 AI 作業
+- 使用記憶體分析工具進行最佳化
 
 **Windows AI Foundry 工具**
-- 利用 Foundry Local CLI 測試和驗證模型
-- 使用 Windows AI API 測試工具進行整合驗證
-- 實現自訂日誌記錄以監控 AI 操作
-- 創建 AI 功能可靠性的自動化測試
+- 運用 Foundry Local CLI 測試和驗證模型
+- 使用 Windows AI API 測試工具驗證整合
+- 為 AI 作業監控實作自訂記錄
+- 建立自動化測試，確保 AI 功能可靠
 
-## 為應用程式未來發展做好準備
+## 讓應用程式面向未來
 
 ### 新興技術
 
-**下一代硬體**
-- 設計應用程式以利用未來的 NPU 功能
-- 規劃更大的模型尺寸和更高的複雜性
-- 實現適應性架構以應對不斷發展的硬體
-- 考慮量子就緒算法以實現未來相容性
+<strong>次世代硬體</strong>
+- 設計應用程式以運用未來的 NPU 功能
+- 為模型規模和複雜度增加做好準備
+- 為持續演進的硬體實作自適應架構
+- 考慮採用量子就緒演算法，以確保未來相容性
 
-**先進的 AI 功能**
-- 為跨更多數據類型的多模態 AI 整合做好準備
-- 規劃多設備之間的實時協作 AI
-- 設計支援聯邦學習功能
-- 考慮邊緣-雲混合智能架構
+**進階 AI 功能**
+- 為跨更多資料類型的多模態 AI 整合做好準備
+- 規劃多裝置之間的即時協作 AI
+- 為聯合式學習功能進行設計
+- 考慮邊緣與雲端混合智慧架構
 
-### 持續學習與適應
+### 持續學習與調適
 
-**模型更新**
-- 實現無縫的模型更新機制
-- 設計應用程式以適應改進的模型功能
-- 規劃與現有模型的向後相容性
-- 實現 A/B 測試以評估模型效能
+<strong>模型更新</strong>
+- 實作順暢的模型更新機制
+- 設計應用程式以適應改良後的模型功能
+- 為現有模型規劃回溯相容性
+- 實作 A/B 測試，以評估模型效能
 
-**功能演進**
-- 設計可容納新 AI 功能的模組化架構
-- 規劃整合新興的 Windows AI API
-- 實現功能標誌以逐步推出功能
-- 設計可適應增強 AI 功能的用戶界面
+<strong>功能演進</strong>
+- 設計可支援新 AI 功能的模組化架構
+- 規劃整合新興 Windows AI API
+- 實作功能旗標，以逐步推出新功能
+- 設計可配合增強 AI 功能調整的使用者介面
 
 ## 結論
 
-Windows Edge AI 開發代表了強大 AI 功能與穩健、安全且可擴展的 Windows 平台的融合。通過掌握 Windows AI Foundry 生態系統，開發者可以創建智能應用程式，提供卓越的用戶體驗，同時保持最高標準的隱私、安全性和效能。
+Windows Edge AI 開發代表強大的 AI 功能與穩健、安全且可擴充的 Windows 平台匯聚一體。透過精通 Windows AI Foundry 生態系統，開發人員可以建立提供卓越使用者體驗的智慧型應用程式，同時維持最高標準的隱私權、安全性和效能。
 
-Windows AI API、Foundry Local 和 Windows ML 的結合，為構建下一代智能 Windows 應用程式提供了無與倫比的基礎。隨著 AI 的不斷發展，Windows 平台確保您的應用程式能夠隨著新興技術的發展而擴展，同時在多樣化的 Windows 硬體生態系統中保持相容性和效能。
+Windows AI API、Foundry Local 和 Windows ML 的組合，為建置新一代智慧型 Windows 應用程式提供了無可比擬的基礎。隨著 AI 持續演進，Windows 平台可確保您的應用程式與新興技術同步擴充，同時在多樣化的 Windows 硬體生態系統中維持相容性和效能。
 
-無論您是在構建消費者應用程式、企業解決方案還是專業行業工具，Windows Edge AI 開發都能讓您創建智能、響應迅速且深度整合的體驗，充分發揮現代 Windows 設備的潛力。
+無論您正在建置消費者應用程式、企業解決方案或專業產業工具，Windows Edge AI 開發都能讓您打造智慧、靈敏且深度整合的體驗，充分發揮現代 Windows 裝置的全部潛力。
 
 ## 其他資源
 
-### 文件與學習
+### 文件與學習資源
 - [Windows AI Foundry 文件](https://learn.microsoft.com/windows/ai/)
-- [Windows AI API 參考](https://learn.microsoft.com/windows/ai/apis/)
-- [開始使用 Windows AI API 構建應用程式](https://learn.microsoft.com/windows/ai/apis/model-setup)
-- [Foundry Local 入門](https://learn.microsoft.com/windows/ai/foundry
-- [Windows ML 概述](https://learn.microsoft.com/windows/ai/new-windows-ml/overview/)
+- [Windows AI API 參考資料](https://learn.microsoft.com/windows/ai/apis/)
+- [開始使用 Windows AI API 建置應用程式](https://learn.microsoft.com/windows/ai/apis/model-setup)
+- [Foundry Local 入門](https://learn.microsoft.com/windows/ai/foundry-local/get-started/)
+- [Windows ML 概觀](https://learn.microsoft.com/windows/ai/new-windows-ml/overview/)
 - [Windows App SDK 系統需求](https://docs.microsoft.com/windows/apps/windows-app-sdk/system-requirements)
-- [Windows App SDK 開發環境設置](https://docs.microsoft.com/windows/apps/windows-app-sdk/set-up-your-development-environment)
+- [Windows App SDK 開發環境設定](https://docs.microsoft.com/windows/apps/windows-app-sdk/set-up-your-development-environment)
 - 
 
-### 範例倉庫與程式碼
+### 範例存放庫和程式碼
 - [Windows App SDK 範例 - Windows AI Foundry](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry)
 - [Windows App SDK 範例 - Windows ML](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML)
 - [ONNX Runtime 推論範例](https://github.com/microsoft/onnxruntime-inference-examples)
-- [Windows App SDK 範例倉庫](https://github.com/microsoft/WindowsAppSDK-Samples)
+- [Windows App SDK Samples 存放庫](https://github.com/microsoft/WindowsAppSDK-Samples)
 
 ### 開發工具
-- [Visual Studio Code 的 AI 工具包](https://learn.microsoft.com/windows/ai/toolkit/)
-- [AI 開發者資源庫](https://learn.microsoft.com/windows/ai/ai-dev-gallery/)
+- [Visual Studio Code 的 AI Toolkit](https://learn.microsoft.com/windows/ai/toolkit/)
+- [AI Dev Gallery](https://learn.microsoft.com/windows/ai/ai-dev-gallery/)
 - [Windows AI 範例](https://learn.microsoft.com/windows/ai/samples/)
 - [模型轉換工具](https://code.visualstudio.com/docs/intelligentapps/modelconversion)
 
@@ -646,20 +647,22 @@ Windows AI API、Foundry Local 和 Windows ML 的結合，為構建下一代智�
 - [Windows ML 文件](https://learn.microsoft.com/windows/ai/new-windows-ml/overview)
 - [ONNX Runtime 文件](https://onnxruntime.ai/docs/)
 - [Windows App SDK 文件](https://docs.microsoft.com/windows/apps/windows-app-sdk/)
-- [回報問題 - Windows App SDK 範例](https://github.com/microsoft/WindowsAppSDK-Samples/issues)
+- [回報問題 - Windows App SDK Samples](https://github.com/microsoft/WindowsAppSDK-Samples/issues)
 
 ### 社群與支援
-- [Windows 開發者社群](https://developer.microsoft.com/en-us/windows/)
+- [Windows 開發人員社群](https://developer.microsoft.com/en-us/windows/)
 - [Windows AI Foundry 部落格](https://blogs.windows.com/windowsdeveloper/)
 - [Microsoft Learn AI 訓練](https://learn.microsoft.com/training/browse/?products=windows&subjects=artificial-intelligence)
 
 ---
 
-*本指南旨在隨著快速發展的 Windows AI 生態系統不斷演進。定期更新以確保與最新平台功能和開發最佳實踐保持一致。*
+*本指南將隨著快速發展的 Windows AI 生態系統持續演進。定期更新可確保內容符合最新的平台功能和開發最佳做法.*
 
-[08. 探索 Microsoft Foundry Local - 完整開發者工具包](../Module08/README.md)
+[08. 動手使用 Microsoft Foundry Local - 完整開發人員工具組](../Module08/README.md)
 
 ---
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵資訊，建議使用專業人工翻譯。我們對因使用此翻譯而產生的任何誤解或錯誤解釋不承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,29 +1,29 @@
 # Foundry Local 作為 API 範例
 
-此範例展示如何使用 Microsoft Foundry Local 作為 REST API 服務，而不依賴 OpenAI SDK。它展示了直接的 HTTP 整合模式，以實現最大程度的控制和自定義。
+此範例使用 Foundry Local v2 Python SDK 載入型錄模型並啟動選用的 HTTP 服務，接著示範直接整合 HTTP 的模式。
 
-## 概述
+## 概覽
 
-基於 Microsoft 官方的 Foundry Local 模式，此範例提供：
-- 與 FoundryLocalManager 的直接 REST API 整合
-- 自定義 HTTP 客戶端實現
+此範例依據 Microsoft 官方的 Foundry Local 模式，提供：
+- 使用 FoundryLocalManager 直接整合 REST API
+- 自訂 HTTP 用戶端實作
 - 模型管理與健康狀態監控
-- 流式和非流式響應處理
-- 適合生產環境的錯誤處理和重試邏輯
+- 串流與非串流回應處理
+- 適用於正式環境的錯誤處理與重試邏輯
 
-## 先決條件
+## 必要條件
 
-1. **Foundry Local 安裝**
+1. **安裝 Foundry Local**
    ```powershell
    # Install from GitHub releases
    winget install Microsoft.FoundryLocal
    ```
 
-2. **Python 依賴項**
+2. **Python 相依套件**
    ```bash
-   pip install foundry-local-sdk requests asyncio aiohttp
+   pip install foundry-local-sdk==2.5.0 requests aiohttp
    ```
-
+   請使用 Python 3.11–3.13，並安裝共用的 Module08 requirements。
 
 ## 架構
 
@@ -37,55 +37,53 @@
 └─────────────────┘    └──────────────────┘    └─────────────────┘
 ```
 
-
 ## 主要功能
 
-### 1. **直接 HTTP 整合**
-- 純 REST API 調用，無需 SDK 依賴
-- 自定義身份驗證和標頭
-- 完全控制請求/響應處理
+### 1. **直接整合 HTTP**
+- 不依賴 SDK 的純 REST API 呼叫
+- 自訂驗證與標頭
+- 完整掌控要求/與回應處理
 
-### 2. **模型管理**
-- 動態模型加載與卸載
-- 健康狀態監控與檢查
-- 性能指標收集
+### 2. <strong>模型管理</strong>
+- 動態載入與卸載模型
+- 健康狀態監控與狀態檢查
+- 效能指標收集
 
-### 3. **生產模式**
-- 帶有指數回退的重試機制
-- 故障容忍的斷路器
-- 全面的日誌記錄與監控
+### 3. <strong>正式環境模式</strong>
+- 搭配指數退避的重試機制
+- 用於容錯的斷路器
+- 完整的記錄與監控
 
-### 4. **靈活的響應處理**
-- 用於實時應用的流式響應
-- 用於高吞吐量場景的批量處理
-- 自定義響應解析與驗證
+### 4. <strong>彈性的回應處理</strong>
+- 適用於即時應用程式的串流回應
+- 適用於高輸送量情境的批次處理
+- 自訂回應剖析與驗證
 
 ## 使用範例
 
 ### 基本 API 整合
 ```python
-from api_client import FoundryAPIClient
+from api_client import CompletionRequest, FoundryAPIClient, ResponseStatus
 
-# Initialize the API client
-client = FoundryAPIClient()
-
-# Simple completion
-response = await client.complete(
-    prompt="Explain quantum computing",
-    model="phi-4-mini",
-    max_tokens=500
-)
-print(response.content)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    response = await client.complete(
+        CompletionRequest(prompt="Explain quantum computing", max_tokens=500)
+    )
+    if response.status != ResponseStatus.SUCCESS:
+        raise RuntimeError(response.error_message)
+    print(response.content)
 ```
 
-### 流式整合
+### 串流整合
 ```python
 # Stream responses for real-time applications
-async for chunk in client.stream_complete(
-    prompt="Write a story about AI",
-    model="phi-4-mini"
-):
-    print(chunk.content, end="", flush=True)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    async for chunk in client.stream_complete(
+        CompletionRequest(prompt="Write a story about AI", stream=True)
+    ):
+        if chunk.status != ResponseStatus.SUCCESS:
+            raise RuntimeError(chunk.error_message)
+        print(chunk.content, end="", flush=True)
 ```
 
 ### 健康狀態監控
@@ -97,8 +95,7 @@ print(f"Active Models: {health.loaded_models}")
 print(f"Memory Usage: {health.memory_usage}")
 ```
 
-
-## 文件結構
+## 檔案結構
 
 ```
 07/
@@ -116,104 +113,98 @@ print(f"Memory Usage: {health.memory_usage}")
     └── test_integration.py   # Integration tests
 ```
 
-
 ## Microsoft Foundry Local 整合
 
-此範例遵循 Microsoft 的官方模式：
+此範例遵循 Foundry Local v2.5.0 Python SDK 模式：
 
-1. **SDK 整合**：使用 `FoundryLocalManager` 進行服務管理
-2. **REST 端點**：直接調用 `/v1/chat/completions` 和其他端點
-3. **身份驗證**：正確處理本地服務的 API 密鑰
-4. **模型管理**：目錄列出、下載和加載模式
-5. **錯誤處理**：Microsoft 推薦的錯誤代碼和響應
+1. **SDK 整合**: 初始化 `Configuration` 並使用 `FoundryLocalManager` 單例
+2. **REST 端點**: 直接呼叫 `/v1/chat/completions` 及其他端點
+3. <strong>驗證</strong>: 使用本機服務 API 金鑰值 `none`
+4. <strong>模型管理</strong>: 透過模型控制代碼查詢型錄、下載、載入及卸載模型
+5. <strong>錯誤處理</strong>: Microsoft 建議的錯誤代碼與回應
 
-## 入門指南
+## 開始使用
 
-1. **安裝依賴項**
+1. <strong>安裝相依套件</strong>
    ```bash
    pip install -r requirements.txt
    ```
 
-2. **運行基本範例**
+2. <strong>執行基本範例</strong>
    ```bash
    python examples/basic_usage.py
    ```
 
-3. **嘗試流式處理**
+3. <strong>試用串流功能</strong>
    ```bash
    python examples/streaming.py
    ```
 
-4. **生產環境設置**
+4. <strong>正式環境設定</strong>
    ```bash
    python examples/production.py
    ```
 
+## 設定
 
-## 配置
+用於自訂的環境變數：
+- `FOUNDRY_MODEL`：要使用的預設模型 (預設值：「qwen3-0.6b」)
+- `FOUNDRY_TIMEOUT`：要求逾時秒數 (預設值：30)
+- `FOUNDRY_RETRIES`：重試次數 (預設值：3)
+- `FOUNDRY_LOG_LEVEL`：記錄層級 (預設值：「INFO」)
 
-用於自定義的環境變數：
-- `FOUNDRY_MODEL`：默認使用的模型（默認值："phi-4-mini"）
-- `FOUNDRY_TIMEOUT`：請求超時時間（秒）（默認值：30）
-- `FOUNDRY_RETRIES`：重試次數（默認值：3）
-- `FOUNDRY_LOG_LEVEL`：日誌級別（默認值："INFO"）
+## 最佳做法
 
-## 最佳實踐
-
-1. **連接管理**：重用 HTTP 連接以提高性能
-2. **錯誤處理**：實現帶有指數回退的正確重試邏輯
-3. **資源監控**：跟蹤模型內存使用和性能
-4. **安全性**：即使是本地服務也要使用正確的身份驗證
-5. **測試**：包括單元測試和整合測試
+1. <strong>連線管理</strong>: 重複使用 HTTP 連線以提升效能
+2. <strong>錯誤處理</strong>: 實作搭配指數退避的適當重試邏輯
+3. <strong>資源監控</strong>: 追蹤模型記憶體用量與效能
+4. <strong>安全性</strong>: 即使是本機服務，也要使用適當的驗證方式
+5. <strong>測試</strong>: 納入單元測試與整合測試
 
 ## 疑難排解
 
 ### 常見問題
 
-**服務未運行**
+<strong>服務沒有回應</strong>
 ```bash
-# Check Foundry Local status
-foundry status
-
-# Start if needed
-foundry start
+# The sample starts the optional service and reads its URL from manager.urls.
 ```
 
-**模型加載問題**
+<strong>模型載入問題</strong>
 ```bash
-# List available models
-foundry model list
-
-# Download specific model
-foundry model download phi-4-mini
+# Inspect aliases with manager.catalog.list_models(); the sample downloads the selected alias.
 ```
 
-**連接錯誤**
-- 確保 Foundry Local 在正確的端口上運行
-- 檢查防火牆設置
-- 確保正確的身份驗證標頭
+<strong>連線錯誤</strong>
+- 確認所選模型別名存在於 SDK 型錄中
+- 檢查防火牆設定
+- 確保驗證標頭設定正確
 
-## 性能優化
+## 效能最佳化
 
-1. **連接池**：對多次請求使用 session 對象
-2. **異步操作**：利用 asyncio 進行並發請求
-3. **緩存**：在適當的地方緩存模型響應
-4. **監控**：跟蹤響應時間並調整超時設置
+1. <strong>連線集區</strong>: 多次要求時使用工作階段物件
+2. <strong>非同步作業</strong>: 運用 asyncio 發出並行要求
+3. <strong>快取</strong>: 在適當情況下快取模型回應
+4. <strong>監控</strong>: 追蹤回應時間並調整逾時設定
 
 ## 學習成果
 
 完成此範例後，您將了解：
-- 與 Foundry Local 的直接 REST API 整合
-- 自定義 HTTP 客戶端實現模式
-- 適合生產環境的錯誤處理與監控
+- 如何直接整合 Foundry Local REST API
+- 自訂 HTTP 用戶端的實作模式
+- 適用於正式環境的錯誤處理與監控
 - Microsoft Foundry Local 服務架構
-- 本地 AI 服務的性能優化技術
+- 本機 AI 服務的效能最佳化技術
 
-## 下一步
+## 後續步驟
 
-- 探索範例 08：Windows 11 聊天應用
-- 嘗試範例 09：多代理協作
+- 探索範例 08：Windows 11 聊天應用程式
+- 試用範例 09：多代理程式協調
 - 學習範例 10：Foundry Local 作為工具整合
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

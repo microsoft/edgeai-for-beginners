@@ -1,14 +1,14 @@
-# 工作坊筆記本 - 快速入門指南
+# 工作坊筆記本－快速入門指南
 
 ## 目錄
 
-- [先決條件](../../../../Workshop/notebooks)
-- [初始設置](../../../../Workshop/notebooks)
-- [課程 04：模型比較](../../../../Workshop/notebooks)
-- [課程 05：多代理協作器](../../../../Workshop/notebooks)
-- [課程 06：基於意圖的模型路由](../../../../Workshop/notebooks)
-- [環境變數](../../../../Workshop/notebooks)
-- [常用指令](../../../../Workshop/notebooks)
+- [先決條件](#prerequisites)
+- [初始設定](#initial-setup)
+- [工作階段 04：模型比較](#session-04-model-comparison)
+- [工作階段 05：多代理協調器](#session-05-multi-agent-orchestrator)
+- [工作階段 06：基於意圖的模型路由](#session-06-intent-based-model-routing)
+- [環境變數](#environment-variables)
+- [常用指令](#common-commands)
 
 ---
 
@@ -27,108 +27,108 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**驗證安裝：**
+**驗證安裝:**
 ```bash
 foundry --version
 ```
 
-### 2. 安裝 Python 依賴項
+### 2. 安裝 Python 相依套件
 
 ```bash
 cd Workshop
 pip install -r requirements.txt
 ```
 
-或單獨安裝：
+或逐一安裝：
 ```bash
-pip install foundry-local-sdk openai numpy requests
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy requests
 ```
 
 ---
 
-## 初始設置
+## 初始設定
 
 ### 啟動 Foundry Local 服務
 
-**在運行任何筆記本之前必須執行：**
+**執行任何筆記本前必須先完成:**
 
 ```bash
 # Start the service
-foundry service start
+foundry server start
 
 # Verify it's running
-foundry service status
+foundry server status
 ```
 
 預期輸出：
 ```
 ✅ Service started successfully
-Endpoint: http://localhost:59959
+Endpoint: http://localhost:<port>
 ```
 
-### 下載並加載模型
+### 下載並載入模型
 
-筆記本默認使用以下模型：
+筆記本預設使用以下模型：
 
 ```bash
 # Download models (first time only - may take several minutes)
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 foundry model download qwen2.5-0.5b
 
 # Load models into memory
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-### 驗證設置
+### 驗證設定
 
 ```bash
 # List loaded models
-foundry model ls
+foundry model list
 
 # Check service health
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
 ---
 
-## 課程 04：模型比較
+## 工作階段 04：模型比較
 
-### 目的
-比較小型語言模型（SLM）和大型語言模型（LLM）之間的性能。
+### 用途
+比較小型語言模型 (SLM) 與大型語言模型 (LLM).
 
-### 快速設置
+### 快速設定
 
 ```bash
 # Start service (if not already running)
-foundry service start
+foundry server start
 
 # Load required models
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
-### 運行筆記本
+### 執行筆記本
 
-1. **打開** `session04_model_compare.ipynb`（在 VS Code 或 Jupyter 中）
-2. **重啟內核**（Kernel → Restart Kernel）
-3. **按順序運行所有單元格**
+1. <strong>開啟</strong> `session04_model_compare.ipynb` 在 VS Code 或 Jupyter 中
+2. <strong>重新啟動核心</strong> (核心 → 重新啟動核心)
+3. <strong>執行所有儲存格</strong> 並依序執行
 
-### 關鍵配置
+### 主要設定
 
-**默認模型：**
-- **SLM:** `phi-4-mini`（約 4GB RAM，速度較快）
-- **LLM:** `qwen2.5-3b`（約 3GB RAM，內存優化）
+**預設模型:**
+- **SLM:** `phi-4-mini` (~4GB RAM，速度較快)
+- **LLM:** `qwen2.5-1.5b` (~3GB RAM，經記憶體最佳化)
 
-**環境變數（可選）：**
+**環境變數 (可選):**
 ```python
 import os
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 ```
 
 ### 預期輸出
@@ -137,74 +137,74 @@ os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
 ================================================================================
 COMPARISON SUMMARY
 ================================================================================
-Alias                Latency(s)      Tokens     Route               
+Alias                Latency(s)      Tokens     Route
 --------------------------------------------------------------------------------
-phi-4-mini           1.234           150        chat.completions    
-qwen2.5-3b           2.456           180        chat.completions    
+phi-4-mini           1.234           150        chat.completions
+qwen2.5-1.5b           2.456           180        chat.completions
 ================================================================================
 
 💡 SLM is 1.99x faster than LLM for this prompt
 ```
 
-### 自定義
+### 自訂
 
-**使用不同的模型：**
+**使用不同模型:**
 ```python
 os.environ['SLM_ALIAS'] = 'phi-3.5-mini'
 os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 ```
 
-**自定義提示：**
+**自訂提示:**
 ```python
 os.environ['COMPARE_PROMPT'] = 'Explain quantum computing in simple terms'
 ```
 
-### 驗證清單
+### 驗證檢查清單
 
-- [ ] 單元格 12 顯示正確的模型（phi-4-mini, qwen2.5-3b）
-- [ ] 單元格 12 顯示正確的端點（端口 59959）
-- [ ] 單元格 16 診斷通過（✅ 服務正在運行）
-- [ ] 單元格 20 預檢通過（兩個模型均正常）
-- [ ] 單元格 22 比較完成並顯示延遲值
-- [ ] 單元格 24 驗證顯示 🎉 ALL CHECKS PASSED!
+- [ ] 儲存格 12 顯示正確的模型 (phi-4-mini, qwen2.5-1.5b)
+- [ ] 儲存格 12 顯示正確的端點 (連接埠 <port>)
+- [ ] 儲存格 16 診斷通過 (✅ 服務正在執行)
+- [ ] 儲存格 20 預先檢查通過 (兩個模型均正常)
+- [ ] 儲存格 22 比較完成並顯示延遲值
+- [ ] 儲存格 24 驗證顯示 🎉 所有檢查均已通過!
 
-### 時間估算
-- **首次運行：** 5-10 分鐘（包括模型下載）
-- **後續運行：** 1-2 分鐘
+### 所需時間
+- **首次執行:** 5-10 分鐘 (包括下載模型)
+- **後續執行:** 1-2 分鐘
 
 ---
 
-## 課程 05：多代理協作器
+## 工作階段 05：多代理協調器
 
-### 目的
-使用 Foundry Local SDK 展示多代理協作，讓代理共同完成精煉的輸出。
+### 用途
+示範如何使用 Foundry Local SDK 進行多代理協作，讓代理共同產生經完善的輸出。
 
-### 快速設置
+### 快速設定
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load models
-foundry model run phi-4-mini  # Primary model
-foundry model run qwen2.5-7b  # Optional: higher quality editor
+foundry run phi-4-mini  # Primary model
+foundry run qwen2.5-7b  # Optional: higher quality editor
 ```
 
-### 運行筆記本
+### 執行筆記本
 
-1. **打開** `session05_agents_orchestrator.ipynb`
-2. **重啟內核**
-3. **按順序運行所有單元格**
+1. <strong>開啟</strong> `session05_agents_orchestrator.ipynb`
+2. <strong>重新啟動核心</strong>
+3. <strong>執行所有儲存格</strong> 並依序執行
 
-### 關鍵配置
+### 主要設定
 
-**默認設置（兩個代理使用相同模型）：**
+**預設設定 (兩個代理使用相同模型):**
 ```python
 PRIMARY_ALIAS = 'phi-4-mini'
 EDITOR_ALIAS = 'phi-4-mini'  # Uses same model
 ```
 
-**高級設置（不同模型）：**
+**進階設定 (使用不同模型):**
 ```python
 import os
 os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'     # Fast for research
@@ -239,16 +239,16 @@ Output: • Edge AI processes data locally, reducing transmission...
 Output: Executive Summary: Edge AI enhances compliance by keeping data...
 
 [FINAL OUTPUT]
-Executive Summary: Edge AI enhances compliance by keeping sensitive data 
+Executive Summary: Edge AI enhances compliance by keeping sensitive data
 on-premises and reduces latency through local processing.
 
 [METADATA]
 Models used: {'researcher': 'phi-4-mini', 'editor': 'phi-4-mini'}
 ```
 
-### 擴展
+### 擴充功能
 
-**添加更多代理：**
+**新增更多代理:**
 ```python
 critic = Agent(
     name='Critic',
@@ -258,7 +258,7 @@ critic = Agent(
 )
 ```
 
-**批量測試：**
+**批次測試:**
 ```python
 test_questions = [
     "What are benefits of local AI?",
@@ -270,49 +270,49 @@ for q in test_questions:
     print(result['final'])
 ```
 
-### 時間估算
-- **首次運行：** 3-5 分鐘
-- **後續運行：** 每個問題 1-2 分鐘
+### 所需時間
+- **首次執行:** 3-5 分鐘
+- **後續執行:** 每個問題 1-2 分鐘
 
 ---
 
-## 課程 06：基於意圖的模型路由
+## 工作階段 06：基於意圖的模型路由
 
-### 目的
-根據檢測到的意圖智能地將提示路由到專門的模型。
+### 用途
+根據偵測到的意圖，智能地將提示路由至專用模型。
 
-### 快速設置
+### 快速設定
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Load all routing models (CPU variants recommended)
-foundry model run phi-4-mini-cpu
-foundry model run qwen2.5-0.5b-cpu
-foundry model run phi-3.5-mini-cpu
+foundry run qwen3-0.6b
+foundry run phi-4-mini
+foundry run phi-3.5-mini
 ```
 
-**注意：** 課程 06 默認使用 CPU 模型以實現最大兼容性。
+**注意:** 工作階段 06 預設使用 CPU 模型，以確保最大的相容性。
 
-### 運行筆記本
+### 執行筆記本
 
-1. **打開** `session06_models_router.ipynb`
-2. **重啟內核**
-3. **按順序運行所有單元格**
+1. <strong>開啟</strong> `session06_models_router.ipynb`
+2. <strong>重新啟動核心</strong>
+3. <strong>執行所有儲存格</strong> 並依序執行
 
-### 關鍵配置
+### 主要設定
 
-**默認目錄（CPU 模型）：**
+**預設目錄 (CPU 模型):**
 ```python
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
-**替代選項（GPU 模型）：**
+**替代選項 (GPU 模型):**
 ```python
 # Uncomment GPU catalog in Cell #6 if you have sufficient VRAM (8GB+)
 CATALOG = {
@@ -322,42 +322,42 @@ CATALOG = {
 }
 ```
 
-### 意圖檢測
+### 意圖偵測
 
-路由器使用正則表達式模式檢測意圖：
+路由器會使用 regex 模式偵測意圖：
 
-| 意圖 | 模式示例 | 路由到 |
-|------|----------|--------|
-| `code` | "refactor", "implement function" | phi-3.5-mini-cpu |
-| `classification` | "categorize", "classify this" | qwen2.5-0.5b-cpu |
-| `summarize` | "summarize", "tl;dr" | phi-4-mini-cpu |
-| `general` | 其他所有 | phi-4-mini-cpu |
+| 意圖 | 模式範例 | 路由至 |
+|--------|-----------------|-----------|
+| `code` | 「refactor」、「implement function」 | phi-3.5-mini |
+| `classification` | 「categorize」、「classify this」 | qwen2.5-0.5b |
+| `summarize` | 「summarize」、「tl;dr」 | qwen3-0.6b |
+| `general` | 其他所有內容 | qwen3-0.6b |
 
 ### 預期輸出
 
 ```
 ✓ Using CPU-optimized models (default configuration)
-  Models: phi-4-mini-cpu, qwen2.5-0.5b-cpu, phi-3.5-mini-cpu
+  Models: qwen3-0.6b, qwen2.5-0.5b, phi-3.5-mini
 
 Routing prompts to specialized models...
 ============================================================
 
 Prompt: Refactor this Python function for readability
-  Intent: code           | Model: phi-3.5-mini-cpu
+  Intent: code           | Model: phi-3.5-mini
   Output: Here's a refactored version...
   Tokens: 156
 
 Prompt: Categorize this email as urgent or normal
-  Intent: classification | Model: qwen2.5-0.5b-cpu
+  Intent: classification | Model: qwen2.5-0.5b
   Output: Category: Normal
   Tokens: 45
 
 ✓ Success! All prompts routed correctly.
 ```
 
-### 自定義
+### 自訂
 
-**添加自定義意圖：**
+**新增自訂意圖:**
 ```python
 import re
 
@@ -365,75 +365,75 @@ import re
 RULES.append((re.compile('translate|翻译', re.I), 'translation'))
 
 # Add capability to catalog
-CATALOG['phi-4-mini-cpu']['capabilities'].append('translation')
+CATALOG['qwen3-0.6b']['capabilities'].append('translation')
 ```
 
-**啟用令牌跟蹤：**
+**啟用 token 追蹤:**
 ```python
 import os
 os.environ['SHOW_USAGE'] = '1'
 ```
 
-### 切換到 GPU 模型
+### 切換至 GPU 模型
 
-如果您有 8GB+ VRAM：
+如果你有 8GB 或以上的 VRAM：
 
-1. 在 **單元格 #6** 中，註釋掉 CPU 目錄
-2. 取消註釋 GPU 目錄
-3. 加載 GPU 模型：
+1. 在 **儲存格 #6**, 將 CPU 目錄設定為註解
+2. 取消 GPU 目錄的註解
+3. 載入 GPU 模型：
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-0.5b
-   foundry model run phi-3.5-mini
+   foundry run phi-4-mini
+   foundry run qwen2.5-0.5b
+   foundry run phi-3.5-mini
    ```
-4. 重啟內核並重新運行筆記本
+4. 重新啟動核心並重新執行筆記本
 
-### 時間估算
-- **首次運行：** 5-10 分鐘（加載模型）
-- **後續運行：** 每次測試 30-60 秒
+### 所需時間
+- **首次執行:** 5-10 分鐘 (模型載入)
+- **後續執行:** 每次測試 30-60 秒
 
 ---
 
 ## 環境變數
 
-### 全局配置
+### 全域設定
 
-在啟動 Jupyter/VS Code 之前設置：
+在啟動 Jupyter 前設定/VS Code：
 
-**Windows（命令提示符）：**
+**Windows (命令提示字元):**
 ```cmd
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 set SHOW_USAGE=1
 set RETRY_ON_FAIL=1
 ```
 
-**Windows（PowerShell）：**
+**Windows (PowerShell):**
 ```powershell
-$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:59959/v1"
+$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:<port>/v1"
 $env:SHOW_USAGE="1"
 $env:RETRY_ON_FAIL="1"
 ```
 
-**macOS/Linux：**
+**macOS/Linux:**
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+export FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 export SHOW_USAGE=1
 export RETRY_ON_FAIL=1
 ```
 
-### 筆記本內配置
+### 筆記本內設定
 
-在任何筆記本的開頭設置：
+在任何筆記本的開頭設定：
 
 ```python
 import os
 
 # Foundry Local configuration
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 
 # Model selection
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 
 # Agent models
 os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'
@@ -453,38 +453,38 @@ os.environ['RETRY_BACKOFF'] = '2.0'  # Retry delay
 
 ```bash
 # Start service
-foundry service start
+foundry server start
 
 # Check status
-foundry service status
+foundry server status
 
 # Stop service
-foundry service stop
+foundry server stop
 
 # View logs
-foundry service logs
+foundry server logs
 ```
 
 ### 模型管理
 
 ```bash
 # List all available models in catalog
-foundry model catalog
+foundry model list
 
 # List loaded models
-foundry model ls
+foundry model list
 
 # Download a model
 foundry model download phi-4-mini
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Unload a model
 foundry model unload phi-4-mini
 
 # Remove a model
-foundry model remove phi-4-mini
+foundry cache remove phi-4-mini
 
 # Get model info
 foundry model info phi-4-mini
@@ -494,16 +494,17 @@ foundry model info phi-4-mini
 
 ```bash
 # Check service health
-curl http://localhost:59959/health
+curl http://localhost:<port>/health
 
 # List available models via API
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 
 # Test model completion
-curl http://localhost:59959/v1/chat/completions \
+# Use the exact variant ID returned by /v1/models, not the catalog alias.
+curl http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "phi-4-mini",
+    "model": "qwen3-0.6b-generic-cpu:4",
     "messages": [{"role":"user","content":"Hello"}],
     "max_tokens": 50
   }'
@@ -514,8 +515,8 @@ curl http://localhost:59959/v1/chat/completions \
 ```bash
 # Check everything
 foundry --version
-foundry service status
-foundry model ls
+foundry server status
+foundry model list
 foundry device info
 
 # GPU status (NVIDIA)
@@ -527,96 +528,98 @@ foundry device info
 
 ---
 
-## 最佳實踐
+## 最佳做法
 
-### 開始任何筆記本之前
+### 開始使用任何筆記本前
 
-1. **檢查服務是否正在運行：**
+1. **檢查服務是否正在執行:**
    ```bash
-   foundry service status
+   foundry server status
    ```
 
-2. **驗證模型是否已加載：**
+2. **確認模型已載入:**
    ```bash
-   foundry model ls
+   foundry model list
    ```
 
-3. **重啟筆記本內核** 如果重新運行
+3. <strong>重新啟動筆記本核心</strong> 如果要重新執行
 
-4. **清除所有輸出** 以獲得乾淨的運行
+4. <strong>清除所有輸出</strong> 以便乾淨地執行
 
 ### 資源管理
 
-1. **默認使用 CPU 模型** 以確保兼容性
-2. **僅在擁有 8GB+ VRAM 時切換到 GPU 模型**
-3. **在運行前關閉其他 GPU 應用程序**
-4. **在筆記本會話之間保持服務運行**
-5. **使用任務管理器 / nvidia-smi 監控資源使用情況**
+1. **預設使用 CPU 模型** 以確保相容性
+2. **切換至 GPU 模型** 僅在你有 8GB 或以上的 VRAM 時使用
+3. **關閉其他 GPU 應用程式** 然後再執行
+4. <strong>保持服務執行</strong> 以便在筆記本工作階段之間使用
+5. <strong>監察資源使用情況</strong> 使用工作管理員 / nvidia-smi
 
 ### 疑難排解
 
-1. **在調試代碼之前，始終先檢查服務**
-2. **如果看到過時的配置，請重啟內核**
-3. **在任何更改後重新運行診斷單元格**
-4. **檢查模型名稱是否與加載的匹配**
-5. **驗證端點端口是否與服務狀態匹配**
+1. <strong>務必先檢查服務</strong> 然後再對程式碼進行除錯
+2. <strong>重新啟動核心</strong> 如果看到過時的設定
+3. <strong>重新執行診斷儲存格</strong> 每次變更後都要執行
+4. <strong>檢查模型名稱</strong> 確認與已載入的模型相符
+5. <strong>確認端點連接埠</strong> 確認與服務狀態相符
 
 ---
 
 ## 快速參考：模型別名
 
-### 常見模型
+### 常用模型
 
 | 別名 | 大小 | 最適用於 | RAM/VRAM | 變體 |
-|------|------|----------|----------|------|
-| `phi-4-mini` | ~4B | 一般聊天、摘要 | 4-6GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `phi-3.5-mini` | ~3.5B | 代碼生成、重構 | 3-5GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `qwen2.5-3b` | ~3B | 一般任務、高效 | 3-4GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-1.5b` | ~1.5B | 快速、低資源 | 2-3GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-0.5b` | ~0.5B | 分類、資源需求低 | 1-2GB | `-cpu`, `-cuda-gpu` |
+|-------|------|----------|----------|----------|
+| `phi-4-mini` | ~4B | 一般對話、摘要 | 4-6GB | `-cpu`, `-cuda-gpu`, `-npu` |
+| `phi-3.5-mini` | ~3.5B | 程式碼生成、重構 | 3-5GB | `-cpu`, `-cuda-gpu`, `-npu` |
+| `qwen2.5-1.5b` | ~3B | 一般工作、高效率 | 3-4GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-1.5b` | ~1.5B | 速度快、資源需求低 | 2-3GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-0.5b` | ~0.5B | 分類、資源需求極低 | 1-2GB | `-cpu`, `-cuda-gpu` |
 
 ### 變體命名
 
-- **基礎名稱**（例如，`phi-4-mini`）：自動選擇最適合您硬件的變體
-- **`-cpu`**：CPU 優化，適用於所有設備
-- **`-cuda-gpu`**：NVIDIA GPU 優化，需要 8GB+ VRAM
-- **`-npu`**：Qualcomm NPU 優化，需要 NPU 驅動程序
+- <strong>基本名稱</strong> (例如， `phi-4-mini`)：自動為你的硬件選取最佳變體
+- **`-cpu`**: 針對 CPU 最佳化，適用於所有環境
+- **`-cuda-gpu`**: 針對 NVIDIA GPU 最佳化，需要 8GB 或以上的 VRAM
+- **`-npu`**: 針對 Qualcomm NPU 最佳化，需要 NPU 驅動程式
 
-**建議：** 使用基礎名稱（無後綴），讓 Foundry Local 自動選擇最佳變體。
+**建議:** 使用基本名稱 (不加後綴) 並讓 Foundry Local 自動選取最佳變體。
 
 ---
 
 ## 成功指標
 
-當您看到以下內容時，說明已準備就緒：
+看到以下內容即表示已準備就緒：
 
-✅ `foundry service status` 顯示 "running"  
-✅ `foundry model ls` 顯示所需的模型  
-✅ 服務可在正確的端點訪問  
-✅ 健康檢查返回 200 OK  
-✅ 筆記本診斷單元格通過  
-✅ 輸出中無連接錯誤  
+✅ `foundry server status` 顯示「running」
+✅ `foundry model list` 顯示所需的模型
+✅ 可透過正確的端點存取服務
+✅ 健康檢查回傳 200 OK
+✅ 筆記本診斷儲存格通過
+✅ 輸出中沒有連線錯誤
 
 ---
 
-## 獲取幫助
+## 取得協助
 
-### 文件
-- **主存儲庫：** https://github.com/microsoft/Foundry-Local  
-- **Python SDK：** https://github.com/microsoft/Foundry-Local/tree/main/sdk/python  
-- **CLI 參考：** https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md  
-- **疑難排解：** 請參閱此目錄中的 `troubleshooting.md`  
+### 說明文件
+- <strong>主要儲存庫</strong>: https://github.com/microsoft/Foundry-Local
+- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **CLI 參考**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
+- <strong>疑難排解</strong>: 請參閱 `troubleshooting.md` 此目錄中的內容
 
 ### GitHub 問題
-- https://github.com/microsoft/Foundry-Local/issues  
-- https://github.com/microsoft/edgeai-for-beginners/issues  
+- https://github.com/microsoft/Foundry-Local/issues
+- https://github.com/microsoft/edgeai-for-beginners/issues
 
 ---
 
-**最後更新日期：** 2025 年 10 月 8 日  
-**版本：** Workshop Notebooks 2.0
+**最後更新:** 2025 年 10 月 8 日
+**版本:** 工作坊筆記本 2.0
 
 ---
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們努力確保翻譯的準確性，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋不承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

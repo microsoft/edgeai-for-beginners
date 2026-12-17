@@ -1,17 +1,21 @@
-# 歡迎來到 Chainlit！🚀🤖
+# 歡迎使用 Chainlit! 🚀🤖
 
-嗨，開發者！👋 我們很高興您加入我們的行列。Chainlit 是一個強大的工具，專為幫助您原型設計、調試以及分享基於 LLMs 的應用程式而打造。
+嗨，開發者! 👋 很高興您加入我們。Chainlit 是一款功能強大的工具，旨在協助您為以 LLM 為基礎的應用程式製作原型、偵錯並分享應用程式。
 
-## 有用的連結 🔗
+## 實用連結 🔗
 
-- **文件:** 從我們全面的 [Chainlit 文件](https://docs.chainlit.io) 開始了解 📚
-- **Discord 社群:** 加入我們友善的 [Chainlit Discord](https://discord.gg/k73SQ3FyUh)，在這裡您可以提問、分享您的專案，並與其他開發者交流！💬
+- **說明文件:** 開始使用我們完整的 [Chainlit 說明文件](https://docs.chainlit.io) 📚
+- **Discord 社群:** 加入我們友善的 [Chainlit Discord](https://discord.gg/k73SQ3FyUh) 以提出問題、分享您的專案，並與其他開發者交流! 💬
 
-我們迫不及待想看到您使用 Chainlit 創造的成果！祝您編程愉快！💻😊
+我們迫不及待想看看您使用 Chainlit 創作出什麼作品! 祝您編碼愉快! 💻😊
 
 ## 歡迎畫面
 
-若要修改歡迎畫面，請編輯專案根目錄下的 `chainlit.md` 文件。如果您不需要歡迎畫面，只需將此文件留空即可。
+若要修改歡迎畫面，請編輯 `chainlit.md` 檔案。此檔案位於專案根目錄。若不想顯示歡迎畫面，只要將此檔案留空即可。
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

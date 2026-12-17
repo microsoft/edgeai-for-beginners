@@ -1,51 +1,50 @@
-# 第六節：Foundry Local – 模型作為工具
+# 第 6 節：Foundry Local－以模型作為工具
 
 ## 摘要
 
-將模型視為本地 AI 操作層中的可組合工具。本節課展示如何鏈接多個專門的 SLM/LLM 調用，選擇性地路由任務，並向應用程式提供統一的 SDK 接口。您將構建一個輕量級的模型路由器和任務規劃器，將其整合到應用程式腳本中，並概述向 Azure AI Foundry 擴展以支持生產工作負載的路徑。
+將模型視為本機 AI 操作層內可組合的工具。本節示範如何串連多個專門的 SLM/／LLM 呼叫、有選擇地分流任務，並向應用程式提供統一的 SDK 介面。你將建立輕量級模型路由器及任務規劃器，將其整合至應用程式指令碼，並概述如何擴展至 Azure AI Foundry，以處理正式環境工作負載。
 
 ## 學習目標
 
-- **概念化** 模型作為具有明確能力的原子工具
-- **路由** 根據意圖/啟發式評分分配請求
-- **鏈接** 跨多步任務的輸出（分解 → 解決 → 精煉）
-- **整合** 為下游應用程式提供統一的客戶端 API
-- **擴展** 設計至雲端（與 OpenAI 兼容的合同）
+- <strong>理解</strong> 模型是具備已宣告功能的原子工具
+- <strong>路由</strong> 根據意圖 / 啟發式評分
+- <strong>串連</strong> 多步驟任務中的輸出 (分解 → 解決 → 精煉)
+- <strong>整合</strong> 供下游應用程式使用的統一用戶端 API
+- <strong>擴展</strong> 設計至雲端 (相同的 OpenAI 相容合約)
 
 ## 先決條件
 
-- 完成第一至第五節
-- 緩存多個本地模型（例如，`phi-4-mini`、`deepseek-coder-1.3b`、`qwen2.5-0.5b`）
+- 已完成第 1–5 節
+- 已快取多個本機模型 (例如： `phi-4-mini`, `qwen2.5-coder-0.5b`, `qwen2.5-0.5b`)
 
-### 跨平台環境片段
+### 跨平台環境程式碼片段
 
-Windows PowerShell:
+Windows PowerShell：
 ```powershell
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-macOS / Linux:
+macOS / Linux：
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-從 macOS 遠程/虛擬機服務訪問：
+遠端/從 macOS 存取 VM 服務：
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
+## 示範流程 (30 分鐘)
 
-## 演示流程（30 分鐘）
+### 1. 工具功能宣告 (5 分鐘)
 
-### 1. 工具能力聲明（5 分鐘）
-
-創建 `samples/06-tools/models_catalog.py`：
+建立 `samples/06-tools/models_catalog.py`:
 
 ```python
 CATALOG = {
@@ -53,7 +52,7 @@ CATALOG = {
     "capabilities": ["general", "reasoning", "summarize"],
     "priority": 2
   },
-  "deepseek-coder-1.3b": {
+  "qwen2.5-coder-0.5b": {
     "capabilities": ["code", "refactor", "explain_code"],
     "priority": 1
   },
@@ -64,10 +63,9 @@ CATALOG = {
 }
 ```
 
+### 2. 意圖偵測及路由 (8 分鐘)
 
-### 2. 意圖檢測與路由（8 分鐘）
-
-創建 `samples/06-tools/router.py`：
+建立 `samples/06-tools/router.py`:
 
 ```python
 #!/usr/bin/env python3
@@ -76,7 +74,7 @@ from openai import OpenAI
 from models_catalog import CATALOG
 import re
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 INTENT_RULES = [
   (re.compile(r"code|function|refactor|bug|optimi", re.I), "code"),
@@ -104,13 +102,26 @@ def select_model(intent: str) -> str:
 def run(prompt: str):
     intent = detect_intent(prompt)
     model = select_model(intent)
+    messages = [{"role": "user", "content": prompt}]
+    max_tokens = 400
+    if "qwen3" in model.casefold():
+        # Ask Qwen3 for a direct answer and leave room for visible text.
+        messages[0]["content"] += "\n/no_think"
+        max_tokens = max(max_tokens, 512)
+
     resp = client.chat.completions.create(
         model=model,
-        messages=[{"role": "user", "content": prompt}],
-        max_tokens=400,
+        messages=messages,
+        max_tokens=max_tokens,
         temperature=0.5
     )
-    return {"intent": intent, "model": model, "output": resp.choices[0].message.content}
+    choice = resp.choices[0]
+    output = choice.message.content or ""
+    if choice.finish_reason == "length":
+        print("[WARN] The response may be incomplete because it reached its output limit.")
+    elif not output.strip():
+        print("[WARN] The model returned no visible answer.")
+    return {"intent": intent, "model": model, "output": output}
 
 if __name__ == "__main__":
     tests = [
@@ -123,10 +134,9 @@ if __name__ == "__main__":
         print(f"Prompt: {t}\nModel: {r['model']} (intent={r['intent']})\nOutput: {r['output'][:160]}...\n")
 ```
 
+### 3. 多步驟任務串連 (7 分鐘)
 
-### 3. 多步任務鏈接（7 分鐘）
-
-創建 `samples/06-tools/pipeline.py`：
+建立 `samples/06-tools/pipeline.py`:
 
 ```python
 #!/usr/bin/env python3
@@ -134,7 +144,7 @@ if __name__ == "__main__":
 from openai import OpenAI
 from router import detect_intent, select_model
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def chat(model, content, temp=0.4):
     r = client.chat.completions.create(
@@ -166,76 +176,74 @@ if __name__ == '__main__':
     print("FINAL:\n", result['final'][:400])
 ```
 
+### 4. 入門專案：調整 `06-models-as-tools` (5 分鐘)
 
-### 4. 初始項目：改編 `06-models-as-tools`（5 分鐘）
+改進項目：
+- 加入串流 Token 支援 (漸進式 UI 更新)
+- 加入信心評分：詞彙重疊或提示評分準則
+- 匯出追蹤 JSON (意圖 → 模型 → 延遲 → Token 用量)
+- 為重複的子步驟實作快取重用
 
-增強功能：
-- 添加流式令牌支持（逐步更新 UI）
-- 添加信心評分：詞彙重疊或提示標準
-- 導出追蹤 JSON（意圖 → 模型 → 延遲 → 令牌使用）
-- 為重複的子步驟實現緩存重用
+### 5. 擴展至 Azure 的路徑 (5 分鐘)
 
-### 5. 向 Azure 擴展的路徑（5 分鐘）
+| 層級 | 本機 (Foundry) | 雲端 (Azure AI Foundry) | 轉換策略 |
+|-------|-----------------|--------------------------|---------------------|
+| 路由 | 啟發式 Python | 持久微服務 | 容器化並部署 API |
+| 模型 | 已快取的 SLM | 受管理部署 | 將本機名稱對應至部署 ID |
+| 可觀測性 | CLI 統計資料/手動 | 集中式記錄及指標 | 加入結構化追蹤事件 |
+| 安全性 | 僅限本機主機 | Azure 驗證 / 網絡 | 使用 Key Vault 儲存機密資料 |
+| 成本 | 裝置資源 | 按用量計費 | 加入預算限制 |
 
-| 層級 | 本地（Foundry） | 雲端（Azure AI Foundry） | 過渡策略 |
-|------|----------------|--------------------------|----------|
-| 路由 | 啟發式 Python | 耐用微服務 | 容器化並部署 API |
-| 模型 | 緩存的 SLMs | 管理部署 | 將本地名稱映射到部署 ID |
-| 可觀察性 | CLI 統計/手動 | 集中日誌和指標 | 添加結構化追蹤事件 |
-| 安全性 | 僅限本地主機 | Azure 認證/網絡 | 引入密鑰保管庫以存儲機密 |
-| 成本 | 設備資源 | 消費計費 | 添加預算防護措施 |
-
-## 驗證檢查表
+## 驗證清單
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run deepseek-coder-1.3b
+foundry run phi-4-mini
+foundry run qwen2.5-coder-0.5b
 python samples/06-tools/router.py
 python samples/06-tools/pipeline.py
 ```
 
-預期基於意圖的模型選擇和最終精煉輸出。
+預期會根據意圖選擇模型，並產生最終精煉輸出。
 
-## 故障排除
+## 疑難排解
 
-| 問題 | 原因 | 解決方法 |
-|------|------|----------|
-| 所有任務都路由到同一模型 | 規則過於簡單 | 擴充 INTENT_RULES 的正則表達式集 |
-| 管道在中途失敗 | 缺少加載的模型 | 運行 `foundry model run <model>` |
-| 輸出一致性低 | 缺少精煉階段 | 添加摘要/驗證步驟 |
+| 問題 | 原因 | 修正方法 |
+|---------|-------|-----|
+| 所有任務都路由至同一模型 | 規則薄弱 | 擴充 INTENT_RULES regex 集合 |
+| 管道在中途步驟失敗 | 未載入模型 | 執行 `foundry run <model>` |
+| 輸出連貫性低 | 沒有精煉階段 | 加入摘要/驗證階段 |
 
 ## 參考資料
 
-- Foundry Local SDK: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- Azure AI Foundry 文檔: https://learn.microsoft.com/azure/ai-foundry
-- 提示質量模式: 參見第二節
+- Foundry Local SDK： https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- Azure AI Foundry 文件： https://learn.microsoft.com/azure/ai-foundry
+- 提示品質模式：請參閱第 2 節
 
 ---
 
-**課程時長**：30 分鐘  
-**難度**：專家級
+<strong>課堂時間</strong>: 30 分鐘  
+<strong>難度</strong>: 專家
 
-## 示例場景與工作坊映射
+## 範例情境及工作坊對照
 
-| 工作坊腳本/筆記本 | 場景 | 目標 | 數據集/目錄來源 |
-|-------------------|------|------|-----------------|
-| `samples/session06/models_router.py` / `notebooks/session06_models_router.ipynb` | 開發者助手處理混合意圖提示（重構、摘要、分類） | 啟發式意圖 → 模型別名路由及令牌使用 | 內嵌 `CATALOG` + 正則表達式 `RULES` |
-| `samples/session06/models_pipeline.py` / `notebooks/session06_models_pipeline.ipynb` | 複雜編碼輔助任務的多步規劃與精煉 | 分解 → 專門執行 → 摘要精煉步驟 | 相同的 `CATALOG`；步驟源自規劃輸出 |
+| 工作坊指令碼 / Notebook | 情境 | 目標 | 資料集 / 目錄來源 |
+|------------------------------|----------|-----------|---------------------------|
+| `samples/session06/models_router.py` / `notebooks/session06_models_router.ipynb` | 處理混合意圖提示的開發者助理 (重構、摘要、分類) | 啟發式意圖 → 模型別名路由，並記錄 Token 用量 | 內嵌 `CATALOG` + regex `RULES` |
+| `samples/session06/models_pipeline.py` / `notebooks/session06_models_pipeline.ipynb` | 為複雜的程式碼輔助任務進行多步驟規劃及精煉 | 分解 → 專門模型執行 → 摘要精煉步驟 | 相同 `CATALOG`；步驟由計劃輸出推導 |
 
-### 場景敘述
-一個工程生產力工具接收多樣化的任務：重構代碼、摘要架構筆記、分類反饋。為了最小化延遲和資源使用，一個小型通用模型負責規劃和摘要，一個專門的代碼模型負責重構，而一個輕量級的分類模型標記反饋。管道腳本展示了鏈接和精煉；路由腳本隔離了自適應的單提示路由。
+### 情境敘述
+工程生產力工具會接收各類任務：重構程式碼、摘要架構筆記，以及分類意見回饋。為盡量減少延遲及資源用量，小型通用模型負責規劃及摘要，專門處理程式碼的模型負責重構，而具備分類能力的輕量模型則為意見回饋加上標籤。管道指令碼示範串連及精煉；路由器指令碼則獨立處理自適應的單提示路由。
 
-### 目錄快照
+### 目錄概覽
 ```python
 CATALOG = {
     "phi-4-mini": {"capabilities": ["general", "summarize"], "priority": 2},
-    "deepseek-coder-1.3b": {"capabilities": ["code", "refactor"], "priority": 1},
+    "qwen2.5-coder-0.5b": {"capabilities": ["code", "refactor"], "priority": 1},
     "qwen2.5-0.5b": {"capabilities": ["classification", "fast"], "priority": 3}
 }
 ```
 
-
-### 示例測試提示
+### 測試提示範例
 ```json
 [
     "Refactor this Python function for readability",
@@ -245,9 +253,8 @@ CATALOG = {
 ]
 ```
 
-
-### 追蹤擴展（可選）
-為 `models_pipeline.py` 添加每步追蹤 JSON 行：
+### 追蹤擴充 (選用)
+為每個步驟加入追蹤 JSON 行，內容包括 `models_pipeline.py`:
 ```python
 trace.append({
     "step": step_idx,
@@ -258,26 +265,25 @@ trace.append({
 })
 ```
 
+### 升級啟發式規則 (構思)
+如果計劃包含「optimize」、「security」等關鍵字，或步驟長度 > 達 280 個字元 → 升級至較大型模型 (例如： `gpt-oss-20b`) 只針對該步驟。
 
-### 升級啟發式（構想）
-如果規劃包含關鍵詞如 "優化"、"安全性"，或步驟長度 > 280 字符 → 僅對該步驟升級至更大的模型（例如，`gpt-oss-20b`）。
+### 選用改進項目
 
-### 可選增強功能
+| 範疇 | 改進項目 | 效益 | 提示 |
+|------|-------------|-------|------|
+| 快取 | 重用管理器及用戶端物件 | 降低延遲及額外開銷 | 使用 `workshop_utils.get_client` |
+| 用量指標 | 擷取 Token 數及每步驟延遲 | 剖析及最佳化 | 為每次路由呼叫計時；儲存於追蹤清單 |
+| 自適應路由 | 信心 / 成本感知 | 取得更佳的品質與成本平衡 | 加入評分：如果提示有 > N 個字元，或 regex 符合領域 → 升級至較大型模型 |
+| 動態功能登錄表 | 熱載入目錄 | 無須重新啟動或重新部署 | 載入 `catalog.json` 執行階段；監察檔案時間戳記 |
+| 後備策略 | 故障時保持穩健 | 提高可用性 | 先嘗試主要模型 → 發生例外時改用後備別名 |
+| 串流管道 | 提早提供回饋 | 改善 UX | 串流傳送每個步驟，並緩衝最終精煉輸入 |
+| 向量意圖嵌入 | 更細緻的路由 | 更準確的意圖判斷 | 嵌入提示、建立分群，並將中心點對應至功能 |
+| 追蹤匯出 | 可供審核的串連流程 | 合規/報告 | 輸出 JSON 行：步驟、意圖、模型、 latency_ms、Token 數 |
+| 成本模擬 | 雲端部署前估算 | 預算規劃 | 為每個模型指派名義成本/每個 Token，並按任務彙總 |
+| 確定性模式 | 重現性 | 穩定的基準測試 | 環境： `temperature=0`，固定步驟數目 |
 
-| 領域 | 增強功能 | 價值 | 提示 |
-|------|----------|------|------|
-| 緩存 | 重用管理器和客戶端對象 | 降低延遲，減少開銷 | 使用 `workshop_utils.get_client` |
-| 使用指標 | 捕獲令牌和每步延遲 | 性能分析與優化 | 計時每次路由調用；存儲於追蹤列表 |
-| 自適應路由 | 信心/成本感知 | 更好的質量成本平衡 | 添加評分：如果提示 > N 字符或正則表達式匹配領域 → 升級至更大的模型 |
-| 動態能力註冊表 | 熱加載目錄 | 無需重啟重新部署 | 在運行時加載 `catalog.json`；監控文件時間戳 |
-| 回退策略 | 故障情況下的穩健性 | 更高的可用性 | 嘗試主模型 → 出現異常時回退至備選模型 |
-| 流式管道 | 提前反饋 | 提升用戶體驗 | 流式處理每一步並緩衝最終精煉輸入 |
-| 向量意圖嵌入 | 更細緻的路由 | 更高的意圖準確性 | 嵌入提示，聚類並映射到能力的中心 |
-| 追蹤導出 | 可審計的鏈接 | 合規性/報告 | 輸出 JSON 行：步驟、意圖、模型、延遲毫秒、令牌 |
-| 成本模擬 | 雲端前估算 | 預算規劃 | 為每個模型分配假設的令牌成本並按任務匯總 |
-| 確定性模式 | 可重現性 | 穩定的基準測試 | 環境：`temperature=0`，固定步驟數 |
-
-#### 追蹤結構示例
+#### 追蹤結構範例
 
 ```python
 trace.append({
@@ -289,8 +295,7 @@ trace.append({
 })
 ```
 
-
-#### 自適應升級草圖
+#### 自適應升級示意
 
 ```python
 if len(prompt) > 280 or 'compliance' in prompt.lower():
@@ -298,8 +303,7 @@ if len(prompt) > 280 or 'compliance' in prompt.lower():
     alias = 'gpt-oss-20b'
 ```
 
-
-#### 模型目錄熱加載
+#### 模型目錄熱載入
 
 ```python
 import json, time, os
@@ -316,5 +320,7 @@ def get_catalog():
 
 ---
 
-**免責聲明**：  
-此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要信息，建議使用專業人工翻譯。我們不對因使用此翻譯而引起的任何誤解或誤釋承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
