@@ -1,6 +1,6 @@
 # Foundry Local ជា ឧទាហរណ៍ API
 
-ឧទាហរណ៍នេះបង្ហាញពីរបៀបប្រើ Microsoft Foundry Local ជាសេវា REST API ដោយមិនផ្អែកលើយាន OpenAI SDK។ វាបង្ហាញគំរូសម្រាប់ការតភ្ជាប់ HTTP ដោយផ្ទាល់សម្រាប់ការគ្រប់គ្រង និងការកែតម្រូវឲ្យបានអតិបរមា។
+ឧទាហរណ៍នេះប្រើ Foundry Local v2 Python SDK ដើម្បីផ្ទុកម៉ូដែលក្នុងកាតាឡុក និងចាប់ផ្ដើមសេវា HTTP ជាជម្រើសរបស់វា បន្ទាប់មកបង្ហាញលំនាំនៃការរួមបញ្ចូល HTTP ដោយផ្ទាល់។
 
 ## ទិដ្ឋភាពទូទៅ
 
@@ -15,14 +15,15 @@
 
 1. **ការដំឡើង Foundry Local**
    ```powershell
-   # ដំឡើងពីការចេញផ្សាយលើ GitHub
+   # Install from GitHub releases
    winget install Microsoft.FoundryLocal
    ```
 
-2. **ការ​ពឹងផ្អែក Python**
+2. **ភាពអាស្រ័យរបស់ Python**
    ```bash
-   pip install foundry-local-sdk requests asyncio aiohttp
+   pip install foundry-local-sdk==2.5.0 requests aiohttp
    ```
+   ប្រើ Python 3.11–3.13 ជាមួយតម្រូវការរួមរបស់ Module08។
 
 ## ស្ថាបត្យកម្ម
 
@@ -62,28 +63,27 @@
 
 ### ការតភ្ជាប់ API មូលដ្ឋាន
 ```python
-from api_client import FoundryAPIClient
+from api_client import CompletionRequest, FoundryAPIClient, ResponseStatus
 
-# ចាប់ផ្តើមអតិថិជន API
-client = FoundryAPIClient()
-
-# ការបញ្ចប់សាមញ្ញ
-response = await client.complete(
-    prompt="Explain quantum computing",
-    model="phi-4-mini",
-    max_tokens=500
-)
-print(response.content)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    response = await client.complete(
+        CompletionRequest(prompt="Explain quantum computing", max_tokens=500)
+    )
+    if response.status != ResponseStatus.SUCCESS:
+        raise RuntimeError(response.error_message)
+    print(response.content)
 ```
 
 ### ការតភ្ជាប់ស្ទ្រីម
 ```python
-# ផ្តល់ចម្លើយជាស្ទ្រីមសម្រាប់កម្មវិធីពេលពិត
-async for chunk in client.stream_complete(
-    prompt="Write a story about AI",
-    model="phi-4-mini"
-):
-    print(chunk.content, end="", flush=True)
+# Stream responses for real-time applications
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    async for chunk in client.stream_complete(
+        CompletionRequest(prompt="Write a story about AI", stream=True)
+    ):
+        if chunk.status != ResponseStatus.SUCCESS:
+            raise RuntimeError(chunk.error_message)
+        print(chunk.content, end="", flush=True)
 ```
 
 ### ការតាមដានសុខភាព
@@ -115,13 +115,13 @@ print(f"Memory Usage: {health.memory_usage}")
 
 ## ការរួមបញ្ចូល Microsoft Foundry Local
 
-ឧទាហរណ៍នេះអនុវត្តតាមគំរូផ្លូវការរបស់ Microsoft៖
+គំរូនេះអនុវត្តតាមលំនាំរបស់ Python SDK សម្រាប់ Foundry Local v2.5.0៖
 
-1. **ការរួមបញ្ចូល SDK**: ប្រើ `FoundryLocalManager` សម្រាប់ការគ្រប់គ្រងសេវា
-2. **REST Endpoints**: ហៅដោយផ្ទាល់ទៅកាន់ `/v1/chat/completions` និង endpoints ផ្សេងទៀត
-3. **Authentication**: ការដោះស្រាយកូនសោ API ដោយត្រឹមត្រូវសម្រាប់សេវាកម្មក្នុងប្រព័ន្ធ
-4. **Model Management**: ការចាប់បញ្ជីកាតាឡុក, ការទាញយក និងគំរូការផ្ទុក
-5. **Error Handling**: កូដកំហុស និងចម្លើយដែល Microsoft ណែនាំ
+1. **ការរួមបញ្ចូល SDK**: ចាប់ផ្តើមដំណើរការ `Configuration` និងប្រើប្រាស់ `FoundryLocalManager` ឯកតាតែមួយ
+2. **ចំណុចបញ្ចប់ REST**: ការហៅដោយផ្ទាល់ទៅកាន់ `/v1/chat/completions` និងចំណុចបញ្ចប់ផ្សេងទៀត
+3. **ការផ្ទៀងផ្ទាត់អត្តសញ្ញាណ**: ប្រើតម្លៃ API key របស់សេវាកម្មមូលដ្ឋាន `none`
+4. **ការគ្រប់គ្រងម៉ូដែល**: ស្វែងរកក្នុងកាតាឡុក ទាញយក ផ្ទុក និងដកចេញ តាមរយៈ handles របស់ម៉ូដែល
+5. **ការដោះស្រាយកំហុស**: កូដ និងការឆ្លើយតបកំហុសដែល Microsoft ណែនាំ
 
 ## ចាប់ផ្តើម
 
@@ -148,9 +148,9 @@ print(f"Memory Usage: {health.memory_usage}")
 ## ការកំណត់
 
 អថេរស្ថានបរិយាកាសសម្រាប់ការប្តូរតាមចំណង់ចំណូលចិត្ត៖
-- `FOUNDRY_MODEL`: ម៉ូឌែលលំនាំដើមសម្រាប់ប្រើ (default: "phi-4-mini")
-- `FOUNDRY_TIMEOUT`: ពេលកំណត់ស្នើសុំជា វិនាទី (default: 30)
-- `FOUNDRY_RETRIES`: ចំនួនព្យាយាមឡើងវិញ (default: 3)
+- `FOUNDRY_MODEL`: ម៉ូដែលលំនាំដើមដែលត្រូវប្រើ (default: "qwen3-0.6b")
+- `FOUNDRY_TIMEOUT`: ពេលអស់កំណត់សម្រាប់សំណើ គិតជាវិនាទី (default: 30)
+- `FOUNDRY_RETRIES`: ចំនួនដងនៃការព្យាយាមម្ដងទៀត (default: 3)
 - `FOUNDRY_LOG_LEVEL`: កម្រិតកំណត់ហេតុ (default: "INFO")
 
 ## គន្លឹះអនុវត្តល្អបំផុត
@@ -165,28 +165,20 @@ print(f"Memory Usage: {health.memory_usage}")
 
 ### បញ្ហាសម្គាល់ទូទៅ
 
-**សេវាកម្ម​មិនកំពុងដំណើរការ**
+**សេវាកម្មមិនឆ្លើយតប**
 ```bash
-# ពិនិត្យស្ថានភាព Foundry Local
-foundry status
-
-# ចាប់ផ្តើម ប្រសិនបើចាំបាច់
-foundry start
+# The sample starts the optional service and reads its URL from manager.urls.
 ```
 
 **បញ្ហាក្នុងការផ្ទុកម៉ូឌែល**
 ```bash
-# បញ្ជីម៉ូឌែលដែលអាចប្រើបាន
-foundry model list
-
-# ទាញយកម៉ូឌែលជាក់លាក់
-foundry model download phi-4-mini
+# Inspect aliases with manager.catalog.list_models(); the sample downloads the selected alias.
 ```
 
 **កំហុសការតភ្ជាប់**
-- ត្រួតពិនិត្យថា Foundry Local កំពុងដំណើរការ​នៅលើច្រក (port) ដែលត្រឹមត្រូវ
-- ពិនិត្យការកំណត់ firewall
-- ធានាថាមាន headers ផ្ទៀងផ្ទាត់ដែលត្រឹមត្រូវ
+- ពិនិត្យមើលថា ឈ្មោះហៅក្រៅម៉ូដែលដែលបានជ្រើសរើសមាននៅក្នុងកាតាឡុក SDK ឬអត់
+- ពិនិត្យមើលការកំណត់ជញ្ជាំងភ្លើង
+- ត្រូវប្រាកដថាបឋមកថាផ្ទៀងផ្ទាត់អត្តសញ្ញាណត្រឹមត្រូវ
 
 ## ការបង្កើនសមិទ្ធភាព
 
@@ -213,6 +205,6 @@ foundry model download phi-4-mini
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ការមិនទទួលខុសត្រូវ**:
-ឯកសារ​នេះ​ត្រូវបាន​បកប្រែ​ដោយប្រើសេវាកម្មបកប្រែ AI [Co-op Translator](https://github.com/Azure/co-op-translator). ទោះបីយើងខិតខំរក្សាភាពត្រឹមត្រូវក៏ដោយ សូមយល់ព្រមថា ការបកប្រែដោយស្វ័យប្រវត្តิអាចមានកំហុស ឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើម​ក្នុងភាសាដើមរបស់វា គួរត្រូវបានចាត់ទុកថាជាប្រភពផ្តាច់មុខ។ សម្រាប់ព័ត៌មានសំខាន់ៗ យើងសូមណែនាំឲ្យប្រើការបកប្រែដោយអ្នកបកប្រែវិជ្ជាជីវៈ។ យើងមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកអត្ថន័យខុសដែលអាចកើតឡើងពីការប្រើប្រាស់ការបកប្រែនេះឡើយ។
+**ការបដិសេធ**:
+ឯកសារនេះត្រូវបានបម្លែងភាសា ដោយប្រើសេវាបម្លែងភាសា AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះយើងខ្ញុំមានក្តីប្រាថ្នាឱ្យបានច្បាស់លាស់ តែសូមយល់ដឹងថាការបម្លែងដោយស្វ័យប្រវត្តិក៏អាចមានកំហុសឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមជាភាសាទីតាំងគួរត្រូវបានគេប្រើជាប្រភពច្បាស់លាស់។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមណែនាំឱ្យប្រើប្រាស់ការប្រែដោយមនុស្សជំនាញ។ យើងខ្ញុំមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសបន្ទាប់ពីការប្រើប្រាស់ការបម្លែងនេះនោះទេ។
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

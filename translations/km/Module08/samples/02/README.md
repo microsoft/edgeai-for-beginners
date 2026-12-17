@@ -11,30 +11,37 @@
 - ការគ្រប់គ្រងកំហុសរឹងមាំ និងយន្តការវិលត្រឡប់
 - គំរូកូដដែលមានស្រាប់សម្រាប់ផលិតកម្ម
 
+ផ្លូវ Azure cloud ប្រើ GA Microsoft Foundry Models v1 API។ កំណត់
+ចំណុចបញ្ចប់ធនធានដោយគ្មានផ្លូវ; កម្មវិធីគំរូបន្ថែម `/openai/v1/` ហើយមិន
+តម្រូវឱ្យមាន `api-version` ការកំណត់។
+
 ## លក្ខខណ្ឌជាមុន
 
-- **Foundry Local**: បានដំឡើង និងដំណើរការ (សម្រាប់ inference ដោយក្នុងស្រុក)
-- **Python**: 3.8 ឬច្រើនជាងនេះ ជាមួយ OpenAI SDK
-- **Azure OpenAI**: endpoint និង API key ត្រឹមត្រូវ (សម្រាប់ inference ពពក)
+- **Foundry Local**: បានដំឡើង (SDK នឹងផ្ទុកម៉ូដែលដែលបានជ្រើសរើស ហើយអាចចាប់ផ្ដើមសេវា HTTP ជាជម្រើសបាន)
+- **Python**: 3.11–3.13 ជាមួយនឹងតម្រូវការរួមរបស់ Module08 និង OpenAI SDK
+- **Azure OpenAI**: endpoint និង API key ត្រឹមត្រូវ (សម្រាប់ការដំណើរការអនុមានលើ cloud)
 
 ## Installation
 
-1. **Set up Python environment:**
+1. **រៀបចំបរិស្ថាន Python:**
    ```cmd
    cd Module08
    py -m venv .venv
    .venv\Scripts\activate
    ```
 
-2. **Install dependencies:**
+2. **ដំឡើងភាពអាស្រ័យ:**
    ```cmd
    pip install -r requirements.txt
    ```
 
-3. **Start Foundry Local (for local mode):**
-   ```cmd
-   foundry model run phi-4-mini
-   ```
+3. **ជ្រើសរើសម៉ូដែលមូលដ្ឋាន (ស្រេចចិត្ត):** កំណត់ `MODEL` ទៅជាឈ្មោះហៅកាត់ក្នុងកាតាឡុក; តម្លៃលំនាំដើមគឺ `qwen3-0.6b`.
+
+ឧទាហរណ៍ការផ្សាយជាបន្តបន្ទាប់ព្រមាននៅពេលម៉ូដែលមិនបញ្ចេញអត្ថបទដែលអាចមើលឃើញ ឬឈានដល់
+ដែនកំណត់លទ្ធផល។ ការឆ្លើយតបជោគជ័យ HTTP មិនមែនមានន័យជានិច្ចថាចម្លើយបានបញ្ចប់ទេ។
+ជាមួយម៉ូដែល Foundry Local Qwen3 លំនាំដើម ការណែនាំចាប់ផ្ដើមរហ័សបន្ថែមនូវអ្វីដែលបានរៀបរាប់
+`/no_think` ជម្រើស ហើយប្រើថូខឹនលទ្ធផលយ៉ាងតិច 512 ដើម្បីឱ្យការបង្ហាញខ្លីនេះមានកន្លែងគ្រប់គ្រាន់
+សម្រាប់អត្ថបទដែលអាចមើលឃើញ។ អ្នកផ្ដល់សេវា និងឈ្មោះក្លែងក្លាយរបស់ម៉ូដែលផ្សេងទៀតនៅតែប្រើការកំណត់ដែលមានស្រាប់។
 
 ## Usage Scenarios
 
@@ -43,16 +50,7 @@
 **ជម្រើស 1: ការប្រើ FoundryLocalManager (បានណែនាំ)**
 ```cmd
 # Automatic service discovery and model management
-set MODEL=phi-4-mini
-python samples\02\sdk_quickstart.py
-```
-
-**ជម្រើស 2: ការកំណត់ដោយដៃ**
-```cmd
-# Manual endpoint configuration
-set BASE_URL=http://localhost:8000
-set MODEL=phi-4-mini
-set API_KEY=
+set MODEL=qwen3-0.6b
 python samples\02\sdk_quickstart.py
 ```
 
@@ -62,7 +60,6 @@ python samples\02\sdk_quickstart.py
 # Azure OpenAI configuration
 set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
 set MODEL=your-deployment-name
 python samples\02\sdk_quickstart.py
 ```
@@ -75,20 +72,24 @@ python samples\02\sdk_quickstart.py
 
 ```python
 def create_foundry_client():
-    """Create Foundry Local client with SDK management."""
-    manager = FoundryLocalManager(alias)
-    client = OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
-    )
-    return client, manager.get_model_info(alias).id
+    """Load a local model and create its OpenAI-compatible client."""
+    alias = os.environ.get("MODEL", "qwen3-0.6b")
+    FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-02"))
+    manager = FoundryLocalManager.instance
+    model = manager.catalog.get_model(alias)
+    model.download()
+    model.load()
+    manager.start_web_service()
+    client = OpenAI(base_url=f"{manager.urls[0]}/v1", api_key="none")
+    return client, model.id, manager, model
+
+# After local use: client.close(); manager.stop_web_service(); model.unload(); manager.close()
 
 def create_azure_client():
     """Create Azure OpenAI client."""
     client = OpenAI(
-        base_url=f"{endpoint}/openai",
-        api_key=api_key,
-        default_query={"api-version": api_version}
+        base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+        api_key=api_key
     )
     return client, model
 ```
@@ -113,20 +114,17 @@ for chunk in stream:
 
 ### ការកំណត់ Foundry Local
 
-| Variable | Description | Default | Required |
+| អថេរ | ការពិពណ៌នា | លំនាំដើម | តម្រូវឱ្យមាន |
 |----------|-------------|---------|----------|
-| `MODEL` | អត្តនាមម៉ូដែលដែលត្រូវប្រើ | `phi-4-mini` | ទេ |
-| `BASE_URL` | endpoint របស់ Foundry Local | `http://localhost:8000` | ទេ |
-| `API_KEY` | កូនសោ API (ជាជម្រើសសម្រាប់ក្នុងស្រុក) | `""` | ទេ |
+| `MODEL` | ឈ្មោះក្លែងក្លាយរបស់ Foundry Local ឬឈ្មោះការដាក់ពង្រាយរបស់ Azure | `qwen3-0.6b` | ទេ |
 
 ### ការកំណត់ Azure OpenAI
 
-| Variable | Description | Default | Required |
+| អថេរ | ការពិពណ៌នា | តម្លៃលំនាំដើម | ចាំបាច់ |
 |----------|-------------|---------|----------|
-| `AZURE_OPENAI_ENDPOINT` | ចំណុចផ្តើមធនធាន Azure OpenAI | - | ចាំបាច់ |
-| `AZURE_OPENAI_API_KEY` | កូនសោ API របស់ Azure OpenAI | - | ចាំបាច់ |
-| `AZURE_OPENAI_API_VERSION` | កំណែ API | `2024-08-01-preview` | ទេ |
-| `MODEL` | ឈ្មោះការដាក់ឱ្យដំណើរការរបស់ Azure | `your-deployment-name` | ចាំបាច់ |
+| `AZURE_OPENAI_ENDPOINT` | ចំណុចបញ្ចប់ធនធាន Azure OpenAI | - | បាទ/ចាស |
+| `AZURE_OPENAI_API_KEY` | សោ API របស់ Azure OpenAI | - | បាទ/ចាស |
+| `MODEL` | ឈ្មោះការដាក់ឱ្យប្រើប្រាស់ Azure | `your-deployment-name` | បាទ/ចាស |
 
 ## មុខងារខ្ពស់
 
@@ -134,16 +132,15 @@ for chunk in stream:
 
 ឧទាហរណ៍នេះគឺ​ស្វ័យគុណរកសេវាដែលសមរម្យ ដោយផ្អែកលើអថេរបរិស្ថាន៖
 
-1. **ម៉ូដ Azure**: បើ `AZURE_OPENAI_ENDPOINT` និង `AZURE_OPENAI_API_KEY` ត្រូវបានកំណត់
-2. **ម៉ូដ Foundry SDK**: បើ Foundry Local SDK មាន
-3. **ម៉ូដដាក់ដៃ**: វិលត្រឡប់ទៅកាន់ការកំណត់ដោយដៃ
+1. **របៀប Azure**: ប្រសិនបើ `AZURE_OPENAI_ENDPOINT` និង `AZURE_OPENAI_API_KEY` ត្រូវបានកំណត់
+2. **Foundry Local**: ប្រើតាមលំនាំដើម នៅពេលដែលមិនបានកំណត់រចនាសម្ព័ន្ធព័ត៌មានសម្ងាត់ Azure
 
 ### ការដោះស្រាយកំហុស
 
-- វិលត្រឡប់យ៉ាងស្រួលពី SDK ទៅការកំណត់ដោយដៃ
-- សារ​កំហុស​ច្បាស់​សម្រាប់ការដោះស្រាយបញ្ហា
-- ការកាន់កាប់ exception ដែលត្រឹមត្រូវសម្រាប់បញ្ហាបណ្តាញ
-- ភាពត្រឹមត្រូវនៃអថេរបរិស្ថានដែលចាំបាច់
+- សារកំហុសច្បាស់លាស់សម្រាប់ការដោះស្រាយបញ្ហា
+- សារកំហុសច្បាស់លាស់សម្រាប់ការដោះស្រាយបញ្ហា
+- ការគ្រប់គ្រងករណីលើកលែងឱ្យបានត្រឹមត្រូវសម្រាប់បញ្ហាបណ្តាញ
+- ការផ្ទៀងផ្ទាត់អថេរបរិស្ថានដែលត្រូវការ
 
 ## ចំណុចពិចារណាផ្នែកប្រសិទិ្ធភាព
 
@@ -165,24 +162,20 @@ for chunk in stream:
 
 ### បញ្ហាទូទៅ
 
-1. **"Could not use Foundry SDK" warning:**
+1. **កំហុសក្នុងការនាំចូល SDK:**
    ```cmd
    pip install foundry-local-sdk
    ```
 
-2. **កំហុសសៀងការផ្ទៀងផ្ទាត់ Azure:**
+2. **កំហុសក្នុងការផ្ទៀងផ្ទាត់អត្តសញ្ញាណ Azure:**
    ```cmd
    # Verify your endpoint format
    echo %AZURE_OPENAI_ENDPOINT%
    # Should be: https://your-resource.openai.azure.com
    ```
 
-3. **ម៉ូដែលមិនមាន:**
+3. **ម៉ូដែលមិនអាចប្រើបាន:**
    ```cmd
-   # For Foundry Local
-   foundry model list
-   foundry model run your-model-name
-   
    # For Azure OpenAI
    # Check your deployment name in Azure Portal
    ```
@@ -190,12 +183,10 @@ for chunk in stream:
 ### ការត្រួតពិនិត្យសុខភាព
 
 ```cmd
-# Foundry Local
-foundry service status
-curl http://localhost:8000/v1/models
+# Foundry Local starts its optional HTTP service through the Python SDK.
 
 # Azure OpenAI
-curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/deployments?api-version=2024-08-01-preview"
+curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/v1/models"
 ```
 
 ## ជំហានបន្ទាប់
@@ -207,14 +198,15 @@ curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/deploy
 
 ## ឯកសារ​យោង
 
-- [ឯកសារណែនាំ Azure OpenAI](https://learn.microsoft.com/azure/ai-services/openai/)
-- [Foundry Local SDK Reference](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
-- [ឯកសារណែនាំ OpenAI Python SDK](https://github.com/openai/openai-python)
-- [មគ្គុទេសក៍ Streaming Completions](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/integrate-with-inference-sdks)
+- [ឯកសារ Azure OpenAI](https://learn.microsoft.com/azure/ai-services/openai/)
+- [វដ្តជីវិត API របស់ Microsoft Foundry Models v1](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
+- [ឯកសារយោង Foundry Local SDK](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
+- [ឯកសារ OpenAI Python SDK](https://github.com/openai/openai-python)
+- [មគ្គុទ្ទេសក៍អំពីការបំពេញចម្លើយតាមការផ្សាយបន្តផ្ទាល់](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/integrate-with-inference-sdks)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**សេចក្តីប្រកាសបដិសេធ**:
-ឯកសារនេះត្រូវបានបកប្រែដោយប្រើសេវាបកប្រែ AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះយើងខ្ញុំមានការខិតខំដើម្បីរក្សាការត្រឹមត្រូវ សូមយល់ថាការបកប្រែដោយស្វ័យប្រវត្តិអាចមានកំហុស ឬមិនត្រឹមត្រូវបានខ្លះ។ ឯកសារដើមនៅក្នុងភាសាដើមគួរត្រូវបានចាត់ទុកថា ជាប្រភពផ្លូវការទាំងស្រុង។ សម្រាប់ព័ត៌មានដែលមានសារៈសំខាន់ យើងណែនាំឱ្យប្រើការបកប្រែដោយអ្នកជំនាញមនុស្ស។ យើងមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកប្រែខុសដែលកើតមានពីការប្រើប្រាស់ការបកប្រែនេះឡើយ។
+**ការបដិសេធ**:
+ឯកសារនេះត្រូវបានបម្លែងភាសា ដោយប្រើសេវាបម្លែងភាសា AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះយើងខ្ញុំមានក្តីប្រាថ្នាឱ្យបានច្បាស់លាស់ តែសូមយល់ដឹងថាការបម្លែងដោយស្វ័យប្រវត្តិក៏អាចមានកំហុសឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមជាភាសាទីតាំងគួរត្រូវបានគេប្រើជាប្រភពច្បាស់លាស់។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមណែនាំឱ្យប្រើប្រាស់ការប្រែដោយមនុស្សជំនាញ។ យើងខ្ញុំមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសបន្ទាប់ពីការប្រើប្រាស់ការបម្លែងនេះនោះទេ។
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

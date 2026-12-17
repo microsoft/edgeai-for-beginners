@@ -9,26 +9,19 @@
 ```cmd
 cd Module08
 .\.venv\Scripts\activate
-REM Start whatever models you plan to route to
-foundry model run phi-4-mini
-foundry model run qwen2.5-7b
-foundry model run deepseek-r1-7b
-
 python samples\06\router.py "Explain how local-first AI improves privacy in two sentences."
 ```
 
 ## កំណត់ចំណាំ
-- router ប្រើ heuristic ពាក្យគន្លឹះសាមញ្ញ ដើម្បីជ្រើសរើសរវាងឧបករណ៍ `general`, `reasoning`, និង `code` ហើយបោះពុម្ព `/v1/models` នៅពេលចាប់ផ្តើម។
-- កំណត់តម្លៃតាមអថេរបរិយាកាស:
+- រ៉ោតទ័រផ្ទុកម៉ូដែលកាតាឡុកនីមួយៗដែលបានកំណត់រចនាសម្ព័ន្ធ ដោះស្រាយ ID វ៉ារ្យ៉ង់របស់វា ចាប់ផ្តើមសេវាកម្មបណ្ដាញ SDK ជាជម្រើស ហើយបញ្ជូនសំណើដោយប្រើ ID ទាំងនោះ។
+- កំណត់រចនាសម្ព័ន្ធតាមរយៈអថេរបរិស្ថាន៖
 ```cmd
-set BASE_URL=http://localhost:8000
-set API_KEY=
 REM Override models per tool
-set GENERAL_MODEL=phi-4-mini
-set REASONING_MODEL=deepseek-r1-7b
-set CODE_MODEL=qwen2.5-7b
+set GENERAL_MODEL=qwen3-0.6b
+set REASONING_MODEL=phi-3.5-mini
+set CODE_MODEL=qwen2.5-0.5b
 REM Or provide a full JSON registry
-set TOOL_REGISTRY={"general":{"model":"phi-4-mini"},"reasoning":{"model":"deepseek-r1-7b"},"code":{"model":"qwen2.5-7b"}}
+set TOOL_REGISTRY={"general":{"model":"qwen3-0.6b"},"reasoning":{"model":"phi-3.5-mini"},"code":{"model":"qwen2.5-0.5b"}}
 ```
 
 ## យោង
@@ -39,5 +32,5 @@ set TOOL_REGISTRY={"general":{"model":"phi-4-mini"},"reasoning":{"model":"deepse
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **ការបដិសេធ**:
-ឯកសារនេះត្រូវបានបកប្រែដោយប្រើសេវាកម្មបកប្រែដោយ AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ខណៈពេលយើងខិតខំរកភាពត្រឹមត្រូវ សូមចំណាំថាការបកប្រែដោយស្វ័យប្រវត្តិអាចមានកំហុស ឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមនៅក្នុងភាសាដើមគួរត្រូវបានចាត់ទុកថាជាប្រភពយោងដែលមានសុពលភាព។ សម្រាប់ព័ត៌មានសំខាន់ យើងផ្ដល់អនុសាសន៍ឱ្យប្រើការបកប្រែដោយអ្នកជំនាញមនុស្ស។ យើងមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសណាមួយដែលកើតមានពីការប្រើប្រាស់ការបកប្រែនេះទេ។
+ឯកសារនេះត្រូវបានបម្លែងភាសា ដោយប្រើសេវាបម្លែងភាសា AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះយើងខ្ញុំមានក្តីប្រាថ្នាឱ្យបានច្បាស់លាស់ តែសូមយល់ដឹងថាការបម្លែងដោយស្វ័យប្រវត្តិក៏អាចមានកំហុសឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមជាភាសាទីតាំងគួរត្រូវបានគេប្រើជាប្រភពច្បាស់លាស់។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមណែនាំឱ្យប្រើប្រាស់ការប្រែដោយមនុស្សជំនាញ។ យើងខ្ញុំមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសបន្ទាប់ពីការប្រើប្រាស់ការបម្លែងនេះនោះទេ។
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

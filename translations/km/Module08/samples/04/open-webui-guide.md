@@ -1,21 +1,21 @@
-# Open WebUI + Foundry Local មគ្គុទេសក៍សម្រាប់ការរួមបញ្ចូល
+# មគ្គុទ្ទេសក៍សមាហរណកម្ម Open WebUI + Foundry Local
 
-មគ្គុទេសក៍នេះបង្ហាញពីរបៀបភ្ជាប់ Open WebUI ទៅ Microsoft Foundry Local សម្រាប់ផ្ទាំងចាតដែលមានលក្ខណៈដូច ChatGPT សម្រាប់ការប្រើប្រាស់វិជ្ជាជីវៈ ដែលប្រើម៉ូឌែល AI ផ្ទាល់ក្នុងម៉ាស៊ីនរបស់អ្នក។
+មគ្គុទ្ទេសក៍នេះបង្ហាញពីរបៀបភ្ជាប់ Open WebUI ទៅ Microsoft Foundry Local ដើម្បីទទួលបានចំណុចប្រទាក់ដូច ChatGPT ដែលមានលក្ខណៈវិជ្ជាជីវៈ និងដំណើរការដោយម៉ូដែល AI ក្នុងមូលដ្ឋានរបស់អ្នក។
 
 ## ទិដ្ឋភាពទូទៅ
 
-Open WebUI ផ្តល់ផ្ទាំងចាតទាន់សម័យ និងងាយស្រួលប្រើ ដែលអាចភ្ជាប់ទៅ API ដែលសមស្របនឹង OpenAI ណាមួយបាន។ ដោយភ្ជាប់វាទៅ Foundry Local អ្នកនឹងទទួលបាន៖
+Open WebUI ផ្តល់ចំណុចប្រទាក់ជជែកទំនើប និងងាយស្រួលប្រើ ដែលអាចភ្ជាប់ទៅ API ណាមួយដែលឆបគ្នាជាមួយ OpenAI។ តាមរយៈការភ្ជាប់វាទៅ Foundry Local អ្នកនឹងទទួលបាន៖
 
-- **ផ្ទាំង UI វិជ្ជាជីវៈ**: ផ្ទាំងប្រើប្រាស់ដែលមានរចនាសម្ព័ន្ធដូច ChatGPT
-- **ភាពឯកជនក្នុងស្រុក**: ការកែលម្អទាំងអស់កើតឡើងលើឧបករណ៍របស់អ្នក
-- **ការប្ដូរម៉ូឌែល**: ការប្ដូរម៉ូឌែលក្នុងស្រុកយ៉ាងងាយស្រួល
-- **ប្រវត្តិសារ​ជជែក**: ប្រវត្តិការជជែក និងបរិបទដែលធន់ទ្រាំ
-- **ការផ្ទុកឯកសារ**: ការវិភាគឯកសារ និងសមត្ថភាពដំណើរការឯកសារ
-- **បញ្ចូលបុគ្គលិកភាព**: ការកំណត់ប្រព័ន្ធ Prompt និងតួនាទីផ្ទាល់ខ្លួន
+- **ចំណុចប្រទាក់វិជ្ជាជីវៈ**: ចំណុចប្រទាក់ដូច ChatGPT ជាមួយការរចនាទំនើប
+- **ភាពឯកជនក្នុងមូលដ្ឋាន**: ដំណើរការទាំងអស់កើតឡើងនៅលើឧបករណ៍របស់អ្នក
+- **ប្តូរម៉ូដែល**: ប្តូររវាងម៉ូដែលក្នុងមូលដ្ឋានផ្សេងៗបានយ៉ាងងាយស្រួល
+- **ប្រវត្តិការសន្ទនា**: រក្សាទុកប្រវត្តិជជែក និងបរិបទជាបន្តបន្ទាប់
+- **ផ្ទុកឯកសារឡើង**: សមត្ថភាពវិភាគឯកសារ និងដំណើរការឯកសារ
+- **តួអង្គផ្ទាល់ខ្លួន**: ការកំណត់ប្រអប់បញ្ចូលប្រព័ន្ធ និងតួនាទីតាមបំណង
 
-## លក្ខខ័ណ្ឌមុនចាប់ផ្តើម
+## តម្រូវការជាមុន
 
-### កម្មវិធីត្រូវការ
+### កម្មវិធីដែលត្រូវការ
 
 ```cmd
 # Verify Foundry Local installation
@@ -25,25 +25,25 @@ foundry --version
 docker --version
 
 # Start Foundry Local service
-foundry service start
+foundry server start
 ```
 
-### ផ្ទុកម៉ូឌែល
+### ផ្ទុកម៉ូដែល
 
 ```cmd
 # List available models
-foundry model list
+foundry model ls
 
 # Load your preferred model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Verify model is running
-foundry service ps
+foundry model ls
 ```
 
-## ការកំណត់យ៉ាងរហ័ស (ណែនាំ)
+## ការដំឡើងរហ័ស (ណែនាំ)
 
-### ជំហាន 1: ដំណើរការ Open WebUI ជាមួយ Docker
+### ជំហានទី 1៖ ដំណើរការ Open WebUI ដោយប្រើ Docker
 
 ```cmd
 # Pull the latest Open WebUI image
@@ -53,7 +53,7 @@ docker pull ghcr.io/open-webui/open-webui:main
 docker run -d \
   --name open-webui \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   -v open-webui-data:/app/backend/data \
   ghcr.io/open-webui/open-webui:main
@@ -64,49 +64,49 @@ docker run -d \
 docker run -d `
   --name open-webui `
   -p 3000:8080 `
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 `
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 `
   -e OPENAI_API_KEY=foundry-local-key `
   -v open-webui-data:/app/backend/data `
   ghcr.io/open-webui/open-webui:main
 ```
 
-### ជំហាន 2: ការកំណត់ដំបូង
+### ជំហានទី 2៖ ការដំឡើងដំបូង
 
-1. **Open Browser**: បើកទៅកាន់ `http://localhost:3000`
-2. **Create Account**: តម្លើងអ្នកប្រើប្រាស់រដ្ឋបាល (អ្នកប្រើប្រាស់ជាលើកដំបូងនឹងក្លាយជាអ្នករដ្ឋបាល)
-3. **Verify Connection**: ម៉ូឌែលគួរតែបង្ហាញក្នុងបញ្ជីចុះជ្រើសដោយស្វ័យប្រវត្តិ
+1. **បើកកម្មវិធីរុករក**: ចូលទៅកាន់ `http://localhost:3000`
+2. **បង្កើតគណនី**: ដំឡើងអ្នកប្រើប្រាស់គ្រប់គ្រង (អ្នកប្រើប្រាស់ដំបូងនឹងក្លាយជាអ្នកគ្រប់គ្រង)
+3. **ផ្ទៀងផ្ទាត់ការតភ្ជាប់**: ម៉ូដែលគួរតែបង្ហាញក្នុងបញ្ជីទម្លាក់ចុះដោយស្វ័យប្រវត្តិ
 
-### ជំហាន 3: សាកល្បងការភ្ជាប់
+### ជំហានទី 3៖ សាកល្បងការតភ្ជាប់
 
-1. ជ្រើសម៉ូឌែលរបស់អ្នកពីបញ្ជីចុះជ្រើស (ឧ. "phi-4-mini")
-2. វាយសារ​សាកល្បង៖ "សួស្តី! តើ​អ្នក​អាចណែនាំខ្លួនឯងបានទេ?"
-3. អ្នកគួរតែឃើញចម្លើយចាក់ដោយបន្តពីម៉ូឌែលក្នុងស្រុករបស់អ្នក
+1. ជ្រើសរើសម៉ូដែលរបស់អ្នកពីបញ្ជីទម្លាក់ចុះ (ឧ. «qwen3-0.6b»)
+2. វាយសារសាកល្បង៖ «សួស្តី! តើអ្នកអាចណែនាំខ្លួនអ្នកបានទេ?»
+3. អ្នកគួរតែឃើញការឆ្លើយតបបន្តផ្ទាល់ពីម៉ូដែលក្នុងមូលដ្ឋានរបស់អ្នក
 
-## ការកំណត់កម្រិតខ្ពស់
+## ការកំណត់រចនាសម្ព័ន្ធកម្រិតខ្ពស់
 
-### Environment Variables
+### អថេរបរិស្ថាន
 
-| Variable | Purpose | Default | Example |
+| អថេរ | គោលបំណង | តម្លៃលំនាំដើម | ឧទាហរណ៍ |
 |----------|---------|---------|----------|
-| `OPENAI_API_BASE_URL` | តំណចុងបញ្ចប់ Foundry Local | - | `http://host.docker.internal:51211/v1` |
-| `OPENAI_API_KEY` | កូនសោ API (ត្រូវការ ប៉ុន្តែមិនបានប្រើក្នុងស្រុក) | - | `foundry-local-key` |
-| `WEBUI_SECRET_KEY` | កូនសោអ៊ិនគ្រីបសេស្ស្យង | auto-generated | `your-secret-key` |
-| `ENABLE_SIGNUP` | អនុញ្ញាតឱ្យចុះឈ្មោះអ្នកប្រើថ្មី | `True` | `False` |
+| `OPENAI_API_BASE_URL` | ចំណុចបញ្ចប់ Foundry Local | - | `http://host.docker.internal:<port>/v1` |
+| `OPENAI_API_KEY` | សោ API (ត្រូវការ ប៉ុន្តែមិនប្រើក្នុងមូលដ្ឋានទេ) | - | `foundry-local-key` |
+| `WEBUI_SECRET_KEY` | សោអ៊ិនគ្រីបសម័យ | បង្កើតដោយស្វ័យប្រវត្តិ | `your-secret-key` |
+| `ENABLE_SIGNUP` | អនុញ្ញាតឱ្យចុះឈ្មោះអ្នកប្រើប្រាស់ថ្មី | `True` | `False` |
 
-### ការកំណត់ដោយដៃ (ជាជម្រើស)
+### ការកំណត់រចនាសម្ព័ន្ធដោយដៃ (ជម្រើសផ្សេង)
 
-បើ environment variables មិនដំណើរការ សូមកំណត់ដោយដៃ៖
+ប្រសិនបើអថេរបរិស្ថានមិនដំណើរការ សូមកំណត់រចនាសម្ព័ន្ធដោយដៃ៖
 
-1. **Open Settings**: ចុច Settings (រូបតួថេរ)
-2. **Navigate to Connections**: Settings → Connections → OpenAI
-3. **Set API Details**:
-   - API Base URL: `http://host.docker.internal:51211/v1`
-   - API Key: `foundry-local-key` (តម្លៃណាមួយក៏ដំណើរការ)
-4. **Save and Test**: ចុច "Save" បន្ទាប់មកសាកល្បងជាមួយម៉ូឌែលមួយ
+1. **បើកការកំណត់**: ចុចលើ «Settings» (រូបតំណាងស្ពឺ)
+2. **ចូលទៅកាន់ Connections**: Settings → Connections → OpenAI
+3. **កំណត់ព័ត៌មានលម្អិត API**:
+   - URL មូលដ្ឋាន API៖ `http://host.docker.internal:<port>/v1`
+   - សោ API៖ `foundry-local-key` (តម្លៃណាមួយក៏ដំណើរការបាន)
+4. **រក្សាទុក និងសាកល្បង**: ចុច «Save» រួចសាកល្បងជាមួយម៉ូដែលមួយ
 
-### ការផ្ទុកទិន្នន័យដោយចាំទុក
+### ការរក្សាទុកទិន្នន័យជាបន្តបន្ទាប់
 
-ដើម្បីរក្សាសារ​ជជែក និងការកំណត់៖
+ដើម្បីរក្សាទុកការសន្ទនា និងការកំណត់៖
 
 ```cmd
 # Windows - Create data directory
@@ -117,25 +117,25 @@ docker run -d \
   --name open-webui \
   -p 3000:8080 \
   -v "%USERPROFILE%\openwebui-data:/app/backend/data" \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
 ## ការដោះស្រាយបញ្ហា
 
-### បញ្ហាការភ្ជាប់
+### បញ្ហាការតភ្ជាប់
 
-**Problem**: "Connection refused" ឬម៉ូឌែលមិនបានផ្ទុក
+**បញ្ហា**: "«ការតភ្ជាប់ត្រូវបានបដិសេធ» ឬម៉ូដែលមិនផ្ទុកឡើង
 
-**Solutions**:
+**ដំណោះស្រាយ**:
 ```cmd
 # 1. Verify Foundry Local is running
-foundry service status
-foundry service ps
+foundry server status
+foundry model ls
 
 # 2. Test API endpoint directly
-curl http://localhost:51211/v1/models
+curl http://localhost:<port>/v1/models
 
 # 3. Check Docker container logs
 docker logs open-webui
@@ -144,63 +144,63 @@ docker logs open-webui
 docker restart open-webui
 ```
 
-### ម៉ូឌែលមិនបង្ហាញ
+### ម៉ូដែលមិនបង្ហាញ
 
-**Problem**: Open WebUI មិនបង្ហាញម៉ូឌែលក្នុងបញ្ជីចុះជ្រើស
+**បញ្ហា**: Open WebUI មិនបង្ហាញម៉ូដែលក្នុងបញ្ជីទម្លាក់ចុះទេ
 
-**Debugging Steps**:
+**ជំហានត្រួតពិនិត្យបញ្ហា**:
 ```cmd
 # Check if model is loaded in Foundry Local
-foundry model list
+foundry model ls
 
 # Test API response
-curl -X GET http://localhost:51211/v1/models \
+curl -X GET http://localhost:<port>/v1/models \
   -H "Content-Type: application/json"
 
-# Verify correct port (should be 51211 for Foundry Local)
-netstat -ano | findstr :51211
+# Use the endpoint and port shown by `foundry server status`.
 ```
 
-**Fix**: សូមប្រាកដថាម៉ូឌែលត្រូវបានផ្ទុកបានយ៉ាងសមរម្យ:
+**ដំណោះស្រាយ**: ត្រូវប្រាកដថាម៉ូដែលត្រូវបានផ្ទុកត្រឹមត្រូវ៖
 ```cmd
-# Stop and restart model
-foundry model stop phi-4-mini
-foundry model run phi-4-mini
+# Restart the local server and load the model again
+foundry server stop
+foundry server start
+foundry run qwen3-0.6b
 
 # Wait for model to fully load, then refresh Open WebUI
 ```
 
-###បញ្ហាបណ្ដាញ Docker
+### បញ្ហាបណ្តាញ Docker
 
-**Problem**: `host.docker.internal` មិនបានដោះសោរ
+**បញ្ហា**: `host.docker.internal` មិនអាចបកស្រាយឈ្មោះបាន
 
-**Windows Solution**:
+**ដំណោះស្រាយសម្រាប់ Windows**:
 ```cmd
 # Use localhost alternative (may need admin privileges)
 docker run -d \
   --name open-webui \
   -p 3000:8080 \
   --add-host=host.docker.internal:host-gateway \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
-**ជំនួស**: ស្វែងរកអាសយដ្ឋាន IP របស់ម៉ាស៊ីនរបស់អ្នក:
+**ជម្រើសផ្សេង**: ស្វែងរក IP របស់ម៉ាស៊ីនអ្នក៖
 ```cmd
 ipconfig | findstr IPv4
 # Use your actual IP instead of host.docker.internal
-# Example: http://192.168.1.100:51211/v1
+# Example: http://<host>:<port>/v1; use the endpoint shown by `foundry server status`.
 ```
 
-### បញ្ហាការសម្តែង
+### បញ្ហាដំណើរការ
 
-**Slow Responses**:
-1. ពិនិត្យមើលថាម៉ូឌែលកំពុងប្រើការបង្គកGPU ឬទេ: `foundry service ps`
-2. ពិនិត្យធនធានប្រព័ន្ធគ្រប់គ្រាន់ (RAM/យ៉ាងហោចណាស់ GPU memory)
-3. សូមពិចារណាប្រើម៉ូឌែលតិចជាងសម្រាប់សាកល្បង
+**ការឆ្លើយតបយឺត**:
+1. ពិនិត្យមើលថាម៉ូដែលកំពុងប្រើការបង្កើនល្បឿន GPU៖ `foundry model ls`
+2. ផ្ទៀងផ្ទាត់ថាធនធានប្រព័ន្ធមានគ្រប់គ្រាន់ (RAM/អង្គចងចាំ GPU)
+3. ពិចារណាប្រើម៉ូដែលតូចជាងនេះសម្រាប់សាកល្បង
 
-**Memory Issues**:
+**បញ្ហាអង្គចងចាំ**:
 ```cmd
 # Check Docker container memory usage
 docker stats open-webui
@@ -209,60 +209,60 @@ docker stats open-webui
 docker restart open-webui
 ```
 
-## មគ្គុទេសក៍ការប្រើ
+## មគ្គុទ្ទេសក៍ប្រើប្រាស់
 
-### ជជែកមូលដ្ឋាន
+### ការជជែកមូលដ្ឋាន
 
-1. **Select Model**: ជ្រើសពីបញ្ជីចុះជ្រើស (បង្ហាញម៉ូឌែល Foundry Local)
-2. **Type Message**: ប្រើប្រអប់បញ្ចូលអក្សរនៅខាងក្រោម
-3. **Send**: ចុច Enter ឬចុចប៊ូតុង Send
-4. **View Response**: មើលចម្លើយចាក់ជាបន្តក្នុងម៉ោងពេលពិត
+1. **ជ្រើសរើសម៉ូដែល**: ជ្រើសរើសពីបញ្ជីទម្លាក់ចុះ (បង្ហាញម៉ូដែល Foundry Local)
+2. **វាយសារ**: ប្រើប្រអប់បញ្ចូលអត្ថបទនៅខាងក្រោម
+3. **ផ្ញើ**: ចុច Enter ឬចុចប៊ូតុង Send
+4. **មើលការឆ្លើយតប**: មើលការឆ្លើយតបបន្តផ្ទាល់ក្នុងពេលជាក់ស្តែង
 
-### លក្ខណៈពិសេសកម្រិតខ្ពស់
+### មុខងារកម្រិតខ្ពស់
 
-**File Upload**:
-1. ចុចរូបតំណក់ក្រដាស (paperclip)
-2. ដាក់ឯកសារ (PDF, TXT, លឿន)
-3. សួរទាក់ទងអំពីមាតិកា
-4. ម៉ូឌែលនឹងវិភាគ និងឆ្លើយបញ្ចេញលទ្ធផលដោយផ្អែកលើឯកសារ
+**ផ្ទុកឯកសារឡើង**:
+1. ចុចរូបតំណាងខ្ទាស់ក្រដាស
+2. ផ្ទុកឯកសារឡើង (PDF, TXT ជាដើម)
+3. សួរសំណួរអំពីខ្លឹមសារ
+4. ម៉ូដែលនឹងវិភាគ និងឆ្លើយតបដោយផ្អែកលើឯកសារ
 
-**Custom System Prompts**:
+**ប្រអប់បញ្ចូលប្រព័ន្ធផ្ទាល់ខ្លួន**:
 1. Settings → Personalization
-2. កំណត់ system prompt ផ្ទាល់ខ្លួន
-3. បង្កើតបុគ្គលិកភាព/អាកប្បិរមាជាមួយ AI ដែលមានរចនាបថស្ថायी
+2. កំណត់ប្រអប់បញ្ចូលប្រព័ន្ធផ្ទាល់ខ្លួន
+3. បង្កើតបុគ្គលិកលក្ខណៈ AI/និងអាកប្បកិរិយាបានស្របគ្នា
 
-**Conversation Management**:
-- **New Chat**: ចុច "+" ដើម្បីចាប់ផ្តើមជជែកថ្មី
-- **Chat History**: ចូលប្រើសារជជែកពីមុនពី sidebar
-- **Export**: ទាញយកប្រវត្តិការជជែកជាឯកសារ text/JSON
+**ការគ្រប់គ្រងការសន្ទនា**:
+- **ជជែកថ្មី**: ចុច «+» ដើម្បីចាប់ផ្តើមការសន្ទនាថ្មី
+- **ប្រវត្តិជជែក**: ចូលប្រើការសន្ទនាមុនៗពីរបារចំហៀង
+- **នាំចេញ**: ទាញយកប្រវត្តិជជែកជាអត្ថបទ/JSON
 
-**Model Comparison**:
-1. បើកផ្ទាំងបរភ្ជាប់បើកទំព័រពហុដដែលទៅ Open WebUI
-2. ជ្រើសម៉ូឌែលខុសៗគ្នាក្នុងមួយទំព័រ
-3. ប្រៀបធៀបចម្លើយចំពោះ prompt ដូចគ្នា
+**ការប្រៀបធៀបម៉ូដែល**:
+1. បើកផ្ទាំងកម្មវិធីរុករកច្រើនទៅកាន់ Open WebUI ដូចគ្នា
+2. ជ្រើសរើសម៉ូដែលផ្សេងៗគ្នាក្នុងផ្ទាំងនីមួយៗ
+3. ប្រៀបធៀបការឆ្លើយតបទៅនឹងប្រអប់បញ្ចូលដូចគ្នា
 
-### លំនាំការរួមបញ្ចូល
+### លំនាំសមាហរណកម្ម
 
-**Development Workflow**:
+**លំហូរការងារអភិវឌ្ឍន៍**:
 ```cmd
 # Terminal 1: Start Foundry Local with development model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Terminal 2: Start Open WebUI for testing
 docker run --rm -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=dev-key \
   ghcr.io/open-webui/open-webui:main
 
 # Terminal 3: Test API directly for debugging
-curl -X POST http://localhost:51211/v1/chat/completions \
+curl -X POST http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -d '{"model":"phi-4-mini","messages":[{"role":"user","content":"test"}]}'
+  -d '{"model":"qwen3-0.6b","messages":[{"role":"user","content":"test"}]}'
 ```
 
-## ផ្ដល់បញ្ចូលលើម៉ាស៊ីនផលិត
+## ការដាក់ឱ្យប្រើប្រាស់ក្នុងផលិតកម្ម
 
-### ការកំណត់សុវត្ថិភាព
+### ការដំឡើងប្រកបដោយសុវត្ថិភាព
 
 ```cmd
 # Generate secure secret key
@@ -272,7 +272,7 @@ openssl rand -base64 32
 docker run -d \
   --name open-webui-prod \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-prod \
   -e WEBUI_SECRET_KEY=your-secure-key-here \
   -e ENABLE_SIGNUP=False \
@@ -281,14 +281,14 @@ docker run -d \
   ghcr.io/open-webui/open-webui:main
 ```
 
-### ការកំណត់ច្រើនអ្នកប្រើ
+### ការដំឡើងសម្រាប់អ្នកប្រើប្រាស់ច្រើន
 
 ```cmd
 # Allow controlled user registration
 docker run -d \
   --name open-webui-team \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-team \
   -e ENABLE_SIGNUP=True \
   -e WEBUI_SECRET_KEY=team-secret-key \
@@ -296,7 +296,7 @@ docker run -d \
   ghcr.io/open-webui/open-webui:main
 ```
 
-### ការតាមដាន និងការចាប់សារ
+### ការត្រួតពិនិត្យ និងកំណត់ហេតុ
 
 ```cmd
 # View real-time logs
@@ -309,7 +309,7 @@ docker stats open-webui
 docker inspect open-webui | grep -i health
 ```
 
-## សំអាត
+## ការសម្អាត
 
 ```cmd
 # Stop Open WebUI
@@ -327,30 +327,30 @@ docker rmi ghcr.io/open-webui/open-webui:main
 
 ## ជំហានបន្ទាប់
 
-### គំនិតសម្រាប់បង្កើន
+### គំនិតសម្រាប់ការកែលម្អ
 
-1. **Custom Models**: បន្ថែមម៉ូឌែល fine-tuned របស់អ្នកទៅ Foundry Local
-2. **API Integration**: ភ្ជាប់ទៅ API ខាងក្រៅតាមលក្ខណៈ Open WebUI functions
-3. **Document Processing**: កំណត់បណ្តាញ RAG پیشرفته (advanced RAG pipelines)
-4. **Multi-Modal**: កំណត់ម៉ូឌែលវិស័យវិចិត្រសម្រាប់វិភាគរូបភាព
+1. **ម៉ូដែលផ្ទាល់ខ្លួន**: បន្ថែមម៉ូដែលដែលបានកែសម្រួលដោយអ្នកទៅ Foundry Local
+2. **សមាហរណកម្ម API**: ភ្ជាប់ទៅ API ខាងក្រៅតាមរយៈមុខងារ Open WebUI
+3. **ដំណើរការឯកសារ**: ដំឡើងខ្សែសង្វាក់ RAG កម្រិតខ្ពស់
+4. **ពហុទម្រង់**: កំណត់រចនាសម្ព័ន្ធម៉ូដែលចក្ខុវិស័យសម្រាប់វិភាគរូបភាព
 
-### ការពិចារណាសម្រាប់ការពង្រីក
+### ការពិចារណាអំពីការពង្រីកទំហំ
 
-- **Load Balancing**: គម្លាត Foundry Local ច្រើនក្រោយ reverse proxy
-- **Model Routing**: ម៉ូឌែលខុសគ្នាសម្រាប់ករណីប្រើប្រាស់ខុសៗគ្នា
-- **Resource Management**: ការបង្កើនប្រសិទ្ធភាពម៉ូម៉ែរី GPU សម្រាប់អ្នកប្រើ​ច្រើន
-- **Backup Strategy**: ការបម្រុងទុកទិន្នន័យប្រវត្តិជជែក និងការកំណត់​ជា​ទៀងទាត់
+- **ការចែកចាយបន្ទុក**: ដាក់ instance Foundry Local ច្រើននៅពីក្រោយ reverse proxy
+- **ការបញ្ជូនទៅម៉ូដែល**: ម៉ូដែលផ្សេងៗសម្រាប់ករណីប្រើប្រាស់ផ្សេងៗ
+- **ការគ្រប់គ្រងធនធាន**: ការបង្កើនប្រសិទ្ធភាពអង្គចងចាំ GPU សម្រាប់អ្នកប្រើប្រាស់ដំណាលគ្នា
+- **យុទ្ធសាស្ត្របម្រុងទុក**: បម្រុងទុកទិន្នន័យការសន្ទនា និងការកំណត់ជាប្រចាំ
 
-## ឧទាហរណ៍យោង
+## ឯកសារយោង
 
 - [ឯកសារ Open WebUI](https://docs.openwebui.com/)
-- [ផ្ទុកគម្រោង GitHub របស់ Open WebUI](https://github.com/open-webui/open-webui)
+- [ឃ្លាំង GitHub របស់ Open WebUI](https://github.com/open-webui/open-webui)
 - [ឯកសារ Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
-- [មគ្គុទេសក៍ដំឡើង Docker](https://docs.docker.com/get-docker/)
+- [មគ្គុទ្ទេសក៍ដំឡើង Docker](https://docs.docker.com/get-docker/)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ការមិនទទួលខុសត្រូវ**:
-ឯកសារនេះត្រូវបានបកប្រែដោយប្រើសេវាកម្មបកប្រែ AI [Co-op Translator](https://github.com/Azure/co-op-translator). ខណៈពេលដែលយើងខិតខំប្រឹងប្រែងដើម្បីភាពត្រឹមត្រូវ សូមយកចិត្តទុកដាក់ថាការបកប្រែដោយស្វ័យប្រវត្តិអាចមានកំហុស ឬភាពមិនត្រឹមត្រូវ។ សូមចាត់ទុកឯកសារដើមក្នុងភាសាមូលដ្ឋានរបស់វាថាជាប្រភពផ្លូវការដែលអាចយោងបាន។ សម្រាប់ព័ត៌មានសំខាន់ៗ យើងសូមណែនាំឱ្យប្រើការបកប្រែដោយមនុស្សជំនាញវិជ្ជាជីវៈ។ យើងមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកអត្ថន័យខុស ដែលកើតមានពីការប្រើប្រាស់ការបកប្រែនេះទេ។
+**ការបដិសេធ**:
+ឯកសារនេះត្រូវបានបម្លែងភាសា ដោយប្រើសេវាបម្លែងភាសា AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះយើងខ្ញុំមានក្តីប្រាថ្នាឱ្យបានច្បាស់លាស់ តែសូមយល់ដឹងថាការបម្លែងដោយស្វ័យប្រវត្តិក៏អាចមានកំហុសឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមជាភាសាទីតាំងគួរត្រូវបានគេប្រើជាប្រភពច្បាស់លាស់។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមណែនាំឱ្យប្រើប្រាស់ការប្រែដោយមនុស្សជំនាញ។ យើងខ្ញុំមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសបន្ទាប់ពីការប្រើប្រាស់ការបម្លែងនេះនោះទេ។
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,316 +1,345 @@
-# Changelog
+# កំណត់ហេតុនៃការផ្លាស់ប្តូរ
 
-All notable changes to EdgeAI for Beginners are documented here. This project uses date-based entries and the Keep a Changelog style (Added, Changed, Fixed, Removed, Docs, Moved).
+ការផ្លាស់ប្តូរសំខាន់ៗទាំងអស់របស់ EdgeAI for Beginners ត្រូវបានកត់ត្រានៅទីនេះ។ គម្រោងនេះប្រើកំណត់ត្រាតាមកាលបរិច្ឆេទ និងរចនាប័ទ្ម Keep a Changelog (បានបន្ថែម, បានផ្លាស់ប្តូរ, បានកែតម្រូវ, បានដកចេញ, ឯកសារ, បានផ្លាស់ទី).
+
+## 2026-12-13
+
+### បានផ្លាស់ប្តូរ
+- បានប្តូរឧទាហរណ៍ Azure cloud ពី `2024-08-01-preview` ចុងបញ្ចប់ ទៅប្រើ Microsoft Foundry Models v1 API ដែលមានស្រាប់ជាទូទៅ `/openai/v1/`.
+- បានធ្វើបច្ចុប្បន្នភាពតម្រូវការកំណែអប្បបរមារបស់ Python OpenAI SDK ទៅ 3.68.0 នៅទូទាំងតម្រូវការវគ្គសិក្សា និងឧទាហរណ៍ដំឡើង។
+- បានបញ្ជាក់ក្នុងឯកសារថា Foundry Local ជាផលិតផល GA ខណៈកញ្ចប់ Python SDK បច្ចុប្បន្នរបស់វានៅតែជា Alpha លើ PyPI ហើយ CLI នៅតែជា Preview; វគ្គសិក្សានៅតែប្រើការកំណត់កំណែចុងក្រោយបំផុតរបស់កញ្ចប់ Python ព្រោះមិនទាន់មានការផ្ទៀងផ្ទាត់ការចេញផ្សាយ Python SDK ជា GA នៅឡើយ។
+- បានធ្វើបច្ចុប្បន្នភាពការកំណត់កំណែ dependency របស់ Workshop ទៅកំណែថ្មីបំផុតដែលគាំទ្រកំណែ Python អប្បបរមា 3.11 របស់វគ្គសិក្សា៖ datasets 5.2.0, NumPy 2.4.6, pandas 3.1.2, scikit-learn 1.9.1 និង Rich 15.0.0។ NumPy 2.5 និង scikit-learn 1.10 ត្រូវការ Python 3.12។
+- បានធ្វើបច្ចុប្បន្នភាព `requests` កំណែរបស់ Module08 ទៅ 2.34.2។
+- បានប្តូរគំរូ RAGAS និង notebook របស់ Workshop Session 2 ពី `ragas.metrics` instances ដែលលែងប្រើ និងការហៅ `evaluate()` ទៅ `ragas.metrics.collections` ជាមួយ `llm_factory`.
+- បានធ្វើបច្ចុប្បន្នភាពឧទាហរណ៍ LangChain និង Semantic Kernel របស់ Module08 sample 10 ទៅ LangChain 1.x `create_agent` និងរបស់ Semantic Kernel `async_client` និងអាគុយម៉ង់ `kernel.invoke` ហើយបានដំឡើងកម្រិតកំណែអប្បបរមាដែលត្រូវគ្នានៅក្នុងតម្រូវការ។
+
+### បានដកចេញ
+- បានដកចេញ `asyncio` backport របស់ PyPI ដែលលែងប្រើពី Module08 samples 09 និង 10; `asyncio` មានមកជាមួយ Python។
+- បានដកចេញ `langchain-community` dependency ដែលមិនបានប្រើពី Module08 sample 10។
+
+## 2026-12-12
+
+### បានផ្លាស់ប្តូរ
+- បានធ្វើបច្ចុប្បន្នភាពឧទាហរណ៍ Foundry Local CLI ឱ្យប្រើ `foundry run`, `foundry server`បច្ចុប្បន្ន និងពាក្យបញ្ជា/សម្រាប់ cache ម៉ូដែល។
+- បានបញ្ជាក់ថា Foundry Local កំណត់ port ជាថាមវន្ត ហើយគំរូគួរតែប្រើ endpoint ដែលបង្ហាញដោយ `foundry server status`.
+- បានដកចេញការអះអាងអំពីរយៈពេលសិក្សាសរុបរបស់វគ្គសិក្សា និងការអនុវត្ត Phi Silica ដែលគ្មានការគាំទ្រ។
+- បានធ្វើបច្ចុប្បន្នភាពការណែនាំអំពី Gemma និង Qwen ដើម្បីបែងចែកឱ្យច្បាស់រវាងទម្ងន់ម៉ូដែលដែលមាន និងលក្ខខណ្ឌអាជ្ញាបណ្ណ ព្រមទាំងយោងទៅកាតម៉ូដែលបច្ចុប្បន្ន។
+
+### បានកែតម្រូវ
+- បានកែតម្រូវការផ្គូផ្គង import របស់ស្គ្រីបផ្ទៀងផ្ទាត់ Workshop និងកំហុសវាក្យសម្ព័ន្ធ Python។
+- បានធ្វើបច្ចុប្បន្នភាពកម្មវិធីរត់ smoke test របស់ Workshop ឱ្យហៅ sample ជា module និងប្រើពាក្យបញ្ជាស្ថានភាព Foundry Local បច្ចុប្បន្ន។
+- បានកែតម្រូវ Markdown CLI linter ឱ្យអនុញ្ញាត `foundry model info`, `download`ដែលគាំទ្រ និងពាក្យបញ្ជា `unload` បានស្តារឧទាហរណ៍ជាភាសាអង់គ្លេសរបស់ពួកវា ហើយបន្ថែមតេស្តត្រួតពិនិត្យការកើតឡើងវិញ។
+- បានធ្វើបច្ចុប្បន្នភាព dependency Chainlit របស់គំរូ Module08 chat ទៅកំណែបច្ចុប្បន្នដែលបានជួសជុល។
 
 ## 2025-10-30
 
-### Added - Module06 AI Agents Comprehensive Enhancement
-- **Microsoft Agent Framework Integration** (`Module06/01.IntroduceAgent.md`):
-  - Complete section on Microsoft Agent Framework for production-ready agent development
-  - Detailed integration patterns with Foundry Local for edge deployment
-  - Multi-agent orchestration examples with specialized SLM models
-  - Enterprise deployment patterns with resource management and monitoring
-  - Security and compliance features for edge agent systems
-  - Real-world implementation examples (retail, healthcare, customer service)
+### បានបន្ថែម - ការកែលម្អទូលំទូលាយសម្រាប់ AI Agents ក្នុង Module06
+- **ការរួមបញ្ចូល Microsoft Agent Framework** (`Module06/01.IntroduceAgent.md`):
+  - ផ្នែកពេញលេញអំពី Microsoft Agent Framework សម្រាប់ការអភិវឌ្ឍ agent ដែលត្រៀមរួចជាស្រេចសម្រាប់ការប្រើប្រាស់ជាក់ស្តែង
+  - លំនាំរួមបញ្ចូលលម្អិតជាមួយ Foundry Local សម្រាប់ការដាក់ឱ្យប្រើនៅ edge
+  - ឧទាហរណ៍ការរៀបចំ multi-agent ជាមួយម៉ូដែល SLM ឯកទេស
+  - លំនាំដាក់ឱ្យប្រើក្នុងសហគ្រាស ជាមួយការគ្រប់គ្រងធនធាន និងការត្រួតពិនិត្យ
+  - លក្ខណៈពិសេសសុវត្ថិភាព និងការអនុលោមតាមបទប្បញ្ញត្តិសម្រាប់ប្រព័ន្ធ edge agent
+  - ឧទាហរណ៍ការអនុវត្តជាក់ស្តែង (លក់រាយ, ថែទាំសុខភាព, សេវាបម្រើអតិថិជន)
 
-- **Production SLM Agent Deployment Strategies**:
-  - **Foundry Local**: Complete enterprise-grade edge AI runtime documentation with installation, configuration, and production patterns
-  - **Ollama**: Enhanced community-focused deployment with comprehensive monitoring and model management
-  - **VLLM**: High-performance inference engine with advanced optimization techniques and enterprise features
-  - Production deployment checklists and comparison tables for all three platforms
+- **យុទ្ធសាស្ត្រដាក់ឱ្យប្រើ SLM Agent ក្នុងបរិយាកាសផលិតកម្ម**:
+  - **Foundry Local**: ឯកសារទូលំទូលាយអំពី runtime edge AI កម្រិតសហគ្រាស រួមមានការដំឡើង ការកំណត់រចនាសម្ព័ន្ធ និងលំនាំប្រើប្រាស់ក្នុងផលិតកម្ម
+  - **Ollama**: បានពង្រឹងការដាក់ឱ្យប្រើដែលផ្តោតលើសហគមន៍ ជាមួយការត្រួតពិនិត្យ និងការគ្រប់គ្រងម៉ូដែលយ៉ាងទូលំទូលាយ
+  - **VLLM**: ម៉ាស៊ីនសន្និដ្ឋានល្បឿនលឿន ជាមួយបច្ចេកទេសបង្កើនប្រសិទ្ធភាពកម្រិតខ្ពស់ និងលក្ខណៈពិសេសសហគ្រាស
+  - បញ្ជីត្រួតពិនិត្យការដាក់ឱ្យប្រើក្នុងផលិតកម្ម និងតារាងប្រៀបធៀបសម្រាប់វេទិកាទាំងបី
 
-- **Edge-Optimized SLM Frameworks Enhancement**:
-  - **ONNX Runtime**: New comprehensive section for cross-platform SLM agent deployment
-  - Universal deployment patterns across Windows, Linux, macOS, iOS, and Android
-  - Hardware acceleration options (CPU, GPU, NPU) with automatic detection
-  - Production-ready features and agent-specific optimizations
-  - Complete implementation examples with Microsoft Agent Framework integration
+- **ការពង្រឹង Framework SLM ដែលបានបង្កើនប្រសិទ្ធភាពសម្រាប់ Edge**:
+  - **ONNX Runtime**: ផ្នែកថ្មីទូលំទូលាយសម្រាប់ការដាក់ឱ្យប្រើ SLM agent ឆ្លងវេទិកា
+  - លំនាំដាក់ឱ្យប្រើជាសកលលើ Windows, Linux, macOS, iOS និង Android
+  - ជម្រើសបង្កើនល្បឿនផ្នែករឹង (CPU, GPU, NPU) ជាមួយការរកឃើញដោយស្វ័យប្រវត្តិ
+  - លក្ខណៈពិសេសត្រៀមប្រើក្នុងផលិតកម្ម និងការបង្កើនប្រសិទ្ធភាពជាក់លាក់សម្រាប់ agent
+  - ឧទាហរណ៍អនុវត្តពេញលេញ ជាមួយការរួមបញ្ចូល Microsoft Agent Framework
 
-- **References and Further Reading**:
-  - Comprehensive resource library with 100+ authoritative sources
-  - Core research papers on AI agents and Small Language Models
-  - Official documentation for all major frameworks and tools
-  - Industry reports, market analysis, and technical benchmarks
-  - Educational resources, conferences, and community forums
-  - Standards, specifications, and compliance frameworks
+- **ឯកសារយោង និងការអានបន្ថែម**:
+  - បណ្ណាល័យធនធានទូលំទូលាយ ដែលមានប្រភពគួរឱ្យទុកចិត្តជាង 100
+  - ឯកសារស្រាវជ្រាវស្នូលអំពី AI agent និង Small Language Models
+  - ឯកសារផ្លូវការសម្រាប់ framework និងឧបករណ៍សំខាន់ៗទាំងអស់
+  - របាយការណ៍ឧស្សាហកម្ម ការវិភាគទីផ្សារ និង benchmark បច្ចេកទេស
+  - ធនធានអប់រំ សន្និសីទ និងវេទិកាសហគមន៍
+  - ស្តង់ដារ លក្ខណៈបច្ចេកទេស និង framework អនុលោមភាព
 
-### Changed - Module06 Content Modernization
-- **Enhanced Learning Objectives**: Added Microsoft Agent Framework mastery and edge deployment capabilities
-- **Production Focus**: Shifted from conceptual to implementation-ready guidance with production examples
-- **Code Examples**: Updated all examples to use modern SDK patterns and best practices
-- **Architecture Patterns**: Added hierarchical agent architectures and edge-to-cloud coordination
-- **Performance Optimization**: Enhanced with resource management and auto-scaling recommendations
+### បានផ្លាស់ប្តូរ - ការធ្វើឱ្យទាន់សម័យមាតិកា Module06
+- **គោលបំណងសិក្សាដែលបានពង្រឹង**: បានបន្ថែមសមត្ថភាពជំនាញ Microsoft Agent Framework និងការដាក់ឱ្យប្រើនៅ edge
+- **ផ្តោតលើផលិតកម្ម**: បានប្តូរពីការណែនាំបែបគំនិត ទៅជាការណែនាំដែលអាចអនុវត្តបាន និងត្រៀមប្រើក្នុងផលិតកម្ម ដោយមានឧទាហរណ៍
+- **ឧទាហរណ៍កូដ**: បានធ្វើបច្ចុប្បន្នភាពឧទាហរណ៍ទាំងអស់ឱ្យប្រើលំនាំ SDK ទំនើប និងការអនុវត្តល្អបំផុត
+- **លំនាំស្ថាបត្យកម្ម**: បានបន្ថែមស្ថាបត្យកម្ម agent តាមឋានានុក្រម និងការសម្របសម្រួលពី edge ទៅ cloud
+- **ការបង្កើនប្រសិទ្ធភាពដំណើរការ**: បានពង្រឹងជាមួយការគ្រប់គ្រងធនធាន និងអនុសាសន៍ធ្វើមាត្រដ្ឋានដោយស្វ័យប្រវត្តិ
 
-### Docs - Module06 Structure Enhancement
-- **Comprehensive Agent Framework Coverage**: From basic concepts to enterprise deployment
-- **Production Deployment Strategies**: Complete guides for Foundry Local, Ollama, and VLLM
-- **Cross-Platform Optimization**: Added ONNX Runtime for universal deployment
-- **Resource Library**: Extensive references for continued learning and implementation
+### ឯកសារ - ការពង្រឹងរចនាសម្ព័ន្ធ Module06
+- **ការគ្របដណ្តប់ Agent Framework យ៉ាងទូលំទូលាយ**: ពីគោលគំនិតមូលដ្ឋានរហូតដល់ការដាក់ឱ្យប្រើក្នុងសហគ្រាស
+- **យុទ្ធសាស្ត្រដាក់ឱ្យប្រើក្នុងផលិតកម្ម**: មគ្គុទ្ទេសក៍ពេញលេញសម្រាប់ Foundry Local, Ollama និង VLLM
+- **ការបង្កើនប្រសិទ្ធភាពឆ្លងវេទិកា**: បានបន្ថែម ONNX Runtime សម្រាប់ការដាក់ឱ្យប្រើជាសកល
+- **បណ្ណាល័យធនធាន**: ឯកសារយោងយ៉ាងទូលំទូលាយសម្រាប់ការសិក្សា និងការអនុវត្តបន្ត
 
-### Added - Module06 Model Context Protocol (MCP) Documentation Update
-- **MCP Introduction Modernization** (`Module06/03.IntroduceMCP.md`):
-  - Updated with latest MCP specifications from modelcontextprotocol.io (2025-06-18 version)
-  - Added official USB-C analogy for standardized AI application connections
-  - Updated architecture section with official two-layer design (Data Layer + Transport Layer)
-  - Enhanced core primitives documentation with server primitives (Tools, Resources, Prompts) and client primitives (Sampling, Elicitation, Logging)
+### បានបន្ថែម - ការធ្វើបច្ចុប្បន្នភាពឯកសារ Model Context Protocol ក្នុង Module06 (MCP) ការធ្វើបច្ចុប្បន្នភាពឯកសារ
+- **ការធ្វើឱ្យការណែនាំ MCP ទាន់សម័យ** (`Module06/03.IntroduceMCP.md`):
+  - បានធ្វើបច្ចុប្បន្នភាពតាមលក្ខណៈបច្ចេកទេស MCP ចុងក្រោយពី modelcontextprotocol.io (កំណែ 2025-06-18)
+  - បានបន្ថែមការប្រៀបធៀបជាផ្លូវការ USB-C សម្រាប់ការតភ្ជាប់កម្មវិធី AI តាមស្តង់ដារ
+  - បានធ្វើបច្ចុប្បន្នភាពផ្នែកស្ថាបត្យកម្មជាមួយការរចនាពីរជាន់ផ្លូវការ (ស្រទាប់ទិន្នន័យ + ស្រទាប់ដឹកជញ្ជូន)
+  - បានពង្រឹងឯកសារអំពីធាតុមូលដ្ឋានស្នូល ជាមួយធាតុមូលដ្ឋានរបស់ server (Tools, Resources, Prompts) និងធាតុមូលដ្ឋានរបស់ client (Sampling, Elicitation, Logging)
 
-- **Comprehensive MCP References and Resources**:
-  - Added **MCP for Beginners** link (https://aka.ms/mcp-for-beginners) 
-  - Official MCP documentation and specifications (modelcontextprotocol.io)
-  - Development resources including MCP Inspector and reference implementations
-  - Technical standards (JSON-RPC 2.0, JSON Schema, OpenAPI, Server-Sent Events)
+- **ឯកសារយោង និងធនធាន MCP ទូលំទូលាយ**:
+  - បានបន្ថែម **MCP សម្រាប់អ្នកចាប់ផ្តើមដំបូង** តំណ (https://aka.ms/mcp-for-beginners) 
+  - ឯកសារ និងលក្ខណៈបច្ចេកទេស MCP ផ្លូវការ (modelcontextprotocol.io)
+  - ធនធានអភិវឌ្ឍន៍ រួមមាន MCP Inspector និងការអនុវត្តយោង
+  - ស្តង់ដារបច្ចេកទេស (JSON-RPC 2.0, JSON Schema, OpenAPI, Server-Sent Events)
 
 
-### Added - Module04 Qualcomm QNN Integration
-- **New Section 7: Qualcomm QNN Optimization Suite** (`Module04/05.QualcommQNN.md`):
-  - Comprehensive 400+ line guide covering Qualcomm's unified AI inference framework
-  - Detailed coverage of heterogeneous computing (Hexagon NPU, Adreno GPU, Kryo CPU)
-  - Hardware-aware optimization for Snapdragon platforms with intelligent workload distribution
-  - Advanced quantization techniques (INT8, INT16, mixed-precision) for mobile deployment
-  - Power-efficient inference optimization for battery-powered devices and real-time applications
-  - Complete installation guide with QNN SDK setup and environment configuration
-  - Practical examples: PyTorch to QNN conversion, multi-backend optimization, context binary generation
-  - Advanced usage patterns: custom backend configuration, dynamic quantization, performance profiling
-  - Comprehensive troubleshooting section and community resources
+### បានបន្ថែម - ការរួមបញ្ចូល Qualcomm QNN ក្នុង Module04
+- **ផ្នែកថ្មីទី 7៖ Qualcomm QNN Optimization Suite** (`Module04/05.QualcommQNN.md`):
+  - មគ្គុទ្ទេសក៍ទូលំទូលាយជាង 400 បន្ទាត់ គ្របដណ្តប់លើ framework សន្និដ្ឋាន AI រួមបញ្ចូលរបស់ Qualcomm
+  - ការគ្របដណ្តប់លម្អិតអំពីការគណនាចម្រុះ (Hexagon NPU, Adreno GPU, Kryo CPU)
+  - ការបង្កើនប្រសិទ្ធភាពដែលគិតគូរពីផ្នែករឹងសម្រាប់វេទិកា Snapdragon ជាមួយការចែកចាយបន្ទុកការងារឆ្លាតវៃ
+  - បច្ចេកទេស quantization កម្រិតខ្ពស់ (INT8, INT16, mixed-precision) សម្រាប់ការដាក់ឱ្យប្រើលើឧបករណ៍ចល័ត
+  - ការបង្កើនប្រសិទ្ធភាពសន្សំថាមពលសម្រាប់ឧបករណ៍ប្រើថ្ម និងកម្មវិធីពេលវេលាជាក់ស្តែង
+  - មគ្គុទ្ទេសក៍ដំឡើងពេញលេញ ជាមួយការរៀបចំ QNN SDK និងការកំណត់រចនាសម្ព័ន្ធបរិស្ថាន
+  - ឧទាហរណ៍អនុវត្តជាក់ស្តែង៖ បម្លែង PyTorch ទៅ QNN, បង្កើនប្រសិទ្ធភាព multi-backend, បង្កើត context binary
+  - លំនាំប្រើប្រាស់កម្រិតខ្ពស់៖ កំណត់រចនាសម្ព័ន្ធ backend ផ្ទាល់ខ្លួន, dynamic quantization, profiling ដំណើរការ
+  - ផ្នែកដោះស្រាយបញ្ហាទូលំទូលាយ និងធនធានសហគមន៍
 
-- **Enhanced Module04 structure**:
-  - Updated README.md to include 7 progressive sections (was 6)
-  - Added Qualcomm QNN to performance benchmarks table (5-15x speed improvement, 50-80% memory reduction)
-  - Comprehensive learning outcomes for mobile AI deployment and power optimization
+- **បានពង្រឹងរចនាសម្ព័ន្ធ Module04**:
+  - បានធ្វើបច្ចុប្បន្នភាព README.md ឱ្យមានផ្នែកបន្តបន្ទាប់ចំនួន 7 (ពីមុនមាន 6)
+  - បានបន្ថែម Qualcomm QNN ទៅក្នុងតារាង benchmark ដំណើរការ (បង្កើនល្បឿនដំណើរការ 5-15x, កាត់បន្ថយការប្រើអង្គចងចាំ 50-80%)
+  - លទ្ធផលសិក្សាទូលំទូលាយសម្រាប់ការដាក់ឱ្យប្រើ AI លើឧបករណ៍ចល័ត និងការបង្កើនប្រសិទ្ធភាពថាមពល
 
-### Changed - Module04 Documentation Updates
-- **Microsoft Olive documentation enhancement** (`Module04/03.MicrosoftOlive.md`):
-  - Added comprehensive "Olive Recipes Repository" section covering 100+ pre-built optimization recipes
-  - Detailed coverage of supported model families (Phi, Llama, Qwen, Gemma, Mistral, DeepSeek)
-  - Practical usage examples for recipe customization and community contributions
-  - Enhanced with performance benchmarks and integration guidance
+### បានផ្លាស់ប្តូរ - ការធ្វើបច្ចុប្បន្នភាពឯកសារ Module04
+- **ការពង្រឹងឯកសារ Microsoft Olive** (`Module04/03.MicrosoftOlive.md`):
+  - បានបន្ថែមផ្នែក “Olive Recipes Repository” ទូលំទូលាយ ដែលគ្របដណ្តប់លើរូបមន្តបង្កើនប្រសិទ្ធភាពដែលបានបង្កើតជាមុនជាង 100
+  - ការគ្របដណ្តប់លម្អិតអំពីក្រុមម៉ូដែលដែលគាំទ្រ (Phi, Llama, Qwen, Gemma, Mistral, DeepSeek)
+  - ឧទាហរណ៍ប្រើប្រាស់ជាក់ស្តែងសម្រាប់ការកែសម្រួលរូបមន្ត និងការចូលរួមរបស់សហគមន៍
+  - បានពង្រឹងជាមួយ benchmark ដំណើរការ និងការណែនាំអំពីការរួមបញ្ចូល
 
-- **Section reordering in Module04**:
-  - Apple MLX moved to Section 5 (was Section 6)
-  - Workflow Synthesis moved to Section 6 (was Section 7)  
-  - Qualcomm QNN positioned as Section 7 (specialized mobile/edge focus)
-  - Updated all file references and navigation links accordingly
+- **ការរៀបចំលំដាប់ផ្នែកឡើងវិញក្នុង Module04**:
+  - បានផ្លាស់ទី Apple MLX ទៅផ្នែកទី 5 (ពីមុននៅផ្នែកទី 6)
+  - បានផ្លាស់ទី Workflow Synthesis ទៅផ្នែកទី 6 (ពីមុននៅផ្នែកទី 7)  
+  - បានដាក់ Qualcomm QNN ជាផ្នែកទី 7 (សម្រាប់ឧបករណ៍ចល័តឯកទេស/ផ្តោតលើ edge)
+  - បានធ្វើបច្ចុប្បន្នភាពឯកសារយោង និងតំណរុករកទាំងអស់ឱ្យស្របគ្នា
 
-### Fixed - Workshop Sample Validation
-- **chat_bootstrap.py validation and repair**:
-  - Fixed corrupted import statement (`util.util.workshop_utils` → `util.workshop_utils`)
-  - Created missing `__init__.py` in util package for proper Python module resolution
-  - Installed required dependencies (openai, foundry-local-sdk) in conda environment
-  - Successfully validated sample execution with both default and custom prompts
-  - Confirmed integration with Foundry Local service and model loading (phi-4-mini with CUDA optimization)
+### បានកែតម្រូវ - ការផ្ទៀងផ្ទាត់ Workshop Sample
+- **chat_bootstrapការផ្ទៀងផ្ទាត់ និងជួសជុល .py**:
+  - បានកែតម្រូវសេចក្តីថ្លែងការណ៍ import ដែលខូច (`util.util.workshop_utils` → `util.workshop_utils`)
+  - បានបង្កើត `__init__.py` ដែលបាត់នៅក្នុងកញ្ចប់ util ដើម្បីឱ្យ Python module ដោះស្រាយបានត្រឹមត្រូវ
+  - បានដំឡើង dependency ដែលត្រូវការ (openai, foundry-local-sdk) ក្នុងបរិស្ថាន conda
+  - បានផ្ទៀងផ្ទាត់ការដំណើរការ sample ដោយជោគជ័យ ទាំងប្រើ prompt លំនាំដើម និង prompt ផ្ទាល់ខ្លួន
+  - បានបញ្ជាក់ការរួមបញ្ចូលជាមួយសេវា Foundry Local និងការផ្ទុកម៉ូដែល (phi-4-mini ជាមួយការបង្កើនប្រសិទ្ធភាព CUDA)
 
-### Docs - Comprehensive Guide Updates
-- **Module04 README.md complete restructure**:
-  - Added Qualcomm QNN as major optimization framework alongside OpenVINO, Olive, MLX
-  - Updated chapter learning outcomes to include mobile AI deployment and power optimization
-  - Enhanced performance comparison table with QNN metrics and mobile/edge use cases
-  - Maintained logical progression from enterprise solutions to platform-specific optimizations
+### ឯកសារ - ការធ្វើបច្ចុប្បន្នភាពមគ្គុទ្ទេសក៍ទូលំទូលាយ
+- **បានរៀបចំ README.md របស់ Module04 ឡើងវិញទាំងស្រុង**:
+  - បានបន្ថែម Qualcomm QNN ជា framework បង្កើនប្រសិទ្ធភាពសំខាន់ រួមជាមួយ OpenVINO, Olive, MLX
+  - បានធ្វើបច្ចុប្បន្នភាពលទ្ធផលសិក្សានៃជំពូក ដើម្បីរួមបញ្ចូលការដាក់ឱ្យប្រើ AI លើឧបករណ៍ចល័ត និងការបង្កើនប្រសិទ្ធភាពថាមពល
+  - បានពង្រឹងតារាងប្រៀបធៀបដំណើរការជាមួយសូចនាករ QNN និងករណីប្រើប្រាស់/edge លើឧបករណ៍ចល័ត
+  - បានរក្សាលំដាប់តក្កវិជ្ជាពីដំណោះស្រាយសហគ្រាស ទៅការបង្កើនប្រសិទ្ធភាពជាក់លាក់តាមវេទិកា
 
-- **Cross-references and navigation**:
-  - Updated all internal links and file references for new section numbering
-  - Enhanced workflow synthesis description to include mobile, desktop, and cloud environments
-  - Added comprehensive resource links for Qualcomm developer ecosystem
+- **តំណយោងឆ្លង និងការរុករក**:
+  - បានធ្វើបច្ចុប្បន្នភាពតំណភ្ជាប់ខាងក្នុង និងឯកសារយោងទាំងអស់សម្រាប់លេខរៀងផ្នែកថ្មី
+  - បានពង្រឹងការពិពណ៌នា workflow synthesis ឱ្យរួមបញ្ចូលបរិស្ថានចល័ត desktop និង cloud
+  - បានបន្ថែមតំណធនធានទូលំទូលាយសម្រាប់ប្រព័ន្ធអ្នកអភិវឌ្ឍន៍ Qualcomm
 
 ## 2025-10-08
 
-### Added - Workshop Comprehensive Update
-- **Workshop README.md complete rewrite**:
-  - Added comprehensive introduction explaining Edge AI value proposition (privacy, performance, cost)
-  - Created 6 core learning objectives with detailed competencies
-  - Added learning outcomes table with deliverables and competency matrix
-  - Included career-ready skills section for industry relevance
-  - Added quick start guide with prerequisites and 3-step setup
-  - Created resource tables for Python samples (8 files with run times)
-  - Added Jupyter notebooks table (8 notebooks with difficulty ratings)
-  - Created documentation table (7 key docs with "Use When" guidance)
-  - Added learning path recommendations for different skill levels
+### បានបន្ថែម - ការធ្វើបច្ចុប្បន្នភាពទូលំទូលាយ Workshop
+- **បានសរសេរ README.md របស់ Workshop ឡើងវិញទាំងស្រុង**:
+  - បានបន្ថែមសេចក្តីផ្តើមទូលំទូលាយដែលពន្យល់ពីតម្លៃរបស់ Edge AI (ភាពឯកជន, ដំណើរការ, តម្លៃ)
+  - បានបង្កើតគោលបំណងសិក្សាស្នូលចំនួន 6 ជាមួយសមត្ថភាពលម្អិត
+  - បានបន្ថែមតារាងលទ្ធផលសិក្សា ជាមួយកិច្ចការដែលត្រូវប្រគល់ និងម៉ាទ្រីសសមត្ថភាព
+  - បានបញ្ចូលផ្នែកជំនាញត្រៀមចូលអាជីព ដើម្បីឱ្យពាក់ព័ន្ធនឹងឧស្សាហកម្ម
+  - បានបន្ថែមមគ្គុទ្ទេសក៍ចាប់ផ្តើមរហ័ស ជាមួយតម្រូវការជាមុន និងការរៀបចំ 3 ជំហាន
+  - បានបង្កើតតារាងធនធានសម្រាប់ Python samples (ឯកសារ 8 ដែលមានរយៈពេលដំណើរការ)
+  - បានបន្ថែមតារាង Jupyter notebooks (notebooks 8 ដែលមានកម្រិតលំបាក)
+  - បានបង្កើតតារាងឯកសារ (ឯកសារសំខាន់ៗ 7 ជាមួយការណែនាំ “ពេលណាគួរប្រើ”)
+  - បានបន្ថែមអនុសាសន៍ផ្លូវសិក្សាសម្រាប់កម្រិតជំនាញផ្សេងៗ
 
-- **Workshop validation and testing infrastructure**:
-  - Created `scripts/validate_samples.py` - Comprehensive validation tool for syntax, imports, and best practices
-  - Created `scripts/test_samples.py` - Smoke test runner for all Python samples
-  - Added validation documentation to `scripts/README.md`
+- **ហេដ្ឋារចនាសម្ព័ន្ធផ្ទៀងផ្ទាត់ និងតេស្ត Workshop**:
+  - បានបង្កើត `scripts/validate_samples.py` - ឧបករណ៍ផ្ទៀងផ្ទាត់ទូលំទូលាយសម្រាប់វាក្យសម្ព័ន្ធ, imports និងការអនុវត្តល្អបំផុត
+  - បានបង្កើត `scripts/test_samples.py` - កម្មវិធីរត់ smoke test សម្រាប់ Python samples ទាំងអស់
+  - បានបន្ថែមឯកសារអំពីការផ្ទៀងផ្ទាត់ទៅក្នុង `scripts/README.md`
 
-- **Comprehensive documentation**:
-  - Created `SAMPLES_UPDATE_SUMMARY.md` - 400+ line detailed guide covering all improvements
-  - Created `UPDATE_COMPLETE.md` - Executive summary of update completion
-  - Created `QUICK_REFERENCE.md` - Quick reference card for Workshop
+- **ឯកសារទូលំទូលាយ**:
+  - បានបង្កើត `SAMPLES_UPDATE_SUMMARY.md` - មគ្គុទ្ទេសក៍លម្អិតជាង 400 បន្ទាត់ គ្របដណ្តប់លើការកែលម្អទាំងអស់
+  - បានបង្កើត `UPDATE_COMPLETE.md` - សេចក្តីសង្ខេបសម្រាប់ថ្នាក់ដឹកនាំអំពីការបញ្ចប់ការធ្វើបច្ចុប្បន្នភាព
+  - បានបង្កើត `QUICK_REFERENCE.md` - កាតយោងរហ័សសម្រាប់ Workshop
 
-### Changed - Workshop Python Sample Modernization
-- **All 8 Python samples updated with best practices**:
-  - Enhanced error handling with try-except blocks around all I/O operations
-  - Added type hints and comprehensive docstrings
-  - Implemented consistent [INFO]/[ERROR]/[RESULT] logging pattern
-  - Protected optional imports with installation hints
-  - Improved user feedback throughout all samples
+### បានផ្លាស់ប្តូរ - ការធ្វើឱ្យ Python Sample របស់ Workshop ទាន់សម័យ
+- **បានធ្វើបច្ចុប្បន្នភាព Python samples ទាំង 8 តាមការអនុវត្តល្អបំផុត**:
+  - បានពង្រឹងការដោះស្រាយកំហុស ដោយបន្ថែម try-except blocks ជុំវិញប្រតិបត្តិការ I/O
+  - បានបន្ថែម type hints និង docstrings ទូលំទូលាយ
+  - បានអនុវត្តលំនាំ [INFO]/[ERROR]/[RESULT] logging ដែលមានភាពស៊ីសង្វាក់គ្នា
+  - បានការពារ imports ជាជម្រើស ដោយបន្ថែមការណែនាំអំពីការដំឡើង
+  - បានកែលម្អការផ្តល់ព័ត៌មានត្រឡប់ទៅអ្នកប្រើនៅក្នុង samples ទាំងអស់
 
 - **session01/chat_bootstrap.py**:
-  - Enhanced client initialization with comprehensive error messages
-  - Improved streaming error handling with chunk validation
-  - Added better exception handling for service unavailability
+  - បានពង្រឹងការចាប់ផ្តើម client ជាមួយសារកំហុសទូលំទូលាយ
+  - បានកែលម្អការដោះស្រាយកំហុស streaming ជាមួយការផ្ទៀងផ្ទាត់ chunk
+  - បានបន្ថែមការដោះស្រាយករណីលើកលែងកាន់តែប្រសើរ នៅពេលសេវាមិនមាន
 
 - **session02/rag_pipeline.py**:
-  - Added import guards for sentence-transformers with installation hints
-  - Enhanced error handling for embedding and generation operations
-  - Improved output formatting with structured results
+  - បានបន្ថែម import guards សម្រាប់ sentence-transformers ជាមួយការណែនាំអំពីការដំឡើង
+  - បានពង្រឹងការដោះស្រាយកំហុសសម្រាប់ប្រតិបត្តិការបង្កើត embedding និង generation
+  - បានកែលម្អទម្រង់លទ្ធផលដោយប្រើលទ្ធផលមានរចនាសម្ព័ន្ធ
 
 - **session02/rag_eval_ragas.py**:
-  - Protected optional imports (ragas, datasets) with user-friendly error messages
-  - Added error handling for evaluation metrics
-  - Enhanced output formatting for evaluation results
+  - បានការពារ imports ជាជម្រើស (ragas, datasets) ជាមួយសារកំហុសងាយយល់សម្រាប់អ្នកប្រើ
+  - បានបន្ថែមការដោះស្រាយកំហុសសម្រាប់សូចនាករវាយតម្លៃ
+  - បានពង្រឹងទម្រង់លទ្ធផលសម្រាប់លទ្ធផលវាយតម្លៃ
 
 - **session03/benchmark_oss_models.py**:
-  - Implemented graceful degradation (continues on model failures)
-  - Added detailed progress reporting and per-model error handling
-  - Enhanced statistics calculation with comprehensive error recovery
+  - បានអនុវត្តការបន្ថយមុខងារយ៉ាងរលូន (បន្តដំណើរការទោះមានកំហុសម៉ូដែល)
+  - បានបន្ថែមការរាយការណ៍វឌ្ឍនភាពលម្អិត និងការដោះស្រាយកំហុសតាមម៉ូដែលនីមួយៗ
+  - បានពង្រឹងការគណនាស្ថិតិ ជាមួយការស្តារឡើងវិញពីកំហុសយ៉ាងទូលំទូលាយ
 
 - **session04/model_compare.py**:
-  - Added type hints (Tuple return types)
-  - Enhanced output formatting with structured JSON results
-  - Implemented per-model error handling with recovery
+  - បានបន្ថែម type hints (ប្រភេទតម្លៃត្រឡប់ Tuple)
+  - បានពង្រឹងទម្រង់លទ្ធផលជាមួយលទ្ធផល JSON ដែលមានរចនាសម្ព័ន្ធ
+  - បានអនុវត្តការដោះស្រាយកំហុសតាមម៉ូដែលនីមួយៗ ជាមួយការស្តារឡើងវិញ
 
 - **session05/agents_orchestrator.py**:
-  - Enhanced Agent.act() with comprehensive docstrings
-  - Added pipeline error handling with stage-by-stage logging
-  - Improved memory management and state tracking
+  - បានពង្រឹង Agent.act() ជាមួយ docstrings ទូលំទូលាយ
+  - បានបន្ថែមការដោះស្រាយកំហុស pipeline ជាមួយការកត់ត្រាតាមដំណាក់កាល
+  - បានកែលម្អការគ្រប់គ្រងអង្គចងចាំ និងការតាមដានស្ថានភាព
 
 - **session06/models_router.py**:
-  - Enhanced function documentation for all routing components
-  - Added detailed logging in route() function
-  - Improved test output with structured results
+  - បានពង្រឹងឯកសារមុខងារសម្រាប់សមាសធាតុ routing ទាំងអស់
+  - បានបន្ថែមការកត់ត្រាលម្អិតក្នុងមុខងារ route() មុខងារ
+  - បានកែលម្អលទ្ធផលតេស្តដោយប្រើលទ្ធផលមានរចនាសម្ព័ន្ធ
 
 - **session06/models_pipeline.py**:
-  - Added error handling to chat() helper function
-  - Enhanced pipeline() with stage logging and progress reporting
-  - Improved main() with comprehensive error recovery
+  - បានបន្ថែមការដោះស្រាយកំហុសទៅក្នុង chat() មុខងារជំនួយ
+  - បានពង្រឹង pipeline() ជាមួយការកត់ត្រាតាមដំណាក់កាល និងការរាយការណ៍វឌ្ឍនភាព
+  - បានកែលម្អ main() ជាមួយការស្តារឡើងវិញពីកំហុសយ៉ាងទូលំទូលាយ
 
-### Docs - Workshop Documentation Enhancement
-- Updated main README.md with Workshop section highlighting hands-on learning path
-- Enhanced STUDY_GUIDE.md with comprehensive Workshop section including:
-  - Learning objectives and study focus areas
-  - Self-assessment questions
-  - Hands-on exercises with time estimates
-  - Time allocation for concentrated and part-time study
-  - Added Workshop to progress tracking template
-- Updated time allocation guide from 20 hours to 30 hours (including Workshop)
-- Added Workshop sample descriptions and learning outcomes to README
+### ឯកសារ - ការពង្រឹងឯកសារ Workshop
+- បានធ្វើបច្ចុប្បន្នភាព README.md ចម្បង ដោយបន្ថែមផ្នែក Workshop ដែលបង្ហាញផ្លូវសិក្សាអនុវត្តផ្ទាល់
+- បានពង្រឹង STUDY_GUIDE.md ជាមួយផ្នែក Workshop ទូលំទូលាយ ដែលរួមមាន៖
+  - គោលបំណងសិក្សា និងប្រធានបទផ្តោតលើការសិក្សា
+  - សំណួរវាយតម្លៃខ្លួនឯង
+  - លំហាត់អនុវត្តផ្ទាល់ ជាមួយការប៉ាន់ស្មានពេលវេលា
+  - ការបែងចែកពេលវេលាសម្រាប់ការសិក្សាផ្តោតខ្លាំង និងការសិក្សាក្រៅម៉ោង
+  - បានបន្ថែម Workshop ទៅក្នុងគំរូតាមដានវឌ្ឍនភាព
+- បានធ្វើបច្ចុប្បន្នភាពមគ្គុទ្ទេសក៍បែងចែកពេលវេលាពី 20 ម៉ោងទៅ 30 ម៉ោង (រួមបញ្ចូល Workshop)
+- បានបន្ថែមការពិពណ៌នា Workshop sample និងលទ្ធផលសិក្សាទៅក្នុង README
 
-### Fixed
-- Resolved inconsistent error handling patterns across Workshop samples
-- Fixed optional dependency import errors with proper guards
-- Corrected missing type hints in critical functions
-- Addressed insufficient user feedback in error scenarios
-- Fixed validation issues with comprehensive testing infrastructure
+### បានកែតម្រូវ
+- បានដោះស្រាយលំនាំដោះស្រាយកំហុសដែលមិនស៊ីសង្វាក់គ្នានៅក្នុង Workshop samples
+- បានកែតម្រូវកំហុស import របស់ dependency ជាជម្រើស ដោយប្រើ guards ត្រឹមត្រូវ
+- បានកែតម្រូវ type hints ដែលបាត់ក្នុងមុខងារសំខាន់ៗ
+- បានដោះស្រាយការផ្តល់ព័ត៌មានត្រឡប់ទៅអ្នកប្រើដែលមិនគ្រប់គ្រាន់នៅពេលមានកំហុស
+- បានកែតម្រូវបញ្ហាផ្ទៀងផ្ទាត់ដោយប្រើហេដ្ឋារចនាសម្ព័ន្ធតេស្តទូលំទូលាយ
 
 ---
 
 ## 2025-09-23
 
-### Changed - Major Module 08 Modernization
-- **Comprehensive alignment with Microsoft Foundry-Local repository patterns**
-  - Updated all code examples to use modern `FoundryLocalManager` and OpenAI SDK integration
-  - Replaced deprecated manual `requests` calls with proper SDK usage
-  - Aligned implementation patterns with official Microsoft documentation and samples
+### បានកែប្រែ - ការធ្វើទំនើបកម្មសំខាន់នៃ Module 08
+- **ការធ្វើឱ្យស្របគ្នាយ៉ាងទូលំទូលាយជាមួយលំនាំឃ្លាំងកូដ Microsoft Foundry-Local**
+  - បានធ្វើបច្ចុប្បន្នភាពឧទាហរណ៍កូដទាំងអស់ឱ្យប្រើ `FoundryLocalManager` ទំនើប និងរួមបញ្ចូល OpenAI SDK
+  - បានជំនួសការហៅ `requests` ដោយដៃដែលលែងប្រើ ជាមួយការប្រើប្រាស់ SDK ត្រឹមត្រូវ
+  - បានធ្វើឱ្យលំនាំអនុវត្តស្របតាមឯកសារ និងគំរូផ្លូវការរបស់ Microsoft
 
-- **05.AIPoweredAgents.md modernization**:
-  - Updated multi-agent orchestration to use modern SDK patterns
-  - Enhanced coordinator implementation with advanced features (feedback loops, performance monitoring)
-  - Added comprehensive error handling and service health checking
-  - Integrated proper references to local samples (`samples/05/multi_agent_orchestration.ipynb`)
-  - Updated function calling examples to use modern `tools` parameter instead of deprecated `functions`
-  - Added production-ready patterns with monitoring and statistics tracking
+- **ការធ្វើទំនើបកម្ម 05.AIPoweredAgents.md**:
+  - បានធ្វើបច្ចុប្បន្នភាពការរៀបចំក្រុមភ្នាក់ងារច្រើន ដោយប្រើលំនាំ SDK ទំនើប
+  - បានពង្រឹងការអនុវត្ត Coordinator ជាមួយមុខងារកម្រិតខ្ពស់ (រង្វិលជុំមតិកែលម្អ ការតាមដានដំណើរការ)
+  - បានបន្ថែមការដោះស្រាយកំហុសយ៉ាងទូលំទូលាយ និងការត្រួតពិនិត្យសុខភាពសេវា
+  - បានបញ្ចូលតំណយោងត្រឹមត្រូវទៅកាន់គំរូក្នុងមូលដ្ឋាន (`samples/05/multi_agent_orchestration.ipynb`)
+  - បានធ្វើបច្ចុប្បន្នភាពឧទាហរណ៍ការហៅមុខងារ ដើម្បីប្រើ `tools` ទំនើប ជំនួសឱ្យ `functions`
+  - បានបន្ថែមលំនាំដែលត្រៀមរួចជាស្រេចសម្រាប់ផលិតកម្ម ជាមួយការតាមដាន និងស្ថិតិ
 
-- **06.ModelsAsTools.md complete rewrite**:
-  - Replaced basic tool registry with intelligent model router implementation
-  - Added keyword-based model selection for different task types (general, reasoning, code, creative)
-  - Integrated environment-based configuration with flexible model assignment
-  - Enhanced with comprehensive service health monitoring and error handling
-  - Added production deployment patterns with request monitoring and performance tracking
-  - Aligned with local implementation in `samples/06/router.py` and `samples/06/model_router.ipynb`
+- **ការសរសេរ 06.ModelsAsTools.md ឡើងវិញទាំងស្រុង**:
+  - បានជំនួសបញ្ជីឧបករណ៍មូលដ្ឋាន ដោយការអនុវត្តរ៉ោតទ័រម៉ូដែលឆ្លាតវៃ
+  - បានបន្ថែមការជ្រើសរើសម៉ូដែលផ្អែកលើពាក្យគន្លឹះ សម្រាប់ប្រភេទកិច្ចការផ្សេងៗ (ទូទៅ ការវែកញែក កូដ ការច្នៃប្រឌិត)
+  - បានបញ្ចូលការកំណត់រចនាសម្ព័ន្ធផ្អែកលើបរិស្ថាន ជាមួយការកំណត់ម៉ូដែលដែលអាចបត់បែនបាន
+  - បានពង្រឹងដោយការតាមដានសុខភាពសេវាយ៉ាងទូលំទូលាយ និងការដោះស្រាយកំហុស
+  - បានបន្ថែមលំនាំដាក់ឱ្យប្រើក្នុងផលិតកម្ម ជាមួយការតាមដានសំណើ និងដំណើរការ
+  - បានធ្វើឱ្យស្របតាមការអនុវត្តក្នុងមូលដ្ឋាននៅ `samples/06/router.py` និង `samples/06/model_router.ipynb`
 
-- **Documentation structure improvements**:
-  - Added overview sections highlighting modernization and SDK alignment
-  - Enhanced with emojis and better formatting for improved readability
-  - Added proper references to local sample files throughout documentation
-  - Included production-ready implementation guidance and best practices
+- **ការកែលម្អរចនាសម្ព័ន្ធឯកសារ**:
+  - បានបន្ថែមផ្នែកទិដ្ឋភាពទូទៅ ដែលបង្ហាញពីការធ្វើទំនើបកម្ម និងការធ្វើឱ្យស្របគ្នានៃ SDK
+  - បានកែលម្អដោយបន្ថែមរូបអារម្មណ៍ និងទម្រង់បង្ហាញល្អជាងមុន ដើម្បីងាយអាន
+  - បានបន្ថែមតំណយោងត្រឹមត្រូវទៅកាន់ឯកសារគំរូក្នុងមូលដ្ឋានទូទាំងឯកសារ
+  - បានបញ្ចូលការណែនាំអំពីការអនុវត្តសម្រាប់ផលិតកម្ម និងការអនុវត្តល្អៗ
 
-### Added
-- Comprehensive overview sections in Module 08 files highlighting modern SDK integration
-- Architecture highlights showcasing advanced features (multi-agent systems, intelligent routing)
-- Direct references to local sample implementations for hands-on experience
-- Production deployment guidance with monitoring and error handling patterns
-- Interactive Jupyter notebook examples with advanced features and benchmarks
+### បានបន្ថែម
+- ផ្នែកទិដ្ឋភាពទូទៅយ៉ាងទូលំទូលាយក្នុងឯកសារ Module 08 ដែលបង្ហាញពីការរួមបញ្ចូល SDK ទំនើប
+- ចំណុចសំខាន់ៗនៃស្ថាបត្យកម្ម ដែលបង្ហាញពីមុខងារកម្រិតខ្ពស់ (ប្រព័ន្ធភ្នាក់ងារច្រើន ការបញ្ជូនឆ្លាតវៃ)
+- តំណយោងផ្ទាល់ទៅកាន់ការអនុវត្តគំរូក្នុងមូលដ្ឋាន សម្រាប់ការសាកល្បងដោយផ្ទាល់
+- ការណែនាំអំពីការដាក់ឱ្យប្រើក្នុងផលិតកម្ម ជាមួយលំនាំតាមដាន និងដោះស្រាយកំហុស
+- ឧទាហរណ៍សៀវភៅកត់ត្រា Jupyter អន្តរកម្ម ដែលមានមុខងារកម្រិតខ្ពស់ និងការវាស់សមត្ថភាព
 
-### Fixed
-- Alignment discrepancies between documentation and actual sample implementations
-- Outdated SDK usage patterns throughout Module 08
-- Missing references to comprehensive local sample library
-- Inconsistent implementation approaches across different sections
+### បានជួសជុល
+- ភាពមិនស្របគ្នារវាងឯកសារ និងការអនុវត្តគំរូជាក់ស្តែង
+- លំនាំប្រើប្រាស់ SDK ហួសសម័យទូទាំង Module 08
+- ខ្វះតំណយោងទៅកាន់បណ្ណាល័យគំរូក្នុងមូលដ្ឋានដ៏ទូលំទូលាយ
+- វិធីសាស្ត្រអនុវត្តមិនស៊ីសង្វាក់គ្នារវាងផ្នែកផ្សេងៗ
 
 ---
 
 ## 2025-09-18
 
-### Added
-- Module 08: Microsoft Foundry Local – ឧបករណ៍សម្រាប់អ្នកអភិវឌ្ឍពេញលេញ
-  - ប្រេកង់ប្រាំមួយ៖ ការតំឡើង, ការរួមបញ្ចូល Azure AI Foundry, ម៉ូដែលមូលដ្ឋានកម្មវិធីទូលំទូលាយ, ការបង្ហាញអំពីបច្ចេកវិទ្យាថ្មីៗ, អ្នកតំណែង, និងម៉ូដែលជាយន្តការឧបករណ៍
-  - ឧទាហរណ៏អាចរកឃើញបាននៅក្រោម `Module08/samples/01`–`06` ជាមួយសេចក្តីណែនាំ Windows cmd
-    - `01` របៀបជជែក REST ជាសមេល្អ (`chat_quickstart.py`)
-    - `02` ការចាប់ផ្តើម SDK ជាមួយ OpenAI/Foundry Local និងការគាំទ្រ Azure OpenAI (`sdk_quickstart.py`)
-    - `03` របារតប្រាប់ CLI ហើយវាយតម្លៃ (`list_and_bench.cmd`)
+### បានបន្ថែម
+- Module 08៖ Microsoft Foundry Local – សំណុំឧបករណ៍ពេញលេញសម្រាប់អ្នកអភិវឌ្ឍន៍
+  - វគ្គចំនួនប្រាំមួយ៖ ការដំឡើង ការរួមបញ្ចូល Azure AI Foundry ម៉ូដែលប្រភពបើកចំហ ការបង្ហាញបច្ចេកវិទ្យាទំនើប ភ្នាក់ងារ និងម៉ូដែលជាឧបករណ៍
+  - គំរូដែលអាចដំណើរការបាននៅក្នុង `Module08/samples/01`–`06` ជាមួយការណែនាំ Windows cmd
+    - `01` ការជជែករហ័សតាម REST (`chat_quickstart.py`)
+    - `02` ការចាប់ផ្ដើមរហ័សជាមួយ SDK និង OpenAI/គាំទ្រ Foundry Local និង Azure OpenAI (`sdk_quickstart.py`)
+    - `03` រាយបញ្ជី និងវាស់សមត្ថភាពតាម CLI (`list_and_bench.cmd`)
     - `04` ការបង្ហាញ Chainlit (`app.py`)
-    - `05` ការរៀបចំអត្រាអ្នកតំណែងជាច្រើន (`python -m samples.05.agents.coordinator`)
-    - `06` ម៉ូដែលជារបៀបបញ្ជូន Tool Router (`router.py`)
-- ការគាំទ្រ Azure OpenAI នៅក្នុងឧទាហរណ៍ SDK ជាម៉ូឌុលទី 2 ជាមួយការកំណត់បរិបទបរិស្ថាន
-- `.vscode/settings.json` បញ្ជូនទៅកាន់ `Module08/.venv` ហើយបង្កើនការវិភាគ Python
-- `.env` ជាមួយសញ្ញា `PYTHONPATH` ដើម្បីឲ្យ VS Code/Pylance ចេះដឹង
+    - `05` ការរៀបចំក្រុមភ្នាក់ងារច្រើន (`python -m samples.05.agents.coordinator`)
+    - `06` រ៉ោតទ័រ Models-as-Tools (`router.py`)
+- បានបន្ថែមការគាំទ្រ Azure OpenAI ក្នុងគំរូ SDK របស់ Session 2 ជាមួយការកំណត់រចនាសម្ព័ន្ធអថេរបរិស្ថាន
+- `.vscode/settings.json` ដើម្បីចង្អុលទៅ `Module08/.venv` និងកែលម្អការដោះស្រាយទីតាំងឯកសាររបស់ Python
+- `.env` ជាមួយ `PYTHONPATH` ការណែនាំសម្រាប់ VS Code/ការគាំទ្ររបស់ Pylance
 
-### បានផ្លាស់ប្តូរ
-- ម៉ូដែលលំនាំដើមបានធ្វើបច្ចុប្បន្នភាពជាមួយ `phi-4-mini` នៅក្នុងឯកសារនិងឧទាហរណ៍ Module 08; ដកស្រង់អត្ថបទដែលស្តីពី `phi-3.5` នៅ Module 08
-- ការកែលម្អ Router (`Module08/samples/06/router.py`) ៖
-  - ការស្វែងរកចំណុចបញ្ចប់តាមរយៈ `foundry service status` ជាមួយការវិភាគ regex
-  - ការត្រួតពិនិត្យសុខភាព `/v1/models` នៅពេលចាប់ផ្តើម
-  - ការ​ដាក់​ឲ្យ​អាច​កំណត់​ភាព​រស់​រវើក registry ម៉ូដែលតាមបរិស្ថាន (`GENERAL_MODEL`, `REASONING_MODEL`, `CODE_MODEL`, `TOOL_REGISTRY` JSON)
-- បញ្ជីតម្រូវការធ្វើបច្ចុប្បន្នភាព៖ `Module08/requirements.txt` មាន `openai` (ជាប់ជាមួយ `requests`, `chainlit`)
-- ជំនួយជាក់លាក់សម្រាប់ឧទាហរណ៍ Chainlit និងការដោះស្រាយបញ្ហា; ការនាំចូលត្រូវបានដោះស្រាយតាមវិធីកំណត់ជាស្ថានទីក្នុង Workspace
+### បានកែប្រែ
+- បានធ្វើបច្ចុប្បន្នភាពម៉ូដែលលំនាំដើមទៅជា `phi-4-mini` ទូទាំងឯកសារ និងគំរូ Module 08; បានលុបការលើកឡើងដែលនៅសល់អំពី `phi-3.5` ក្នុង Module 08
+- រ៉ោតទ័រ (`Module08/samples/06/router.py`) ការកែលម្អ៖
+  - ការស្វែងរក Endpoint តាមរយៈ `foundry service status` ដោយប្រើការញែកតាម regex
+  - `/v1/models` ការត្រួតពិនិត្យសុខភាពពេលចាប់ផ្ដើម
+  - បញ្ជីឈ្មោះម៉ូដែលដែលអាចកំណត់រចនាសម្ព័ន្ធតាម Env (`GENERAL_MODEL`, `REASONING_MODEL`, `CODE_MODEL`, `TOOL_REGISTRY` JSON)
+- បានធ្វើបច្ចុប្បន្នភាពតម្រូវការ៖ `Module08/requirements.txt` ឥឡូវនេះរួមបញ្ចូល `openai` (រួមជាមួយ `requests`, `chainlit`)
+- បានបញ្ជាក់ការណែនាំអំពីគំរូ Chainlit និងបន្ថែមការដោះស្រាយបញ្ហា; ការដោះស្រាយទីតាំង import តាមរយៈការកំណត់ workspace
 
-### បានដោះស្រាយ
-- ដោះស្រាយបញ្ហាក្នុងការនាំចូល៖
-  - Router មិនទាក់ទងនឹងម៉ូឌុល `utils` ដែលមិនមានទៀត; មុខងារ​បាននាំចូលផ្ទាល់
-  - Coordinator ប្រើការនាំចូលសព្វវចនៈ (`from .specialists import ...`) ហើយហៅតាមផ្លូវម៉ូឌុល
-  - ការកំណត់ VS Code/Pylance ដើម្បីដោះស្រាយ `chainlit` និងការនាំចូលកញ្ចប់
-- កែសម្រួលកំហុសតូចៗក្នុង `STUDY_GUIDE.md` ហើយបញ្ចូលការត្រួតពិនិត្យ Module 08
+### បានជួសជុល
+- បានដោះស្រាយបញ្ហា import៖
+  - រ៉ោតទ័រលែងពឹងផ្អែកលើ `utils` ម៉ូឌុលដែលមិនមានទៀតហើយ; មុខងារត្រូវបានបញ្ចូលក្នុងឯកសារផ្ទាល់
+  - Coordinator ប្រើ import ទាក់ទង (`from .specialists import ...`) ហើយត្រូវបានហៅតាមរយៈផ្លូវម៉ូឌុល
+  - VS Code/ការកំណត់រចនាសម្ព័ន្ធ Pylance ដើម្បីដោះស្រាយទីតាំង `chainlit` និងការនាំចូលកញ្ចប់
+- បានកែតម្រូវកំហុសអក្ខរាវិរុទ្ធតូចតាចនៅក្នុង `STUDY_GUIDE.md` និងបន្ថែមការគ្របដណ្ដប់សម្រាប់ Module 08
 
-### បានដក
-- លុប `Module08/infra/obs.py` ដែលមិនបានប្រើ និងលុបថត `infra/` ទទេ; លំនាំការសង្កេតត្រូវបានរក្សាទុកជាជម្រើសក្នុងឯកសារ
+### បានលុបចេញ
+- បានលុប `Module08/infra/obs.py` ដែលមិនបានប្រើ និងបានលុបថត `infra/` ទទេ; លំនាំ observability នៅតែមានជាជម្រើសក្នុងឯកសារ
 
 ### បានផ្លាស់ទី
-- បំបែកការបង្ហាញ Module 08 ទៅក្រោមថត `Module08/samples` ជាមួយថតតាមលេខប្រេកង់
-  - ផ្លាស់ទីកម្មវិធី Chainlit ទៅ `samples/04`
-  - ផ្លាស់ទីអ្នកតំណែងទៅ `samples/05` ហើយបន្ថែមឯកសារ `__init__.py` សម្រាប់ដោះស្រាយកញ្ចប់
+- បានបង្រួបបង្រួមការបង្ហាញ Module 08 នៅក្រោម `Module08/samples` ជាមួយថតដែលដាក់លេខតាមវគ្គ
+  - បានផ្លាស់ទីកម្មវិធី Chainlit ទៅ `samples/04`
+  - បានផ្លាស់ទីភ្នាក់ងារទៅ `samples/05` និងបានបន្ថែម `__init__.py` ឯកសារ សម្រាប់ដោះស្រាយកញ្ចប់
 
 ### ឯកសារ
-- ឯកសារប្រេកង់ Module 08 និង READMEs នៃឧទាហរណ៍ទាំងអស់ បានបន្ថែមធនធាន Microsoft Learn និងអ្នកផ្គត់ផ្គង់ដែលទុកចិត្តបាន
-- `Module08/README.md` មានការតាកថែមពី Samples Overview, ការកំណត់ Router និងគន្លឹះសំរាប់ការជឿជាក់
-- `Module07/README.md` ផ្នែក Windows Foundry Local ត្រូវបានបញ្ជាក់មើលឃើញតាមឯកសារ Learn
+- ឯកសារវគ្គ Module 08 និង README របស់គំរូទាំងអស់ ត្រូវបានបន្ថែមតំណយោងពី Microsoft Learn និងអ្នកផ្តល់សេវាដែលគួរឱ្យទុកចិត្ត
+- `Module08/README.md` បានធ្វើបច្ចុប្បន្នភាពជាមួយទិដ្ឋភាពទូទៅគំរូ ការកំណត់រចនាសម្ព័ន្ធរ៉ោតទ័រ និងគន្លឹះផ្ទៀងផ្ទាត់
+- `Module07/README.md` បានផ្ទៀងផ្ទាត់ផ្នែក Windows Foundry Local ទល់នឹងឯកសារ Learn
 - `STUDY_GUIDE.md` បានធ្វើបច្ចុប្បន្នភាព៖
-  - បញ្ចូល Module 08 ទៅក្នុងរូបមន្តទូទៅ, កាលវិភាគ, រៀបចំការតាមដានភាពជោគជ័យ
-  - បន្ថែមផ្នែកឯកសារយោងទូលំទូលាយ (Foundry Local, Azure AI, Olive, ONNX Runtime, OpenVINO, MLX, Llama.cpp, vLLM, Ollama, AI Toolkit, Windows ML)
+  - បានបន្ថែម Module 08 ទៅក្នុងទិដ្ឋភាពទូទៅ កាលវិភាគ និងកម្មវិធីតាមដានវឌ្ឍនភាព
+  - បានបន្ថែមផ្នែកឯកសារយោងយ៉ាងទូលំទូលាយ (Foundry Local, Azure AI, Olive, ONNX Runtime, OpenVINO, MLX, Llama.cpp, vLLM, Ollama, AI Toolkit, Windows ML)
 
 ---
 
-## ប្រវត្តិសង្ខេប
-- រចនាសម្ព័ន្ធវគ្គសិក្សា និងម៉ូឌុលត្រូវបានបង្កើត (Modules 01–07)
-- ការធ្វើបច្ចុប្បន្នភាពមាតិកាថ្មី, ការតំរូវកាាស្លាប់រៀបចំថ្មី, និងបន្ថែមករណីសិក្សា
-- ពង្រីកការគ្រប់គ្រងបរិស្ថាន Optimize Frameworks (Llama.cpp, Olive, OpenVINO, Apple MLX)
+## ប្រវត្តិ (សេចក្ដីសង្ខេប)
+- បានបង្កើតស្ថាបត្យកម្មវគ្គសិក្សា និងម៉ូឌុល (ម៉ូឌុល 01–07)
+- ការធ្វើទំនើបកម្មខ្លឹមសារជាបន្តបន្ទាប់ ការធ្វើឱ្យទម្រង់ស្តង់ដារ និងការបន្ថែមករណីសិក្សា
+- បានពង្រីកការគ្របដណ្ដប់លើក្របខណ្ឌបង្កើនប្រសិទ្ធភាព (Llama.cpp, Olive, OpenVINO, Apple MLX)
 
-## មិនទាន់ចេញផ្សាយ / รายการรถบรรทุก (សំណើ)
-- អាចជ្រើសរើសបញ្ហាចាប់ផ្តើមតេស្តដូចម្ដេចសម្រាប់ឧទាហរណ៍ដើម្បីផ្ទៀងផ្ទាត់ភាពរឹងមាំ Foundry Local
-- ពិនិត្យការបកប្រែដើម្បីឲ្យឆ្នៃប្រឌិតនូវការរួមបញ្ចូលម៉ូដែល (ឧ. `phi-4-mini`) នៅកន្លែងសមរម្យ
-- បន្ថែមការកំណត់ pyright តិចតួច ប្រសិនបើក្រុមចង់បានភាពតឹងរឹងសម្រាប់ទូលំទូលាយ Workspace
+## មិនទាន់ចេញផ្សាយ / បញ្ជីការងាររង់ចាំ (សំណើ)
+- ការធ្វើតេស្ត smoke ជាជម្រើសសម្រាប់គំរូនីមួយៗ ដើម្បីផ្ទៀងផ្ទាត់ភាពអាចប្រើបានរបស់ Foundry Local
+- ពិនិត្យការបកប្រែ ដើម្បីឱ្យស្របគ្នានឹងការយោងម៉ូដែល (ឧទាហរណ៍ `phi-4-mini`) នៅកន្លែងដែលសមស្រប
+- បន្ថែមការកំណត់រចនាសម្ព័ន្ធ pyright អប្បបរមា ប្រសិនបើក្រុមចង់បានភាពតឹងរ៉ឹងទូទាំង workspace
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ការព្រមាន**៖  
-ឯកសារនេះត្រូវបានបកប្រែដោយប្រើសេវាកម្មបកប្រែ AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះយើងខំប្រឹងរក្សាការពិតត្រឹមត្រូវ សូមយល់ដឹងថាការបកប្រែដោយស្វ័យប្រវត្តិនេះអាចមានកំហុស ឬការខ្វះខាតភាពត្រឹមត្រូវ។ ឯកសារដើមនៅក្នុងភាសា​ដើមរបស់វាជា​ប្រភព​សម្របសម្រួល​នានា​ត្រឹមត្រូវ។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមណែនាំឲ្យប្រើការបកប្រែដោយមនុស្សវិជ្ជាជីវៈ។ យើងមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកប្រែខុសដែលកើតមានពីការប្រើប្រាស់ការបកប្រែនេះឡើយ។
+**ការបដិសេធ**:
+ឯកសារនេះត្រូវបានបម្លែងភាសា ដោយប្រើសេវាបម្លែងភាសា AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះយើងខ្ញុំមានក្តីប្រាថ្នាឱ្យបានច្បាស់លាស់ តែសូមយល់ដឹងថាការបម្លែងដោយស្វ័យប្រវត្តិក៏អាចមានកំហុសឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមជាភាសាទីតាំងគួរត្រូវបានគេប្រើជាប្រភពច្បាស់លាស់។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមណែនាំឱ្យប្រើប្រាស់ការប្រែដោយមនុស្សជំនាញ។ យើងខ្ញុំមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសបន្ទាប់ពីការប្រើប្រាស់ការបម្លែងនេះនោះទេ។
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

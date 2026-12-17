@@ -69,28 +69,28 @@
 ## មុនដំណើរការ
 
 ### តម្រូវការពិភពលោក
-- **Python**: 3.9+ ជាមួយការគាំទ្រ asyncio
+- **Python**: 3.11–3.13 ជាមួយការគាំទ្រ asyncio
 - **Node.js**: v18+ (សម្រាប់ការរួមបញ្ចូល JavaScript)
-- **Memory**: 12GB+ បញ្ជាក់ជាក់សម្បូរ
-- **Storage**: 10GB+ សម្រាប់ម៉ូឌែល និងឧបករណ៍
+- **អង្គចងចាំ**: ណែនាំឱ្យមាន 12GB+
+- **ទំហំផ្ទុក**: 10GB+ សម្រាប់ម៉ូដែល និងឧបករណ៍
 
 ### ខ្នាតឧបករណ៍គ្រឹះ
 ```bash
-pip install foundry-local-sdk openai langchain semantic-kernel fastapi uvicorn typer rich
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" langchain semantic-kernel fastapi uvicorn typer rich
 ```
 
 ### ខ្នាតឧបករណ៍ជាក់លាក់របស់ Framework
 ```bash
-# ការរួមបញ្ចូល LangChain
-pip install langchain-openai langchain-community
+# LangChain integration
+pip install langchain-openai
 
-# ការរួមបញ្ចូល Semantic Kernel
+# Semantic Kernel integration  
 pip install semantic-kernel
 
-# ការរួមបញ្ចូលរចនាសម្ព័ន្ធវេប
+# Web framework integration
 pip install fastapi uvicorn streamlit gradio
 
-# ឧបករណ៍អភិវឌ្ឍន៍
+# Development tools
 pip install jupyter ipywidgets
 ```
 
@@ -100,17 +100,17 @@ pip install jupyter ipywidgets
 ```python
 from foundry_tools import FoundryTool, FoundryToolRegistry
 
-# បង្កើតឧបករណ៍វិភាគសាមញ្ញ
+# Create a simple analysis tool
 @FoundryTool(
     name="code_analyzer",
     description="Analyze code quality and suggest improvements",
-    model="phi-4-mini"
+    model="qwen3-0.6b"
 )
 async def analyze_code(code: str, language: str = "python") -> dict:
     """Analyze code and return quality metrics and suggestions."""
     pass
 
-# ចុះបញ្ជីឧបករណ៍ និងប្រើវា
+# Register and use the tool
 registry = FoundryToolRegistry()
 await registry.register(analyze_code)
 
@@ -125,11 +125,11 @@ result = await registry.call("code_analyzer", {
 from langchain.tools import BaseTool
 from foundry_tools.langchain import FoundryLangChainTool
 
-# បង្កើតឧបករណ៍ដែលអាចប្រើបានជាមួយ LangChain
+# Create LangChain-compatible tool
 class CodeAnalyzerTool(FoundryLangChainTool):
     name = "code_analyzer"
     description = "Analyze code quality using Foundry Local"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     async def _arun(self, code: str, language: str = "python") -> str:
         return await self.foundry_call({
@@ -137,15 +137,19 @@ class CodeAnalyzerTool(FoundryLangChainTool):
             "language": language
         })
 
-# ប្រើជាមួយភ្នាក់ងារ LangChain
-from langchain.agents import initialize_agent, AgentType
+# Use with a LangChain 1.x agent
+from langchain.agents import create_agent
+from langchain_openai import ChatOpenAI
 
-tools = [CodeAnalyzerTool()]
-agent = initialize_agent(
-    tools=tools,
-    llm=None,  # ប្រើប្រាស់ Foundry Local
-    agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION
+llm = ChatOpenAI(
+    model=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    base_url="http://localhost:<port>/v1",
+    api_key="none",
 )
+agent = create_agent(model=llm, tools=[CodeAnalyzerTool()])
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze: def hello(): print('world')"}]
+})
 ```
 
 ### 3. ការរួមបញ្ចូល REST API
@@ -234,7 +238,7 @@ from typing import List, Dict, Any
 @FoundryTool(
     name="summarize_content",
     description="Summarize long-form content into key points",
-    model="phi-4-mini",
+    model="qwen3-0.6b",
     parameters={
         "content": {"type": "string", "description": "Content to summarize"},
         "max_points": {"type": "integer", "description": "Maximum summary points", "default": 5},
@@ -248,18 +252,18 @@ async def summarize_content(
 ) -> Dict[str, Any]:
     """Summarize content using Foundry Local model."""
     
-    # decorator នេះដំណើរការជាស្វ័យប្រវត្តិ:
-    # - ការផ្ទៀងផ្ទាត់ប៉ារ៉ាម៉ែត្រ
-    # - ការកំណត់ client សម្រាប់ Foundry Local
-    # - ការដោះស្រាយកំហុស និងការចុះកំណត់ហេតុ
-    # - ការរៀបចំទ្រង់ទ្រាយនៃការឆ្លើយតប
+    # The decorator automatically handles:
+    # - Parameter validation
+    # - Foundry Local client setup
+    # - Error handling and logging
+    # - Response formatting
     
     system_prompt = f"""
     Summarize the following content into {max_points} key points.
     Use {style} format for the summary.
     """
     
-    # នេះត្រូវបានបញ្ជូនទៅ Foundry Local ដោយស្វ័យប្រវត្តិ
+    # This gets automatically routed to Foundry Local
     return {
         "summary": "Generated summary here...",
         "points": max_points,
@@ -277,7 +281,7 @@ class CodeAnalysisTool(BaseFoundryTool):
     
     name = "advanced_code_analyzer"
     description = "Perform comprehensive code analysis"
-    model = "phi-4-mini"
+    model = "qwen3-0.6b"
     
     def __init__(self):
         super().__init__()
@@ -292,19 +296,19 @@ class CodeAnalysisTool(BaseFoundryTool):
     async def execute(self, code: str, language: str, analysis_type: str = "full") -> Dict[str, Any]:
         """Execute code analysis."""
         
-        # ពិនិត្យកែស
+        # Check cache
         cache_key = f"{hash(code)}_{language}_{analysis_type}"
         if cache_key in self.analysis_cache:
             return self.analysis_cache[cache_key]
         
-        # ធ្វើវិភាគដោយប្រើ Foundry Local
+        # Perform analysis using Foundry Local
         result = await self.foundry_call({
             "system_prompt": f"Analyze this {language} code for {analysis_type} analysis",
             "user_prompt": f"Code to analyze:\n\n```{language}\n{code}\n```",
             "max_tokens": 1000
         })
         
-        # ដំណើរការ និងរក្សាលទ្ធផលក្នុងកែស
+        # Process and cache result
         analysis_result = self.process_analysis_result(result, analysis_type)
         self.analysis_cache[cache_key] = analysis_result
         
@@ -312,7 +316,7 @@ class CodeAnalysisTool(BaseFoundryTool):
     
     def process_analysis_result(self, raw_result: str, analysis_type: str) -> Dict[str, Any]:
         """Process the raw analysis result into structured data."""
-        # ការអនុវត្តនៅទីនេះ
+        # Implementation here
         pass
 ```
 
@@ -324,7 +328,7 @@ from typing import AsyncGenerator
 @StreamingFoundryTool(
     name="code_generator",
     description="Generate code with real-time streaming",
-    model="qwen2.5-coder-0.5b"
+    model="qwen2.5-0.5b"
 )
 async def generate_code(
     specification: str,
@@ -333,7 +337,7 @@ async def generate_code(
 ) -> AsyncGenerator[Dict[str, Any], None]:
     """Generate code with streaming responses."""
     
-    # បញ្ចេញទិន្នន័យមេតាជាមុន
+    # Yield metadata first
     yield {
         "type": "metadata",
         "language": language,
@@ -341,7 +345,7 @@ async def generate_code(
         "estimated_lines": 50
     }
     
-    # បង្កើតកូដជាចរន្ត
+    # Stream code generation
     async for chunk in foundry_stream({
         "prompt": f"Generate {language} code: {specification}",
         "stream": True
@@ -352,7 +356,7 @@ async def generate_code(
             "complete": chunk.finish_reason is not None
         }
     
-    # បញ្ចេញលទ្ធផលចុងក្រោយ
+    # Yield final result
     if include_tests:
         async for test_chunk in foundry_stream({
             "prompt": f"Generate unit tests for the above {language} code",
@@ -369,68 +373,59 @@ async def generate_code(
 
 ### LangChain Integration
 ```python
-from langchain.agents import AgentExecutor, create_openai_functions_agent
-from langchain.prompts import ChatPromptTemplate
+from langchain.agents import create_agent
 from foundry_tools.langchain import FoundryToolkit
 
-# បង្កើតកញ្ចប់ឧបករណ៍ដែលដំណើរការដោយ Foundry
+# Create Foundry-powered toolkit
 toolkit = FoundryToolkit()
-toolkit.add_tool("code_analyzer", model="phi-4-mini")
+toolkit.add_tool("code_analyzer", model="qwen3-0.6b")
 toolkit.add_tool("content_summarizer", model="qwen2.5-0.5b") 
 toolkit.add_tool("research_assistant", model="phi-3.5-mini")
 
-# បង្កើតភ្នាក់ងារដោយប្រើឧបករណ៍ Foundry
-prompt = ChatPromptTemplate.from_messages([
-    ("system", "You are a helpful assistant with access to Foundry Local tools."),
-    ("user", "{input}"),
-    ("assistant", "{agent_scratchpad}")
-])
-
-agent = create_openai_functions_agent(
-    llm=toolkit.get_llm(),  # ប្រើ Foundry Local ជា LLM
+# Create a LangChain 1.x agent with Foundry tools
+agent = create_agent(
+    model=toolkit.get_llm(),  # Uses Foundry Local as LLM
     tools=toolkit.get_tools(),
-    prompt=prompt
+    system_prompt="You are a helpful assistant with access to Foundry Local tools.",
 )
 
-agent_executor = AgentExecutor(agent=agent, tools=toolkit.get_tools())
-
-# ប្រើភ្នាក់ងារ
-result = await agent_executor.ainvoke({
-    "input": "Analyze this Python code and summarize any issues you find"
+# Use the agent
+result = await agent.ainvoke({
+    "messages": [{"role": "user", "content": "Analyze this Python code and summarize any issues you find"}]
 })
 ```
 
 ### Semantic Kernel Integration
 ```python
+from openai import AsyncOpenAI
 from semantic_kernel import Kernel
 from semantic_kernel.connectors.ai.open_ai import OpenAIChatCompletion
 from foundry_tools.semantic_kernel import FoundryKernelPlugin
 
-# ចាប់ផ្តើមកឺណែលជាមួយ Foundry Local
+# Initialize kernel with Foundry Local
 kernel = Kernel()
 
-# បន្ថែម Foundry Local ជាសេវាឆាត
+# Add Foundry Local as chat service through its OpenAI-compatible endpoint
 foundry_service = OpenAIChatCompletion(
     service_id="foundry_chat",
-    ai_model_id="phi-4-mini",
-    api_key="not-needed",
-    base_url="http://localhost:5273/v1"
+    ai_model_id=model_id,  # Resolved variant ID (model.id) from the Foundry Local SDK
+    async_client=AsyncOpenAI(base_url="http://localhost:<port>/v1", api_key="none"),
 )
 kernel.add_service(foundry_service)
 
-# បង្កើត និងបន្ថែមផ្លាក់អ៊ីន Foundry
+# Create and add Foundry plugin
 foundry_plugin = FoundryKernelPlugin()
-foundry_plugin.add_function("analyze_code", model="phi-4-mini")
+foundry_plugin.add_function("analyze_code", model="qwen3-0.6b")
 foundry_plugin.add_function("summarize_text", model="qwen2.5-0.5b")
 
 kernel.add_plugin(foundry_plugin, plugin_name="foundry_tools")
 
-# ប្រើនៅក្នុងដំណើរការរបស់ Semantic Kernel
+# Use in Semantic Kernel workflows
 result = await kernel.invoke(
-    "foundry_tools", 
-    "analyze_code",
+    plugin_name="foundry_tools",
+    function_name="analyze_code",
     code="def hello(): print('world')",
-    language="python"
+    language="python",
 )
 ```
 
@@ -659,15 +654,15 @@ from foundry_tools.pool import ModelPoolConfig
 
 pool_config = ModelPoolConfig(
     models={
-        "phi-4-mini": {"instances": 2, "priority": "high"},
-        "qwen2.5-coder-0.5b": {"instances": 1, "priority": "medium"},
+        "qwen3-0.6b": {"instances": 2, "priority": "high"},
+        "qwen2.5-0.5b": {"instances": 1, "priority": "medium"},
         "phi-3.5-mini": {"instances": 1, "priority": "low"}
     },
     load_balancing="round_robin",
     health_check_interval=30
 )
 
-# កំណត់រចនាសម្ព័ន្ធបញ្ជីឧបករណ៍ជាមួយพูล
+# Configure tool registry with pool
 registry = FoundryToolRegistry(model_pool_config=pool_config)
 ```
 
@@ -781,6 +776,6 @@ print(f"Peak usage time: {usage_report.peak_usage_time}")
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:
-ឯកសារនេះត្រូវបានបកប្រែដោយប្រើសេវាបកប្រែដោយ AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ខណៈពេលដែលយើងខិតខំអោយបានត្រឹមត្រូវ សូមយល់ឲ្យបានថាការបកប្រែដោយស្វ័យប្រវត្តិអាចមានកំហុស ឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមក្នុងភាសាមាតុភូមិគួរត្រូវបានចាត់ទុកជាប្រភពដែលមានសុពលភាព។ សម្រាប់ព័ត៌មានសំខាន់ សូមពិចារណាឲ្យមានការបកប្រែដោយមនុស្សជំនាញវិជ្ជាជីវៈ។ យើងមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសណាមួយដែលកើតឡើងពីការប្រើប្រាស់ការបកប្រែនេះទេ។
+**ការបដិសេធ**:
+ឯកសារនេះត្រូវបានបម្លែងភាសា ដោយប្រើសេវាបម្លែងភាសា AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះយើងខ្ញុំមានក្តីប្រាថ្នាឱ្យបានច្បាស់លាស់ តែសូមយល់ដឹងថាការបម្លែងដោយស្វ័យប្រវត្តិក៏អាចមានកំហុសឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមជាភាសាទីតាំងគួរត្រូវបានគេប្រើជាប្រភពច្បាស់លាស់។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមណែនាំឱ្យប្រើប្រាស់ការប្រែដោយមនុស្សជំនាញ។ យើងខ្ញុំមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសបន្ទាប់ពីការប្រើប្រាស់ការបម្លែងនេះនោះទេ។
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

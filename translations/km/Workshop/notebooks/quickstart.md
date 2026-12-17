@@ -1,18 +1,18 @@
-# សៀវភៅកំណត់ត្រាសិក្ខាសាលា - មគ្គុទេសក៍ចាប់ផ្ដើមរហ័ស
+# សៀវភៅកត់ត្រាសិក្ខាសាលា - មគ្គុទ្ទេសក៍ចាប់ផ្តើមរហ័ស
 
-## សារាំង​តារាង​ខ្លឹមសារ
+## តារាងមាតិកា
 
-- [ការទាមទារ](#ការទាមទារ)
-- [ការតំឡើងដំបូង](#codeblock3-ឬដំឡើងដោយផ្ទាល់-codeblock4)
-- [សម័យ 04: ការ​ប្រៀបធៀប​ម៉ូឌែល](#បញ្ជាក់ការតំឡើង)
-- [សម័យ 05: កម្មវិធី​គ្រប់គ្រង​ភ្នាក់ងារ​ច្រើន](#បញ្ជីពិនិត្យផ្ទៀងផ្ទាត់)
-- [សម័យ 06: ការបញ្ជូនម៉ូឌែលដោយផ្អែកលើចេតនា](#ផ្នែកបន្ថែម)
-- [អថេរក្នុងបរិយាកាស](#ការផ្លាស់ទៅម៉ូឌែល-gpu)
-- [ពាក្យបញ្ជារួម](#ការកំណត់សកល)
+- [តម្រូវការជាមុន](#prerequisites)
+- [ការរៀបចំដំបូង](#initial-setup)
+- [វគ្គទី 04៖ ការប្រៀបធៀបម៉ូដែល](#session-04-model-comparison)
+- [វគ្គទី 05៖ កម្មវិធីសម្របសម្រួលភ្នាក់ងារច្រើន](#session-05-multi-agent-orchestrator)
+- [វគ្គទី 06៖ ការបញ្ជូនទៅម៉ូដែលផ្អែកលើចេតនា](#session-06-intent-based-model-routing)
+- [អថេរបរិស្ថាន](#environment-variables)
+- [ពាក្យបញ្ជាទូទៅ](#common-commands)
 
 ---
 
-## ការទាមទារ
+## តម្រូវការជាមុន
 
 ### 1. ដំឡើង Foundry Local
 
@@ -27,108 +27,108 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**បញ្ជាក់ការតំឡើង:**
+**ផ្ទៀងផ្ទាត់ការដំឡើង:**
 ```bash
 foundry --version
 ```
 
-### 2. ដំឡើងការពឹងផ្អែក Python
+### 2. ដំឡើងភាពអាស្រ័យ Python
 
 ```bash
 cd Workshop
 pip install -r requirements.txt
 ```
 
-ឬដំឡើងដោយផ្ទាល់:
+ឬដំឡើងម្តងមួយៗ៖
 ```bash
-pip install foundry-local-sdk openai numpy requests
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy requests
 ```
 
 ---
 
-## ការតំឡើងដំបូង
+## ការរៀបចំដំបូង
 
-### ចាប់ផ្ដើមសេវា Foundry Local
+### ចាប់ផ្តើមសេវា Foundry Local
 
-**ត្រូវការ មុនពេលរត់ សៀវភៅកំណត់ត្រា ណាមួយ:**
+**ចាំបាច់ត្រូវធ្វើមុនពេលដំណើរការសៀវភៅកត់ត្រាណាមួយ:**
 
 ```bash
-# ចាប់ផ្តើមសេវា
-foundry service start
+# Start the service
+foundry server start
 
-# ផ្ទៀងផ្ទាត់ថាវាកំពុងដំណើរការ
-foundry service status
+# Verify it's running
+foundry server status
 ```
 
-លទ្ធផលដែលរំពឹងទុក:
+លទ្ធផលដែលរំពឹងទុក៖
 ```
 ✅ Service started successfully
-Endpoint: http://localhost:59959
+Endpoint: http://localhost:<port>
 ```
 
-### ទាញយក និងផ្ទុកម៉ូឌែល
+### ទាញយក និងផ្ទុកម៉ូដែល
 
-សៀវភៅកំណត់ត្រាទាំងនេះប្រើម៉ូឌែលដូចតទៅជា​លំនាំដើម:
+សៀវភៅកត់ត្រាប្រើម៉ូដែលទាំងនេះតាមលំនាំដើម៖
 
 ```bash
-# ទាញយកម៉ូឌែល (សម្រាប់លើកដំបូងតែម្ដង - អាចចំណាយពេលប៉ុន្មាននាទី)
+# Download models (first time only - may take several minutes)
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 foundry model download qwen2.5-0.5b
 
-# ផ្ទុកម៉ូឌែលចូលទៅក្នុងចងចាំ
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+# Load models into memory
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-### បញ្ជាក់ការតំឡើង
+### ផ្ទៀងផ្ទាត់ការរៀបចំ
 
 ```bash
-# បញ្ជីម៉ូដែលដែលបានផ្ទុក
-foundry model ls
+# List loaded models
+foundry model list
 
-# ពិនិត្យសុខភាពសេវាកម្ម
-curl http://localhost:59959/v1/models
+# Check service health
+curl http://localhost:<port>/v1/models
 ```
 
 ---
 
-## សម័យ 04: ការ​ប្រៀបធៀប​ម៉ូឌែល
+## វគ្គទី 04៖ ការប្រៀបធៀបម៉ូដែល
 
-### उद्देश्य
-ប្រៀបធៀបទីតាំងការសម្តែងរវាងម៉ូឌែលភាសាខ្នាតតូច (SLM) និងម៉ូឌែលភាសាខ្នាតធំ (LLM)។
+### គោលបំណង
+ប្រៀបធៀបដំណើរការរវាងម៉ូដែលភាសាតូច (SLM) និងម៉ូដែលភាសាធំ (LLM).
 
-### ការតំឡើងរហ័ស
+### ការរៀបចំរហ័ស
 
 ```bash
-# ចាប់ផ្តើមសេវាកម្ម (បើមិនទាន់កំពុងដំណើរការ)
-foundry service start
+# Start service (if not already running)
+foundry server start
 
-# ផ្ទុកម៉ូឌែលដែលត្រូវការ
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+# Load required models
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
-### របៀបរត់​សៀវភៅកំណត់ត្រា
+### ដំណើរការសៀវភៅកត់ត្រា
 
-1. **Open** `session04_model_compare.ipynb` នៅក្នុង VS Code ឬ Jupyter
-2. **Restart kernel** (Kernel → Restart Kernel)
-3. **Run all cells** តាមលំដាប់
+1. **បើក** `session04_model_compare.ipynb` ក្នុង VS Code ឬ Jupyter
+2. **ចាប់ផ្តើមខឺណែលឡើងវិញ** (ខឺណែល → ចាប់ផ្តើមខឺណែលឡើងវិញ)
+3. **ដំណើរការគ្រប់ក្រឡា** តាមលំដាប់
 
-### ការកំណត់សំខាន់
+### ការកំណត់រចនាសម្ព័ន្ធសំខាន់ៗ
 
-**ម៉ូឌែលលំនាំដើម:**
-- **SLM:** `phi-4-mini` (~4GB RAM, លឿនជាង)
-- **LLM:** `qwen2.5-3b` (~3GB RAM, បង្កើនប្រសិទ្ធភាពសម្រាប់ម៉េម៉ូរី)
+**ម៉ូដែលលំនាំដើម:**
+- **SLM:** `phi-4-mini` (~RAM 4GB ដំណើរការលឿនជាង)
+- **LLM:** `qwen2.5-1.5b` (~RAM 3GB ប្រើអង្គចងចាំបានប្រសើរ)
 
-**អថេរក្នុងបរិយាកាស (ជាជម្រើស):**
+**អថេរបរិស្ថាន (ស្រេចចិត្ត):**
 ```python
 import os
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 ```
 
 ### លទ្ធផលដែលរំពឹងទុក
@@ -137,10 +137,10 @@ os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
 ================================================================================
 COMPARISON SUMMARY
 ================================================================================
-Alias                Latency(s)      Tokens     Route               
+Alias                Latency(s)      Tokens     Route
 --------------------------------------------------------------------------------
-phi-4-mini           1.234           150        chat.completions    
-qwen2.5-3b           2.456           180        chat.completions    
+phi-4-mini           1.234           150        chat.completions
+qwen2.5-1.5b           2.456           180        chat.completions
 ================================================================================
 
 💡 SLM is 1.99x faster than LLM for this prompt
@@ -148,67 +148,67 @@ qwen2.5-3b           2.456           180        chat.completions
 
 ### ការប្ដូរតាមបំណង
 
-**ប្រើម៉ូឌែលផ្សេង:**
+**ប្រើម៉ូដែលផ្សេងៗ:**
 ```python
 os.environ['SLM_ALIAS'] = 'phi-3.5-mini'
 os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 ```
 
-**ប្រូមផ្ទាល់ខ្លួន:**
+**ប្រអប់បញ្ចូលផ្ទាល់ខ្លួន:**
 ```python
 os.environ['COMPARE_PROMPT'] = 'Explain quantum computing in simple terms'
 ```
 
-### បញ្ជីពិនិត្យផ្ទៀងផ្ទាត់
+### បញ្ជីត្រួតពិនិត្យសុពលភាព
 
-- [ ] កោសិកា 12 បង្ហាញម៉ូឌែលត្រឹមត្រូវ (phi-4-mini, qwen2.5-3b)
-- [ ] កោសិកា 12 បង្ហាញ endpoint ត្រឹមត្រូវ (port 59959)
-- [ ] កោសិកា 16 ការវិភាគឆ្លង (✅ សេវាកម្មកំពុងដំណើរការ)
-- [ ] កោសិកា 20 ការត្រួតពិនិត្យមុនចាប់ផ្ដើមឆ្លង (ម៉ូឌែលទាំងពីរត្រឹមត្រូវ)
-- [ ] កោសិកា 22 ការ​ប្រៀបធៀប​បញ្ចប់​ជាមួយ​តម្លៃ latency
-- [ ] កោសិកា 24 បង្ហាញ 🎉 ពិនិត្យទាំងអស់បានជោគជ័យ!
+- [ ] ក្រឡា 12 បង្ហាញម៉ូដែលត្រឹមត្រូវ (phi-4-mini, qwen2.5-1.5b)
+- [ ] ក្រឡា 12 បង្ហាញ endpoint ត្រឹមត្រូវ (ច្រក <port>)
+- [ ] ការធ្វើរោគវិនិច្ឆ័យនៅក្រឡា 16 ជោគជ័យ (✅ សេវាកំពុងដំណើរការ)
+- [ ] ការត្រួតពិនិត្យមុនដំណើរការនៅក្រឡា 20 ជោគជ័យ (ម៉ូដែលទាំងពីរដំណើរការល្អ)
+- [ ] ការប្រៀបធៀបនៅក្រឡា 22 បញ្ចប់ដោយបង្ហាញតម្លៃរយៈពេលឆ្លើយតប
+- [ ] ការផ្ទៀងផ្ទាត់នៅក្រឡា 24 បង្ហាញ 🎉 ការត្រួតពិនិត្យទាំងអស់បានជោគជ័យ!
 
-### ការប៉ាន់ប្រមាណពេលវេលា
-- **រត់ដំបូង:** 5-10 នាទី (រួមទាំងការទាញយកម៉ូឌែល)
-- **ការរត់បន្ទាប់:** 1-2 នាទី
+### ការប៉ាន់ស្មានពេលវេលា
+- **ដំណើរការលើកដំបូង:** 5-10 នាទី (រួមទាំងការទាញយកម៉ូដែល)
+- **ដំណើរការលើកបន្ទាប់ៗ:** 1-2 នាទី
 
 ---
 
-## សម័យ 05: កម្មវិធី​គ្រប់គ្រង​ភ្នាក់ងារ​ច្រើន
+## វគ្គទី 05៖ កម្មវិធីសម្របសម្រួលភ្នាក់ងារច្រើន
 
 ### គោលបំណង
-បង្ហាញការសហការរវាងភ្នាក់ងារ​ច្រើនដោយប្រើ Foundry Local SDK - ភ្នាក់ងារនីមួយៗធ្វើការជាមួយគ្នា ដើម្បីបង្កើតលទ្ធផលដែលបានបម្រែបម្រួល។
+បង្ហាញពីការសហការរវាងភ្នាក់ងារច្រើន ដោយប្រើ Foundry Local SDK - ភ្នាក់ងារធ្វើការរួមគ្នាដើម្បីបង្កើតលទ្ធផលដែលបានកែលម្អ។
 
-### ការតំឡើងរហ័ស
+### ការរៀបចំរហ័ស
 
 ```bash
-# ចាប់ផ្ដើមសេវា
-foundry service start
+# Start service
+foundry server start
 
-# ផ្ទុកម៉ូឌែល
-foundry model run phi-4-mini  # ម៉ូឌែលចម្បង
-foundry model run qwen2.5-7b  # ជាជម្រើស៖ កម្មវិធីកែសម្រួលដែលមានគុណភាពខ្ពស់
+# Load models
+foundry run phi-4-mini  # Primary model
+foundry run qwen2.5-7b  # Optional: higher quality editor
 ```
 
-### របៀបរត់​សៀវភៅកំណត់ត្រា
+### ដំណើរការសៀវភៅកត់ត្រា
 
-1. **Open** `session05_agents_orchestrator.ipynb`
-2. **Restart kernel**
-3. **Run all cells** តាមលំដាប់
+1. **បើក** `session05_agents_orchestrator.ipynb`
+2. **ចាប់ផ្តើមខឺណែលឡើងវិញ**
+3. **ដំណើរការគ្រប់ក្រឡា** តាមលំដាប់
 
-### ការកំណត់សំខាន់
+### ការកំណត់រចនាសម្ព័ន្ធសំខាន់ៗ
 
-**ការកំណត់លំនាំដើម (ម៉ូឌែលដូចគ្នាសម្រាប់ភ្នាក់ងារទាំងពីរ):**
+**ការរៀបចំលំនាំដើម (ប្រើម៉ូដែលដូចគ្នាសម្រាប់ភ្នាក់ងារទាំងពីរ):**
 ```python
 PRIMARY_ALIAS = 'phi-4-mini'
-EDITOR_ALIAS = 'phi-4-mini'  # ប្រើម៉ូដែលដូចគ្នា
+EDITOR_ALIAS = 'phi-4-mini'  # Uses same model
 ```
 
-**ការកំណត់ខ្ពស់ (ម៉ូឌែលផ្សេងៗ):**
+**ការរៀបចំកម្រិតខ្ពស់ (ម៉ូដែលផ្សេងៗគ្នា):**
 ```python
 import os
-os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'     # លឿនសម្រាប់ការស្រាវជ្រាវ
-os.environ['AGENT_MODEL_EDITOR'] = 'qwen2.5-7b'      # គុណភាពខ្ពស់សម្រាប់ការកែសម្រួល
+os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'     # Fast for research
+os.environ['AGENT_MODEL_EDITOR'] = 'qwen2.5-7b'      # High quality for editing
 ```
 
 ### ស្ថាបត្យកម្ម
@@ -239,14 +239,14 @@ Output: • Edge AI processes data locally, reducing transmission...
 Output: Executive Summary: Edge AI enhances compliance by keeping data...
 
 [FINAL OUTPUT]
-Executive Summary: Edge AI enhances compliance by keeping sensitive data 
+Executive Summary: Edge AI enhances compliance by keeping sensitive data
 on-premises and reduces latency through local processing.
 
 [METADATA]
 Models used: {'researcher': 'phi-4-mini', 'editor': 'phi-4-mini'}
 ```
 
-### ផ្នែកបន្ថែម
+### ការពង្រីកមុខងារ
 
 **បន្ថែមភ្នាក់ងារបន្ថែម:**
 ```python
@@ -258,7 +258,7 @@ critic = Agent(
 )
 ```
 
-**សាកល្បងជាកញ្ចប់:**
+**ការធ្វើតេស្តជាបាច់:**
 ```python
 test_questions = [
     "What are benefits of local AI?",
@@ -270,51 +270,51 @@ for q in test_questions:
     print(result['final'])
 ```
 
-### ការប៉ាន់ប្រមាណពេលវេលា
-- **រត់ដំបូង:** 3-5 នាទី
-- **ការរត់បន្ទាប់:** 1-2 នាទី ក្នុងមួយសំណួរ
+### ការប៉ាន់ស្មានពេលវេលា
+- **ដំណើរការលើកដំបូង:** 3-5 នាទី
+- **ដំណើរការលើកបន្ទាប់ៗ:** 1-2 នាទីក្នុងមួយសំណួរ
 
 ---
 
-## សម័យ 06: ការបញ្ជូនម៉ូឌែលដោយផ្អែកលើចេតនា
+## វគ្គទី 06៖ ការបញ្ជូនទៅម៉ូដែលផ្អែកលើចេតនា
 
 ### គោលបំណង
-បញ្ជូនប្រូមទៅម៉ូឌែលជាក់លាក់យ៉ាងឆ្លាតវៃ ដោយផ្អែកលើចេតនាដែលបានពិតប្រាកដ។
+បញ្ជូនប្រអប់បញ្ចូលទៅម៉ូដែលឯកទេសដោយវៃឆ្លាត ដោយផ្អែកលើចេតនាដែលបានរកឃើញ។
 
-### ការតំឡើងរហ័ស
+### ការរៀបចំរហ័ស
 
 ```bash
-# ចាប់ផ្តើមសេវាកម្ម
-foundry service start
+# Start service
+foundry server start
 
-# ផ្ទុកម៉ូឌែលសម្រាប់ការបញ្ជូនផ្លូវទាំងអស់ (ណែនាំឲ្យប្រើកំណែ CPU)
-foundry model run phi-4-mini-cpu
-foundry model run qwen2.5-0.5b-cpu
-foundry model run phi-3.5-mini-cpu
+# Load all routing models (CPU variants recommended)
+foundry run qwen3-0.6b
+foundry run phi-4-mini
+foundry run phi-3.5-mini
 ```
 
-**ចំណាំ:** សម័យ 06 កំណត់ទៅម៉ូឌែល CPU ជាលំនាំដើម ដើម្បីឲ្យមានភាពញៀនធម្មតាច្រើនបំផុត។
+**ចំណាំ:** តាមលំនាំដើម វគ្គទី 06 ប្រើម៉ូដែល CPU ដើម្បីធានាភាពឆបគ្នាជាអតិបរមា។
 
-### របៀបរត់​សៀវភៅកំណត់ត្រា
+### ដំណើរការសៀវភៅកត់ត្រា
 
-1. **Open** `session06_models_router.ipynb`
-2. **Restart kernel**
-3. **Run all cells** តាមលំដាប់
+1. **បើក** `session06_models_router.ipynb`
+2. **ចាប់ផ្តើមខឺណែលឡើងវិញ**
+3. **ដំណើរការគ្រប់ក្រឡា** តាមលំដាប់
 
-### ការកំណត់សំខាន់
+### ការកំណត់រចនាសម្ព័ន្ធសំខាន់ៗ
 
-**បញ្ជីលំនាំដើម (ម៉ូឌែល CPU):**
+**កាតាឡុកលំនាំដើម (ម៉ូដែល CPU):**
 ```python
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
-**ជម្រើសប្រើ (ម៉ូឌែល GPU):**
+**ជម្រើសជំនួស (ម៉ូដែល GPU):**
 ```python
-# ដកសញ្ញា comment ចេញពី GPU catalog នៅក្នុង Cell #6 ប្រសិនបើអ្នកមាន VRAM គ្រប់គ្រាន់ (8GB+)
+# Uncomment GPU catalog in Cell #6 if you have sufficient VRAM (8GB+)
 CATALOG = {
     'phi-4-mini': {'capabilities':['general','summarize'],'priority':2},
     'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
@@ -324,31 +324,31 @@ CATALOG = {
 
 ### ការរកឃើញចេតនា
 
-អ្នកបញ្ជូន (router) ប្រើលំនាំ regex ដើម្បីស្វែងរកចេតនា:
+រ៉ោតទ័រប្រើលំនាំ regex ដើម្បីរកចេតនា៖
 
-| ចេតនា | ឧទាហរណ៍លំនាំ | ផ្ញើទៅ |
+| ចេតនា | ឧទាហរណ៍លំនាំ | បញ្ជូនទៅ |
 |--------|-----------------|-----------|
-| `code` | "ធ្វើសម្រួលកូដ", "អនុវត្តមុខងារ" | phi-3.5-mini-cpu |
-| `classification` | "ចាត់ថ្នាក់", "ចាត់ថ្នាក់នេះ" | qwen2.5-0.5b-cpu |
-| `summarize` | "សង្ខេប", "tl;dr" | phi-4-mini-cpu |
-| `general` | អ្វីៗផ្សេងទៀត | phi-4-mini-cpu |
+| `code` | "refactor", "implement function" | phi-3.5-mini |
+| `classification` | "categorize", "classify this" | qwen2.5-0.5b |
+| `summarize` | "summarize", "tl;dr" | qwen3-0.6b |
+| `general` | អ្វីៗផ្សេងទៀត | qwen3-0.6b |
 
 ### លទ្ធផលដែលរំពឹងទុក
 
 ```
 ✓ Using CPU-optimized models (default configuration)
-  Models: phi-4-mini-cpu, qwen2.5-0.5b-cpu, phi-3.5-mini-cpu
+  Models: qwen3-0.6b, qwen2.5-0.5b, phi-3.5-mini
 
 Routing prompts to specialized models...
 ============================================================
 
 Prompt: Refactor this Python function for readability
-  Intent: code           | Model: phi-3.5-mini-cpu
+  Intent: code           | Model: phi-3.5-mini
   Output: Here's a refactored version...
   Tokens: 156
 
 Prompt: Categorize this email as urgent or normal
-  Intent: classification | Model: qwen2.5-0.5b-cpu
+  Intent: classification | Model: qwen2.5-0.5b
   Output: Category: Normal
   Tokens: 45
 
@@ -361,251 +361,252 @@ Prompt: Categorize this email as urgent or normal
 ```python
 import re
 
-# បន្ថែមទៅក្នុងច្បាប់
+# Add to RULES
 RULES.append((re.compile('translate|翻译', re.I), 'translation'))
 
-# បន្ថែមសមត្ថភាពសម្រាប់ការរៀបចំបញ្ជី
-CATALOG['phi-4-mini-cpu']['capabilities'].append('translation')
+# Add capability to catalog
+CATALOG['qwen3-0.6b']['capabilities'].append('translation')
 ```
 
-**បើកការតាមដាន token:**
+**បើកការតាមដានថូខិន:**
 ```python
 import os
 os.environ['SHOW_USAGE'] = '1'
 ```
 
-### ការផ្លាស់ទៅម៉ូឌែល GPU
+### ប្ដូរទៅប្រើម៉ូដែល GPU
 
-បើអ្នកមាន VRAM 8GB ឬច្រើនជាង:
+ប្រសិនបើអ្នកមាន VRAM 8GB ឬច្រើនជាងនេះ៖
 
-1. នៅក្នុង **កោសិកា #6**, ច្រេីនចេញបញ្ជី CPU catalog
-2. អកសរសេរ unblock បញ្ជី GPU catalog
-3. Load GPU models:
+1. នៅក្នុង **ក្រឡា #6**, ដាក់មតិយោបល់បិទកាតាឡុក CPU
+2. ដកមតិយោបល់ចេញពីកាតាឡុក GPU
+3. ផ្ទុកម៉ូដែល GPU៖
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-0.5b
-   foundry model run phi-3.5-mini
+   foundry run phi-4-mini
+   foundry run qwen2.5-0.5b
+   foundry run phi-3.5-mini
    ```
-4. បើកមុខងារ Restart kernel និងរត់សៀវភៅកំណត់ត្រាឡើងវិញ
+4. ចាប់ផ្តើមខឺណែលឡើងវិញ ហើយដំណើរការសៀវភៅកត់ត្រាម្តងទៀត
 
-### ការប៉ាន់ប្រមាណពេលវេលា
-- **រត់ដំបូង:** 5-10 នាទី (ការផ្ទុកម៉ូឌែល)
-- **ការរត់បន្ទាប់:** 30-60 វិនាទី ក្នុងមួយតេស្ត
+### ការប៉ាន់ស្មានពេលវេលា
+- **ដំណើរការលើកដំបូង:** 5-10 នាទី (ការផ្ទុកម៉ូដែល)
+- **ដំណើរការលើកបន្ទាប់ៗ:** 30-60 វិនាទីក្នុងមួយការធ្វើតេស្ត
 
 ---
 
-## អថេរក្នុងបរិយាកាស
+## អថេរបរិស្ថាន
 
-### ការកំណត់សកល
+### ការកំណត់រចនាសម្ព័ន្ធសកល
 
-កំណត់ មុនចាប់ផ្តើម Jupyter/VS Code:
+កំណត់មុនពេលចាប់ផ្តើម Jupyter/VS Code៖
 
 **Windows (Command Prompt):**
 ```cmd
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 set SHOW_USAGE=1
 set RETRY_ON_FAIL=1
 ```
 
 **Windows (PowerShell):**
 ```powershell
-$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:59959/v1"
+$env:FOUNDRY_LOCAL_ENDPOINT="http://localhost:<port>/v1"
 $env:SHOW_USAGE="1"
 $env:RETRY_ON_FAIL="1"
 ```
 
 **macOS/Linux:**
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://localhost:59959/v1
+export FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 export SHOW_USAGE=1
 export RETRY_ON_FAIL=1
 ```
 
-### ការកំណត់ក្នុងសៀវភៅកំណត់ត្រា
+### ការកំណត់រចនាសម្ព័ន្ធក្នុងសៀវភៅកត់ត្រា
 
-កំណត់នៅដើមនៃសៀវភៅកំណត់ត្រាតែម្ដង:
+កំណត់នៅដើមសៀវភៅកត់ត្រាណាមួយ៖
 
 ```python
 import os
 
-# ការកំណត់រចនាសម្ព័ន្ធ Foundry Local
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:59959/v1'
+# Foundry Local configuration
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>/v1'
 
-# ការជ្រើសម៉ូដែល
+# Model selection
 os.environ['SLM_ALIAS'] = 'phi-4-mini'
-os.environ['LLM_ALIAS'] = 'qwen2.5-3b'
+os.environ['LLM_ALIAS'] = 'qwen2.5-1.5b'
 
-# ម៉ូដែលភ្នាក់ងារ
+# Agent models
 os.environ['AGENT_MODEL_PRIMARY'] = 'phi-4-mini'
 os.environ['AGENT_MODEL_EDITOR'] = 'qwen2.5-7b'
 
-# ការដោះស្រាយកំហុស
-os.environ['SHOW_USAGE'] = '1'       # បង្ហាញការប្រើប្រាស់តូកិន
-os.environ['RETRY_ON_FAIL'] = '1'    # បើកការព្យាយាមឡើងវិញ
-os.environ['RETRY_BACKOFF'] = '2.0'  # ពេលយឺតរវាងការព្យាយាម
+# Debugging
+os.environ['SHOW_USAGE'] = '1'       # Show token usage
+os.environ['RETRY_ON_FAIL'] = '1'    # Enable retries
+os.environ['RETRY_BACKOFF'] = '2.0'  # Retry delay
 ```
 
 ---
 
-## ពាក្យបញ្ជារួម
+## ពាក្យបញ្ជាទូទៅ
 
-### ការគ្រប់គ្រងសេវាកម្ម
+### ការគ្រប់គ្រងសេវា
 
 ```bash
-# ចាប់ផ្តើមសេវាកម្ម
-foundry service start
+# Start service
+foundry server start
 
-# ពិនិត្យស្ថានភាព
-foundry service status
+# Check status
+foundry server status
 
-# បញ្ឈប់សេវាកម្ម
-foundry service stop
+# Stop service
+foundry server stop
 
-# មើលកំណត់ហេតុ
-foundry service logs
+# View logs
+foundry server logs
 ```
 
-### ការគ្រប់គ្រងម៉ូឌែល
+### ការគ្រប់គ្រងម៉ូដែល
 
 ```bash
-# បញ្ជីម៉ូឌែល​ដែលមាននៅក្នុង​កាតាឡុក​ទាំងអស់
-foundry model catalog
+# List all available models in catalog
+foundry model list
 
-# បញ្ជីម៉ូឌែល​ដែលបានផ្ទុក
-foundry model ls
+# List loaded models
+foundry model list
 
-# ទាញយក​ម៉ូឌែល​មួយ
+# Download a model
 foundry model download phi-4-mini
 
-# ផ្ទុក​ម៉ូឌែល
-foundry model run phi-4-mini
+# Load a model
+foundry run phi-4-mini
 
-# ដោះចេញ​ម៉ូឌែល
+# Unload a model
 foundry model unload phi-4-mini
 
-# លុប​ម៉ូឌែល
-foundry model remove phi-4-mini
+# Remove a model
+foundry cache remove phi-4-mini
 
-# ទទួលព័ត៌មាន​អំពី​ម៉ូឌែល
+# Get model info
 foundry model info phi-4-mini
 ```
 
-### សាកល្បង endpoints
+### ការធ្វើតេស្ត Endpoints
 
 ```bash
-# ពិនិត្យសុខភាពសេវា
-curl http://localhost:59959/health
+# Check service health
+curl http://localhost:<port>/health
 
-# បញ្ជីម៉ូដែលដែលអាចប្រើបានតាមរយៈ API
-curl http://localhost:59959/v1/models
+# List available models via API
+curl http://localhost:<port>/v1/models
 
-# សាកល្បងការបញ្ចប់ម៉ូដែល
-curl http://localhost:59959/v1/chat/completions \
+# Test model completion
+# Use the exact variant ID returned by /v1/models, not the catalog alias.
+curl http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "phi-4-mini",
+    "model": "qwen3-0.6b-generic-cpu:4",
     "messages": [{"role":"user","content":"Hello"}],
     "max_tokens": 50
   }'
 ```
 
-### ពាក្យបញ្ជាវិភាគ
+### ពាក្យបញ្ជាធ្វើរោគវិនិច្ឆ័យ
 
 ```bash
-# ពិនិត្យ​អ្វីគ្រប់យ៉ាង
+# Check everything
 foundry --version
-foundry service status
-foundry model ls
+foundry server status
+foundry model list
 foundry device info
 
-# ស្ថានភាព GPU (NVIDIA)
+# GPU status (NVIDIA)
 nvidia-smi
 
-# ស្ថានភាព NPU (Qualcomm)
+# NPU status (Qualcomm)
 foundry device info
 ```
 
 ---
 
-## អ្នកប្រើល្អបំផុត
+## ការអនុវត្តល្អបំផុត
 
-### មុនចាប់ផ្តើមសៀវភៅកំណត់ត្រាណាមួយ
+### មុនចាប់ផ្តើមសៀវភៅកត់ត្រាណាមួយ
 
-1. **ពិនិត្យសេវាកម្មកំពុងដំណើរការ៖**
+1. **ពិនិត្យមើលថាសេវាកំពុងដំណើរការ:**
    ```bash
-   foundry service status
+   foundry server status
    ```
 
-2. **បញ្ជាក់ម៉ូឌែលបានផ្ទុក៖**
+2. **ផ្ទៀងផ្ទាត់ថាម៉ូដែលបានផ្ទុករួចហើយ:**
    ```bash
-   foundry model ls
+   foundry model list
    ```
 
-3. **Restart notebook kernel** ប្រសិនជាត្រូវរត់ឡើងវិញ
+3. **ចាប់ផ្តើមខឺណែលសៀវភៅកត់ត្រាឡើងវិញ** ប្រសិនបើដំណើរការម្តងទៀត
 
-4. **សម្អាតលទ្ធផលទាំងអស់** សម្រាប់ការរត់ស្អាត
+4. **សម្អាតលទ្ធផលទាំងអស់** ដើម្បីដំណើរការស្អាត
 
 ### ការគ្រប់គ្រងធនធាន
 
-1. **ប្រើម៉ូឌែល CPU ជាលំនាំដើម** សម្រាប់ភាពញៀនធម្មតា
-2. **ផ្លាស់ទៅម៉ូឌែល GPU** នៅពេលដែលអ្នកមាន VRAM 8GB ឬច្រើនជាងតែម្តង
-3. **បិទកម្មវិធី GPU ផ្សេងទៀត** មុនពេលរត់
-4. **ទុកសេវាកម្មអោយដំណើរការ** រវាងសម័យសៀវភៅកំណត់ត្រា
-5. **តាមដានការប្រើប្រាស់ធនធាន** ជាមួយ Task Manager / nvidia-smi
+1. **ប្រើម៉ូដែល CPU ជាលំនាំដើម** ដើម្បីធានាភាពឆបគ្នា
+2. **ប្ដូរទៅប្រើម៉ូដែល GPU** លុះត្រាតែអ្នកមាន VRAM 8GB ឬច្រើនជាងនេះ
+3. **បិទកម្មវិធី GPU ផ្សេងទៀត** មុនដំណើរការ
+4. **ទុកឱ្យសេវាបន្តដំណើរការ** រវាងវគ្គសៀវភៅកត់ត្រា
+5. **តាមដានការប្រើប្រាស់ធនធាន** ដោយប្រើ Task Manager / nvidia-smi
 
-### ដោះស្រាយបញ្ហា
+### ការដោះស្រាយបញ្ហា
 
-1. **តែងតែពិនិត្យសេវាកម្មជាមុន** មុនពេលដោះស្រាយកូដ
-2. **Restart kernel** ប្រសិនបើអ្នកឃើញការកំណត់រចនាសម្ព័ន្ធចាស់
-3. **រត់កោសិកាវិភាគឡើងវិញ** បន្ទាប់ពីមានការផ្លាស់ប្តូរ
-4. **ពិនិត្យឈ្មោះម៉ូឌែល** ថាប្រកបដោយសមមាត្រជាមួយអ្វីដែលបានផ្ទុក
-5. **បញ្ជាក់ port endpoint** ឲ្យបានត្រូវនឹងស្ថានភាពសេវាកម្ម
+1. **ពិនិត្យសេវាជាមុនជានិច្ច** មុនពេលស្វែងរកបញ្ហាក្នុងកូដ
+2. **ចាប់ផ្តើមខឺណែលឡើងវិញ** ប្រសិនបើឃើញការកំណត់រចនាសម្ព័ន្ធចាស់
+3. **ដំណើរការក្រឡាធ្វើរោគវិនិច្ឆ័យម្តងទៀត** បន្ទាប់ពីការផ្លាស់ប្តូរណាមួយ
+4. **ពិនិត្យឈ្មោះម៉ូដែល** ឱ្យត្រូវនឹងម៉ូដែលដែលបានផ្ទុក
+5. **ផ្ទៀងផ្ទាត់ច្រក endpoint** ឱ្យត្រូវនឹងស្ថានភាពសេវា
 
 ---
 
-## ជូងយោងរំលេច៖ ឈ្មោះចម្លងម៉ូឌែល
+## ឯកសារយោងរហ័ស៖ ឈ្មោះហៅក្រៅម៉ូដែល
 
-### ម៉ូឌែលទូទៅ
+### ម៉ូដែលទូទៅ
 
-| ឈ្មោះចម្លង | ទំហំ | សមស្របសម្រាប់ | RAM/VRAM | វីធីជម្រើស |
+| ឈ្មោះហៅក្រៅ | ទំហំ | ស័ក្តិសមបំផុតសម្រាប់ | RAM/VRAM | កំណែផ្សេងៗ |
 |-------|------|----------|----------|----------|
-| `phi-4-mini` | ~4B | ជជែកទូទៅ, សេចក្តីសង្ខេប | 4-6GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `phi-3.5-mini` | ~3.5B | បង្កើតកូដ, ប្តូរកូដ | 3-5GB | `-cpu`, `-cuda-gpu`, `-npu` |
-| `qwen2.5-3b` | ~3B | ភារកិច្ចទូទៅ, ប្រសិទ្ធភាព | 3-4GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-1.5b` | ~1.5B | លឿន, ធនធានទាប | 2-3GB | `-cpu`, `-cuda-gpu` |
-| `qwen2.5-0.5b` | ~0.5B | ចាត់ថ្នាក់, ប្រភពធនធានទាប | 1-2GB | `-cpu`, `-cuda-gpu` |
+| `phi-4-mini` | ~4B | ការជជែកទូទៅ ការសង្ខេប | 4-6GB | `-cpu`, `-cuda-gpu`, `-npu` |
+| `phi-3.5-mini` | ~3.5B | ការបង្កើតកូដ ការរៀបចំកូដឡើងវិញ | 3-5GB | `-cpu`, `-cuda-gpu`, `-npu` |
+| `qwen2.5-1.5b` | ~3B | កិច្ចការទូទៅ មានប្រសិទ្ធភាព | 3-4GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-1.5b` | ~1.5B | លឿន ប្រើធនធានតិច | 2-3GB | `-cpu`, `-cuda-gpu` |
+| `qwen2.5-0.5b` | ~0.5B | ការចាត់ថ្នាក់ ប្រើធនធានតិចបំផុត | 1-2GB | `-cpu`, `-cuda-gpu` |
 
-### របៀបដាក់ឈ្មោះវ៉េរីយ៉ង់
+### ការដាក់ឈ្មោះកំណែផ្សេងៗ
 
-- **ឈ្មោះមូលដ្ឋាន** (ឧ. `phi-4-mini`): ជ្រើសរើសវ៉េរីយ៉ង់ល្អបំផុតសម្រាប់ឧបករណ៍របស់អ្នកដោយស្វ័យប្រវត្តិ
-- **`-cpu`**: បង្កើតសម្រាប់ CPU, ដំណើរការបាននៅគ្រប់ទីកន្លែង
-- **`-cuda-gpu`**: ប្រសិទ្ធភាព NVIDIA GPU, តម្រូវអោយមាន VRAM 8GB+ 
-- **`-npu`**: ផ្តោតលើ Qualcomm NPU, តម្រូវឲ្យមានកម្មចាត់តាម NPU
+- **ឈ្មោះមូលដ្ឋាន** (ឧទាហរណ៍ `phi-4-mini`)៖ ជ្រើសរើសកំណែដែលស័ក្តិសមបំផុតសម្រាប់ផ្នែករឹងរបស់អ្នកដោយស្វ័យប្រវត្តិ
+- **`-cpu`**: ធ្វើឱ្យប្រសើរសម្រាប់ CPU ដំណើរការបានគ្រប់ទីកន្លែង
+- **`-cuda-gpu`**: ធ្វើឱ្យប្រសើរសម្រាប់ NVIDIA GPU តម្រូវឱ្យមាន VRAM 8GB ឬច្រើនជាងនេះ
+- **`-npu`**: ធ្វើឱ្យប្រសើរសម្រាប់ Qualcomm NPU តម្រូវឱ្យមានកម្មវិធីបញ្ជា NPU
 
-**គន្លឹះណែនាំ:** ប្រើឈ្មោះមូលដ្ឋាន (គ្មានភាគបញ្ចប់) ហើយឲ្យ Foundry Local ជ្រើសរើសវ៉េរីយ៉ង់ល្អបំផុត។
-
----
-
-## សញ្ញារៀបចំការ​ជោគជ័យ
-
-អ្នកត្រៀមរួចហើយ នៅពេលដែលអ្នកមើលឃើញៈ
-
-✅ `foundry service status` បង្ហាញ "running"  
-✅ `foundry model ls` បង្ហាញម៉ូឌែលដែលអ្នកចាំបាច់  
-✅ សេវាកម្មអាចចូលដំណើរការ​នៅ endpoint ត្រឹមត្រូវ  
-✅ ការចាក់ត្រួតពិនិត្យសុខភាពផងបានត្រលប់ 200 OK  
-✅ កោសិកាវិភាគក្នុងសៀវភូវកំណត់ត្រាឆ្លង  
-✅ គ្មានកំហុសការតភ្ជាប់នៅក្នុងលទ្ធផល
+**អនុសាសន៍:** ប្រើឈ្មោះមូលដ្ឋាន (ដោយគ្មានបច្ច័យ) ហើយអនុញ្ញាតឱ្យ Foundry Local ជ្រើសរើសកំណែដែលស័ក្តិសមបំផុតដោយស្វ័យប្រវត្តិ។
 
 ---
 
-## ការសាងសង្កត់ជំនួយ
+## សញ្ញាបង្ហាញពីភាពជោគជ័យ
+
+អ្នកត្រៀមខ្លួនរួចរាល់ នៅពេលឃើញ៖
+
+✅ `foundry server status` បង្ហាញស្ថានភាព "running"
+✅ `foundry model list` បង្ហាញម៉ូដែលដែលអ្នកត្រូវការ
+✅ អាចចូលប្រើសេវាតាម endpoint ត្រឹមត្រូវ
+✅ ការត្រួតពិនិត្យសុខភាពត្រឡប់ 200 OK
+✅ ក្រឡាធ្វើរោគវិនិច្ឆ័យក្នុងសៀវភៅកត់ត្រាជោគជ័យ
+✅ គ្មានកំហុសក្នុងការតភ្ជាប់នៅក្នុងលទ្ធផល
+
+---
+
+## ទទួលបានជំនួយ
 
 ### ឯកសារណែនាំ
-- **ឃ្លាំងធំ**: https://github.com/microsoft/Foundry-Local
+- **ឃ្លាំងកូដមេ**: https://github.com/microsoft/Foundry-Local
 - **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 - **ឯកសារយោង CLI**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
-- **ដោះស្រាយបញ្ហា**: មើល `troubleshooting.md` នៅក្នុងថតនេះ
+- **ការដោះស្រាយបញ្ហា**: មើល `troubleshooting.md` នៅក្នុងថតនេះ
 
 ### បញ្ហា GitHub
 - https://github.com/microsoft/Foundry-Local/issues
@@ -613,12 +614,12 @@ foundry device info
 
 ---
 
-**កែប្រែចុងក្រោយ៖** October 8, 2025  
-**កំណែ៖** Workshop Notebooks 2.0
+**ធ្វើបច្ចុប្បន្នភាពចុងក្រោយ:** 8 តុលា 2025
+**កំណែ:** សៀវភៅកត់ត្រាសិក្ខាសាលា 2.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ការមិនទទួលខុសត្រូវ**:
-ឯកសារនេះត្រូវបានបកប្រែដោយប្រើសេវាបកប្រែ AI [Co-op Translator](https://github.com/Azure/co-op-translator). ទោះបីយើងខិតខំដើម្បីឲ្យមានភាពត្រឹមត្រូវក៏ដោយ សូមចំណាំថាការបកប្រែដោយស្វ័យប្រវត្តា​អាចមានកំហុស ឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមក្នុងភាសាដើមគួរត្រូវបានចាត់ទុកថាជាប្រភពផ្លូវការដែលមានសុពលភាព។ សម្រាប់ព័ត៌មានសំខាន់ៗ យើងសូមណែនាំឲ្យប្រើការបកប្រែដោយអ្នកជំនាញមនុស្ស។ យើងមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសដែលកើតឡើងពីការប្រើប្រាស់ការបកប្រែនេះទេ។
+**ការបដិសេធ**:
+ឯកសារនេះត្រូវបានបម្លែងភាសា ដោយប្រើសេវាបម្លែងភាសា AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះយើងខ្ញុំមានក្តីប្រាថ្នាឱ្យបានច្បាស់លាស់ តែសូមយល់ដឹងថាការបម្លែងដោយស្វ័យប្រវត្តិក៏អាចមានកំហុសឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមជាភាសាទីតាំងគួរត្រូវបានគេប្រើជាប្រភពច្បាស់លាស់។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមណែនាំឱ្យប្រើប្រាស់ការប្រែដោយមនុស្សជំនាញ។ យើងខ្ញុំមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសបន្ទាប់ពីការប្រើប្រាស់ការបម្លែងនេះនោះទេ។
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

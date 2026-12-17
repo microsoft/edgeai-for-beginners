@@ -12,28 +12,25 @@
 
 ## តម្រូវការមុន
 
-- **Foundry Local**: ត្រូវបានតំឡើង និងអាចប្រើបានលើ PATH
-- **Python**: 3.8 ឬក្រោយពីនេះ
-- **Model**: ម៉ូឌែលមួយដែលបានដុញក្នុង Foundry Local (ឧ. `phi-4-mini`)
+- **Foundry Local**: បានដំឡើង និងអាចប្រើបានតាមរយៈ PATH
+- **Python**: 3.11–3.13 (តម្រូវការរួមរបស់ Module08)
+- **ម៉ូដែល**: ឈ្មោះហៅកាត់របស់ម៉ូដែលដែលមាននៅក្នុង Foundry Local (default: `qwen3-0.6b`)
 
 ## ការតំឡើង
 
-1. **តំឡើងបរិយាកាស Python:**  
+1. **រៀបចំបរិស្ថាន Python:**
    ```cmd
    cd Module08
    py -m venv .venv
    .venv\Scripts\activate
    ```
 
-2. **តំឡើងឧបករណ៍អាស្រ័យភាព:**  
+2. **ដំឡើងភាពអាស្រ័យ:**
    ```cmd
    pip install -r requirements.txt
    ```
 
-3. **ចាប់ផ្តើមសេវាកម្ម Foundry Local និងដាក់ម៉ូឌែលមួយ:**  
-   ```cmd
-   foundry model run phi-4-mini
-   ```
+3. **ជ្រើសរើសម៉ូដែល (ស្រេចចិត្ត):** កំណត់ `MODEL` ទៅជាឈ្មោះក្លែងក្លាយក្នុងកាតាឡុក Foundry Local។ SDK ទាញយក និងផ្ទុកវា។
 
 ## ការប្រើប្រាស់
 
@@ -43,19 +40,19 @@
 # Using FoundryLocalManager (recommended)
 python samples\01\chat_quickstart.py "Explain what Foundry Local is"
 
-# Using manual configuration
-set BASE_URL=http://localhost:8000
-set MODEL=phi-4-mini
-set API_KEY=
+# Select another catalog alias
+set MODEL=qwen2.5-0.5b
 python samples\01\chat_quickstart.py "Write a welcome message"
 ```
 
 ### Azure OpenAI
 
+ផ្លូវ cloud ប្រើ Microsoft Foundry Models v1 API ដែលមានជាទូទៅ សម្រាប់ប្រើប្រាស់ នៅ
+`<AZURE_OPENAI_ENDPOINT>/openai/v1/`; មិនចាំបាច់កំណត់ API-version ដែលមានកាលបរិច្ឆេទទេ។
+
 ```cmd
 set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
 set MODEL=your-deployment-name
 python samples\01\chat_quickstart.py "Hello from Azure OpenAI"
 ```
@@ -67,65 +64,49 @@ python samples\01\chat_quickstart.py "Hello from Azure OpenAI"
 ឧទាហរណ៍នេះប្រើ Foundry Local SDK ផ្លូវការសម្រាប់ការគ្រប់គ្រងសេវាកម្មយ៉ាងត្រឹមត្រូវ៖
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
-# ចាប់ផ្ដើម Foundry Local
-manager = FoundryLocalManager(alias)
-model_info = manager.get_model_info(alias)
-
-# កំណត់រចនាសម្ព័ន្ធកម្មវិធីអតិថិជន OpenAI
-client = OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
-)
+# Initialize Foundry Local
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-01"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+client = OpenAI(base_url=f"{manager.urls[0]}/v1", api_key="none")
+# After use: client.close(); manager.stop_web_service(); model.unload(); manager.close()
 ```
 
 ### ការគ្រប់គ្រងកំហុស
 
-ការគ្រប់គ្រងកំហុសរឹងមាំជាមួយការធ្លាក់ចុះទៅកាន់ការកំណត់ដោយដៃ:
-- ការស្វែងរកសេវាកម្មដោយស្វ័យប្រវត្តិ
-- ការធ្លាក់ចុះយ៉ាងស្ងប់ស្ងាត់ ប្រសិនបើ SDK មិនអាចប្រើបាន
-- សារកំហុសដែលច្បាស់លាស់សម្រាប់ដោះស្រាយបញ្ហា
+គំរូនេះរាយការណ៍អំពីកំហុសក្នុងការផ្ទុកម៉ូដែល និងការស្នើសុំ។ Azure OpenAI នៅតែអាចប្រើបាន នៅពេលកំណត់រចនាសម្ព័ន្ធ endpoint និង key របស់វា។
 
 ## អថេរ​បរិយាកាស
 
-| អថេរ | ពណ៌នា | លំនាំដើម | ចាំបាច់ |
+| អថេរ | ការពិពណ៌នា | លំនាំដើម | តម្រូវឱ្យមាន |
 |----------|-------------|---------|----------|
-| `MODEL` | ឈ្មោះឬឈ្មោះរងរបស់ម៉ូឌែល | `phi-4-mini` | ទេ |
-| `BASE_URL` | Foundry Local base URL | `http://localhost:8000` | ទេ |
-| `API_KEY` | កូនសោ API (ធម្មតាមិនចាំបាច់សម្រាប់ក្នុងស្រុក) | `""` | ទេ |
-| `AZURE_OPENAI_ENDPOINT` | ចំណុចចប់ Azure OpenAI | - | សម្រាប់ Azure |
-| `AZURE_OPENAI_API_KEY` | កូនសោ API របស់ Azure OpenAI | - | សម្រាប់ Azure |
-| `AZURE_OPENAI_API_VERSION` | កំណែ API របស់ Azure | `2024-08-01-preview` | ទេ |
+| `MODEL` | ឈ្មោះក្លែងក្លាយរបស់ Foundry Local ឬឈ្មោះការដាក់ពង្រាយ Azure | `qwen3-0.6b` | ទេ |
+| `AZURE_OPENAI_ENDPOINT` | ចំណុចបញ្ចប់ធនធាន Azure OpenAI ដោយគ្មាន `/openai/v1/` | - | សម្រាប់ Azure |
+| `AZURE_OPENAI_API_KEY` | សោ API របស់ Azure OpenAI | - | សម្រាប់ Azure |
 
 ## ការដោះស្រាយបញ្ហា
 
 ### បញ្ហាទូទៅ
 
-1. **"មិនអាចប្រើ Foundry SDK" ការព្រមាន:**
-   - តំឡើង foundry-local-sdk: `pip install foundry-local-sdk`
-   - ឬកំណត់អថេរបរិយាកាសសម្រាប់ការកំណត់ដោយដៃ
+1. **កំហុសនាំចូល SDK:** ដំឡើងតម្រូវការរបស់ Module08 ដែលបានកំណត់ជាក់លាក់។
 
-2. **ការ​តភ្ជាប់​ត្រូវបាន​បដិសេធ:**
-   - ធានាថា Foundry Local កំពុងដំណើរការ: `foundry service status`
-   - ពិនិត្យមើលថាតើមានម៉ូឌែលត្រូវបានដឹកឡើងឬទេ: `foundry service ps`
+2. **ការតភ្ជាប់ត្រូវបានបដិសេធ:**
+   - បញ្ជាក់ថាឈ្មោះកាតាឡុកក្លែងក្លាយដែលបានជ្រើសរើសមាន ហើយបានដំឡើង runtime ក្នុងមូលដ្ឋាន។
 
-3. **រកមិនឃើញម៉ូឌែល:**
-   - បញ្ជីម៉ូឌែលដែលមាន: `foundry model list`
-   - ដង្កើត/ដាក់ម៉ូឌែល: `foundry model run phi-4-mini`
+3. **រកមិនឃើញម៉ូដែល:**
+   - រាយបញ្ជីម៉ូដែលដែលមាន៖ `foundry model ls`
+   - ពិនិត្យឈ្មោះក្លែងក្លាយដោយប្រើ `manager.catalog.list_models()` ហើយព្យាយាមទាញយកម្តងទៀត។
 
 ### ការផ្ទៀងផ្ទាត់
 
 ```cmd
-# Check Foundry Local status
-foundry service status
-
-# List loaded models
-foundry service ps
-
-# Test API endpoint
-curl http://localhost:8000/v1/models
+# The SDK starts the optional HTTP service and discovers its URL.
 ```
 
 ## ឯកសារ​យោង
@@ -138,6 +119,6 @@ curl http://localhost:8000/v1/models
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ការមិនទទួលខុសត្រូវ**:
-ឯកសារនេះត្រូវបានបកប្រែដោយប្រើសេវាកម្មបកប្រែដោយ AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះយើងខំប្រឹងសម្រាប់ភាពត្រឹមត្រូវក៏ដោយ សូមជ្រាបថាការបកប្រែដោយស្វ័យប្រវត្តិអាចមានកំហុស ឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមក្នុងភាសាដើមគួរត្រូវបានចាត់ទុកថាជាប្រភពដែលអាចយោងបាន។ សម្រាប់ព័ត៌មានដែលមានសារៈសំខាន់ ពិចារណាការបកប្រែដោយមនុស្សជំនាញ។ យើងមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយមិនត្រឹមត្រូវណាមួយដែលកើតមានពីការប្រើប្រាស់ការបកប្រែនេះ។
+**ការបដិសេធ**:
+ឯកសារនេះត្រូវបានបម្លែងភាសា ដោយប្រើសេវាបម្លែងភាសា AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះយើងខ្ញុំមានក្តីប្រាថ្នាឱ្យបានច្បាស់លាស់ តែសូមយល់ដឹងថាការបម្លែងដោយស្វ័យប្រវត្តិក៏អាចមានកំហុសឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមជាភាសាទីតាំងគួរត្រូវបានគេប្រើជាប្រភពច្បាស់លាស់។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមណែនាំឱ្យប្រើប្រាស់ការប្រែដោយមនុស្សជំនាញ។ យើងខ្ញុំមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសបន្ទាប់ពីការប្រើប្រាស់ការបម្លែងនេះនោះទេ។
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

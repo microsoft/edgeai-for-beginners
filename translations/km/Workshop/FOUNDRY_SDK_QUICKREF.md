@@ -1,16 +1,19 @@
 # Foundry Local SDK - ឯកសារយោងរហ័ស
 
+ឧទាហរណ៍ទាំងនេះត្រូវបានបង្កើតឡើងសម្រាប់ Foundry Local Python SDK 2.5.0។ ផលិតផលនេះបានចេញផ្សាយជាទូទៅ (GA) ប៉ុន្តែ PyPI
+ចាត់ថ្នាក់កញ្ចប់ Python នេះថាជា Alpha; Foundry Local CLI គឺជា Preview។
+
 ## ការដំឡើង
 
 ```bash
-# ដំឡើង SDK
-pip install foundry-local-sdk openai
+# Install the pinned Python SDK
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
-# ដំឡើងសេវាកម្ម Foundry Local
-# ប្រព័ន្ធប្រតិបត្តិការ Windows
+# Install Foundry Local service
+# Windows
 winget install Microsoft.FoundryLocal
 
-# ប្រព័ន្ធប្រតិបត្តិការ macOS
+# macOS
 brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
@@ -18,45 +21,52 @@ brew install foundrylocal
 ## ការគ្រប់គ្រងសេវាកម្ម
 
 ```bash
-# ចាប់ផ្តើមសេវាកម្ម
-foundry service start
+# Start service
+foundry server start
 
-# ពិនិត្យស្ថានភាព
-foundry service status
+# Check status
+foundry server status
 
-# បញ្ឈប់សេវាកម្ម
-foundry service stop
+# Stop service
+foundry server stop
 
-# បញ្ជីម៉ូដែល
-foundry model ls
+# List models
+foundry model list
 
-# ទាញយកម៉ូដែល
-foundry model download phi-4-mini
+# Download model
+foundry model download qwen3-0.6b
 
-# ទទួលព័ត៌មានម៉ូដែល
-foundry model info phi-4-mini
+# Get model info
+foundry model info qwen3-0.6b
 ```
 
 ## លំនាំការប្រើប្រាស់មូលដ្ឋាន
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
-# ចាប់ផ្តើមគ្រប់គ្រង (ចាប់ផ្តើមសេវាកម្មប្រសិនបើចាំបាច់)
-alias = "phi-4-mini"
-manager = FoundryLocalManager(alias)
-
-# បង្កើតអតិថិជនដែលសមរម្យនឹង OpenAI
-client = OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+alias = "qwen3-0.6b"
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
 )
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
 
-# ទទួលបានលេខសម្គាល់ម៉ូដែល
-model_id = manager.get_model_info(alias).id
+# Download and load the catalog model.
+model = manager.catalog.get_model(alias)
+if model is None:
+    raise ValueError(f"Model {alias!r} was not found in the catalog")
+model.download()
+model.load()
+model_id = model.id
 
-# បញ្ចប់ការជជែកឆាត
+# Start the optional service before reading its bound endpoint.
+manager.start_web_service()
+client = OpenAI(base_url=f"{manager.urls[0].rstrip('/')}/v1", api_key="none")
+
+# Chat completion
 response = client.chat.completions.create(
     model=model_id,
     messages=[{"role": "user", "content": "Hello!"}]
@@ -101,28 +111,32 @@ print(f"Tokens used: {usage.total_tokens}")
 ```python
 import os
 
-# បង្ហាញការប្រើប្រាស់សញ្ញាសម្គាល់
+# Show token usage
 os.environ['SHOW_USAGE'] = '1'
 
-# អនុញ្ញាតការព្យាយាមម្ដងទៀត
+# Enable retries
 os.environ['RETRY_ON_FAIL'] = '1'
 
-# កំណត់ពេលយឺតសម្រាប់ព្យាយាមម្ដងទៀត
+# Set retry delay
 os.environ['RETRY_BACKOFF'] = '2.0'
 
-# ចំណុចចេញបញ្ជាក់បុគ្គលិក
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:8000'
+# Connect to an existing local or remote service
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>'
+
+# Optional: bind the SDK-managed local service to a custom address
+os.environ['FOUNDRY_LOCAL_BIND_URL'] = 'http://127.0.0.1:<port>'
 ```
 
 ## ឈ្មោះរួមគំរូទូទៅ
 
-| Alias | Size | Best For |
+| ឈ្មោះកាត់ | ទំហំ | សាកសមបំផុតសម្រាប់ |
 |-------|------|----------|
-| `phi-4-mini` | ~4B | ទូទៅ, សង្ខេប |
-| `phi-3.5-mini` | ~3.5B | កូដ, ដំណែលវិញ |
-| `qwen2.5-0.5b` | ~0.5B | ចំណាត់ថ្នាក់រហ័ស |
-| `qwen2.5-coder-0.5b` | ~0.5B | បង្កើតកូដ |
-| `gemma-2b` | ~2B | សរសេរច្នៃប្រឌិត |
+| `qwen3-0.6b` | 0.6B | ការជជែកតូចដែលអាចដំណើរការលើ CPU |
+| `phi-4-mini` | ~4B | ការប្រើប្រាស់ទូទៅ ការសង្ខេប |
+| `phi-3.5-mini` | ~3.5B | កូដ ការរៀបចំកូដឡើងវិញ |
+| `qwen2.5-0.5b` | ~0.5B | ការចាត់ថ្នាក់រហ័ស |
+| `qwen2.5-coder-0.5b` | ~0.5B | ការបង្កើតកូដ |
+| `qwen3-1.7b` | 1.7B | ការសរសេរបែបច្នៃប្រឌិត |
 
 ## ការដោះស្រាយកំហុស
 
@@ -130,13 +144,13 @@ os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:8000'
 from openai import OpenAIError
 
 try:
-    text, usage = chat_once('phi-4-mini', messages=[...])
+    text, usage = chat_once('qwen3-0.6b', messages=[...])
 except RuntimeError as e:
     print(f"Manager initialization failed: {e}")
-    print("Check: foundry service status")
+    print("Check: foundry server status")
 except OpenAIError as e:
     print(f"API call failed: {e}")
-    print("Check: foundry model ls")
+    print("Check: foundry model list")
 except Exception as e:
     print(f"Unexpected error: {e}")
 ```
@@ -145,31 +159,31 @@ except Exception as e:
 
 ### កំហុសការតភ្ជាប់
 ```bash
-# ពិនិត្យសេវាកម្ម
-foundry service status
+# Check service
+foundry server status
 
-# ចាប់ផ្តើមឡើងវិញ
-foundry service stop
-foundry service start
+# Restart
+foundry server stop
+foundry server start
 
-# សាកល្បងចំណុចបញ្ចបាជើង
-curl http://localhost:55769/health
+# Test endpoint
+curl http://localhost:<port>/v1/models
 ```
 
 ### មិនរកឃើញគំរូ
 ```bash
-# បញ្ជីដែលមានស្រាប់
-foundry model ls
+# List available
+foundry model list
 
-# ទាញយកបើចាំបាច់
-foundry model download phi-4-mini
+# Download if needed
+foundry model download qwen3-0.6b
 ```
 
 ### កំហុសនាំចូល
 ```bash
-# ដំឡើង SDKឡើងវិញ
+# Reinstall SDK
 pip uninstall foundry-local-sdk
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 ```
 
 ## ជំហានខ្ពស់៖ គំរូច្រើន
@@ -214,20 +228,17 @@ for alias, (client, model_id) in clients.items():
 
 **ចាប់ផ្ដើមរហ័ស៖**
 ```bash
-# ដំឡើងទាំងអស់
+# Install everything
 winget install Microsoft.FoundryLocal
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
-# ចាប់ផ្តើមសេវាកម្ម
-foundry service start
-
-# សាកល្បងក្នុង Python
-python -c "from foundry_local import FoundryLocalManager; from openai import OpenAI; m = FoundryLocalManager('phi-4-mini'); c = OpenAI(base_url=m.endpoint, api_key=m.api_key); r = c.chat.completions.create(model=m.get_model_info('phi-4-mini').id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
+# Test in Python
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; from openai import OpenAI; web=Configuration.WebService(urls='http://127.0.0.1:0'); FoundryLocalManager.initialize(Configuration(app_name='workshop', web=web)); m=FoundryLocalManager.instance; model=m.catalog.get_model('qwen3-0.6b'); model.download(); model.load(); m.start_web_service(); c=OpenAI(base_url=m.urls[0]+'/v1', api_key='none'); r=c.chat.completions.create(model=model.id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
 ```
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ការបដិសេធ**៖  
-ឯកសារនេះត្រូវបានបកប្រែដោយប្រើសេវាបកប្រែ AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ប៉ុន្តែមិនថា​យើង​ព្យាយាម​ធ្វើ​ឲ្យ​មានភាព​ត្រឹមត្រូវ​ច្រើន​ប៉ុណ្ណា ទុក​ចិត្ត​ថា​ការបកប្រែ​ដោយ​ស្វ័យប្រវត្តិ​អាច​មាន​កំហុស ឬ​អភាព​ត្រឹមត្រូវ​មួយចំនួន។ ឯកសារដើមក្នុងភាសាតំបន់របស់ខ្លួនគួរត្រូវបានពិចារណាថាជា​អ្នក​ផ្តល់​ព័ត៌មាន​ដែលមានសុពលភាព។ សម្រាប់ព័ត៌មាន​សំខាន់ៗ ការបកប្រែ​ដោយអ្នកជំនាញ​មនុស្ស​ត្រូវ​បានផ្ដល់អនុសាសន៍។ យើងមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំពីតម្លើងផ្សេងៗ ឬការបញ្ជេញចេញពីការប្រើប្រាស់ការបកប្រែនេះឡើយ។
+**ការបដិសេធ**:
+ឯកសារនេះត្រូវបានបម្លែងភាសា ដោយប្រើសេវាបម្លែងភាសា AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះយើងខ្ញុំមានក្តីប្រាថ្នាឱ្យបានច្បាស់លាស់ តែសូមយល់ដឹងថាការបម្លែងដោយស្វ័យប្រវត្តិក៏អាចមានកំហុសឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមជាភាសាទីតាំងគួរត្រូវបានគេប្រើជាប្រភពច្បាស់លាស់។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមណែនាំឱ្យប្រើប្រាស់ការប្រែដោយមនុស្សជំនាញ។ យើងខ្ញុំមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសបន្ទាប់ពីការប្រើប្រាស់ការបម្លែងនេះនោះទេ។
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

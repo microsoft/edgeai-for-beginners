@@ -1,207 +1,207 @@
 # ស្គ្រីបសិក្ខាសាលា
 
-ថតនេះផ្ទុកស្គ្រីបអូតូម៉ាស៊ីន និងស្គ្រីបគាំទ្រដែលប្រើក្នុងការរក្សាគុណភាព និងភាពឯកសណ្ឋាននៅលើឯកសារ Workshop។
+ថតនេះមានស្គ្រីបស្វ័យប្រវត្តិកម្ម និងស្គ្រីបជំនួយ ដែលប្រើសម្រាប់រក្សាគុណភាព និងភាពស៊ីសង្វាក់គ្នានៃសម្ភារៈសិក្ខាសាលា។
 
 ## មាតិកា
 
-| File | Purpose |
+| ឯកសារ | គោលបំណង |
 |------|---------|
-| `lint_markdown_cli.py` | ធ្វើការ lint លើកូដបិទក្នុង Markdown ដើម្បីរារាំងលំនាំពាក្យ Foundry Local CLI ដែលអស់ប្រើប្រាស់។ |
-| `export_benchmark_markdown.py` | រត់ការ​វាស់ល្បឿន (latency) សម្រាប់ម៉ូដែលច្រើន និងបញ្ចេញរបាយការណ៍ជា Markdown + JSON។ |
+| `lint_markdown_cli.py` | ពិនិត្យ lint លើ code fences ក្នុង Markdown ដើម្បីទប់ស្កាត់លំនាំពាក្យបញ្ជា Foundry Local CLI ដែលលែងប្រើ។ |
+| `export_benchmark_markdown.py` | ដំណើរការតេស្តប្រៀបធៀបភាពយឺតយ៉ាវលើម៉ូដែលច្រើន និងបង្កើតរបាយការណ៍ Markdown + JSON។ |
 
-## 1. លិនធ័រលំនាំ CLI ក្នុង Markdown
+## ១. ឧបករណ៍ពិនិត្យលំនាំពាក្យបញ្ជា Markdown CLI
 
-`lint_markdown_cli.py` ស្កេនឯកសារ `.md` ទាំងអស់ដែលមិនមែនជាការបកប្រែ សម្រាប់លំនាំ Foundry Local CLI ដែលមិនអនុញ្ញាត **នៅក្នុងប្លុកកូដដែលមានជួរដេក** (``` ... ```). អត្ថបទពត៌មាននៅខាងក្រៅអាចបញ្ជាក់ពីពាក្យបញ្ជាដែលបានដកចេញសម្រាប់បរិបទប្រវត្តិសាស្ត្រ។
+`lint_markdown_cli.py` ស្កេនឯកសារទាំងអស់ដែលមិនមែនជាការបកប្រែ `.md` សម្រាប់រកលំនាំពាក្យបញ្ជា Foundry Local CLI ដែលមិនអនុញ្ញាត **នៅក្នុងប្លុកកូដដែលមានរបងកូដ** (``` ... ```). អត្ថបទពន្យល់អាចនៅតែនិយាយពីពាក្យបញ្ជាដែលលែងប្រើ ដើម្បីផ្ដល់បរិបទជាប្រវត្តិសាស្ត្រ។
 
-### លំនាំដែលបានដកចេញ (រារាំងនៅក្នុងប្លុកកូដដែលមានជួរដេក)
+### លំនាំដែលលែងប្រើ (ទប់ស្កាត់នៅក្នុងប្លុកកូដដែលមានរបងកូដ)
 
-លិនធ័រនេះរារាំងលំនាំ CLI ដែលបានដកចេញ។ សូមប្រើជំនួសទំនើបជំនួស។
+ឧបករណ៍ពិនិត្យ lint ទប់ស្កាត់លំនាំ CLI ដែលលែងប្រើ។ សូមប្រើជម្រើសទំនើបជំនួសវិញ។
 
-### ជំនួសដែលត្រូវការ
-| Deprecated | Use Instead |
+### អ្វីដែលត្រូវជំនួស
+| លែងប្រើ | ប្រើជំនួសវិញ |
 |------------|-------------|
-| `foundry model chat <a> "..."` | `foundry model run <a> --prompt "..."` |
-| `foundry model list --running` | `foundry model list` |
-| `foundry model list --cached` | `foundry cache list` |
-| `foundry model stats` | ស្គ្រីប Benchmark និងឧបករណ៍ប្រព័ន្ធ (`Task Manager`, `nvidia-smi`) |
+| `foundry model chat <a> "..."` | `foundry complete <a> "..."` |
+| `foundry model list` | `foundry model list` |
+| `foundry cache list` | `foundry cache list` |
+| `foundry model stats` | ស្គ្រីប Benchmark + ឧបករណ៍ប្រព័ន្ធ (`Task Manager`, `nvidia-smi`) |
 | `foundry model benchmark` | `samples/session03/benchmark_oss_models.py` |
-| `foundry model list --available` | `foundry model list` |
+| `foundry model list` | `foundry model list` |
 
-### Exit Codes
-| Code | Meaning |
+### លេខកូដចាកចេញ
+| លេខកូដ | អត្ថន័យ |
 |------|---------|
-| 0 | មិនមានការរំលោភណាមួយដែលបានរកឃើញ |
-| 1 | មានលំនាំដែលបានដកចេញមួយឬច្រើនត្រូវបានរកឃើញ |
+| 0 | រកមិនឃើញការបំពានទេ |
+| 1 | រកឃើញលំនាំដែលលែងប្រើមួយ ឬច្រើន |
 
-### Running Locally
-From the repository root (recommended):
+### ដំណើរការនៅក្នុងម៉ាស៊ីនមូលដ្ឋាន
+ពីថតដើមរបស់ឃ្លាំងកូដ (ណែនាំ):
 
 Windows (PowerShell):
 ```powershell
 python Workshop\scripts\lint_markdown_cli.py --verbose
 ```
 
-macOS / Linux:
+macOS / Linux៖
 ```bash
 python Workshop/scripts/lint_markdown_cli.py --verbose
 ```
 
-### Pre-Commit Hook (Optional)
+### Hook មុន Commit (ជាជម្រើស)
 ```bash
 echo "python Workshop/scripts/lint_markdown_cli.py" > .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 ```
-This blocks commits that introduce deprecated patterns.
+វាទប់ស្កាត់ការធ្វើ commit ដែលបន្ថែមលំនាំដែលលែងប្រើ។
 
-### CI Integration
-A GitHub Action workflow (`.github/workflows/markdown-cli-lint.yml`) runs the linter on every push and pull request to `main` and `Reactor` branches. Failing jobs must be fixed before merging.
+### ការរួមបញ្ចូលជាមួយ CI
+Workflow របស់ GitHub Action (`.github/workflows/markdown-cli-lint.yml`) ដំណើរការឧបករណ៍ពិនិត្យ lint នៅរាល់ការរុញការផ្លាស់ប្ដូរ និងសំណើទាញយកទៅកាន់ `main` និង `Reactor` សាខា។ ការងារដែលបរាជ័យត្រូវតែជួសជុលមុនពេលបញ្ចូលចូលគ្នា។
 
-### Adding New Deprecated Patterns
+### ការបន្ថែមលំនាំដែលលែងប្រើថ្មី
 1. បើក `lint_markdown_cli.py`.
-2. បញ្ចូល tuple `(regex, suggestion)` ទៅក្នុងបញ្ជី `DEPRECATED`។ ប្រើ raw string និងបញ្ចូល `\b` ជាកំណត់ពាក្យនៅកន្លែងដែលសមរម្យ។
-3. រត់លិនធ័រនៅលើម៉ាស៊ីនរបស់អ្នក ដើម្បីផ្ទៀងផ្ទាត់ការរកឃើញ។
-4. Commit and push; CI នឹងអនុវត្តច្បាប់ថ្មី។
+2. បន្ថែម tuple មួយ `(regex, suggestion)` ទៅក្នុង `DEPRECATED` បញ្ជី។ ប្រើ raw string ហើយបញ្ចូល `\b` ព្រំដែនពាក្យ នៅកន្លែងដែលសមស្រប។
+3. ដំណើរការឧបករណ៍ពិនិត្យ lint នៅក្នុងម៉ាស៊ីនមូលដ្ឋាន ដើម្បីផ្ទៀងផ្ទាត់ថាវារកឃើញបាន។
+4. ធ្វើ commit ហើយរុញការផ្លាស់ប្ដូរ; CI នឹងអនុវត្តច្បាប់ថ្មី។
 
-Example addition:
+ឧទាហរណ៍នៃការបន្ថែម៖
 ```python
 DEPRECATED.append((r"\\bfoundry\\s+experimental\\s+foo\\b", "Remove experimental foo usage"))
 ```
 
-### Allowing Explanatory Mentions
-ដោយសារតែតែប្លុកកូដដែលមានជួរដេកត្រូវបានអនុវត្ត អ្នកអាចពិពណ៌នាពាក្យបញ្ជាដែលបានដកចេញនៅក្នុងអត្ថបទរោទ៍បានយ៉ាងសុវត្ថិភាព។ ប្រសិនបើអ្នក *ត្រូវតែ* បង្ហាញពួកវាភាគក្នុងប្លុកដើម្បីបង្កើតភាពខុសគ្នា, បូកបញ្ចូលប្លុកដែលមានជួរដេក **ដោយគ្មាន** triple backticks (ឧ. indent ឬ quote) ឬសរសេរឡើងវិញទៅទ្រង់ទ្រាយ pseudo។
+### អនុញ្ញាតឱ្យមានការលើកឡើងសម្រាប់ពន្យល់
+ដោយសារតែមានការអនុវត្តច្បាប់តែលើប្លុកកូដដែលមានរបងកូដប៉ុណ្ណោះ អ្នកអាចពណ៌នាអំពីពាក្យបញ្ជាដែលលែងប្រើក្នុងអត្ថបទពន្យល់បានដោយសុវត្ថិភាព។ ប្រសិនបើអ្នក *ចាំបាច់* បង្ហាញវានៅក្នុងរបងកូដ ដើម្បីប្រៀបធៀប សូមបន្ថែមប្លុកកូដដែលមានរបងកូដ **ដោយគ្មាន** សញ្ញា backtick បី (ឧ. ដាក់ចូលបន្ទាត់ ឬដកស្រង់) ឬសរសេរឡើងវិញជាទម្រង់ pseudo។
 
-### Skipping Specific Files (Advanced)
-បើចាំបាច់, ថតឧទាហរណ៍ចាស់ៗក្នុងឯកសារផ្សេងនៅខាងក្រៅ repo ឬប្តូរឈ្មោះឯកសារជាមួយរាងផ្នែកបន្ថែមផ្សេងៗនៅពេលសរសេរការគូរ។ ការលើកលែងចេតនាសម្រាប់ច្បាប់បកប្រែ គឺស្វ័យប្រវត្តិ (ផ្លូវដែលមាន `translations`)។
+### រំលងឯកសារជាក់លាក់ (កម្រិតខ្ពស់)
+បើចាំបាច់ សូមដាក់ឧទាហរណ៍ចាស់ៗក្នុងឯកសារផ្សេងនៅក្រៅឃ្លាំងកូដ ឬប្ដូរផ្នែកបន្ថែមឯកសារពេលកំពុងព្រាង។ ការរំលងដោយចេតនាសម្រាប់ច្បាប់ចម្លងដែលបានបកប្រែ នឹងធ្វើឡើងដោយស្វ័យប្រវត្តិ (ផ្លូវដែលមាន `translations`).
 
-### Troubleshooting
-| Issue | Cause | Resolution |
+### ការដោះស្រាយបញ្ហា
+| បញ្ហា | មូលហេតុ | ដំណោះស្រាយ |
 |-------|-------|-----------|
-| Linter flags a line you updated | Regex too broad | Narrow pattern with additional word boundary (`\b`) or anchors |
-| CI fails but local passes | Different Python version or uncommitted changes | Re-run locally, ensure clean working tree, check workflow Python version (3.11) |
-| Need to temporarily bypass | Emergency hotfix | Apply fix immediately after; consider using a temporary branch and follow-up PR (avoid adding bypass switches) |
+| ឧបករណ៍ពិនិត្យ lint ចង្អុលបង្ហាញបន្ទាត់ដែលអ្នកបានកែ | Regex ទូលំទូលាយពេក | កំណត់លំនាំឱ្យចង្អៀត ដោយបន្ថែមព្រំដែនពាក្យ (`\b`) ឬ anchors |
+| CI បរាជ័យ តែដំណើរការនៅម៉ាស៊ីនមូលដ្ឋានជោគជ័យ | កំណែ Python ខុសគ្នា ឬមានការផ្លាស់ប្ដូរដែលមិនទាន់បាន commit | ដំណើរការឡើងវិញនៅម៉ាស៊ីនមូលដ្ឋាន ធានាថា working tree ស្អាត ហើយពិនិត្យកំណែ Python ក្នុង workflow (3.11) |
+| ត្រូវការរំលងជាបណ្ដោះអាសន្ន | ការជួសជុលបន្ទាន់ | អនុវត្តការជួសជុលភ្លាមៗបន្ទាប់ពីនោះ; ពិចារណាប្រើសាខាបណ្ដោះអាសន្ន និងដាក់សំណើ PR តាមក្រោយ (ជៀសវាងការបន្ថែមប៊ូតុងបិទការត្រួតពិនិត្យ) |
 
-### Rationale
-ការរក្សាឯកសារ​ឲ្យស្របជាមួយផ្ទៃ CLI ដែលមានស្ថិរភាពនាពេលបច្ចុប្បន្ន ជួយទប់ស្កាត់ការមួកចិត្តក្នុងសិក្ខាសាលា ជៀសវាងការភាន់ច្រឡំរបស់អ្នករៀន និងម៉ាស៊ីនកំណត់ការវាស់ប្រសិទ្ធភាពតាមស្គ្រីប Python ដែលបានថែទាំ ជំនួសការរម្លេចបញ្ជា CLI។
+### ហេតុផល
+ការរក្សាឯកសារឱ្យស្របតាមផ្ទៃពាក្យបញ្ជា CLI ដែល *បច្ចុប្បន្ន* មានស្ថិរភាព ជួយកាត់បន្ថយភាពរអាក់រអួលក្នុងសិក្ខាសាលា ជៀសវាងការភាន់ច្រឡំរបស់អ្នកសិក្សា និងប្រមូលផ្ដុំការវាស់វែងសមត្ថភាពតាមរយៈស្គ្រីប Python ដែលមានការថែទាំ ជំនួសឱ្យអនុពាក្យបញ្ជា CLI ដែលប្រែប្រួលតាមពេលវេលា។
 
 ---
-Maintained as part of the workshop quality toolchain. For enhancements (e.g., auto-fixing suggestions or HTML report generation), open an issue or submit a PR.
+ថែទាំជាផ្នែកមួយនៃខ្សែសង្វាក់ឧបករណ៍គុណភាពរបស់សិក្ខាសាលា។ សម្រាប់ការកែលម្អ (ឧ. ការណែនាំកែស្វ័យប្រវត្តិ ឬការបង្កើតរបាយការណ៍ HTML)សូមបើក issue ឬដាក់ស្នើ PR។
 
-## 2. ស្គ្រីបផ្ទៀងផ្ទាត់គំរូ
+## ២. ស្គ្រីបផ្ទៀងផ្ទាត់សំណាក
 
-`validate_samples.py` ផ្ទៀងផ្ទាត់ឯកសារ​គំរូ Python ទាំងអស់សម្រាប់សុពលភាពសញ្ញាសរសេរ, ការ import, និងការអនុវត្តតាមលំនាំអនុសាសន៍ល្អបំផុត។
+`validate_samples.py` ផ្ទៀងផ្ទាត់ឯកសារសំណាក Python ទាំងអស់ ថាត្រឹមត្រូវតាមវាក្យសម្ពន្ធ ការនាំចូល និងការអនុវត្តល្អ។
 
-### Usage
+### ការប្រើប្រាស់
 ```bash
-# ផ្ទៀងផ្ទាត់គំរូទាំងអស់
+# Validate all samples
 python scripts/validate_samples.py
 
-# ផ្ទៀងផ្ទាត់សេស្យុងជាក់លាក់
+# Validate specific session
 python scripts/validate_samples.py --session 01
 
-# ម៉ូដលម្អិត (រួមមានការព្រមានអំពីការអនុវត្តិល្អបំផុត)
+# Verbose mode (includes best practice warnings)
 python scripts/validate_samples.py --verbose
 
-# សង្ខេបតែប៉ុណ្ណោះ
+# Summary only
 python scripts/validate_samples.py --summary
 ```
 
-### What it checks
-- ✅ សុពលភាពសញ្ញាសរសេរ Python
-- ✅ មានការនាំចូលដែលចាំបាច់
-- ✅ ការអនុវត្តការដោះស្រាយកំហុស (ម៉ូដលម្អិត)
-- ✅ ការប្រើប្រាស់ type hints (ម៉ូដលម្អិត)
-- ✅ docstrings របស់មុខងារ (ម៉ូដលម្អិត)
-- ✅ តំណភ្ជាប់យោង SDK (ម៉ូដលម្អិត)
+### អ្វីដែលវាពិនិត្យ
+- ✅ ភាពត្រឹមត្រូវនៃវាក្យសម្ពន្ធ Python
+- ✅ មានការនាំចូលដែលត្រូវការ
+- ✅ ការអនុវត្តការដោះស្រាយកំហុស (របៀប verbose)
+- ✅ ការប្រើប្រាស់ type hints (របៀប verbose)
+- ✅ docstrings របស់មុខងារ (របៀប verbose)
+- ✅ តំណយោង SDK (របៀប verbose)
 
-### Environment Variables
-- `SKIP_IMPORT_CHECK=1` - រំលងការផ្ទៀងផ្ទាត់ import
-- `SKIP_SYNTAX_CHECK=1` - រំលងការផ្ទៀងផ្ទាត់សញ្ញាសរសេរ
+### អថេរបរិស្ថាន
+- `SKIP_IMPORT_CHECK=1` - រំលងការផ្ទៀងផ្ទាត់ការនាំចូល
+- `SKIP_SYNTAX_CHECK=1` - រំលងការផ្ទៀងផ្ទាត់វាក្យសម្ពន្ធ
 
-### Exit Codes
-- `0` - គំរូទាំងអស់ឆ្លងការផ្ទៀងផ្ទាត់
-- `1` - គំរូមួយឬច្រើនបរាជ័យ
+### លេខកូដចាកចេញ
+- `0` - សំណាកទាំងអស់បានឆ្លងការផ្ទៀងផ្ទាត់
+- `1` - សំណាកមួយ ឬច្រើនបានបរាជ័យ
 
-## 3. ប្រតិបត្តិការតេស្តគំរូ
+## ៣. កម្មវិធីរត់តេស្តសំណាក
 
-`test_samples.py` រត់តេស្ត smoke លើគំរូទាំងអស់ ដើម្បីផ្ទៀងផ្ទាត់ថាពួកវាចេញដំណើរការដោយគ្មានកំហុស។
+`test_samples.py` ដំណើរការតេស្ត smoke លើសំណាកទាំងអស់ ដើម្បីផ្ទៀងផ្ទាត់ថាវាដំណើរការដោយគ្មានកំហុស។
 
-### Usage
+### ការប្រើប្រាស់
 ```bash
-# សាកល្បងគំរូទាំងអស់
+# Test all samples
 python scripts/test_samples.py
 
-# សាកល្បងសម័យជាក់លាក់
+# Test specific session
 python scripts/test_samples.py --session 01
 
-# របៀបលឿន (ពេលផុតកំណត់ខ្លីជាង)
+# Quick mode (shorter timeouts)
 python scripts/test_samples.py --quick
 
-# របៀបលម្អិត (បង្ហាញលទ្ធផល)
+# Verbose mode (show output)
 python scripts/test_samples.py --verbose
 ```
 
-### Prerequisites
-- សេវាកម្ម Foundry Local កំពុងដំណើរការ: `foundry service start`
-- ម៉ូដែលបានផ្ទុក: `foundry model run phi-4-mini`
-- អាស្រ័យភាពបានដំឡើង: `pip install -r requirements.txt`
+### តម្រូវការជាមុន
+- សេវា Foundry Local កំពុងដំណើរការ៖ `foundry server start`
+- ម៉ូដែលបានផ្ទុករួច៖ `foundry run phi-4-mini`
+- បានដំឡើង dependencies៖ `pip install -r requirements.txt`
 
-### What it tests
-- ✅ គំរូអាចធ្វើការប្រតិបត្តិបានដោយគ្មានកំហុស runtime
-- ✅ លទ្ធផលដែលចាំបាច់ត្រូវបានផលិត
-- ✅ មានការដោះស្រាយកំហុសយ៉ាងត្រឹមត្រូវពេលបរាជ័យ
-- ✅ ប្រសិទ្ធភាព (ពេលវេលាប្រតិបត្តិការ)
+### អ្វីដែលវាសាកល្បង
+- ✅ សំណាកអាចដំណើរការដោយគ្មានកំហុសពេលរត់
+- ✅ លទ្ធផលដែលត្រូវការត្រូវបានបង្កើត
+- ✅ ការដោះស្រាយកំហុសត្រឹមត្រូវនៅពេលបរាជ័យ
+- ✅ សមត្ថភាពដំណើរការ (រយៈពេលដំណើរការ)
 
-### Environment Variables
-- `FOUNDRY_LOCAL_ALIAS=phi-4-mini` - ម៉ូដែលសម្រាប់ប្រើក្នុងការធ្វើតេស្ត
-- `TEST_TIMEOUT=30` - ពេលកំណត់ពេលវេលាសម្រាប់គំរូក្នុងវិនាទី
+### អថេរបរិស្ថាន
+- `FOUNDRY_LOCAL_ALIAS=phi-4-mini` - ម៉ូដែលដែលត្រូវប្រើសម្រាប់ការសាកល្បង
+- `TEST_TIMEOUT=30` - រយៈពេលអស់ពេលសម្រាប់សំណាកនីមួយៗ គិតជាវិនាទី
 
-### Expected Failures
-តេស្តខ្លះប្រហែលបរាជ័យ ប្រសិនបើអាស្រ័យភាពជាជម្រើសមិនបានដំឡើង (ឧ. `ragas`, `sentence-transformers`)។ ដំឡើងជាមួយ:
+### ករណីបរាជ័យដែលរំពឹងទុក
+តេស្តខ្លះអាចបរាជ័យ ប្រសិនបើមិនបានដំឡើង dependencies ជាជម្រើស (ឧ. `ragas`, `sentence-transformers`)។ ដំឡើងដោយប្រើ៖
 ```bash
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 ```
 
-### Exit Codes
-- `0` - ការធ្វើតេស្តទាំងអស់ជោគជ័យ
-- `1` - ការធ្វើតេស្តមួយឬច្រើនបរាជ័យ
+### លេខកូដចាកចេញ
+- `0` - តេស្តទាំងអស់បានជោគជ័យ
+- `1` - តេស្តមួយ ឬច្រើនបានបរាជ័យ
 
-## 4. កម្មវិធីនាំចេញ Benchmark ទៅ Markdown
+## ៤. ឧបករណ៍នាំចេញ Benchmark ជា Markdown
 
-Script: `export_benchmark_markdown.py`
+ស្គ្រីប៖ `export_benchmark_markdown.py`
 
-បង្កើតតារាងសមត្ថភាពដែលអាចធ្វើឲ្យឡើងវិញសម្រាប់ក្រុមម៉ូដែលមួយ។
+បង្កើតតារាងសមត្ថភាពដំណើរការដែលអាចបង្កើតឡើងវិញបាន សម្រាប់សំណុំម៉ូដែលមួយ។
 
-### Usage
+### ការប្រើប្រាស់
 ```powershell
 python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b" --prompt "Explain retrieval augmented generation briefly." --rounds 3 --output benchmark_report.md
 ```
 
-### Outputs
-| File | Description |
+### លទ្ធផល
+| ឯកសារ | ការពិពណ៌នា |
 |------|-------------|
-| `benchmark_report.md` | តារាង Markdown (avg, p95, tokens/sec, latency នៃ token ដំបូង ជាជម្រើស) |
-| `benchmark_report.json` | ស៊ុមម៉េត្រិកដើមសម្រាប់ធៀប និងប្រវត្តិសាស្ត្រ |
+| `benchmark_report.md` | តារាង Markdown (មធ្យម, p95, tokens/វិនាទី, ជាជម្រើស រួមទាំងពេលវេលារហូតដល់ token ដំបូង) |
+| `benchmark_report.json` | អារេរង្វាស់ដើម សម្រាប់ប្រៀបធៀបភាពខុសគ្នា និងប្រវត្តិ |
 
-### Options
-| Flag | Description | Default |
+### ជម្រើស
+| ទង់ | ការពិពណ៌នា | លំនាំដើម |
 |------|-------------|---------|
-| `--models` | Comma-separated model aliases | (required) |
-| `--prompt` | Prompt used each round | (required) |
-| `--rounds` | Rounds per model | 3 |
-| `--output` | Markdown output file | `benchmark_report.md` |
-| `--json` | JSON output file | `benchmark_report.json` |
-| `--fail-on-empty` | Non-zero exit if all benchmarks fail | off |
+| `--models` | ឈ្មោះហៅកាត់ម៉ូដែល បំបែកដោយក្បៀស | (ត្រូវការ) |
+| `--prompt` | Prompt ដែលប្រើក្នុងជុំនីមួយៗ | (ត្រូវការ) |
+| `--rounds` | ចំនួនជុំក្នុងមួយម៉ូដែល | 3 |
+| `--output` | ឯកសារលទ្ធផល Markdown | `benchmark_report.md` |
+| `--json` | ឯកសារលទ្ធផល JSON | `benchmark_report.json` |
+| `--fail-on-empty` | ចេញដោយលេខកូដមិនមែនសូន្យ ប្រសិនបើ Benchmark ទាំងអស់បរាជ័យ | បិទ |
 
-Environment variable `BENCH_STREAM=1` adds first token latency measurement.
+អថេរបរិស្ថាន `BENCH_STREAM=1` បន្ថែមការវាស់វែងភាពយឺតយ៉ាវរហូតដល់ token ដំបូង។
 
-### Notes
-- ប្រើឡើងវិញ `workshop_utils` សម្រាប់ការចាប់ផ្តើមម៉ូដែល និង caching ដើម្បីរក្សារៀបរយភាព។
-- បើរត់ពីថតការងារផ្សេងទៀត ស្គ្រីបនេះព្យាយាម fallback ផ្លូវដើម្បីស្វែងរក `workshop_utils`។
-- សម្រាប់ការប្រៀបធៀប GPU៖ រត់ម្តង, បើកកម្រិតលឿនតាមកំណត់ CLI, រត់ម្តងទៀត និងធៀប JSON ។
+### ចំណាំ
+- ប្រើឡើងវិញនូវ `workshop_utils` សម្រាប់ការចាប់ផ្ដើមម៉ូដែល និងការរក្សាទុកក្នុងឃ្លាំងសម្ងាត់ឱ្យមានភាពស៊ីសង្វាក់គ្នា។
+- ប្រសិនបើដំណើរការពីថតធ្វើការផ្សេង ស្គ្រីបនឹងសាកល្បងផ្លូវជំនួស ដើម្បីស្វែងរក `workshop_utils`.
+- សម្រាប់ការប្រៀបធៀប GPU៖ ដំណើរការម្ដង បើកការបង្កើនល្បឿនតាមរយៈការកំណត់ CLI ដំណើរការឡើងវិញ ហើយប្រៀបធៀបភាពខុសគ្នានៃ JSON។
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:
-ឯកសារនេះត្រូវបានបកប្រែដោយប្រើសេវាកម្មបកប្រែដោយ AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះបីជា​យើងខិតខំសម្រាប់ភាពត្រឹមត្រូវក៏ដោយ សូមយល់ថាការបកប្រែដោយស្វ័យប្រវត្តិអាចមានកំហុស ឬមិនបានច្បាស់លាស់។ ឯកសារដើមក្នុងភាសាដើមគួរត្រូវបានទទួលស្គាល់ថាជាប្រភពផ្លូវការ។ សម្រាប់ព័ត៌មានសំខាន់ យើងស្នើឲ្យប្រើការបកប្រែដោយអ្នកជំនាញមនុស្សវិជ្ជាជីវៈ។ យើងមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំនៃសារ ឬការបកស្រាយខុសផ្សេងៗដែលកើតឡើងពីការប្រើប្រាស់ការបកប្រែនេះទេ។
+**ការបដិសេធ**:
+ឯកសារនេះត្រូវបានបម្លែងភាសា ដោយប្រើសេវាបម្លែងភាសា AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះយើងខ្ញុំមានក្តីប្រាថ្នាឱ្យបានច្បាស់លាស់ តែសូមយល់ដឹងថាការបម្លែងដោយស្វ័យប្រវត្តិក៏អាចមានកំហុសឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមជាភាសាទីតាំងគួរត្រូវបានគេប្រើជាប្រភពច្បាស់លាស់។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមណែនាំឱ្យប្រើប្រាស់ការប្រែដោយមនុស្សជំនាញ។ យើងខ្ញុំមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសបន្ទាប់ពីការប្រើប្រាស់ការបម្លែងនេះនោះទេ។
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
