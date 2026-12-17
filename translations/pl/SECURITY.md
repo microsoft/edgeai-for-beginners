@@ -1,12 +1,21 @@
+<!-- BEGIN MICROSOFT SECURITY.MD V1.0.0 BLOCK -->
+
 ## Bezpieczeństwo
 
-Microsoft traktuje bezpieczeństwo swoich produktów i usług bardzo poważnie, w tym wszystkich repozytoriów kodu źródłowego w naszych organizacjach na GitHubie.
+Microsoft poważnie traktuje bezpieczeństwo naszych produktów i usług oprogramowania, co
+obejmuje wszystkie repozytoria kodu źródłowego w naszych organizacjach GitHub.
 
-**Prosimy, aby nie zgłaszać luk w zabezpieczeniach za pośrednictwem publicznych zgłoszeń na GitHubie.**
+**Prosimy nie zgłaszać luk w zabezpieczeniach za pośrednictwem publicznych zgłoszeń w serwisie GitHub.**
 
-Aby uzyskać informacje na temat zgłaszania problemów związanych z bezpieczeństwem, lokalizacji, danych kontaktowych oraz zasad, zapoznaj się z najnowszymi wytycznymi dotyczącymi repozytoriów Microsoftu na stronie [https://aka.ms/SECURITY.md](https://aka.ms/SECURITY.md).
+Informacje dotyczące zgłaszania problemów z bezpieczeństwem, lokalizacje, dane kontaktowe i zasady
+znajdują się w najnowszych wytycznych dla repozytoriów Microsoft pod adresem
+[https://aka.ms/SECURITY.md](https://aka.ms/SECURITY.md).
+
+<!-- END MICROSOFT SECURITY.MD BLOCK -->
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,41 +1,41 @@
-# Notatniki Warsztatowe - Przewodnik Rozwiązywania Problemów
+# Notatniki warsztatowe — przewodnik rozwiązywania problemów
 
-## Spis Treści
+## Spis treści
 
-- [Typowe Problemy i Rozwiązania](../../../../Workshop/notebooks)
-- [Problemy Specyficzne dla Sesji 04](../../../../Workshop/notebooks)
-- [Problemy Specyficzne dla Sesji 05](../../../../Workshop/notebooks)
-- [Problemy Specyficzne dla Sesji 06](../../../../Workshop/notebooks)
-- [Problemy Sprzętowe](../../../../Workshop/notebooks)
-- [Polecenia Diagnostyczne](../../../../Workshop/notebooks)
-- [Uzyskiwanie Pomocy](../../../../Workshop/notebooks)
+- [Typowe problemy i rozwiązania](#common-issues-and-solutions)
+- [Problemy specyficzne dla sesji 04](#session-04-specific-issues)
+- [Problemy specyficzne dla sesji 05](#session-05-specific-issues)
+- [Problemy specyficzne dla sesji 06](#session-06-specific-issues)
+- [Problemy związane ze sprzętem](#hardware-specific-issues)
+- [Polecenia diagnostyczne](#diagnostic-commands)
+- [Uzyskiwanie pomocy](#getting-help)
 
 ---
 
-## Typowe Problemy i Rozwiązania
+## Typowe problemy i rozwiązania
 
-### 🔴 CUDA Brak Pamięci
+### 🔴 Brak pamięci CUDA
 
-**Komunikat błędu:**
+**Komunikat o błędzie:**
 ```
 CUDA failure 2: out of memory
 ```
 
-**Przyczyna:** GPU nie ma wystarczającej ilości VRAM, aby załadować model.
+**Przyczyna:** Karta GPU nie ma wystarczającej ilości pamięci VRAM, aby załadować model.
 
 **Rozwiązania:**
 
-#### Opcja 1: Użyj Wariantów CPU (Zalecane)
+#### Opcja 1: użyj wariantów CPU (Zalecane)
 ```python
 # In your notebook, update the CATALOG to use CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
-#### Opcja 2: Użyj Mniejszych Modeli na GPU
+#### Opcja 2: użyj mniejszych modeli na GPU
 ```python
 # Use only the smallest model
 CATALOG = {
@@ -43,98 +43,98 @@ CATALOG = {
 }
 ```
 
-#### Opcja 3: Wyczyść Pamięć GPU
+#### Opcja 3: zwolnij pamięć GPU
 ```bash
 # Close other GPU-intensive applications
 # Check GPU memory usage
 nvidia-smi
 
 # Restart Foundry Local service
-foundry service stop
-foundry service start
+foundry server stop
+foundry server start
 ```
 
-#### Opcja 4: Zwiększ Pamięć GPU (jeśli to możliwe)
-- Zamknij karty przeglądarki, edytory wideo lub inne aplikacje korzystające z GPU
-- Zredukuj efekty wizualne w Windows
-- Użyj dedykowanego GPU, jeśli masz zintegrowany + dedykowany
+#### Opcja 4: zwiększ pamięć GPU (jeśli to możliwe)
+- Zamknij karty przeglądarki, edytory wideo i inne aplikacje korzystające z GPU
+- Ogranicz efekty wizualne systemu Windows
+- Użyj dedykowanej karty GPU, jeśli masz kartę zintegrowaną i dedykowaną
 
 ---
 
-### 🔴 APIConnectionError: Błąd Połączenia
+### 🔴 APIConnectionError: błąd połączenia
 
-**Komunikat błędu:**
+**Komunikat o błędzie:**
 ```
 APIConnectionError: Connection error
 [Retry 1/2] Setup failed for 'phi-4-mini': APIConnectionError: Connection error.
 ```
 
-**Przyczyna:** Usługa Foundry Local nie działa lub jest niedostępna.
+**Przyczyna:** Usługa Foundry Local nie jest uruchomiona lub jest niedostępna.
 
 **Rozwiązania:**
 
-#### Krok 1: Sprawdź Status Usługi
+#### Krok 1: sprawdź stan usługi
 ```bash
-foundry service status
+foundry server status
 ```
 
-#### Krok 2: Uruchom Usługę, jeśli Zatrzymana
+#### Krok 2: uruchom zatrzymaną usługę
 ```bash
-foundry service start
+foundry server start
 ```
 
-#### Krok 3: Zweryfikuj Punkt Końcowy
+#### Krok 3: zweryfikuj punkt końcowy
 ```bash
 # Check what port the service is using
-foundry service status
+foundry server status
 
 # Test with curl (adjust port if different)
-curl http://localhost:59959/health
-curl http://localhost:55769/health
+curl http://localhost:<port>/health
+curl http://localhost:<port>/health
 ```
 
-#### Krok 4: Załaduj Wymagane Modele
+#### Krok 4: załaduj wymagane modele
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-#### Krok 5: Zrestartuj Kernel Notatnika
-Po uruchomieniu usługi i załadowaniu modeli, zrestartuj kernel notatnika i uruchom ponownie wszystkie komórki.
+#### Krok 5: uruchom ponownie jądro notatnika
+Po uruchomieniu usługi i załadowaniu modeli uruchom ponownie jądro notatnika i wykonaj ponownie wszystkie komórki.
 
 ---
 
-### 🔴 Model Nie Znaleziony w Katalogu
+### 🔴 Nie znaleziono modelu w katalogu
 
-**Komunikat błędu:**
+**Komunikat o błędzie:**
 ```
-ValueError: Model phi-3.5-mini-cpu not found in the catalog.
+ValueError: Model phi-3.5-mini not found in the catalog.
 [ERROR] Model 'phi-4-mini' not found in the catalog
 ```
 
-**Przyczyna:** Model nie został pobrany lub załadowany w Foundry Local.
+**Przyczyna:** Model nie został pobrany ani załadowany w Foundry Local.
 
 **Rozwiązania:**
 
-#### Opcja 1: Pobierz i Załaduj Modele
+#### Opcja 1: pobierz i załaduj modele
 ```bash
 # List available models
-foundry model ls
+foundry model list
 
 # Download the model if not present
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
 # Load the model into memory
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-#### Opcja 2: Użyj Trybu Auto-Wybierania
-Zaktualizuj swój CATALOG, aby używać nazw bazowych modeli (bez przyrostka `-cpu`):
+#### Opcja 2: użyj trybu automatycznego wyboru
+Zaktualizuj CATALOG, aby używał nazw modeli bazowych (bez `-cpu` sufiksu):
 
 ```python
 CATALOG = {
@@ -144,43 +144,43 @@ CATALOG = {
 }
 ```
 
-Foundry Local SDK automatycznie wybierze najlepszy wariant (CPU, GPU lub NPU) dla Twojego sprzętu.
+Pakiet Foundry Local SDK automatycznie wybierze najlepszy wariant (CPU, GPU lub NPU) odpowiedni dla twojego sprzętu.
 
 ---
 
-### 🔴 HttpResponseError: 500 - Nieudane Ładowanie Modelu
+### 🔴 HttpResponseError: 500 — nie udało się załadować modelu
 
-**Komunikat błędu:**
+**Komunikat o błędzie:**
 ```
 HttpResponseError: 500 - Failed loading model
 ```
 
-**Przyczyna:** Plik modelu jest uszkodzony lub niekompatybilny ze sprzętem.
+**Przyczyna:** Plik modelu jest uszkodzony lub niezgodny ze sprzętem.
 
 **Rozwiązania:**
 
-#### Pobierz Model Ponownie
+#### Pobierz model ponownie
 ```bash
 # Remove corrupted model
-foundry model remove phi-3.5-mini
+foundry cache remove phi-3.5-mini
 
 # Download fresh copy
 foundry model download phi-3.5-mini
 ```
 
-#### Użyj Innego Wariantu
+#### Użyj innego wariantu
 ```bash
 # Try CPU variant instead
-foundry model download phi-3.5-mini-cpu
+foundry run phi-3.5-mini
 ```
 
 ---
 
-### 🔴 ImportError: Brak Modułu
+### 🔴 ImportError: nie znaleziono modułu
 
-**Komunikat błędu:**
+**Komunikat o błędzie:**
 ```
-ModuleNotFoundError: No module named 'foundry_local'
+ModuleNotFoundError: No module named 'foundry_local_sdk'
 ```
 
 **Przyczyna:** Pakiet foundry-local-sdk nie jest zainstalowany.
@@ -189,142 +189,143 @@ ModuleNotFoundError: No module named 'foundry_local'
 
 ```bash
 # Install SDK
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 
 # Verify installation
 pip show foundry-local-sdk
-python -c "from foundry_local import FoundryLocalManager; print('SDK OK')"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; print('SDK OK')"
 ```
 
 ---
 
-### � Wolne Pierwsze Żądanie
+### 🔴 Pierwsze żądanie jest powolne
 
-**Objaw:** Pierwsze ukończenie trwa ponad 30 sekund, kolejne żądania są szybkie.
+**Objaw:** Pierwsze wygenerowanie odpowiedzi trwa ponad 30 sekund, kolejne żądania są szybkie.
 
-**Przyczyna:** To normalne zachowanie - usługa ładuje model do pamięci przy pierwszym żądaniu.
+**Przyczyna:** To normalne zachowanie — podczas pierwszego żądania usługa ładuje model do pamięci.
 
 **Rozwiązania:**
 
-#### Wstępne Ładowanie Modeli
+#### Wstępnie załaduj modele
 ```bash
-# Download and load all models you'll use before running notebooks
+# Download models you'll use before running notebooks
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+# Load the models you need
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
-#### Utrzymanie Usługi w Działaniu
+#### Nie wyłączaj usługi
 ```bash
 # Start service manually and leave it running
-foundry service start
+foundry server start
 ```
 
 ---
 
-## Problemy Specyficzne dla Sesji 04
+## Problemy specyficzne dla sesji 04
 
-### Nieprawidłowa Konfiguracja Portu
+### Nieprawidłowa konfiguracja portu
 
-**Problem:** Notatnik łączy się z nieprawidłowym portem (55769 vs 59959 vs 57127)
+**Problem:** Notatnik korzysta z nieaktualnego lub nieprawidłowego punktu końcowego.
 
 **Rozwiązanie:**
 
-1. Sprawdź, którego portu używa Foundry Local:
+1. Sprawdź, którego punktu końcowego używa Foundry Local:
 ```bash
-foundry service status
-# Note the port number displayed
+foundry server status
+# Use the URL shown in the status output.
 ```
 
-2. Zaktualizuj Komórkę 10 w notatniku:
+2. Zaktualizuj komórkę 10 w notatniku:
 ```python
-ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:59959/v1')
-# Replace 59959 with your actual port
+ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:<port>/v1')
+# Replace <port> with your actual port
 ```
 
-3. Zrestartuj kernel i uruchom ponownie komórki 6, 8, 10, 12, 16, 20, 22
+3. Uruchom ponownie jądro i wykonaj ponownie komórki 6, 8, 10, 12, 16, 20, 22
 
 ---
 
-### Nieprawidłowy Wybór Modelu
+### Nieprawidłowy wybór modelu
 
-**Problem:** Notatnik pokazuje gpt-oss-20b lub qwen2.5-7b zamiast qwen2.5-3b
+**Problem:** Notatnik pokazuje gpt-oss-20b lub qwen2.5-7b zamiast qwen2.5-1.5b
 
 **Rozwiązanie:**
 
-1. Zrestartuj kernel notatnika (czyści stare zmienne)
-2. Uruchom ponownie Komórkę 10 (Ustaw Alias Modelu)
-3. Uruchom ponownie Komórkę 12 (Wyświetl Konfigurację)
-4. **Zweryfikuj:** Komórka 12 powinna pokazywać `LLM Model: qwen2.5-3b`
+1. Uruchom ponownie jądro notatnika (czyści poprzedni stan zmiennych)
+2. Wykonaj ponownie komórkę 10 (Ustaw aliasy modeli)
+3. Wykonaj ponownie komórkę 12 (Wyświetl konfigurację)
+4. **Sprawdź:** W komórce 12 powinno być widoczne `LLM Model: qwen2.5-1.5b`
 
 ---
 
-### Niepowodzenie Komórki Diagnostycznej
+### Komórka diagnostyczna kończy się niepowodzeniem
 
-**Problem:** Komórka 16 pokazuje "❌ Usługa Foundry Local nie znaleziona!"
+**Problem:** W komórce 16 pojawia się komunikat „❌ Nie znaleziono usługi Foundry Local!"
 
 **Rozwiązanie:**
 
-1. Zweryfikuj, czy usługa działa:
+1. Sprawdź, czy usługa jest uruchomiona:
 ```bash
-foundry service status
+foundry server status
 ```
 
-2. Przetestuj punkt końcowy ręcznie:
+2. Ręcznie przetestuj punkt końcowy:
 ```bash
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
 3. Jeśli curl działa, ale notatnik nie:
-   - Zrestartuj kernel notatnika
-   - Uruchom komórki w kolejności: 6, 8, 10, 12, 14, 16
+   - Uruchom ponownie jądro notatnika
+   - Wykonaj komórki po kolei: 6, 8, 10, 12, 14, 16
 
 4. Jeśli curl nie działa:
-   - Uruchom usługę: `foundry service start`
-   - Załaduj modele: `foundry model run phi-4-mini` i `foundry model run qwen2.5-3b`
+   - Uruchom usługę: `foundry server start`
+   - Załaduj modele: `foundry run phi-4-mini` oraz `foundry run qwen2.5-1.5b`
 
 ---
 
-### Niepowodzenie Kontroli Przedstartowej
+### Kontrola wstępna kończy się niepowodzeniem
 
-**Problem:** Komórka 20 pokazuje błędy połączenia, mimo że diagnostyka przeszła pomyślnie
+**Problem:** W komórce 20 występują błędy połączenia, mimo że diagnostyka zakończyła się powodzeniem
 
 **Rozwiązanie:**
 
 1. Sprawdź, czy modele są załadowane:
 ```bash
-foundry model ls
-# Should show phi-4-mini and qwen2.5-3b
+foundry model list
+# Should show phi-4-mini and qwen2.5-1.5b
 ```
 
-2. Jeśli modele są brakujące:
+2. Jeśli brakuje modeli:
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
-3. Uruchom ponownie Komórkę 20 po załadowaniu modeli
+3. Wykonaj ponownie komórkę 20 po załadowaniu modeli
 
 ---
 
-### Niepowodzenie Porównania z Wartościami None
+### Porównanie kończy się niepowodzeniem i zwraca wartości None
 
-**Problem:** Komórka 22 kończy się, ale pokazuje opóźnienie jako None
+**Problem:** Komórka 22 kończy działanie, ale pokazuje opóźnienie jako None
 
 **Rozwiązanie:**
 
-1. Sprawdź, czy kontrola przedstartowa przeszła pomyślnie (Komórka 20)
-2. Uruchom ponownie Komórkę 22 - modele mogą wymagać rozgrzania przy pierwszym żądaniu
-3. Zweryfikuj, czy oba modele są załadowane: `foundry model ls`
+1. Najpierw sprawdź, czy kontrola wstępna zakończyła się powodzeniem (Komórka 20)
+2. Wykonaj ponownie komórkę 22 — modele mogą wymagać rozgrzania przy pierwszym żądaniu
+3. Sprawdź, czy oba modele są załadowane: `foundry model list`
 
 ---
 
-## Problemy Specyficzne dla Sesji 05
+## Problemy specyficzne dla sesji 05
 
-### Agent Używa Nieprawidłowego Modelu
+### Agent używa niewłaściwego modelu
 
 **Problem:** Agent nie używa oczekiwanego modelu
 
@@ -337,43 +338,43 @@ print(f"Researcher: {researcher.model_id}")
 print(f"Editor: {editor.model_id}")
 ```
 
-Zrestartuj kernel, jeśli modele są nieprawidłowe.
+Uruchom ponownie jądro, jeśli modele są nieprawidłowe.
 
 ---
 
-### Przepełnienie Kontekstu Pamięci
+### Przepełnienie kontekstu pamięci
 
-**Problem:** Odpowiedzi agenta pogarszają się z czasem
+**Problem:** Jakość odpowiedzi agenta pogarsza się z czasem
 
-**Rozwiązanie:** Już obsługiwane automatycznie - agenci przechowują tylko ostatnie 6 wiadomości w pamięci.
+**Rozwiązanie:** Jest to już obsługiwane automatycznie — agenci przechowują w pamięci tylko 6 ostatnich wiadomości.
 
 ---
 
-## Problemy Specyficzne dla Sesji 06
+## Problemy specyficzne dla sesji 06
 
-### Zamieszanie CPU vs GPU Model
+### Nieporozumienia dotyczące modeli CPU i GPU
 
-**Problem:** Pojawiają się błędy CUDA przy użyciu domyślnej konfiguracji
+**Problem:** Występują błędy CUDA przy użyciu domyślnej konfiguracji
 
-**Rozwiązanie:** Domyślna konfiguracja teraz używa modeli CPU. Jeśli widzisz błędy CUDA:
+**Rozwiązanie:** Domyślna konfiguracja używa teraz modeli CPU. Jeśli pojawiają się błędy CUDA:
 
-1. Zweryfikuj, czy używasz domyślnego katalogu CPU:
+1. Sprawdź, czy używasz domyślnego katalogu CPU:
 ```python
 # Cell should show CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
-2. Zrestartuj kernel i uruchom ponownie wszystkie komórki
+2. Uruchom ponownie jądro i wykonaj ponownie wszystkie komórki
 
 ---
 
-### Nieprawidłowe Wykrywanie Intencji
+### Wykrywanie intencji nie działa
 
-**Problem:** Podpowiedzi są kierowane do nieprawidłowych modeli
+**Problem:** Polecenia są kierowane do niewłaściwych modeli
 
 **Rozwiązanie:**
 
@@ -385,62 +386,62 @@ for prompt in test_prompts:
     print(f"{prompt[:50]}... → {intent}")
 ```
 
-Zaktualizuj RULES, jeśli wzorce wymagają dostosowania.
+Zaktualizuj RULES, jeśli wzorce wymagają korekty.
 
 ---
 
-## Problemy Sprzętowe
+## Problemy związane ze sprzętem
 
-### NVIDIA GPU
+### Karta NVIDIA GPU
 
-**Sprawdź Status GPU:**
+**Sprawdź stan GPU:**
 ```bash
 nvidia-smi
 ```
 
-**Typowe Problemy:**
-- **Przestarzały sterownik**: Zaktualizuj sterowniki NVIDIA
-- **Niezgodność wersji CUDA**: Zainstaluj ponownie Foundry Local
-- **Fragmentacja pamięci GPU**: Zrestartuj system
+**Typowe problemy:**
+- **Nieaktualny sterownik**: Zaktualizuj sterowniki NVIDIA
+- **Niezgodna wersja CUDA**: Zainstaluj ponownie Foundry Local
+- **Fragmentacja pamięci GPU**: Uruchom ponownie system
 
-### Qualcomm NPU
+### NPU Qualcomm
 
-**Sprawdź Status NPU:**
+**Sprawdź stan NPU:**
 ```bash
 foundry device info
 ```
 
-**Typowe Problemy:**
-- **Sterowniki NPU nie zainstalowane**: Zainstaluj sterowniki Qualcomm NPU
-- **Wariant NPU niedostępny**: Użyj wariantu CPU
-- **Zbyt stara wersja Windows**: Zaktualizuj do najnowszego Windows 11
+**Typowe problemy:**
+- **Sterowniki NPU nie są zainstalowane**: Zainstaluj sterowniki NPU firmy Qualcomm
+- **Wariant NPU jest niedostępny**: Użyj wariantu CPU
+- **Wersja systemu Windows jest zbyt stara**: Zaktualizuj system do najnowszej wersji Windows 11
 
-### Systemy Tylko CPU
+### Systemy korzystające wyłącznie z CPU
 
-**Zalecane Modele:**
+**Zalecane modele:**
 ```python
 CATALOG = {
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','general'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','general'],'priority':2},
 }
 ```
 
-**Wskazówki Dotyczące Wydajności:**
+**Wskazówki dotyczące wydajności:**
 - Używaj najmniejszych modeli
-- Zredukuj max_tokens
-- Zwiększ cierpliwość przy pierwszym żądaniu
+- Zmniejsz max_tokens
+- Zachowaj cierpliwość przy pierwszym żądaniu
 
 ---
 
-## Polecenia Diagnostyczne
+## Polecenia diagnostyczne
 
-### Sprawdź Wszystko
+### Sprawdź wszystko
 ```bash
 # Service status
-foundry service status
+foundry server status
 
 # List models
-foundry model ls
+foundry model list
 
 # Device info
 foundry device info
@@ -449,14 +450,14 @@ foundry device info
 foundry --version
 
 # Health check
-curl http://localhost:55769/health
+curl http://localhost:<port>/health
 ```
 
 ### W Pythonie
 ```python
 # Check SDK import
 try:
-    from foundry_local import FoundryLocalManager
+    from foundry_local_sdk import Configuration, FoundryLocalManager
     print('✓ SDK imported')
 except ImportError as e:
     print(f'✗ SDK import failed: {e}')
@@ -465,7 +466,7 @@ except ImportError as e:
 from openai import OpenAI
 
 try:
-    client = OpenAI(base_url='http://localhost:59959/v1', api_key='test')
+    client = OpenAI(base_url='http://localhost:<port>/v1', api_key='test')
     models = client.models.list()
     print(f'✓ Service reachable, {len(list(models.data))} models available')
 except Exception as e:
@@ -474,94 +475,96 @@ except Exception as e:
 
 ---
 
-## Uzyskiwanie Pomocy
+## Uzyskiwanie pomocy
 
-### 1. Sprawdź Logi
+### 1. Sprawdź dzienniki
 ```bash
 # Windows
-foundry service logs
+foundry server logs
 
 # Or check Windows Event Viewer
 # Application Logs -> Microsoft-FoundryLocal
 ```
 
-### 2. Problemy na GitHub
-- Wyszukaj istniejące problemy: https://github.com/microsoft/Foundry-Local/issues
-- Utwórz nowy problem, podając:
-  - Komunikat błędu (pełny tekst)
-  - Wynik `foundry service status`
-  - Wynik `foundry --version`
-  - Informacje o GPU/NPU (nvidia-smi, itd.)
-  - Kroki reprodukcji
+### 2. Zgłoszenia na GitHubie
+- Wyszukaj istniejące zgłoszenia: https://github.com/microsoft/Foundry-Local/issues
+- Utwórz nowe zgłoszenie i podaj:
+  - komunikat o błędzie (pełny tekst)
+  - wynik polecenia `foundry server status`
+  - wynik polecenia `foundry --version`
+  - informacje o GPU/informacje o NPU (nvidia-smi itp.)
+  - kroki pozwalające odtworzyć problem
 
 ### 3. Dokumentacja
-- **Główne Repozytorium**: https://github.com/microsoft/Foundry-Local
+- **Repozytorium główne**: https://github.com/microsoft/Foundry-Local
 - **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- **Referencja CLI**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
-- **Rozwiązywanie Problemów**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-troubleshooting.md
+- **Dokumentacja CLI**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
+- **Rozwiązywanie problemów**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-troubleshooting.md
 
 ---
 
-## Lista Szybkich Napraw
+## Lista szybkich rozwiązań
 
-Gdy coś pójdzie nie tak, spróbuj w tej kolejności:
+Gdy pojawią się problemy, wypróbuj kolejno następujące rozwiązania:
 
-- [ ] Sprawdź, czy usługa działa: `foundry service status`
-- [ ] Zrestartuj usługę: `foundry service stop && foundry service start`
-- [ ] Zweryfikuj, czy model istnieje: `foundry model ls | grep phi-4-mini`
-- [ ] Załaduj wymagane modele: `foundry model run phi-4-mini`
-- [ ] Sprawdź pamięć GPU: `nvidia-smi` (jeśli NVIDIA)
-- [ ] Spróbuj wariantu CPU: Użyj `phi-4-mini-cpu` zamiast `phi-4-mini`
-- [ ] Zrestartuj kernel notatnika
-- [ ] Wyczyść wyniki notatnika i uruchom ponownie wszystkie komórki
-- [ ] Zainstaluj ponownie SDK: `pip install --upgrade --force-reinstall foundry-local-sdk`
-- [ ] Zrestartuj system (ostateczność)
+- [ ] Sprawdź, czy usługa jest uruchomiona: `foundry server status`
+- [ ] Uruchom ponownie usługę: `foundry server stop && foundry server start`
+- [ ] Sprawdź, czy model istnieje: `foundry model list | grep phi-4-mini`
+- [ ] Załaduj wymagane modele: `foundry run phi-4-mini`
+- [ ] Sprawdź pamięć GPU: `nvidia-smi` (jeśli używasz karty NVIDIA)
+- [ ] Użyj aliasu modelu bazowego obsługującego CPU, takiego jak `qwen3-0.6b`; pozwól katalogowi wybrać wariant
+- [ ] Uruchom ponownie jądro notatnika
+- [ ] Wyczyść wyniki w notatniku i wykonaj ponownie wszystkie komórki
+- [ ] Zainstaluj ponownie SDK: `pip install --upgrade --force-reinstall foundry-local-sdk==2.5.0`
+- [ ] Uruchom ponownie system (ostateczność)
 
 ---
 
-## Wskazówki Zapobiegawcze
+## Wskazówki zapobiegawcze
 
-### Najlepsze Praktyki
+### Najlepsze praktyki
 
 1. **Zawsze najpierw sprawdzaj usługę:**
    ```bash
-   foundry service status
+   foundry server status
    ```
 
-2. **Używaj wariantów CPU domyślnie:**
+2. **Domyślnie używaj wariantów CPU:**
    ```python
    CATALOG = {
-       'phi-4-mini-cpu': {...},
-       'qwen2.5-0.5b-cpu': {...},
+       'qwen3-0.6b': {...},
+       'qwen2.5-0.5b': {...},
    }
    ```
 
-3. **Wstępnie ładuj modele przed uruchomieniem notatników:**
+3. **Wstępnie załaduj modele przed uruchomieniem notatników:**
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-3b
+   foundry run phi-4-mini
+   foundry run qwen2.5-1.5b
    ```
 
-4. **Utrzymuj usługę w działaniu:**
-   - Nie zatrzymuj/uruchamiaj usługi niepotrzebnie
-   - Pozwól jej działać w tle między sesjami
+4. **Nie wyłączaj usługi:**
+   - Nie zatrzymuj ani/nie uruchamiaj usługi bez potrzeby
+   - Pozostaw ją uruchomioną w tle między sesjami
 
 5. **Monitoruj zasoby:**
-   - Sprawdź pamięć GPU przed uruchomieniem
+   - Przed uruchomieniem sprawdź pamięć GPU
    - Zamknij niepotrzebne aplikacje korzystające z GPU
-   - Używaj Menedżera Zadań / nvidia-smi
+   - Użyj Menedżera zadań / nvidia-smi
 
-6. **Aktualizuj regularnie:**
+6. **Regularnie aktualizuj:**
    ```bash
    winget upgrade Microsoft.FoundryLocal
-   pip install --upgrade foundry-local-sdk
+   pip install --upgrade foundry-local-sdk==2.5.0
    ```
 
 ---
 
-**Ostatnia Aktualizacja:** 8 października 2025
+**Ostatnia aktualizacja:** 8 października 2025
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za źródło autorytatywne. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

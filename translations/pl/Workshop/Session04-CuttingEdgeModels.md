@@ -14,18 +14,18 @@ Porównaj Duże Modele Językowe (LLM) i Małe Modele Językowe (SLM) w scenariu
 
 ## Wymagania wstępne
 
-- Ukończone sesje 1–3
-- Zainstalowany `chainlit` (już w `requirements.txt` dla Module08)
-- Przeglądarka obsługująca WebGPU (Edge / Chrome najnowsza wersja na Windows 11)
-- Działający Foundry Local (`foundry service status`)
+- Ukończono sesje 1–3
+- `chainlit` zainstalowano (już w `requirements.txt` dla Module08)
+- przeglądarka obsługująca WebGPU (Edge / najnowsza wersja Chrome w systemie Windows 11)
+- Foundry Local działa (`foundry server status`)
 
 ### Uwagi dotyczące różnych platform
 
 Windows pozostaje głównym środowiskiem docelowym. Dla deweloperów macOS oczekujących na natywne binaria:
-1. Uruchom Foundry Local w maszynie wirtualnej Windows 11 (Parallels / UTM) LUB na zdalnej stacji roboczej Windows.
-2. Udostępnij usługę (domyślny port 5273) i skonfiguruj na macOS:
+1. Uruchom Foundry Local na maszynie wirtualnej z systemem Windows 11 (Parallels / UTM) LUB na zdalnej stacji roboczej z systemem Windows.
+2. Udostępnij usługę wyłącznie w zaufanej sieci, użyj adresu URL wyświetlanego przez `foundry server status`, a następnie ustaw punkt końcowy w systemie macOS:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 3. Użyj tych samych kroków konfiguracji wirtualnego środowiska Python co w poprzednich sesjach.
 
@@ -39,16 +39,16 @@ pip install chainlit
 ### 1. Porównanie Phi (SLM) i GPT-OSS-20B (LLM) (6 min)
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run gpt-oss-20b
+foundry run phi-4-mini
+foundry run gpt-oss-20b
 
 # Quick capability probes (one-shot non-interactive)
-foundry model run phi-4-mini   --prompt "Summarize retrieval augmented generation in 2 sentences."
-foundry model run gpt-oss-20b --prompt "Summarize retrieval augmented generation in 2 sentences."
+foundry complete phi-4-mini "Summarize retrieval augmented generation in 2 sentences."
+foundry complete gpt-oss-20b "Summarize retrieval augmented generation in 2 sentences."
 
 # Basic token / latency test (repeat a few times for intuition)
-foundry model run phi-4-mini   --prompt "List 5 creative IoT edge AI ideas."
-foundry model run gpt-oss-20b --prompt "List 5 creative IoT edge AI ideas."
+foundry complete phi-4-mini "List 5 creative IoT edge AI ideas."
+foundry complete gpt-oss-20b "List 5 creative IoT edge AI ideas."
 ```
 
 Śledź: głębokość odpowiedzi, dokładność faktów, bogactwo stylistyczne, opóźnienie.
@@ -79,10 +79,10 @@ Zaadaptuj starter `04-webgpu-inference` (utwórz `samples/04-cutting-edge/webgpu
       if(!p) return;
       document.getElementById('out').textContent = 'Running (simulated)...';
       // Placeholder: in a real implementation you'd call into a WASM/WebGPU pipeline or local gateway endpoint.
-      const resp = await fetch('http://localhost:5273/v1/chat/completions', {
+      const resp = await fetch('http://localhost:<port>/v1/chat/completions', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: 'phi-4-mini',
+          model: 'qwen3-0.6b-generic-cpu:4',
           messages: [ { role: 'user', content: p } ],
           max_tokens: 200, temperature: 0.5
         })
@@ -108,6 +108,7 @@ Minimalny `samples/04-cutting-edge/chainlit_app.py`:
 #!/usr/bin/env python3
 """Chainlit RAG demo using Foundry Local SLM as backend."""
 import chainlit as cl
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
 DOCS = [
@@ -116,7 +117,23 @@ DOCS = [
   "SLMs provide efficiency advantages on constrained hardware."  
 ]
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+FoundryLocalManager.initialize(
+    Configuration(
+        app_name="edgeai-workshop-session04",
+        web=Configuration.WebService(urls="http://127.0.0.1:0"),
+    )
+)
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise ValueError("Model 'qwen3-0.6b' was not found in the Foundry Local catalog")
+model.download()
+model.load()
+manager.start_web_service()
+client = OpenAI(
+    base_url=f"{manager.urls[0].rstrip('/')}/v1",
+    api_key="none",
+)
 
 def build_context(query: str):
     # Naive lexical scoring
@@ -127,7 +144,7 @@ def build_context(query: str):
 async def main(message: cl.Message):
     ctx = build_context(message.content)
     resp = client.chat.completions.create(
-        model="phi-4-mini",
+        model=model.id,
         messages=[
             {"role": "system", "content": "Answer using ONLY the provided context. If insufficient, say so."},
             {"role": "user", "content": f"Context:\n{ctx}\n\nQuestion: {message.content}"}
@@ -262,6 +279,6 @@ Użyj spójnych ram pomiarowych dla modeli, aby zapewnić uczciwe porównania.
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż staramy się zapewnić dokładność, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

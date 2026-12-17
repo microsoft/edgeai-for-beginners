@@ -1,95 +1,95 @@
-# Workshop Notebooks
+# Quaderni del workshop
 
-> **Notebook interattivi Jupyter per l'apprendimento pratico dell'Edge AI**
+> **Quaderni Jupyter interattivi per imparare l'IA perimetrale in modo pratico**
 >
-> Tutorial progressivi e autogestiti che vanno dalle basi delle completazioni di chat ai sistemi multi-agente avanzati utilizzando Microsoft Foundry Local e Small Language Models.
+> Tutorial progressivi e autogestiti, dalle basi del completamento delle chat ai sistemi multi-agente avanzati, con Microsoft Foundry Local e Small Language Model.
 
 ---
 
 ## 📖 Introduzione
 
-Benvenuto nella collezione di **EdgeAI for Beginners Workshop Notebooks**. Questi notebook interattivi Jupyter offrono un'esperienza di apprendimento pratico in cui potrai scrivere, eseguire ed esperimentare codice Edge AI in tempo reale.
+Benvenuti nella raccolta di **quaderni del workshop EdgeAI for Beginners** . Questi quaderni Jupyter interattivi offrono un'esperienza pratica in cui scriverete, eseguirete e sperimenterete codice di IA perimetrale in tempo reale.
 
-### Perché Jupyter Notebooks?
+### Perché i quaderni Jupyter?
 
-A differenza dei tutorial tradizionali, questi notebook offrono:
+A differenza dei tutorial tradizionali, questi quaderni offrono:
 
-- **Apprendimento interattivo**: Esegui celle di codice e osserva i risultati immediatamente
-- **Sperimentazione**: Modifica i parametri e osserva i cambiamenti in tempo reale
-- **Documentazione**: Spiegazioni inline e celle markdown ti guidano attraverso i concetti
-- **Riproducibilità**: Esempi completi e funzionanti che puoi consultare e riutilizzare
-- **Visualizzazione**: Visualizza metriche di performance, embedding e risultati direttamente nel notebook
+- **Apprendimento interattivo**: Eseguite le celle di codice e osservate subito i risultati
+- **Sperimentazione**: Modificate i parametri e osservate le variazioni in tempo reale
+- **Documentazione**: Spiegazioni in linea e celle Markdown vi guidano attraverso i concetti
+- **Riproducibilità**: Esempi completi e funzionanti da consultare e riutilizzare
+- **Visualizzazione**: Visualizzate in linea metriche delle prestazioni, embedding e risultati
 
-### Cosa rende speciali questi notebook?
+### Cosa rende speciali questi quaderni?
 
-Ogni notebook è progettato seguendo le **migliori pratiche per la produzione**:
+Ogni quaderno è progettato seguendo le **best practice pronte per la produzione**:
 
-✅ **Gestione completa degli errori** - Degradazione graduale e messaggi di errore informativi  
-✅ **Type Hints e Documentazione** - Chiare firme di funzione e docstring  
-✅ **Monitoraggio delle prestazioni** - Tracciamento dell'uso dei token e misurazioni della latenza  
-✅ **Design modulare** - Pattern riutilizzabili che puoi adattare ai tuoi progetti  
-✅ **Complessità progressiva** - Costruzione sistematica basata sulle sessioni precedenti  
+✅ **Gestione completa degli errori** - Degradazione controllata e messaggi di errore informativi  
+✅ **Annotazioni di tipo e documentazione** - Firme delle funzioni e docstring chiare  
+✅ **Monitoraggio delle prestazioni** - Tracciamento dell'uso dei token e misurazione della latenza  
+✅ **Progettazione modulare** - Modelli riutilizzabili da adattare ai vostri progetti  
+✅ **Complessità progressiva** - Ogni sessione si basa sistematicamente sulle precedenti
 
 ---
 
 ## 🎯 Obiettivi di apprendimento
 
-### Competenze principali che svilupperai
+### Competenze fondamentali che svilupperete
 
-Lavorando con questi notebook, padroneggerai:
+Completando questi quaderni, acquisirete padronanza di:
 
-1. **Gestione dei servizi AI locali**
+1. **Gestione dei servizi di IA locali**
    - Configurare e gestire i servizi Microsoft Foundry Local
-   - Selezionare e caricare modelli appropriati per il tuo hardware
+   - Selezionare e caricare modelli adatti al vostro hardware
    - Monitorare l'uso delle risorse e ottimizzare le prestazioni
-   - Gestire la scoperta dei servizi e il controllo dello stato
+   - Gestire l'individuazione dei servizi e il controllo dello stato
 
-2. **Sviluppo di applicazioni AI**
-   - Implementare completazioni di chat compatibili con OpenAI localmente
-   - Costruire interfacce di streaming per migliorare l'esperienza utente
-   - Progettare prompt efficaci per Small Language Models
+2. **Sviluppo di applicazioni di IA**
+   - Implementare localmente il completamento delle chat compatibile con OpenAI
+   - Creare interfacce in streaming per una migliore esperienza utente
+   - Progettare prompt efficaci per Small Language Model
    - Integrare modelli locali nelle applicazioni
 
 3. **Generazione aumentata dal recupero (RAG)**
    - Creare ricerche semantiche con embedding vettoriali
-   - Basare le risposte dei LLM su documenti specifici del dominio
-   - Valutare la qualità del RAG con metriche RAGAS
-   - Scalare dal prototipo alla produzione
+   - Basare le risposte degli LLM su documenti specifici del dominio
+   - Valutare la qualità della RAG con le metriche RAGAS
+   - Passare dal prototipo alla produzione
 
 4. **Ottimizzazione delle prestazioni**
-   - Confrontare sistematicamente più modelli
-   - Misurare latenza, throughput e tempo del primo token
-   - Confrontare Small Language Models con Large Language Models
-   - Selezionare modelli ottimali basati su compromessi tra prestazioni e qualità
+   - Eseguire benchmark sistematici di più modelli
+   - Misurare latenza, throughput e tempo al primo token
+   - Confrontare Small Language Model e Large Language Model
+   - Selezionare i modelli ottimali in base alle prestazioni/compromessi sulla qualità
 
 5. **Orchestrazione multi-agente**
-   - Progettare agenti specializzati per compiti diversi
-   - Implementare memoria e gestione del contesto per gli agenti
+   - Progettare agenti specializzati per attività diverse
+   - Implementare la memoria degli agenti e la gestione del contesto
    - Coordinare più agenti in flussi di lavoro complessi
-   - Costruire pattern di coordinamento per la collaborazione tra agenti
+   - Creare modelli di coordinamento per la collaborazione tra agenti
 
-6. **Routing intelligente dei modelli**
-   - Implementare rilevamento dell'intento e corrispondenza di pattern
+6. **Instradamento intelligente dei modelli**
+   - Implementare il rilevamento dell'intento e la corrispondenza dei pattern
    - Instradare automaticamente le query ai modelli appropriati
-   - Costruire pipeline multi-step (pianifica → esegui → perfeziona)
-   - Progettare architetture scalabili di modelli come strumenti
+   - Creare pipeline a più passaggi (pianifica → esegui → perfeziona)
+   - Progettare architetture scalabili basate su modelli come strumenti
 
 ---
 
 ## 🎓 Risultati di apprendimento
 
-### Cosa costruirai
+### Cosa realizzerete
 
 | Notebook | Risultato | Competenze dimostrate | Difficoltà |
-|----------|-----------|-----------------------|------------|
-| **Sessione 01** | App di chat con streaming | Configurazione del servizio, completazioni di base, UX di streaming | ⭐ Principiante |
+|----------|-------------|---------------------|------------|
+| **Sessione 01** | App di chat con streaming | Configurazione del servizio, completamenti di base, UX in streaming | ⭐ Principiante |
 | **Sessione 02 (RAG)** | Pipeline RAG con valutazione | Embedding, ricerca semantica, metriche di qualità | ⭐⭐ Intermedio |
-| **Sessione 02 (Eval)** | Valutatore di qualità RAG | Metriche RAGAS, valutazione sistematica | ⭐⭐ Intermedio |
+| **Sessione 02 (Valutazione)** | Valutatore della qualità RAG | Metriche RAGAS, valutazione sistematica | ⭐⭐ Intermedio |
 | **Sessione 03** | Benchmark multi-modello | Misurazione delle prestazioni, confronto tra modelli | ⭐⭐ Intermedio |
-| **Sessione 04** | Comparatore SLM vs LLM | Analisi dei compromessi, strategie di ottimizzazione | ⭐⭐⭐ Avanzato |
-| **Sessione 05** | Orchestratore multi-agente | Design degli agenti, memoria, coordinamento | ⭐⭐⭐ Avanzato |
-| **Sessione 06 (Router)** | Sistema di routing intelligente | Rilevamento dell'intento, selezione del modello | ⭐⭐⭐ Avanzato |
-| **Sessione 06 (Pipeline)** | Pipeline multi-step | Flussi di lavoro pianifica/esegui/perfeziona | ⭐⭐⭐ Avanzato |
+| **Sessione 04** | Confronto tra SLM e LLM | Analisi dei compromessi, strategie di ottimizzazione | ⭐⭐⭐ Avanzato |
+| **Sessione 05** | Orchestratore multi-agente | Progettazione degli agenti, memoria, coordinamento | ⭐⭐⭐ Avanzato |
+| **Sessione 06 (Router)** | Sistema di instradamento intelligente | Rilevamento dell'intento, selezione del modello | ⭐⭐⭐ Avanzato |
+| **Sessione 06 (Pipeline)** | Pipeline a più passaggi | Pianifica/esegui/perfeziona i flussi di lavoro | ⭐⭐⭐ Avanzato |
 
 ### Progressione delle competenze
 
@@ -108,87 +108,87 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 
 ### 🚀 Workshop di mezza giornata (3,5 ore)
 
-**Ideale per: Sessioni di formazione per team, hackathon, workshop in conferenze**
+**Ideale per: sessioni di formazione di gruppo, hackathon, workshop in conferenza**
 
-| Orario | Durata | Sessione | Argomenti | Attività |
-|--------|--------|----------|-----------|----------|
-| **0:00** | 30 min | Configurazione e introduzione | Configurazione dell'ambiente, installazione di Foundry Local | Installare dipendenze, verificare configurazione |
-| **0:30** | 30 min | Sessione 01 | Completazioni di chat di base, streaming | Eseguire notebook, modificare prompt |
-| **1:00** | 45 min | Sessione 02 | Pipeline RAG, embedding, valutazione | Costruire sistema RAG, testare query |
+| Ora | Durata | Sessione | Argomenti | Attività |
+|------|----------|---------|--------|------------|
+| **0:00** | 30 min | Configurazione e introduzione | Configurazione dell'ambiente, installazione di Foundry Local | Installare le dipendenze, verificare la configurazione |
+| **0:30** | 30 min | Sessione 01 | Completamenti di chat di base, streaming | Eseguire il notebook, modificare i prompt |
+| **1:00** | 45 min | Sessione 02 | Pipeline RAG, embedding, valutazione | Creare un sistema RAG, provare le query |
 | **1:45** | 15 min | Pausa | ☕ Caffè e domande | — |
-| **2:00** | 30 min | Sessione 03 | Benchmark multi-modello | Confrontare 3+ modelli |
-| **2:30** | 30 min | Sessione 04 | Compromessi SLM vs LLM | Analizzare prestazioni/qualità |
-| **3:00** | 30 min | Sessione 05-06 | Sistemi multi-agente e routing | Esplorare pattern avanzati |
+| **2:00** | 30 min | Sessione 03 | Benchmark multi-modello | Confrontare più di 3 modelli |
+| **2:30** | 30 min | Sessione 04 | Compromessi tra SLM e LLM | Analizzare le prestazioni/qualità |
+| **3:00** | 30 min | Sessioni 05-06 | Sistemi multi-agente e instradamento | Esplorare pattern avanzati |
 
-**Output**: I partecipanti lasciano il workshop con 6 applicazioni Edge AI funzionanti e pattern di codice pronti per la produzione.
+**Risultato**: I partecipanti terminano il workshop con 6 applicazioni di IA perimetrale funzionanti e pattern di codice pronti per la produzione.
 
 ---
 
 ### 🎓 Workshop di un'intera giornata (6 ore)
 
-**Ideale per: Formazione approfondita, bootcamp, corsi universitari**
+**Ideale per: formazione approfondita, bootcamp, corsi universitari**
 
-| Orario | Durata | Sessione | Argomenti | Attività |
-|--------|--------|----------|-----------|----------|
-| **0:00** | 45 min | Configurazione e teoria | Configurazione dell'ambiente, fondamenti di Edge AI | Installare, verificare, discutere casi d'uso |
-| **0:45** | 45 min | Sessione 01 | Approfondimento sulle completazioni di chat | Implementare chat di base e streaming |
+| Ora | Durata | Sessione | Argomenti | Attività |
+|------|----------|---------|--------|------------|
+| **0:00** | 45 min | Configurazione e teoria | Configurazione dell'ambiente, fondamenti dell'IA perimetrale | Installare, verificare e discutere i casi d'uso |
+| **0:45** | 45 min | Sessione 01 | Approfondimento sui completamenti di chat | Implementare chat di base e in streaming |
 | **1:30** | 30 min | Pausa | ☕ Caffè e networking | — |
-| **2:00** | 60 min | Sessione 02 (entrambe) | Pipeline RAG + valutazione RAGAS | Costruire sistema RAG completo |
-| **3:00** | 30 min | Laboratorio pratico 1 | RAG personalizzato per il tuo dominio | Applicare ai propri documenti |
+| **2:00** | 60 min | Sessione 02 (Entrambi) | Pipeline RAG e valutazione RAGAS | Creare un sistema RAG completo |
+| **3:00** | 30 min | Laboratorio pratico 1 | RAG personalizzata per il vostro dominio | Applicare ai propri documenti |
 | **3:30** | 30 min | Pranzo | 🍽️ | — |
-| **4:00** | 45 min | Sessione 03 | Metodologia di benchmarking | Confronto sistematico tra modelli |
+| **4:00** | 45 min | Sessione 03 | Metodologia di benchmarking | Confronto sistematico dei modelli |
 | **4:45** | 45 min | Sessione 04 | Strategie di ottimizzazione | Analisi SLM vs LLM |
-| **5:30** | 60 min | Sessione 05-06 | Orchestrazione avanzata | Sistemi multi-agente, routing |
-| **6:30** | 30 min | Laboratorio pratico 2 | Costruire sistema di agenti personalizzato | Progettare il proprio orchestratore |
+| **5:30** | 60 min | Sessioni 05-06 | Orchestrazione avanzata | Sistemi multi-agente, instradamento |
+| **6:30** | 30 min | Laboratorio pratico 2 | Creare un sistema di agenti personalizzato | Progettare il proprio orchestratore |
 
-**Output**: Comprensione approfondita dei pattern Edge AI più 2 progetti personalizzati.
+**Risultato**: Comprensione approfondita dei pattern di IA perimetrale e 2 progetti personalizzati.
 
 ---
 
 ### 📚 Apprendimento autogestito (2 settimane)
 
-**Ideale per: Studenti individuali, corsi online, studio autonomo**
+**Ideale per: studenti individuali, corsi online, studio autonomo**
 
 #### Settimana 1: Fondamenti (6 ore)
 
-| Giorno | Focus | Durata | Notebook | Compiti |
-|--------|-------|--------|----------|---------|
-| **Lun** | Configurazione e basi | 1,5 ore | Sessione 01 | Modificare prompt, testare streaming |
-| **Mer** | Fondamenti RAG | 2 ore | Sessione 02 (entrambe) | Aggiungere propri documenti |
-| **Ven** | Benchmarking | 1,5 ore | Sessione 03 | Confrontare modelli aggiuntivi |
-| **Sab** | Revisione e pratica | 1 ora | Tutti Settimana 1 | Completare esercizi, debug |
+| Giorno | Argomento | Durata | Notebook | Compiti |
+|-----|-------|----------|-----------|----------|
+| **Lun** | Configurazione e basi | 1,5 ore | Sessione 01 | Modificare i prompt, provare lo streaming |
+| **Mer** | Fondamenti della RAG | 2 ore | Sessione 02 (entrambi) | Aggiungere documenti propri |
+| **Ven** | Benchmarking | 1,5 ore | Sessione 03 | Confrontare altri modelli |
+| **Sab** | Ripasso e pratica | 1 ora | Tutta la settimana 1 | Completare gli esercizi, correggere gli errori |
 
 #### Settimana 2: Avanzato (5 ore)
 
-| Giorno | Focus | Durata | Notebook | Compiti |
-|--------|-------|--------|----------|---------|
-| **Lun** | Ottimizzazione | 1,5 ore | Sessione 04 | Documentare compromessi |
+| Giorno | Argomento | Durata | Notebook | Compiti |
+|-----|-------|----------|-----------|----------|
+| **Lun** | Ottimizzazione | 1,5 ore | Sessione 04 | Documentare i compromessi |
 | **Mer** | Sistemi multi-agente | 2 ore | Sessione 05 | Progettare agenti personalizzati |
-| **Ven** | Routing intelligente | 1,5 ore | Sessione 06 (entrambe) | Costruire logica di routing |
+| **Ven** | Instradamento intelligente | 1,5 ore | Sessione 06 (entrambi) | Creare la logica di instradamento |
 | **Sab** | Progetto finale | 2 ore | Integrazione | Combinare più pattern |
 
-**Output**: Padronanza dei pattern Edge AI più progetto di portfolio.
+**Risultato**: Padronanza dei pattern di IA perimetrale e progetto per il portfolio.
 
 ---
 
 ## 📔 Descrizioni dei notebook
 
-### 📘 Sessione 01: Chat Bootstrap
+### 📘 Sessione 01: Avvio della chat
 **File**: `session01_chat_bootstrap.ipynb`  
 **Durata**: 20-30 minuti  
 **Prerequisiti**: Nessuno  
 **Difficoltà**: ⭐ Principiante
 
-**Cosa imparerai**:
-- Installare e configurare Foundry Local Python SDK
-- Usare `FoundryLocalManager` per la scoperta automatica dei servizi
-- Implementare completazioni di chat di base con API compatibile OpenAI
-- Costruire risposte in streaming per migliorare l'esperienza utente
-- Gestire errori e indisponibilità del servizio in modo efficace
+**Cosa imparerete**:
+- Installare e configurare l'SDK Python di Foundry Local
+- Usare `FoundryLocalManager` per l'individuazione automatica dei servizi
+- Implementare completamenti di chat di base con un'API compatibile con OpenAI
+- Creare risposte in streaming per una migliore esperienza utente
+- Gestire con eleganza gli errori e l'indisponibilità dei servizi
 
-**Concetti chiave**: Gestione dei servizi, completazioni di chat, streaming, gestione degli errori
+**Concetti chiave**: Gestione dei servizi, completamenti di chat, streaming, gestione degli errori
 
-**Cosa costruirai**: Applicazione di chat interattiva con supporto streaming
+**Cosa realizzerete**: Applicazione di chat interattiva con supporto per lo streaming
 
 ---
 
@@ -198,73 +198,73 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 **Prerequisiti**: Sessione 01  
 **Difficoltà**: ⭐⭐ Intermedio
 
-**Cosa imparerai**:
-- Implementare il pattern di Generazione Aumentata dal Recupero (RAG)
+**Cosa imparerete**:
+- Implementare la generazione aumentata dal recupero (RAG) pattern
 - Creare embedding vettoriali con sentence-transformers
-- Costruire ricerca semantica con similarità coseno
-- Basare le risposte dei LLM su documenti del dominio
-- Gestire dipendenze opzionali con import guard
+- Creare una ricerca semantica con similarità coseno
+- Basare le risposte degli LLM su documenti di dominio
+- Gestire le dipendenze facoltative con controlli sugli import
 
 **Concetti chiave**: Architettura RAG, embedding, ricerca semantica, similarità vettoriale
 
-**Cosa costruirai**: Sistema di domande e risposte basato su documenti
+**Cosa realizzerete**: Sistema di domande e risposte basato sui documenti
 
 ---
 
 ### 📗 Sessione 02: Valutazione RAG con RAGAS
 **File**: `session02_rag_eval_ragas.ipynb`  
 **Durata**: 30-45 minuti  
-**Prerequisiti**: Sessione 02 Pipeline RAG  
+**Prerequisiti**: Sessione 02: Pipeline RAG  
 **Difficoltà**: ⭐⭐ Intermedio
 
-**Cosa imparerai**:
-- Valutare la qualità del RAG con metriche standard del settore
-- Misurare rilevanza del contesto, rilevanza delle risposte, fedeltà
-- Usare il framework RAGAS per valutazioni sistematiche
-- Identificare e correggere problemi di qualità del RAG
-- Costruire dataset di valutazione per il tuo dominio
+**Cosa imparerete**:
+- Valutare la qualità RAG con metriche standard del settore
+- Misurare la pertinenza del contesto e della risposta e la fedeltà
+- Usare il framework RAGAS per una valutazione sistematica
+- Individuare e risolvere problemi di qualità RAG
+- Creare set di dati di valutazione per il vostro dominio
 
 **Concetti chiave**: Valutazione RAG, metriche RAGAS, misurazione della qualità, test sistematici
 
-**Cosa costruirai**: Framework di valutazione della qualità RAG
+**Cosa realizzerete**: Framework per la valutazione della qualità RAG
 
 ---
 
-### 📙 Sessione 03: Benchmark modelli OSS
+### 📙 Sessione 03: Benchmark dei modelli OSS
 **File**: `session03_benchmark_oss_models.ipynb`  
 **Durata**: 30-45 minuti  
 **Prerequisiti**: Sessione 01  
 **Difficoltà**: ⭐⭐ Intermedio
 
-**Cosa imparerai**:
-- Confrontare sistematicamente più modelli
-- Misurare latenza, throughput, tempo del primo token
-- Implementare degradazione graduale per fallimenti dei modelli
-- Confrontare prestazioni tra famiglie di modelli
-- Visualizzare e analizzare risultati di benchmark
+**Cosa imparerete**:
+- Eseguire benchmark sistematici di più modelli
+- Misurare latenza, throughput e tempo al primo token
+- Implementare la degradazione controllata in caso di errore dei modelli
+- Confrontare le prestazioni tra famiglie di modelli
+- Visualizzare e analizzare i risultati dei benchmark
 
 **Concetti chiave**: Benchmarking delle prestazioni, misurazione della latenza, confronto tra modelli, analisi statistica
 
-**Cosa costruirai**: Suite di benchmarking multi-modello
+**Cosa realizzerete**: Suite di benchmark multi-modello
 
 ---
 
-### 📙 Sessione 04: Confronto modelli (SLM vs LLM)
+### 📙 Sessione 04: Confronto tra modelli (SLM vs LLM)
 **File**: `session04_model_compare.ipynb`  
 **Durata**: 30-45 minuti  
 **Prerequisiti**: Sessioni 01, 03  
 **Difficoltà**: ⭐⭐⭐ Avanzato
 
-**Cosa imparerai**:
-- Confrontare Small Language Models con Large Language Models
-- Analizzare compromessi tra prestazioni e qualità
-- Misurare metriche di idoneità per l'edge
-- Selezionare modelli ottimali per vincoli di distribuzione
-- Documentare criteri decisionali per la selezione dei modelli
+**Cosa imparerete**:
+- Confrontare Small Language Model e Large Language Model
+- Analizzare i compromessi tra prestazioni e qualità
+- Misurare le metriche di idoneità per l'edge
+- Selezionare i modelli ottimali in base ai vincoli di distribuzione
+- Documentare i criteri decisionali per la selezione dei modelli
 
 **Concetti chiave**: Selezione dei modelli, analisi dei compromessi, strategie di ottimizzazione, pianificazione della distribuzione
 
-**Cosa costruirai**: Framework di confronto SLM vs LLM
+**Cosa realizzerete**: Framework di confronto tra SLM e LLM
 
 ---
 
@@ -274,76 +274,76 @@ Foundation    │   Intermediate   │   Advanced       │   Expert
 **Prerequisiti**: Sessioni 01-02  
 **Difficoltà**: ⭐⭐⭐ Avanzato
 
-**Cosa imparerai**:
-- Progettare agenti specializzati per compiti diversi
-- Implementare memoria e gestione del contesto per gli agenti
-- Costruire pattern di coordinamento per la collaborazione tra agenti
-- Gestire comunicazione e passaggi tra agenti
-- Monitorare le prestazioni del sistema multi-agente
+**Cosa imparerete**:
+- Progettare agenti specializzati per attività diverse
+- Implementare la memoria degli agenti e la gestione del contesto
+- Creare modelli di coordinamento per la collaborazione tra agenti
+- Gestire la comunicazione e il passaggio di consegne tra agenti
+- Monitorare le prestazioni dei sistemi multi-agente
 
-**Concetti chiave**: Architettura degli agenti, pattern di coordinamento, gestione della memoria, orchestrazione degli agenti
+**Concetti chiave**: Architettura degli agenti, modelli di coordinamento, gestione della memoria, orchestrazione degli agenti
 
-**Cosa costruirai**: Sistema multi-agente con coordinatore e specialisti
+**Cosa realizzerete**: Sistema multi-agente con coordinatore e specialisti
 
 ---
 
-### 📕 Sessione 06: Router di modelli
+### 📕 Sessione 06: Router dei modelli
 **File**: `session06_models_router.ipynb`  
 **Durata**: 30-45 minuti  
 **Prerequisiti**: Sessioni 01, 03  
 **Difficoltà**: ⭐⭐⭐ Avanzato
 
-**Cosa imparerai**:
-- Implementare rilevamento dell'intento e corrispondenza di pattern
-- Costruire routing dei modelli basato su parole chiave
+**Cosa imparerete**:
+- Implementare il rilevamento dell'intento e la corrispondenza dei pattern
+- Creare l'instradamento dei modelli basato su parole chiave
 - Instradare automaticamente le query ai modelli appropriati
 - Configurare registri multi-modello
-- Monitorare decisioni di routing e prestazioni
+- Monitorare le decisioni di instradamento e le prestazioni
 
-**Concetti chiave**: Rilevamento dell'intento, routing dei modelli, corrispondenza di pattern, selezione intelligente
+**Concetti chiave**: Rilevamento dell'intento, instradamento dei modelli, corrispondenza dei pattern, selezione intelligente
 
-**Cosa costruirai**: Sistema di routing intelligente dei modelli
+**Cosa realizzerete**: Sistema di instradamento intelligente dei modelli
 
 ---
 
-### 📕 Sessione 06: Pipeline multi-step
+### 📕 Sessione 06: Pipeline a più passaggi
 **File**: `session06_models_pipeline.ipynb`  
 **Durata**: 30-45 minuti  
 **Prerequisiti**: Sessioni 01, 06 Router  
 **Difficoltà**: ⭐⭐⭐ Avanzato
 
-**Cosa imparerai**:
-- Costruire pipeline AI multi-step (pianifica → esegui → perfeziona)
+**Cosa imparerete**:
+- Creare pipeline di IA a più passaggi (pianifica → esegui → perfeziona)
 - Integrare il router per la selezione intelligente dei modelli
-- Implementare gestione degli errori e recupero nella pipeline
-- Monitorare prestazioni e fasi della pipeline
-- Progettare architetture scalabili di modelli come strumenti
+- Implementare la gestione e il recupero dagli errori della pipeline
+- Monitorare le prestazioni e le fasi della pipeline
+- Progettare architetture scalabili basate su modelli come strumenti
 
-**Concetti Chiave**: Architettura a pipeline, elaborazione multi-stadio, recupero dagli errori, modelli di scalabilità
+**Concetti chiave**: Architettura della pipeline, elaborazione in più fasi, recupero dagli errori, pattern di scalabilità
 
-**Cosa Costruirai**: Pipeline intelligente multi-step con routing
+**Cosa realizzerete**: Pipeline intelligente a più passaggi con instradamento
 
 ---
 
-## 🚀 Per Iniziare
+## 🚀 Per iniziare
 
 ### Prerequisiti
 
-**Requisiti di Sistema**:
-- **OS**: Windows 10/11, macOS 11+ o Linux (Ubuntu 20.04+)
-- **RAM**: Minimo 8GB, consigliati 16GB+
-- **Spazio di Archiviazione**: Almeno 10GB liberi per i modelli
+**Requisiti di sistema**:
+- **Sistema operativo**: Windows 10/11, macOS 11+ o Linux (Ubuntu 20.04+)
+- **RAM**: 8 GB minimo, 16 GB+ consigliati
+- **Spazio di archiviazione**: 10 GB+ di spazio libero per i modelli
 - **Hardware**: CPU con AVX2; GPU (CUDA, Qualcomm NPU) opzionale
 
-**Requisiti Software**:
-- **Python 3.8+** con pip
-- **Jupyter Notebook** o **VS Code** con estensione Jupyter
+**Requisiti software**:
+- **Python 3.11+** con pip
+- **Jupyter Notebook** o **VS Code** con l'estensione Jupyter
 - **Microsoft Foundry Local** installato e configurato
 - **Git** (per clonare il repository)
 
-### Passaggi di Installazione
+### Procedura di installazione
 
-#### 1. Installare Foundry Local
+#### 1. Installa Foundry Local
 
 **Windows**:
 ```cmd
@@ -356,12 +356,12 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**Verifica Installazione**:
+**Verifica dell'installazione**:
 ```bash
 foundry --version
 ```
 
-#### 2. Configurare l'Ambiente Python
+#### 2. Configura l'ambiente Python
 
 ```bash
 # Navigate to Workshop directory
@@ -380,17 +380,17 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-#### 3. Avviare Foundry Local
+#### 3. Avvia Foundry Local
 
 ```bash
 # Load a model (auto-downloads if needed)
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
-#### 4. Avviare Jupyter
+#### 4. Avvia Jupyter
 
 ```bash
 # Start Jupyter Notebook
@@ -400,196 +400,211 @@ jupyter notebook notebooks/
 code notebooks/
 ```
 
-### Verifica Rapida
+### Verifica rapida
 
-Esegui questo comando in una cella Python per verificare la configurazione:
+Esegui questo codice in una cella Python per verificare la configurazione:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 import openai
 
-# Initialize manager (auto-discovers service)
-manager = FoundryLocalManager("phi-4-mini")
+# Initialize SDK and the optional OpenAI-compatible web service.
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
+)
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
+
+# Resolve and load the catalog model.
+model = manager.catalog.get_model("phi-4-mini")
+if model is None:
+    raise ValueError("Model 'phi-4-mini' was not found in the catalog")
+model.download()
+model.load()
+manager.start_web_service()
 
 # Configure OpenAI client
 client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+    base_url=f"{manager.urls[0].rstrip('/')}/v1",
+    api_key="none"
 )
 
 # Test chat completion
 response = client.chat.completions.create(
-    model=manager.get_model_info("phi-4-mini").id,
+    model=model.id,
     messages=[{"role": "user", "content": "Hello!"}]
 )
 
 print(response.choices[0].message.content)
 ```
 
-**Output Atteso**: Una risposta di saluto dal modello locale.
+**Output previsto**: Una risposta di saluto dal modello locale.
 
 ---
 
-## 📝 Migliori Pratiche per il Workshop
+## 📝 Buone pratiche per il workshop
 
-### Per gli Istruttori
+### Per gli istruttori
 
-**Prima del Workshop**:
-- ✅ Inviare le istruzioni di installazione una settimana prima
-- ✅ Testare tutti i notebook sull'hardware di destinazione
-- ✅ Preparare una guida per la risoluzione dei problemi comuni
-- ✅ Avere modelli di backup pronti (phi-3.5-mini se phi-4-mini fallisce)
-- ✅ Configurare un canale di chat condiviso per le domande
+**Prima del workshop**:
+- ✅ Invia le istruzioni di installazione con una settimana di anticipo
+- ✅ Prova tutti i notebook sull'hardware di destinazione
+- ✅ Prepara una guida alla risoluzione dei problemi più comuni
+- ✅ Tieni pronti modelli di riserva (phi-3.5-mini se phi-4-mini non funziona)
+- ✅ Configura un canale di chat condiviso per le domande
 
-**Durante il Workshop**:
-- ✅ Iniziare con un rapido controllo dell'ambiente (5 minuti)
-- ✅ Condividere immediatamente le risorse per la risoluzione dei problemi
-- ✅ Incoraggiare l'esperimento e le modifiche
-- ✅ Usare le pause strategicamente (dopo ogni 2 sessioni)
-- ✅ Avere assistenti disponibili per supporto individuale
+**Durante il workshop**:
+- ✅ Inizia con un rapido controllo dell'ambiente (5 minuti)
+- ✅ Condividi subito le risorse per la risoluzione dei problemi
+- ✅ Incoraggia la sperimentazione e le modifiche
+- ✅ Pianifica le pause in modo strategico (dopo ogni 2 sessioni)
+- ✅ Assicurati che gli assistenti siano disponibili per aiutare individualmente
 
-**Dopo il Workshop**:
-- ✅ Condividere notebook completi e soluzioni funzionanti
-- ✅ Fornire link a risorse aggiuntive
-- ✅ Creare un sondaggio di feedback per miglioramenti
-- ✅ Offrire ore di ufficio per domande di follow-up
+**Dopo il workshop**:
+- ✅ Condividi notebook funzionanti completi e soluzioni
+- ✅ Fornisci link a risorse aggiuntive
+- ✅ Crea un sondaggio di feedback per migliorare
+- ✅ Offri orari di ricevimento per domande successive
 
-### Per i Partecipanti
+### Per i partecipanti
 
-**Massimizza il tuo Apprendimento**:
+**Ottimizza il tuo apprendimento**:
 - ✅ Completa la configurazione prima dell'inizio del workshop
-- ✅ Esegui ogni cella di codice personalmente (non limitarti a leggere)
+- ✅ Esegui personalmente ogni cella di codice (non limitarti a leggere)
 - ✅ Sperimenta con parametri e prompt
-- ✅ Prendi appunti su intuizioni e difficoltà
-- ✅ Fai domande quando sei bloccato (probabilmente altri hanno la stessa domanda)
+- ✅ Prendi nota delle osservazioni e degli aspetti critici
+- ✅ Fai domande quando ti blocchi (è probabile che altri abbiano la stessa domanda)
 
-**Errori Comuni da Evitare**:
+**Errori comuni da evitare**:
 - ❌ Saltare l'ordine di esecuzione delle celle (esegui in sequenza)
 - ❌ Non leggere attentamente i messaggi di errore
-- ❌ Affrettarsi senza comprendere
-- ❌ Ignorare le spiegazioni in markdown
+- ❌ Procedere in fretta senza capire
+- ❌ Ignorare le spiegazioni in Markdown
 - ❌ Non salvare i notebook modificati
 
-**Consigli per il Debug**:
-1. **Servizio Non Avviato**: Controlla `foundry service status`
-2. **Errori di Importazione**: Verifica che l'ambiente virtuale sia attivato
-3. **Modello Non Trovato**: Esegui `foundry model ls` per elencare i modelli caricati
-4. **Prestazioni Lente**: Controlla l'uso della RAM, chiudi altre applicazioni
-5. **Risultati Inaspettati**: Riavvia il kernel ed esegui tutte le celle dall'inizio
+**Suggerimenti per il debug**:
+1. **Servizio non in esecuzione**: Controlla `foundry server status`
+2. **Errori di importazione**: Verifica che l'ambiente virtuale sia attivato
+3. **Modello non trovato**: Esegui `foundry model list` per elencare i modelli caricati
+4. **Prestazioni lente**: Controlla l'utilizzo della RAM e chiudi le altre applicazioni
+5. **Risultati imprevisti**: Riavvia il kernel ed esegui tutte le celle dall'inizio
 
 ---
 
-## 🔗 Risorse Aggiuntive
+## 🔗 Risorse aggiuntive
 
-### Materiali del Workshop
+### Materiali del workshop
 
-- **[Guida Principale del Workshop](../Readme.md)** - Panoramica, obiettivi di apprendimento, risultati professionali
-- **[Esempi Python](../../../../Workshop/samples)** - Script Python corrispondenti per ogni sessione
-- **[Guide alle Sessioni](../../../../Workshop)** - Guide dettagliate in markdown (Session01-06)
-- **[Script](../../../../Workshop/scripts)** - Utilità di validazione e test
-- **[Risoluzione dei Problemi](./TROUBLESHOOTING.md)** - Problemi comuni e soluzioni
-- **[Guida Rapida](./quickstart.md)** - Guida per iniziare rapidamente
+- **[Guida principale del workshop](../Readme.md)** - Panoramica, obiettivi di apprendimento, risultati professionali
+- **[Esempi Python](../../../../Workshop/samples)** - Script Python corrispondenti a ogni sessione
+- **[Guide delle sessioni](../../../../Workshop)** - Guide dettagliate in Markdown (Session01-06)
+- **[Script](../../../../Workshop/scripts)** - Utilità di convalida e test
+- **[Risoluzione dei problemi](./TROUBLESHOOTING.md)** - Problemi comuni e soluzioni
+- **[Guida rapida](./quickstart.md)** - Guida rapida per iniziare
 
 ### Documentazione
 
-- **[Documentazione Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)** - Documentazione ufficiale Microsoft
-- **[OpenAI Python SDK](https://github.com/openai/openai-python)** - Riferimento SDK OpenAI
-- **[Sentence Transformers](https://www.sbert.net/)** - Documentazione modelli di embedding
+- **[Documentazione di Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)** - Documentazione ufficiale Microsoft
+- **[SDK OpenAI per Python](https://github.com/openai/openai-python)** - Riferimento dell'SDK OpenAI
+- **[Sentence Transformers](https://www.sbert.net/)** - Documentazione dei modelli di embedding
 - **[Framework RAGAS](https://docs.ragas.io/)** - Metriche di valutazione RAG
 
-### Comunità
+### Community
 
-- **[Discussioni su GitHub](https://github.com/microsoft/edgeai-for-beginners/discussions)** - Fai domande, condividi progetti
-- **[Discord Azure AI Foundry](https://discord.com/invite/ByRwuEEgH4)** - Supporto comunitario in tempo reale
-- **[Stack Overflow](https://stackoverflow.com/questions/tagged/foundry-local)** - Q&A tecnico
+- **[Discussioni su GitHub](https://github.com/microsoft/edgeai-for-beginners/discussions)** - Fai domande e condividi progetti
+- **[Discord di Azure AI Foundry](https://discord.com/invite/ByRwuEEgH4)** - Supporto della community in tempo reale
+- **[Stack Overflow](https://stackoverflow.com/questions/tagged/foundry-local)** - Domande e risposte tecniche
 
 ---
 
-## 🎯 Raccomandazioni per il Percorso di Apprendimento
+## 🎯 Consigli sul percorso di apprendimento
 
-### Percorso Principiante (Inizia Qui)
+### Percorso per principianti (Inizia qui)
 
-1. **Sessione 01** - Bootstrap Chat
+1. **Sessione 01** - Avvio della chat
 2. **Sessione 02** - Pipeline RAG
-3. **Sessione 03** - Benchmark Modelli
+3. **Sessione 03** - Confronto tra modelli
 
-**Tempo**: ~2 ore | **Focus**: Modelli fondamentali
+**Durata**: ~2 ore | **Focus**: Schemi fondamentali
 
 ---
 
-### Percorso Intermedio
+### Percorso intermedio
 
-1. Completa il Percorso Principiante
+1. Completa il percorso per principianti
 2. **Sessione 02** - Valutazione RAG
-3. **Sessione 04** - Confronto Modelli
+3. **Sessione 04** - Confronto tra modelli
 
-**Tempo**: ~4 ore | **Focus**: Qualità e ottimizzazione
-
----
-
-### Percorso Avanzato (Workshop Completo)
-
-1. Completa il Percorso Intermedio
-2. **Sessione 05** - Orchestratore Multi-Agente
-3. **Sessione 06** - Router Modelli
-4. **Sessione 06** - Pipeline Multi-Step
-
-**Tempo**: ~6 ore | **Focus**: Modelli di produzione
+**Durata**: ~4 ore | **Focus**: Qualità e ottimizzazione
 
 ---
 
-### Percorso Progetto Personalizzato
+### Percorso avanzato (Workshop completo)
 
-1. Completa il Percorso Principiante (Sessioni 01-03)
+1. Completa il percorso intermedio
+2. **Sessione 05** - Orchestratore multi-agente
+3. **Sessione 06** - Router dei modelli
+4. **Sessione 06** - Pipeline in più fasi
+
+**Durata**: ~6 ore | **Focus**: Schemi per la produzione
+
+---
+
+### Percorso per progetti personalizzati
+
+1. Completa il percorso per principianti (Sessioni 01-03)
 2. Scegli UNA sessione avanzata in base al tuo obiettivo:
-   - **Costruire un'app RAG?** → Sessione 02 Valutazione
-   - **Ottimizzare le prestazioni?** → Sessione 04 Confronto
-   - **Workflow complessi?** → Sessione 05 Orchestratore
-   - **Architettura scalabile?** → Sessione 06 Router + Pipeline
+   - **Creare un'app RAG?** → Valutazione della sessione 02
+   - **Ottimizzare le prestazioni?** → Confronto della sessione 04
+   - **Flussi di lavoro complessi?** → Orchestratore della sessione 05
+   - **Architettura scalabile?** → Router + Pipeline della sessione 06
 
-**Tempo**: ~3 ore | **Focus**: Competenze specifiche per il progetto
+**Durata**: ~3 ore | **Focus**: Competenze specifiche per il progetto
 
 ---
 
-## 📊 Metriche di Successo
+## 📊 Metriche di successo
 
-Monitora i tuoi progressi con questi traguardi:
+Monitora i tuoi progressi con queste tappe:
 
-- [ ] **Configurazione Completa** - Foundry Local in esecuzione, tutte le dipendenze installate
-- [ ] **Prima Chat** - Sessione 01 completata, chat in streaming funzionante
-- [ ] **RAG Costruito** - Sessione 02 completata, sistema QA documenti funzionante
-- [ ] **Modelli Valutati** - Sessione 03 completata, dati sulle prestazioni raccolti
-- [ ] **Analisi Trade-off** - Sessione 04 completata, criteri di selezione modelli documentati
-- [ ] **Agenti Orchestrati** - Sessione 05 completata, sistema multi-agente funzionante
-- [ ] **Routing Implementato** - Sessione 06 completata, selezione intelligente dei modelli funzionante
-- [ ] **Progetto Personalizzato** - Applicati i modelli del workshop al tuo caso d'uso
+- [ ] **Configurazione completata** - Foundry Local in esecuzione, tutte le dipendenze installate
+- [ ] **Prima chat** - Sessione 01 completata, chat in streaming funzionante
+- [ ] **RAG realizzato** - Sessione 02 completata, sistema di domande e risposte sui documenti funzionante
+- [ ] **Modelli confrontati** - Sessione 03 completata, dati sulle prestazioni raccolti
+- [ ] **Compromessi analizzati** - Sessione 04 completata, criteri di selezione dei modelli documentati
+- [ ] **Agenti orchestrati** - Sessione 05 completata, sistema multi-agente funzionante
+- [ ] **Instradamento implementato** - Sessione 06 completata, selezione intelligente dei modelli funzionante
+- [ ] **Progetto personalizzato** - Hai applicato gli schemi del workshop a un tuo caso d'uso
 
 ---
 
 ## 🤝 Contribuire
 
-Hai trovato un problema o hai un suggerimento? Accettiamo contributi!
+Hai trovato un problema o hai un suggerimento? Accogliamo con piacere i contributi!
 
-- **Segnala Problemi**: [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues)
-- **Suggerisci Miglioramenti**: [GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions)
-- **Invia PR**: Segui le [Linee Guida per Contribuire](../../AGENTS.md)
+- **Segnala problemi**: [Problemi di GitHub](https://github.com/microsoft/edgeai-for-beginners/issues)
+- **Suggerisci miglioramenti**: [Discussioni su GitHub](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- **Invia PR**: Consulta [Linee guida per contribuire](../../AGENTS.md)
 
 ---
 
 ## 📄 Licenza
 
-Questo workshop fa parte del repository [EdgeAI for Beginners](https://github.com/microsoft/edgeai-for-beginners) ed è concesso sotto licenza [MIT License](../../../../LICENSE).
+Questo workshop fa parte del repository [EdgeAI for Beginners](https://github.com/microsoft/edgeai-for-beginners) ed è distribuito con licenza [MIT](../../../../LICENSE).
 
 ---
 
-**Pronto a costruire applicazioni Edge AI pronte per la produzione?**  
-**Inizia con [Sessione 01: Bootstrap Chat](./session01_chat_bootstrap.ipynb) →**
+**Pronto a creare applicazioni Edge AI pronte per la produzione?**  
+**Inizia da [Sessione 01: Avvio della chat](./session01_chat_bootstrap.ipynb) →**
 
 ---
 
-*Ultimo Aggiornamento: 8 ottobre 2025 | Versione Workshop: 2.0*
+*Ultimo aggiornamento: 8 ottobre 2025 | Versione del workshop: 2.0*
 
 ---
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

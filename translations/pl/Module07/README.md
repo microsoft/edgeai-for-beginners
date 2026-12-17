@@ -1,171 +1,175 @@
 # Rozdział 07: Przykłady EdgeAI
 
-Edge AI to połączenie sztucznej inteligencji z obliczeniami brzegowymi, umożliwiające inteligentne przetwarzanie bezpośrednio na urządzeniach, bez konieczności korzystania z chmury. Ten rozdział przedstawia pięć różnych implementacji EdgeAI na różnych platformach i w różnych środowiskach, ukazując wszechstronność i możliwości uruchamiania modeli AI na brzegu.
+Edge AI łączy sztuczną inteligencję z przetwarzaniem brzegowym, umożliwiając inteligentne przetwarzanie bezpośrednio na urządzeniach, bez konieczności korzystania z chmury. W tym rozdziale omówiono pięć różnych implementacji EdgeAI wykorzystujących różne platformy i środowiska, ukazujących wszechstronność i możliwości uruchamiania modeli AI na brzegu sieci.
 
 ## 1. EdgeAI na NVIDIA Jetson Orin Nano
 
-NVIDIA Jetson Orin Nano to przełom w dostępnych obliczeniach brzegowych AI, oferujący do 67 TOPS wydajności AI w kompaktowym formacie wielkości karty kredytowej. Ta potężna platforma EdgeAI demokratyzuje rozwój generatywnej AI dla hobbystów, studentów i profesjonalnych programistów.
+NVIDIA Jetson Orin Nano to przełomowe, przystępne cenowo urządzenie do obliczeń brzegowych AI, zapewniające wydajność do 67 TOPS w kompaktowej obudowie wielkości karty kredytowej. Ta wydajna platforma brzegowego AI upowszechnia tworzenie generatywnej AI, czyniąc je dostępnym dla hobbystów, studentów i zawodowych programistów.
 
-### Kluczowe cechy
-- Oferuje do 67 TOPS wydajności AI — 1,7 razy więcej niż jego poprzednik
+### Najważniejsze funkcje
+- Zapewnia wydajność do 67 TOPS w obliczeniach AI — o 1,7 raza większą niż poprzednik
 - 1024 rdzenie CUDA i do 32 rdzeni Tensor do przetwarzania AI
-- 6-rdzeniowy procesor Arm Cortex-A78AE v8.2 64-bitowy z maksymalną częstotliwością 1,5 GHz
-- Cena wynosi zaledwie 249 USD, co czyni platformę najbardziej przystępną dla programistów, studentów i twórców
+- 6-rdzeniowy 64-bitowy procesor Arm Cortex-A78AE v8.2 o maksymalnej częstotliwości 1,5 GHz
+- W cenie zaledwie $249, zapewniając programistom, studentom i twórcom najbardziej przystępną cenowo i dostępną platformę
 
 ### Zastosowania
-Jetson Orin Nano doskonale radzi sobie z uruchamianiem nowoczesnych modeli generatywnej AI, takich jak transformatory wizji, duże modele językowe i modele wizji-języka. Jest specjalnie zaprojektowany do zastosowań GenAI, a teraz można uruchamiać kilka LLM na urządzeniu wielkości dłoni. Popularne zastosowania obejmują robotykę zasilaną AI, inteligentne drony, inteligentne kamery i autonomiczne urządzenia brzegowe.
+Jetson Orin Nano świetnie sprawdza się przy uruchamianiu nowoczesnych generatywnych modeli AI, w tym transformerów wizyjnych, dużych modeli językowych i modeli wizyjno-językowych. Urządzenie zaprojektowano specjalnie z myślą o zastosowaniach GenAI, a teraz można uruchamiać kilka LLM-ów na urządzeniu mieszczącym się w dłoni. Popularne zastosowania obejmują robotykę wspieraną przez AI, inteligentne drony i kamery oraz autonomiczne urządzenia brzegowe.
 
-**Dowiedz się więcej**: [NVIDIA's Jetson Orin Nano SuperComputer: The Next Big Thing in EdgeAI](https://medium.com/data-science-in-your-pocket/nvidias-jetson-orin-nano-supercomputer-the-next-big-thing-in-edgeai-e9eff687ae62)
+**Dowiedz się więcej**: [Superkomputer NVIDIA Jetson Orin Nano: kolejny przełom w EdgeAI](https://medium.com/data-science-in-your-pocket/nvidias-jetson-orin-nano-supercomputer-the-next-big-thing-in-edgeai-e9eff687ae62)
 
 ## 2. EdgeAI w aplikacjach mobilnych z .NET MAUI i ONNX Runtime GenAI
 
-To rozwiązanie pokazuje, jak zintegrować Generatywną AI i Duże Modele Językowe (LLM) z aplikacjami mobilnymi na różnych platformach, korzystając z .NET MAUI (Multi-platform App UI) i ONNX Runtime GenAI. Podejście to umożliwia programistom .NET tworzenie zaawansowanych aplikacji mobilnych zasilanych AI, które działają natywnie na urządzeniach z Androidem i iOS.
+To rozwiązanie pokazuje, jak zintegrować generatywną AI i duże modele językowe (LLM-y) z aplikacjami mobilnymi wieloplatformowymi przy użyciu .NET MAUI (wieloplatformowego interfejsu aplikacji) i ONNX Runtime GenAI. Takie podejście umożliwia programistom .NET tworzenie zaawansowanych aplikacji mobilnych opartych na AI, które działają natywnie na urządzeniach z Androidem i iOS.
 
-### Kluczowe cechy
-- Oparte na frameworku .NET MAUI, zapewniającym jeden kod dla aplikacji na Androida i iOS
-- Integracja ONNX Runtime GenAI umożliwia uruchamianie modeli generatywnej AI bezpośrednio na urządzeniach mobilnych
-- Obsługuje różne akceleratory sprzętowe dostosowane do urządzeń mobilnych, w tym CPU, GPU i specjalistyczne procesory AI
-- Optymalizacje specyficzne dla platform, takie jak CoreML dla iOS i NNAPI dla Androida za pośrednictwem ONNX Runtime
-- Implementuje pełny cykl generatywnej AI, w tym przetwarzanie wstępne i końcowe, wnioskowanie, przetwarzanie logitów, wyszukiwanie i próbkowanie oraz zarządzanie pamięcią podręczną KV
+### Najważniejsze funkcje
+- Oparte na platformie .NET MAUI, zapewniającej wspólną bazę kodu dla aplikacji na Androida i iOS
+- Integracja z ONNX Runtime GenAI umożliwia uruchamianie generatywnych modeli AI bezpośrednio na urządzeniach mobilnych
+- Obsługa różnych akceleratorów sprzętowych dostosowanych do urządzeń mobilnych, w tym CPU, GPU i wyspecjalizowanych mobilnych procesorów AI
+- Optymalizacje specyficzne dla platform, takie jak CoreML dla iOS i NNAPI dla Androida, dostępne za pośrednictwem ONNX Runtime
+- Implementuje cały cykl generatywnej AI, obejmujący przetwarzanie wstępne i końcowe, wnioskowanie, przetwarzanie logits, wyszukiwanie i próbkowanie oraz zarządzanie pamięcią podręczną KV
 
 ### Korzyści dla programistów
-Podejście .NET MAUI pozwala programistom wykorzystać swoje istniejące umiejętności w C# i .NET, tworząc aplikacje AI na różnych platformach. Framework ONNX Runtime GenAI obsługuje wiele architektur modeli, w tym Llama, Mistral, Phi, Gemma i wiele innych. Optymalizowane jądra ARM64 przyspieszają mnożenie macierzy INT4, zapewniając wydajność na sprzęcie mobilnym przy zachowaniu znanego środowiska programistycznego .NET.
+Podejście oparte na .NET MAUI pozwala programistom wykorzystać dotychczasową wiedzę z zakresu C# i .NET podczas tworzenia wieloplatformowych aplikacji AI. Środowisko ONNX Runtime GenAI obsługuje wiele architektur modeli, w tym Llama, Mistral, Phi, Gemma i wiele innych. Zoptymalizowane jądra ARM64 przyspieszają mnożenie macierzy z kwantyzacją INT4, zapewniając wydajne działanie na sprzęcie mobilnym i zachowując znajome środowisko programistyczne .NET.
 
-### Zastosowania
-Rozwiązanie idealne dla programistów, którzy chcą tworzyć aplikacje mobilne zasilane AI, korzystając z technologii .NET, w tym inteligentne chatboty, aplikacje do rozpoznawania obrazów, narzędzia do tłumaczenia językowego i systemy rekomendacji działające całkowicie na urządzeniu, zapewniając większą prywatność i możliwość pracy offline.
+### Przypadki użycia
+To rozwiązanie jest idealne dla programistów, którzy chcą tworzyć aplikacje mobilne oparte na AI z wykorzystaniem technologii .NET, w tym inteligentne chatboty, aplikacje do rozpoznawania obrazów, narzędzia do tłumaczenia języków i spersonalizowane systemy rekomendacji, działające w całości na urządzeniu, co zwiększa prywatność i umożliwia pracę w trybie offline.
 
-**Dowiedz się więcej**: [.NET MAUI ONNX Runtime GenAI Example](https://github.com/microsoft/onnxruntime-genai/tree/jialli/genny-maui/examples/csharp/GennyMaui)
+**Dowiedz się więcej**: [Przykład .NET MAUI z ONNX Runtime GenAI](https://github.com/microsoft/onnxruntime-genai/tree/jialli/genny-maui/examples/csharp/GennyMaui)
 
-## 3. EdgeAI w Azure z silnikiem Small Language Models
+## 3. EdgeAI na platformie Azure z silnikiem małych modeli językowych
 
-Rozwiązanie EdgeAI oparte na Azure od Microsoftu koncentruje się na efektywnym wdrażaniu Small Language Models (SLM) w środowiskach hybrydowych chmura-brzeg. Podejście to łączy usługi AI na skalę chmury z wymaganiami wdrożeniowymi na brzegu.
+Rozwiązanie EdgeAI firmy Microsoft oparte na platformie Azure koncentruje się na wydajnym wdrażaniu małych modeli językowych (SLM-ów) w hybrydowych środowiskach chmurowo-brzegowych. Takie podejście wypełnia lukę między usługami AI działającymi na skalę chmury a wymaganiami wdrożeń brzegowych.
 
 ### Zalety architektury
 - Bezproblemowa integracja z usługami Azure AI
-- Uruchamianie SLM/LLM i modeli multimodalnych na urządzeniach i w chmurze za pomocą ONNX Runtime
-- Optymalizacja dla wdrożeń na skalę przedsiębiorstwa
+- Uruchamianie SLM-ów/LLM-ów i modeli multimodalnych na urządzeniu oraz w chmurze za pomocą ONNX Runtime
+- Optymalizacja pod kątem wdrożeń w skali przedsiębiorstwa
 - Obsługa ciągłych aktualizacji i zarządzania modelami
 
-### Zastosowania
-Implementacja Azure EdgeAI doskonale sprawdza się w scenariuszach wymagających wdrożeń AI na poziomie przedsiębiorstwa z możliwościami zarządzania w chmurze. Obejmuje to inteligentne przetwarzanie dokumentów, analitykę w czasie rzeczywistym i hybrydowe przepływy pracy AI, które wykorzystują zarówno zasoby chmury, jak i brzegu.
+### Przypadki użycia
+Implementacja Azure EdgeAI sprawdza się w scenariuszach wymagających wdrożeń AI klasy korporacyjnej z funkcjami zarządzania w chmurze. Obejmuje to inteligentne przetwarzanie dokumentów, analitykę w czasie rzeczywistym i hybrydowe przepływy pracy AI wykorzystujące zasoby obliczeniowe zarówno chmury, jak i brzegu sieci.
 
-**Dowiedz się więcej**: [Azure EdgeAI SLM Engine](https://github.com/microsoft/onnxruntime-genai/tree/main/examples/slm_engine)
+**Dowiedz się więcej**: [Silnik Azure EdgeAI SLM](https://github.com/microsoft/onnxruntime-genai/tree/main/examples/slm_engine)
 
 ## [4. EdgeAI z Windows ML](./windowdeveloper.md)
 
-Windows ML to najnowocześniejszy runtime Microsoftu zoptymalizowany do wydajnego wnioskowania modeli na urządzeniach i uproszczonego wdrażania, stanowiący podstawę Windows AI Foundry. Platforma ta umożliwia programistom tworzenie aplikacji AI na Windows, które wykorzystują pełne możliwości sprzętu PC.
+Windows ML to nowoczesne środowisko uruchomieniowe firmy Microsoft, zoptymalizowane pod kątem wydajnego wnioskowania na modelach na urządzeniu i uproszczonego wdrażania; stanowi ono podstawę Windows AI Foundry. Platforma umożliwia programistom tworzenie aplikacji Windows opartych na AI, które wykorzystują pełnię możliwości sprzętu komputerowego.
 
 ### Możliwości platformy
-- Działa na wszystkich komputerach z Windows 11 w wersji 24H2 (build 26100) lub nowszej
-- Obsługuje wszystkie komputery x64 i ARM64, nawet te bez NPU czy GPU
-- Umożliwia programistom wprowadzenie własnych modeli i ich efektywne wdrażanie w ekosystemie partnerów sprzętowych, w tym AMD, Intel, NVIDIA i Qualcomm, obejmując CPU, GPU, NPU
-- Dzięki wykorzystaniu API infrastruktury programiści nie muszą tworzyć wielu wersji aplikacji, aby dostosować je do różnych układów scalonych
+- Działa na wszystkich komputerach z systemem Windows 11 w wersji 24H2 (kompilacja 26100) lub nowszej
+- Działa na wszystkich komputerach z procesorami x64 i ARM64, również tych bez układów NPU lub GPU
+- Umożliwia programistom korzystanie z własnych modeli i ich wydajne wdrażanie w ekosystemie partnerów sprzętowych, w tym AMD, Intel, NVIDIA i Qualcomm, obejmującym procesory CPU, GPU i NPU
+- Dzięki interfejsom API infrastruktury programiści nie muszą już tworzyć wielu wersji aplikacji dla różnych układów krzemowych
 
 ### Korzyści dla programistów
-Windows ML abstrahuje sprzęt i dostawców wykonawczych, dzięki czemu możesz skupić się na pisaniu kodu. Ponadto Windows ML automatycznie aktualizuje się, aby obsługiwać najnowsze NPU, GPU i CPU w miarę ich wydawania. Platforma zapewnia jednolity framework do rozwoju AI w różnorodnym ekosystemie sprzętowym Windows.
+Windows ML ukrywa złożoność sprzętu i dostawców wykonawczych, dzięki czemu możesz skupić się na pisaniu kodu. Ponadto Windows ML aktualizuje się automatycznie, aby obsługiwać najnowsze układy NPU, GPU i CPU zaraz po ich wprowadzeniu. Platforma zapewnia ujednolicone środowisko tworzenia AI dla zróżnicowanego ekosystemu sprzętowego Windows.
 
 **Dowiedz się więcej**: 
-- [Windows ML Overview](https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview)
-- [Windows EdgeAI Development Guide](./windowdeveloper.md) - Kompleksowy przewodnik po rozwoju Edge AI na Windows
+- [Przegląd Windows ML](https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview)
+- [Przewodnik tworzenia rozwiązań Windows EdgeAI](./windowdeveloper.md) - Kompleksowy przewodnik po tworzeniu rozwiązań Windows Edge AI
 
-## [5. EdgeAI z Foundry Local Applications](./foundrylocal.md)
+## [5. EdgeAI z aplikacjami Foundry Local](./foundrylocal.md)
 
-Foundry Local umożliwia programistom Windows i Mac tworzenie aplikacji Retrieval Augmented Generation (RAG) przy użyciu lokalnych zasobów w .NET, łącząc lokalne modele językowe z możliwościami wyszukiwania semantycznego. Podejście to zapewnia rozwiązania AI skoncentrowane na prywatności, które działają całkowicie na lokalnej infrastrukturze.
+Foundry Local umożliwia programistom systemów Windows i Mac tworzenie aplikacji opartych na generowaniu wspomaganym wyszukiwaniem (RAG) z wykorzystaniem lokalnych zasobów w .NET, łącząc lokalne modele językowe z możliwościami wyszukiwania semantycznego. Takie podejście zapewnia rozwiązania AI skoncentrowane na prywatności, działające w całości w lokalnej infrastrukturze.
 
 ### Architektura techniczna
-- Łączy model językowy Phi, lokalne osadzenia i Semantic Kernel, aby stworzyć scenariusz RAG
-- Wykorzystuje osadzenia jako wektory (tablice) wartości zmiennoprzecinkowych reprezentujących treść i jej semantyczne znaczenie
-- Semantic Kernel działa jako główny koordynator, integrując Phi i Smart Components, aby stworzyć płynny pipeline RAG
-- Obsługa lokalnych baz danych wektorowych, w tym SQLite i Qdrant
+- Łączy model językowy Phi, lokalne osadzenia i Semantic Kernel, aby utworzyć scenariusz RAG
+- Wykorzystuje osadzenia jako wektory (tablice) wartości zmiennoprzecinkowych reprezentujących treść i jej znaczenie semantyczne
+- Semantic Kernel pełni rolę głównego koordynatora, integrując Phi i Smart Components w celu utworzenia płynnego potoku RAG
+- Obsługa lokalnych wektorowych baz danych, w tym SQLite i Qdrant
 
 ### Korzyści z implementacji
-RAG, czyli Retrieval Augmented Generation, to po prostu "wyszukiwanie informacji i włączanie ich do promptu". Lokalna implementacja zapewnia prywatność danych, jednocześnie dostarczając inteligentne odpowiedzi oparte na niestandardowych bazach wiedzy. Podejście to jest szczególnie cenne w scenariuszach przedsiębiorstw wymagających suwerenności danych i możliwości pracy offline.
+RAG, czyli generowanie wspomagane wyszukiwaniem, to po prostu wymyślny sposób powiedzenia „wyszukaj kilka informacji i umieść je w prompcie”. Ta lokalna implementacja zapewnia prywatność danych, a jednocześnie generuje inteligentne odpowiedzi oparte na niestandardowych bazach wiedzy. Podejście to jest szczególnie przydatne w przedsiębiorstwach wymagających suwerenności danych i możliwości pracy offline.
 
 **Dowiedz się więcej**: 
 - [Foundry Local](./foundrylocal.md)
-- [Foundry Local RAG Samples](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag)
+- [Przykłady RAG dla Foundry Local](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag)
 
 ### Windows Foundry Local
 
-Microsoft Foundry Local oferuje serwer REST kompatybilny z OpenAI, zasilany przez ONNX Runtime, umożliwiający uruchamianie modeli lokalnie na Windows. Poniżej szybkie podsumowanie; pełne szczegóły znajdziesz w oficjalnej dokumentacji.
+Microsoft Foundry Local udostępnia zgodny z OpenAI serwer REST oparty na ONNX Runtime, który umożliwia lokalne uruchamianie modeli w systemie Windows. Poniżej znajduje się krótkie, zweryfikowane podsumowanie; pełne informacje można znaleźć w oficjalnej dokumentacji.
 
-- Rozpocznij: https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started
+- Pierwsze kroki: https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started
 - Architektura: https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture
-- Referencje CLI: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
+- Dokumentacja CLI: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
 - Pełny przewodnik dla Windows w tym repozytorium: [foundrylocal.md](./foundrylocal.md)
 
-Instalacja lub aktualizacja na Windows (cmd.exe):
+Instalacja lub aktualizacja w systemie Windows (cmd.exe):
 ```cmd
 winget install Microsoft.FoundryLocal
 winget upgrade --id Microsoft.FoundryLocal
 foundry --version
 ```
 
-Eksploracja kategorii CLI:
+Przegląd kategorii CLI:
 ```cmd
 foundry model --help
-foundry service --help
+foundry server --help
 foundry cache --help
 ```
 
-Uruchom model i odkryj dynamiczny punkt końcowy:
+Uruchom model i poznaj dynamiczny punkt końcowy:
 ```cmd
-foundry model run gpt-oss-20b
-foundry service status
+foundry run qwen3-0.6b
+foundry server status
 ```
 
-Szybka kontrola REST, aby wyświetlić listę modeli (zamień PORT ze statusu):
+W przykładzie Windows Foundry Local v2.5.0 `qwen3-0.6b` to alias CLI. Dostępność modeli i wariantów może zależeć od urządzenia docelowego; szczegóły znajdziesz w [przewodniku Foundry Local](./foundrylocal.md) zawierającym informacje o katalogu.
+
+Szybki test REST wyświetlający listę modeli (zastąp PORT wartością ze statusu):
 ```cmd
 curl -s http://localhost:PORT/v1/models
 ```
 
 Wskazówki:
-- Integracja SDK: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
-- Wprowadź własny model (kompilacja): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
+- Integracja z SDK: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
+- Użyj własnego modelu (kompiluj): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
 
-## Zasoby rozwoju EdgeAI na Windows
+## Zasoby dla programistów Windows EdgeAI
 
-Dla programistów celujących w platformę Windows stworzyliśmy kompleksowy przewodnik, który obejmuje cały ekosystem Windows EdgeAI. Zasób ten dostarcza szczegółowych informacji o Windows AI Foundry, w tym API, narzędziach i najlepszych praktykach dla rozwoju EdgeAI na Windows.
+Dla programistów tworzących rozwiązania specjalnie na platformę Windows przygotowaliśmy kompleksowy przewodnik obejmujący cały ekosystem Windows EdgeAI. Zawiera on szczegółowe informacje o Windows AI Foundry, w tym interfejsach API, narzędziach i najlepszych praktykach tworzenia rozwiązań EdgeAI w systemie Windows.
 
 ### Platforma Windows AI Foundry
-Platforma Windows AI Foundry oferuje kompleksowy zestaw narzędzi i API specjalnie zaprojektowanych do rozwoju Edge AI na urządzeniach z Windows. Obejmuje to specjalistyczne wsparcie dla sprzętu przyspieszanego przez NPU, integrację Windows ML i techniki optymalizacji specyficzne dla platformy.
+Platforma Windows AI Foundry udostępnia kompleksowy zestaw narzędzi i interfejsów API zaprojektowanych specjalnie do tworzenia rozwiązań Edge AI na urządzeniach z systemem Windows. Obejmuje to wyspecjalizowaną obsługę sprzętu z akceleracją NPU, integrację z Windows ML i techniki optymalizacji specyficzne dla platformy.
 
-**Kompleksowy przewodnik**: [Windows EdgeAI Development Guide](../windowdeveloper.md)
+**Kompleksowy przewodnik**: [Przewodnik tworzenia rozwiązań Windows EdgeAI](./windowdeveloper.md)
 
 Przewodnik obejmuje:
-- Przegląd platformy Windows AI Foundry i jej komponentów
-- API Phi Silica do efektywnego wnioskowania na sprzęcie NPU
-- API Computer Vision do przetwarzania obrazów i OCR
-- Integrację i optymalizację runtime Windows ML
-- Foundry Local CLI do lokalnego rozwoju i testowania
-- Strategie optymalizacji sprzętu dla urządzeń Windows
-- Praktyczne przykłady implementacji i najlepsze praktyki
+- przegląd platformy Windows AI Foundry i jej składników
+- interfejs API Phi Silica do wydajnego wnioskowania na sprzęcie NPU
+- interfejsy API widzenia komputerowego do przetwarzania obrazów i OCR
+- integrację i optymalizację środowiska uruchomieniowego Windows ML
+- interfejs CLI Foundry Local do lokalnego programowania i testowania
+- strategie optymalizacji sprzętu dla urządzeń z systemem Windows
+- praktyczne przykłady implementacji i najlepsze praktyki
 
-### [AI Toolkit do rozwoju Edge AI](./aitoolkit.md)
-Dla programistów korzystających z Visual Studio Code, rozszerzenie AI Toolkit oferuje kompleksowe środowisko rozwoju specjalnie zaprojektowane do budowy, testowania i wdrażania aplikacji Edge AI. Narzędzie to upraszcza cały proces rozwoju Edge AI w ramach VS Code.
+### [AI Toolkit do tworzenia rozwiązań Edge AI](./aitoolkit.md)
+Programistom korzystającym z Visual Studio Code rozszerzenie AI Toolkit udostępnia kompleksowe środowisko programistyczne zaprojektowane specjalnie do tworzenia, testowania i wdrażania aplikacji Edge AI. Zestaw narzędzi usprawnia cały proces tworzenia rozwiązań Edge AI w VS Code.
 
-**Przewodnik rozwoju**: [AI Toolkit do rozwoju Edge AI](./aitoolkit.md)
+**Przewodnik dla programistów**: [AI Toolkit do tworzenia rozwiązań Edge AI](./aitoolkit.md)
 
 Przewodnik AI Toolkit obejmuje:
-- Odkrywanie i wybór modeli do wdrożenia na brzegu
-- Lokalne testowanie i optymalizacja przepływów pracy
-- Integrację ONNX i Ollama dla modeli brzegowych
-- Techniki konwersji i kwantyzacji modeli
-- Rozwój agentów dla scenariuszy brzegowych
-- Ocena wydajności i monitorowanie
-- Przygotowanie do wdrożenia i najlepsze praktyki
+- wyszukiwanie i wybór modeli do wdrożeń brzegowych
+- przepływy pracy związane z lokalnym testowaniem i optymalizacją
+- integrację ONNX i Ollama z modelami brzegowymi
+- techniki konwersji i kwantyzacji modeli
+- tworzenie agentów na potrzeby scenariuszy brzegowych
+- ocenę i monitorowanie wydajności
+- przygotowanie do wdrożenia i najlepsze praktyki
 
 ## Podsumowanie
 
-Te pięć implementacji EdgeAI pokazuje dojrzałość i różnorodność dostępnych dziś rozwiązań AI na brzegu. Od urządzeń brzegowych przyspieszanych sprzętowo, takich jak Jetson Orin Nano, po frameworki programowe, takie jak ONNX Runtime GenAI i Windows ML, programiści mają bezprecedensowe możliwości wdrażania inteligentnych aplikacji na brzegu.
+Te pięć implementacji EdgeAI pokazuje dojrzałość i różnorodność dostępnych obecnie rozwiązań brzegowej sztucznej inteligencji. Od urządzeń brzegowych z akceleracją sprzętową, takich jak Jetson Orin Nano, po środowiska programowe, takie jak ONNX Runtime GenAI i Windows ML — programiści mają niespotykanie szeroki wybór możliwości wdrażania inteligentnych aplikacji na brzegu sieci. 
 
-Wspólnym elementem wszystkich tych platform jest demokratyzacja możliwości AI, czyniąc zaawansowane uczenie maszynowe dostępne dla programistów o różnych poziomach umiejętności i w różnych przypadkach użycia. Niezależnie od tego, czy tworzysz aplikacje mobilne, oprogramowanie desktopowe czy systemy wbudowane, te rozwiązania EdgeAI stanowią fundament dla nowej generacji inteligentnych aplikacji, które działają wydajnie i prywatnie na brzegu.
+Wspólnym mianownikiem wszystkich tych platform jest upowszechnianie możliwości AI, dzięki któremu zaawansowane uczenie maszynowe staje się dostępne dla programistów o różnym poziomie umiejętności i w różnych zastosowaniach. Niezależnie od tego, czy tworzysz aplikacje mobilne, oprogramowanie komputerowe czy systemy wbudowane, te rozwiązania EdgeAI stanowią podstawę nowej generacji inteligentnych aplikacji, które działają wydajnie i z poszanowaniem prywatności na brzegu sieci.
 
-Każda platforma oferuje unikalne zalety: Jetson Orin Nano dla obliczeń brzegowych przyspieszanych sprzętowo, ONNX Runtime GenAI dla rozwoju mobilnego na różnych platformach, Azure EdgeAI dla integracji chmura-brzeg na poziomie przedsiębiorstwa, Windows ML dla aplikacji natywnych Windows i Foundry Local dla implementacji RAG skoncentrowanych na prywatności. Razem tworzą kompleksowy ekosystem dla rozwoju EdgeAI.
+Każda platforma oferuje wyjątkowe zalety: Jetson Orin Nano do obliczeń brzegowych z akceleracją sprzętową, ONNX Runtime GenAI do wieloplatformowego tworzenia aplikacji mobilnych, Azure EdgeAI do integracji środowisk chmurowych i brzegowych w przedsiębiorstwach, Windows ML do tworzenia natywnych aplikacji dla systemu Windows oraz Foundry Local do implementacji RAG z naciskiem na prywatność. Razem tworzą kompleksowy ekosystem do tworzenia rozwiązań EdgeAI.
 
-[Next AI Toolkit](aitoolkit.md)
+[Dalej: AI Toolkit](aitoolkit.md)
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż staramy się zapewnić dokładność, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego języku źródłowym powinien być uznawany za autorytatywne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

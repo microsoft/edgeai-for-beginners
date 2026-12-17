@@ -1,55 +1,57 @@
-# Bölüm 06: SLM Agentik Sistemler: Kapsamlı Bir Genel Bakış
+# Bölüm 06: SLM Aracılı Sistemler: Kapsamlı Bir Genel Bakış
 
-Yapay zeka dünyası, basit sohbet botlarından Küçük Dil Modelleri (SLM) tarafından desteklenen sofistike AI ajanlarına doğru temel bir dönüşüm geçiriyor. Bu kapsamlı rehber, modern SLM agentik sistemlerinin üç kritik yönünü inceliyor: temel kavramlar ve dağıtım stratejileri, fonksiyon çağırma yetenekleri ve devrim niteliğindeki Model Context Protocol (MCP) entegrasyonu.
+Bu bölüm, yapay zekâ aracılarını ve Küçük Dil Modellerini (SLM'leri) üç ders üzerinden tanıtır: aracı kavramları ve belgelenmiş bir yerel entegrasyon, işlev çağırma ve Model Context Protocol (MCP). Örneklerde, her API'yi güncel belgelerine göre kontrol edebilmeniz için çalıştırılabilir Python ile kavramsal karşılaştırmalar birbirinden ayrılır.
 
-## [Bölüm 1: AI Ajanları ve Küçük Dil Modelleri Temelleri](./01.IntroduceAgent.md)
+## [Bölüm 1: Yapay Zekâ Aracıları ve Küçük Dil Modellerinin Temelleri](./01.IntroduceAgent.md)
 
-İlk bölüm, AI ajanları ve Küçük Dil Modelleri hakkında temel bir anlayış oluşturuyor ve 2025'i, 2023'teki sohbet botları dönemi ve 2024'teki yardımcı araç patlamasının ardından AI ajanlarının yılı olarak konumlandırıyor. Bu bölüm, **agentik AI sistemlerini** tanıtıyor; bu sistemler düşünür, akıl yürütür, plan yapar, araçlar kullanır ve minimum insan müdahalesiyle görevleri yerine getirir.
+İlk bölümde aracı kavramları, küçük modeller ve uç dağıtımındaki ödünleşimler tanıtılır. Bölümde, Microsoft Agent Framework ile Foundry Local'ı kullanan, belgelenmiş bir Python örneği yer alır. Diğer çalışma zamanlarıyla yapılan karşılaştırmalar kavramsaldır; kurulum talimatı veya doğrulanmış API örnekleri değildir.
 
 ### Ele Alınan Temel Kavramlar:
-- **Ajan Sınıflandırma Çerçevesi**: Basit refleks ajanlardan öğrenen ajanlara kadar farklı hesaplama senaryoları için kapsamlı bir taksonomi
-- **SLM Temelleri**: Küçük Dil Modellerini, tüketici cihazlarında pratik çıkarım yapabilen 10 milyar parametreden az modele sahip sistemler olarak tanımlama
-- **Gelişmiş Optimizasyon Stratejileri**: GGUF formatında dağıtım, kuantizasyon teknikleri (Q4_K_M, Q5_K_S, Q8_0) ve Llama.cpp ile Apple MLX gibi uç cihazlara yönelik optimize edilmiş çerçeveler
-- **SLM ve LLM Karşılaştırmaları**: SLM'lerle 10-30× maliyet azaltımı sağlanırken, tipik ajan görevlerinin %70-80'inde etkinliğin korunması
+- **Aracı kavramları**: Modellerin, araçların ve uygulamaların birlikte nasıl çalıştığı
+- **SLM temelleri**: Yerel model boyutunun ve kapasitesinin cihaz gereksinimlerini nasıl etkilediği
+- **Uç dağıtımı ödünleşimleri**: Model biçimleri, donanım ve yerel çıkarım konusundaki değerlendirmeler
+- **Belgelenmiş entegrasyon**: Bir aracıyı Foundry Local'a bağlamaya yönelik bir Python örneği
 
-Bölüm, Ollama, VLLM ve Microsoft'un uç çözümlerini kullanarak pratik dağıtım stratejileriyle sona eriyor ve SLM'leri maliyet etkin, gizlilik koruyucu agentik AI dağıtımının geleceği olarak konumlandırıyor.
+Ders, diğer çalışma zamanı yaklaşımlarını kavramsal düzeyde ele alır. Yalnızca yerel işlemenin gizliliği, güvenliği veya çevrimdışı çalışmayı garanti ettiğini ileri sürmez.
 
-## [Bölüm 2: Küçük Dil Modellerinde Fonksiyon Çağırma](./02.FunctionCalling.md)
+## [Bölüm 2: Küçük Dil Modellerinde İşlev Çağırma](./02.FunctionCalling.md)
 
-İkinci bölüm, statik dil modellerini gerçek dünya ile etkileşim kurabilen dinamik AI ajanlarına dönüştüren mekanizma olan **fonksiyon çağırma yeteneklerini** derinlemesine inceliyor. Bu teknik inceleme, niyet algılamadan yanıt entegrasyonuna kadar tam iş akışını kapsıyor.
+İkinci bölüm, **işlev çağırma yeteneklerini**, statik dil modellerini gerçek dünyayla etkileşime girebilen dinamik yapay zekâ aracılarına dönüştüren mekanizmayı derinlemesine inceler. Bu teknik derinlemesine inceleme, niyet algılamadan yanıtın entegrasyonuna kadar tüm iş akışını ele alır.
 
 ### Temel Uygulama Alanları:
-- **Sistematik İş Akışı**: Araç entegrasyonu, fonksiyon tanımı, niyet algılama, JSON çıktısı oluşturma ve harici yürütme konularının detaylı incelenmesi
-- **Platforma Özgü Uygulamalar**: Ollama ile Phi-4-mini, Qwen3 fonksiyon çağırma ve Microsoft Foundry Local entegrasyonu için kapsamlı rehberler
-- **Gelişmiş Örnekler**: Çoklu ajan iş birliği sistemleri, dinamik araç seçimi ve kapsamlı hata yönetimiyle kurumsal entegrasyon desenleri
-- **Üretim Düşünceleri**: Hız sınırlama, denetim kaydı, güvenlik önlemleri ve performans optimizasyon stratejileri
+- **Sistematik İş Akışı**: Araç entegrasyonu, işlev tanımı, niyet algılama, JSON çıktı oluşturma ve harici yürütmenin ayrıntılı incelenmesi
+- **Foundry Local entegrasyonu**: Güncel SDK'yı ve OpenAI ile uyumlu araç çağırma istek biçimini kullanan bir Python örneği
+- **Kavramsal kalıplar**: Özel araçlara, çok adımlı iş akışlarına ve uygulama tarafında doğrulamaya ilişkin örnekler
+- **Üretim Ortamına İlişkin Hususlar**: Hız sınırlama, denetim günlükleri, güvenlik önlemleri ve performans iyileştirme stratejileri
 
-Bu bölüm, geliştiricilerin basit API çağrılarından karmaşık çok adımlı kurumsal iş akışlarına kadar her şeyi yönetebilen sağlam fonksiyon çağırma sistemleri oluşturmasını sağlayan hem teorik anlayış hem de pratik uygulama desenleri sunuyor.
+Ders, çalıştırılabilir Foundry Local örneğini; kendi güncel paketini ve hizmet kurulumunu gerektiren kavramsal veya harici barındırılan entegrasyonlardan ayırır.
 
 ## [Bölüm 3: Model Context Protocol (MCP) Entegrasyonu](./03.IntroduceMCP.md)
 
-Son bölüm, dil modellerinin harici araçlar ve sistemlerle nasıl etkileşim kurduğunu standartlaştıran devrim niteliğindeki bir çerçeve olan **Model Context Protocol (MCP)**'yi tanıtıyor. Bu bölüm, MCP'nin iyi tanımlanmış protokoller aracılığıyla AI modelleri ile gerçek dünya arasında nasıl bir köprü oluşturduğunu gösteriyor.
+Son bölüm, **Model Context Protocol'ü (MCP'yi)**, yapay zekâ uygulamalarını araçlara ve verilere bağlamaya yönelik açık bir standart olarak tanıtır. Örneklerde resmî Python SDK'sı kullanılır `mcp` ve stdio ile güncel Streamable HTTP aktarımı ele alınır (2.3.0).
 
-### Entegrasyon Öne Çıkanlar:
-- **Protokol Mimarisi**: Uygulama, LLM istemcisi, MCP istemcisi ve araç işleme katmanlarını kapsayan katmanlı sistem tasarımı
-- **Çoklu Arka Uç Desteği**: Hem Ollama (yerel geliştirme) hem de vLLM (üretim) arka uçlarını destekleyen esnek uygulama
-- **Bağlantı Protokolleri**: Doğrudan işlem iletişimi için STDIO modu ve HTTP tabanlı akış için SSE modu
-- **Gerçek Dünya Uygulamaları**: Web otomasyonu, veri işleme ve API entegrasyonu örnekleriyle kapsamlı hata yönetimi
+### Entegrasyonun Öne Çıkanları:
+- **Protokol mimarisi**: Ana bilgisayarlar, istemciler, sunucular ve bunların sunduğu araçlar, kaynaklar ve istemler
+- **Güncel protokol akışı**: Keşif meta verileri, durumsuz HTTP POST istekleri ve istek kapsamındaki yanıtlar
+- **Aktarımlar**: Yerel alt süreçler için stdio ve ağ erişimi için Streamable HTTP; eski GET akışı artık eski sürüme aittir
+- **Güvenlik**: Origin doğrulama, yerel bağlama, kimlik doğrulama, güvenilmeyen araç çıktısı ve korumalı alan kullanımı
 
-MCP entegrasyonu, SLM'lerin daha küçük parametre sayısını telafi ederek harici yeteneklerle nasıl artırılabileceğini gösteriyor; bu, yerel dağıtımın ve kaynak verimliliğinin avantajlarını korurken gelişmiş işlevsellik sağlıyor.
+MCP, model boyutundan veya sağlayıcıdan bağımsızdır. Bir sunucuya bağlanmak, araçlarını otomatik olarak güvenli hâle getirmez; çıktıları doğrulamak ve izinleri denetlemek ana makine uygulamasının sorumluluğundadır.
 
 ## Stratejik Çıkarımlar
 
-Bu üç bölüm bir araya geldiğinde, SLM agentik sistemlerini anlamak ve uygulamak için kapsamlı bir çerçeve sunuyor. Temel kavramlardan fonksiyon çağırmaya ve MCP entegrasyonuna kadar olan evrim, demokratikleşmiş AI dağıtımına doğru açık bir yol gösteriyor; burada:
+Bu üç bölüm birlikte, aracıların temellerinden işlev çağırmaya ve MCP birlikte çalışabilirliğine uzanan bir ilerleme sunar:
 
-- **Verimlilik ve yetenek** optimize edilmiş küçük modellerle buluşuyor
-- **Maliyet etkinliği** yaygın benimsemeyi mümkün kılıyor
-- **Standartlaştırılmış protokoller** birlikte çalışabilirliği sağlıyor
-- **Yerel dağıtım** gizliliği koruyor ve gecikmeyi azaltıyor
+- **Model seçimi** görev kalitesi ile cihaz kısıtlarını dengeler
+- **Uygulama denetimindeki araçlar** bir modelin yeteneklerini genişletebilir
+- **MCP** istemcileri ve sunucuları bağlamak için ortak bir protokol sağlar
+- **Güvenlik denetimleri** uygulamanın ve sunucunun sorumluluğunda kalır
 
-Bu ilerleme, sadece teknolojik bir gelişme değil, aynı zamanda daha erişilebilir, verimli ve pratik AI sistemlerine doğru bir paradigma değişimini temsil ediyor. Bu sistemler, kaynak kısıtlı ortamlarda etkili bir şekilde çalışırken, endüstriler ve uygulamalar genelinde yapay zekadan nasıl faydalandığımızı ve onunla nasıl etkileşim kurduğumuzu dönüştürecek sofistike agentik yetenekler sunuyor.
+Derslerde, mevcut olduğu yerlerde belgelenmiş yerel bir entegrasyon kullanılır ve doğrulanmamış kod kalıpları kavramsal olarak açıkça işaretlenir. Örnekleri bir uygulamaya uyarlamadan önce paket sürümlerini, modelin yeteneklerini ve güvenlik davranışını doğrulayın.
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

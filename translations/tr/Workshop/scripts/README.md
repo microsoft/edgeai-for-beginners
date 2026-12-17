@@ -1,40 +1,40 @@
 # Atölye Betikleri
 
-Bu dizin, Atölye materyalleri arasında kalite ve tutarlılığı sağlamak için kullanılan otomasyon ve destek betiklerini içerir.
+Bu dizin, Atölye materyallerinde kaliteyi ve tutarlılığı korumak için kullanılan otomasyon ve destek betiklerini içerir.
 
-## İçerik
+## İçindekiler
 
 | Dosya | Amaç |
-|-------|------|
-| `lint_markdown_cli.py` | Markdown kod bloklarını, eski Foundry Local CLI komut desenlerini engellemek için kontrol eder. |
-| `export_benchmark_markdown.py` | Çoklu model gecikme benchmark'ını çalıştırır ve Markdown + JSON raporları oluşturur. |
+|------|---------|
+| `lint_markdown_cli.py` | Kullanımdan kaldırılmış Foundry Local CLI komut kalıplarını engellemek için Markdown kod çitlerini tarar. |
+| `export_benchmark_markdown.py` | Çok modelli gecikme karşılaştırmasını çalıştırır ve Markdown + JSON raporları oluşturur. |
 
-## 1. Markdown CLI Desen Kontrolü
+## 1. Markdown CLI Kalıp Denetleyicisi
 
-`lint_markdown_cli.py`, çeviri olmayan `.md` dosyalarını **kod blokları içinde** (``` ... ```) yasaklanmış Foundry Local CLI desenleri için tarar. Bilgilendirici metinler, tarihi bağlam için eski komutlardan bahsedebilir.
+`lint_markdown_cli.py` çeviri dışındaki tüm `.md` dosyaları, izin verilmeyen Foundry Local CLI kalıpları açısından tarar **çit içine alınmış kod bloklarında** (``` ... ```). Bilgilendirici düzyazıda, geçmiş bağlamı açıklamak için kullanımdan kaldırılmış komutlardan yine de söz edilebilir.
 
-### Eski Desenler (Kod Blokları İçinde Engellenir)
+### Kullanımdan Kaldırılmış Kalıplar (Kod Çitlerinin İçinde Engellenir)
 
-Kontrol betiği, eski CLI desenlerini engeller. Bunun yerine modern alternatifleri kullanın.
+Denetleyici, kullanımdan kaldırılmış CLI kalıplarını engeller. Bunun yerine modern alternatifleri kullanın.
 
 ### Gerekli Değişiklikler
-| Eski | Bunun Yerine Kullan |
-|------|----------------------|
-| `foundry model chat <a> "..."` | `foundry model run <a> --prompt "..."` |
-| `foundry model list --running` | `foundry model list` |
-| `foundry model list --cached` | `foundry cache list` |
-| `foundry model stats` | Benchmark betiği + sistem araçları (`Görev Yöneticisi`, `nvidia-smi`) |
+| Kullanımdan Kaldırılmış | Yerine Kullanılacak |
+|------------|-------------|
+| `foundry model chat <a> "..."` | `foundry complete <a> "..."` |
+| `foundry model list` | `foundry model list` |
+| `foundry cache list` | `foundry cache list` |
+| `foundry model stats` | Karşılaştırma betiği + sistem araçları (`Task Manager`, `nvidia-smi`) |
 | `foundry model benchmark` | `samples/session03/benchmark_oss_models.py` |
-| `foundry model list --available` | `foundry model list` |
+| `foundry model list` | `foundry model list` |
 
 ### Çıkış Kodları
 | Kod | Anlamı |
-|-----|--------|
-| 0 | Hiçbir ihlal tespit edilmedi |
-| 1 | Bir veya daha fazla eski desen bulundu |
+|------|---------|
+| 0 | İhlal saptanmadı |
+| 1 | Bir veya daha fazla kullanımdan kaldırılmış kalıp bulundu |
 
-### Yerel Çalıştırma
-Depo kökünden (önerilir):
+### Yerel Olarak Çalıştırma
+Depo kök dizininden (önerilir):
 
 Windows (PowerShell):
 ```powershell
@@ -46,49 +46,49 @@ macOS / Linux:
 python Workshop/scripts/lint_markdown_cli.py --verbose
 ```
 
-### Önceden Taahhüt Kancası (Opsiyonel)
+### Ön İşleme Kancası (İsteğe bağlı)
 ```bash
 echo "python Workshop/scripts/lint_markdown_cli.py" > .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 ```
-Bu, eski desenler ekleyen taahhütleri engeller.
+Bu, kullanımdan kaldırılmış kalıplar ekleyen commit'leri engeller.
 
 ### CI Entegrasyonu
-Bir GitHub Action iş akışı (`.github/workflows/markdown-cli-lint.yml`), `main` ve `Reactor` dallarına yapılan her push ve pull request'te kontrol betiğini çalıştırır. Başarısız işler birleştirilmeden önce düzeltilmelidir.
+Bir GitHub Actions iş akışı (`.github/workflows/markdown-cli-lint.yml`) her push ve pull request'te denetleyiciyi çalıştırır `main` ve `Reactor` dallarına. Birleştirme öncesinde başarısız işler düzeltilmelidir.
 
-### Yeni Eski Desenler Eklemek
-1. `lint_markdown_cli.py` dosyasını açın.
-2. `DEPRECATED` listesine `(regex, suggestion)` şeklinde bir tuple ekleyin. Ham string kullanın ve uygun yerlerde `\b` kelime sınırlarını dahil edin.
-3. Tespiti doğrulamak için kontrol betiğini yerel olarak çalıştırın.
-4. Taahhüt edin ve push yapın; CI yeni kuralı zorlayacaktır.
+### Yeni Kullanımdan Kaldırılmış Kalıplar Ekleme
+1. Açın `lint_markdown_cli.py`.
+2. Bir demet ekleyin `(regex, suggestion)` ... listesine. Ham bir dize kullanın ve uygun yerlerde `DEPRECATED` kelime sınırlarını ekleyin. `\b` Algılandığını doğrulamak için denetleyiciyi yerel olarak çalıştırın.
+3. Commit edip push edin; CI yeni kuralı uygular.
+4. Örnek ekleme:
 
 Örnek ekleme:
 ```python
 DEPRECATED.append((r"\\bfoundry\\s+experimental\\s+foo\\b", "Remove experimental foo usage"))
 ```
 
-### Açıklayıcı Bahisler İzin Verme
-Sadece kod blokları zorunlu olduğu için, eski komutları anlatı metninde güvenle açıklayabilirsiniz. Eğer bir çit içinde göstermeniz *gerekirse*, üçlü tırnak işareti **olmayan** bir çit bloğu ekleyin (örneğin, girintili veya alıntı) ya da sahte bir forma yeniden yazın.
+### Açıklayıcı Sözlerin Kullanılmasına İzin Verme
+Yalnızca çit içine alınmış kod blokları denetlendiğinden, anlatı metninde kullanımdan kaldırılmış komutları güvenle açıklayabilirsiniz. Eğer *mutlaka* karşılaştırma amacıyla bunları bir çit içinde göstermeniz gerekiyorsa, üçlü ters tırnak içermeyen **bir kod bloğu ekleyin** ör. girintili veya alıntı biçiminde (ya da sözde kod biçiminde yeniden yazın.) ya da sözde kod biçiminde yeniden yazın.
 
 ### Belirli Dosyaları Atlamak (İleri Düzey)
-Gerekirse, eski örnekleri depo dışındaki ayrı bir dosyada saklayın veya taslak oluştururken farklı bir uzantıyla yeniden adlandırın. Çeviri kopyaları için kasıtlı atlamalar otomatik olarak yapılır (`translations` içeren yollar).
+Gerekirse eski örnekleri depo dışındaki ayrı bir dosyaya koyun veya taslak hazırlarken farklı bir uzantıyla yeniden adlandırın. Çevrilmiş kopyaların kasıtlı olarak atlanması otomatik yapılır (şu dizeleri içeren yollar: `translations`).
 
 ### Sorun Giderme
-| Sorun | Sebep | Çözüm |
-|-------|-------|-------|
-| Kontrol betiği güncellediğiniz bir satırı işaretliyor | Regex çok geniş | Ek kelime sınırı (`\b`) veya sabitleyicilerle deseni daraltın |
-| CI başarısız ama yerel geçiyor | Farklı Python sürümü veya taahhüt edilmemiş değişiklikler | Yerel olarak yeniden çalıştırın, temiz çalışma ağacını sağlayın, iş akışı Python sürümünü kontrol edin (3.11) |
-| Geçici olarak atlamak gerekiyor | Acil düzeltme | Düzeltmeyi hemen uygulayın; geçici bir dal ve takip eden PR kullanmayı düşünün (atlama anahtarları eklemekten kaçının) |
+| Sorun | Neden | Çözüm |
+|-------|-------|-----------|
+| Denetleyici, güncellediğiniz bir satırı işaretliyor | Düzenli ifade çok geniş kapsamlı | Ek bir kelime sınırı (`\b`) veya sabitleyiciyle kalıbı daraltın |
+| CI başarısız oluyor, ancak yerel çalıştırma başarılı | Farklı Python sürümü veya commit edilmemiş değişiklikler | Yerel olarak yeniden çalıştırın, çalışma ağacının temiz olduğundan emin olun ve iş akışındaki Python sürümünü kontrol edin (3.11) |
+| Geçici olarak atlamak gerekiyor | Acil düzeltme | Düzeltmeyi hemen uygulayın; geçici bir dal kullanmayı ve ardından bir PR açmayı değerlendirin (atlama anahtarları eklemekten kaçının) |
 
 ### Gerekçe
-Belgeleri *güncel* kararlı CLI yüzeyiyle uyumlu tutmak, atölye sürtüşmesini önler, öğrenenlerin kafa karışıklığını azaltır ve performans ölçümünü Python betikleri üzerinden merkezi hale getirir, CLI alt komutlarının sapmasını önler.
+Belgeleri şu sürümle uyumlu tutmak *güncel* kararlı CLI arayüzü, atölyedeki aksaklıkları ve öğrenenlerin kafasının karışmasını önler; ayrıca performans ölçümünü değişken CLI alt komutları yerine bakımı yapılan Python betiklerinde merkezileştirir.
 
 ---
-Atölye kalite araç zincirinin bir parçası olarak korunmaktadır. Geliştirmeler (örneğin, otomatik düzeltme önerileri veya HTML rapor oluşturma) için bir sorun açın veya bir PR gönderin.
+Atölye kalite araç zincirinin bir parçası olarak bakımı yapılır. İyileştirmeler için (ör. otomatik düzeltme önerileri veya HTML raporu oluşturma), bir sorun bildirin veya PR gönderin.
 
 ## 2. Örnek Doğrulama Betiği
 
-`validate_samples.py`, tüm Python örnek dosyalarını sözdizimi, importlar ve en iyi uygulama uyumluluğu açısından doğrular.
+`validate_samples.py` Tüm Python örnek dosyalarını sözdizimi, içe aktarmalar ve en iyi uygulamalara uygunluk açısından doğrular.
 
 ### Kullanım
 ```bash
@@ -105,25 +105,25 @@ python scripts/validate_samples.py --verbose
 python scripts/validate_samples.py --summary
 ```
 
-### Kontrol Ettikleri
+### Denetlenenler
 - ✅ Python sözdizimi geçerliliği
-- ✅ Gerekli importlar mevcut
+- ✅ Gerekli içe aktarmaların bulunması
 - ✅ Hata işleme uygulaması (ayrıntılı mod)
-- ✅ Tip ipuçları kullanımı (ayrıntılı mod)
-- ✅ Fonksiyon açıklamaları (ayrıntılı mod)
+- ✅ Tür ipuçlarının kullanımı (ayrıntılı mod)
+- ✅ İşlev dokümantasyon dizeleri (ayrıntılı mod)
 - ✅ SDK referans bağlantıları (ayrıntılı mod)
 
 ### Ortam Değişkenleri
-- `SKIP_IMPORT_CHECK=1` - Import doğrulamasını atla
+- `SKIP_IMPORT_CHECK=1` - İçe aktarma doğrulamasını atla
 - `SKIP_SYNTAX_CHECK=1` - Sözdizimi doğrulamasını atla
 
 ### Çıkış Kodları
-- `0` - Tüm örnekler doğrulamayı geçti
+- `0` - Tüm örnekler doğrulamadan geçti
 - `1` - Bir veya daha fazla örnek başarısız oldu
 
-## 3. Örnek Test Çalıştırıcı
+## 3. Örnek Test Çalıştırıcısı
 
-`test_samples.py`, tüm örneklerin hatasız çalışıp çalışmadığını doğrulamak için duman testleri yapar.
+`test_samples.py` Hatasız çalıştıklarını doğrulamak için tüm örneklerde duman testleri çalıştırır.
 
 ### Kullanım
 ```bash
@@ -141,35 +141,35 @@ python scripts/test_samples.py --verbose
 ```
 
 ### Ön Koşullar
-- Foundry Local servisi çalışıyor: `foundry service start`
-- Modeller yüklü: `foundry model run phi-4-mini`
+- Foundry Local hizmeti çalışıyor: `foundry server start`
+- Modeller yüklü: `foundry run phi-4-mini`
 - Bağımlılıklar yüklü: `pip install -r requirements.txt`
 
-### Test Ettikleri
-- ✅ Örnek, çalışma zamanı hatası olmadan çalışabilir
-- ✅ Gerekli çıktı üretilir
-- ✅ Hata durumunda doğru hata işleme
-- ✅ Performans (çalışma süresi)
+### Test Edilenler
+- ✅ Örnek, çalışma zamanı hataları olmadan çalıştırılabilir
+- ✅ Gerekli çıktı oluşturulur
+- ✅ Başarısızlık durumunda uygun hata işleme
+- ✅ Performans (çalıştırma süresi)
 
 ### Ortam Değişkenleri
 - `FOUNDRY_LOCAL_ALIAS=phi-4-mini` - Test için kullanılacak model
-- `TEST_TIMEOUT=30` - Örnek başına zaman aşımı süresi (saniye)
+- `TEST_TIMEOUT=30` - Örnek başına saniye cinsinden zaman aşımı
 
-### Beklenen Hatalar
-Bazı testler, isteğe bağlı bağımlılıklar yüklenmemişse başarısız olabilir (örneğin, `ragas`, `sentence-transformers`). Şu komutla yükleyin:
+### Beklenen Başarısızlıklar
+İsteğe bağlı bağımlılıklar yüklü değilse bazı testler başarısız olabilir (ör. `ragas`, `sentence-transformers`). Şu komutla yükleyin:
 ```bash
-pip install sentence-transformers ragas datasets
+pip install sentence-transformers ragas==0.4.4 datasets
 ```
 
 ### Çıkış Kodları
-- `0` - Tüm testler başarıyla geçti
+- `0` - Tüm testler başarılı
 - `1` - Bir veya daha fazla test başarısız oldu
 
-## 4. Benchmark Markdown İhracatçısı
+## 4. Karşılaştırma Markdown Dışa Aktarıcısı
 
 Betik: `export_benchmark_markdown.py`
 
-Bir dizi model için tekrarlanabilir bir performans tablosu oluşturur.
+Bir dizi model için yeniden üretilebilir bir performans tablosu oluşturur.
 
 ### Kullanım
 ```powershell
@@ -178,28 +178,30 @@ python Workshop\scripts\export_benchmark_markdown.py --models "qwen2.5-0.5b" --p
 
 ### Çıktılar
 | Dosya | Açıklama |
-|-------|----------|
-| `benchmark_report.md` | Markdown tablosu (ortalama, p95, saniye başına token, isteğe bağlı ilk token) |
-| `benchmark_report.json` | Fark ve geçmiş için ham metrik dizisi |
+|------|-------------|
+| `benchmark_report.md` | Markdown tablosu (ort., p95, belirteçler/sn., isteğe bağlı ilk belirteç) |
+| `benchmark_report.json` | Karşılaştırma ve geçmiş için ham ölçüm dizisi |
 
 ### Seçenekler
-| Bayrak | Açıklama | Varsayılan |
-|-------|----------|-----------|
+| Seçenek | Açıklama | Varsayılan |
+|------|-------------|---------|
 | `--models` | Virgülle ayrılmış model takma adları | (gerekli) |
 | `--prompt` | Her turda kullanılan istem | (gerekli) |
 | `--rounds` | Model başına tur sayısı | 3 |
 | `--output` | Markdown çıktı dosyası | `benchmark_report.md` |
 | `--json` | JSON çıktı dosyası | `benchmark_report.json` |
-| `--fail-on-empty` | Tüm benchmark'lar başarısız olursa sıfır olmayan çıkış | kapalı |
+| `--fail-on-empty` | Tüm karşılaştırmalar başarısız olursa sıfır olmayan çıkış kodu | kapalı |
 
-Ortam değişkeni `BENCH_STREAM=1`, ilk token gecikme ölçümünü ekler.
+Ortam değişkeni `BENCH_STREAM=1` ilk belirteç gecikmesi ölçümünü ekler.
 
 ### Notlar
-- Tutarlı model başlatma ve önbellekleme için `workshop_utils` yeniden kullanılır.
-- Farklı bir çalışma dizininden çalıştırılırsa, betik `workshop_utils`'u bulmak için yol yedeklerini dener.
-- GPU karşılaştırması için: bir kez çalıştırın, CLI yapılandırması aracılığıyla hızlandırmayı etkinleştirin, yeniden çalıştırın ve JSON'u karşılaştırın.
+- Tutarlı model başlatma ve önbelleğe alma için şunu yeniden kullanır: `workshop_utils` tutarlı model başlatma ve önbelleğe alma için.
+- Farklı bir çalışma dizininden çalıştırılırsa betik, dosyanın konumunu bulmak için yedek yolları dener `workshop_utils`.
+- GPU karşılaştırması için: bir kez çalıştırın, CLI yapılandırmasıyla hızlandırmayı etkinleştirin, yeniden çalıştırın ve JSON dosyalarını karşılaştırın.
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

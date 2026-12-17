@@ -1,10 +1,10 @@
-# Çoklu Ajan Orkestrasyon Sistemi - Foundry Local
+# Çoklu Aracı Orkestrasyon Sistemi - Foundry Local
 
-Microsoft Foundry Local tarafından desteklenen, akıllı ajan koordinasyonu, uzmanlaşmış görev dağıtımı ve iş birliğine dayalı problem çözme modellerini sergileyen gelişmiş bir çoklu ajan sistemi.
+Microsoft Foundry Local tarafından desteklenen bu gelişmiş çoklu aracı sistemi; akıllı aracı koordinasyonunu, uzmanlaşmış görev devrini ve iş birliğine dayalı problem çözme örüntülerini gösterir.
 
 ## Genel Bakış
 
-Bu örnek, Foundry Local kullanarak gelişmiş yapay zeka ajan sistemlerinin nasıl oluşturulacağını gösterir ve Microsoft'un işlev çağırma, ajan orkestrasyonu ve iş birliğine dayalı yapay zeka iş akışları için resmi modellerini uygular.
+Bu örnek, Foundry Local kullanarak gelişmiş yapay zekâ aracı sistemlerinin nasıl oluşturulacağını gösterir ve Microsoft'un işlev çağırma, aracı orkestrasyonu ve iş birliğine dayalı yapay zekâ iş akışlarına yönelik resmî örüntülerini uygular.
 
 ## Mimari
 
@@ -33,43 +33,43 @@ Bu örnek, Foundry Local kullanarak gelişmiş yapay zeka ajan sistemlerinin nas
 
 ## Temel Özellikler
 
-### 🤖 **Akıllı Ajan Koordinasyonu**
-- Dinamik görev analizi ve ajan seçimi
+### 🤖 **Akıllı Aracı Koordinasyonu**
+- Dinamik görev analizi ve aracı seçimi
 - Otomatik iş yükü dağıtımı
-- Sonuçların birleştirilmesi ve sentezi
-- Ajanlar arası iletişim protokolleri
+- Sonuçları bir araya getirme ve sentezleme
+- Aracılar arası iletişim protokolleri
 
-### 🔧 **Uzmanlaşmış Ajan Türleri**
-- **Kod Uzmanı**: Programlama, hata ayıklama, kod incelemesi
+### 🔧 **Uzmanlaşmış Aracı Türleri**
+- **Kod Uzmanı**: Programlama, hata ayıklama, kod inceleme
 - **Veri Analisti**: Veri işleme, görselleştirme, içgörüler
 - **Araştırma Asistanı**: Bilgi toplama, özetleme
-- **Yazı Uzmanı**: İçerik oluşturma, düzenleme, dokümantasyon
+- **Yazım Uzmanı**: İçerik oluşturma, düzenleme, belgelendirme
 - **Problem Çözücü**: Karmaşık akıl yürütme, karar verme
 
 ### ⚡ **Gelişmiş İşlev Çağırma**
-- Microsoft Foundry Local işlev çağırma modelleri
+- Microsoft Foundry Local işlev çağırma örüntüleri
 - Tür güvenli araç tanımları
 - Otomatik parametre doğrulama
-- Hata yönetimi ve kurtarma
+- Hata işleme ve kurtarma
 - Araç zincirleme ve bileşim
 
 ### 🎯 **Akıllı Görev Yönlendirme**
-- Niyet sınıflandırması ve analizi
-- Ajan yetenek eşleştirme
+- Amaç sınıflandırması ve analizi
+- Aracı yeteneklerini eşleştirme
 - Yük dengeleme ve optimizasyon
-- Yedekleme ve hata toleransı
+- Geri dönüş ve yedeklilik yönetimi
 
-## Gereksinimler
+## Ön Koşullar
 
 ### Sistem Gereksinimleri
-- **Python**: 3.9+ asyncio desteği ile
-- **Bellek**: Birden fazla ajan için 16GB+ önerilir
-- **Depolama**: Birden fazla model için 15GB+
-- **CPU/GPU**: Çok çekirdekli işlemci, GPU önerilir
+- **Python**: asyncio desteğiyle 3.11–3.13
+- **Bellek**: Birden fazla aracı için 16 GB veya üzeri önerilir
+- **Depolama**: Birden fazla model için 15 GB veya üzeri
+- **CPU/GPU**: Çok çekirdekli işlemci; GPU önerilir
 
 ### Bağımlılıklar
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
 ### Foundry Local Kurulumu
@@ -78,15 +78,12 @@ pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# Download recommended models for agents
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# The SDK resolves, downloads, and loads each selected catalog alias when the sample starts.
 ```
 
 ## Hızlı Başlangıç
 
-### 1. Temel Çoklu Ajan İş Akışı
+### 1. Temel Çoklu Aracı İş Akışı
 ```python
 from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 
@@ -94,8 +91,8 @@ from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 orchestrator = AgentOrchestrator()
 
 # Add specialized agents
-await orchestrator.add_agent(CodeAgent("phi-4-mini"))
-await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
+await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
+await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
 
 # Execute a complex task
 result = await orchestrator.execute_task(
@@ -105,7 +102,7 @@ result = await orchestrator.execute_task(
 print(result.summary)
 ```
 
-### 2. Özel Ajan Oluşturma
+### 2. Özel Aracı Oluşturma
 ```python
 from agentic_system import BaseAgent, tool
 
@@ -208,9 +205,9 @@ orchestrator.register_tools(tools)
     └── test_integration.py    # Integration tests
 ```
 
-## Ajan Türlerine Derinlemesine Bakış
+## Aracı Türlerine Derinlemesine Bakış
 
-### 1. Kod Uzmanı Ajan
+### 1. Kod Uzmanı Aracısı
 ```python
 class CodeAgent(BaseAgent):
     """Expert in programming, debugging, and code review."""
@@ -233,7 +230,7 @@ class CodeAgent(BaseAgent):
         """Perform comprehensive code review."""
 ```
 
-### 2. Araştırma Asistanı Ajan
+### 2. Araştırma Asistanı Aracısı
 ```python
 class ResearchAgent(BaseAgent):
     """Specialized in information gathering and analysis."""
@@ -256,7 +253,7 @@ class ResearchAgent(BaseAgent):
         """Verify factual claims."""
 ```
 
-### 3. Veri Analizi Ajanı
+### 3. Veri Analizi Aracısı
 ```python
 class DataAgent(BaseAgent):
     """Expert in data processing and analysis."""
@@ -279,7 +276,7 @@ class DataAgent(BaseAgent):
         """Perform statistical tests."""
 ```
 
-## Orkestrasyon Modelleri
+## Orkestrasyon Örüntüleri
 
 ### 1. Sıralı İş Akışı
 ```python
@@ -306,7 +303,7 @@ results = await orchestrator.execute_parallel(parallel_tasks)
 synthesized = await orchestrator.synthesize_results(results)
 ```
 
-### 3. Dinamik Ajan Seçimi
+### 3. Dinamik Aracı Seçimi
 ```python
 # Automatic agent selection based on task analysis
 task = "Create a machine learning model to predict customer churn"
@@ -320,7 +317,7 @@ result = await orchestrator.execute_with_agents(task, selected_agents)
 
 ## İşlev Çağırma Entegrasyonu
 
-### Microsoft Foundry Local Modelleri
+### Microsoft Foundry Local Örüntüleri
 ```python
 # Define tools following Microsoft's function calling schema
 def define_foundry_tools():
@@ -355,24 +352,36 @@ def define_foundry_tools():
     ]
 
 # Integration with Foundry Local
+from foundry_local_sdk import Configuration, FoundryLocalManager
+
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-09"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+
 async def setup_function_calling():
     tools = define_foundry_tools()
     
-    # Configure Foundry Local for function calling
-    client = openai.OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
+    # Use the resolved variant ID for OpenAI-compatible requests.
+    client = openai.AsyncOpenAI(
+        base_url=f"{manager.urls[0]}/v1",
+        api_key="none"
     )
     
     # Use tools in conversation
     response = await client.chat.completions.create(
-        model=manager.get_model_info("phi-4-mini").id,
+        model=model.id,
         messages=[
             {"role": "user", "content": "Analyze this Python code for quality issues"}
         ],
         tools=[{"type": "function", "function": tool} for tool in tools],
         tool_choice="auto"
     )
+    await client.close()
+
+# After all calls finish: manager.stop_web_service(); model.unload(); manager.close()
 ```
 
 ## Gelişmiş Koordinasyon Özellikleri
@@ -424,20 +433,20 @@ class QualityController:
 
 ## Performans Optimizasyonu
 
-### 1. Model Yük Dengeleme
+### 1. Model Yükü Dengeleme
 ```python
 # Distribute models across agents for optimal resource usage
 model_allocation = {
-    "code_tasks": "phi-4-mini",
-    "research_tasks": "qwen2.5-coder-0.5b", 
+    "code_tasks": "qwen3-0.6b",
+    "research_tasks": "qwen2.5-0.5b",
     "analysis_tasks": "phi-3.5-mini",
-    "general_tasks": "phi-4-mini"
+    "general_tasks": "qwen3-0.6b"
 }
 
 orchestrator.configure_model_allocation(model_allocation)
 ```
 
-### 2. Önbellekleme ve Bellek Yönetimi
+### 2. Önbelleğe Alma ve Bellek
 ```python
 # Implement intelligent caching
 cache_config = {
@@ -472,8 +481,8 @@ async def software_development_workflow():
     
     # Initialize orchestrator with specialized agents
     orchestrator = AgentOrchestrator()
-    await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
-    await orchestrator.add_agent(CodeAgent("phi-4-mini"))
+    await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
+    await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
     await orchestrator.add_agent(DataAgent("phi-3.5-mini"))
     
     # Define the development task
@@ -557,18 +566,18 @@ async def collaborative_problem_solving():
 
 ## Yapılandırma ve Özelleştirme
 
-### Ajan Yapılandırması
+### Aracı Yapılandırması
 ```python
 # Configure individual agents
 agent_configs = {
     "CodeAgent": {
-        "model": "phi-4-mini",
+        "model": "qwen3-0.6b",
         "temperature": 0.3,
         "max_tokens": 2000,
         "specialization_level": "expert"
     },
     "ResearchAgent": {
-        "model": "qwen2.5-coder-0.5b",
+        "model": "qwen2.5-0.5b",
         "temperature": 0.7,
         "max_tokens": 1500,
         "research_depth": "comprehensive"
@@ -613,7 +622,7 @@ print(f"Success Rate: {metrics.success_rate}%")
 print(f"Agent Utilization: {metrics.agent_utilization}")
 ```
 
-### Kalite Metrikleri
+### Kalite Ölçütleri
 ```python
 # Track output quality
 quality_report = await orchestrator.generate_quality_report()
@@ -622,48 +631,52 @@ print(f"Factual Accuracy: {quality_report.accuracy_score}")
 print(f"Completeness: {quality_report.completeness_score}")
 ```
 
-## Öğrenim Çıktıları
+## Öğrenme Hedefleri
 
-Bu örneği tamamladıktan sonra şunları anlayacaksınız:
+Bu örneği tamamladıktan sonra şunları öğreneceksiniz:
 
-1. **Çoklu Ajan Sistem Mimarisi**
-   - Ajan koordinasyon modelleri
+1. **Çoklu Aracı Sistemi Mimarisi**
+   - Aracı koordinasyon örüntüleri
    - Görev dağıtım stratejileri
-   - Sonuç sentezi teknikleri
-   - Ajanlar arasında bağlam yönetimi
+   - Sonuç sentezleme teknikleri
+   - Aracılar arasında bağlam yönetimi
 
 2. **Microsoft Foundry Local Entegrasyonu**
    - İşlev çağırma uygulaması
-   - Araç entegrasyon modelleri
+   - Araç entegrasyonu örüntüleri
    - Çoklu model orkestrasyonu
    - Performans optimizasyonu
 
-3. **Gelişmiş Yapay Zeka Orkestrasyonu**
+3. **Gelişmiş Yapay Zekâ Orkestrasyonu**
    - İş akışı tasarımı ve yürütme
    - Kalite güvencesi mekanizmaları
-   - Hata yönetimi ve kurtarma
-   - Ölçeklenebilirlik hususları
+   - Hata işleme ve kurtarma
+   - Ölçeklenebilirlik konuları
 
 4. **Üretim Sistemi Tasarımı**
    - İzleme ve analitik
    - Yapılandırma yönetimi
-   - Güvenlik en iyi uygulamaları
-   - Performans ayarları
+   - Güvenlik için en iyi uygulamalar
+   - Performans ayarı
 
 ## Sonraki Adımlar
 
-- **Örnek 10**: Foundry Local ile Araç Entegrasyonu
-- **İleri Konular**: Özel ajan geliştirme
-- **Ölçekleme**: Dağıtılmış ajan sistemleri
+- **Örnek 10**: Araç Entegrasyonu olarak Foundry Local
+- **İleri Konular**: Özel aracı geliştirme
+- **Ölçeklendirme**: Dağıtık aracı sistemleri
 - **Entegrasyon**: Kurumsal iş akışı entegrasyonu
 
 ## Katkıda Bulunma
 
-Katkı talimatları için ana depo yönergelerine bakın.
+Katkıda bulunma yönergeleri için ana depodaki yönergelere bakın.
 
 ## Lisans
 
-Bu örnek, Microsoft Foundry Local projesiyle aynı lisansı takip eder.
+Bu örnek, Microsoft Foundry Local projesiyle aynı lisansa tabidir.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

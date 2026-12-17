@@ -1,13 +1,21 @@
+<!-- BEGIN MICROSOFT SECURITY.MD V1.0.0 BLOCK -->
+
 ## Güvenlik
 
-Microsoft, yazılım ürünleri ve hizmetlerinin güvenliğini ciddiye alır; bu, GitHub organizasyonlarımızdaki tüm kaynak kodu depolarını da kapsar.
+Microsoft, yazılım ürün ve hizmetlerimizin güvenliğini ciddiye alır; buna
+GitHub kuruluşlarımızdaki tüm kaynak kod depoları da dahildir.
 
-**Lütfen güvenlik açıklarını GitHub'daki herkese açık sorunlar üzerinden bildirmeyin.**
+**Lütfen güvenlik açıklarını herkese açık GitHub issue'ları üzerinden bildirmeyin.**
 
-Güvenlik raporlama bilgileri, konumlar, iletişim bilgileri ve politikalar için Microsoft depoları hakkındaki en son yönergeleri şu adreste inceleyin:  
+Güvenlik bildirimlerine ilişkin bilgiler, konumlar, iletişim bilgileri ve ilkeler için,
+lütfen Microsoft depoları için en güncel yönergeleri şu adreste inceleyin
 [https://aka.ms/SECURITY.md](https://aka.ms/SECURITY.md).
+
+<!-- END MICROSOFT SECURITY.MD BLOCK -->
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

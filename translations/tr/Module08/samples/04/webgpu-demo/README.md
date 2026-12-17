@@ -1,19 +1,19 @@
-# WebGPU + ONNX Runtime Demo
+# WebGPU + ONNX Runtime Demosu
 
-Bu demo, AI modellerini doğrudan tarayıcıda WebGPU donanım hızlandırması ve ONNX Runtime Web kullanarak çalıştırmayı gösterir.
+Bu demo, donanım hızlandırması için WebGPU kullanarak yapay zekâ modellerinin doğrudan tarayıcıda nasıl çalıştırılacağını gösterir.
 
-## Bu Demo Ne Gösteriyor?
+## Bu Demoda Gösterilenler
 
-- **Tarayıcı Tabanlı AI**: Modelleri tamamen tarayıcıda çalıştırır
-- **WebGPU Hızlandırma**: Donanım destekli çıkarım (mümkün olduğunda)
-- **Gizlilik Öncelikli**: Veriler cihazınızdan dışarı çıkmaz
-- **Kurulum Gerektirmez**: Uyumlu herhangi bir tarayıcıda çalışır
-- **Sorunsuz Geri Dönüş**: WebGPU yoksa CPU'ya geçiş yapar
+- **Tarayıcı tabanlı yapay zekâ**: Modelleri tamamen tarayıcıda çalıştırma
+- **WebGPU hızlandırması**: Kullanılabilir olduğunda donanım hızlandırmalı çıkarım
+- **Gizlilik öncelikli**: Cihazınızdan hiçbir veri çıkmaz
+- **Kurulum gerekmez**: Uyumlu tüm tarayıcılarda çalışır
+- **Sorunsuz geri dönüş**: WebGPU kullanılamıyorsa CPU'ya geçer
 
 ## Gereksinimler
 
-**Tarayıcı Uyumluluğu:**
-- WebGPU etkinleştirilmiş Chrome/Edge 113+
+**Tarayıcı uyumluluğu:**
+- Chrome/WebGPU etkinleştirilmiş Edge 113+
 - WebGPU durumunu kontrol edin: `chrome://gpu`
 - WebGPU'yu etkinleştirin: `chrome://flags/#enable-unsafe-webgpu`
 
@@ -33,81 +33,85 @@ python -m http.server 5173
 
 ### Seçenek 2: VS Code Live Server
 
-1. VS Code'da "Live Server" uzantısını yükleyin
-2. `index.html` dosyasına sağ tıklayın → "Open with Live Server"
+1. VS Code'da "Live Server" eklentisini yükleyin
+2. Sağ tıklayın `index.html` → "Live Server ile aç"
 3. Demo tarayıcıda otomatik olarak açılır
 
-## Göreceğiniz Şeyler
+## Görecekleriniz
 
-1. **WebGPU Algılama**: Tarayıcı uyumluluğunu kontrol eder
-2. **Model Yükleme**: MNIST sınıflandırıcıyı indirir ve başlatır
-3. **Çıkarım Çalıştırma**: Örnek veri üzerinde tahmin yapar
-4. **Performans Metrikleri**: Yükleme süresi ve çıkarım hızını gösterir
-5. **Sonuç Gösterimi**: Tahmin güveni ve ham çıktılar
+1. **WebGPU algılama**: Tarayıcı uyumluluğunu kontrol eder
+2. **Model yükleme**: MNIST sınıflandırıcısını indirir ve başlatır
+3. **Çıkarım yürütme**: Örnek veriler üzerinde tahmin yapar
+4. **Performans ölçümleri**: Yükleme süresini ve çıkarım hızını gösterir
+5. **Sonuçların görüntülenmesi**: Tahmin güven skoru ve ham çıktılar
 
 ## Beklenen Performans
 
-| Çalıştırma Sağlayıcı | Model Yükleme | Çıkarım | Notlar |
+| Yürütme sağlayıcısı | Model yükleme | Çıkarım | Notlar |
 |-------------------|------------|-----------|-------|
-| **WebGPU** | ~2-5s | ~10-50ms | Donanım hızlandırmalı |
-| **CPU (WASM)** | ~2-5s | ~50-200ms | Yazılım geri dönüşü |
+| **WebGPU** | ~2-5 sn | ~10-50 ms | Donanım hızlandırmalı |
+| **CPU (WASM)** | ~2-5 sn | ~50-200 ms | Yazılım geri dönüşü |
 
 ## Sorun Giderme
 
 **WebGPU Kullanılamıyor:**
-- Chrome/Edge 113+ sürümüne güncelleyin
-- `chrome://flags` altında WebGPU'yu etkinleştirin
-- GPU sürücülerinizin güncel olduğundan emin olun
-- Demo otomatik olarak CPU'ya geçiş yapar
+- Chrome'u güncelleyin/Edge 113+
+- WebGPU'yu etkinleştirin: `chrome://flags`
+- GPU sürücülerinin güncel olduğunu kontrol edin
+- Demo otomatik olarak CPU'ya geçer
 
 **Yükleme Hataları:**
-- HTTP üzerinden sunulduğundan emin olun (file:// değil)
-- Model indirme için ağ bağlantısını kontrol edin
-- ONNX modelini engelleyen CORS olmadığından emin olun
+- HTTP üzerinden sunulduğundan emin olun (file: değil//)
+- Modelin indirilmesi için ağ bağlantısını kontrol edin
+- CORS'un ONNX modelini engellemediğini doğrulayın
 
 **Performans Sorunları:**
-- WebGPU, CPU'ya göre önemli bir hız artışı sağlar
-- İlk çalıştırma model indirme nedeniyle daha yavaş olabilir
-- Sonraki çalıştırmalar tarayıcı önbelleğini kullanır
+- WebGPU, CPU'ya kıyasla önemli ölçüde hız sağlar
+- Modelin indirilmesi nedeniyle ilk çalıştırma daha yavaş olabilir
+- Sonraki çalıştırmalarda tarayıcı önbelleği kullanılır
 
 ## Foundry Local ile Entegrasyon
 
-Bu WebGPU demosu, Foundry Local ile şu özellikleri gösterir:
+Bu WebGPU demosu, aşağıdakileri göstererek Foundry Local'ı tamamlar:
 
-- **İstemci tarafı çıkarım** için maksimum gizlilik
-- **Çevrimdışı yetenekler** internet olmadığında  
-- **Edge dağıtımı** kaynak kısıtlı ortamlar için
-- **Hibrit mimariler** yerel ve sunucu çıkarımını birleştirir
+- **İstemci tarafında çıkarım** en üst düzey gizlilik için
+- **Çevrimdışı çalışma olanağı** internet olmadığında  
+- **Uç dağıtım** kaynakları kısıtlı ortamlar için
+- **Hibrit mimariler** yerel ve sunucu tarafı çıkarımı birleştiren
 
-Üretim uygulamaları için şunları düşünün:
-- Sunucu tarafı çıkarım için Foundry Local kullanın
+Üretim uygulamaları için şunları değerlendirin:
+- Sunucu tarafı çıkarım için Foundry Local'ı kullanın
 - İstemci tarafı ön işleme/son işleme için WebGPU kullanın
 - Yerel/uzak çıkarım arasında akıllı yönlendirme uygulayın
 
-## Teknik Detaylar
+## Teknik Ayrıntılar
 
 **Kullanılan Model:**
-- MNIST rakam sınıflandırıcı (ONNX formatında)
-- Girdi: 28x28 gri tonlama görüntüler
+- MNIST rakam sınıflandırıcısı (ONNX biçimi)
+- Girdi: 28x28 gri tonlamalı görüntüler
 - Çıktı: 10 sınıflı olasılık dağılımı
-- Boyut: ~500KB (hızlı indirme)
+- Boyut: ~500 KB (hızlı indirme)
 
 **ONNX Runtime Web:**
-- GPU hızlandırma için WebGPU çalıştırma sağlayıcısı
-- CPU geri dönüşü için WASM çalıştırma sağlayıcısı
+- GPU hızlandırması için WebGPU yürütme sağlayıcısı
+- CPU geri dönüşü için WASM yürütme sağlayıcısı
 - Otomatik optimizasyon ve grafik optimizasyonu
 
 **Tarayıcı API'leri:**
-- Donanım erişimi için WebGPU
-- Arka plan işlemleri için Web Workers (gelecekteki geliştirme)
+- Donanıma erişim için WebGPU
+- Arka plan işlemleri için Web Workers (gelecekte iyileştirme)
 - Verimli hesaplama için WebAssembly
 
 ## Sonraki Adımlar
 
 - Özel ONNX modelleriyle deneyin
-- Gerçek görüntü yükleme ve sınıflandırma ekleyin
-- Daha büyük modeller için akış çıkarımı ekleyin
-- Kamera/mikrofon girişleriyle entegrasyon yapın
+- Gerçek görüntü yükleme ve sınıflandırma özelliğini uygulayın
+- Daha büyük modeller için akışlı çıkarım ekleyin
+- Kamera/ve mikrofon girişini entegre edin
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

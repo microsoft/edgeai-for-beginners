@@ -27,7 +27,7 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 macOS / Linux:
@@ -35,14 +35,13 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 macOS'tan bir Windows ana hizmetine karşı karşılaştırma yaparken ayarlayın:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-
 
 ## Demo Akışı (30 dakika)
 
@@ -53,25 +52,23 @@ export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
 foundry model list
 
 # Download a set of comparison targets
-foundry model download mistral-7b
-foundry model download gemma-2-2b
+foundry model download mistral-7b-v0.2
+foundry model download qwen3-1.7b
 foundry model download qwen2.5-0.5b
 
 # Verify cache
 foundry cache list
 ```
 
-
 ### 2. Çalıştır & Hızlı Test (5 dakika)
 
 ```powershell
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-0.5b --prompt "List three benefits of local inference."
+foundry run qwen2.5-0.5b
+foundry complete qwen2.5-0.5b "List three benefits of local inference."
 
-foundry model run mistral-7b
-foundry model run mistral-7b --prompt "Explain retrieval augmented generation in one paragraph."
+foundry run mistral-7b-v0.2
+foundry complete mistral-7b-v0.2 "Explain retrieval augmented generation in one paragraph."
 ```
-
 
 ### 3. Karşılaştırma Scripti (8 dakika)
 
@@ -89,14 +86,14 @@ from openai import OpenAI
 
 MODELS = [
     "qwen2.5-0.5b",
-    "gemma-2-2b",
-    "mistral-7b",
+    "qwen3-1.7b",
+    "mistral-7b-v0.2",
 ]
 
 PROMPT = "Explain the principle of retrieval augmented generation in 2 sentences."
 ROUNDS = 3
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def run_round(model: str):
     start = time.time()
@@ -145,7 +142,6 @@ if __name__ == "__main__":
 python samples/03-oss-models/benchmark_models.py
 ```
 
-
 ### 4. Performans Karşılaştırması (5 dakika)
 
 Ticaretler hakkında konuşun: yükleme süresi, bellek kullanımı (Görev Yöneticisi / `nvidia-smi` / OS kaynak monitörünü gözlemleyin), çıktı kalitesi ve hız. Python karşılaştırma scriptini (Oturum 3) gecikme ve throughput için kullanın; GPU hızlandırmayı etkinleştirdikten sonra tekrarlayın.
@@ -166,8 +162,8 @@ Mevcut örneği şu şekilde geliştirin:
 
 ```powershell
 foundry cache list
-foundry model run qwen2.5-0.5b
-curl http://localhost:5273/v1/models
+foundry run qwen2.5-0.5b
+curl http://localhost:<port>/v1/models
 ```
 
 Tüm hedef modeller görünmeli ve bir test sohbet isteğine yanıt vermelidir.
@@ -179,11 +175,9 @@ Tüm hedef modeller görünmeli ve bir test sohbet isteğine yanıt vermelidir.
 | `samples/session03/benchmark_oss_models.py` / `notebooks/session03_benchmark_oss_models.ipynb` | Gömülü özetleyici için varsayılan SLM seçen Edge platform ekibi | Aday modeller arasında gecikme + p95 + token/sn karşılaştırması üretin | Inline `PROMPT` var + ortam `BENCH_MODELS` listesi |
 
 ### Senaryo Anlatımı
-
 Ürün mühendisliği, çevrimdışı toplantı notları özelliği için varsayılan hafif bir özetleme modeli seçmelidir. Sabit bir prompt seti (aşağıdaki örneğe bakın) üzerinden kontrollü deterministik karşılaştırmalar (temperature=0) yaparlar ve GPU hızlandırma ile ve olmadan gecikme + throughput metriklerini toplarlar.
 
 ### Örnek Prompt Set JSON (genişletilebilir)
-
 ```json
 [
     "Explain the principle of retrieval augmented generation in 2 sentences.",
@@ -224,11 +218,11 @@ https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
 ## Sorun Giderme
 
-| Sorun | Sebep | Çözüm |
+| Sorun | Neden | Çözüm |
 |-------|-------|-----|
-| mistral-7b'de OOM | Yetersiz RAM/GPU | Diğer modelleri durdurun; daha küçük bir varyant deneyin |
-| İlk yanıt yavaş | Soğuk yükleme | Hafif bir prompt ile periyodik olarak sıcak tutun |
-| İndirme duraklıyor | Ağ kararsızlığı | Tekrar deneyin; yoğun olmayan saatlerde önceden indirin |
+| mistral-7b-v0.2'de bellek yetersizliği | Yetersiz RAM/GPU | Diğer modelleri durdurun; daha küçük bir sürümü deneyin |
+| İlk yanıt yavaş | Soğuk yükleme | Düzenli aralıklarla hafif bir istem göndererek modeli hazır tutun |
+| İndirme takılıyor | Ağ kararsızlığı | Yeniden deneyin; yoğun olmayan saatlerde önceden indirin |
 
 ## Referanslar
 
@@ -264,7 +258,6 @@ with open("benchmark_report.md", "w") as f:
                 f.write(f"|{row['alias']}|{row['latency_avg']:.2f}|{row['latency_p95']:.2f}|{(row.get('tokens_per_sec_avg') or 0):.1f}|\n")
 ```
 
-
 #### Deterministik Prompt Seti Örneği
 
 ```json
@@ -280,6 +273,6 @@ Karşılaştırılabilir metrikler için rastgele promptlar yerine statik listey
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çeviriler hata veya yanlışlıklar içerebilir. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalardan sorumlu değiliz.
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

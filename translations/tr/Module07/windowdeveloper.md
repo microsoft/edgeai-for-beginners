@@ -1,113 +1,113 @@
-# Windows Edge AI Geliştirme Rehberi
+# Windows Edge AI Geliştirme Kılavuzu
 
 ## Giriş
 
-Windows Edge AI Geliştirmeye hoş geldiniz - Microsoft'un Windows AI Foundry platformunu kullanarak cihaz üzerindeki yapay zekanın gücünü kullanan akıllı uygulamalar oluşturmanız için kapsamlı rehberiniz. Bu rehber, uygulamalarına en yeni Edge AI yeteneklerini entegre etmek isteyen ve Windows donanım hızlandırmasının tüm yelpazesinden yararlanmak isteyen Windows geliştiricileri için özel olarak tasarlanmıştır.
+Windows Edge AI Geliştirme'ye hoş geldiniz. Bu kapsamlı kılavuz, Microsoft'un Windows AI Foundry platformunu kullanarak cihaz üzerinde yapay zekânın gücünden yararlanan akıllı uygulamalar oluşturmanıza yardımcı olur. Bu kılavuz, Windows donanım hızlandırmasının tüm olanaklarından yararlanırken en yeni uç yapay zekâ özelliklerini uygulamalarına entegre etmek isteyen Windows geliştiricileri için özel olarak hazırlanmıştır.
 
-### Windows AI Avantajı
+### Windows AI'ın Avantajı
 
-Windows AI Foundry, model seçimi ve ince ayardan CPU, GPU, NPU ve hibrit bulut mimarileri arasında optimizasyon ve dağıtıma kadar tam AI geliştirici yaşam döngüsünü destekleyen birleşik, güvenilir ve güvenli bir platformu temsil eder. Bu platform, AI geliştirmeyi demokratikleştirir ve şunları sağlar:
+Windows AI Foundry; model seçiminden ve ince ayardan optimizasyona ve CPU, GPU, NPU ile hibrit bulut mimarilerinde dağıtıma kadar yapay zekâ geliştirmenin tüm yaşam döngüsünü destekleyen birleşik, güvenilir ve güvenli bir platformdur. Platform, şu olanakları sağlayarak yapay zekâ geliştirmeyi herkes için erişilebilir hâle getirir:
 
-- **Donanım Soyutlama**: AMD, Intel, NVIDIA ve Qualcomm silikonları arasında sorunsuz dağıtım
-- **Cihaz Üzerinde Zekâ**: Gizliliği koruyan, tamamen yerel donanım üzerinde çalışan AI
+- **Donanım Soyutlaması**: AMD, Intel, NVIDIA ve Qualcomm yongalarında sorunsuz dağıtım
+- **Cihaz Üzerinde Zekâ**: Tamamen yerel donanımda çalışan, gizliliği koruyan yapay zekâ
 - **Optimize Edilmiş Performans**: Windows donanım yapılandırmaları için önceden optimize edilmiş modeller
-- **Kurumsal Hazır**: Üretim düzeyi güvenlik ve uyumluluk özellikleri
+- **Kurumsal Kullanıma Hazır**: Üretim düzeyinde güvenlik ve uyumluluk özellikleri
 
 ### Windows ML 
-Windows Makine Öğrenimi (ML), C#, C++ ve Python geliştiricilerinin, farklı donanımlar (CPU'lar, GPU'lar, NPU'lar) için otomatik yürütücü yönetimi ile ONNX Runtime aracılığıyla Windows PC'lerde yerel olarak ONNX AI modellerini çalıştırmalarını sağlar. [ONNX Runtime](https://onnxruntime.ai/docs/) PyTorch, Tensorflow/Keras, TFLite, scikit-learn ve diğer çerçevelerden modellerle kullanılabilir.
+Windows Machine Learning (ML) C#, C++ ve Python geliştiricilerinin ONNX Runtime aracılığıyla ONNX yapay zekâ modellerini Windows bilgisayarlarda yerel olarak çalıştırmasını sağlar ve farklı donanımlar için yürütme sağlayıcılarını otomatik olarak yönetir (CPU'lar, GPU'lar, NPU'lar). [ONNX Runtime](https://onnxruntime.ai/docs/) PyTorch, Tensorflow/Keras, TFLite, scikit-learn ve diğer çerçevelerden modellerle kullanılabilir.
 
 
-![WindowsML Cihaz üzerinde çalışan bir ONNX modelinin Windows ML aracılığıyla NPU'lara, GPU'lara ve CPU'lara ulaştığını gösteren bir diyagram.](https://learn.microsoft.com/en-us/windows/ai/images/winml-diagram.png)
+![WindowsML: Bir ONNX modelinin Windows ML'den geçerek NPU'lara, GPU'lara ve CPU'lara ulaştığını gösteren şema.](https://learn.microsoft.com/en-us/windows/ai/images/winml-diagram.png)
 
-Windows ML, ONNX Runtime'ın Windows çapında paylaşılan bir kopyasını ve yürütücü sağlayıcıları (EP'ler) dinamik olarak indirme yeteneğini sağlar.
+Windows ML, Windows genelinde paylaşılan bir ONNX Runtime kopyası ve yürütme sağlayıcılarını dinamik olarak indirme olanağı sunar (EP'ler).
 
-### Neden Edge AI için Windows?
+### Uç Yapay Zekâ için Neden Windows?
 
 **Evrensel Donanım Desteği**
-Windows ML, tüm Windows ekosisteminde otomatik donanım optimizasyonu sunar, böylece AI uygulamalarınız altta yatan silikon mimarisinden bağımsız olarak en iyi performansı gösterir.
+Windows ML, tüm Windows ekosisteminde donanımı otomatik olarak optimize ederek yapay zekâ uygulamalarınızın, altında yatan yonga mimarisinden bağımsız olarak en iyi performansı göstermesini sağlar.
 
-**Entegre AI Çalışma Zamanı**
-Yerleşik Windows ML çıkarım motoru, karmaşık kurulum gereksinimlerini ortadan kaldırır ve geliştiricilerin altyapı kaygıları yerine uygulama mantığına odaklanmasını sağlar.
+**Tümleşik Yapay Zekâ Çalışma Zamanı**
+Yerleşik Windows ML çıkarım altyapısı, karmaşık kurulum gereksinimlerini ortadan kaldırarak geliştiricilerin altyapı sorunları yerine uygulama mantığına odaklanmasını sağlar.
 
-**Copilot+ PC Optimizasyonu**
-Özel olarak Sinirsel İşleme Birimleri (NPU'lar) ile donatılmış yeni nesil Windows cihazları için tasarlanmış özel API'ler, watt başına olağanüstü performans sunar.
+**Copilot+ PC'ler için Optimizasyon**
+Özel Nöral İşlem Birimlerine sahip yeni nesil Windows cihazları için özel olarak tasarlanmış API'ler (NPU'lar) watt başına olağanüstü performans sunar.
 
 **Geliştirici Ekosistemi**
-Visual Studio entegrasyonu, kapsamlı dokümantasyon ve geliştirme döngülerini hızlandıran örnek uygulamalar dahil zengin araçlar.
+Visual Studio tümleştirmesi, kapsamlı belgeler ve geliştirme döngülerini hızlandıran örnek uygulamalar dâhil zengin araçlar.
 
 ## Öğrenme Hedefleri
 
-Bu Windows Edge AI geliştirme rehberini tamamlayarak, Windows platformunda üretime hazır AI uygulamaları oluşturmak için temel becerilere hakim olacaksınız.
+Bu Windows Edge AI geliştirme kılavuzunu tamamlayarak Windows platformunda üretime hazır yapay zekâ uygulamaları oluşturmak için gereken temel becerilerde uzmanlaşacaksınız.
 
-### Temel Teknik Yeterlilikler
+### Temel Teknik Yetkinlikler
 
-**Windows AI Foundry Ustalığı**
-- Windows AI Foundry platformunun mimarisini ve bileşenlerini anlayın
-- Windows ekosistemindeki tam AI geliştirme yaşam döngüsünde gezinme
-- Cihaz üzerindeki AI uygulamaları için güvenlik en iyi uygulamalarını uygulama
-- Farklı Windows donanım yapılandırmaları için uygulamaları optimize etme
+**Windows AI Foundry'de Uzmanlaşma**
+- Windows AI Foundry platformunun mimarisini ve bileşenlerini anlama
+- Windows ekosisteminde yapay zekâ geliştirme yaşam döngüsünün tüm aşamalarında ilerleme
+- Cihaz üzerindeki yapay zekâ uygulamaları için güvenlik en iyi uygulamalarını hayata geçirme
+- Uygulamaları farklı Windows donanım yapılandırmaları için optimize etme
 
-**API Entegrasyonu Uzmanlığı**
-- Metin, görsel ve multimodal uygulamalar için Windows AI API'lerini ustaca kullanma
-- Metin üretimi ve muhakeme için Phi Silica dil modeli entegrasyonunu uygulama
-- Yerleşik görüntü işleme API'leriyle bilgisayarla görme yetenekleri dağıtma
-- LoRA (Düşük Dereceli Uyarlama) teknikleriyle önceden eğitilmiş modelleri özelleştirme
+**API Tümleştirme Uzmanlığı**
+- Metin, görüntü ve çok modlu uygulamalar için Windows AI API'lerinde uzmanlaşma
+- Metin oluşturma ve akıl yürütme için Phi Silica dil modeli tümleştirmesini uygulama
+- Yerleşik görüntü işleme API'lerini kullanarak bilgisayarlı görü özelliklerini dağıtma
+- LoRA kullanarak önceden eğitilmiş modelleri özelleştirme (Düşük Dereceli Uyarlama) teknikleri
 
-**Foundry Yerel Uygulama**
-- Foundry Local CLI kullanarak açık kaynak dil modellerini inceleyin, değerlendirin ve dağıtın
-- Yerel dağıtım için model optimizasyonu ve kantlaştırmayı anlayın
-- İnternet bağlantısı olmadan çalışan çevrimdışı AI özelliklerini uygulayın
-- Üretim ortamlarında model yaşam döngülerini ve güncellemelerini yönetin
+**Foundry Local Uygulaması**
+- Foundry Local CLI kullanarak açık kaynaklı dil modellerini keşfetme, değerlendirme ve dağıtma
+- Yerel dağıtım için model optimizasyonunu ve nicelemeyi anlama
+- İnternet bağlantısı olmadan çalışan çevrimdışı yapay zekâ özelliklerini uygulama
+- Üretim ortamlarında model yaşam döngülerini ve güncellemelerini yönetme
 
 **Windows ML Dağıtımı**
-- Özel ONNX modellerini Windows uygulamalarına Windows ML kullanarak getirin
-- CPU, GPU ve NPU mimarileri arasında otomatik donanım hızlandırmasından yararlanın
-- Optimal kaynak kullanımıyla gerçek zamanlı çıkarım uygulayın
-- Çeşitli Windows cihaz kategorileri için ölçeklenebilir AI uygulamaları tasarlayın
+- Windows ML kullanarak özel ONNX modellerini Windows uygulamalarına ekleme
+- CPU, GPU ve NPU mimarilerinde otomatik donanım hızlandırmasından yararlanma
+- Kaynakları en iyi şekilde kullanarak gerçek zamanlı çıkarım uygulama
+- Farklı Windows cihaz kategorileri için ölçeklenebilir yapay zekâ uygulamaları tasarlama
 
 ### Uygulama Geliştirme Becerileri
 
 **Çapraz Platform Windows Geliştirme**
-- Evrensel Windows dağıtımı için .NET MAUI kullanarak AI destekli uygulamalar oluşturun
-- Win32, UWP ve İlerleyen Web Uygulamalarına AI yetenekleri entegre edin
-- AI işlem durumlarına uyum sağlayan duyarlı kullanıcı arayüzü tasarımları uygulayın
-- Asenkron AI işlemlerini uygun kullanıcı deneyimi desenleri ile yönetin
+- Evrensel Windows dağıtımı için .NET MAUI kullanarak yapay zekâ destekli uygulamalar oluşturma
+- Yapay zekâ özelliklerini Win32, UWP ve aşamalı web uygulamalarına entegre etme
+- Yapay zekâ işleme durumlarına uyum sağlayan duyarlı kullanıcı arabirimleri tasarlama
+- Asenkron yapay zekâ işlemlerini uygun kullanıcı deneyimi örüntüleriyle yönetme
 
 **Performans Optimizasyonu**
-- Farklı donanım yapılandırmalarında AI çıkarım performansını profilleyin ve optimize edin
-- Büyük dil modelleri için verimli bellek yönetimi uygulayın
-- Mevcut donanım yeteneklerine göre düzgün şekilde düşen uygulamalar tasarlayın
-- Sık kullanılan AI işlemleri için önbellekleme stratejileri uygulayın
+- Farklı donanım yapılandırmalarında yapay zekâ çıkarım performansını profilleme ve optimize etme
+- Büyük dil modelleri için verimli bellek yönetimi uygulama
+- Kullanılabilir donanım özelliklerine göre uygun şekilde basitleşen uygulamalar tasarlama
+- Sık kullanılan yapay zekâ işlemleri için önbelleğe alma stratejileri uygulama
 
 **Üretime Hazırlık**
-- Kapsamlı hata işleme ve yedekleme mekanizmaları uygulayın
-- AI uygulama performansı için telemetri ve izleme tasarlayın
-- Yerel AI model depolama ve yürütme için güvenlik en iyi uygulamalarını uygulayın
-- Kurumsal ve tüketici uygulamaları için dağıtım stratejileri planlayın
+- Kapsamlı hata işleme ve geri dönüş mekanizmaları uygulama
+- Yapay zekâ uygulamalarının performansı için telemetri ve izleme tasarlama
+- Yerel yapay zekâ modeli depolama ve yürütme için güvenlik en iyi uygulamalarını uygulama
+- Kurumsal ve tüketici uygulamaları için dağıtım stratejileri planlama
 
-### İş ve Stratejik Anlayış
+### İş ve Strateji Anlayışı
 
-**AI Uygulama Mimarisi**
-- Yerel ve bulut AI işlemleri arasında optimizasyon sağlayan hibrit mimariler tasarlayın
-- Model boyutu, doğruluk ve çıkarım hızı arasında ticari kararları değerlendirin
-- Gizliliği korurken zekâ sağlayan veri akış mimarilerini planlayın
-- Kullanıcı talepleriyle ölçeklenen maliyet-etkin AI çözümleri uygulayın
+**Yapay Zekâ Uygulama Mimarisi**
+- Yerel ve bulut yapay zekâ işlemleri arasında en uygun dengeyi sağlayan hibrit mimariler tasarlama
+- Model boyutu, doğruluk ve çıkarım hızı arasındaki ödünleşimleri değerlendirme
+- Gizliliği korurken zekâ özellikleri sunan veri akışı mimarileri planlama
+- Kullanıcı talepleriyle ölçeklenen, uygun maliyetli yapay zekâ çözümleri uygulama
 
-**Pazar Konumlandırması**
-- Windows'a özgü AI uygulamalarının rekabet avantajlarını anlayın
-- Cihaz üzerindeki AI'nın üstün kullanıcı deneyimleri sunduğu kullanım durumlarını belirleyin
-- AI geliştirilmiş Windows uygulamaları için pazara giriş stratejileri geliştirin
-- Uygulamaları Windows ekosistemi avantajlarından yararlanacak şekilde konumlandırın
+**Pazarda Konumlandırma**
+- Windows'a özgü yapay zekâ uygulamalarının rekabet avantajlarını anlama
+- Cihaz üzerinde yapay zekânın daha iyi kullanıcı deneyimleri sunduğu kullanım alanlarını belirleme
+- Yapay zekâyla geliştirilmiş Windows uygulamaları için pazara giriş stratejileri geliştirme
+- Windows ekosisteminin avantajlarından yararlanacak şekilde uygulamaları konumlandırma
 
-## Windows App SDK AI Örnekleri
+## Windows App SDK Yapay Zekâ Örnekleri
 
-Windows App SDK, AI entegrasyonunu çoklu çerçeveler ve dağıtım senaryoları üzerinden gösteren kapsamlı örnekler sunar. Bu örnekler, Windows AI geliştirme kalıplarını anlamak için temel referanslardır.
+Windows App SDK; birden çok çerçeve ve dağıtım senaryosunda yapay zekâ tümleştirmesini gösteren kapsamlı örnekler sunar. Bu örnekler, Windows yapay zekâ geliştirme örüntülerini anlamak için temel başvuru kaynaklarıdır.
 
 ### Windows AI Foundry Örnekleri
 
-| Örnek | Çerçeve | Odak Alanı | Ana Özellikler |
+| Örnek | Çerçeve | Odak Alanı | Temel Özellikler |
 |--------|-----------|------------|-------------|
-| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry/cs-winui) | C# WinUI 3 | Windows AI API Entegrasyonu | Windows AI API'lerini gösteren tam WinUI uygulaması, ARM64 optimizasyonu, paketlenmiş dağıtım |
+| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry/cs-winui) | C# WinUI 3 | Windows AI API'leri Tümleştirmesi | Windows AI API'lerini, ARM64 optimizasyonunu ve paketlenmiş dağıtımı gösteren eksiksiz WinUI uygulaması |
 
 **Temel Teknolojiler:**
 - Windows AI API'leri
@@ -116,198 +116,197 @@ Windows App SDK, AI entegrasyonunu çoklu çerçeveler ve dağıtım senaryolar�
 - Copilot+ PC uyumluluğu
 - Paketlenmiş uygulama dağıtımı
 
-**Ön Gereksinimler:**
-- Copilot+ PC ile Windows 11 önerilir
+**Önkoşullar:**
+- Copilot+ PC önerilen Windows 11
 - Visual Studio 2022
 - ARM64 derleme yapılandırması
-- Windows App SDK 1.8.1+
+- Windows App SDK 1.8.1 veya üzeri
 
 ### Windows ML Örnekleri
 
 #### C++ Örnekleri
 
-| Örnek | Tür | Odak Alanı | Ana Özellikler |
+| Örnek | Tür | Odak Alanı | Temel Özellikler |
 |--------|------|------------|-------------|
 | [CppConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Konsol Uygulaması | Temel Windows ML | EP keşfi, komut satırı seçenekleri, model derleme |
-| [CppConsoleDesktop.FrameworkDependent](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Konsol Uygulaması | Çerçeve Dağıtımı | Paylaşılan çalışma zamanı, daha küçük dağıtım boyutu |
-| [CppConsoleDesktop.SelfContained](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Konsol Uygulaması | Tam Bağımsız Dağıtım | Bağımsız dağıtım, çalışma zamanı bağımlılığı yok |
-| [CppConsoleDll](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | DLL | Kütüphane Kullanımı | Paylaşılan kütüphanede WindowsML, bellek yönetimi |
-| [CppResnetBuildDemo](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Demo | ResNet Eğitimi | Model dönüşümü, EP derlemesi, Build 2025 eğitimi |
+| [CppConsoleDesktop.FrameworkDependent](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Konsol Uygulaması | Çerçeve Bağımlı Dağıtım | Paylaşılan çalışma zamanı, daha küçük dağıtım boyutu |
+| [CppConsoleDesktop.SelfContained](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Konsol Uygulaması | Bağımsız Dağıtım | Tek başına dağıtım, çalışma zamanı bağımlılığı yok |
+| [CppConsoleDll](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | DLL | Kitaplık Kullanımı | Paylaşılan kitaplıkta WindowsML, bellek yönetimi |
+| [CppResnetBuildDemo](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cpp) | Demo | ResNet Öğreticisi | Model dönüştürme, EP derlemesi, Build 2025 öğreticisi |
 
-#### C# Örnekleri
+#### C# Örnekler
 
 **Konsol Uygulamaları**
 
-| Örnek | Tür | Odak Alanı | Ana Özellikler |
+| Örnek | Tür | Odak Alanı | Temel Özellikler |
 |--------|------|------------|-------------|
-| [CSharpConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Konsol Uygulaması | Temel C# Entegrasyonu | Paylaşılan yardımcı kullanım, komut satırı arayüzü |
-| [ResnetBuildDemoCS](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Demo | ResNet Eğitimi | Model dönüşümü, EP derlemesi, Build 2025 eğitimi |
+| [CSharpConsoleDesktop](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Konsol Uygulaması | Temel C# Tümleştirme | Paylaşılan yardımcı kullanımı, komut satırı arabirimi |
+| [ResnetBuildDemoCS](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs) | Demo | ResNet Öğreticisi | Model dönüştürme, EP derlemesi, Build 2025 öğreticisi |
 
 **GUI Uygulamaları**
 
-| Örnek | Çerçeve | Odak Alanı | Ana Özellikler |
+| Örnek | Çerçeve | Odak Alanı | Temel Özellikler |
 |--------|-----------|------------|-------------|
-| [cs-wpf](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-wpf) | WPF | Masaüstü GUI | WPF arayüzü ile görüntü sınıflandırma |
+| [cs-wpf](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-wpf) | WPF | Masaüstü GUI | WPF arabirimiyle görüntü sınıflandırma |
 | [cs-winforms](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winforms) | Windows Forms | Geleneksel GUI | Windows Forms ile görüntü sınıflandırma |
-| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winui) | WinUI 3 | Modern GUI | WinUI 3 arayüzü ile görüntü sınıflandırma |
+| [cs-winui](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/cs-winui) | WinUI 3 | Modern GUI | WinUI 3 arabirimiyle görüntü sınıflandırma |
 
 #### Python Örnekleri
 
-| Örnek | Dil | Odak Alanı | Ana Özellikler |
+| Örnek | Dil | Odak Alanı | Temel Özellikler |
 |--------|----------|------------|-------------|
-| [SqueezeNetPython](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/python) | Python | Görüntü Sınıflandırma | WinML Python bağlayıcıları, toplu görüntü işleme |
+| [SqueezeNetPython](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML/python) | Python | Görüntü Sınıflandırma | WinML Python bağlamaları, toplu görüntü işleme |
 
-### Örnek Ön Gereksinimleri
+### Örnekler için Önkoşullar
 
 **Sistem Gereksinimleri:**
-- Sürüm 24H2 (yapı 26100) veya üstü çalışan Windows 11 PC
-- C++ ve .NET iş yükleri ile Visual Studio 2022
-- Windows App SDK 1.8.1 veya üstü
-- x64 ve ARM64 cihazlarda Python 3.10-3.13 (Python örnekleri için)
+- 24H2 sürümünü çalıştıran Windows 11 bilgisayar (derleme 26100) veya üzeri
+- C++ ve .NET iş yükleri yüklü Visual Studio 2022
+- Windows App SDK 1.8.1 veya üzeri
+- x64 ve ARM64 cihazlarda Python örnekleri için Python 3.10-3.13
 
-**Windows AI Foundry Özel:**
-- Optimal performans için Copilot+ PC önerilir
+**Windows AI Foundry'ye Özgü:**
+- En iyi performans için Copilot+ PC önerilir
 - Windows AI örnekleri için ARM64 derleme yapılandırması
-- Paket kimliği gereklidir (paketsiz uygulamalar artık desteklenmemektedir)
+- Paket kimliği gereklidir (paketlenmemiş uygulamalar artık desteklenmiyor)
 
 ### Yaygın Örnek İş Akışı
 
-Çoğu Windows ML örneği aşağıdaki standart kalıbı izler:
+Windows ML örneklerinin çoğu şu standart örüntüyü izler:
 
-1. **Ortamı Başlat** - ONNX Runtime ortamı oluşturun
-2. **Yürütme Sağlayıcıları Kaydet** - Mevcut donanım hızlandırıcılarını (CPU, GPU, NPU) keşfedin ve kaydedin
-3. **Modeli Yükle** - ONNX modelini yükleyin, isteğe bağlı olarak hedef donanım için derleyin
-4. **Girdiyi Önişleme** - Görüntüleri/verileri modele uygun formata dönüştürün
-5. **Çıkarımı Çalıştır** - Modeli çalıştırın ve tahminleri alın
-6. **Sonuçları İşle** - softmax uygulayın ve üst tahminleri gösterin
+1. **Ortamı Başlatma** - ONNX Runtime ortamı oluşturma
+2. **Yürütme Sağlayıcılarını Kaydetme** - Kullanılabilir donanım hızlandırıcılarını bulma ve kaydetme (CPU, GPU, NPU)
+3. **Modeli Yükleme** - ONNX modelini yükleme, isteğe bağlı olarak hedef donanım için derleme
+4. **Girdiyi Ön İşleme** - Görüntüleri/veriyi model giriş biçimine dönüştürme
+5. **Çıkarımı Çalıştırma** - Modeli çalıştırma ve tahminleri alma
+6. **Sonuçları İşleme** - Softmax uygulama ve en iyi tahminleri görüntüleme
 
 ### Kullanılan Model Dosyaları
 
-| Model | Amaç | Dahil Edildi | Notlar |
+| Model | Amaç | Dâhil | Notlar |
 |-------|---------|----------|-------|
-| SqueezeNet | Hafif görüntü sınıflandırma | ✅ Dahil | Önceden eğitilmiş, kullanıma hazır |
-| ResNet-50 | Yüksek doğruluklu görüntü sınıflandırma | ❌ Dönüşüm gerektirir | Dönüşüm için [AI Toolkit](https://code.visualstudio.com/docs/intelligentapps/modelconversion) kullanın |
+| SqueezeNet | Hafif görüntü sınıflandırma | ✅ Dâhil | Önceden eğitilmiş, kullanıma hazır |
+| ResNet-50 | Yüksek doğruluklu görüntü sınıflandırma | ❌ Dönüştürme gerekir | Dönüştürmek için [AI Toolkit'i](https://code.visualstudio.com/docs/intelligentapps/modelconversion) kullanın |
 
 ### Donanım Desteği
 
-Tüm örnekler mevcut donanımı otomatik olarak algılar ve kullanır:
+Tüm örnekler kullanılabilir donanımı otomatik olarak algılar ve kullanır:
 - **CPU** - Tüm Windows cihazlarında evrensel destek
-- **GPU** - Mevcut grafik donanımı için otomatik algılama ve optimizasyon
-- **NPU** - Desteklenen cihazlarda Sinirsel İşleme Birimlerinden yararlanır (Copilot+ PC'ler)
+- **GPU** - Kullanılabilir grafik donanımını otomatik algılama ve optimize etme
+- **NPU** - Desteklenen cihazlardaki Nöral İşlem Birimlerinden yararlanma (Copilot+ PC'ler)
 
 ## Windows AI Foundry Platform Bileşenleri
 
 ### 1. Windows AI API'leri
 
-Windows AI API'leri, minimal kurulumla Copilot+ PC cihazlarında verimlilik ve performans için optimize edilmiş, cihaz üzeri modellerle çalışan kullanıma hazır AI özellikleri sağlar.
+Windows AI API'leri, kullanıma hazır cihaz üzeri modellerle desteklenen yapay zekâ özellikleri sunar. En az kurulum gerektirerek Copilot+ PC cihazlarında verimlilik ve performans için optimize edilmiştir.
 
 #### Temel API Kategorileri
 
 **Phi Silica Dil Modeli**
-- Metin üretimi ve muhakeme için küçük ama güçlü dil modeli
-- Minimal güç tüketimiyle gerçek zamanlı çıkarım için optimize edilmiş
-- LoRA teknikleri kullanılarak özel ince ayar desteği
-- Windows anlamsal arama ve bilgi getirimi ile entegrasyon
+- Metin oluşturma ve akıl yürütme için küçük ama güçlü dil modeli
+- En düşük güç tüketimiyle gerçek zamanlı çıkarım için optimize edilmiştir
+- LoRA teknikleriyle özel ince ayar desteği
+- Windows anlamsal arama ve bilgi erişimiyle tümleştirme
 
-**Bilgisayarla Görme API’leri**
-- **Metin Tanıma (OCR)**: Görüntülerden yüksek doğrulukta metin çıkarma
-- **Görüntü Yüksek Çözünürlük**: Yerel AI modelleri kullanarak görüntüleri büyütme
-- **Görüntü Segmentasyonu**: Görüntülerde belirli nesneleri tanımlama ve izole etme
-- **Görüntü Açıklaması**: Görsel içerik için ayrıntılı metinsel açıklamalar oluşturma
-- **Nesne Silme**: AI destekli boyama ile istenmeyen nesneleri görüntülerden kaldırma
+**Bilgisayarlı Görü API'leri**
+- **Metin Tanıma (OCR)**: Görüntülerden yüksek doğrulukla metin çıkarma
+- **Görüntü Süper Çözünürlüğü**: Yerel yapay zekâ modellerini kullanarak görüntüleri büyütme
+- **Görüntü Bölütleme**: Görüntülerdeki belirli nesneleri belirleme ve yalıtma
+- **Görüntü Açıklaması**: Görsel içerik için ayrıntılı metin açıklamaları oluşturma
+- **Nesne Silme**: Yapay zekâ destekli görüntü içi boyama yöntemiyle istenmeyen nesneleri görüntülerden kaldırma
 
-**Multimodal Yetenekler**
-- **Görsel-Dil Entegrasyonu**: Metin ve görüntü anlayışını birleştirme
-- **Anlamsal Arama**: Multimedya içeriklerinde doğal dil sorguları etkinleştirme
-- **Bilgi Getirimi**: Yerel verilerle akıllı arama deneyimleri oluşturma
+**Çok Modlu Özellikler**
+- **Görü ve Dil Tümleştirmesi**: Metin ve görüntü anlama özelliklerini birleştirme
+- **Anlamsal Arama**: Multimedya içeriğinde doğal dil sorgularına olanak tanıma
+- **Bilgi Erişimi**: Yerel verilerle akıllı arama deneyimleri oluşturma
 
 ### 2. Foundry Local
 
-Foundry Local, geliştiricilere Windows Silikon üzerinde kullanıma hazır açık kaynak dil modellerine hızlı erişim sağlar; modelleri inceleme, test etme, etkileşimde bulunma ve yerel uygulamalarda dağıtma olanağı sunar.
+Foundry Local, geliştiricilere Windows yongalarında kullanıma hazır açık kaynaklı dil modellerine hızlı erişim sağlar; modelleri keşfetme, test etme, onlarla etkileşim kurma ve yerel uygulamalarda dağıtma olanağı sunar.
 
 #### Foundry Local Örnek Uygulamaları
 
-[Foundry Local deposu](https://github.com/microsoft/Foundry-Local/tree/main/samples), çeşitli programlama dillerinde ve çerçevelerde kapsamlı örnekler sunar; çeşitli entegrasyon kalıplarını ve kullanım durumlarını gösterir.
+Bu [Foundry Local deposu](https://github.com/microsoft/Foundry-Local/tree/main/samples) birden çok programlama dili ve çerçevesinde kapsamlı örnekler sunarak çeşitli tümleştirme örüntülerini ve kullanım alanlarını gösterir.
 
-| Örnek | Dil/Çerçeve | Odak Alanı | Ana Özellikler |
+| Örnek | Dil/Çerçeve | Odak Alanı | Temel Özellikler |
 |--------|-------------------|------------|-------------|
-| [dotNET/rag](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag) | C# / .NET | RAG Uygulaması | Anlamsal Kernel entegrasyonu, Qdrant vektör deposu, JINA gömme, belge alma, akış sohbeti |
-| [electron/foundry-chat](https://github.com/microsoft/Foundry-Local/tree/main/samples/electron/foundry-chat) | JavaScript / Electron | Masaüstü Sohbet Uygulaması | Çok platformlu sohbet, yerel/bulut model geçişi, OpenAI SDK entegrasyonu, gerçek zamanlı akış |
-| [js/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/js/hello-foundry-local) | JavaScript / Node.js | Temel Entegrasyon | Basit SDK kullanımı, model başlatma, temel sohbet işlevi |
-| [python/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/python/hello-foundry-local) | Python | Temel Entegrasyon | Python SDK kullanımı, akış yanıtları, OpenAI uyumlu API |
+| [dotNET/rag](https://github.com/microsoft/Foundry-Local/tree/main/samples/dotNET/rag) | C# / .NET | RAG Uygulaması | Semantic Kernel tümleştirmesi, Qdrant vektör deposu, JINA gömmeleri, belge alımı, akışlı sohbet |
+| [electron/foundry-chat](https://github.com/microsoft/Foundry-Local/tree/main/samples/electron/foundry-chat) | JavaScript / Electron | Masaüstü Sohbet Uygulaması | Çapraz platform sohbet, yerel/ve bulut modeli arasında geçiş, OpenAI SDK tümleştirmesi, gerçek zamanlı akış |
+| [js/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/js/hello-foundry-local) | JavaScript / Node.js | Temel Tümleştirme | Basit SDK kullanımı, model başlatma, temel sohbet işlevleri |
+| [python/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/python/hello-foundry-local) | Python | Temel Tümleştirme | Python SDK kullanımı, akışlı yanıtlar, OpenAI uyumlu API |
+| [rust/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/rust/hello-foundry-local) | Rust | Sistem Tümleştirmesi | Düşük seviyeli SDK kullanımı, asenkron işlemler, reqwest HTTP istemcisi |
 
-| [rust/hello-foundry-local](https://github.com/microsoft/Foundry-Local/tree/main/samples/rust/hello-foundry-local) | Rust | Sistem Entegrasyonu | Düşük seviyeli SDK kullanımı, eşzamansız işlemler, reqwest HTTP istemcisi |
+#### Kullanım Alanlarına Göre Örnek Kategorileri
 
-#### Kullanım Amacına Göre Örnek Kategorileri
-
-**RAG (Retrieval-Augmented Generation)**
-- **dotNET/rag**: Semantic Kernel, Qdrant vektör veritabanı ve JINA gömme teknikleri kullanılarak tam RAG uygulaması
-- **Mimari**: Belge alımı → Metin parçalama → Vektör gömmeleri → Benzerlik araması → Bağlama duyarlı yanıtlar
+**RAG (Bilgi Erişimli Üretim)**
+- **dotNET/rag**: Semantic Kernel, Qdrant vektör veritabanı ve JINA gömmeleri kullanılarak eksiksiz RAG uygulaması
+- **Mimari**: Belge alımı → Metin parçalama → Vektör gömmeleri → Benzerlik araması → Bağlam farkındalıklı yanıtlar
 - **Teknolojiler**: Microsoft.SemanticKernel, Qdrant.Client, BERT ONNX gömmeleri, akışlı sohbet tamamlama
 
 **Masaüstü Uygulamaları**
-- **electron/foundry-chat**: Yerel/bulut model geçişi ile üretim hazır sohbet uygulaması
-- **Özellikler**: Model seçici, akışlı yanıtlar, hata yönetimi, çapraz platform dağıtımı
+- **electron/foundry-chat**: Yerel modeller arasında geçiş yapabilen, üretime hazır sohbet uygulaması/ve bulut modelleri
+- **Özellikler**: Model seçici, akışlı yanıtlar, hata işleme, çapraz platform dağıtımı
 - **Mimari**: Electron ana işlemi, IPC iletişimi, güvenli preload betikleri
 
-**SDK Entegrasyon Örnekleri**
+**SDK Tümleştirme Örnekleri**
 - **JavaScript (Node.js)**: Temel model etkileşimi ve akışlı yanıtlar
-- **Python**: OpenAI uyumlu API kullanımı ve eşzamansız akış
-- **Rust**: reqwest ve tokio ile düşük seviyeli entegrasyon ve eşzamansız işlemler
+- **Python**: Asenkron akışla OpenAI uyumlu API kullanımı
+- **Rust**: Asenkron işlemler için reqwest ve tokio ile düşük seviyeli tümleştirme
 
 #### Foundry Local Örnekleri için Önkoşullar
 
 **Sistem Gereksinimleri:**
 - Foundry Local yüklü Windows 11
-- JavaScript/Electron örnekleri için Node.js v16+
-- C# örnekleri için .NET 8.0+
+- JavaScript için Node.js v16+/Electron örnekleri
+- C için .NET 8.0+# örnekleri
 - Python örnekleri için Python 3.10+
 - Rust örnekleri için Rust 1.70+
 
 **Kurulum:**
 ```powershell
-# Foundry Local'ı kur
+# Install Foundry Local
 winget install Microsoft.FoundryLocal
 
-# Kurulumu doğrula
+# Verify installation
 foundry --version
 foundry model list
 ```
 
-#### Örneklere Özel Kurulum
+#### Örneğe Özel Kurulum
 
 **dotNET RAG Örneği:**
 ```powershell
-# Gerekli paketleri NuGet üzerinden yükleyin
+# Install required packages via NuGet
 # Microsoft.SemanticKernel.Connectors.Onnx
 # Microsoft.SemanticKernel.Connectors.Qdrant
 # Qdrant.Client
 
-# Qdrant vektör veritabanını başlat
+# Start Qdrant vector database
 docker run -p 6333:6333 qdrant/qdrant
 
-# Jupyter defterini çalıştır
+# Run Jupyter notebook
 jupyter notebook rag_foundrylocal_demo.ipynb
 ```
 
-**Electron Chat Örneği:**
+**Electron Sohbet Örneği:**
 ```powershell
-# Bulut yedekleme için ortam değişkenlerini ayarla
+# Set environment variables for cloud fallback
 $env:YOUR_API_KEY="your-cloud-api-key"
 $env:YOUR_ENDPOINT="your-cloud-endpoint"
 $env:YOUR_MODEL_NAME="your-cloud-model"
 
-# Bağımlılıkları yükle ve çalıştır
+# Install dependencies and run
 npm install
 npm start
 ```
 
 **JavaScript/Python/Rust Örnekleri:**
 ```powershell
-# Modeli indir (phi-3.5-mini örneği)
-foundry model run phi-3.5-mini
+# Download model (confirmed Windows v2.5.0 small-chat alias)
+foundry run qwen3-0.6b
 
-# İlgili örneği çalıştır
+# Run respective sample
 node src/app.js          # JavaScript
 python src/app.py        # Python
 cargo run               # Rust
@@ -316,34 +315,34 @@ cargo run               # Rust
 #### Temel Özellikler
 
 **Model Kataloğu**
-- Önceden optimize edilmiş açık kaynak modellerin kapsamlı koleksiyonu
-- CPU, GPU ve NPU'larda hemen dağıtım için optimize edilmiş modeller
+- Önceden optimize edilmiş açık kaynaklı modellerden oluşan kapsamlı koleksiyon
+- Anında dağıtım için CPU'lar, GPU'lar ve NPU'lar genelinde optimize edilmiş modeller
 - Llama, Mistral, Phi ve özel alan modelleri dahil popüler model aileleri desteği
 
 **CLI Entegrasyonu**
 - Model yönetimi ve dağıtımı için komut satırı arayüzü
-- Otomatik optimizasyon ve kuantizasyon iş akışları
-- Popüler geliştirme ortamları ve CI/CD boru hatları ile entegrasyon
+- Otomatik optimizasyon ve niceleme iş akışları
+- Popüler geliştirme ortamları ve CI/CD işlem hatlarıyla entegrasyon
 
 **Yerel Dağıtım**
-- Bulut bağımlılığı olmayan tam çevrimdışı operasyon
-- Özelleştirilmiş model formatları ve yapılandırmalar için destek
-- Otomatik donanım optimizasyonlu verimli model servisi
+- Bulut bağımlılığı olmadan tamamen çevrimdışı çalışma
+- Özel model biçimleri ve yapılandırmaları desteği
+- Otomatik donanım optimizasyonuyla verimli model sunumu
 
 ### 3. Windows ML
 
-Windows ML, Windows üzerinde çekirdek AI platformu ve entegre çıkarım çalışma zamanı olarak hizmet vererek, geliştiricilerin özel modelleri geniş Windows donanım ekosistemi genelinde verimli şekilde dağıtmasını sağlar.
+Windows ML, Windows'taki temel yapay zekâ platformu ve tümleşik çıkarım çalışma zamanı olarak hizmet verir ve geliştiricilerin özel modelleri geniş Windows donanım ekosisteminde verimli biçimde dağıtmasını sağlar.
 
 #### Mimari Avantajlar
 
 **Evrensel Donanım Desteği**
-- AMD, Intel, NVIDIA ve Qualcomm silikonları için otomatik optimizasyon
-- CPU, GPU ve NPU çalıştırma desteği ve şeffaf geçiş
-- Platforma özgü optimizasyon çalışmalarını ortadan kaldıran donanım soyutlaması
+- AMD, Intel, NVIDIA ve Qualcomm yongaları için otomatik optimizasyon
+- Şeffaf geçişle CPU, GPU ve NPU yürütme desteği
+- Platforma özel optimizasyon çalışmalarını ortadan kaldıran donanım soyutlaması
 
 **Model Esnekliği**
-- Popüler frameworklerden otomatik dönüşüm ile ONNX model formatı desteği
-- Üretim kalitesinde performansla özel model dağıtımı
+- Popüler çerçevelerden otomatik dönüştürmeyle ONNX model biçimi desteği
+- Üretim düzeyinde performansla özel model dağıtımı
 - Mevcut Windows uygulama mimarileriyle entegrasyon
 
 **Kurumsal Entegrasyon**
@@ -355,183 +354,183 @@ Windows ML, Windows üzerinde çekirdek AI platformu ve entegre çıkarım çal�
 
 ### Aşama 1: Ortam Kurulumu ve Araç Yapılandırması
 
-**Geliştirme Ortamı Hazırlığı**
-1. C++ ve .NET iş yükleri ile Visual Studio 2022'yi kurun
-2. Windows App SDK 1.8.1 veya sonrasını kurun
+**Geliştirme Ortamının Hazırlanması**
+1. C++ ve .NET iş yükleriyle Visual Studio 2022'yi yükleyin
+2. Windows App SDK 1.8.1 veya üzerini yükleyin
 3. Windows AI Foundry CLI araçlarını yapılandırın
-4. Visual Studio Code için AI Toolkit eklentisini kurun
-5. Performans profil oluşturma ve izleme araçlarını kurun
-6. Copilot+ PC optimizasyonu için ARM64 yapı yapılandırmasını sağlayın
+4. Visual Studio Code için AI Toolkit uzantısını kurun
+5. Performans profilleme ve izleme araçlarını hazırlayın
+6. Copilot+ PC optimizasyonu için ARM64 derleme yapılandırmasını sağlayın
 
-**Örnek Depo Kurulumu**
-1. [Windows App SDK Örnekleri deposunu](https://github.com/microsoft/WindowsAppSDK-Samples) klonlayın
-2. Windows AI API örnekleri için `Samples/WindowsAIFoundry/cs-winui` dizinine gidin
-3. Kapsamlı Windows ML örnekleri için `Samples/WindowsML` dizinine gidin
-4. Hedef platformlar için [derleme gereksinimlerini](https://learn.microsoft.com/windows/apps/windows-app-sdk/system-requirements) inceleyin
+**Örnek Deposu Kurulumu**
+1. Klonlayın: [Windows App SDK Samples deposu](https://github.com/microsoft/WindowsAppSDK-Samples)
+2. Şuraya gidin: `Samples/WindowsAIFoundry/cs-winui` Windows AI API örnekleri için
+3. Şuraya gidin: `Samples/WindowsML` kapsamlı Windows ML örnekleri için
+4. İnceleyin: [derleme gereksinimlerini](https://learn.microsoft.com/windows/apps/windows-app-sdk/system-requirements) hedef platformlarınız için
 
-**AI Dev Galeri Keşfi**
-- Örnek uygulamalar ve referans uygulamaları keşfedin
-- Etkileşimli demolarla Windows AI API'lerini test edin
-- Kaynak kodu en iyi uygulamalar ve desenler açısından inceleyin
-- Özel kullanım senaryolarınız için ilgili örnekleri belirleyin
+**AI Dev Gallery'yi Keşfetme**
+- Örnek uygulamaları ve başvuru uygulamalarını keşfedin
+- Etkileşimli tanıtımlarla Windows AI API'lerini test edin
+- En iyi uygulamalar ve kalıplar için kaynak kodunu inceleyin
+- Kullanım durumunuza uygun örnekleri belirleyin
 
-### Aşama 2: Model Seçimi ve Entegrasyon
+### Aşama 2: Model Seçimi ve Entegrasyonu
 
 **Gereksinim Analizi**
-- AI yetenekleri için fonksiyonel gereksinimleri tanımlayın
-- Performans kısıtlamaları ve optimizasyon hedeflerini belirleyin
+- Yapay zekâ özellikleri için işlevsel gereksinimleri tanımlayın
+- Performans kısıtlarını ve optimizasyon hedeflerini belirleyin
 - Gizlilik ve güvenlik gereksinimlerini değerlendirin
-- Dağıtım mimarisi ve ölçeklendirme stratejilerini planlayın
+- Dağıtım mimarisini ve ölçeklendirme stratejilerini planlayın
 
 **Model Değerlendirmesi**
-- Kullanım durumunuz için açık kaynak modelleri Foundry Local ile test edin
-- Windows AI API'lerini özel model gereksinimleriyle karşılaştırın
-- Model boyutu, doğruluk ve çıkarım hızı arasındaki dengeyi değerlendirin
-- Seçilen modeller ile entegrasyon prototipleri oluşturun
+- Kullanım durumunuz için açık kaynaklı modelleri Foundry Local ile test edin
+- Windows AI API'lerini özel model gereksinimlerine göre karşılaştırmalı olarak değerlendirin
+- Model boyutu, doğruluk ve çıkarım hızı arasındaki ödünleşimleri değerlendirin
+- Seçilen modellerle entegrasyon yaklaşımlarının prototipini oluşturun
 
 ### Aşama 3: Uygulama Geliştirme
 
-**Çekirdek Entegrasyon**
-- Windows AI API entegrasyonunu uygun hata yönetimi ile uygulayın
-- AI işlem iş akışlarını destekleyen kullanıcı arayüzleri tasarlayın
-- Model çıkarımı için önbellekleme ve optimizasyon stratejileri uygulayın
-- AI işlem performansı için telemetri ve izleme ekleyin
+**Temel Entegrasyon**
+- Windows AI API entegrasyonunu uygun hata işlemeyle uygulayın
+- Yapay zekâ işleme iş akışlarını destekleyen kullanıcı arayüzleri tasarlayın
+- Model çıkarımı için önbelleğe alma ve optimizasyon stratejileri uygulayın
+- Yapay zekâ işlemlerinin performansı için telemetri ve izleme ekleyin
 
 **Test ve Doğrulama**
-- Farklı Windows donanım yapılandırmalarında uygulamaları test edin
-- Çeşitli yük koşullarında performans metriklerini doğrulayın
-- AI fonksiyon güvenilirliği için otomatik testler uygulayın
-- AI destekli özelliklerle kullanıcı deneyimi testleri yapın
+- Uygulamaları farklı Windows donanım yapılandırmalarında test edin
+- Çeşitli yük koşullarında performans ölçümlerini doğrulayın
+- Yapay zekâ işlevlerinin güvenilirliği için otomatik testler uygulayın
+- Yapay zekâyla geliştirilmiş özelliklerde kullanıcı deneyimi testleri yapın
 
 ### Aşama 4: Optimizasyon ve Dağıtım
 
 **Performans Optimizasyonu**
-- Hedef donanım yapılandırmaları için uygulama performans profili oluşturun
-- Bellek kullanımı ve model yükleme stratejilerini optimize edin
-- Mevcut donanım özelliklerine göre uyarlanabilir davranışlar uygulayın
+- Uygulama performansını hedef donanım yapılandırmalarında profilleyin
+- Bellek kullanımını ve model yükleme stratejilerini optimize edin
+- Mevcut donanım özelliklerine göre uyarlanabilir davranış uygulayın
 - Farklı performans senaryoları için kullanıcı deneyimini iyileştirin
 
 **Üretim Dağıtımı**
-- AI model bağımlılıklarıyla birlikte uygulamaları paketleyin
-- Model ve uygulama mantığı için güncelleme mekanizmalarını uygulayın
+- Uygulamaları uygun yapay zekâ model bağımlılıklarıyla paketleyin
+- Modeller ve uygulama mantığı için güncelleme mekanizmaları uygulayın
 - Üretim ortamları için izleme ve analiz yapılandırın
-- Kurumsal ve tüketici dağıtımları için yaygınlaştırma stratejileri planlayın
+- Kurumsal ve tüketici dağıtımları için kullanıma sunma stratejileri planlayın
 
-## Pratik Uygulama Örnekleri
+## Uygulamaya Yönelik Örnekler
 
 ### Örnek 1: Akıllı Belge İşleme Uygulaması
 
-Bir Windows uygulaması oluşturun; belgeleri birden çok AI yeteneğiyle işlesin:
+Birden fazla yapay zekâ özelliği kullanarak belgeleri işleyen bir Windows uygulaması oluşturun:
 
 **Kullanılan Teknolojiler:**
 - Belge özetleme ve soru yanıtlama için Phi Silica
-- Tarama belgelerden metin çıkarmak için OCR API'leri
-- Grafik ve diyagram analizi için Görüntü Tanımlama API'leri
+- Taranmış belgelerden metin çıkarmak için OCR API'leri
+- Grafik ve diyagram analizi için Görüntü Açıklama API'leri
 - Belge sınıflandırması için özel ONNX modelleri
 
 **Uygulama Yaklaşımı:**
-- Tak-çıkar AI bileşenleri ile modüler mimari tasarlayın
-- Büyük belge grupları için eşzamansız işlem uygulayın
+- Takılabilir yapay zekâ bileşenleriyle modüler mimari tasarlayın
+- Büyük belge gruplarını işlemek için eşzamansız işlem uygulayın
 - Uzun süren işlemler için ilerleme göstergeleri ve iptal desteği ekleyin
-- Hassas belge işleme için çevrimdışı yetenek dahil edin
+- Hassas belgelerin işlenmesi için çevrimdışı çalışma özelliği ekleyin
 
 ### Örnek 2: Perakende Stok Yönetim Sistemi
 
-Perakende uygulamaları için AI destekli stok sistemi oluşturun:
+Perakende uygulamaları için yapay zekâ destekli bir stok sistemi oluşturun:
 
 **Kullanılan Teknolojiler:**
-- Ürün tanımlama için Görüntü Bölütleme
-- Marka ve kategori sınıflandırması için özel görsel modeller
-- Foundry Local ile özel perakende dil modelleri dağıtımı
-- Mevcut POS ve stok sistemleri ile entegrasyon
+- Ürün tanımlama için Görüntü Segmentasyonu
+- Marka ve kategori sınıflandırması için özel görüntü modelleri
+- Özel perakende dil modellerinin Foundry Local ile dağıtımı
+- Mevcut POS ve stok sistemleriyle entegrasyon
 
 **Uygulama Yaklaşımı:**
 - Gerçek zamanlı ürün taraması için kamera entegrasyonu oluşturun
 - Barkod ve görsel ürün tanıma uygulayın
-- Yerel dil modelleri ile doğal dil stok sorguları ekleyin
-- Çoklu mağaza dağıtımı için ölçeklenebilir mimari tasarlayın
+- Yerel dil modellerini kullanarak doğal dille stok sorguları ekleyin
+- Birden fazla mağazaya dağıtım için ölçeklenebilir mimari tasarlayın
 
-### Örnek 3: Sağlık Belgeleri Asistanı
+### Örnek 3: Sağlık Hizmetleri Belgelendirme Asistanı
 
-Gizliliği koruyan sağlık dokümantasyon aracı geliştirin:
+Gizliliği koruyan bir sağlık hizmetleri belgelendirme aracı geliştirin:
 
 **Kullanılan Teknolojiler:**
 - Tıbbi not oluşturma ve klinik karar desteği için Phi Silica
 - El yazısı tıbbi kayıtları dijitalleştirmek için OCR
-- Windows ML ile dağıtılmış özel tıbbi dil modelleri
+- Windows ML aracılığıyla dağıtılan özel tıbbi dil modelleri
 - Tıbbi bilgi erişimi için yerel vektör depolama
 
 **Uygulama Yaklaşımı:**
-- Hasta gizliliği için tam çevrimdışı çalışmayı sağlayın
-- Tıbbi terminoloji doğrulama ve öneriler uygulayın
-- Düzenleyici uyumluluk için denetim günlüğü ekleyin
-- Mevcut Elektronik Sağlık Kayıt sistemleri ile entegrasyon tasarlayın
+- Hasta gizliliği için tamamen çevrimdışı çalışmayı sağlayın
+- Tıbbi terimlerin doğrulanmasını ve önerilmesini uygulayın
+- Mevzuata uygunluk için denetim günlüğü ekleyin
+- Mevcut Elektronik Sağlık Kaydı sistemleriyle entegrasyon tasarlayın
 
-## Performans Optimizasyon Stratejileri
+## Performans Optimizasyonu Stratejileri
 
 ### Donanım Farkındalıklı Geliştirme
 
 **NPU Optimizasyonu**
-- Copilot+ PC'lerde NPU yeteneklerini kullanacak uygulamalar tasarlayın
-- NPU olmayan cihazlarda GPU/CPU'ya yumuşak geçiş uygulayın
-- NPU'ya özgü hızlandırma için model formatlarını optimize edin
-- NPU kullanım ve termal özelliklerini izleyin
+- Uygulamaları Copilot+ PC'lerde NPU özelliklerinden yararlanacak şekilde tasarlayın
+- GPU'ya sorunsuz geri dönüş uygulayın/NPU bulunmayan cihazlarda CPU'ya
+- NPU'ya özgü hızlandırma için model biçimlerini optimize edin
+- NPU kullanımını ve termal özellikleri izleyin
 
 **Bellek Yönetimi**
-- Verimli model yükleme ve önbellekleme stratejileri uygulayın
-- Başlangıç süresini azaltmak için büyük modeller için bellek eşlemeyi kullanın
-- Kaynak kısıtlı cihazlar için bellek dostu uygulamalar tasarlayın
-- Bellek optimizasyonu için model kuantizasyonu uygulayın
+- Verimli model yükleme ve önbelleğe alma stratejileri uygulayın
+- Başlangıç süresini azaltmak için büyük modellerde bellek eşlemesi kullanın
+- Kaynakları kısıtlı cihazlara yönelik, belleği verimli kullanan uygulamalar tasarlayın
+- Bellek optimizasyonu için model nicelemesi uygulayın
 
 **Pil Verimliliği**
-- Minimum güç tüketimi için AI işlemlerini optimize edin
+- Yapay zekâ işlemlerini güç tüketimini en aza indirecek şekilde optimize edin
 - Pil durumuna göre uyarlanabilir işlem uygulayın
-- Sürekli AI işlemleri için verimli arka plan işlemi tasarlayın
-- Enerji kullanımını optimize etmek için güç profil araçlarını kullanın
+- Sürekli yapay zekâ işlemleri için verimli arka plan işleme tasarlayın
+- Enerji kullanımını optimize etmek için güç profilleme araçlarını kullanın
 
-### Ölçeklenebilirlik Dikkatleri
+### Ölçeklenebilirlik Konuları
 
 **Çoklu İş Parçacığı**
-- Eşzamanlı işlem için iş parçacığı güvenli AI işlemleri tasarlayın
-- Mevcut çekirdekler arasında verimli iş dağılımı uygulayın
-- Engellemeyen AI işlemleri için async/await desenlerini kullanın
-- Farklı donanım yapılandırmaları için iş parçacığı havuzu optimizasyonu planlayın
+- Eşzamanlı işleme için iş parçacığı güvenli yapay zekâ işlemleri tasarlayın
+- Kullanılabilir çekirdekler arasında verimli iş dağıtımı uygulayın
+- Yapay zekâ işlemlerinde engellemeyen davranış için async/await kalıplarını kullanın
+- Farklı donanım yapılandırmaları için iş parçacığı havuzu optimizasyonunu planlayın
 
-**Önbellekleme Stratejileri**
-- Sık kullanılan AI işlemleri için akıllı önbellekleme uygulayın
-- Model güncellemeleri için önbellek geçersiz kılma stratejileri tasarlayın
-- Maliyetli ön işleme işlemleri için kalıcı önbellekleme kullanın
-- Çok kullanıcılı senaryolar için dağıtılmış önbellekleme uygulayın
+**Önbelleğe Alma Stratejileri**
+- Sık kullanılan yapay zekâ işlemleri için akıllı önbelleğe alma uygulayın
+- Model güncellemeleri için önbellek geçersizleştirme stratejileri tasarlayın
+- Maliyetli ön işleme işlemleri için kalıcı önbelleğe alma kullanın
+- Çok kullanıcılı senaryolar için dağıtılmış önbelleğe alma uygulayın
 
-## Güvenlik ve Gizlilik En İyi Uygulamaları
+## Güvenlik ve Gizlilik İçin En İyi Uygulamalar
 
-### Veri Koruma
+### Veri Koruması
 
 **Yerel İşleme**
-- Hassas verilerin asla yerel cihaz dışına çıkmamasını sağlayın
-- AI modelleri ve geçici veriler için güvenli depolama uygulayın
-- Uygulama sandboxing için Windows güvenlik özelliklerini kullanın
-- Saklanan modeller ve ara işlem sonuçları için şifreleme uygulayın
+- Hassas verilerin yerel cihazdan asla çıkmadığından emin olun
+- Yapay zekâ modelleri ve geçici veriler için güvenli depolama uygulayın
+- Uygulamaları korumalı alana almak için Windows güvenlik özelliklerini kullanın
+- Depolanan modeller ve ara işleme sonuçları için şifreleme uygulayın
 
 **Model Güvenliği**
-- Yükleme ve yürütme öncesi model bütünlüğünü doğrulayın
+- Yüklemeden ve çalıştırmadan önce model bütünlüğünü doğrulayın
 - Güvenli model güncelleme mekanizmaları uygulayın
-- Müdahaleyi önlemek için imzalı modeller kullanın
-- Model dosyaları ve yapılandırma için erişim kontrolleri uygulayın
+- Kurcalamayı önlemek için imzalı modeller kullanın
+- Model dosyaları ve yapılandırmalar için erişim denetimleri uygulayın
 
-### Uyumluluk Dikkatleri
+### Uyumluluk Konuları
 
-**Düzenleyici Uyum**
-- GDPR, HIPAA ve diğer düzenleyici gereksinimlere uygun uygulamalar tasarlayın
-- AI karar süreçleri için denetim kaydı ekleyin
-- AI tarafından üretilen sonuçlar için şeffaflık özellikleri sağlayın
-- AI veri işleme üzerinde kullanıcı kontrolü mümkün kılın
+**Mevzuata Uyum**
+- Uygulamaları GDPR, HIPAA ve diğer mevzuat gereksinimlerini karşılayacak şekilde tasarlayın
+- Yapay zekâ karar alma süreçleri için denetim günlüğü uygulayın
+- Yapay zekâ tarafından oluşturulan sonuçlar için şeffaflık özellikleri sağlayın
+- Kullanıcıların yapay zekâ veri işleme süreçlerini denetlemesine olanak tanıyın
 
 **Kurumsal Güvenlik**
-- Windows kurumsal güvenlik politikalarıyla entegrasyon sağlayın
-- Kurumsal yönetim araçları ile yönetilen dağıtımı destekleyin
-- AI özellikleri için rol tabanlı erişim kontrolleri uygulayın
-- AI işlevselliği için yönetim kontrolü sağlayın
+- Windows kurumsal güvenlik ilkeleriyle tümleştirin
+- Kurumsal yönetim araçlarıyla yönetilen dağıtımı destekleyin
+- Yapay zekâ özellikleri için rol tabanlı erişim denetimleri uygulayın
+- Yapay zekâ işlevleri için yönetim denetimleri sağlayın
 
 ## Sorun Giderme ve Hata Ayıklama
 
@@ -539,128 +538,127 @@ Gizliliği koruyan sağlık dokümantasyon aracı geliştirin:
 
 **Derleme Yapılandırması Sorunları**
 - Windows AI API örnekleri için ARM64 platform yapılandırmasını sağlayın
-- Windows App SDK sürüm uyumluluğunu doğrulayın (1.8.1+ gerekli)
-- Paket kimliğinin Windows AI API'leri için uygun yapılandırıldığını kontrol edin
-- Hedef framework sürümünü destekleyen yapı araçlarını doğrulayın
+- Windows App SDK sürüm uyumluluğunu doğrulayın (1.8.1+ gerekir)
+- Paket kimliğinin doğru yapılandırıldığını denetleyin (Windows AI API'leri için gereklidir)
+- Derleme araçlarının hedef çerçeve sürümünü desteklediğini doğrulayın
 
 **Model Yükleme Sorunları**
-- Windows ML ile ONNX model uyumluluğunu doğrulayın
-- Model dosyası bütünlüğü ve format gereksinimlerini kontrol edin
-- Belirli modeller için donanım yetenek gereksinimlerini doğrulayın
-- Model yükleme sırasında bellek tahsis sorunlarını hata ayıklayın
-- Donanım hızlandırması için yürütme sağlayıcı kaydını sağlayın
+- ONNX modelinin Windows ML ile uyumluluğunu doğrulayın
+- Model dosyasının bütünlüğünü ve biçim gereksinimlerini denetleyin
+- Belirli modellerin donanım özellikleri gereksinimlerini doğrulayın
+- Model yükleme sırasında bellek ayırma sorunlarında hata ayıklayın
+- Donanım hızlandırması için yürütme sağlayıcısının kaydedildiğinden emin olun
 
-**Dağıtım Modu Dikkatleri**
-- **Self-Contained Mode**: Tam desteklenir; daha büyük dağıtım boyutu ile
-- **Framework-Dependent Mode**: Daha küçük boyut ama paylaşılan çalışma zamanı gerektirir
-- **Paketlenmemiş Uygulamalar**: Windows AI API'leri için artık desteklenmemektedir
-- Self-contained ARM64 dağıtımı için `dotnet run -p:Platform=ARM64 -p:SelfContained=true` kullanın
+**Dağıtım Modu Konuları**
+- **Kendi İçinde Çalışan Mod**: Daha büyük dağıtım boyutuyla tamamen desteklenir
+- **Çerçeveye Bağımlı Mod**: Daha küçük boyutludur ancak paylaşılan çalışma zamanını gerektirir
+- **Paketsiz Uygulamalar**: Windows AI API'leri için artık desteklenmiyor
+- Kullanım: `dotnet run -p:Platform=ARM64 -p:SelfContained=true` kendi içinde çalışan ARM64 dağıtımı için
 
 **Performans Sorunları**
-- Farklı donanım yapılandırmaları için uygulama performansı profili oluşturun
-- AI işleme boru hatlarındaki darboğazları belirleyin
+- Uygulama performansını farklı donanım yapılandırmalarında profilleyin
+- Yapay zekâ işleme hatlarındaki darboğazları belirleyin
 - Veri ön işleme ve son işleme işlemlerini optimize edin
-- Performans izleme ve uyarı sistemleri uygulayın
+- Performans izleme ve uyarı uygulayın
 
 **Entegrasyon Zorlukları**
-- Doğru hata yönetimi ile API entegrasyon sorunlarını hata ayıklayın
-- Girdi veri formatları ve ön işleme gereksinimlerini doğrulayın
-- Uç durumlar ve hata koşullarını kapsamlı test edin
-- Üretim sorunları için kapsamlı günlükleme uygulayın
+- Uygun hata işlemeyle API entegrasyonu sorunlarında hata ayıklayın
+- Girdi veri biçimlerini ve ön işleme gereksinimlerini doğrulayın
+- Uç durumları ve hata koşullarını kapsamlı biçimde test edin
+- Üretim sorunlarında hata ayıklamak için kapsamlı günlük kaydı uygulayın
 
 ### Hata Ayıklama Araçları ve Teknikleri
 
 **Visual Studio Entegrasyonu**
-- Model yürütme analizi için AI Toolkit hata ayıklayıcısını kullanın
-- AI işlemleri için performans profil oluşturun
-- Eşzamansız AI işlemlerini uygun istisna yönetimi ile hata ayıklayın
-- Optimizasyon için bellek profil araçlarını kullanın
+- Model yürütmesini analiz etmek için AI Toolkit hata ayıklayıcısını kullanın
+- Yapay zekâ işlemleri için performans profillemesi uygulayın
+- Uygun özel durum işlemeyle eşzamansız yapay zekâ işlemlerinde hata ayıklayın
+- Optimizasyon için bellek profilleme araçlarını kullanın
 
 **Windows AI Foundry Araçları**
-- Model testi ve doğrulama için Foundry Local CLI'dan faydalanın
-- Entegrasyon doğrulaması için Windows AI API test araçlarını kullanın
-- AI işlem izleme için özel günlükleme uygulayın
-- AI fonksiyon güvenliği için otomatik testler oluşturun
+- Model testi ve doğrulaması için Foundry Local CLI'dan yararlanın
+- Entegrasyonu doğrulamak için Windows AI API test araçlarını kullanın
+- Yapay zekâ işlemlerini izlemek için özel günlük kaydı uygulayın
+- Yapay zekâ işlevlerinin güvenilirliği için otomatik testler oluşturun
 
-## Uygulamalarınız İçin Geleceğe Hazırlık
+## Uygulamalarınızı Geleceğe Hazırlama
 
 ### Gelişen Teknolojiler
 
 **Yeni Nesil Donanım**
-- Geleceğin NPU yeteneklerini kullanacak uygulamalar tasarlayın
-- Artan model boyutları ve karmaşıklığını planlayın
-- Gelişen donanımlara uyumlu uyarlanabilir mimariler uygulayın
-- Geleceğe uyum için kuantum hazır algoritmaları göz önünde bulundurun
+- Uygulamaları gelecekteki NPU özelliklerinden yararlanacak şekilde tasarlayın
+- Artan model boyutları ve karmaşıklığı için plan yapın
+- Gelişen donanıma uyum sağlayan mimariler uygulayın
+- Gelecekteki uyumluluk için kuantuma hazır algoritmaları değerlendirin
 
-**Gelişmiş AI Yetenekleri**
-- Daha fazla veri türü için çok modlu AI entegrasyonuna hazırlanın
-- Çoklu cihazlar arasında gerçek zamanlı işbirlikçi AI planlayın
-- Federated learning yetenekleri için tasarım yapın
-- Kenar-bulut hibrit zeka mimarilerini değerlendirin
+**Gelişmiş Yapay Zekâ Yetenekleri**
+- Daha fazla veri türünde çok modlu yapay zekâ entegrasyonuna hazırlanın
+- Birden fazla cihaz arasında gerçek zamanlı işbirliğine dayalı yapay zekâ planlayın
+- Birleşik öğrenme yetenekleri için tasarım yapın
+- Uç-bulut karma zekâ mimarilerini değerlendirin
 
 ### Sürekli Öğrenme ve Uyarlama
 
 **Model Güncellemeleri**
-- Kesintisiz model güncelleme mekanizmaları uygulayın
-- İyileşmiş model yeteneklerine uyum sağlamak için uygulamalar tasarlayın
-- Mevcut modellerle geriye dönük uyumluluğu planlayın
-- Model performans değerlendirmesi için A/B testleri uygulayın
+- Sorunsuz model güncelleme mekanizmaları uygulayın
+- Uygulamaları gelişmiş model yeteneklerine uyum sağlayacak şekilde tasarlayın
+- Mevcut modellerle geriye dönük uyumluluk planlayın
+- Model performansını değerlendirmek için A/B testini uygulayın
 
-**Özellik Gelişimi**
-- Yeni AI yeteneklerini karşılayacak modüler mimariler tasarlayın
-- Gelişmekte olan Windows AI API entegrasyonunu planlayın
-- Kademeli yetenek yayılımı için özellik bayrakları uygulayın
-- Gelişmiş AI özelliklerine uyumlu kullanıcı arayüzleri tasarlayın
+**Özelliklerin Gelişimi**
+- Yeni yapay zekâ yeteneklerine uyum sağlayan modüler mimariler tasarlayın
+- Gelişmekte olan Windows AI API'lerinin entegrasyonunu planlayın
+- Yeteneklerin aşamalı olarak kullanıma sunulması için özellik bayrakları uygulayın
+- Gelişmiş yapay zekâ özelliklerine uyum sağlayan kullanıcı arayüzleri tasarlayın
 
 ## Sonuç
 
-Windows Edge AI geliştirme, güçlü AI yeteneklerinin sağlam, güvenli ve ölçeklenebilir Windows platformu ile birleşmesini temsil eder. Windows AI Foundry ekosistemini ustalıkla kullanarak geliştiriciler, en yüksek gizlilik, güvenlik ve performans standartlarını korurken olağanüstü kullanıcı deneyimleri sunan akıllı uygulamalar yaratabilirler.
+Windows Edge AI geliştirme, güçlü yapay zekâ yeteneklerinin sağlam, güvenli ve ölçeklenebilir Windows platformuyla buluşmasını temsil eder. Windows AI Foundry ekosisteminde uzmanlaşan geliştiriciler, en yüksek gizlilik, güvenlik ve performans standartlarını korurken olağanüstü kullanıcı deneyimleri sunan akıllı uygulamalar oluşturabilir.
 
-Windows AI API'leri, Foundry Local ve Windows ML birleşimi, bir sonraki nesil akıllı Windows uygulamalarını oluşturmak için eşsiz bir temel sağlar. AI geliştikçe, Windows platformu, uygulamalarınızın gelişen teknolojilere uyum sağlamasını ve çeşitli Windows donanım ekosisteminde uyumluluk ve performansı sürdürmesini garanti eder.
+Windows AI API'leri, Foundry Local ve Windows ML'in birleşimi, yeni nesil akıllı Windows uygulamalarını geliştirmek için benzersiz bir temel sağlar. Yapay zekâ gelişmeye devam ederken Windows platformu, uygulamalarınızın uyumluluğu ve performansı çeşitli Windows donanım ekosisteminde koruyarak gelişen teknolojilerle ölçeklenmesini sağlar.
 
-Tüketici uygulamaları, kurumsal çözümler veya özel sektör araçları geliştiriyor olun, Windows Edge AI geliştirme, modern Windows cihazlarının tam potansiyelini kullanarak akıllı, duyarlı ve derinlemesine entegre deneyimler yaratmanızı sağlar.
+Tüketici uygulamaları, kurumsal çözümler veya sektöre özel araçlar geliştiriyor olun, Windows Edge AI geliştirme; modern Windows cihazlarının tüm potansiyelinden yararlanan akıllı, duyarlı ve derinlemesine tümleşik deneyimler oluşturmanızı sağlar.
 
 ## Ek Kaynaklar
 
-### Dokümantasyon ve Öğrenme
-- [Windows AI Foundry Dokümantasyonu](https://learn.microsoft.com/windows/ai/)
-- [Windows AI API'leri Referansı](https://learn.microsoft.com/windows/ai/apis/)
-- [Windows AI API'leriyle uygulama oluşturma başlangıcı](https://learn.microsoft.com/windows/ai/apis/model-setup)
-- [Foundry Local Başlarken](https://learn.microsoft.com/windows/ai/foundry-local/get-started/)
-- [Windows ML Genel Bakış](https://learn.microsoft.com/windows/ai/new-windows-ml/overview/)
+### Belgeler ve Öğrenme
+- [Windows AI Foundry Belgeleri](https://learn.microsoft.com/windows/ai/)
+- [Windows AI API'leri Başvurusu](https://learn.microsoft.com/windows/ai/apis/)
+- [Windows AI API'leriyle uygulama geliştirmeye başlayın](https://learn.microsoft.com/windows/ai/apis/model-setup)
+- [Foundry Local Başlangıç Kılavuzu](https://learn.microsoft.com/windows/ai/foundry-local/get-started/)
+- [Windows ML'ye Genel Bakış](https://learn.microsoft.com/windows/ai/new-windows-ml/overview/)
 - [Windows App SDK Sistem Gereksinimleri](https://docs.microsoft.com/windows/apps/windows-app-sdk/system-requirements)
-
-- [Windows Uygulama SDK Geliştirme Ortamı Kurulumu](https://docs.microsoft.com/windows/apps/windows-app-sdk/set-up-your-development-environment)
+- [Windows App SDK Geliştirme Ortamı Kurulumu](https://docs.microsoft.com/windows/apps/windows-app-sdk/set-up-your-development-environment)
 - 
 
-### Örnek Depolar ve Kodlar
-- [Windows Uygulama SDK Örnekleri - Windows AI Foundry](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry)
-- [Windows Uygulama SDK Örnekleri - Windows ML](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML)
+### Örnek Depolar ve Kod
+- [Windows App SDK Samples - Windows AI Foundry](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsAIFoundry)
+- [Windows App SDK Samples - Windows ML](https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/WindowsML)
 - [ONNX Runtime Çıkarım Örnekleri](https://github.com/microsoft/onnxruntime-inference-examples)
-- [Windows Uygulama SDK Örnek Deposu](https://github.com/microsoft/WindowsAppSDK-Samples)
+- [Windows App SDK Samples Deposu](https://github.com/microsoft/WindowsAppSDK-Samples)
 
 ### Geliştirme Araçları
-- [Visual Studio Code için AI Araç Seti](https://learn.microsoft.com/windows/ai/toolkit/)
-- [AI Geliştirici Galerisi](https://learn.microsoft.com/windows/ai/ai-dev-gallery/)
+- [Visual Studio Code için AI Toolkit](https://learn.microsoft.com/windows/ai/toolkit/)
+- [AI Dev Gallery](https://learn.microsoft.com/windows/ai/ai-dev-gallery/)
 - [Windows AI Örnekleri](https://learn.microsoft.com/windows/ai/samples/)
 - [Model Dönüştürme Araçları](https://code.visualstudio.com/docs/intelligentapps/modelconversion)
 
 ### Teknik Destek
-- [Windows ML Dokümantasyonu](https://learn.microsoft.com/windows/ai/new-windows-ml/overview)
-- [ONNX Runtime Dokümantasyonu](https://onnxruntime.ai/docs/)
-- [Windows Uygulama SDK Dokümantasyonu](https://docs.microsoft.com/windows/apps/windows-app-sdk/)
-- [Sorun Bildir - Windows Uygulama SDK Örnekleri](https://github.com/microsoft/WindowsAppSDK-Samples/issues)
+- [Windows ML Belgeleri](https://learn.microsoft.com/windows/ai/new-windows-ml/overview)
+- [ONNX Runtime Belgeleri](https://onnxruntime.ai/docs/)
+- [Windows App SDK Belgeleri](https://docs.microsoft.com/windows/apps/windows-app-sdk/)
+- [Sorun Bildir - Windows App SDK Samples](https://github.com/microsoft/WindowsAppSDK-Samples/issues)
 
 ### Topluluk ve Destek
 - [Windows Geliştirici Topluluğu](https://developer.microsoft.com/en-us/windows/)
 - [Windows AI Foundry Blogu](https://blogs.windows.com/windowsdeveloper/)
-- [Microsoft Learn AI Eğitimi](https://learn.microsoft.com/training/browse/?products=windows&subjects=artificial-intelligence)
+- [Microsoft Learn Yapay Zekâ Eğitimi](https://learn.microsoft.com/training/browse/?products=windows&subjects=artificial-intelligence)
 
 ---
 
-*Bu rehber, hızla gelişen Windows AI ekosistemi ile birlikte evrimleşecek şekilde tasarlanmıştır. Düzenli güncellemeler, en son platform yetenekleri ve geliştirme en iyi uygulamaları ile uyumluluğu sağlar.*
+*Bu kılavuz, hızla gelişen Windows AI ekosistemiyle birlikte güncellenmek üzere tasarlanmıştır. Düzenli güncellemeler, en yeni platform yetenekleri ve geliştirme en iyi uygulamalarıyla uyumu sağlar.*
 
-[08. Microsoft Foundry Local ile Pratik - Tam Geliştirici Araç Seti](../Module08/README.md)
+[08. Microsoft Foundry Local ile Uygulamalı Çalışma - Eksiksiz Geliştirici Araç Seti](../Module08/README.md)
 
 ---
 

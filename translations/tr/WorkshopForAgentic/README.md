@@ -43,11 +43,11 @@ Bu atölye çeşitli donanım ortamlarını destekler:
 ## İhtiyacınız Olanlar
 
 ### Yazılım Kontrol Listesi ✅
-- **Python 3.10+** (Kodlama diliniz)
-- **Ollama** (AI modellerini makinenizde çalıştırır)
-- **VS Code** (Kod editörünüz)
-- **Python Eklentisi** (VS Code'u daha akıllı yapar)
-- **Git** (Kodu almak için)
+- **Python 3.11+** (Kodlama diliniz)
+- **Ollama** (Yapay zekâ modellerini makinenizde çalıştırır)
+- **VS Code** (Kod düzenleyiciniz)
+- **Python Extension** (VS Code'u daha akıllı hâle getirir)
+- **Git** (Kodu edinmek için)
 
 ### Donanım Kontrolü 💻
 - **Çalıştırabilir miyim?**: 8GB RAM, 10GB boş alan (çalışır ama yavaş olabilir)
@@ -58,11 +58,11 @@ Bu atölye çeşitli donanım ortamlarını destekler:
 
 ### 1. Adım: Python Güçlendirmesi
 
-Python 3.10 veya daha yenisine sahip olduğunuza emin olun:
+Python 3.11 veya daha yeni bir sürümünüz olduğundan emin olun:
 
 ```bash
 python --version
-# Python 3.10.x veya daha yüksek sürüm gösterilmelidir
+# Should show Python 3.11.x or higher
 ```
 
 Python yok mu? [python.org](https://python.org)’dan ücretsiz alabilirsiniz!
@@ -107,10 +107,19 @@ Gerçekten, hazırsınız. Haydi biraz AI sihri yaratalım!
 Atölye için gerekli tüm bağımlılıkları kurun:
 
 ```bash
-pip install -r ./Installations/requirements.txt -U
+python -m pip install -r WorkshopForAgentic/code/Installations/requirements.txt
 ```
 
 *Bu Microsoft Agent Framework ve gereken tüm paketleri yükleyecek. Kahve alın — ilk kurulum birkaç dakika sürebilir! ☕*
+
+Bu komutu depo kök dizininden çalıştırın. Gereksinimler, uyumlu Agent Framework
+ve Ollama Python sürümlerini sabitler; DevUI ve Ollama entegrasyonu önizleme paketleridir.
+Kopyalayın `WorkshopForAgentic/code/.env.example` konumuna `WorkshopForAgentic/code/.env`
+ve `OLLAMA_CHAT_MODEL_ID` olarak `qwen3:8b`; bu model
+[Ollama model kitaplığında](https://ollama.com/library/qwen3)listelenmiştir. Arama örnekleri
+ayrıca `OLLAMA_API_KEY`içinde bir Ollama API anahtarı gerektirir: web araması barındırılan bir
+hizmettir ve sohbet yerel olarak çalışsa da arama sorgularını Ollama'ya gönderir.
+Anahtarınızı asla depoya kaydetmeyin. Örnekleri çalıştırmadan önce Ollama sunucusunu başlatın.
 
 ## Atölye Talimatları
 
@@ -145,5 +154,5 @@ Bir hata mı buldunuz? Fikrin mi var? Issue veya PR açın! Topluluk ruhunu sevi
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Feragatname**:
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hatalar veya yanlışlıklar içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek herhangi bir yanlış anlama veya yanlış yorumdan sorumlu tutulamayız.
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

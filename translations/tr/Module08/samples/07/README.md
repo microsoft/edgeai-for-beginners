@@ -1,15 +1,15 @@
-# Foundry Local API Örneği
+# Foundry Local'ı API Olarak Kullanma Örneği
 
-Bu örnek, Microsoft Foundry Local'ı OpenAI SDK'ya bağlı kalmadan bir REST API hizmeti olarak nasıl kullanacağınızı gösterir. Maksimum kontrol ve özelleştirme için doğrudan HTTP entegrasyon desenlerini sunar.
+Bu örnek, katalog modellerini yüklemek ve isteğe bağlı HTTP hizmetini başlatmak için Foundry Local v2 Python SDK'sını kullanır; ardından doğrudan HTTP tümleştirme yöntemlerini gösterir.
 
 ## Genel Bakış
 
-Microsoft'un resmi Foundry Local desenlerine dayanarak, bu örnek şunları sağlar:
-- FoundryLocalManager ile doğrudan REST API entegrasyonu
-- Özel HTTP istemci uygulaması
-- Model yönetimi ve sağlık izleme
-- Akışlı ve akışsız yanıt işleme
-- Üretime hazır hata yönetimi ve yeniden deneme mantığı
+Microsoft'un resmî Foundry Local yöntemlerini temel alan bu örnek şunları sunar:
+- FoundryLocalManager ile doğrudan REST API tümleştirmesi
+- Özel HTTP istemcisi uygulaması
+- Model yönetimi ve sistem durumu izleme
+- Akışlı ve akışsız yanıtların işlenmesi
+- Üretime hazır hata işleme ve yeniden deneme mantığı
 
 ## Ön Koşullar
 
@@ -21,8 +21,9 @@ Microsoft'un resmi Foundry Local desenlerine dayanarak, bu örnek şunları sağ
 
 2. **Python Bağımlılıkları**
    ```bash
-   pip install foundry-local-sdk requests asyncio aiohttp
+   pip install foundry-local-sdk==2.5.0 requests aiohttp
    ```
+   Paylaşılan Module08 gereksinimleriyle Python 3.11–3.13 kullanın.
 
 ## Mimari
 
@@ -38,55 +39,54 @@ Microsoft'un resmi Foundry Local desenlerine dayanarak, bu örnek şunları sağ
 
 ## Temel Özellikler
 
-### 1. **Doğrudan HTTP Entegrasyonu**
-- SDK bağımlılığı olmadan saf REST API çağrıları
-- Özel kimlik doğrulama ve başlıklar
-- İstek/yanıt işleme üzerinde tam kontrol
+### 1. **Doğrudan HTTP Tümleştirmesi**
+- SDK bağımlılıkları olmadan yalnızca REST API çağrıları
+- Özel kimlik doğrulama ve üstbilgiler
+- İstek/yanıt işleme üzerinde tam denetim
 
 ### 2. **Model Yönetimi**
-- Dinamik model yükleme ve kaldırma
-- Sağlık izleme ve durum kontrolleri
-- Performans metriklerinin toplanması
+- Modelleri dinamik olarak yükleme ve kaldırma
+- Sistem durumu izleme ve durum denetimleri
+- Performans ölçümlerini toplama
 
-### 3. **Üretim Desenleri**
-- Üstel geri çekilme ile yeniden deneme mekanizmaları
+### 3. **Üretim Yöntemleri**
+- Üstel geri çekilmeli yeniden deneme mekanizmaları
 - Hata toleransı için devre kesici
-- Kapsamlı günlükleme ve izleme
+- Kapsamlı günlük kaydı ve izleme
 
 ### 4. **Esnek Yanıt İşleme**
 - Gerçek zamanlı uygulamalar için akışlı yanıtlar
-- Yüksek verim senaryoları için toplu işleme
+- Yüksek aktarım hızlı senaryolar için toplu işleme
 - Özel yanıt ayrıştırma ve doğrulama
 
 ## Kullanım Örnekleri
 
-### Temel API Entegrasyonu
+### Temel API Tümleştirmesi
 ```python
-from api_client import FoundryAPIClient
+from api_client import CompletionRequest, FoundryAPIClient, ResponseStatus
 
-# Initialize the API client
-client = FoundryAPIClient()
-
-# Simple completion
-response = await client.complete(
-    prompt="Explain quantum computing",
-    model="phi-4-mini",
-    max_tokens=500
-)
-print(response.content)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    response = await client.complete(
+        CompletionRequest(prompt="Explain quantum computing", max_tokens=500)
+    )
+    if response.status != ResponseStatus.SUCCESS:
+        raise RuntimeError(response.error_message)
+    print(response.content)
 ```
 
-### Akışlı Entegrasyon
+### Akışlı Tümleştirme
 ```python
 # Stream responses for real-time applications
-async for chunk in client.stream_complete(
-    prompt="Write a story about AI",
-    model="phi-4-mini"
-):
-    print(chunk.content, end="", flush=True)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    async for chunk in client.stream_complete(
+        CompletionRequest(prompt="Write a story about AI", stream=True)
+    ):
+        if chunk.status != ResponseStatus.SUCCESS:
+            raise RuntimeError(chunk.error_message)
+        print(chunk.content, end="", flush=True)
 ```
 
-### Sağlık İzleme
+### Sistem Durumu İzleme
 ```python
 # Check service health
 health = await client.health_check()
@@ -113,29 +113,29 @@ print(f"Memory Usage: {health.memory_usage}")
     └── test_integration.py   # Integration tests
 ```
 
-## Microsoft Foundry Local Entegrasyonu
+## Microsoft Foundry Local Tümleştirmesi
 
-Bu örnek, Microsoft'un resmi desenlerini takip eder:
+Bu örnek, Foundry Local v2.5.0 Python SDK'sı yöntemini izler:
 
-1. **SDK Entegrasyonu**: Hizmet yönetimi için `FoundryLocalManager` kullanır
-2. **REST Uç Noktaları**: `/v1/chat/completions` ve diğer uç noktalara doğrudan çağrılar
-3. **Kimlik Doğrulama**: Yerel hizmetler için uygun API anahtarı yönetimi
-4. **Model Yönetimi**: Katalog listeleme, indirme ve yükleme desenleri
-5. **Hata Yönetimi**: Microsoft tarafından önerilen hata kodları ve yanıtlar
+1. **SDK Tümleştirmesi**: Başlatır `Configuration` ve kullanır `FoundryLocalManager` tekil örneğini
+2. **REST Uç Noktaları**: Doğrudan çağrılar `/v1/chat/completions` ve diğer uç noktalarına
+3. **Kimlik Doğrulama**: Yerel hizmetin API anahtarı değerini kullanır `none`
+4. **Model Yönetimi**: Model tutamaçları aracılığıyla katalogda arama, indirme, yükleme ve kaldırma
+5. **Hata İşleme**: Microsoft tarafından önerilen hata kodları ve yanıtlar
 
 ## Başlarken
 
-1. **Bağımlılıkları Yükleyin**
+1. **Bağımlılıkları Yükleme**
    ```bash
    pip install -r requirements.txt
    ```
 
-2. **Temel Örneği Çalıştırın**
+2. **Temel Örneği Çalıştırma**
    ```bash
    python examples/basic_usage.py
    ```
 
-3. **Akışlı İşlemi Deneyin**
+3. **Akışlı Kullanımı Deneme**
    ```bash
    python examples/streaming.py
    ```
@@ -148,67 +148,63 @@ Bu örnek, Microsoft'un resmi desenlerini takip eder:
 ## Yapılandırma
 
 Özelleştirme için ortam değişkenleri:
-- `FOUNDRY_MODEL`: Kullanılacak varsayılan model (varsayılan: "phi-4-mini")
-- `FOUNDRY_TIMEOUT`: İstek zaman aşımı süresi (varsayılan: 30 saniye)
-- `FOUNDRY_RETRIES`: Yeniden deneme girişim sayısı (varsayılan: 3)
-- `FOUNDRY_LOG_LEVEL`: Günlükleme seviyesi (varsayılan: "INFO")
+- `FOUNDRY_MODEL`: Kullanılacak varsayılan model (varsayılan: "qwen3-0.6b")
+- `FOUNDRY_TIMEOUT`: İstek zaman aşımı, saniye cinsinden (varsayılan: 30)
+- `FOUNDRY_RETRIES`: Yeniden deneme sayısı (varsayılan: 3)
+- `FOUNDRY_LOG_LEVEL`: Günlük kaydı düzeyi (varsayılan: "INFO")
 
 ## En İyi Uygulamalar
 
 1. **Bağlantı Yönetimi**: Daha iyi performans için HTTP bağlantılarını yeniden kullanın
-2. **Hata Yönetimi**: Üstel geri çekilme ile uygun yeniden deneme mantığını uygulayın
-3. **Kaynak İzleme**: Model bellek kullanımı ve performansı izleyin
-4. **Güvenlik**: Yerel hizmetler için bile uygun kimlik doğrulama kullanın
-5. **Test**: Hem birim hem de entegrasyon testlerini dahil edin
+2. **Hata İşleme**: Üstel geri çekilmeli uygun yeniden deneme mantığını uygulayın
+3. **Kaynak İzleme**: Model bellek kullanımını ve performansını izleyin
+4. **Güvenlik**: Yerel hizmetlerde bile uygun kimlik doğrulama kullanın
+5. **Test**: Hem birim hem de tümleştirme testlerine yer verin
 
 ## Sorun Giderme
 
 ### Yaygın Sorunlar
 
-**Hizmet Çalışmıyor**
+**Hizmet Yanıt Vermiyor**
 ```bash
-# Check Foundry Local status
-foundry status
-
-# Start if needed
-foundry start
+# The sample starts the optional service and reads its URL from manager.urls.
 ```
 
 **Model Yükleme Sorunları**
 ```bash
-# List available models
-foundry model list
-
-# Download specific model
-foundry model download phi-4-mini
+# Inspect aliases with manager.catalog.list_models(); the sample downloads the selected alias.
 ```
 
 **Bağlantı Hataları**
-- Foundry Local'ın doğru portta çalıştığını doğrulayın
-- Güvenlik duvarı ayarlarını kontrol edin
-- Uygun kimlik doğrulama başlıklarını sağlayın
+- Seçilen model takma adının SDK kataloğunda bulunduğunu denetleyin
+- Güvenlik duvarı ayarlarını denetleyin
+- Uygun kimlik doğrulama üstbilgilerinin bulunduğundan emin olun
 
-## Performans Optimizasyonu
+## Performans İyileştirme
 
-1. **Bağlantı Havuzu**: Birden fazla istek için oturum nesneleri kullanın
-2. **Asenkron İşlemler**: Eşzamanlı istekler için asyncio kullanın
-3. **Önbellekleme**: Uygun yerlerde model yanıtlarını önbelleğe alın
-4. **İzleme**: Yanıt sürelerini izleyin ve zaman aşımı ayarlarını düzenleyin
+1. **Bağlantı Havuzu Oluşturma**: Birden fazla istek için oturum nesneleri kullanın
+2. **Eşzamansız İşlemler**: Eşzamanlı istekler için asyncio'dan yararlanın
+3. **Önbelleğe Alma**: Uygun olduğunda model yanıtlarını önbelleğe alın
+4. **İzleme**: Yanıt sürelerini izleyin ve zaman aşımlarını ayarlayın
 
-## Öğrenim Çıktıları
+## Öğrenme Kazanımları
 
-Bu örneği tamamladıktan sonra şunları anlayacaksınız:
-- Foundry Local ile doğrudan REST API entegrasyonu
-- Özel HTTP istemci uygulama desenleri
-- Üretime hazır hata yönetimi ve izleme
+Bu örneği tamamladıktan sonra şunları öğreneceksiniz:
+- Foundry Local ile doğrudan REST API tümleştirmesi
+- Özel HTTP istemcisi uygulama yöntemleri
+- Üretime hazır hata işleme ve izleme
 - Microsoft Foundry Local hizmet mimarisi
-- Yerel AI hizmetleri için performans optimizasyon teknikleri
+- Yerel yapay zekâ hizmetleri için performans iyileştirme teknikleri
 
 ## Sonraki Adımlar
 
-- Örnek 08: Windows 11 Sohbet Uygulamasını Keşfedin
-- Örnek 09: Çoklu Aracı Orkestrasyonunu Deneyin
-- Örnek 10: Foundry Local'ı Araç Entegrasyonu Olarak Öğrenin
+- Örnek 08'i keşfedin: Windows 11 Sohbet Uygulaması
+- Örnek 09'u deneyin: Çok Etmenli Düzenleme
+- Örnek 10'u öğrenin: Foundry Local'ı Araçlarla Tümleştirme
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

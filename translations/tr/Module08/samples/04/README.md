@@ -1,32 +1,32 @@
-# Örnek 04: Chainlit ile Üretim Chat Uygulamaları
+# Örnek 04: Chainlit ile Üretim Ortamına Hazır Sohbet Uygulamaları
 
-Microsoft Foundry Local kullanarak üretime hazır chat uygulamaları oluşturmanın çeşitli yaklaşımlarını gösteren kapsamlı bir örnek. Modern web arayüzleri, akış yanıtları ve en son tarayıcı teknolojilerini içerir.
+Microsoft Foundry Local kullanarak üretim ortamına hazır sohbet uygulamaları oluşturmanın birden çok yolunu gösteren kapsamlı bir örnek. Modern web arayüzleri, akış yanıtları ve en yeni tarayıcı teknolojilerini içerir.
 
-## İçerikler
+## İçerik
 
-- **🚀 Chainlit Chat Uygulaması** (`app.py`): Akış destekli üretime hazır chat uygulaması
-- **🌐 WebGPU Demo** (`webgpu-demo/`): Donanım hızlandırmalı tarayıcı tabanlı AI çıkarımı
-- **🎨 Open WebUI Entegrasyonu** (`open-webui-guide.md`): Profesyonel ChatGPT benzeri arayüz
+- **🚀 Chainlit Sohbet Uygulaması** (`app.py`): Akış desteğine sahip, üretim ortamına hazır sohbet uygulaması
+- **🌐 WebGPU Demosu** (`webgpu-demo/`): Donanım hızlandırmalı, tarayıcı tabanlı yapay zekâ çıkarımı
+- **🎨 Open WebUI Entegrasyonu** (`open-webui-guide.md`): ChatGPT benzeri profesyonel arayüz
 - **📚 Eğitim Not Defteri** (`chainlit_app.ipynb`): Etkileşimli öğrenme materyalleri
 
 ## Hızlı Başlangıç
 
-### 1. Chainlit Chat Uygulaması
+### 1. Chainlit Sohbet Uygulaması
 
 ```cmd
 # Navigate to Module08 directory
 cd Module08
 
 # Start your model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Run Chainlit app (using port 8080 to avoid conflicts)
 chainlit run samples\04\app.py -w --port 8080
 ```
 
-Açılır: `http://localhost:8080`
+Şu adreste açılır: `http://localhost:8080`
 
-### 2. WebGPU Tarayıcı Demo
+### 2. WebGPU Tarayıcı Demosu
 
 ```cmd
 # Navigate to WebGPU demo
@@ -36,50 +36,51 @@ cd Module08\samples\04\webgpu-demo
 python -m http.server 5173
 ```
 
-Açılır: `http://localhost:5173`
+Şu adreste açılır: `http://localhost:5173`
 
 ### 3. Open WebUI Kurulumu
 
 ```cmd
 # Run Open WebUI with Docker
 docker run -d --name open-webui -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
-Açılır: `http://localhost:3000`
+Şu adreste açılır: `http://localhost:3000`
 
-## Mimari Modeller
+## Mimari Kalıplar
 
-### Yerel vs Bulut Karar Matrisi
+### Yerel ve Bulut Karar Matrisi
 
-| Senaryo | Öneri | Sebep |
-|---------|-------|-------|
-| **Gizlilik Hassas Veriler** | 🏠 Yerel (Foundry) | Veri cihazdan çıkmaz |
+| Senaryo | Öneri | Gerekçe |
+|----------|----------------|--------|
+| **Gizliliğe Duyarlı Veriler** | 🏠 Yerel (Foundry) | Veriler cihazdan asla çıkmaz |
 | **Karmaşık Akıl Yürütme** | ☁️ Bulut (Azure OpenAI) | Daha büyük modellere erişim |
-| **Gerçek Zamanlı Chat** | 🏠 Yerel (Foundry) | Daha düşük gecikme, daha hızlı yanıtlar |
+| **Gerçek Zamanlı Sohbet** | 🏠 Yerel (Foundry) | Daha düşük gecikme, daha hızlı yanıtlar |
 | **Belge Analizi** | 🔄 Hibrit | Çıkarım için yerel, analiz için bulut |
-| **Kod Üretimi** | 🏠 Yerel (Foundry) | Gizlilik + özel modeller |
-| **Araştırma Görevleri** | ☁️ Bulut (Azure OpenAI) | Geniş bilgi tabanı gerekli |
+| **Kod Üretimi** | 🏠 Yerel (Foundry) | Gizlilik + özelleşmiş modeller |
+| **Araştırma Görevleri** | ☁️ Bulut (Azure OpenAI) | Geniş bir bilgi tabanı gerekir |
 
 ### Teknoloji Karşılaştırması
 
-| Teknoloji | Kullanım Alanı | Avantajlar | Dezavantajlar |
-|-----------|----------------|------------|---------------|
-| **Chainlit** | Python geliştiricileri, hızlı prototipleme | Kolay kurulum, akış desteği | Sadece Python |
-| **WebGPU** | Maksimum gizlilik, çevrimdışı senaryolar | Tarayıcı yerel, sunucu gerekmez | Sınırlı model boyutu |
-| **Open WebUI** | Üretim dağıtımı, ekipler | Profesyonel arayüz, kullanıcı yönetimi | Docker gerektirir |
+| Teknoloji | Kullanım Alanı | Artıları | Eksileri |
+|------------|----------|------|------|
+| **Chainlit** | Python geliştiricileri, hızlı prototipleme | Kolay kurulum, akış desteği | Yalnızca Python |
+| **WebGPU** | Maksimum gizlilik, çevrimdışı senaryolar | Tarayıcıya yerel, sunucu gerekmez | Model boyutu sınırlı |
+| **Open WebUI** | Üretim ortamına dağıtım, ekipler | Profesyonel arayüz, kullanıcı yönetimi | Docker gerekir |
 
 ## Ön Koşullar
 
-- **Foundry Local**: Kurulu ve çalışıyor ([İndir](https://aka.ms/foundry-local-installer))
-- **Python**: 3.10+ ve sanal ortam
-- **Model**: En az bir model yüklü (`foundry model run phi-4-mini`)
-- **Tarayıcı**: Chrome/Edge ile WebGPU desteği için
+- **Foundry Local**: Yüklü ve çalışır durumda ([İndir](https://aka.ms/foundry-local-installer))
+- **Python**: Sanal ortamla birlikte 3.11–3.13
+- **Chainlit**: 2.12.0, şu kaynaktan yüklenmiş `Module08/requirements.txt`
+- **Model**: Şu örnekteki gibi uyumlu bir yerel model: `qwen3-0.6b`
+- **Tarayıcı**: Chrome/Demolar için WebGPU destekli Edge
 - **Docker**: Open WebUI için (isteğe bağlı)
 
-## Kurulum ve Ayar
+## Yükleme ve Kurulum
 
 ### 1. Python Ortamı Kurulumu
 
@@ -95,30 +96,30 @@ py -m venv .venv
 pip install -r requirements.txt
 ```
 
-### 2. Foundry Local Ayarı
+### 2. Foundry Local Kurulumu
 
 ```cmd
 # Verify Foundry Local installation
 foundry --version
 
 # Start the service
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # Verify model is running
-foundry service ps
+foundry status
 ```
 
 ## Örnek Uygulamalar
 
-### Chainlit Chat Uygulaması
+### Chainlit Sohbet Uygulaması
 
 **Özellikler:**
-- 🚀 **Gerçek Zamanlı Akış**: Tokenlar oluşturuldukça görünür
-- 🛡️ **Güçlü Hata Yönetimi**: Sorunsuz bozulma ve kurtarma
-- 🎨 **Modern Arayüz**: Kutudan çıkan profesyonel chat arayüzü
+- 🚀 **Gerçek Zamanlı Akış**: Belirteçler oluşturuldukça görünür
+- 🛡️ **Sağlam Hata İşleme**: Sorunsuz bozulma ve kurtarma
+- 🎨 **Modern Kullanıcı Arayüzü**: Kullanıma hazır profesyonel sohbet arayüzü
 - 🔧 **Esnek Yapılandırma**: Ortam değişkenleri ve otomatik algılama
 - 📱 **Duyarlı Tasarım**: Masaüstü ve mobil cihazlarda çalışır
 
@@ -132,19 +133,19 @@ set MODEL=qwen2.5-7b
 chainlit run samples\04\app.py -w --port 8080
 
 # Manual endpoint configuration
-set BASE_URL=http://localhost:51211
+set BASE_URL=http://localhost:<port>
 set API_KEY=your-api-key
 chainlit run samples\04\app.py -w --port 8080
 ```
 
-### WebGPU Tarayıcı Demo
+### WebGPU Tarayıcı Demosu
 
 **Özellikler:**
-- 🌐 **Tarayıcı Yerel AI**: Sunucu gerekmez, tamamen tarayıcıda çalışır
-- ⚡ **WebGPU Hızlandırma**: Donanım hızlandırması mevcut olduğunda
-- 🔒 **Maksimum Gizlilik**: Veri cihazınızdan asla çıkmaz
-- 🎯 **Sıfır Kurulum**: Uyumlu herhangi bir tarayıcıda çalışır
-- 🔄 **Sorunsuz Geri Dönüş**: WebGPU yoksa CPU'ya geçer
+- 🌐 **Tarayıcıya Yerel Yapay Zekâ**: Sunucu gerekmez, tamamen tarayıcıda çalışır
+- ⚡ **WebGPU Hızlandırması**: Kullanılabilir olduğunda donanım hızlandırması
+- 🔒 **Maksimum Gizlilik**: Veriler cihazınızdan asla çıkmaz
+- 🎯 **Kurulum Gerektirmez**: Uyumlu tüm tarayıcılarda çalışır
+- 🔄 **Sorunsuz Geri Dönüş**: WebGPU kullanılamıyorsa CPU'ya geçer
 
 **Çalıştırma:**
 ```cmd
@@ -156,47 +157,47 @@ python -m http.server 5173
 ### Open WebUI Entegrasyonu
 
 **Özellikler:**
-- 🎨 **ChatGPT Benzeri Arayüz**: Profesyonel, tanıdık arayüz
-- 👥 **Çoklu Kullanıcı Desteği**: Kullanıcı hesapları ve sohbet geçmişi
-- 📁 **Dosya İşleme**: Belgeleri yükleyip analiz etme
-- 🔄 **Model Değiştirme**: Farklı modeller arasında kolay geçiş
-- 🐳 **Docker Dağıtımı**: Üretime hazır konteyner kurulumu
+- 🎨 **ChatGPT Benzeri Arayüz**: Profesyonel ve tanıdık arayüz
+- 👥 **Çok Kullanıcılı Destek**: Kullanıcı hesapları ve konuşma geçmişi
+- 📁 **Dosya İşleme**: Belgeleri yükleyin ve analiz edin
+- 🔄 **Model Değiştirme**: Farklı modeller arasında kolayca geçiş yapın
+- 🐳 **Docker Dağıtımı**: Üretime hazır kapsayıcı tabanlı kurulum
 
 **Hızlı Kurulum:**
 ```cmd
 docker run -d --name open-webui -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
-## Yapılandırma Referansı
+## Yapılandırma Başvurusu
 
 ### Ortam Değişkenleri
 
 | Değişken | Açıklama | Varsayılan | Örnek |
-|----------|----------|------------|-------|
+|----------|-------------|---------|----------|
 | `MODEL` | Kullanılacak model takma adı | `phi-4-mini` | `qwen2.5-7b` |
-| `BASE_URL` | Foundry Local uç noktası | Otomatik algılanır | `http://localhost:51211` |
-| `API_KEY` | API anahtarı (yerel için isteğe bağlı) | `""` | `your-api-key` |
+| `BASE_URL` | Foundry Local uç noktası | Otomatik algılanır | `http://localhost:<port>` |
+| `API_KEY` | API anahtarı (yerel kullanımda isteğe bağlı) | `""` | `your-api-key` |
 
 ## Sorun Giderme
 
-### Yaygın Sorunlar
+### Sık Karşılaşılan Sorunlar
 
 **Chainlit Uygulaması:**
 
-1. **Hizmet mevcut değil:**
+1. **Hizmet kullanılamıyor:**
    ```cmd
    # Check Foundry Local status
-   foundry service status
-   foundry service ps
+   foundry server status
+   foundry status
    
-   # Validate API endpoint (note: port 51211)
-   curl http://localhost:51211/v1/models
+   # Validate API endpoint; replace <port> with the value from `foundry server status`.
+   curl http://localhost:<port>/v1/models
    ```
 
-2. **Port çakışmaları:**
+2. **Bağlantı noktası çakışmaları:**
    ```cmd
    # Check what's using port 8080
    netstat -ano | findstr :8080
@@ -205,7 +206,7 @@ docker run -d --name open-webui -p 3000:8080 \
    chainlit run samples\04\app.py -w --port 3000
    ```
 
-3. **Python ortam sorunları:**
+3. **Python ortamı sorunları:**
    ```cmd
    # Verify correct interpreter in VS Code
    # Ctrl+Shift+P → Python: Select Interpreter
@@ -215,18 +216,18 @@ docker run -d --name open-webui -p 3000:8080 \
    pip install -r requirements.txt
    ```
 
-**WebGPU Demo:**
+**WebGPU Demosu:**
 
 1. **WebGPU desteklenmiyor:**
-   - Chrome/Edge 113+ sürümüne güncelleyin
+   - Chrome'u veya/Edge 113+ sürümünü güncelleyin
    - WebGPU'yu etkinleştirin: `chrome://flags/#enable-unsafe-webgpu`
    - GPU durumunu kontrol edin: `chrome://gpu`
    - Demo otomatik olarak CPU'ya geçer
 
 2. **Model yükleme hataları:**
-   - Model indirme için internet bağlantısını kontrol edin
-   - Tarayıcı konsolunda CORS hatalarını kontrol edin
-   - HTTP üzerinden hizmet verdiğinizden emin olun (file:// değil)
+   - Modeli indirmek için internet bağlantınız olduğundan emin olun
+   - CORS hataları için tarayıcı konsolunu kontrol edin
+   - HTTP üzerinden sunduğunuzu doğrulayın (file: üzerinden değil//)
 
 **Open WebUI:**
 
@@ -245,7 +246,7 @@ docker run -d --name open-webui -p 3000:8080 \
 2. **Modeller görünmüyor:**
    ```cmd
    # Verify Foundry Local endpoint
-   curl http://localhost:51211/v1/models
+   curl http://localhost:<port>/v1/models
    
    # Restart Open WebUI
    docker restart open-webui
@@ -256,9 +257,9 @@ docker run -d --name open-webui -p 3000:8080 \
 ```cmd
 # ✅ 1. Foundry Local Setup
 foundry --version                    # Should show version
-foundry service status               # Should show "running"
+foundry server status               # Should show "running"
 foundry model list                   # Should show loaded models
-curl http://localhost:51211/v1/models  # Should return JSON
+curl http://localhost:<port>/v1/models  # Should return JSON
 
 # ✅ 2. Python Environment  
 python --version                     # Should be 3.10+
@@ -271,29 +272,29 @@ chainlit run samples\04\app.py -w --port 8080  # Should open browser
 # Test Open WebUI at localhost:3000
 ```
 
-## İleri Düzey Kullanım
+## Gelişmiş Kullanım
 
-### Performans Optimizasyonu
+### Performans İyileştirme
 
 **Chainlit:**
-- Daha iyi algılanan performans için akış kullanın
-- Yüksek eşzamanlılık için bağlantı havuzu uygulayın
+- Algılanan performansı artırmak için akış özelliğini kullanın
+- Yüksek eşzamanlılık için bağlantı havuzlaması uygulayın
 - Tekrarlanan sorgular için model yanıtlarını önbelleğe alın
-- Büyük sohbet geçmişleriyle bellek kullanımını izleyin
+- Uzun konuşma geçmişlerinde bellek kullanımını izleyin
 
 **WebGPU:**
 - Maksimum gizlilik ve hız için WebGPU kullanın
-- Daha küçük modeller için model kuantizasyonu uygulayın
+- Daha küçük modeller için model nicelemesi uygulayın
 - Arka plan işlemleri için Web Workers kullanın
-- Derlenmiş modelleri tarayıcı depolamasında önbelleğe alın
+- Derlenmiş modelleri tarayıcı depolama alanında önbelleğe alın
 
 **Open WebUI:**
-- Sohbet geçmişi için kalıcı hacimler kullanın
-- Docker konteyneri için kaynak sınırlarını yapılandırın
+- Konuşma geçmişi için kalıcı birimler kullanın
+- Docker kapsayıcısı için kaynak sınırlarını yapılandırın
 - Kullanıcı verileri için yedekleme stratejileri uygulayın
-- SSL sonlandırma için ters proxy ayarlayın
+- SSL sonlandırması için ters proxy kurun
 
-### Entegrasyon Modelleri
+### Entegrasyon Kalıpları
 
 **Hibrit Yerel/Bulut:**
 ```python
@@ -324,42 +325,44 @@ async def analyze_document(file_path: str):
     return summary
 ```
 
-## Üretim Dağıtımı
+## Üretim Ortamına Dağıtım
 
-### Güvenlik Hususları
+### Güvenlikle İlgili Hususlar
 
-- **API Anahtarları**: Ortam değişkenlerini kullanın, asla kod içine yazmayın
-- **Ağ**: Üretimde HTTPS kullanın, ekip erişimi için VPN düşünün
-- **Erişim Kontrolü**: Open WebUI için kimlik doğrulama uygulayın
-- **Veri Gizliliği**: Hangi verilerin yerel kaldığını ve hangilerinin buluta gittiğini denetleyin
-- **Güncellemeler**: Foundry Local ve konteynerleri güncel tutun
+- **API Anahtarları**: Ortam değişkenlerini kullanın, asla doğrudan koda yazmayın
+- **Ağ**: Üretimde HTTPS kullanın; ekibin erişimi için VPN kullanmayı değerlendirin
+- **Erişim Denetimi**: Open WebUI için kimlik doğrulama uygulayın
+- **Veri Gizliliği**: Hangi verilerin yerelde kaldığını, hangilerinin buluta gittiğini denetleyin
+- **Güncellemeler**: Foundry Local ve kapsayıcıları güncel tutun
 
 ### İzleme ve Bakım
 
-- **Sağlık Kontrolleri**: Uç nokta izleme uygulayın
-- **Günlükler**: Tüm bileşenlerden gelen günlükleri merkezileştirin
-- **Metrikler**: Yanıt sürelerini, hata oranlarını, kaynak kullanımını takip edin
-- **Yedekleme**: Sohbet verileri ve yapılandırmaların düzenli yedeğini alın
+- **Sistem Durumu Denetimleri**: Uç noktaları izlemeyi uygulayın
+- **Günlük Kaydı**: Tüm bileşenlerden gelen günlükleri merkezileştirin
+- **Ölçümler**: Yanıt sürelerini, hata oranlarını ve kaynak kullanımını izleyin
+- **Yedekleme**: Konuşma verilerinin ve yapılandırmaların düzenli yedeklemesi
 
-## Referanslar ve Kaynaklar
+## Başvurular ve Kaynaklar
 
-### Dokümantasyon
-- [Chainlit Dokümantasyonu](https://docs.chainlit.io/) - Tam çerçeve rehberi
-- [Foundry Local Dokümantasyonu](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) - Resmi Microsoft belgeleri
+### Belgeler
+- [Chainlit Belgeleri](https://docs.chainlit.io/) - Eksiksiz çerçeve kılavuzu
+- [Foundry Local Belgeleri](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) - Resmî Microsoft belgeleri
 - [ONNX Runtime Web](https://onnxruntime.ai/docs/get-started/with-javascript/web.html) - WebGPU entegrasyonu
-- [Open WebUI Dokümantasyonu](https://docs.openwebui.com/) - Gelişmiş yapılandırma
+- [Open WebUI Belgeleri](https://docs.openwebui.com/) - Gelişmiş yapılandırma
 
 ### Örnek Dosyalar
-- [`app.py`](../../../../../Module08/samples/04/app.py) - Üretim Chainlit uygulaması
-- [`chainlit_app.ipynb`](./chainlit_app.ipynb) - Eğitim not defteri
-- [`webgpu-demo/`](../../../../../Module08/samples/04/webgpu-demo) - Tarayıcı tabanlı AI çıkarımı
-- [`open-webui-guide.md`](./open-webui-guide.md) - Tam Open WebUI kurulumu
+- [`app.py`](../../../../../Module08/samples/04/app.py) - Üretim ortamına hazır Chainlit uygulaması
+- [`chainlit_app.ipynb`](./chainlit_app.ipynb) - Eğitim amaçlı not defteri
+- [`webgpu-demo/`](../../../../../Module08/samples/04/webgpu-demo) - Tarayıcı tabanlı yapay zekâ çıkarımı
+- [`open-webui-guide.md`](./open-webui-guide.md) - Eksiksiz Open WebUI kurulumu
 
 ### İlgili Örnekler
-- [Oturum 4 Dokümantasyonu](../../04.CuttingEdgeModels.md) - Tam oturum rehberi
-- [Foundry Local Örnekleri](https://github.com/microsoft/foundry-local/tree/main/samples) - Resmi örnekler
+- [Oturum 4 Belgeleri](../../04.CuttingEdgeModels.md) - Eksiksiz oturum kılavuzu
+- [Foundry Local Örnekleri](https://github.com/microsoft/foundry-local/tree/main/samples) - Resmî örnekler
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluğu sağlamak için çaba göstersek de, otomatik çeviriler hata veya yanlışlıklar içerebilir. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul edilmez.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

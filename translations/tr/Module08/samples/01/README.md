@@ -1,40 +1,36 @@
 # Örnek 01: OpenAI SDK ile Hızlı Sohbet
 
-Microsoft Foundry Local ile yerel AI çıkarımı için OpenAI SDK kullanımını gösteren basit bir sohbet örneği.
+Yerel yapay zekâ çıkarımı için OpenAI SDK'sının Microsoft Foundry Local ile nasıl kullanılacağını gösteren basit bir sohbet örneği.
 
 ## Genel Bakış
 
 Bu örnek şunları gösterir:
-- OpenAI Python SDK'yı Foundry Local ile kullanma
-- Hem Azure OpenAI hem de yerel Foundry yapılandırmalarını yönetme
-- Doğru hata yönetimi ve yedekleme stratejileri uygulama
-- FoundryLocalManager'ı hizmet yönetimi için kullanma
+- Foundry Local ile OpenAI Python SDK'sını kullanma
+- Hem Azure OpenAI hem de yerel Foundry yapılandırmalarını işleme
+- Uygun hata işleme ve geri dönüş stratejileri uygulama
+- Hizmet yönetimi için FoundryLocalManager'ı kullanma
 
 ## Ön Koşullar
 
-- **Foundry Local**: Kurulu ve PATH üzerinde erişilebilir
-- **Python**: 3.8 veya daha yeni bir sürüm
-- **Model**: Foundry Local'de yüklenmiş bir model (örneğin, `phi-4-mini`)
+- **Foundry Local**: Yüklü ve PATH üzerinde kullanılabilir
+- **Python**: 3.11–3.13 (paylaşılan Module08 gereksinimleri)
+- **Model**: Foundry Local'da kullanılabilir bir model diğer adı (varsayılan: `qwen3-0.6b`)
 
 ## Kurulum
 
-1. **Python ortamını ayarlayın:**
+1. **Python ortamını ayarlayın::**
    ```cmd
    cd Module08
    py -m venv .venv
    .venv\Scripts\activate
    ```
 
-2. **Bağımlılıkları yükleyin:**
+2. **Bağımlılıkları yükleyin::**
    ```cmd
    pip install -r requirements.txt
    ```
 
-3. **Foundry Local hizmetini başlatın ve bir model yükleyin:**
-   ```cmd
-   foundry model run phi-4-mini
-   ```
-
+3. **Bir model seçin (isteğe bağlı):** olarak ayarlayın `MODEL` bir Foundry Local kataloğu diğer adına. SDK modeli indirir ve yükler.
 
 ## Kullanım
 
@@ -44,100 +40,85 @@ Bu örnek şunları gösterir:
 # Using FoundryLocalManager (recommended)
 python samples\01\chat_quickstart.py "Explain what Foundry Local is"
 
-# Using manual configuration
-set BASE_URL=http://localhost:8000
-set MODEL=phi-4-mini
-set API_KEY=
+# Select another catalog alias
+set MODEL=qwen2.5-0.5b
 python samples\01\chat_quickstart.py "Write a welcome message"
 ```
 
 ### Azure OpenAI
 
+Bulut yolu, genel kullanıma sunulmuş Microsoft Foundry Models v1 API'sini şu adreste kullanır:
+`<AZURE_OPENAI_ENDPOINT>/openai/v1/`; tarihli bir API sürümü ayarı gerekmez.
+
 ```cmd
 set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
 set MODEL=your-deployment-name
 python samples\01\chat_quickstart.py "Hello from Azure OpenAI"
 ```
-
 
 ## Kod Özellikleri
 
 ### FoundryLocalManager Entegrasyonu
 
-Örnek, doğru hizmet yönetimi için resmi Foundry Local SDK'yı kullanır:
+Örnek, uygun hizmet yönetimi için resmî Foundry Local SDK'sını kullanır:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
 # Initialize Foundry Local
-manager = FoundryLocalManager(alias)
-model_info = manager.get_model_info(alias)
-
-# Configure OpenAI client
-client = OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
-)
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-01"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+client = OpenAI(base_url=f"{manager.urls[0]}/v1", api_key="none")
+# After use: client.close(); manager.stop_web_service(); model.unload(); manager.close()
 ```
 
+### Hata İşleme
 
-### Hata Yönetimi
-
-Manuel yapılandırmaya yedekleme ile sağlam hata yönetimi:
-- Otomatik hizmet keşfi
-- SDK kullanılamazsa zarif bir şekilde işlevselliği azaltma
-- Sorun giderme için net hata mesajları
+Örnek, model yükleme ve istek hatalarını bildirir. Uç noktası ve anahtarı yapılandırıldığında Azure OpenAI kullanılmaya devam eder.
 
 ## Ortam Değişkenleri
 
 | Değişken | Açıklama | Varsayılan | Gerekli |
 |----------|-------------|---------|----------|
-| `MODEL` | Model takma adı veya adı | `phi-4-mini` | Hayır |
-| `BASE_URL` | Foundry Local temel URL'si | `http://localhost:8000` | Hayır |
-| `API_KEY` | API anahtarı (genellikle yerel için gerekli değil) | `""` | Hayır |
-| `AZURE_OPENAI_ENDPOINT` | Azure OpenAI uç noktası | - | Azure için |
+| `MODEL` | Foundry Local diğer adı veya Azure dağıtım adı | `qwen3-0.6b` | Hayır |
+| `AZURE_OPENAI_ENDPOINT` | Azure OpenAI kaynak uç noktası, ... olmadan `/openai/v1/` | - | Azure için |
 | `AZURE_OPENAI_API_KEY` | Azure OpenAI API anahtarı | - | Azure için |
-| `AZURE_OPENAI_API_VERSION` | Azure API sürümü | `2024-08-01-preview` | Hayır |
 
 ## Sorun Giderme
 
 ### Yaygın Sorunlar
 
-1. **"Foundry SDK kullanılamadı" uyarısı:**
-   - Foundry Local SDK'yı yükleyin: `pip install foundry-local-sdk`
-   - Veya manuel yapılandırma için ortam değişkenlerini ayarlayın
+1. **SDK içe aktarma hatası:** sabitlenmiş Module08 gereksinimlerini yükleyin.
 
 2. **Bağlantı reddedildi:**
-   - Foundry Local'in çalıştığından emin olun: `foundry service status`
-   - Bir modelin yüklü olup olmadığını kontrol edin: `foundry service ps`
+   - Seçilen katalog diğer adının kullanılabilir olduğunu ve yerel çalışma zamanının yüklü olduğunu doğrulayın.
 
 3. **Model bulunamadı:**
-   - Mevcut modelleri listeleyin: `foundry model list`
-   - Bir model yükleyin: `foundry model run phi-4-mini`
+   - Kullanılabilir modelleri listeleyin: `foundry model ls`
+   - Diğer adı şununla denetleyin: `manager.catalog.list_models()` ve indirmeyi yeniden deneyin.
 
 ### Doğrulama
 
 ```cmd
-# Check Foundry Local status
-foundry service status
-
-# List loaded models
-foundry service ps
-
-# Test API endpoint
-curl http://localhost:8000/v1/models
+# The SDK starts the optional HTTP service and discovers its URL.
 ```
 
-
-## Referanslar
+## Kaynaklar
 
 - [Foundry Local Belgeleri](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
-- [OpenAI Python SDK](https://github.com/openai/openai-python)
+- [OpenAI Python SDK'sı](https://github.com/openai/openai-python)
 - [Foundry Local GitHub](https://github.com/microsoft/Foundry-Local)
-- [OpenAI-uyumlu API Referansı](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks)
+- [OpenAI uyumlu API Başvurusu](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

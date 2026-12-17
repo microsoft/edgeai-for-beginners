@@ -1,174 +1,180 @@
-# Bölüm 04: Model Format Dönüşümü ve Kuantizasyon - Bölüm Genel Bakış
+# Bölüm 04: Model Biçimi Dönüştürme ve Kuantizasyon - Bölüm Özeti
 
-EdgeAI'nin yükselişi, kaynakları sınırlı cihazlarda gelişmiş makine öğrenimi yeteneklerini dağıtmak için model format dönüşümü ve kuantizasyonu önemli teknolojiler haline getirdi. Bu kapsamlı bölüm, kenar dağıtım senaryoları için modelleri anlamak, uygulamak ve optimize etmek konusunda eksiksiz bir rehber sunar.
+EdgeAI'nin ortaya çıkışı, gelişmiş makine öğrenimi yeteneklerini kaynakları kısıtlı cihazlarda kullanıma sunmak için model biçimi dönüştürme ve kuantizasyonu temel teknolojiler hâline getirmiştir. Bu kapsamlı bölüm, uç dağıtım senaryoları için modelleri anlamaya, uygulamaya ve optimize etmeye yönelik eksiksiz bir kılavuz sunar.
 
 ## 📚 Bölüm Yapısı ve Öğrenme Yolu
 
-Bu bölüm, kenar bilişim için model optimizasyonunu anlamak için birbiri üzerine inşa edilen yedi bölümden oluşmaktadır:
+Bu bölüm, uç bilişim için model optimizasyonuna ilişkin kapsamlı bir anlayış oluşturmak üzere öncekinin üzerine inşa edilen, aşamalı yedi bölümden oluşur:
 
 ---
 
-## [Bölüm 1: Model Format Dönüşümü ve Kuantizasyon Temelleri](./01.Introduce.md)
+## [Bölüm 1: Model Biçimi Dönüştürme ve Kuantizasyonun Temelleri](./01.Introduce.md)
 
 ### 🎯 Genel Bakış
-Bu temel bölüm, kenar bilişim ortamlarında model optimizasyonu için teorik çerçeveyi oluşturur ve 1-bit ile 8-bit hassasiyet seviyeleri arasındaki kuantizasyon sınırlarını ve ana format dönüşüm stratejilerini kapsar.
+Bu temel bölüm, uç bilişim ortamlarında model optimizasyonunun kuramsal çerçevesini oluşturur; 1 bit ile 8 bit hassasiyet düzeyleri arasındaki kuantizasyon sınırlarını ve temel biçim dönüştürme stratejilerini ele alır.
 
-**Ana Konular:**
-- Hassasiyet sınıflandırma çerçevesi (ultra düşük, düşük, orta hassasiyet)
-- GGUF ve ONNX formatlarının avantajları ve kullanım alanları
-- Operasyonel verimlilik ve dağıtım esnekliği için kuantizasyonun faydaları
-- Performans karşılaştırmaları ve bellek kullanım analizleri
+**Temel Konular:**
+- Hassasiyet sınıflandırma çerçevesi (çok düşük, düşük, orta hassasiyet)
+- GGUF ve ONNX biçimlerinin avantajları ve kullanım alanları
+- İşletim verimliliği ve dağıtım esnekliği açısından kuantizasyonun faydaları
+- Performans karşılaştırmaları ve bellek ayak izi kıyaslamaları
 
-**Öğrenme Çıktıları:**
-- Kuantizasyon sınırlarını ve sınıflandırmalarını anlamak
-- Uygun format dönüşüm tekniklerini belirlemek
-- Kenar dağıtımı için gelişmiş optimizasyon stratejilerini öğrenmek
+**Öğrenme Kazanımları:**
+- Kuantizasyon sınırlarını ve sınıflandırmalarını anlama
+- Uygun biçim dönüştürme tekniklerini belirleme
+- Uç dağıtım için gelişmiş optimizasyon stratejilerini öğrenme
 
 ---
 
-## [Bölüm 2: Llama.cpp Uygulama Rehberi](./02.Llamacpp.md)
+## [Bölüm 2: Llama.cpp Uygulama Kılavuzu](./02.Llamacpp.md)
 
 ### 🎯 Genel Bakış
-Llama.cpp'nin uygulanması için kapsamlı bir rehber; bu güçlü C++ çerçevesi, çeşitli donanım yapılandırmalarında minimal kurulumla verimli Büyük Dil Modeli çıkarımı sağlar.
+Çeşitli donanım yapılandırmalarında en az kurulumla Büyük Dil Modeli çıkarımını verimli kılan güçlü bir C++ çerçevesi olan Llama.cpp'yi uygulamaya yönelik kapsamlı bir eğitim.
 
-**Ana Konular:**
+**Temel Konular:**
 - Windows, macOS ve Linux platformlarında kurulum
-- GGUF format dönüşümü ve çeşitli kuantizasyon seviyeleri (Q2_K'den Q8_0'a)
+- GGUF biçimine dönüştürme ve çeşitli kuantizasyon düzeyleri (Q2_K ile Q8_0)
 - CUDA, Metal, OpenCL ve Vulkan ile donanım hızlandırma
-- Python entegrasyonu ve üretim dağıtım stratejileri
+- Python entegrasyonu ve üretim ortamına dağıtım stratejileri
 
-**Öğrenme Çıktıları:**
-- Çapraz platform kurulumunu ve kaynak koddan derlemeyi öğrenmek
-- Model kuantizasyonu ve optimizasyon tekniklerini uygulamak
-- REST API entegrasyonu ile sunucu modunda modelleri dağıtmak
+**Öğrenme Kazanımları:**
+- Platformlar arası kuruluma ve kaynak kodundan derlemeye hâkim olma
+- Model kuantizasyonu ve optimizasyon tekniklerini uygulama
+- REST API entegrasyonuyla modelleri sunucu modunda dağıtma
 
 ---
 
 ## [Bölüm 3: Microsoft Olive Optimizasyon Paketi](./03.MicrosoftOlive.md)
 
 ### 🎯 Genel Bakış
-Microsoft Olive'nin keşfi; bu donanım odaklı model optimizasyon aracı, çeşitli donanım platformlarında kurumsal düzeyde model dağıtımı için tasarlanmış 40'tan fazla yerleşik optimizasyon bileşeni sunar.
+Farklı donanım platformlarında kurumsal düzeyde model dağıtımı için tasarlanmış, 40'tan fazla yerleşik optimizasyon bileşenine sahip ve donanım farkındalığı bulunan model optimizasyon araç takımı Microsoft Olive'in incelenmesi.
 
-**Ana Konular:**
-- Dinamik ve statik kuantizasyon ile otomatik optimizasyon özellikleri
-- CPU, GPU ve NPU dağıtımı için donanım odaklı zeka
-- Popüler model desteği (Llama, Phi, Qwen, Gemma) kutudan çıktığı gibi
-- Azure ML ile kurumsal entegrasyon ve üretim iş akışları
+**Temel Konular:**
+- Dinamik ve statik kuantizasyonla otomatik optimizasyon özellikleri
+- CPU, GPU ve NPU dağıtımı için donanım farkındalıklı zekâ
+- Yaygın model desteği (Llama, Phi, Qwen, Gemma) kutudan çıktığı hâliyle
+- Azure ML ve üretim iş akışlarıyla kurumsal entegrasyon
 
-**Öğrenme Çıktıları:**
-- Çeşitli model mimarileri için otomatik optimizasyonu kullanmak
-- Çapraz platform dağıtım stratejilerini uygulamak
-- Kurumsal düzeyde optimizasyon iş akışları oluşturmak
+**Öğrenme Kazanımları:**
+- Çeşitli model mimarileri için otomatik optimizasyondan yararlanma
+- Platformlar arası dağıtım stratejilerini uygulama
+- Kurumsal kullanıma hazır optimizasyon işlem hatları oluşturma
 
 ---
 
 ## [Bölüm 4: OpenVINO Araç Takımı Optimizasyon Paketi](./04.openvino.md)
 
 ### 🎯 Genel Bakış
-Intel'in OpenVINO araç takımı, bulut, şirket içi ve kenar ortamlarında performanslı AI çözümleri dağıtmak için gelişmiş Sinir Ağı Sıkıştırma Çerçevesi (NNCF) yetenekleriyle açık kaynaklı bir platform olarak kapsamlı bir şekilde incelenir.
+Intel'in OpenVINO araç takımının kapsamlı incelemesi: Gelişmiş Neural Network Compression Framework yetenekleriyle bulut, şirket içi ve uç ortamlarda yüksek performanslı yapay zekâ çözümleri dağıtmaya yönelik açık kaynaklı bir platform. (NNCF) yetenekleri.
 
-**Ana Konular:**
-- Donanım hızlandırma ile çapraz platform dağıtımı (CPU, GPU, VPU, AI hızlandırıcılar)
-- Gelişmiş kuantizasyon ve budama için Sinir Ağı Sıkıştırma Çerçevesi (NNCF)
-- OpenVINO GenAI ile büyük dil modeli optimizasyonu ve dağıtımı
-- Kurumsal düzeyde model sunucu yetenekleri ve ölçeklenebilir dağıtım stratejileri
+**Temel Konular:**
+- Donanım hızlandırmalı, platformlar arası dağıtım (CPU, GPU, VPU, AI hızlandırıcıları)
+- Neural Network Compression Framework (NNCF) gelişmiş kuantizasyon ve budama için
+- Büyük dil modeli optimizasyonu ve dağıtımı için OpenVINO GenAI
+- Kurumsal düzeyde model sunucusu yetenekleri ve ölçeklenebilir dağıtım stratejileri
 
-**Öğrenme Çıktıları:**
-- OpenVINO model dönüşümü ve optimizasyon iş akışlarını öğrenmek
-- NNCF ile gelişmiş kuantizasyon tekniklerini uygulamak
-- Model sunucu ile optimize edilmiş modelleri çeşitli donanım platformlarında dağıtmak
+**Öğrenme Kazanımları:**
+- OpenVINO model dönüştürme ve optimizasyon iş akışlarında uzmanlaşma
+- NNCF ile gelişmiş kuantizasyon tekniklerini uygulama
+- Model Server ile optimize edilmiş modelleri çeşitli donanım platformlarında dağıtma
 
 ---
 
-## [Bölüm 5: Apple MLX Çerçevesi Derinlemesine İnceleme](./05.AppleMLX.md)
+## [Bölüm 5: Apple MLX Çerçevesini Derinlemesine İnceleme](./05.AppleMLX.md)
 
 ### 🎯 Genel Bakış
-Apple MLX'in kapsamlı bir şekilde ele alınması; bu devrim niteliğindeki çerçeve, Apple Silicon üzerinde verimli makine öğrenimi için özel olarak tasarlanmıştır ve Büyük Dil Modeli yetenekleri ve yerel dağıtım üzerine odaklanır.
+Apple Silicon üzerinde verimli makine öğrenimi için özel olarak tasarlanmış devrim niteliğindeki Apple MLX çerçevesinin kapsamlı ele alınışı; Büyük Dil Modeli yeteneklerine ve yerel dağıtıma odaklanır.
 
-**Ana Konular:**
-- Birleşik bellek mimarisi avantajları ve Metal Performans Shader'ları
+**Temel Konular:**
+- Birleşik bellek mimarisinin avantajları ve Metal Performance Shaders
 - LLaMA, Mistral, Phi-3, Qwen ve Code Llama modelleri desteği
-- Verimli model özelleştirme için LoRA ince ayarı
-- Hugging Face entegrasyonu ve kuantizasyon desteği (4-bit ve 8-bit)
+- Verimli model özelleştirmesi için LoRA ile ince ayar
+- Hugging Face entegrasyonu ve kuantizasyon desteği (4 bit ve 8 bit)
 
-**Öğrenme Çıktıları:**
-- Apple Silicon optimizasyonunu LLM dağıtımı için öğrenmek
-- İnce ayar ve model özelleştirme tekniklerini uygulamak
-- Gelişmiş gizlilik özellikleriyle kurumsal AI uygulamaları oluşturmak
+**Öğrenme Kazanımları:**
+- LLM dağıtımı için Apple Silicon optimizasyonunda uzmanlaşma
+- İnce ayar ve model özelleştirme tekniklerini uygulama
+- Gelişmiş gizlilik özellikleriyle kurumsal yapay zekâ uygulamaları oluşturma
 
 ---
 
-## [Bölüm 6: Edge AI Geliştirme İş Akışı Sentezi](./06.workflow-synthesis.md)
+## [Bölüm 6: Uç Yapay Zekâ Geliştirme İş Akışının Sentezi](./06.workflow-synthesis.md)
 
 ### 🎯 Genel Bakış
-Tüm optimizasyon çerçevelerinin birleşik iş akışlarına, karar matrislerine ve mobil, masaüstü ve bulut ortamları dahil olmak üzere çeşitli platformlar ve kullanım durumları için üretime hazır Edge AI dağıtımına yönelik en iyi uygulamalara kapsamlı bir sentezi.
+Tüm optimizasyon çerçevelerinin birleşik iş akışları, karar matrisleri ve mobil, masaüstü ve bulut ortamları dâhil olmak üzere çeşitli platform ve kullanım alanlarında üretime hazır Uç Yapay Zekâ dağıtımı için en iyi uygulamalar hâlinde kapsamlı sentezi.
 
-**Ana Konular:**
-- Birden fazla optimizasyon çerçevesini entegre eden birleşik iş akışı mimarisi
-- Çerçeve seçimi karar ağaçları ve performans ödünleşimi analizi
-- Üretim hazır doğrulama ve kapsamlı dağıtım stratejileri
-- Gelişen donanım ve model mimarileri için geleceğe yönelik stratejiler
+**Temel Konular:**
+- Birden fazla optimizasyon çerçevesini bütünleştiren birleşik iş akışı mimarisi
+- Çerçeve seçimi karar ağaçları ve performans ödünleşimlerinin analizi
+- Üretime hazır olma doğrulaması ve kapsamlı dağıtım stratejileri
+- Gelişen donanım ve model mimarilerine uyum sağlama stratejileri
 
-**Öğrenme Çıktıları:**
-- Gereksinimler ve kısıtlamalara dayalı sistematik çerçeve seçimini öğrenmek
-- Kapsamlı izleme ile üretim düzeyinde Edge AI iş akışları uygulamak
-- Gelişen teknolojiler ve gereksinimlerle uyumlu iş akışları tasarlamak
+**Öğrenme Kazanımları:**
+- Gereksinim ve kısıtlamalara göre sistematik çerçeve seçimine hâkim olma
+- Kapsamlı izleme özellikleriyle üretim düzeyinde Uç Yapay Zekâ işlem hatları uygulama
+- Gelişen teknolojiler ve gereksinimlerle birlikte evrilen uyarlanabilir iş akışları tasarlama
 
 ---
 
 ## [Bölüm 7: Qualcomm QNN Optimizasyon Paketi](./07.QualcommQNN.md)
 
 ### 🎯 Genel Bakış
-Qualcomm QNN'nin kapsamlı bir şekilde incelenmesi; bu birleşik AI çıkarım çerçevesi, Qualcomm'un heterojen hesaplama mimarisinden maksimum performans ve enerji verimliliği sağlamak için Hexagon NPU, Adreno GPU ve Kryo CPU'yu kullanır.
+Qualcomm QNN'nin kapsamlı incelemesi (Qualcomm Neural Network), mobil ve uç cihazlarda en yüksek performans ve enerji verimliliği için Hexagon NPU, Adreno GPU ve Kryo CPU dâhil Qualcomm'un heterojen bilişim mimarisinden yararlanmak üzere tasarlanmış birleşik bir yapay zekâ çıkarım çerçevesidir.
 
-**Ana Konular:**
-- NPU, GPU ve CPU'ya birleşik erişim ile heterojen hesaplama
-- Snapdragon platformları için akıllı iş yükü dağıtımı ile donanım odaklı optimizasyon
-- Mobil dağıtım için gelişmiş kuantizasyon teknikleri (INT8, INT16, karma hassasiyet)
-- Pil gücüyle çalışan cihazlar ve gerçek zamanlı uygulamalar için enerji verimli çıkarım
+**Temel Konular:**
+- NPU, GPU ve CPU'ya birleşik erişim sağlayan heterojen bilişim
+- Akıllı iş yükü dağıtımıyla Snapdragon platformları için donanım farkındalıklı optimizasyon
+- Gelişmiş kuantizasyon teknikleri (INT8, INT16, karma hassasiyet) mobil dağıtım için
+- Pille çalışan cihazlar ve gerçek zamanlı uygulamalar için optimize edilmiş, enerji verimli çıkarım
 
-**Öğrenme Çıktıları:**
-- Mobil AI dağıtımı için Qualcomm donanım hızlandırmayı öğrenmek
-- Kenar bilişim için enerji verimli optimizasyon stratejilerini uygulamak
-- Qualcomm ekosisteminde üretime hazır modelleri optimal performansla dağıtmak
+**Öğrenme Kazanımları:**
+- Mobil yapay zekâ dağıtımı için Qualcomm donanım hızlandırmasında uzmanlaşma
+- Uç bilişim için enerji verimli optimizasyon stratejilerini uygulama
+- Qualcomm ekosisteminde üretime hazır modelleri en iyi performansla dağıtma
 
 ---
 
-## 🎯 Bölüm Öğrenme Çıktıları
+## 🎯 Bölümün Öğrenme Kazanımları
 
-Bu kapsamlı bölümü tamamladıktan sonra okuyucular şunları başaracaktır:
+Bu kapsamlı bölümün sonunda okuyucular şunları kazanacaktır:
 
 ### **Teknik Uzmanlık**
-- Kuantizasyon sınırlarını ve pratik uygulamalarını derinlemesine anlamak
+- Kuantizasyon sınırları ve pratik uygulamaları hakkında derinlemesine anlayış
 - Birden fazla optimizasyon çerçevesiyle uygulamalı deneyim
-- Kenar bilişim ortamları için üretim dağıtım becerileri
+- Uç bilişim ortamlarında üretim dağıtımı becerileri
 
 ### **Stratejik Anlayış**
-- Donanım odaklı optimizasyon seçimi yetenekleri
-- Performans ödünleşimleri hakkında bilinçli karar verme
-- Kurumsal düzeyde dağıtım ve izleme stratejileri
+- Donanım farkındalıklı optimizasyon seçimi becerileri
+- Performans ödünleşimleri konusunda bilinçli karar verme
+- Kurumsal kullanıma hazır dağıtım ve izleme stratejileri
 
 ### **Performans Karşılaştırmaları**
 
-| Çerçeve    | Kuantizasyon | Bellek Kullanımı | Hız Artışı | Kullanım Durumu                |
-|------------|--------------|------------------|------------|--------------------------------|
-| Llama.cpp  | Q4_K_M       | ~4GB            | 2-3x       | Çapraz platform dağıtımı       |
-| Olive      | INT4         | %60-75 azalma   | 2-6x       | Kurumsal iş akışları           |
-| OpenVINO   | INT8/INT4    | %50-75 azalma   | 2-5x       | Intel donanım optimizasyonu    |
-| QNN        | INT8/INT4    | %50-80 azalma   | 5-15x      | Qualcomm mobil/kenar          |
-| MLX        | 4-bit        | ~4GB            | 2-4x       | Apple Silicon optimizasyonu    |
+| Çerçeve | Kuantizasyon | Bellek Kullanımı | Hız Artışı | Kullanım Alanı |
+|-----------|-------------|--------------|-------------------|----------|
+| Llama.cpp | Q4_K_M | ~4GB | 2-3x | Platformlar arası dağıtım |
+| Olive | INT4 | %60-75 azalma | 2-6x | Kurumsal iş akışları |
+| OpenVINO | INT8/INT4 | %50-75 azalma | 2-5x | Intel donanım optimizasyonu |
+| QNN | INT8/INT4 | %50-80 azalma | 5-15x | Qualcomm mobil/uç |
+| MLX | 4 bit | ~4GB | 2-4x | Apple Silicon optimizasyonu |
 
-## 🚀 Sonraki Adımlar ve İleri Uygulamalar
+## 🚀 Sonraki Adımlar ve Gelişmiş Uygulamalar
 
-Bu bölüm, aşağıdaki konular için eksiksiz bir temel sağlar:
-- Belirli alanlar için özel model geliştirme
-- Kenar AI optimizasyonunda araştırma
-- Ticari AI uygulama geliştirme
-- Büyük ölçekli kurumsal kenar AI dağıtımları
+- [İsteğe bağlı laboratuvar: NXP FRDM-i.MX95 üzerinde kuantize edilmiş dil modellerini çalıştırma](./examples/frdm-imx95/README.md)
+  llama.cpp ile ARM64 CPU üzerinde kuantize edilmiş bir GGUF modeli çalıştırın ve CPU ile Neutron sağlayıcı ayarlarını kullanarak
+  ayrı bir ONNX kıyaslaması deneyin.
 
-Bu yedi bölümden elde edilen bilgiler, hızla gelişen kenar AI model optimizasyonu ve dağıtımı alanında gezinmek için kapsamlı bir araç seti sunar.
+Bu bölüm aşağıdakiler için eksiksiz bir temel sunar:
+- Belirli alanlara yönelik özel model geliştirme
+- Uç yapay zekâ optimizasyonu araştırmaları
+- Ticari yapay zekâ uygulamaları geliştirme
+- Büyük ölçekli kurumsal uç yapay zekâ dağıtımları
+
+Bu yedi bölümdeki bilgiler, hızla gelişen uç yapay zekâ modeli optimizasyonu ve dağıtımı dünyasında yol almak için kapsamlı bir araç seti sunar.
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

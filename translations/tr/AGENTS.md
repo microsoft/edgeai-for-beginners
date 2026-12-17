@@ -1,47 +1,47 @@
 # AGENTS.md
 
-> **EdgeAI için Başlangıç Seviyesinde Katkıda Bulunanlar İçin Geliştirici Kılavuzu**
+> **EdgeAI for Beginners'a Katkıda Bulunmaya Yönelik Geliştirici Kılavuzu**
 > 
-> Bu belge, bu depo ile çalışan geliştiriciler, AI ajanları ve katkıda bulunanlar için kapsamlı bilgiler sunar. Kurulum, geliştirme iş akışları, test ve en iyi uygulamaları kapsar.
+> Bu belge, bu depoyla çalışan geliştiriciler, yapay zekâ ajanları ve katkıda bulunanlar için kapsamlı bilgiler sunar. Kurulum, geliştirme iş akışları, test ve en iyi uygulamaları kapsar.
 > 
-> **Son Güncelleme**: 30 Ekim 2025 | **Belge Sürümü**: 3.0
+> **Son Güncelleme**: 12 Aralık 2026 | **Belge Sürümü**: 3.1
 
 ## İçindekiler
 
-- [Proje Genel Bakış](../..)
-- [Depo Yapısı](../..)
-- [Ön Koşullar](../..)
-- [Kurulum Komutları](../..)
-- [Geliştirme İş Akışı](../..)
-- [Test Talimatları](../..)
-- [Kod Stili Yönergeleri](../..)
-- [Pull Request Yönergeleri](../..)
-- [Çeviri Sistemi](../..)
-- [Foundry Local Entegrasyonu](../..)
-- [Derleme ve Dağıtım](../..)
-- [Yaygın Sorunlar ve Sorun Giderme](../..)
-- [Ek Kaynaklar](../..)
-- [Proje Özel Notları](../..)
-- [Yardım Alma](../..)
+- [Projeye Genel Bakış](#project-overview)
+- [Depo Yapısı](#repository-structure)
+- [Ön Koşullar](#prerequisites)
+- [Kurulum Komutları](#setup-commands)
+- [Geliştirme İş Akışı](#development-workflow)
+- [Test Talimatları](#testing-instructions)
+- [Kod Stili Kuralları](#code-style-guidelines)
+- [Pull Request Kuralları](#pull-request-guidelines)
+- [Çeviri Sistemi](#translation-system)
+- [Foundry Local Entegrasyonu](#foundry-local-integration)
+- [Derleme ve Dağıtım](#build-and-deployment)
+- [Yaygın Sorunlar ve Sorun Giderme](#common-issues-and-troubleshooting)
+- [Ek Kaynaklar](#additional-resources)
+- [Projeye Özgü Notlar](#project-specific-notes)
+- [Yardım Alma](#getting-help)
 
-## Proje Genel Bakış
+## Projeye Genel Bakış
 
-EdgeAI for Beginners, Küçük Dil Modelleri (SLM) ile Edge AI geliştirmeyi öğreten kapsamlı bir eğitim deposudur. Kurs, EdgeAI temellerini, model dağıtımını, optimizasyon tekniklerini ve Microsoft Foundry Local ve çeşitli AI çerçevelerini kullanarak üretime hazır uygulamaları kapsar.
+EdgeAI for Beginners, Small Language Models ile uç yapay zekâ geliştirmeyi öğreten kapsamlı bir eğitim deposudur (SLM'ler). Kurs; EdgeAI temellerini, model dağıtımını, optimizasyon tekniklerini ve Microsoft Foundry Local ile çeşitli yapay zekâ çerçevelerini kullanarak üretime hazır uygulamaları kapsar.
 
-**Anahtar Teknolojiler:**
-- Python 3.8+ (AI/ML örnekleri için birincil dil)
-- .NET C# (AI/ML örnekleri)
-- JavaScript/Node.js ve Electron (masaüstü uygulamaları için)
+**Temel Teknolojiler:**
+- Genel örnekler için Python 3.8+; Foundry Local SDK örnekleri için Python 3.11+
+- .NET C# (Yapay Zekâ/ML Örnekleri)
+- JavaScript/Electron ile Node.js (masaüstü uygulamaları için)
 - Microsoft Foundry Local SDK
 - Microsoft Windows ML 
 - VSCode AI Toolkit
 - OpenAI SDK
-- AI Çerçeveleri: LangChain, Semantic Kernel, Chainlit
+- Yapay Zekâ Çerçeveleri: LangChain, Semantic Kernel, Chainlit
 - Model Optimizasyonu: Llama.cpp, Microsoft Olive, OpenVINO, Apple MLX
 
-**Depo Türü:** 8 modül ve 10 kapsamlı örnek uygulama içeren eğitim içeriği deposu
+**Depo Türü:** 8 modül ve 10 kapsamlı örnek uygulama içeren eğitim içerikleri deposu
 
-**Mimari:** Edge AI dağıtım modellerini gösteren pratik örneklerle çok modüllü öğrenme yolu
+**Mimari:** Uç yapay zekâ dağıtım kalıplarını gösteren uygulamalı örneklerden oluşan çok modüllü öğrenme yolu
 
 ## Depo Yapısı
 
@@ -70,29 +70,29 @@ edgeai-for-beginners/
 
 ### Gerekli Araçlar
 
-- **Python 3.8+** - AI/ML örnekleri ve not defterleri için
+- **Python 3.11+** - Foundry Local SDK 2.5.0 örnekleri için; diğer örneklerin farklı gereksinimleri olabilir
 - **Node.js 16+** - Electron örnek uygulaması için
-- **Git** - Sürüm kontrolü için
-- **Microsoft Foundry Local** - AI modellerini yerel olarak çalıştırmak için
+- **Git** - Sürüm denetimi için
+- **Microsoft Foundry Local** - Yapay zekâ modellerini yerel olarak çalıştırmak için
 
 ### Önerilen Araçlar
 
-- **Visual Studio Code** - Python, Jupyter ve Pylance uzantıları ile
+- **Visual Studio Code** - Python, Jupyter ve Pylance eklentileriyle
 - **Windows Terminal** - Daha iyi bir komut satırı deneyimi için (Windows kullanıcıları)
-- **Docker** - Konteyner tabanlı geliştirme için (isteğe bağlı)
+- **Docker** - Kapsayıcılı geliştirme için (isteğe bağlı)
 
 ### Sistem Gereksinimleri
 
-- **RAM**: Minimum 8GB, çoklu model senaryoları için 16GB+ önerilir
-- **Depolama**: Modeller ve bağımlılıklar için 10GB+ boş alan
+- **RAM**: En az 8 GB; çok modelli senaryolar için 16 GB veya üzeri önerilir
+- **Depolama**: Modeller ve bağımlılıklar için 10 GB veya üzeri boş alan
 - **İşletim Sistemi**: Windows 10/11, macOS 11+ veya Linux (Ubuntu 20.04+)
 - **Donanım**: AVX2 destekli CPU; GPU (CUDA, Qualcomm NPU) isteğe bağlı ancak önerilir
 
 ### Bilgi Ön Koşulları
 
-- Temel Python programlama bilgisi
+- Python programlamanın temel düzeyde anlaşılması
 - Komut satırı arayüzlerine aşinalık
-- AI/ML kavramlarını anlama (örnek geliştirme için)
+- Yapay zekâ/ML kavramlarının anlaşılması (örnek geliştirme için)
 - Git iş akışları ve pull request süreçleri
 
 ## Kurulum Komutları
@@ -107,7 +107,7 @@ cd edgeai-for-beginners
 # No build step required - this is primarily an educational content repository
 ```
 
-### Python Örnek Kurulumu (Modül08 ve Atölye örnekleri)
+### Python Örneklerinin Kurulumu (Module08 ve Workshop örnekleri)
 
 ```bash
 # Create and activate virtual environment
@@ -118,7 +118,7 @@ python -m venv .venv
 source .venv/bin/activate
 
 # Install Foundry Local SDK and dependencies
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install additional dependencies for Module08 samples
 cd Module08
@@ -129,7 +129,7 @@ cd ../Workshop
 pip install -r requirements.txt
 ```
 
-### Node.js Örnek Kurulumu (Örnek 08 - Windows Sohbet Uygulaması)
+### Node.js Örneklerinin Kurulumu (Örnek 08 - Windows Sohbet Uygulaması)
 
 ```bash
 cd Module08/samples/08
@@ -147,61 +147,76 @@ npm run dist
 
 ### Foundry Local Kurulumu
 
-Foundry Local, örnekleri çalıştırmak için gereklidir. Resmi depodan indirin ve yükleyin:
+Örnekleri çalıştırmak için Foundry Local gereklidir. Resmî depodan indirip yükleyin:
 
-**Kurulum:**
+**Yükleme:**
 - **Windows**: `winget install Microsoft.FoundryLocal`
 - **macOS**: `brew tap microsoft/foundrylocal && brew install foundrylocal`
-- **Manuel**: [releases page](https://github.com/microsoft/Foundry-Local/releases) adresinden indirin
+- **Elle**: Şuradan indirin: [sürümler sayfası](https://github.com/microsoft/Foundry-Local/releases)
 
 **Hızlı Başlangıç:**
 ```bash
-# Run your first model (auto-downloads if needed)
-foundry model run phi-4-mini
+# Run a small model in the current Foundry Local catalog
+foundry run qwen3-0.6b
 
 # List available models
-foundry model ls
+foundry model list
 
 # Check service status
-foundry service status
+foundry server status
 ```
 
-**Not**: Foundry Local, donanımınıza en uygun model varyantını otomatik olarak seçer (CUDA GPU, Qualcomm NPU veya CPU).
+**Not**: Foundry Local, donanımınız için en uygun model varyantını otomatik olarak seçer (CUDA GPU, Qualcomm NPU veya CPU).
+
+### GA Durumu ve API Rehberi
+
+- Microsoft, Foundry Local'ın genel kullanıma sunulduğunu duyurdu; ancak her SDK veya aracın yaşam döngüsünün aynı olduğunu varsaymayın. 2026-12-13 itibarıyla en son Python paketi `foundry-local-sdk` 2.5.0, PyPI'da Alpha olarak sınıflandırılmıştır; önceki 1.2.4 paketi de Alpha olarak sınıflandırılmıştır. Bu örneklerde sabitlenmiş 2.5.0 paketini kullanın; ancak resmî paket meta verileri bir GA sürümü belirtinceye kadar Python API'sini Alpha olarak tanımlayın.
+- Foundry Local CLI, Microsoft Learn'de Preview aşamasındadır. En son CLI sürümü `cli-preview-0.14.0`; CLI talimatlarını GA değil, Preview olarak tanımlayın.
+- Kursun Azure bulut örnekleri, genel kullanıma sunulmuş Microsoft Foundry Models v1 OpenAI uyumlu API'sini kullanır. Temel URL'yi şu değere ayarlayın: `<resource-endpoint>/openai/v1/`; tarih içeren bir `api-version` parametresi eklemeyin. Kurs şu anda `azure-ai-projects`kullanmıyor; bu nedenle kullanılmayan bir bağımlılık olarak eklemeyin.
+- Kurs ortamlarında OpenAI Python istemcisi için gereken en düşük sürüm `3.68.0`. Bu en düşük sürümü requirements dosyaları ve not defteri yükleme hücreleri arasında tutarlı tutun.
+
+Resmî durum referansları:
+
+- [Foundry Local GA duyurusu](https://devblogs.microsoft.com/foundry/foundry-local-ga/)
+- [PyPI'da Foundry Local Python SDK](https://pypi.org/project/foundry-local-sdk/)
+- [Foundry Local CLI başvurusu](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+- [Microsoft Foundry Models v1 API yaşam döngüsü](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
+- [PyPI'da OpenAI Python SDK](https://pypi.org/project/openai/)
 
 ## Geliştirme İş Akışı
 
 ### İçerik Geliştirme
 
-Bu depo öncelikle **Markdown eğitim içeriği** içerir. Değişiklik yaparken:
+Bu depo ağırlıklı olarak **Markdown eğitim içerikleri**. Değişiklik yaparken:
 
-1. İlgili modül dizinlerindeki `.md` dosyalarını düzenleyin
-2. Mevcut biçimlendirme kalıplarını takip edin
+1. Düzenleyin: `.md` ilgili modül dizinlerindeki dosyaları
+2. Mevcut biçimlendirme kalıplarını izleyin
 3. Kod örneklerinin doğru ve test edilmiş olduğundan emin olun
-4. Gerekirse ilgili çeviri içeriğini güncelleyin (veya otomasyona bırakın)
+4. Gerekirse karşılık gelen çevrilmiş içeriği güncelleyin (veya bu işi otomasyona bırakın)
 
 ### Örnek Uygulama Geliştirme
 
-Modül08 Python örnekleri (örnekler 01-07, 09-10):
+Module08 Python örnekleri için (01-07 ve 09-10 numaralı örnekler):
 ```bash
 cd Module08
 python samples/01/chat_quickstart.py "Test message"
 ```
 
-Atölye Python örnekleri için:
+Workshop Python örnekleri için:
 ```bash
 cd Workshop/samples/session01
 python chat_bootstrap.py "Test message"
 ```
 
-Electron örneği (örnek 08) için:
+Electron örneği için (08 numaralı örnek):
 ```bash
 cd Module08/samples/08
 npm run dev  # Development with hot reload
 ```
 
-### Örnek Uygulamaların Test Edilmesi
+### Örnek Uygulamaları Test Etme
 
-Python örneklerinde otomatik testler yoktur ancak çalıştırılarak doğrulanabilir:
+Python örneklerinin otomatik testleri yoktur, ancak çalıştırılarak doğrulanabilir:
 ```bash
 # Test basic chat functionality
 python samples/01/chat_quickstart.py "Hello"
@@ -211,7 +226,7 @@ set MODEL=phi-4-mini
 python samples/02/openai_sdk_client.py
 ```
 
-Electron örneği test altyapısına sahiptir:
+Electron örneğinin test altyapısı vardır:
 ```bash
 cd Module08/samples/08
 npm test           # Run unit tests
@@ -223,17 +238,17 @@ npm run lint       # Check code style
 
 ### İçerik Doğrulama
 
-Depo, otomatik çeviri iş akışları kullanır. Çeviriler için manuel test gerekmez.
+Depoda otomatik çeviri iş akışları kullanılır. Çeviriler için elle test gerekmez.
 
-**İçerik değişiklikleri için manuel doğrulama:**
-1. Markdown dosyalarını önizleyerek biçimlendirmeyi kontrol edin
-2. Tüm bağlantıların geçerli hedeflere yönlendirildiğini doğrulayın
-3. Belgelerdeki kod parçacıklarını test edin
-4. Görsellerin doğru şekilde yüklendiğinden emin olun
+**İçerik değişiklikleri için elle doğrulama:**
+1. Önizleyerek Markdown'ın görüntülenişini inceleyin: `.md` dosyaları
+2. Tüm bağlantıların geçerli hedeflere yöneldiğini doğrulayın
+3. Belgelere eklenen tüm kod parçacıklarını test edin
+4. Görsellerin doğru yüklendiğini kontrol edin
 
 ### Örnek Uygulama Testi
 
-**Modül08/örnekler/08 (Electron uygulaması) kapsamlı testlere sahiptir:**
+**Module08/örnekleri/08 (Electron uygulaması) kapsamlı testlere sahiptir:**
 ```bash
 cd Module08/samples/08
 
@@ -253,7 +268,7 @@ npm run test:e2e
 npm test -- --coverage
 ```
 
-**Python örnekleri manuel olarak test edilmelidir:**
+**Python örnekleri elle test edilmelidir:**
 ```bash
 # Module08 samples
 python samples/01/chat_quickstart.py "Test prompt"
@@ -270,23 +285,23 @@ python validate_samples.py  # Validate syntax and imports
 python test_samples.py      # Run smoke tests
 ```
 
-## Kod Stili Yönergeleri
+## Kod Stili Kuralları
 
 ### Markdown İçeriği
 
-- Tutarlı başlık hiyerarşisi kullanın (# başlık için, ## ana bölümler için, ### alt bölümler için)
-- Dil belirteçleriyle kod blokları ekleyin: ```python, ```bash, ```javascript
-- Tablo, liste ve vurgu için mevcut biçimlendirmeyi takip edin
-- Satırları okunabilir tutun (~80-100 karakter hedefleyin, ancak katı değil)
-- Dahili referanslar için göreceli bağlantılar kullanın
+- Başlık hiyerarşisinde tutarlılık sağlayın (# başlık için, ## ana bölümler için, ### alt bölümler için)
+- Dil belirteçleri içeren kod blokları kullanın: ```python, ```bash, ```javascript
+- Tablolar, listeler ve vurgular için mevcut biçimlendirmeyi izleyin
+- Satırların okunabilir olmasını sağlayın (hedef olarak ~80-100 karakteri alın; ancak bu kesin bir sınır değildir)
+- Dahili başvurular için göreli bağlantılar kullanın
 
 ### Python Kod Stili
 
-- PEP 8 kurallarına uyun
+- PEP 8 kurallarını izleyin
 - Uygun yerlerde tür ipuçları kullanın
-- Fonksiyonlar ve sınıflar için docstring ekleyin
+- İşlevler ve sınıflar için docstring ekleyin
 - Anlamlı değişken adları kullanın
-- Fonksiyonları odaklı ve öz tutun
+- İşlevleri amaca odaklı ve kısa tutun
 
 ### JavaScript/Node.js Kod Stili
 
@@ -298,33 +313,33 @@ npm run lint:fix    # Auto-fix style issues
 npm run format      # Format with Prettier
 ```
 
-**Anahtar kurallar:**
-- Örnek 08'de sağlanan ESLint yapılandırması
-- Kod biçimlendirme için Prettier kullanımı
-- Modern ES6+ sözdizimini kullanın
-- Kod tabanındaki mevcut kalıpları takip edin
+**Temel kurallar:**
+- Örnek 08'de ESLint yapılandırması sağlanmıştır
+- Kod biçimlendirmesi için Prettier
+- Modern ES6+ söz dizimini kullanın
+- Kod tabanındaki mevcut kalıpları izleyin
 
-## Pull Request Yönergeleri
+## Pull Request Kuralları
 
 ### Katkı İş Akışı
 
-1. **Depoyu fork edin** ve `main` dalından yeni bir dal oluşturun
-2. **Değişikliklerinizi yapın** kod stili yönergelerine uygun olarak
-3. **Testleri eksiksiz uygulayın** yukarıdaki test talimatlarını kullanarak
-4. **Açık mesajlarla commit yapın** konvansiyonel commit formatını takip ederek
-5. **Fork'unuza push yapın** ve bir pull request oluşturun
-6. **Gözden geçirme sırasında** bakımcıların geri bildirimlerine yanıt verin
+1. **Depoyu çatallayın** ve buradan yeni bir dal oluşturun: `main`
+2. **Değişikliklerinizi yapın** kod stili kurallarını izleyerek
+3. **Kapsamlı test edin** yukarıdaki test talimatlarını kullanarak
+4. **Açık mesajlarla commit oluşturun** Conventional Commits biçimini izleyerek
+5. **Çatalladığınız depoya gönderin** ve bir pull request oluşturun
+6. **Geri bildirimlere yanıt verin** inceleme sırasında bakım sorumlularından gelen
 
-### Dal Adlandırma Konvansiyonu
+### Dal Adlandırma Kuralı
 
-- `feature/<modül>-<açıklama>` - Yeni özellikler veya içerik için
-- `fix/<modül>-<açıklama>` - Hata düzeltmeleri için
-- `docs/<açıklama>` - Belge iyileştirmeleri için
-- `refactor/<açıklama>` - Kod yeniden düzenleme için
+- `feature/<module>-<description>` - Yeni özellikler veya içerikler için
+- `fix/<module>-<description>` - Hata düzeltmeleri için
+- `docs/<description>` - Belge iyileştirmeleri için
+- `refactor/<description>` - Kod yeniden düzenlemeleri için
 
-### Commit Mesaj Formatı
+### Commit Mesajı Biçimi
 
-[Conventional Commits](https://www.conventionalcommits.org/) formatını takip edin:
+Şunu izleyin: [Conventional Commits](https://www.conventionalcommits.org/):
 
 ```
 <type>(<scope>): <description>
@@ -341,7 +356,7 @@ docs(AGENTS): update Foundry Local setup instructions
 fix(samples/08): resolve Electron build issue
 ```
 
-### Başlık Formatı
+### Başlık Biçimi
 ```
 [ModuleXX] Brief description of change
 ```
@@ -352,49 +367,49 @@ veya
 
 ### Davranış Kuralları
 
-Tüm katkıda bulunanlar [Microsoft Açık Kaynak Davranış Kuralları](https://opensource.microsoft.com/codeofconduct/) kurallarına uymalıdır. Katkıda bulunmadan önce lütfen [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) dosyasını inceleyin.
+Tüm katkıda bulunanlar şu kurallara uymalıdır: [Microsoft Açık Kaynak Davranış Kuralları](https://opensource.microsoft.com/codeofconduct/). Lütfen katkıda bulunmadan önce [CODE_OF_CONDUCT.md dosyasını](CODE_OF_CONDUCT.md) inceleyin.
 
 ### Göndermeden Önce
 
 **İçerik değişiklikleri için:**
-- Düzenlenen tüm Markdown dosyalarını önizleyin
+- Değiştirilen tüm Markdown dosyalarını önizleyin
 - Bağlantıların ve görsellerin çalıştığını doğrulayın
-- Yazım hatalarını ve dilbilgisi hatalarını kontrol edin
+- Yazım ve dil bilgisi hatalarını kontrol edin
 
-**Örnek kod değişiklikleri için (Modül08/örnekler/08):**
+**Örnek kod değişiklikleri için (Module08/örnekleri/08):**
 ```bash
 npm run lint
 npm test
 ```
 
-**Python örnek değişiklikleri için:**
+**Python örneklerindeki değişiklikler için:**
 - Örneğin başarıyla çalıştığını test edin
-- Hata işleme mekanizmasının çalıştığını doğrulayın
+- Hata işlemenin çalıştığını doğrulayın
 - Foundry Local ile uyumluluğu kontrol edin
 
-### Gözden Geçirme Süreci
+### İnceleme Süreci
 
-- Eğitim içeriği değişiklikleri doğruluk ve açıklık açısından gözden geçirilir
+- Eğitim içeriği değişiklikleri doğruluk ve açıklık açısından incelenir
 - Kod örnekleri işlevsellik açısından test edilir
-- Çeviri güncellemeleri GitHub Actions tarafından otomatik olarak gerçekleştirilir
+- Çeviri güncellemeleri GitHub Actions tarafından otomatik olarak işlenir
 
 ## Çeviri Sistemi
 
-**ÖNEMLİ:** Bu depo, GitHub Actions aracılığıyla otomatik çeviri kullanır.
+**ÖNEMLİ:** Bu depoda GitHub Actions aracılığıyla otomatik çeviri kullanılır.
 
-- Çeviriler `/translations/` dizininde bulunur (50+ dil)
-- `co-op-translator.yml` iş akışı ile otomatikleştirilmiştir
-- **Çeviri dosyalarını manuel olarak düzenlemeyin** - üzerine yazılacaktır
+- Çeviriler şu konumdadır: `/translations/` dizini (50'den fazla dil)
+- Şu iş akışı aracılığıyla otomatikleştirilir: `co-op-translator.yml` iş akışı
+- **Çeviri dosyalarını ELLE düzenlemeyin** - üzerine yazılacaklardır
 - Yalnızca kök ve modül dizinlerindeki İngilizce kaynak dosyaları düzenleyin
-- Çeviriler `main` dalına yapılan push işlemiyle otomatik olarak oluşturulur
+- Çeviriler, şu dala gönderim yapıldığında otomatik olarak oluşturulur: `main` dalı
 
 ## Foundry Local Entegrasyonu
 
-Çoğu Modül08 örneği, Microsoft Foundry Local'ın çalışmasını gerektirir.
+Module08 örneklerinin çoğunun çalışması için Microsoft Foundry Local'ın çalışır durumda olması gerekir.
 
-### Kurulum ve Ayar
+### Yükleme ve Kurulum
 
-**Foundry Local'ı Yükleyin:**
+**Foundry Local'ı yükleyin:**
 ```bash
 # Windows
 winget install Microsoft.FoundryLocal
@@ -404,93 +419,97 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**Python SDK'yı Yükleyin:**
+**Python SDK'sını yükleyin:**
 ```bash
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-### Foundry Local'ı Başlatma
+### Foundry Local'ı başlatma
 ```bash
-# Start service and run a model (auto-downloads if needed)
-foundry model run phi-3.5-mini
-
-# Or use model aliases for automatic hardware optimization
-foundry model run phi-4-mini
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-coder-0.5b
+# Start the runtime and run a small model from the current catalog
+foundry run qwen3-0.6b
 
 # Check service status
-foundry service status
+foundry server status
 
 # List available models
-foundry model ls
+foundry model list
 ```
 
 ### SDK Kullanımı (Python)
 ```python
-from foundry_local import FoundryLocalManager
-import openai
-
-# Use model alias for automatic hardware optimization
-alias = "phi-4-mini"
-
-# Create manager (auto-starts service and loads model)
-manager = FoundryLocalManager(alias)
-
-# Configure OpenAI client for local Foundry service
-client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+from foundry_local_sdk import (
+    ChatSession,
+    Configuration,
+    FoundryLocalManager,
+    MessageItem,
+    Request,
+    TextItem,
 )
 
-# Use the model
-response = client.chat.completions.create(
-    model=manager.get_model_info(alias).id,
-    messages=[{"role": "user", "content": "Hello!"}]
-)
+FoundryLocalManager.initialize(Configuration(app_name="EdgeAIForBeginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise RuntimeError("The qwen3-0.6b alias is not available in this catalog.")
+model.download()
+model.load()
+
+with ChatSession(model) as session:
+    with Request().add_item(MessageItem.user("Hello!")) as request:
+        with session.process_request(request) as response:
+            for item in response:
+                if isinstance(item, TextItem):
+                    print(item.text)
+
+model.unload()
+manager.close()
 ```
 
 ### Foundry Local'ı Doğrulama
 ```bash
 # Service status and endpoint
-foundry service status
+foundry server status
 
-# List loaded models (REST API)
-curl http://localhost:<port>/v1/models
+# List loaded models (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 
-# Note: Port is displayed when running 'foundry service status'
+# Note: Port is displayed when running 'foundry server status'
 ```
 
 ### Örnekler için Ortam Değişkenleri
 
-Çoğu örnek şu ortam değişkenlerini kullanır:
+Örneklerin çoğu şu ortam değişkenlerini kullanır:
 ```bash
 # Foundry Local configuration
-# Note: The SDK (FoundryLocalManager) automatically detects endpoint
-set MODEL=phi-4-mini  # or phi-3.5-mini, qwen2.5-0.5b, qwen2.5-coder-0.5b
-set API_KEY=            # Not required for local usage
+# Model alias used by the local samples
+set MODEL=qwen3-0.6b
+# The in-process SDK does not require an API key. HTTP samples may use a
+# placeholder key when they explicitly start the optional local web service.
+set API_KEY=none
 
-# Manual endpoint (if not using SDK)
-# Port is shown via 'foundry service status'
-set BASE_URL=http://localhost:<port>
+# Optional HTTP endpoint (only for samples using the web service).
+# Replace PORT with the port reported by the running service.
+set BASE_URL=http://localhost:PORT
 
-# For Azure OpenAI fallback (optional)
-set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
-set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
+# Microsoft Foundry project clients use this endpoint with Microsoft Entra ID.
+set FOUNDRY_PROJECT_ENDPOINT=https://your-resource.services.ai.azure.com/api/projects/your-project
+
+# OpenAI-compatible Microsoft Foundry endpoints accept a key or bearer token.
+set AZURE_INFERENCE_CREDENTIAL=your-key-or-token
 ```
 
-**Not**: `FoundryLocalManager` kullanıldığında, SDK hizmet keşfi ve model yüklemeyi otomatik olarak yönetir. Model takma adları (örneğin `phi-3.5-mini`) donanımınız için en iyi varyantın seçilmesini sağlar.
+**Not**: Foundry Local SDK 2.5.0, çıkarımı varsayılan olarak işlem içinde çalıştırır. OpenAI uyumlu HTTP kullanan örneklerde isteğe bağlı web hizmeti açıkça başlatılmalı ve bildirilen URL kullanılmalıdır. Katalog takma adları ve kullanılabilir varyantlar donanıma bağlıdır ve zaman içinde değişebilir. Python paketi Alpha, CLI ise Preview olarak sınıflandırılmıştır.
 
 ## Derleme ve Dağıtım
 
 ### İçerik Dağıtımı
 
-Bu depo ağırlıklı olarak belgelerden oluşur - içerik için bir derleme süreci gerekmez.
+Bu depo öncelikle belgelerdir; içerikler için derleme işlemi gerekmez.
 
-### Örnek Uygulama Derleme
+### Örnek Uygulamaların Derlenmesi
 
-**Electron Uygulaması (Modül08/örnekler/08):**
+**Electron Uygulaması (Module08/örnekleri/08):**
 ```bash
 cd Module08/samples/08
 
@@ -508,39 +527,39 @@ npm run pack
 ```
 
 **Python Örnekleri:**
-Derleme süreci yok - örnekler doğrudan Python yorumlayıcısı ile çalıştırılır.
+Derleme işlemi yoktur; örnekler doğrudan Python yorumlayıcısıyla çalıştırılır.
 
 ## Yaygın Sorunlar ve Sorun Giderme
 
-> **İpucu**: Bilinen sorunlar ve çözümler için [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues) adresini kontrol edin.
+> **İpucu**: Bilinen sorunlar ve çözümler için [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues) bölümüne bakın.
 
 ### Kritik Sorunlar (Engelleyici)
 
 #### Foundry Local Çalışmıyor
-**Sorun:** Örnekler bağlantı hatalarıyla başarısız oluyor
+**Sorun:** Örnekler bağlantı hataları vererek başarısız oluyor
 
 **Çözüm:**
 ```bash
 # Check if service is running
-foundry service status
+foundry server status
 
 # Start service with a model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Or explicitly start service
-foundry service start
+foundry server start
 
 # List loaded models
-foundry model ls
+foundry model list
 
-# Verify via REST API (port shown in 'foundry service status')
-curl http://localhost:<port>/v1/models
+# Verify via REST API (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 ```
 
 ### Yaygın Sorunlar (Orta)
 
-#### Python Sanal Ortam Sorunları
-**Sorun:** Modül ithalat hataları
+#### Python Sanal Ortamı Sorunları
+**Sorun:** Modül içe aktarma hataları
 
 **Çözüm:**
 ```bash
@@ -566,15 +585,15 @@ rm -rf node_modules package-lock.json
 npm install
 ```
 
-### İş Akışı Sorunları (Hafif)
+### İş Akışı Sorunları (Düşük)
 
 #### Çeviri İş Akışı Çakışmaları
-**Sorun:** Çeviri PR'ı değişikliklerinizle çakışıyor
+**Sorun:** Çeviri PR'si değişikliklerinizle çakışıyor
 
 **Çözüm:**
-- Yalnızca İngilizce kaynak dosyaları düzenleyin
-- Otomatik çeviri iş akışının çevirileri yönetmesine izin verin
-- Çakışmalar meydana gelirse, çeviriler birleştirildikten sonra `main` dalını dalınıza birleştirin
+- Yalnızca İngilizce kaynak dosyalarını düzenleyin
+- Çevirileri otomatik çeviri iş akışına bırakın
+- Çakışma olursa, çeviriler birleştirildikten sonra `main` dalınızı güncelleyin
 
 #### Model İndirme Hataları
 **Sorun:** Foundry Local modelleri indiremiyor
@@ -583,8 +602,8 @@ npm install
 ```bash
 # Check internet connectivity
 # Clear model cache and retry
-foundry model remove <model-alias>
-foundry model run <model-alias>
+foundry cache remove <model-alias>
+foundry run <model-alias>
 
 # Check available disk space (models can be 2-16GB)
 # Verify firewall settings allow downloads
@@ -594,106 +613,108 @@ foundry model run <model-alias>
 
 ### Öğrenme Yolları
 - **Başlangıç Yolu:** Modüller 01-02 (7-9 saat)
-- **Orta Seviye Yolu:** Modüller 03-04 (9-11 saat)
-- **İleri Seviye Yolu:** Modüller 05-07 (12-15 saat)
-- **Uzman Yolu:** Modül 08 (8-10 saat)
+- **Orta Düzey Yolu:** Modüller 03-04 (9-11 saat)
+- **İleri Düzey Yolu:** Modüller 05-07 (12-15 saat)
+- **Uzmanlık Yolu:** Modül 08 (8-10 saat)
 - **Uygulamalı Atölye:** Atölye materyalleri (6-8 saat)
 
-### Anahtar Modül İçeriği
-- **Modül01:** EdgeAI temelleri ve gerçek dünya vaka çalışmaları
-- **Modül02:** Küçük Dil Modeli (SLM) aileleri ve mimarileri
-- **Modül03:** Yerel ve bulut dağıtım stratejileri
-- **Modül04:** Birden fazla çerçeve ile model optimizasyonu (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
-- **Modül05:** SLMOps - üretim operasyonları
-- **Modül06:** AI ajanları ve fonksiyon çağrısı
-- **Modül07:** Platforma özel uygulamalar
-- **Modül08:** Foundry Local araç seti ile 10 kapsamlı örnek
+### Temel Modül İçerikleri
+- **Module01:** EdgeAI temelleri ve gerçek dünyadan örnek olay incelemeleri
+- **Module02:** Small Language Model (SLM) aileleri ve mimarileri
+- **Module03:** Yerel ve bulut dağıtım stratejileri
+- **Module04:** Birden fazla çerçeveyle model optimizasyonu (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
+- **Module05:** SLMOps - üretim operasyonları
+- **Module06:** Yapay zekâ aracıları ve işlev çağırma
+- **Module07:** Platforma özgü uygulamalar
+- **Module08:** 10 kapsamlı örnek içeren Foundry Local araç seti
 
 ### Harici Bağımlılıklar
-- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - OpenAI uyumlu API ile yerel AI model çalışma zamanı
-  - [Dokümantasyon](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-  - [Python SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/python)
+- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - OpenAI uyumlu API'ye sahip yerel yapay zekâ modeli çalışma zamanı
+  - [Belgeler](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
+  - [Python SDK 2.5.0](https://github.com/microsoft/Foundry-Local/blob/releases/rel-2.5.0/sdk_v2/python/README.md)
   - [JavaScript SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/javascript)
 - [Llama.cpp](https://github.com/ggml-org/llama.cpp) - Optimizasyon çerçevesi
 - [Microsoft Olive](https://microsoft.github.io/Olive/) - Model optimizasyon araç seti
 - [OpenVINO](https://docs.openvino.ai/) - Intel'in optimizasyon araç seti
 
-## Proje Özel Notları
+## Projeye Özgü Notlar
 
-### Modül08 Örnek Uygulamaları
+### Module08 Örnek Uygulamaları
 
-Depo, 10 kapsamlı örnek uygulama içerir:
+Depoda 10 kapsamlı örnek uygulama bulunmaktadır:
 
-1. **01-REST Sohbet Hızlı Başlangıç** - Temel OpenAI SDK entegrasyonu
-2. **02-OpenAI SDK Entegrasyonu** - Gelişmiş SDK özellikleri
-3. **03-Model Keşfi ve Karşılaştırma** - Model karşılaştırma araçları
-4. **04-Chainlit RAG Uygulaması** - Retrieval-augmented generation
-5. **05-Çoklu Ajan Orkestrasyonu** - Temel ajan koordinasyonu
-6. **06-Modelleri Araç Olarak Yönlendirme** - Akıllı model yönlendirme
-7. **07-Direkt API İstemcisi** - Düşük seviyeli API entegrasyonu
-8. **08-Windows 11 Sohbet Uygulaması** - Yerel Electron masaüstü uygulaması
-9. **09-Gelişmiş Çoklu Ajan Sistemi** - Karmaşık ajan orkestrasyonu
-10. **10-Dökümhane Araçları Çerçevesi** - LangChain/Semantic Kernel entegrasyonu
+1. **01-REST Chat Quickstart** - Temel OpenAI SDK entegrasyonu
+2. **02-OpenAI SDK Integration** - Gelişmiş SDK özellikleri
+3. **03-Model Discovery & Benchmarking** - Model karşılaştırma araçları
+4. **04-Chainlit RAG Application** - Getirme destekli üretim
+5. **05-Multi-Agent Orchestration** - Temel aracı koordinasyonu
+6. **06-Models-as-Tools Router** - Akıllı model yönlendirme
+7. **07-Direct API Client** - Düşük seviyeli API entegrasyonu
+8. **08-Windows 11 Chat App** - Yerel Electron masaüstü uygulaması
+9. **09-Advanced Multi-Agent System** - Karmaşık aracı orkestrasyonu
+10. **10-Foundry Tools Framework** - LangChain/Semantic Kernel entegrasyonu
 
 ### Atölye Örnek Uygulamaları
 
-Atölye, pratik uygulamalarla 6 aşamalı ilerleyen oturumlar içerir:
+Atölye, uygulamalı örneklerle ilerleyen 6 oturum içerir:
 
-1. **Oturum 01** - Foundry Local entegrasyonu ile sohbet başlangıcı
-2. **Oturum 02** - RAG hattı ve RAGAS ile değerlendirme
-3. **Oturum 03** - Açık kaynak modellerin karşılaştırmalı analizi
-4. **Oturum 04** - Model karşılaştırması ve seçimi
-5. **Oturum 05** - Çoklu ajan orkestrasyon sistemleri
-6. **Oturum 06** - Model yönlendirme ve hat yönetimi
+1. **Oturum 01** - Foundry Local entegrasyonuyla sohbet başlangıcı
+2. **Oturum 02** - RAGAS ile RAG işlem hattı ve değerlendirme
+3. **Oturum 03** - Açık kaynaklı modelleri kıyaslama
+4. **Oturum 04** - Model karşılaştırma ve seçimi
+5. **Oturum 05** - Çok aracılı orkestrasyon sistemleri
+6. **Oturum 06** - Model yönlendirme ve işlem hattı yönetimi
 
-Her örnek, Foundry Local ile uç yapay zeka geliştirme konusunun farklı yönlerini göstermektedir.
+Her örnek, Foundry Local ile uç yapay zekâ geliştirmenin farklı yönlerini gösterir.
 
-### Performans Dikkat Edilmesi Gerekenler
+### Performansla İlgili Hususlar
 
-- SLM'ler uç cihazlarda çalıştırma için optimize edilmiştir (2-16GB RAM)
-- Yerel çıkarım 50-500ms yanıt süreleri sağlar
-- Kuantizasyon teknikleri %75 boyut azaltımı ve %85 performans koruması sağlar
-- Yerel modellerle gerçek zamanlı konuşma yetenekleri
+- SLM'ler uç dağıtım için optimize edilmiştir (2-16 GB RAM)
+- Yerel çıkarım, 50-500 ms yanıt süreleri sağlar
+- Niceleme teknikleri, performansın %85'ini korurken boyutu %75 azaltır
+- Yerel modellerle gerçek zamanlı konuşma olanakları
 
 ### Güvenlik ve Gizlilik
 
-- Tüm işlem yerel olarak gerçekleşir - buluta veri gönderilmez
-- Gizlilik hassas uygulamalar için uygundur (sağlık, finans)
+- Tüm işlemler yerel olarak gerçekleştirilir; buluta veri gönderilmez
+- Gizliliğe duyarlı uygulamalar için uygundur (sağlık hizmetleri, finans)
 - Veri egemenliği gereksinimlerini karşılar
 - Foundry Local tamamen yerel donanımda çalışır
 
 ## Yardım Alma
 
-### Dokümantasyon
+### Belgeler
 
-- **Ana README**: [README.md](README.md) - Depo genel bakışı ve öğrenme yolları
-- **Çalışma Kılavuzu**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - Öğrenme kaynakları ve zaman çizelgesi
+- **Ana README**: [README.md](README.md) - Depoya genel bakış ve öğrenme yolları
+- **Çalışma Rehberi**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - Öğrenme kaynakları ve zaman çizelgesi
 - **Destek**: [SUPPORT.md](SUPPORT.md) - Nasıl yardım alınır
 - **Güvenlik**: [SECURITY.md](SECURITY.md) - Güvenlik sorunlarını bildirme
 
 ### Topluluk Desteği
 
-- **GitHub Sorunları**: [Hata bildirin veya özellik talep edin](https://github.com/microsoft/edgeai-for-beginners/issues)
-- **GitHub Tartışmaları**: [Sorular sorun ve fikirlerinizi paylaşın](https://github.com/microsoft/edgeai-for-beginners/discussions)
-- **Foundry Local Sorunları**: [Foundry Local ile ilgili teknik sorunlar](https://github.com/microsoft/Foundry-Local/issues)
+- **GitHub Issues**: [Hataları bildirin veya özellik isteyin](https://github.com/microsoft/edgeai-for-beginners/issues)
+- **GitHub Discussions**: [Sorular sorun ve fikirlerinizi paylaşın](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- **Foundry Local Issues**: [Foundry Local ile ilgili teknik sorunlar](https://github.com/microsoft/Foundry-Local/issues)
 
 ### İletişim
 
-- **Bakımcılar**: [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS) dosyasına bakın
-- **Güvenlik Sorunları**: [SECURITY.md](SECURITY.md) dosyasındaki sorumlu açıklama adımlarını takip edin
+- **Bakım Sorumluları**: Bkz. [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
+- **Güvenlik Sorunları**: Sorumlu açıklama sürecini şu belgede izleyin: [SECURITY.md](SECURITY.md)
 - **Microsoft Desteği**: Kurumsal destek için Microsoft müşteri hizmetleriyle iletişime geçin
 
 ### Ek Kaynaklar
 
-- **Microsoft Learn**: [AI ve Makine Öğrenimi Öğrenme Yolları](https://learn.microsoft.com/training/browse/?products=ai-services)
-- **Foundry Local Dokümantasyonu**: [Resmi Belgeler](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-- **Topluluk Örnekleri**: Topluluk katkılarını görmek için [GitHub Tartışmaları](https://github.com/microsoft/edgeai-for-beginners/discussions) bölümüne göz atın
+- **Microsoft Learn**: [Yapay Zekâ ve Makine Öğrenimi Öğrenme Yolları](https://learn.microsoft.com/training/browse/?products=ai-services)
+- **Foundry Local Belgeleri**: [Resmî Belgeler](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
+- **Topluluk Örnekleri**: Şuraya göz atın: [GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions) topluluk katkıları için
 
 ---
 
-**Bu, Uç Yapay Zeka geliştirme öğretimine odaklanan bir eğitim deposudur. Ana katkı modeli, eğitim içeriğini geliştirmek ve Uç Yapay Zeka kavramlarını gösteren örnek uygulamalar eklemek/geliştirmektir.**
+**Bu, uç yapay zekâ geliştirmeyi öğretmeye odaklanan eğitsel bir depodur. Temel katkı biçimi, eğitsel içeriği iyileştirmek ve uç yapay zekâ kavramlarını gösteren/örnek uygulamaları geliştirmektir.**
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
