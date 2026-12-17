@@ -1,10 +1,10 @@
-# मल्टी-एजंट ऑर्केस्ट्रेशन सिस्टम - फाउंड्री लोकल
+# मल्टी-एजंट ऑर्केस्ट्रेशन सिस्टम - Foundry Local
 
-मायक्रोसॉफ्ट फाउंड्री लोकलद्वारे समर्थित एक प्रगत मल्टी-एजंट सिस्टम, जो बुद्धिमान एजंट समन्वय, विशेष कार्यांचे वाटप, आणि सहकार्याने समस्या सोडवण्याचे नमुने प्रदर्शित करते.
+Microsoft Foundry Local द्वारे समर्थित एक प्रगत मल्टी-एजंट सिस्टम, जी बुद्धिमान एजंट समन्वय, विशेषीकृत कार्य-वाटप आणि सहयोगी समस्या-निराकरणाच्या पद्धती दर्शवते.
 
 ## आढावा
 
-ही नमुना फाउंड्री लोकल वापरून प्रगत AI एजंट सिस्टम तयार करण्याचे प्रदर्शन करते, ज्यामध्ये मायक्रोसॉफ्टचे अधिकृत नमुने कार्य कॉलिंग, एजंट ऑर्केस्ट्रेशन, आणि सहकार्यात्मक AI कार्यप्रवाहांसाठी लागू केले जातात.
+या नमुन्यात Foundry Local वापरून अत्याधुनिक AI एजंट सिस्टम कशी तयार करावी हे दाखवले आहे. यात फंक्शन कॉलिंग, एजंट ऑर्केस्ट्रेशन आणि सहयोगी AI कार्यप्रवाहांसाठी Microsoft च्या अधिकृत पद्धतींची अंमलबजावणी केली आहे.
 
 ## आर्किटेक्चर
 
@@ -34,57 +34,54 @@
 ## मुख्य वैशिष्ट्ये
 
 ### 🤖 **बुद्धिमान एजंट समन्वय**
-- गतिशील कार्य विश्लेषण आणि एजंट निवड
-- स्वयंचलित कार्यभार वितरण
+- कार्यांचे गतिशील विश्लेषण आणि एजंट निवड
+- कामाचे स्वयंचलित वितरण
 - निकालांचे एकत्रीकरण आणि संश्लेषण
-- क्रॉस-एजंट संवाद प्रोटोकॉल
+- एजंटमधील संवाद प्रोटोकॉल
 
-### 🔧 **विशेष एजंट प्रकार**
-- **कोड एक्सपर्ट**: प्रोग्रामिंग, डीबगिंग, कोड पुनरावलोकन
-- **डेटा विश्लेषक**: डेटा प्रक्रिया, व्हिज्युअलायझेशन, अंतर्दृष्टी
-- **संशोधन सहाय्यक**: माहिती गोळा करणे, संक्षेप करणे
-- **लेखन विशेषज्ञ**: सामग्री निर्मिती, संपादन, दस्तऐवजीकरण
-- **समस्या सोडवणारा**: जटिल विचार, निर्णय घेणे
+### 🔧 **विशेषीकृत एजंटचे प्रकार**
+- **कोड तज्ज्ञ**: प्रोग्रामिंग, डीबगिंग, कोड पुनरावलोकन
+- **डेटा विश्लेषक**: डेटा प्रक्रिया, दृश्यीकरण, अंतर्दृष्टी
+- **संशोधन सहाय्यक**: माहिती संकलन, सारांश लेखन
+- **लेखन विशेषज्ञ**: मजकूर निर्मिती, संपादन, दस्तऐवजीकरण
+- **समस्या निराकरणकर्ता**: गुंतागुंतीचे तर्क, निर्णय घेणे
 
-### ⚡ **प्रगत कार्य कॉलिंग**
-- मायक्रोसॉफ्ट फाउंड्री लोकल कार्य कॉलिंग नमुने
-- प्रकार-सुरक्षित साधन परिभाषा
-- स्वयंचलित पॅरामीटर पडताळणी
+### ⚡ **प्रगत फंक्शन कॉलिंग**
+- Microsoft Foundry Local फंक्शन कॉलिंगच्या पद्धती
+- प्रकार-सुरक्षित टूल व्याख्या
+- पॅरामीटरचे स्वयंचलित प्रमाणीकरण
 - त्रुटी हाताळणी आणि पुनर्प्राप्ती
-- साधन साखळी आणि रचना
+- टूल्सची साखळी आणि संयोजन
 
-### 🎯 **स्मार्ट कार्य रूटिंग**
+### 🎯 **स्मार्ट कार्य मार्गीकरण**
 - हेतू वर्गीकरण आणि विश्लेषण
-- एजंट क्षमता जुळवणे
-- लोड संतुलन आणि ऑप्टिमायझेशन
-- फॉलबॅक आणि पुनरावृत्ती हाताळणी
+- एजंटच्या क्षमता जुळवणे
+- भार संतुलन आणि ऑप्टिमायझेशन
+- पर्यायी व्यवस्था आणि अतिरिक्त क्षमता हाताळणे
 
-## पूर्वअटी
+## पूर्वतयारी
 
 ### सिस्टम आवश्यकता
-- **Python**: 3.9+ asyncio समर्थनासह
-- **मेमरी**: अनेक एजंटसाठी 16GB+ शिफारस केलेली
-- **स्टोरेज**: अनेक मॉडेल्ससाठी 15GB+
-- **CPU/GPU**: मल्टी-कोर प्रोसेसर, GPU शिफारस केलेली
+- **Python**: asyncio समर्थनासह 3.11–3.13
+- **मेमरी**: एकाधिक एजंटसाठी 16GB+ ची शिफारस
+- **स्टोरेज**: एकाधिक मॉडेलसाठी 15GB+
+- **CPU/GPU**: मल्टी-कोर प्रोसेसर; GPU ची शिफारस
 
-### अवलंबित्व
+### अवलंबित्वे
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
-### फाउंड्री लोकल सेटअप
+### Foundry Local सेटअप
 ```powershell
 # Install and verify Foundry Local
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# Download recommended models for agents
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# The SDK resolves, downloads, and loads each selected catalog alias when the sample starts.
 ```
 
-## जलद सुरुवात
+## त्वरित प्रारंभ
 
 ### 1. मूलभूत मल्टी-एजंट कार्यप्रवाह
 ```python
@@ -94,8 +91,8 @@ from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 orchestrator = AgentOrchestrator()
 
 # Add specialized agents
-await orchestrator.add_agent(CodeAgent("phi-4-mini"))
-await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
+await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
+await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
 
 # Execute a complex task
 result = await orchestrator.execute_task(
@@ -105,7 +102,7 @@ result = await orchestrator.execute_task(
 print(result.summary)
 ```
 
-### 2. कस्टम एजंट निर्मिती
+### 2. सानुकूल एजंट तयार करणे
 ```python
 from agentic_system import BaseAgent, tool
 
@@ -129,7 +126,7 @@ agent = DataAnalystAgent("qwen2.5-0.5b")
 result = await agent.analyze_dataset("sales_data.csv", "trend_analysis")
 ```
 
-### 3. कार्य कॉलिंग एकत्रीकरण
+### 3. फंक्शन कॉलिंग एकत्रीकरण
 ```python
 # Define tools following Microsoft patterns
 tools = [
@@ -155,7 +152,7 @@ tools = [
 orchestrator.register_tools(tools)
 ```
 
-## प्रकल्प संरचना
+## प्रकल्पाची रचना
 
 ```
 09/
@@ -208,9 +205,9 @@ orchestrator.register_tools(tools)
     └── test_integration.py    # Integration tests
 ```
 
-## एजंट प्रकार सखोल अभ्यास
+## एजंट प्रकारांचा सखोल आढावा
 
-### 1. कोड एक्सपर्ट एजंट
+### 1. कोड तज्ज्ञ एजंट
 ```python
 class CodeAgent(BaseAgent):
     """Expert in programming, debugging, and code review."""
@@ -279,7 +276,7 @@ class DataAgent(BaseAgent):
         """Perform statistical tests."""
 ```
 
-## ऑर्केस्ट्रेशन नमुने
+## ऑर्केस्ट्रेशनच्या पद्धती
 
 ### 1. अनुक्रमिक कार्यप्रवाह
 ```python
@@ -318,9 +315,9 @@ selected_agents = await orchestrator.analyze_task_requirements(task)
 result = await orchestrator.execute_with_agents(task, selected_agents)
 ```
 
-## कार्य कॉलिंग एकत्रीकरण
+## फंक्शन कॉलिंग एकत्रीकरण
 
-### मायक्रोसॉफ्ट फाउंड्री लोकल नमुने
+### Microsoft Foundry Local पद्धती
 ```python
 # Define tools following Microsoft's function calling schema
 def define_foundry_tools():
@@ -355,24 +352,36 @@ def define_foundry_tools():
     ]
 
 # Integration with Foundry Local
+from foundry_local_sdk import Configuration, FoundryLocalManager
+
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-09"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+
 async def setup_function_calling():
     tools = define_foundry_tools()
     
-    # Configure Foundry Local for function calling
-    client = openai.OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
+    # Use the resolved variant ID for OpenAI-compatible requests.
+    client = openai.AsyncOpenAI(
+        base_url=f"{manager.urls[0]}/v1",
+        api_key="none"
     )
     
     # Use tools in conversation
     response = await client.chat.completions.create(
-        model=manager.get_model_info("phi-4-mini").id,
+        model=model.id,
         messages=[
             {"role": "user", "content": "Analyze this Python code for quality issues"}
         ],
         tools=[{"type": "function", "function": tool} for tool in tools],
         tool_choice="auto"
     )
+    await client.close()
+
+# After all calls finish: manager.stop_web_service(); model.unload(); manager.close()
 ```
 
 ## प्रगत समन्वय वैशिष्ट्ये
@@ -392,7 +401,7 @@ class ContextManager:
         """Update global orchestrator state."""
 ```
 
-### 2. निकाल संश्लेषण
+### 2. निकालांचे संश्लेषण
 ```python
 class ResultMerger:
     """Intelligently merge results from multiple agents."""
@@ -424,14 +433,14 @@ class QualityController:
 
 ## कार्यक्षमता ऑप्टिमायझेशन
 
-### 1. मॉडेल लोड संतुलन
+### 1. मॉडेलचा भार संतुलित करणे
 ```python
 # Distribute models across agents for optimal resource usage
 model_allocation = {
-    "code_tasks": "phi-4-mini",
-    "research_tasks": "qwen2.5-coder-0.5b", 
+    "code_tasks": "qwen3-0.6b",
+    "research_tasks": "qwen2.5-0.5b",
     "analysis_tasks": "phi-3.5-mini",
-    "general_tasks": "phi-4-mini"
+    "general_tasks": "qwen3-0.6b"
 }
 
 orchestrator.configure_model_allocation(model_allocation)
@@ -450,7 +459,7 @@ cache_config = {
 orchestrator.configure_caching(cache_config)
 ```
 
-### 3. एकत्रित अंमलबजावणी
+### 3. समवर्ती अंमलबजावणी
 ```python
 # Optimize for parallel processing
 concurrency_config = {
@@ -463,7 +472,7 @@ concurrency_config = {
 orchestrator.configure_concurrency(concurrency_config)
 ```
 
-## वापर उदाहरणे
+## वापराची उदाहरणे
 
 ### उदाहरण 1: सॉफ्टवेअर विकास कार्यप्रवाह
 ```python
@@ -472,8 +481,8 @@ async def software_development_workflow():
     
     # Initialize orchestrator with specialized agents
     orchestrator = AgentOrchestrator()
-    await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
-    await orchestrator.add_agent(CodeAgent("phi-4-mini"))
+    await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
+    await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
     await orchestrator.add_agent(DataAgent("phi-3.5-mini"))
     
     # Define the development task
@@ -522,7 +531,7 @@ async def comprehensive_research():
     return final_report
 ```
 
-### उदाहरण 3: समस्या सोडवण्याचे सत्र
+### उदाहरण 3: समस्या निराकरण सत्र
 ```python
 async def collaborative_problem_solving():
     """Multi-agent collaborative problem solving."""
@@ -562,13 +571,13 @@ async def collaborative_problem_solving():
 # Configure individual agents
 agent_configs = {
     "CodeAgent": {
-        "model": "phi-4-mini",
+        "model": "qwen3-0.6b",
         "temperature": 0.3,
         "max_tokens": 2000,
         "specialization_level": "expert"
     },
     "ResearchAgent": {
-        "model": "qwen2.5-coder-0.5b",
+        "model": "qwen2.5-0.5b",
         "temperature": 0.7,
         "max_tokens": 1500,
         "research_depth": "comprehensive"
@@ -578,7 +587,7 @@ agent_configs = {
 orchestrator.configure_agents(agent_configs)
 ```
 
-### कार्यप्रवाह सानुकूलन
+### कार्यप्रवाहाचे सानुकूलन
 ```python
 # Custom workflow definitions
 custom_workflows = {
@@ -601,9 +610,9 @@ custom_workflows = {
 orchestrator.register_workflows(custom_workflows)
 ```
 
-## निरीक्षण आणि विश्लेषण
+## देखरेख आणि विश्लेषण
 
-### कार्यक्षमता ट्रॅकिंग
+### कार्यक्षमता मागोवा
 ```python
 # Monitor orchestrator performance
 metrics = await orchestrator.get_performance_metrics()
@@ -622,48 +631,52 @@ print(f"Factual Accuracy: {quality_report.accuracy_score}")
 print(f"Completeness: {quality_report.completeness_score}")
 ```
 
-## शिकण्याचे परिणाम
+## शिकण्याची उद्दिष्टे
 
-या नमुन्याचा अभ्यास केल्यानंतर तुम्हाला समजेल:
+हा नमुना पूर्ण केल्यानंतर, तुम्हाला पुढील गोष्टी समजतील:
 
 1. **मल्टी-एजंट सिस्टम आर्किटेक्चर**
-   - एजंट समन्वय नमुने
-   - कार्य वितरण धोरणे
-   - निकाल संश्लेषण तंत्र
-   - एजंट्समधील संदर्भ व्यवस्थापन
+   - एजंट समन्वयाच्या पद्धती
+   - कार्य वितरणाची धोरणे
+   - निकाल संश्लेषणाची तंत्रे
+   - एजंटमधील संदर्भ व्यवस्थापन
 
-2. **मायक्रोसॉफ्ट फाउंड्री लोकल एकत्रीकरण**
-   - कार्य कॉलिंग अंमलबजावणी
-   - साधन एकत्रीकरण नमुने
+2. **Microsoft Foundry Local एकत्रीकरण**
+   - फंक्शन कॉलिंगची अंमलबजावणी
+   - टूल एकत्रीकरणाच्या पद्धती
    - मल्टी-मॉडेल ऑर्केस्ट्रेशन
    - कार्यक्षमता ऑप्टिमायझेशन
 
 3. **प्रगत AI ऑर्केस्ट्रेशन**
-   - कार्यप्रवाह डिझाइन आणि अंमलबजावणी
+   - कार्यप्रवाहाची रचना आणि अंमलबजावणी
    - गुणवत्ता हमी यंत्रणा
    - त्रुटी हाताळणी आणि पुनर्प्राप्ती
-   - स्केलेबिलिटी विचार
+   - विस्तारक्षमतेविषयी विचार
 
-4. **उत्पादन प्रणाली डिझाइन**
-   - निरीक्षण आणि विश्लेषण
+4. **उत्पादन प्रणालीची रचना**
+   - देखरेख आणि विश्लेषण
    - कॉन्फिगरेशन व्यवस्थापन
-   - सुरक्षा सर्वोत्तम पद्धती
+   - सुरक्षेसाठी सर्वोत्तम पद्धती
    - कार्यक्षमता ट्यूनिंग
 
-## पुढील पावले
+## पुढील पायऱ्या
 
-- **नमुना 10**: फाउंड्री लोकल साधन एकत्रीकरण म्हणून
-- **प्रगत विषय**: कस्टम एजंट विकास
-- **स्केलिंग**: वितरित एजंट सिस्टम्स
+- **नमुना 10**: टूल्स एकत्रीकरणासाठी Foundry Local
+- **प्रगत विषय**: सानुकूल एजंट विकास
+- **विस्तार**: वितरित एजंट सिस्टम
 - **एकत्रीकरण**: एंटरप्राइझ कार्यप्रवाह एकत्रीकरण
 
 ## योगदान
 
-योगदानाच्या सूचनांसाठी मुख्य रेपॉजिटरी मार्गदर्शक पहा.
+योगदान देण्याच्या सूचनांसाठी मुख्य रेपॉझिटरीची मार्गदर्शक तत्त्वे पहा.
 
 ## परवाना
 
-हा नमुना मायक्रोसॉफ्ट फाउंड्री लोकल प्रकल्पाच्या समान परवान्याचे अनुसरण करतो.
+हा नमुना Microsoft Foundry Local प्रकल्पाप्रमाणेच परवान्याअंतर्गत आहे.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**अस्वीकरण**:
+हा दस्तऐवज AI भाषांतर सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) चा वापर करून अनुवादित केला आहे. जरी आम्ही अचूकतेसाठी प्रयत्न करतो, तरी कृपया लक्षात घ्या की स्वयंचलित भाषांतरांमध्ये त्रुटी किंवा अचूकतेची कमतरता असू शकते. मूळ दस्तऐवज त्याच्या मूळ भाषेत अधिकृत स्रोत मानला पाहिजे. महत्त्वाची माहिती असल्यास, व्यावसायिक मानवी भाषांतराची शिफारस केली जाते. या भाषांतराच्या वापरामुळे उद्भवणाऱ्या कोणत्याही गैरसमज किंवा चुकीच्या अर्थलावणीसाठी आम्ही जबाबदार नाही.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

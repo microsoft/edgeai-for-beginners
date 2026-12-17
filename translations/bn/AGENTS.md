@@ -1,49 +1,49 @@
 # AGENTS.md
 
-> **শিখনশীলদের জন্য EdgeAI-এ অবদান রাখার ডেভেলপার গাইড**
+> **EdgeAI for Beginners-এ অবদানকারীদের জন্য ডেভেলপার নির্দেশিকা**
 > 
-> এই ডকুমেন্টটি এই রিপোজিটরি নিয়ে কাজ করা ডেভেলপার, AI এজেন্ট, এবং অবদানকারীদের জন্য বিস্তৃত তথ্য সরবরাহ করে। এটি সেটআপ, ডেভেলপমেন্ট ওয়ার্কফ্লো, টেস্টিং এবং সেরা অনুশীলনগুলি কাভার করে।
+> এই নথিতে এই রিপোজিটরিতে কাজ করা ডেভেলপার, AI এজেন্ট এবং অবদানকারীদের জন্য বিস্তারিত তথ্য রয়েছে। এতে সেটআপ, ডেভেলপমেন্ট ওয়ার্কফ্লো, পরীক্ষা এবং সর্বোত্তম অনুশীলন অন্তর্ভুক্ত রয়েছে।
 > 
-> **সর্বশেষ আপডেট**: ৩০ অক্টোবর, ২০২৫ | **ডকুমেন্ট ভার্সন**: ৩.০
+> **সর্বশেষ হালনাগাদ**: ১২ ডিসেম্বর, ২০২৬ | **নথির সংস্করণ**: 3.1
 
-## বিষয়বস্তু সূচি
+## সূচিপত্র
 
-- [প্রজেক্ট ওভারভিউ](#প্রজেক্ট-ওভারভিউ)
-- [রিপোজিটরি স্ট্রাকচার](#রিপোজিটরি-স্ট্রাকচার)
-- [প্রয়োজনীয়তা](#প্রয়োজনীয়তা)
-- [সেটআপ কমান্ডস](#সেটআপ-কমান্ডস)
-- [ডেভেলপমেন্ট ওয়ার্কফ্লো](#ডেভেলপমেন্ট-ওয়ার্কফ্লো)
-- [টেস্টিং নির্দেশাবলী](#টেস্টিং-নির্দেশাবলী)
-- [কোড স্টাইল গাইডলাইনস](#কোড-স্টাইল-গাইডলাইনস)
-- [পুল রিকোয়েস্ট গাইডলাইনস](#পুল-রিকোয়েস্ট-গাইডলাইনস)
-- [অনুবাদ সিস্টেম](#অনুবাদ-সিস্টেম)
-- [ফাউন্ড্রি লোকাল ইন্টিগ্রেশন](#ফাউন্ড্রি-লোকাল-ইন্টিগ্রেশন)
-- [বিল্ড এবং ডিপ্লয়মেন্ট](#বিল্ড-এবং-ডিপ্লয়মেন্ট)
-- [সাধারণ সমস্যা এবং সমাধান](#সাধারণ-সমস্যা-এবং-সমাধান)
-- [অতিরিক্ত রিসোর্স](#অতিরিক্ত-রিসোর্স)
-- [প্রজেক্ট-নির্দিষ্ট নোটস](#প্রজেক্ট-নির্দিষ্ট-নোটস)
-- [সহায়তা পেতে](#সাহায্য-নেওয়া)
+- [প্রকল্পের সারসংক্ষেপ](#project-overview)
+- [রিপোজিটরির কাঠামো](#repository-structure)
+- [পূর্বশর্ত](#prerequisites)
+- [সেটআপ কমান্ড](#setup-commands)
+- [ডেভেলপমেন্ট ওয়ার্কফ্লো](#development-workflow)
+- [পরীক্ষার নির্দেশনা](#testing-instructions)
+- [কোড স্টাইল নির্দেশিকা](#code-style-guidelines)
+- [পুল রিকোয়েস্ট নির্দেশিকা](#pull-request-guidelines)
+- [অনুবাদ ব্যবস্থা](#translation-system)
+- [Foundry Local ইন্টিগ্রেশন](#foundry-local-integration)
+- [বিল্ড ও ডেপ্লয়মেন্ট](#build-and-deployment)
+- [সাধারণ সমস্যা ও সমাধান](#common-issues-and-troubleshooting)
+- [অতিরিক্ত রিসোর্স](#additional-resources)
+- [প্রকল্প-নির্দিষ্ট নোট](#project-specific-notes)
+- [সাহায্য নিন](#getting-help)
 
-## প্রজেক্ট ওভারভিউ
+## প্রকল্পের সারসংক্ষেপ
 
-EdgeAI ফর বিগিনার্স হলো একটি বিস্তৃত শিক্ষামূলক রিপোজিটরি যা ছোট ভাষার মডেল (SLMs) সহ এজ AI উন্নয়ন শেখায়। কোর্সটি এজএআইয়ের মূলাবলী, মডেল ডিপ্লয়মেন্ট, অপটিমাইজেশন পদ্ধতি এবং Microsoft Foundry Local এবং বিভিন্ন AI ফ্রেমওয়ার্ক ব্যবহার করে প্রোডাকশন-রেডি ইমপ্লিমেন্টেশনগুলি কভার করে।
+EdgeAI for Beginners হলো একটি বিস্তৃত শিক্ষামূলক রিপোজিটরি, যেখানে Small Language Models ব্যবহার করে Edge AI ডেভেলপমেন্ট শেখানো হয় (SLM). এই কোর্সে EdgeAI-এর মৌলিক বিষয়, মডেল ডেপ্লয়মেন্ট, অপ্টিমাইজেশন কৌশল এবং Microsoft Foundry Local ও বিভিন্ন AI ফ্রেমওয়ার্ক ব্যবহার করে প্রোডাকশন-প্রস্তুত বাস্তবায়ন অন্তর্ভুক্ত রয়েছে।
 
-**কী প্রযুক্তি:**
-- পাইথন ৩.৮+ (AI/ML স্যাম্পলগুলির প্রধান ভাষা)
-- .NET C# (AI/ML স্যাম্পল)
-- JavaScript/Node.js ইলেকট্রন সহ (ডেস্কটপ অ্যাপ্লিকেশনের জন্য)
+**মূল প্রযুক্তি:**
+- সাধারণ নমুনার জন্য Python 3.8+; Foundry Local SDK নমুনার জন্য Python 3.11+
+- .NET C# (AI/ML নমুনা)
+- JavaScript/Node.js ও Electron (ডেস্কটপ অ্যাপ্লিকেশনের জন্য)
 - Microsoft Foundry Local SDK
-- Microsoft Windows ML
+- Microsoft Windows ML 
 - VSCode AI Toolkit
 - OpenAI SDK
 - AI ফ্রেমওয়ার্ক: LangChain, Semantic Kernel, Chainlit
-- মডেল অপটিমাইজেশন: Llama.cpp, Microsoft Olive, OpenVINO, Apple MLX
+- মডেল অপ্টিমাইজেশন: Llama.cpp, Microsoft Olive, OpenVINO, Apple MLX
 
-**রিপোজিটরি ধরন:** ৮টি মডিউল এবং ১০টি বিস্তৃত স্যাম্পল অ্যাপ্লিকেশন সহ শিক্ষামূলক কন্টেন্ট রিপোজিটরি
+**রিপোজিটরির ধরন:** ৮টি মডিউল ও ১০টি বিস্তৃত নমুনা অ্যাপ্লিকেশনসহ শিক্ষামূলক কনটেন্ট রিপোজিটরি
 
-**আর্কিটেকচার:** মাল্টি-মডিউল শেখার পথ যা প্র্যাকটিক্যাল স্যাম্পল দিয়ে এজ AI ডিপ্লয়মেন্ট প্যাটার্ন দেখায়
+**আর্কিটেকচার:** এজ AI ডেপ্লয়মেন্টের ধরন দেখানো ব্যবহারিক নমুনাসহ বহু-মডিউলের শেখার পথ
 
-## রিপোজিটরি স্ট্রাকচার
+## রিপোজিটরির কাঠামো
 
 ```
 edgeai-for-beginners/
@@ -66,263 +66,278 @@ edgeai-for-beginners/
 └── imgs/                  # Course images and assets
 ```
 
-## প্রয়োজনীয়তা
+## পূর্বশর্ত
 
-### প্রয়োজনীয় টুলস
+### প্রয়োজনীয় টুল
 
-- **Python 3.8+** - AI/ML স্যাম্পল এবং নোটবুকের জন্য
-- **Node.js 16+** - ইলেকট্রন স্যাম্পল অ্যাপ্লিকেশনের জন্য
-- **Git** - ভার্সন কন্ট্রোলের জন্য
-- **Microsoft Foundry Local** - AI মডেল লোকালি চালানোর জন্য
+- **Python 3.11+** - Foundry Local SDK 2.5.0 নমুনার জন্য; অন্য উদাহরণগুলোর নিজস্ব প্রয়োজনীয়তা থাকতে পারে
+- **Node.js 16+** - Electron নমুনা অ্যাপ্লিকেশনের জন্য
+- **Git** - সংস্করণ নিয়ন্ত্রণের জন্য
+- **Microsoft Foundry Local** - স্থানীয়ভাবে AI মডেল চালানোর জন্য
 
-### সুপারিশকৃত টুলস
+### প্রস্তাবিত টুল
 
-- **Visual Studio Code** - Python, Jupyter, এবং Pylance এক্সটেনশনের সাথে
-- **Windows Terminal** - ভালো কমান্ড-লাইন অভিজ্ঞতার জন্য (Windows ব্যবহারকারীর জন্য)
-- **Docker** - কন্টেইনারাইজড ডেভেলপমেন্টের জন্য (ঐচ্ছিক)
+- **Visual Studio Code** - Python, Jupyter এবং Pylance এক্সটেনশনসহ
+- **Windows Terminal** - কমান্ড-লাইন ব্যবহারের উন্নত অভিজ্ঞতার জন্য (Windows ব্যবহারকারীদের জন্য)
+- **Docker** - কনটেইনারভিত্তিক ডেভেলপমেন্টের জন্য (ঐচ্ছিক)
 
-### সিস্টেম প্রয়োজন
+### সিস্টেমের প্রয়োজনীয়তা
 
-- **RAM**: নূন্যতম ৮GB, বহু-মডেল ব্যবহারের জন্য ১৬GB+ সুপারিশকৃত
-- **স্টোরেজ**: মডেল ও ডিপেন্ডেন্সি জন্য ১০GB+ ফ্রি স্পেস
-- **অপरेटিং সিস্টেম**: Windows 10/11, macOS 11+, অথবা Linux (Ubuntu 20.04+)
-- **হার্ডওয়্যার**: AVX2 সাপোর্ট সহ CPU; GPU (CUDA, Qualcomm NPU) ঐচ্ছিক কিন্তু সুপারিশকৃত
+- **RAM**: সর্বনিম্ন ৮GB; একাধিক মডেলের পরিস্থিতিতে ১৬GB বা তার বেশি সুপারিশ করা হয়
+- **স্টোরেজ**: মডেল ও নির্ভরতার জন্য ১০GB বা তার বেশি খালি জায়গা
+- **OS**: Windows 10/11, macOS 11+ অথবা Linux (Ubuntu 20.04+)
+- **হার্ডওয়্যার**: AVX2 সমর্থনযুক্ত CPU; GPU (CUDA, Qualcomm NPU) ঐচ্ছিক, তবে সুপারিশ করা হয়
 
-### জ্ঞানের প্রাথমিক ধারণা
+### প্রয়োজনীয় জ্ঞান
 
-- পাইথন প্রোগ্রামিংয়ের প্রাথমিক ধারণা
-- কমান্ড-লাইন ইন্টারফেসে পরিচিতি
-- AI/ML ধারণাগুলির জ্ঞান (স্যাম্পল ডেভেলপমেন্টের জন্য)
-- Git ওয়ার্কফ্লো এবং পুল রিকোয়েস্ট প্রসেস সম্পর্কে জানা
+- Python প্রোগ্রামিং সম্পর্কে প্রাথমিক ধারণা
+- কমান্ড-লাইন ইন্টারফেসের সঙ্গে পরিচিতি
+- AI/ML ধারণা সম্পর্কে বোঝাপড়া (নমুনা ডেভেলপমেন্টের জন্য)
+- Git ওয়ার্কফ্লো এবং পুল রিকোয়েস্ট প্রক্রিয়া
 
-## সেটআপ কমান্ডস
+## সেটআপ কমান্ড
 
 ### রিপোজিটরি সেটআপ
 
 ```bash
-# রেপোজিটোরি ক্লোন করুন
+# Clone the repository
 git clone https://github.com/microsoft/edgeai-for-beginners.git
 cd edgeai-for-beginners
 
-# কোন বিল্ড ধাপ প্রয়োজন নেই - এটি প্রধানত একটি শিক্ষামূলক কন্টেন্ট রেপোজিটোরি
+# No build step required - this is primarily an educational content repository
 ```
 
-### পাইথন স্যাম্পল সেটআপ (Module08 এবং Workshop স্যাম্পল)
+### Python নমুনা সেটআপ (Module08 ও Workshop নমুনা)
 
 ```bash
-# ভার্চুয়াল পরিবেশ তৈরি এবং সক্রিয় করুন
+# Create and activate virtual environment
 python -m venv .venv
-# উইন্ডোজ-এ
+# On Windows
 .venv\Scripts\activate
-# ম্যাকওএস/লিনাক্স-এ
+# On macOS/Linux
 source .venv/bin/activate
 
-# Foundry Local SDK এবং নির্ভরশীলতা ইনস্টল করুন
-pip install foundry-local-sdk openai
+# Install Foundry Local SDK and dependencies
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
-# Module08 নমুনাগুলির জন্য অতিরিক্ত নির্ভরশীলতা ইনস্টল করুন
+# Install additional dependencies for Module08 samples
 cd Module08
 pip install -r requirements.txt
 
-# ওয়ার্কশপ নির্ভরশীলতা ইনস্টল করুন
+# Install Workshop dependencies
 cd ../Workshop
 pip install -r requirements.txt
 ```
 
-### Node.js স্যাম্পল সেটআপ (স্যাম্পল ০৮ - উইন্ডোজ চ্যাট অ্যাপ)
+### Node.js নমুনা সেটআপ (নমুনা 08 - Windows Chat অ্যাপ)
 
 ```bash
 cd Module08/samples/08
 npm install
 
-# ডেভেলপমেন্ট মোডে শুরু করুন
+# Start in development mode
 npm run dev
 
-# প্রোডাকশনের জন্য বিল্ড করুন
+# Build for production
 npm run build
 
-# ইনস্টলার তৈরি করুন
+# Create installer
 npm run dist
 ```
 
 ### Foundry Local সেটআপ
 
-Foundry Local স্যাম্পল চালানোর জন্য প্রয়োজন। অফিসিয়াল রিপোজিটরি থেকে ডাউনলোড করে ইন্সটল করুন:
+নমুনাগুলো চালাতে Foundry Local প্রয়োজন। অফিসিয়াল রিপোজিটরি থেকে ডাউনলোড ও ইনস্টল করুন:
 
-**ইন্সটলেশন:**
+**ইনস্টলেশন:**
 - **Windows**: `winget install Microsoft.FoundryLocal`
 - **macOS**: `brew tap microsoft/foundrylocal && brew install foundrylocal`
-- **ম্যানুয়াল**: [রিলিজ পেজ](https://github.com/microsoft/Foundry-Local/releases) থেকে ডাউনলোড করুন
+- **ম্যানুয়াল**: ডাউনলোড করুন [রিলিজ পৃষ্ঠা থেকে](https://github.com/microsoft/Foundry-Local/releases)
 
 **দ্রুত শুরু:**
 ```bash
-# আপনার প্রথম মডেল চালান (প্রয়োজনে স্বয়ংক্রিয়ভাবে ডাউনলোড হবে)
-foundry model run phi-4-mini
+# Run a small model in the current Foundry Local catalog
+foundry run qwen3-0.6b
 
-# উপলভ্য মডেলগুলি তালিকা করুন
-foundry model ls
+# List available models
+foundry model list
 
-# সার্ভিসের অবস্থা চেক করুন
-foundry service status
+# Check service status
+foundry server status
 ```
 
-**দ্রষ্টব্য**: Foundry Local স্বয়ংক্রিয়ভাবে আপনার হার্ডওয়্যারের জন্য সেরা মডেল ভেরিয়েন্ট নির্বাচন করে (CUDA GPU, Qualcomm NPU, অথবা CPU)।
+**দ্রষ্টব্য**: Foundry Local আপনার হার্ডওয়্যারের জন্য স্বয়ংক্রিয়ভাবে সেরা মডেল ভ্যারিয়েন্ট নির্বাচন করে (CUDA GPU, Qualcomm NPU অথবা CPU).
+
+### সাধারণ উপলভ্যতার (GA) অবস্থা ও API নির্দেশনা
+
+- Microsoft Foundry Local-কে সাধারণভাবে উপলভ্য ঘোষণা করেছে, তবে ধরে নেবেন না যে প্রতিটি SDK বা টুলের জীবনচক্র একই। 2026-12-13 অনুযায়ী, সর্বশেষ Python প্যাকেজটি `foundry-local-sdk` 2.5.0, PyPI-তে Alpha হিসেবে শ্রেণিবদ্ধ; আগের 1.2.4 প্যাকেজটিও Alpha হিসেবে শ্রেণিবদ্ধ। এই নমুনাগুলোর জন্য নির্দিষ্ট 2.5.0 প্যাকেজটি ব্যবহার করুন, তবে অফিসিয়াল প্যাকেজ মেটাডেটায় GA রিলিজ চিহ্নিত না হওয়া পর্যন্ত এর Python API-কে Alpha হিসেবে বর্ণনা করুন।
+- Foundry Local CLI Microsoft Learn-এ Preview হিসেবে চিহ্নিত। সর্বশেষ CLI রিলিজটি `cli-preview-0.14.0`; CLI নির্দেশনাকে GA নয়, Preview হিসেবে বর্ণনা করুন।
+- কোর্সের Azure ক্লাউড উদাহরণগুলো সাধারণভাবে উপলভ্য Microsoft Foundry Models v1 OpenAI-সামঞ্জস্যপূর্ণ API ব্যবহার করে। বেস URL সেট করুন `<resource-endpoint>/openai/v1/`; তারিখ-নির্দিষ্ট `api-version` প্যারামিটার যোগ করবেন না। কোর্সে বর্তমানে `azure-ai-projects`ব্যবহার করা হয় না, তাই অব্যবহৃত নির্ভরতা হিসেবে এটি যোগ করবেন না।
+- কোর্সের পরিবেশে Python OpenAI ক্লায়েন্টের সর্বনিম্ন সংস্করণ হলো `3.68.0`. requirements ফাইল এবং নোটবুকের ইনস্টল সেলগুলোতে এই সর্বনিম্ন সংস্করণ একই রাখুন।
+
+অফিসিয়াল অবস্থার রেফারেন্স:
+
+- [Foundry Local GA ঘোষণা](https://devblogs.microsoft.com/foundry/foundry-local-ga/)
+- [PyPI-তে Foundry Local Python SDK](https://pypi.org/project/foundry-local-sdk/)
+- [Foundry Local CLI রেফারেন্স](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+- [Microsoft Foundry Models v1 API জীবনচক্র](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
+- [PyPI-তে OpenAI Python SDK](https://pypi.org/project/openai/)
 
 ## ডেভেলপমেন্ট ওয়ার্কফ্লো
 
-### বিষয়বস্তু উন্নয়ন
+### কনটেন্ট ডেভেলপমেন্ট
 
-এই রিপোজিটরিতে প্রধানত **Markdown শিক্ষামূলক বিষয়বস্তু** রয়েছে। পরিবর্তন করার সময়:
+এই রিপোজিটরিতে মূলত রয়েছে **Markdown শিক্ষামূলক কনটেন্ট**. পরিবর্তন করার সময়:
 
-১. প্রাসঙ্গিক মডিউল ডিরেক্টরিগুলিতে `.md` ফাইল সম্পাদনা করুন
-২. বিদ্যমান ফরম্যাটিং প্যাটার্ন অনুসরণ করুন
-৩. কোড উদাহরণগুলি সঠিক ও পরীক্ষিত কিনা নিশ্চিত করুন
-৪. প্রয়োজন হলে সংশ্লিষ্ট অনূদিত বিষয়বস্তু আপডেট করুন (অথবা অটোমেশনে 맡ান)
+1. সম্পাদনা করুন `.md` উপযুক্ত মডিউল ডিরেক্টরির ফাইলগুলো
+2. বর্তমান ফরম্যাটিং রীতি অনুসরণ করুন
+3. নিশ্চিত করুন যে কোড উদাহরণগুলো সঠিক এবং পরীক্ষা করা হয়েছে
+4. প্রয়োজন হলে সংশ্লিষ্ট অনূদিত কনটেন্ট হালনাগাদ করুন (অথবা অটোমেশনকে তা করতে দিন)
 
-### স্যাম্পল অ্যাপ্লিকেশন উন্নয়ন
+### নমুনা অ্যাপ্লিকেশন ডেভেলপমেন্ট
 
-Module08 পাইথন স্যাম্পলগুলির জন্য (স্যাম্পল ০১-০৭, ০৯-১০):
+Module08-এর Python নমুনার ক্ষেত্রে (নমুনা 01-07, 09-10):
 ```bash
 cd Module08
 python samples/01/chat_quickstart.py "Test message"
 ```
 
-ওয়ার্কশপ পাইথন স্যাম্পলগুলির জন্য:
+Workshop-এর Python নমুনার ক্ষেত্রে:
 ```bash
 cd Workshop/samples/session01
 python chat_bootstrap.py "Test message"
 ```
 
-ইলেকট্রন স্যাম্পল (স্যাম্পল ০৮) এর জন্য:
+Electron নমুনার ক্ষেত্রে (নমুনা 08):
 ```bash
 cd Module08/samples/08
-npm run dev  # হট রিলোড সহ উন্নয়ন
+npm run dev  # Development with hot reload
 ```
 
-### স্যাম্পল অ্যাপ্লিকেশন টেস্টিং
+### নমুনা অ্যাপ্লিকেশন পরীক্ষা
 
-পাইথন স্যাম্পলগুলোর কোনো অটোমেটেড টেস্ট নেই, তবে চালিয়ে যাচাই করা যায়:
+Python নমুনাগুলোর স্বয়ংক্রিয় পরীক্ষা নেই, তবে চালিয়ে যাচাই করা যায়:
 ```bash
-# মৌলিক চ্যাট ফাংশনালিটি পরীক্ষা করুন
+# Test basic chat functionality
 python samples/01/chat_quickstart.py "Hello"
 
-# নির্দিষ্ট মডেল দিয়ে পরীক্ষা করুন
+# Test with specific model
 set MODEL=phi-4-mini
 python samples/02/openai_sdk_client.py
 ```
 
-ইলেকট্রন স্যাম্পলের টেস্ট অবকাঠামো রয়েছে:
+Electron নমুনায় পরীক্ষার অবকাঠামো রয়েছে:
 ```bash
 cd Module08/samples/08
-npm test           # ইউনিট টেস্ট চালান
-npm run test:e2e   # শেষ থেকে শেষ পর্যন্ত টেস্ট চালান
-npm run lint       # কোড স্টাইল পরীক্ষা করুন
+npm test           # Run unit tests
+npm run test:e2e   # Run end-to-end tests
+npm run lint       # Check code style
 ```
 
-## টেস্টিং নির্দেশাবলী
+## পরীক্ষার নির্দেশনা
 
-### বিষয়বস্তু যাচাই
+### কনটেন্ট যাচাই
 
-রিপোজিটরি অটোমেটেড ট্রান্সলেশন ওয়ার্কফ্লো ব্যবহার করে। অনুবাদের জন্য ম্যানুয়াল পরীক্ষা প্রয়োজন নেই।
+রিপোজিটরিতে স্বয়ংক্রিয় অনুবাদ ওয়ার্কফ্লো ব্যবহৃত হয়। অনুবাদের জন্য ম্যানুয়াল পরীক্ষা প্রয়োজন নেই।
 
-**বিষয়বস্তু পরিবর্তনের জন্য ম্যানুয়াল যাচাই:**
-১. `.md` ফাইলগুলির প্রিভিউ দেখে Markdown রেন্ডারিং পরীক্ষা করুন
-২. সব লিঙ্ক বৈধ টার্গেট নির্দেশ করে কিনা নিশ্চিত করুন
-৩. ডকুমেন্টেশনে থাকা কোড স্নিপেটগুলো পরীক্ষা করুন
-৪. ছবি ঠিকমতো লোড হচ্ছে কিনা নিশ্চিত করুন
+**কনটেন্ট পরিবর্তনের ক্ষেত্রে ম্যানুয়াল যাচাই:**
+1. প্রিভিউ করে Markdown রেন্ডারিং পর্যালোচনা করুন `.md` ফাইলগুলো
+2. যাচাই করুন যে সব লিংক বৈধ গন্তব্যে নির্দেশ করছে
+3. ডকুমেন্টেশনে থাকা কোড স্নিপেট পরীক্ষা করুন
+4. ছবিগুলো ঠিকমতো লোড হচ্ছে কি না দেখুন
 
-### স্যাম্পল অ্যাপ্লিকেশন টেস্টিং
+### নমুনা অ্যাপ্লিকেশন পরীক্ষা
 
-**Module08/samples/08 (ইলেকট্রন অ্যাপ) ব্যাপক টেস্টিং রয়েছে:**
+**Module08/নমুনাগুলো/08 (Electron অ্যাপ) ব্যাপক পরীক্ষাব্যবস্থা রয়েছে:**
 ```bash
 cd Module08/samples/08
 
-# সব টেস্ট চালান
+# Run all tests
 npm test
 
-# শুধুমাত্র ইউনিট টেস্ট চালান
+# Run unit tests only
 npm test -- --testPathPattern=unit
 
-# ইন্টিগ্রেশন টেস্ট চালান
+# Run integration tests
 npm run test:integration
 
-# E2E টেস্ট চালান
+# Run E2E tests
 npm run test:e2e
 
-# টেস্ট কভারেজ পরীক্ষা করুন
+# Check test coverage
 npm test -- --coverage
 ```
 
-**পাইথন স্যাম্পলগুলো ম্যানুয়ালি পরীক্ষা করা উচিত:**
+**Python নমুনাগুলো ম্যানুয়ালি পরীক্ষা করা উচিত:**
 ```bash
-# মডিউল08 নমুনাসমূহ
+# Module08 samples
 python samples/01/chat_quickstart.py "Test prompt"
 python samples/04/chainlit_rag.py
 python samples/09/multi_agent_system.py
 
-# কর্মশালা নমুনাসমূহ
+# Workshop samples
 cd Workshop/samples/session01
 python chat_bootstrap.py "Test prompt"
 
-# কর্মশালা যাচাইকরণ সরঞ্জাম ব্যবহার করুন
+# Use Workshop validation tools
 cd Workshop/scripts
-python validate_samples.py  # সিনট্যাক্স এবং ইম্পোর্ট যাচাই করুন
-python test_samples.py      # স্মোক টেস্ট চালান
+python validate_samples.py  # Validate syntax and imports
+python test_samples.py      # Run smoke tests
 ```
 
-## কোড স্টাইল গাইডলাইনস
+## কোড স্টাইল নির্দেশিকা
 
-### Markdown বিষয়বস্তু
+### Markdown কনটেন্ট
 
-- ধারাবাহিক হেডিং হায়ারার্কি ব্যবহার করুন (# টাইটেলের জন্য, ## প্রধান সেকশনের জন্য, ### সাবসেকশনের জন্য)
-- ভাষা স্পেসিফায়ারের সঙ্গে কোড ব্লক অন্তর্ভুক্ত করুন: ```python, ```bash, ```javascript
-- বিদ্যমান ফরম্যাটিং অনুসরণ করুন যেমন টেবিল, তালিকা, জোরদারকরণ ইত্যাদি
-- লাইনগুলো পাঠযোগ্য রাখুন (~৮০-১০০ ক্যারেক্টার লক্ষ্য করুন, কঠোর নয়)
-- অভ্যন্তরীণ রেফারেন্সের জন্য আপেক্ষিক লিঙ্ক ব্যবহার করুন
+- শিরোনামের স্তরবিন্যাস ধারাবাহিকভাবে ব্যবহার করুন (# শিরোনামের জন্য ## প্রধান বিভাগের জন্য ### উপবিভাগের জন্য)
+- ভাষার নির্দেশকসহ কোড ব্লক অন্তর্ভুক্ত করুন: ```python, ```bash, ```javascript
+- টেবিল, তালিকা ও জোর দেওয়ার ক্ষেত্রে প্রচলিত ফরম্যাটিং অনুসরণ করুন
+- লাইনগুলো পাঠযোগ্য রাখুন (লক্ষ্য রাখুন ~৮০-১০০ অক্ষর, তবে এটি কঠোর নিয়ম নয়)
+- অভ্যন্তরীণ রেফারেন্সের জন্য আপেক্ষিক লিংক ব্যবহার করুন
 
-### পাইথন কোড স্টাইল
+### Python কোড স্টাইল
 
-- PEP 8 নিয়ম অনুসরণ করুন
-- উপযুক্ত জায়গায় টাইপ হিন্ট ব্যবহার করুন
-- ফাংশন এবং ক্লাসের জন্য ডকস্ট্রিং অন্তর্ভুক্ত করুন
-- অর্থপূর্ণ ভ্যারিয়েবল নাম ব্যবহার করুন
-- ফাংশনগুলো সংক্ষিপ্ত ও মুখ্য বিষয়ের ওপর ফোকাস রাখুন
+- PEP 8 রীতি অনুসরণ করুন
+- যেখানে উপযুক্ত সেখানে টাইপ হিন্ট ব্যবহার করুন
+- ফাংশন ও ক্লাসের জন্য ডকস্ট্রিং লিখুন
+- অর্থবহ ভেরিয়েবল নাম ব্যবহার করুন
+- ফাংশনগুলোকে নির্দিষ্ট কাজের মধ্যে সীমাবদ্ধ ও সংক্ষিপ্ত রাখুন
 
 ### JavaScript/Node.js কোড স্টাইল
 
 ```bash
-# ইলেকট্রন নমুনা ESLint কনফিগারেশন অনুসরণ করে
+# Electron sample follows ESLint configuration
 cd Module08/samples/08
-npm run lint        # স্টাইল সমস্যা পরীক্ষা করুন
-npm run lint:fix    # স্বয়ংক্রিয়ভাবে স্টাইল সমস্যা ঠিক করুন
-npm run format      # Prettier দিয়ে ফরম্যাট করুন
+npm run lint        # Check for style issues
+npm run lint:fix    # Auto-fix style issues
+npm run format      # Format with Prettier
 ```
 
-**মূল নিয়ম:**
-- স্যাম্পল ০৮ এ ESLint কনফিগারেশন দেওয়া হয়েছে
-- কোড ফরম্যাটিংয়ের জন্য Prettier ব্যবহার
+**মূল রীতিনীতি:**
+- নমুনা 08-এ ESLint কনফিগারেশন দেওয়া আছে
+- কোড ফরম্যাটিংয়ের জন্য Prettier
 - আধুনিক ES6+ সিনট্যাক্স ব্যবহার করুন
-- কোডবেসের বিদ্যমান প্যাটার্ন অনুসরণ করুন
+- কোডবেসের বিদ্যমান রীতি অনুসরণ করুন
 
-## পুল রিকোয়েস্ট গাইডলাইনস
+## পুল রিকোয়েস্ট নির্দেশিকা
 
-### অবদানWorkflow
+### অবদান রাখার ওয়ার্কফ্লো
 
-১. **রিপোজিটরি ফর্ক করুন** এবং `main` থেকে নতুন ব্রাঞ্চ তৈরি করুন
-২. **আপনার পরিবর্তন করুন** কোড স্টাইল গাইডলাইনস অনুযায়ী
-৩. **পরিপূর্ণভাবে পরীক্ষা করুন** উপরে দেয়া টেস্টিং নির্দেশাবলী অনুযায়ী
-৪. **পরিষ্কার মেসেজ সহ কমিট করুন** conventional commits ফরম্যাট অনুসরণ করে
-৫. **আপনার ফর্কে পুশ করুন** এবং একটি পুল রিকোয়েস্ট তৈরি করুন
-৬. **রিভিউ সময় মেইনটেইনারদের মতামতের উত্তর দিন**
+1. **রিপোজিটরির ফর্ক তৈরি করুন** এবং এর থেকে একটি নতুন ব্রাঞ্চ তৈরি করুন `main`
+2. **আপনার পরিবর্তনগুলো করুন** কোড স্টাইল নির্দেশিকা অনুসরণ করে
+3. **ভালোভাবে পরীক্ষা করুন** উপরের পরীক্ষার নির্দেশনা ব্যবহার করে
+4. **স্পষ্ট বার্তাসহ কমিট করুন** Conventional Commits ফরম্যাট অনুসরণ করে
+5. **আপনার ফর্কে পুশ করুন** এবং একটি পুল রিকোয়েস্ট তৈরি করুন
+6. **মতামতের জবাব দিন** পর্যালোচনার সময় রক্ষণাবেক্ষণকারীদের কাছ থেকে পাওয়া
 
-### ব্রাঞ্চ নামকরণ নিয়ম
+### ব্রাঞ্চের নামকরণের রীতি
 
-- `feature/<module>-<description>` - নতুন ফিচার অথবা বিষয়বস্তুর জন্য
-- `fix/<module>-<description>` - বাগ ফিক্সের জন্য
+- `feature/<module>-<description>` - নতুন বৈশিষ্ট্য বা কনটেন্টের জন্য
+- `fix/<module>-<description>` - বাগ সংশোধনের জন্য
 - `docs/<description>` - ডকুমেন্টেশন উন্নতির জন্য
 - `refactor/<description>` - কোড রিফ্যাক্টরিংয়ের জন্য
 
-### কমিট মেসেজ ফরম্যাট
+### কমিট বার্তার ফরম্যাট
 
 অনুসরণ করুন [Conventional Commits](https://www.conventionalcommits.org/):
 
@@ -341,358 +356,361 @@ docs(AGENTS): update Foundry Local setup instructions
 fix(samples/08): resolve Electron build issue
 ```
 
-### শিরোনাম ফরম্যাট
+### শিরোনামের ফরম্যাট
 ```
 [ModuleXX] Brief description of change
 ```
- অথবা
+অথবা
 ```
 [Module08/samples/XX] Description for sample changes
 ```
 
-### আচরণ বিধি
+### আচরণবিধি
 
-সকল অবদানকারীদের [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/) অনুসরণ করতে হবে। অনুগ্রহ করে অবদান রাখার আগে [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) পর্যালোচনা করুন।
+সব অবদানকারীকে অবশ্যই অনুসরণ করতে হবে [Microsoft Open Source আচরণবিধি](https://opensource.microsoft.com/codeofconduct/). অবদান রাখার আগে পড়ে নিন [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) .
 
 ### জমা দেওয়ার আগে
 
-**বিষয়বস্তু পরিবর্তনের জন্য:**
-- সব পরিবর্তিত Markdown ফাইল প্রিভিউ করুন
-- লিঙ্ক ও ছবি কাজ করছে কিনা যাচাই করুন
-- টাইপো এবং ব্যাকরণগত ত্রুটি পরীক্ষা করুন
+**কনটেন্ট পরিবর্তনের ক্ষেত্রে:**
+- পরিবর্তিত সব Markdown ফাইলের প্রিভিউ দেখুন
+- লিংক ও ছবি কাজ করছে কি না যাচাই করুন
+- বানান ও ব্যাকরণের ভুল পরীক্ষা করুন
 
-**স্যাম্পল কোড পরিবর্তনের জন্য (Module08/samples/08):**
+**নমুনা কোড পরিবর্তনের ক্ষেত্রে (Module08/নমুনাগুলো/08):**
 ```bash
 npm run lint
 npm test
 ```
 
-**পাইথন স্যাম্পল পরিবর্তনের জন্য:**
-- স্যাম্পল সফলভাবে রান হয় কিনা পরীক্ষা করুন
-- ত্রুটি পরিচালনা কাজ করে কিনা যাচাই করুন
-- Foundry Local-এর সাথে সামঞ্জস্য পরীক্ষা করুন
+**Python নমুনা পরিবর্তনের ক্ষেত্রে:**
+- নমুনাটি সফলভাবে চলছে কি না পরীক্ষা করুন
+- ত্রুটি সামলানোর ব্যবস্থা কাজ করছে কি না যাচাই করুন
+- Foundry Local-এর সঙ্গে সামঞ্জস্য পরীক্ষা করুন
 
-### রিভিউ প্রক্রিয়া
+### পর্যালোচনা প্রক্রিয়া
 
-- শিক্ষামূলক বিষয়বস্তু পরিবর্তনগুলো যথার্থতা এবং স্পষ্টতার জন্য পর্যালোচনা করা হয়
-- কোড স্যাম্পলগুলোর কার্যকারিতা পরীক্ষা করা হয়
-- অনুবাদ আপডেট গুলো GitHub Actions দ্বারা স্বয়ংক্রিয়ভাবে পরিচালিত হয়
+- শিক্ষামূলক কনটেন্টের যথার্থতা ও স্পষ্টতা পর্যালোচনা করা হয়
+- কোড নমুনার কার্যকারিতা পরীক্ষা করা হয়
+- GitHub Actions-এর মাধ্যমে অনুবাদ হালনাগাদ স্বয়ংক্রিয়ভাবে পরিচালিত হয়
 
-## অনুবাদ সিস্টেম
+## অনুবাদ ব্যবস্থা
 
-**গুরুত্বপূর্ণ:** এই রিপোজিটরিটি স্বয়ংক্রিয় অনুবাদ GitHub Actions ব্যবহার করে।
+**গুরুত্বপূর্ণ:** এই রিপোজিটরিতে GitHub Actions-এর মাধ্যমে স্বয়ংক্রিয় অনুবাদ করা হয়।
 
-- অনুবাদগুলি `/translations/` ডিরেক্টরিতে (৫০+ ভাষা)
-- `co-op-translator.yml` ওয়ার্কফ্লোয়ের মাধ্যমে অটোমেটেড
-- **অনুবাদ ফাইলগুলি ম্যানুয়ালি সম্পাদনা করবেন না** - এগুলো ওভাররাইট হবে
-- শুধু রুট ও মডিউল ডিরেক্টরির ইংরেজি সোর্স ফাইলগুলো সম্পাদনা করুন
-- `main` ব্রাঞ্চে পুশ করলে অনুবাদ স্বয়ংক্রিয়ভাবে তৈরি হয়
+- অনুবাদগুলো রয়েছে `/translations/` ডিরেক্টরিতে (৫০টিরও বেশি ভাষায়)
+- ওয়ার্কফ্লোর মাধ্যমে স্বয়ংক্রিয়ভাবে `co-op-translator.yml` ওয়ার্কফ্লো
+- **অনুবাদ ফাইল ম্যানুয়ালি সম্পাদনা করবেন না** - সেগুলো প্রতিস্থাপিত হয়ে যাবে
+- শুধু রুট ও মডিউল ডিরেক্টরির ইংরেজি সোর্স ফাইল সম্পাদনা করুন
+- পুশ করার পর অনুবাদগুলো স্বয়ংক্রিয়ভাবে তৈরি হয় `main` ব্রাঞ্চে
 
-## ফাউন্ড্রি লোকাল ইন্টিগ্রেশন
+## Foundry Local ইন্টিগ্রেশন
 
-অধিকাংশ Module08 স্যাম্পলের জন্য Microsoft Foundry Local চালানো প্রয়োজন।
+Module08-এর অধিকাংশ নমুনা চালাতে Microsoft Foundry Local চালু থাকতে হবে।
 
-### ইন্সটলেশন এবং সেটআপ
+### ইনস্টলেশন ও সেটআপ
 
-**Foundry Local ইন্সটল করুন:**
+**Foundry Local ইনস্টল করুন:**
 ```bash
-# উইন্ডোজ
+# Windows
 winget install Microsoft.FoundryLocal
 
-# ম্যাকওএস
+# macOS
 brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**পাইথন SDK ইন্সটল করুন:**
+**Python SDK ইনস্টল করুন:**
 ```bash
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-### Foundry Local শুরু করা
+### Foundry Local চালু করা
 ```bash
-# সার্ভিস শুরু করুন এবং একটি মডেল চালান (প্রয়োজন হলে স্বয়ংক্রিয়ভাবে ডাউনলোড হবে)
-foundry model run phi-3.5-mini
+# Start the runtime and run a small model from the current catalog
+foundry run qwen3-0.6b
 
-# অথবা স্বয়ংক্রিয় হার্ডওয়্যার অপ্টিমাইজেশনের জন্য মডেল এলিয়াস ব্যবহার করুন
-foundry model run phi-4-mini
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-coder-0.5b
+# Check service status
+foundry server status
 
-# সার্ভিসের অবস্থা পরীক্ষা করুন
-foundry service status
-
-# উপলব্ধ মডেলগুলি তালিকা করুন
-foundry model ls
+# List available models
+foundry model list
 ```
 
-### SDK ব্যবহার (পাইথন)
+### SDK ব্যবহার (Python)
 ```python
-from foundry_local import FoundryLocalManager
-import openai
-
-# স্বয়ংক্রিয় হার্ডওয়্যার অপ্টিমাইজেশনের জন্য মডেল উপনাম ব্যবহার করুন
-alias = "phi-4-mini"
-
-# ম্যানেজার তৈরি করুন (সেবা স্বয়ংক্রিয়ভাবে শুরু করে এবং মডেল লোড করে)
-manager = FoundryLocalManager(alias)
-
-# স্থানীয় ফাউন্ড্রি সেবার জন্য OpenAI ক্লায়েন্ট কনফিগার করুন
-client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+from foundry_local_sdk import (
+    ChatSession,
+    Configuration,
+    FoundryLocalManager,
+    MessageItem,
+    Request,
+    TextItem,
 )
 
-# মডেল ব্যবহার করুন
-response = client.chat.completions.create(
-    model=manager.get_model_info(alias).id,
-    messages=[{"role": "user", "content": "Hello!"}]
-)
+FoundryLocalManager.initialize(Configuration(app_name="EdgeAIForBeginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise RuntimeError("The qwen3-0.6b alias is not available in this catalog.")
+model.download()
+model.load()
+
+with ChatSession(model) as session:
+    with Request().add_item(MessageItem.user("Hello!")) as request:
+        with session.process_request(request) as response:
+            for item in response:
+                if isinstance(item, TextItem):
+                    print(item.text)
+
+model.unload()
+manager.close()
 ```
 
-### Foundry Local যাচাই করা
+### Foundry Local যাচাই
 ```bash
-# সার্ভিস স্টেটাস এবং এন্ডপয়েন্ট
-foundry service status
+# Service status and endpoint
+foundry server status
 
-# লোড করা মডেলগুলোর তালিকা (REST API)
-curl http://localhost:<port>/v1/models
+# List loaded models (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 
-# নোট: 'foundry service status' চালানোর সময় পোর্ট প্রদর্শিত হয়
+# Note: Port is displayed when running 'foundry server status'
 ```
 
-### স্যাম্পলগুলির জন্য পরিবেশ পরিবর্তনশীল
+### নমুনার জন্য পরিবেশ ভেরিয়েবল
 
-অধিকাংশ স্যাম্পল এই পরিবেশ পরিবর্তনশীল ব্যবহার করে:
+অধিকাংশ নমুনায় এই পরিবেশ ভেরিয়েবলগুলো ব্যবহৃত হয়:
 ```bash
-# ফাউন্ড্রি লোকাল কনফিগারেশন
-# নোট: SDK (FoundryLocalManager) স্বয়ংক্রিয়ভাবে এন্ডপয়েন্ট সনাক্ত করে
-set MODEL=phi-4-mini  # বা phi-3.5-mini, qwen2.5-0.5b, qwen2.5-coder-0.5b
-set API_KEY=            # লোকাল ব্যবহারের জন্য প্রয়োজন নেই
+# Foundry Local configuration
+# Model alias used by the local samples
+set MODEL=qwen3-0.6b
+# The in-process SDK does not require an API key. HTTP samples may use a
+# placeholder key when they explicitly start the optional local web service.
+set API_KEY=none
 
-# ম্যানুয়াল এন্ডপয়েন্ট (যদি SDK ব্যবহার না করেন)
-# 'foundry service status' দ্বারা পোর্ট দেখানো হয়
-set BASE_URL=http://localhost:<port>
+# Optional HTTP endpoint (only for samples using the web service).
+# Replace PORT with the port reported by the running service.
+set BASE_URL=http://localhost:PORT
 
-# Azure OpenAI ফলব্যাকের জন্য (ঐচ্ছিক)
-set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
-set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
+# Microsoft Foundry project clients use this endpoint with Microsoft Entra ID.
+set FOUNDRY_PROJECT_ENDPOINT=https://your-resource.services.ai.azure.com/api/projects/your-project
+
+# OpenAI-compatible Microsoft Foundry endpoints accept a key or bearer token.
+set AZURE_INFERENCE_CREDENTIAL=your-key-or-token
 ```
 
-**দ্রষ্টব্য**: যখন `FoundryLocalManager` ব্যবহার করা হয়, SDK স্বয়ংক্রিয়ভাবে সার্ভিস ডিসকভারি এবং মডেল লোডিং পরিচালনা করে। মডেল উপনামগুলি (যেমন `phi-3.5-mini`) নিশ্চিত করে আপনার হার্ডওয়ারের জন্য সেরা ভ্যারিয়েন্ট নির্বাচন হয়।
+**দ্রষ্টব্য**: Foundry Local SDK 2.5.0 ডিফল্টভাবে একই প্রক্রিয়ার মধ্যে ইনফারেন্স চালায়। OpenAI-সামঞ্জস্যপূর্ণ HTTP ব্যবহার করা নমুনাগুলোতে ঐচ্ছিক ওয়েব সার্ভিসটি স্পষ্টভাবে চালু করে তার দেখানো URL ব্যবহার করতে হবে। ক্যাটালগের উপনাম এবং উপলভ্য ভ্যারিয়েন্ট হার্ডওয়্যারের ওপর নির্ভর করে এবং সময়ের সঙ্গে পরিবর্তিত হতে পারে। Python প্যাকেজটি Alpha হিসেবে শ্রেণিবদ্ধ; CLI-টি Preview।
 
-## বিল্ড এবং ডিপ্লয়মেন্ট
+## বিল্ড ও ডেপ্লয়মেন্ট
 
-### বিষয়বস্তু ডিপ্লয়মেন্ট
+### কনটেন্ট ডেপ্লয়মেন্ট
 
-এই রিপোজিটরি মূলত ডকুমেন্টেশন — বিষয়বস্তু জন্য কোন বিল্ড প্রসেস প্রয়োজন নেই।
+এই রিপোজিটরিতে মূলত ডকুমেন্টেশন রয়েছে—কনটেন্টের জন্য কোনো বিল্ড প্রক্রিয়া প্রয়োজন নেই।
 
-### স্যাম্পল অ্যাপ্লিকেশন বিল্ডিং
+### নমুনা অ্যাপ্লিকেশন বিল্ড
 
-**ইলেকট্রন অ্যাপ্লিকেশন (Module08/samples/08):**
+**Electron অ্যাপ্লিকেশন (Module08/নমুনাগুলো/08):**
 ```bash
 cd Module08/samples/08
 
-# উন্নয়ন বিল্ড
+# Development build
 npm run dev
 
-# প্রোডাকশন বিল্ড
+# Production build
 npm run build
 
-# উইন্ডোজ ইনস্টলার তৈরি করুন
+# Create Windows installer
 npm run dist
 
-# পোর্টেবল এক্সিকিউটেবল তৈরি করুন
+# Create portable executable
 npm run pack
 ```
 
-**পাইথন স্যাম্পলস:**
-কোন বিল্ড প্রসেস নেই — স্যাম্পলগুলো সরাসরি পাইথন ইন্টারপ্রেটার দিয়ে চালানো হয়।
+**Python নমুনা:**
+কোনো বিল্ড প্রক্রিয়া নেই—Python ইন্টারপ্রেটার দিয়ে সরাসরি নমুনা চালানো হয়।
 
-## সাধারণ সমস্যা এবং সমাধান
+## সাধারণ সমস্যা ও সমাধান
 
-> **টিপ**: পরিচিত সমস্যা ও সমাধানের জন্য [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues) দেখুন।
+> **পরামর্শ**: দেখুন [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues) জানা সমস্যা ও সমাধানের জন্য।
 
-### ক্রিটিক্যাল সমস্যা (অবরুদ্ধকারী)
+### গুরুতর সমস্যা (কাজে বাধা সৃষ্টিকারী)
 
 #### Foundry Local চলছে না
-**সমস্যা:** স্যাম্পলগুলো সংযোগ ভুল সহ ফেইল হচ্ছে
+**সমস্যা:** সংযোগ ত্রুটির কারণে নমুনাগুলো ব্যর্থ হয়
 
 **সমাধান:**
 ```bash
-# সার্ভিস চলমান আছে কিনা পরীক্ষা করুন
-foundry service status
+# Check if service is running
+foundry server status
 
-# একটি মডেল সহ সার্ভিস শুরু করুন
-foundry model run phi-4-mini
+# Start service with a model
+foundry run qwen3-0.6b
 
-# অথবা স্পষ্টভাবে সার্ভিস শুরু করুন
-foundry service start
+# Or explicitly start service
+foundry server start
 
-# লোড করা মডেলগুলি তালিকাভুক্ত করুন
-foundry model ls
+# List loaded models
+foundry model list
 
-# REST API এর মাধ্যমে যাচাই করুন (পোর্ট 'foundry service status'-এ দেখানো হয়েছে)
-curl http://localhost:<port>/v1/models
+# Verify via REST API (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 ```
 
 ### সাধারণ সমস্যা (মাঝারি)
 
-#### পাইথন ভার্চুয়াল এনভায়রনমেন্ট সমস্যা
-**সমস্যা:** মডিউল ইমপোর্ট এরর
+#### Python ভার্চুয়াল এনভায়রনমেন্টের সমস্যা
+**সমস্যা:** মডিউল ইমপোর্ট ত্রুটি
 
 **সমাধান:**
 ```bash
-# নিশ্চিত করুন ভার্চুয়াল পরিবেশ সক্রিয় হয়েছে
-# উইন্ডোজ
+# Ensure virtual environment is activated
+# Windows
 .venv\Scripts\activate
-# ম্যাকওএস/লিনাক্স
+# macOS/Linux
 source .venv/bin/activate
 
-# নির্ভরশীলতাগুলি পুনরায় ইনস্টল করুন
+# Reinstall dependencies
 pip install -r requirements.txt
 ```
 
-#### ইলেকট্রন বিল্ড সমস্যা
-**সমস্যা:** npm install বা বিল্ড ফেইল
+#### Electron বিল্ডের সমস্যা
+**সমস্যা:** npm install বা বিল্ড ব্যর্থ হয়
 
 **সমাধান:**
 ```bash
 cd Module08/samples/08
-# সাফ পরিষ্কার ইনস্টলেশন
+# Clean install
 npm run clean
 rm -rf node_modules package-lock.json
 npm install
 ```
 
-### ওয়ার্কফ্লো সমস্যা (ছোট)
+### ওয়ার্কফ্লোর সমস্যা (সামান্য)
 
-#### অনুবাদ ওয়ার্কফ্লো সংঘর্ষ
-**সমস্যা:** অনুবাদ পুল রিকোয়েস্ট আপনার পরিবর্তনের সাথে সংঘর্ষ করছে
+#### অনুবাদ ওয়ার্কফ্লোতে দ্বন্দ্ব
+**সমস্যা:** অনুবাদ পুল রিকোয়েস্টের সঙ্গে আপনার পরিবর্তনের দ্বন্দ্ব
 
 **সমাধান:**
 - শুধু ইংরেজি সোর্স ফাইল সম্পাদনা করুন
-- অটোমেটেড অনুবাদ ওয়ার্কফ্লোকে অনুবাদ পরিচালনা করতে দিন
-- সংঘর্ষ হলে, অনুবাদ মর্জ হওয়ার পর `main` থেকে আপনার ব্রাঞ্চে মার্জ করুন
+- অনুবাদ সামলানোর কাজ স্বয়ংক্রিয় অনুবাদ ওয়ার্কফ্লোকে করতে দিন
+- দ্বন্দ্ব হলে, অনুবাদ মার্জ হওয়ার পর `main` আপনার ব্রাঞ্চে মার্জ করুন
 
 #### মডেল ডাউনলোড ব্যর্থতা
-**সমস্যা:** Foundry Local মডেল ডাউনলোড করতে ব্যর্থ হচ্ছে
+**সমস্যা:** Foundry Local মডেল ডাউনলোড করতে ব্যর্থ হয়
 
 **সমাধান:**
 ```bash
-# ইন্টারনেট সংযোগ পরীক্ষা করুন
-# মডেল ক্যাশ মুছে পুনরায় চেষ্টা করুন
-foundry model remove <model-alias>
-foundry model run <model-alias>
+# Check internet connectivity
+# Clear model cache and retry
+foundry cache remove <model-alias>
+foundry run <model-alias>
 
-# উপলব্ধ ডিস্ক স্থান পরীক্ষা করুন (মডেলগুলি ২-১৬জিবি হতে পারে)
-# নিশ্চিত করুন ফায়ারওয়াল সেটিংস ডাউনলোডের অনুমতি দেয়
+# Check available disk space (models can be 2-16GB)
+# Verify firewall settings allow downloads
 ```
 
 ## অতিরিক্ত রিসোর্স
 
 ### শেখার পথ
-- **শুরু করার পথ:** মডিউল ০১-০২ (৭-৯ ঘন্টা)
-- **মধ্যবর্তী পথ:** মডিউল ০৩-০৪ (৯-১১ ঘন্টা)
-- **উন্নত পথ:** মডিউল ০৫-০৭ (১২-১৫ ঘন্টা)
-- **প্রফেশনাল পথ:** মডিউল ০৮ (৮-১০ ঘন্টা)
-- **হ্যান্ডস-অন ওয়ার্কশপ:** ওয়ার্কশপ ম্যাটেরিয়াল (৬-৮ ঘন্টা)
+- **নবীনদের পথ:** মডিউল 01-02 (৭-৯ ঘণ্টা)
+- **মধ্যবর্তী পথ:** মডিউল 03-04 (৯-১১ ঘণ্টা)
+- **উন্নতদের পথ:** মডিউল 05-07 (১২-১৫ ঘণ্টা)
+- **বিশেষজ্ঞদের পথ:** মডিউল 08 (৮-১০ ঘণ্টা)
+- **হাতে-কলমে কর্মশালা:** কর্মশালার উপকরণ (৬-৮ ঘণ্টা)
 
-### মূল মডিউল বিষয়বস্তু
-- **Module01:** এজএআই মৌলিক বিষয় ও বাস্তব জীবনের কেস স্টাডি
-- **Module02:** ছোট ভাষার মডেল (SLM) পরিবার ও আর্কিটেকচার
-- **Module03:** লোকাল ও ক্লাউড ডিপ্লয়মেন্ট কৌশল
-- **Module04:** একাধিক ফ্রেমওয়ার্ক দিয়ে মডেল অপটিমাইজেশন (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
-- **Module05:** SLMOps - প্রোডাকশন অপারেশন
+### মডিউলের মূল বিষয়বস্তু
+- **Module01:** EdgeAI-এর মৌলিক বিষয় ও বাস্তব জগতের কেস স্টাডি
+- **Module02:** Small Language Model (SLM) পরিবার ও আর্কিটেকচার
+- **Module03:** স্থানীয় ও ক্লাউড ডেপ্লয়মেন্ট কৌশল
+- **Module04:** একাধিক ফ্রেমওয়ার্ক দিয়ে মডেল অপ্টিমাইজেশন (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
+- **Module05:** SLMOps - প্রোডাকশন কার্যক্রম
 - **Module06:** AI এজেন্ট এবং ফাংশন কলিং
-- **Module07:** প্ল্যাটফর্ম-নির্দিষ্ট ইমপ্লিমেন্টেশন
-- **Module08:** Foundry Local টুলকিট সহ ১০টি বিস্তৃত স্যাম্পল
+- **Module07:** প্ল্যাটফর্ম-নির্দিষ্ট বাস্তবায়ন
+- **Module08:** ১০টি পূর্ণাঙ্গ নমুনাসহ Foundry Local টুলকিট
 
-### বাহ্যিক ডিপেন্ডেন্সি
-- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - OpenAI-সহযোগী API সহ লোকাল AI মডেল রানটাইম
+### বাহ্যিক নির্ভরতা
+- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - OpenAI-সামঞ্জস্যপূর্ণ API-সহ স্থানীয় AI মডেল রানটাইম
   - [ডকুমেন্টেশন](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-  - [Python SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/python)
+  - [Python SDK 2.5.0](https://github.com/microsoft/Foundry-Local/blob/releases/rel-2.5.0/sdk_v2/python/README.md)
   - [JavaScript SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/javascript)
-- [Llama.cpp](https://github.com/ggml-org/llama.cpp) - অপটিমাইজেশন ফ্রেমওয়ার্ক
-- [Microsoft Olive](https://microsoft.github.io/Olive/) - মডেল অপটিমাইজেশন টুলকিট
-- [OpenVINO](https://docs.openvino.ai/) - Intel এর অপটিমাইজেশন টুলকিট
+- [Llama.cpp](https://github.com/ggml-org/llama.cpp) - অপ্টিমাইজেশন ফ্রেমওয়ার্ক
+- [Microsoft Olive](https://microsoft.github.io/Olive/) - মডেল অপ্টিমাইজেশন টুলকিট
+- [OpenVINO](https://docs.openvino.ai/) - Intel-এর অপ্টিমাইজেশন টুলকিট
 
-## প্রজেক্ট-নির্দিষ্ট নোটস
+## প্রকল্প-নির্দিষ্ট নোট
 
-### Module08 স্যাম্পল অ্যাপ্লিকেশনসমূহ
+### Module08-এর নমুনা অ্যাপ্লিকেশন
 
-রিপোজিটরিটি ১০টি বিস্তৃত স্যাম্পল অ্যাপ্লিকেশন অন্তর্ভুক্ত করে:
+রিপোজিটরিতে ১০টি পূর্ণাঙ্গ নমুনা অ্যাপ্লিকেশন রয়েছে:
 
-১. **০১-REST চ্যাট কুইকস্টার্ট** - বেসিক OpenAI SDK ইন্টিগ্রেশন
-২. **০২-OpenAI SDK ইন্টিগ্রেশন** - উন্নত SDK ফিচার
-৩. **০৩-মডেল ডিসকভারি ও বেঞ্চমার্কিং** - মডেল তুলনা টুল
-৪. **০৪-Chainlit RAG অ্যাপ্লিকেশন** - রিটারিভাল-অগমেন্টেড জেনারেশন
-৫. **০৫-মাল্টি-এজেন্ট অর্কেস্ট্রেশন** - বেসিক এজেন্ট সমন্বয়
-৬. **০৬-মডেলস-অ্যাজ-টুলস রাউটার** - বুদ্ধিমান মডেল রাউটিং
-৭. **০৭-ডাইরেক্ট API ক্লায়েন্ট** - লো-লেভেল API ইন্টিগ্রেশন
-৮. **০৮-Windows 11 চ্যাট অ্যাপ** - স্থানীয় ইলেকট্রন ডেস্কটপ অ্যাপ্লিকেশন
-৯. **০৯-উন্নত মাল্টি-এজেন্ট সিস্টেম** - জটিল এজেন্ট অর্কেস্ট্রেশন
-১০. **১০-Foundry টুলস ফ্রেমওয়ার্ক** - LangChain/Semantic Kernel ইন্টিগ্রেশন
+1. **01-REST Chat Quickstart** - OpenAI SDK-এর প্রাথমিক সমন্বয়
+2. **02-OpenAI SDK Integration** - SDK-এর উন্নত বৈশিষ্ট্য
+3. **03-Model Discovery & Benchmarking** - মডেল তুলনার টুল
+4. **04-Chainlit RAG Application** - পুনরুদ্ধার-সহায়ক জেনারেশন
+5. **05-Multi-Agent Orchestration** - এজেন্টগুলোর মধ্যে প্রাথমিক সমন্বয়
+6. **06-Models-as-Tools Router** - বুদ্ধিমান মডেল রাউটিং
+7. **07-Direct API Client** - নিম্ন-স্তরের API সমন্বয়
+8. **08-Windows 11 Chat App** - নেটিভ Electron ডেস্কটপ অ্যাপ্লিকেশন
+9. **09-Advanced Multi-Agent System** - জটিল এজেন্ট সমন্বয়
+10. **10-Foundry Tools Framework** - LangChain/Semantic Kernel সমন্বয়
 
-### ওয়ার্কশপ স্যাম্পল অ্যাপ্লিকেশনগুলি
+### কর্মশালার নমুনা অ্যাপ্লিকেশন
 
+কর্মশালায় ব্যবহারিক বাস্তবায়নসহ ৬টি ধাপে ধাপে সাজানো সেশন রয়েছে:
 
-ওয়ার্কশপে ৬টি প্রগতিশীল সেশন রয়েছে যা বাস্তব প্রয়োগের সঙ্গে:
+1. **সেশন 01** - Foundry Local সমন্বয়ে চ্যাটের প্রাথমিক সেটআপ
+2. **সেশন 02** - RAGAS দিয়ে RAG পাইপলাইন ও মূল্যায়ন
+3. **সেশন 03** - ওপেন-সোর্স মডেলের বেঞ্চমার্কিং
+4. **সেশন 04** - মডেলের তুলনা ও নির্বাচন
+5. **সেশন 05** - বহু-এজেন্ট সমন্বয় ব্যবস্থা
+6. **সেশন 06** - মডেল রাউটিং ও পাইপলাইন ব্যবস্থাপনা
 
-১। **সেশন ০১** - Foundry Local ইন্টিগ্রেশনের সাথে চ্যাট বুটস্ট্রাপ
-২। **সেশন ০২** - RAG পাইপলাইন এবং RAGAS এর মাধ্যমে মূল্যায়ন
-৩। **সেশন ০৩** - ওপেন-সোর্স মডেলগুলোর বেঞ্চমার্কিং
-৪। **সেশন ০৪** - মডেল তুলনা এবং নির্বাচন
-৫। **সেশন ০৫** - মাল্টি-এজেন্ট অর্কেস্ট্রেশন সিস্টেম
-৬। **সেশন ০৬** - মডেল রাউটিং এবং পাইপলাইন ব্যবস্থাপনা
+প্রতিটি নমুনায় Foundry Local দিয়ে এজ AI উন্নয়নের বিভিন্ন দিক দেখানো হয়েছে।
 
-প্রতিটি নমুনা Foundry Local এর সঙ্গে এজ AI উন্নয়নের বিভিন্ন দিক প্রদর্শন করে।
+### পারফরম্যান্স বিবেচনা
 
-### কর্মক্ষমতা বিবেচনা
+- SLM-গুলো এজ ডিপ্লয়মেন্টের জন্য অপ্টিমাইজ করা (2-16GB RAM)
+- স্থানীয় ইনফারেন্সে 50-500ms-এ সাড়া পাওয়া যায়
+- কোয়ান্টাইজেশন কৌশলে আকার 75% কমে, অথচ পারফরম্যান্সের 85% বজায় থাকে
+- স্থানীয় মডেলের মাধ্যমে রিয়েল-টাইম কথোপকথনের সক্ষমতা
 
-- SLM গুলো এজ ডিপ্লয়মেন্টের জন্য অপ্টিমাইজড (২-১৬GB RAM)
-- লোকাল ইনফারেন্সে ৫০-৫০০মিলিসেকেন্ড রেসপন্স সময় পাওয়া যায়
-- কোয়ান্টাইজেশন প্রযুক্তি ৭৫% আকার হ্রাস এবং ৮৫% কর্মক্ষমতা ধরে রাখে
-- স্থানীয় মডেল দিয়ে রিয়েল-টাইম কথোপকথনের সক্ষমতা
+### নিরাপত্তা ও গোপনীয়তা
 
-### সুরক্ষা এবং গোপনীয়তা
+- সমস্ত প্রক্রিয়াকরণ স্থানীয়ভাবেই হয় - ক্লাউডে কোনো ডেটা পাঠানো হয় না
+- গোপনীয়তা-সংবেদনশীল অ্যাপ্লিকেশনের জন্য উপযুক্ত (স্বাস্থ্যসেবা, অর্থায়ন)
+- ডেটা সার্বভৌমত্বের প্রয়োজনীয়তা পূরণ করে
+- Foundry Local সম্পূর্ণভাবে স্থানীয় হার্ডওয়্যারে চলে
 
-- সমস্ত প্রক্রিয়াকরণ স্থানীয়ভাবে হয় - কোন ডেটা ক্লাউডে পাঠানো হয় না
-- গোপনীয়তাসংবেদনশীল অ্যাপ্লিকেশন (হেলথকেয়ার, ফাইনান্স) এর জন্য উপযুক্ত
-- ডেটা সার্বভৌমত্বের মানদণ্ড পূরণ করে
-- Foundry Local সম্পূর্ণ স্থানীয় হার্ডওয়্যারে চলে
-
-## সাহায্য নেওয়া
+## সহায়তা নিন
 
 ### ডকুমেন্টেশন
 
-- **মূল README**: [README.md](README.md) - রিপোজিটোরির ওভারভিউ এবং শেখার পথ
-- **স্টাডি গাইড**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - শিক্ষণীয় রিসোর্স এবং সময়রেখা
-- **সহায়তা**: [SUPPORT.md](SUPPORT.md) - সাহায্য পাওয়ার উপায়
-- **সুরক্ষা**: [SECURITY.md](SECURITY.md) - সুরক্ষা সমস্যার রিপোর্টিং
+- **মূল README**: [README.md](README.md) - রিপোজিটরির সারসংক্ষেপ ও শেখার পথ
+- **অধ্যয়ন নির্দেশিকা**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - শেখার উপকরণ ও সময়রেখা
+- **সহায়তা**: [SUPPORT.md](SUPPORT.md) - কীভাবে সহায়তা পাবেন
+- **নিরাপত্তা**: [SECURITY.md](SECURITY.md) - নিরাপত্তা-সংক্রান্ত সমস্যা জানানোর পদ্ধতি
 
-### কমিউনিটি সাপোর্ট
+### কমিউনিটি সহায়তা
 
-- **GitHub ইশিউ**: [বাগ রিপোর্ট বা ফিচার অনুরোধ](https://github.com/microsoft/edgeai-for-beginners/issues)
-- **GitHub আলোচনা**: [প্রশ্ন করুন এবং ধারণা শেয়ার করুন](https://github.com/microsoft/edgeai-for-beginners/discussions)
-- **Foundry Local ইশিউ**: [Foundry Local এর প্রযুক্তিগত সমস্যা](https://github.com/microsoft/Foundry-Local/issues)
+- **GitHub Issues**: [বাগ জানান বা ফিচারের অনুরোধ করুন](https://github.com/microsoft/edgeai-for-beginners/issues)
+- **GitHub Discussions**: [প্রশ্ন করুন এবং ধারণা শেয়ার করুন](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- **Foundry Local Issues**: [Foundry Local-সংক্রান্ত প্রযুক্তিগত সমস্যা](https://github.com/microsoft/Foundry-Local/issues)
 
 ### যোগাযোগ
 
-- **মেইনটেইনারস**: দেখুন [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
-- **সিকিউরিটি ইশিউ**: দায়িত্বশীল প্রকাশনার জন্য [SECURITY.md](SECURITY.md) অনুসরণ করুন
-- **মাইক্রোসফট সাপোর্ট**: এন্টারপ্রাইজ সাপোর্টের জন্য মাইক্রোসফট কাস্টমার সার্ভিসের সাথে যোগাযোগ করুন
+- **রক্ষণাবেক্ষণকারীরা**: দেখুন [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
+- **নিরাপত্তা সমস্যা**: এখানে দায়িত্বশীল প্রকাশের নির্দেশনা অনুসরণ করুন [SECURITY.md](SECURITY.md)
+- **Microsoft Support**: এন্টারপ্রাইজ সহায়তার জন্য Microsoft-এর গ্রাহকসেবার সঙ্গে যোগাযোগ করুন
 
-### অতিরিক্ত রিসোর্স
+### অতিরিক্ত সংস্থান
 
-- **মাইক্রোসফট লার্ন**: [AI এবং মেশিন লার্নিং শেখার পথ](https://learn.microsoft.com/training/browse/?products=ai-services)
-- **Foundry Local ডকুমেন্টেশন**: [অফিশিয়াল ডকস](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-- **কমিউনিটি নমুনা**: কমিউনিটি অবদানের জন্য [GitHub আলোচনা](https://github.com/microsoft/edgeai-for-beginners/discussions) দেখুন
+- **Microsoft Learn**: [AI এবং মেশিন লার্নিং শেখার পথ](https://learn.microsoft.com/training/browse/?products=ai-services)
+- **Foundry Local ডকুমেন্টেশন**: [সরকারি ডকস](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
+- **কমিউনিটির নমুনা**: দেখুন [GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions) কমিউনিটির অবদান দেখতে
 
 ---
 
-**এইটি একটি শিক্ষামূলক রিপোজিটরি যা এজ AI উন্নয়ন শেখার উপর কেন্দ্রিত। প্রধান অবদান পদ্ধতি হল শিক্ষামূলক বিষয়বস্তু উন্নতকরণ এবং এজ AI ধারণাগুলো প্রদর্শনকারী নমুনা অ্যাপ্লিকেশন যোগ/উন্নয়ন।**
+**এটি একটি শিক্ষামূলক রিপোজিটরি, যার লক্ষ্য এজ AI উন্নয়ন শেখানো। অবদানের প্রধান ধরন হলো শিক্ষামূলক বিষয়বস্তু উন্নত করা এবং যোগ করা, পাশাপাশি/এজ AI ধারণা প্রদর্শনকারী নমুনা অ্যাপ্লিকেশনগুলোকে উন্নত করা.**
 
 ---
 

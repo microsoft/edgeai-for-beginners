@@ -1,17 +1,17 @@
-# উইন্ডোজ এবং ম্যাক-এ Foundry Local
+# Windows ও Mac-এ Foundry Local
 
-এই গাইডটি আপনাকে উইন্ডোজ এবং ম্যাক-এ Microsoft Foundry Local ইনস্টল, চালানো এবং ইন্টিগ্রেট করতে সাহায্য করবে। সমস্ত ধাপ এবং কমান্ড Microsoft Learn ডকুমেন্টেশনের সাথে যাচাই করা হয়েছে।
+এই নির্দেশিকায় Windows ও Mac-এ Microsoft Foundry Local ইনস্টল, চালানো এবং একীভূত করার পদ্ধতি দেখানো হয়েছে। সমস্ত ধাপ ও কমান্ড Microsoft Learn-এর নথির সঙ্গে যাচাই করা হয়েছে।
 
 - শুরু করুন: https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started
 - আর্কিটেকচার: https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture
 - CLI রেফারেন্স: https://learn.microsoft.com/azure/ai-foundry/foundry-local/reference/reference-cli
-- SDK ইন্টিগ্রেশন: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
-- HF মডেল কম্পাইল (BYOM): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
-- উইন্ডোজ AI: লোকাল বনাম ক্লাউড: https://learn.microsoft.com/windows/ai/cloud-ai#key-decision-factors-for-app-developers
+- SDK একীভূত করুন: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
+- HF মডেল কম্পাইল করুন (নিজের মডেল আনুন (BYOM)): https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
+- Windows AI: স্থানীয় নাকি ক্লাউড: https://learn.microsoft.com/windows/ai/cloud-ai#key-decision-factors-for-app-developers
 
-## ১) উইন্ডোজে ইনস্টল / আপগ্রেড
+## 1) ইনস্টল / Windows-এ আপগ্রেড
 
-- ইনস্টল:
+- ইনস্টল করুন:
 ```cmd
 winget install Microsoft.FoundryLocal
 ```
@@ -19,53 +19,55 @@ winget install Microsoft.FoundryLocal
 ```cmd
 winget upgrade --id Microsoft.FoundryLocal
 ```
-- ভার্সন চেক:
+- সংস্করণ যাচাই:
 ```cmd
 foundry --version
 ```
      
-**ম্যাক-এ ইনস্টল**
+**ইনস্টল / Mac**
 
-**MacOS**: 
-একটি টার্মিনাল খুলুন এবং নিচের কমান্ডটি চালান:
+**macOS**: 
+একটি টার্মিনাল খুলুন এবং নিম্নলিখিত কমান্ডটি চালান:
 ```bash
    brew tap microsoft/foundrylocal
    brew install foundrylocal
 ```
 
-## ২) CLI বেসিকস (তিনটি ক্যাটাগরি)
+## 2) CLI-এর প্রাথমিক বিষয় (তিনটি বিভাগ)
 
 - মডেল:
 ```cmd
 foundry model --help
 foundry model list
-foundry model run gpt-oss-20b
+foundry run qwen3-0.6b
 ```
-- সার্ভিস:
+- পরিষেবা:
 ```cmd
-foundry service --help
-foundry service status
-foundry service ps
+foundry server --help
+foundry server status
+foundry status
 ```
-- ক্যাশ:
+- ক্যাশে:
 ```cmd
 foundry cache --help
 foundry cache list
 ```
 
 নোট:
-- সার্ভিসটি একটি OpenAI-সামঞ্জস্যপূর্ণ REST API উন্মুক্ত করে। এন্ডপয়েন্ট পোর্টটি ডাইনামিকভাবে বরাদ্দ করা হয়; এটি খুঁজে পেতে `foundry service status` ব্যবহার করুন।
-- সুবিধার জন্য SDK ব্যবহার করুন; এটি যেখানে সমর্থিত, সেখানে এন্ডপয়েন্ট আবিষ্কার স্বয়ংক্রিয়ভাবে পরিচালনা করে।
+- পরিষেবাটি OpenAI-সামঞ্জস্যপূর্ণ REST API প্রদান করে। এন্ডপয়েন্টের পোর্ট গতিশীলভাবে নির্ধারিত হয়; এটি খুঁজে পেতে `foundry server status` ব্যবহার করুন।
+- সহজে ব্যবহারের জন্য SDK ব্যবহার করুন; সমর্থিত ক্ষেত্রে এগুলো স্বয়ংক্রিয়ভাবে এন্ডপয়েন্ট শনাক্ত করে।
+- Windows Foundry Local v2.5.0-এ small-chat অ্যালিয়াসটি `qwen3-0.6b` এতে রূপান্তরিত হয় `qwen3-0.6b-generic-cpu:4`. CLI-এর সঙ্গে অ্যালিয়াসটি ব্যবহার করুন এবং OpenAI-সামঞ্জস্যপূর্ণ অনুরোধে সমাধান হওয়া ভ্যারিয়েন্ট ID ব্যবহার করুন। ক্যাটালগের এন্ট্রি ও ব্যবহারযোগ্য ভ্যারিয়েন্ট ডিভাইস, হার্ডওয়্যার এবং ক্যাটালগের উপলভ্যতার ওপর নির্ভর করে; লক্ষ্য `foundry model list` কম্পিউটারে যাচাই করুন।
+- দেখুন [Foundry Local v2.5.0-এর রিলিজ নোট](https://github.com/microsoft/Foundry-Local/releases/tag/v2.5.0), [v2.5.0 SDK-এর দ্রুত শুরু নির্দেশিকা](https://github.com/microsoft/foundry-local/blob/releases/rel-2.5.0/README.md)এবং [SDK-এর বর্তমান রেফারেন্স।](https://learn.microsoft.com/en-us/azure/foundry-local/reference/reference-sdk-current).
 
-## ৩) লোকাল এন্ডপয়েন্ট আবিষ্কার (ডাইনামিক পোর্ট)
+## 3) স্থানীয় এন্ডপয়েন্ট শনাক্ত করুন (গতিশীল পোর্ট)
 
-Foundry Local প্রতিবার সার্ভিস শুরু হলে একটি ডাইনামিক পোর্ট বরাদ্দ করে:
+পরিষেবা প্রতিবার শুরু হলে Foundry Local একটি গতিশীল পোর্ট নির্ধারণ করে:
 ```cmd
-foundry service status
+foundry server status
 ```
-প্রতিবেদনকৃত `http://localhost:<PORT>` কে OpenAI-সামঞ্জস্যপূর্ণ পাথ (যেমন, `/v1/chat/completions`) সহ আপনার `base_url` হিসাবে ব্যবহার করুন।
+প্রদর্শিত `http://localhost:<PORT>` আপনার `base_url` OpenAI-সামঞ্জস্যপূর্ণ পাথসহ ব্যবহার করুন (উদাহরণস্বরূপ, `/v1/chat/completions`).
 
-## ৪) OpenAI পাইথন SDK এর মাধ্যমে দ্রুত পরীক্ষা
+## 4) OpenAI Python SDK দিয়ে দ্রুত পরীক্ষা
 
 ```cmd
 set BASE_URL=http://localhost:PORT
@@ -73,37 +75,37 @@ python - <<PY
 from openai import OpenAI
 client = OpenAI(base_url="%BASE_URL%/v1", api_key="")
 resp = client.chat.completions.create(
-    model="gpt-oss-20b",
+    model="qwen3-0.6b-generic-cpu:4",
     messages=[{"role":"user","content":"Say hello from Foundry Local."}],
     max_tokens=64,
 )
 print(resp.choices[0].message.content)
 PY
 ```
-রেফারেন্স:
-- SDK ইন্টিগ্রেশন: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
+তথ্যসূত্র:
+- SDK একীভূতকরণ: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-integrate-with-inference-sdks
 
-## ৫) আপনার নিজস্ব মডেল আনুন (Olive দিয়ে কম্পাইল করুন)
+## 5) নিজের মডেল আনুন (Olive দিয়ে কম্পাইল করুন)
 
-যদি ক্যাটালগে আপনার প্রয়োজনীয় মডেল না থাকে, তাহলে Olive ব্যবহার করে এটি ONNX-এ কম্পাইল করুন Foundry Local এর জন্য।
+ক্যাটালগে নেই এমন কোনো মডেল প্রয়োজন হলে, Olive ব্যবহার করে Foundry Local-এর জন্য সেটিকে ONNX-এ কম্পাইল করুন।
 
-উচ্চ-স্তরের ফ্লো (ধাপগুলির জন্য ডকুমেন্টেশন দেখুন):
+উচ্চ-স্তরের ধাপসমূহ (ধাপগুলোর জন্য নথি দেখুন):
 ```cmd
 foundry cache cd models
 foundry cache list
-foundry model run llama-3.2 --verbose
+foundry run qwen3-0.6b
 ```
-ডকস:
+নথি:
 - BYOM কম্পাইল: https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/how-to-compile-hugging-face-models
 
-## ৬) সমস্যা সমাধান
+## 6) সমস্যা সমাধান
 
-- সার্ভিস স্ট্যাটাস এবং লগ চেক করুন:
+- পরিষেবার অবস্থা ও লগ পরীক্ষা করুন:
 ```cmd
-foundry service status
-foundry service diag
+foundry server status
+foundry status
 ```
-- ক্যাশ পরিষ্কার বা সরান:
+- ক্যাশে পরিষ্কার করুন বা অন্য স্থানে সরান:
 ```cmd
 foundry cache list
 foundry cache remove <model>
@@ -114,16 +116,18 @@ foundry cache cd <path>
 winget upgrade --id Microsoft.FoundryLocal
 ```
 
-## ৭) সংশ্লিষ্ট উইন্ডোজ ডেভেলপার অভিজ্ঞতা
+## 7) Windows Developer Experience সম্পর্কিত
 
-- উইন্ডোজ লোকাল বনাম ক্লাউড AI পছন্দসমূহ, যার মধ্যে Foundry Local এবং Windows ML অন্তর্ভুক্ত:
+- Foundry Local ও Windows ML-সহ Windows-এ স্থানীয় ও ক্লাউড AI-এর বিকল্পগুলো:
   https://learn.microsoft.com/windows/ai/cloud-ai#key-decision-factors-for-app-developers
-- Foundry Local সহ VS Code AI টুলকিট (চ্যাট এন্ডপয়েন্ট URL পেতে `foundry service status` ব্যবহার করুন):
+- Foundry Local-সহ VS Code AI Toolkit (ব্যবহার করুন `foundry server status` চ্যাট এন্ডপয়েন্ট URL পেতে):
   https://learn.microsoft.com/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture#key-components
 
-[পরবর্তী উইন্ডোজ ডেভেলপার](./windowdeveloper.md)
+[পরবর্তী Windows Developer](./windowdeveloper.md)
 
 ---
 
-**অস্বীকৃতি**:  
-এই নথিটি AI অনুবাদ পরিষেবা [Co-op Translator](https://github.com/Azure/co-op-translator) ব্যবহার করে অনুবাদ করা হয়েছে। আমরা যথাসাধ্য সঠিকতার জন্য চেষ্টা করি, তবে অনুগ্রহ করে মনে রাখবেন যে স্বয়ংক্রিয় অনুবাদে ত্রুটি বা অসঙ্গতি থাকতে পারে। মূল ভাষায় থাকা নথিটিকে প্রামাণিক উৎস হিসেবে বিবেচনা করা উচিত। গুরুত্বপূর্ণ তথ্যের জন্য, পেশাদার মানব অনুবাদ সুপারিশ করা হয়। এই অনুবাদ ব্যবহারের ফলে কোনো ভুল বোঝাবুঝি বা ভুল ব্যাখ্যা হলে আমরা দায়বদ্ধ থাকব না।
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**অস্বীকৃতি**:
+এই নথিটি AI অনুবাদ পরিষেবা [Co-op Translator](https://github.com/Azure/co-op-translator) ব্যবহার করে অনূদিত হয়েছে। যদিও আমরা শুদ্ধতার জন্য চেষ্টা করি, অনুগ্রহ করে মনে রাখবেন যে স্বয়ংক্রিয় অনুবাদে ত্রুটি বা অসঙ্গতি থাকতে পারে। মূল নথিটি তার স্বভাষায় কর্তৃত্বপূর্ণ উৎস হিসেবে বিবেচিত হওয়া উচিত। গুরুত্বপূর্ণ তথ্যের জন্য পেশাদার মানব অনুবাদ সুপারিশ করা হয়। এই অনুবাদের ব্যবহারে প্রয়োজনীয় ভুল বোঝাবুঝি বা ভুল ব্যাখ্যার জন্য আমরা দায়বদ্ধ নই।
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

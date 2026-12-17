@@ -1,21 +1,25 @@
 # নমুনা ০২: OpenAI SDK ইন্টিগ্রেশন
 
-OpenAI Python SDK-এর সাথে উন্নত ইন্টিগ্রেশন প্রদর্শন করে, যা Microsoft Foundry Local এবং Azure OpenAI উভয়কেই সমর্থন করে, স্ট্রিমিং রেসপন্স এবং সঠিক ত্রুটি পরিচালনার সাথে।
+OpenAI Python SDK-এর সঙ্গে উন্নত ইন্টিগ্রেশন দেখানো হয়েছে, যেখানে স্ট্রিমিং প্রতিক্রিয়া এবং যথাযথ ত্রুটি ব্যবস্থাপনাসহ Microsoft Foundry Local ও Azure OpenAI—উভয়ই সমর্থিত।
 
 ## সংক্ষিপ্ত বিবরণ
 
-এই নমুনাটি প্রদর্শন করে:
-- Foundry Local এবং Azure OpenAI-এর মধ্যে সহজে সুইচিং
-- ব্যবহারকারীর অভিজ্ঞতা উন্নত করার জন্য স্ট্রিমিং চ্যাট কমপ্লিশন
-- FoundryLocalManager SDK-এর সঠিক ব্যবহার
-- শক্তিশালী ত্রুটি পরিচালনা এবং ব্যাকআপ ব্যবস্থা
-- প্রোডাকশন-রেডি কোড প্যাটার্ন
+এই নমুনায় দেখানো হয়েছে:
+- Foundry Local এবং Azure OpenAI-এর মধ্যে নির্বিঘ্নে পরিবর্তন
+- ব্যবহারকারীর অভিজ্ঞতা উন্নত করতে স্ট্রিমিং চ্যাট কমপ্লিশন
+- FoundryLocalManager SDK-এর যথাযথ ব্যবহার
+- শক্তিশালী ত্রুটি ব্যবস্থাপনা ও বিকল্প ব্যবস্থা
+- প্রোডাকশনের জন্য প্রস্তুত কোডের ধরন
 
-## প্রয়োজনীয়তা
+Azure ক্লাউড পাথে GA Microsoft Foundry Models v1 API ব্যবহার করা হয়। সেট করুন
+পাথ ছাড়া রিসোর্স এন্ডপয়েন্ট; নমুনাটি এর সঙ্গে যোগ করে `/openai/v1/` এবং এর প্রয়োজন হয় না
+একটি `api-version` সেটিং।
 
-- **Foundry Local**: ইনস্টল করা এবং চালু (লোকাল ইনফারেন্সের জন্য)
-- **Python**: ৩.৮ বা তার পরবর্তী সংস্করণ OpenAI SDK সহ
-- **Azure OpenAI**: বৈধ এন্ডপয়েন্ট এবং API কী (ক্লাউড ইনফারেন্সের জন্য)
+## পূর্বশর্ত
+
+- **Foundry Local**: ইনস্টল করা (SDK নির্বাচিত মডেল লোড করে এবং ঐচ্ছিক HTTP পরিষেবা চালু করতে পারে)
+- **Python**: শেয়ার করা Module08 requirements এবং OpenAI SDK-সহ 3.11–3.13
+- **Azure OpenAI**: বৈধ এন্ডপয়েন্ট ও API কী (ক্লাউড ইনফারেন্সের জন্য)
 
 ## ইনস্টলেশন
 
@@ -26,37 +30,29 @@ OpenAI Python SDK-এর সাথে উন্নত ইন্টিগ্র�
    .venv\Scripts\activate
    ```
 
-2. **ডিপেনডেন্সি ইনস্টল করুন:**
+2. **নির্ভরতা ইনস্টল করুন:**
    ```cmd
    pip install -r requirements.txt
    ```
 
-3. **Foundry Local শুরু করুন (লোকাল মোডের জন্য):**
-   ```cmd
-   foundry model run phi-4-mini
-   ```
+3. **একটি স্থানীয় মডেল বেছে নিন (ঐচ্ছিক):** সেট করুন `MODEL` ক্যাটালগ অ্যালিয়াসে; ডিফল্ট হলো `qwen3-0.6b`.
 
+মডেলটি দৃশ্যমান কোনো লেখা না দিলে বা তার
+আউটপুট সীমায় পৌঁছালে স্ট্রিমিং উদাহরণটি সতর্ক করে। HTTP সফলতার প্রতিক্রিয়া সব সময় বোঝায় না যে উত্তর সম্পূর্ণ হয়েছে।
+ডিফল্ট Foundry Local Qwen3 মডেলের ক্ষেত্রে, দ্রুত শুরু করার নির্দেশিকায় নথিভুক্ত
+`/no_think` সুইচ যোগ করা হয় এবং কমপক্ষে 512টি আউটপুট টোকেন ব্যবহার করা হয়, যাতে ছোট ডেমোতে দৃশ্যমান লেখা
+পাওয়ার যথেষ্ট সুযোগ থাকে। অন্যান্য প্রোভাইডার ও মডেল অ্যালিয়াসে তাদের বিদ্যমান সেটিংস বজায় থাকে।
 
-## ব্যবহারিক দৃশ্যপট
+## ব্যবহারের পরিস্থিতি
 
 ### Foundry Local (ডিফল্ট)
 
-**বিকল্প ১: FoundryLocalManager ব্যবহার করে (প্রস্তাবিত)**
+**বিকল্প ১: FoundryLocalManager ব্যবহার (প্রস্তাবিত)**
 ```cmd
 # Automatic service discovery and model management
-set MODEL=phi-4-mini
+set MODEL=qwen3-0.6b
 python samples\02\sdk_quickstart.py
 ```
-
-**বিকল্প ২: ম্যানুয়াল কনফিগারেশন**
-```cmd
-# Manual endpoint configuration
-set BASE_URL=http://localhost:8000
-set MODEL=phi-4-mini
-set API_KEY=
-python samples\02\sdk_quickstart.py
-```
-
 
 ### Azure OpenAI
 
@@ -64,42 +60,43 @@ python samples\02\sdk_quickstart.py
 # Azure OpenAI configuration
 set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
 set MODEL=your-deployment-name
 python samples\02\sdk_quickstart.py
 ```
 
-
-## কোড আর্কিটেকচার
+## কোডের স্থাপত্য
 
 ### ক্লায়েন্ট ফ্যাক্টরি প্যাটার্ন
 
-নমুনাটি উপযুক্ত ক্লায়েন্ট তৈরি করতে একটি ফ্যাক্টরি প্যাটার্ন ব্যবহার করে:
+নমুনাটিতে উপযুক্ত ক্লায়েন্ট তৈরি করতে ফ্যাক্টরি প্যাটার্ন ব্যবহার করা হয়েছে:
 
 ```python
 def create_foundry_client():
-    """Create Foundry Local client with SDK management."""
-    manager = FoundryLocalManager(alias)
-    client = OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
-    )
-    return client, manager.get_model_info(alias).id
+    """Load a local model and create its OpenAI-compatible client."""
+    alias = os.environ.get("MODEL", "qwen3-0.6b")
+    FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-02"))
+    manager = FoundryLocalManager.instance
+    model = manager.catalog.get_model(alias)
+    model.download()
+    model.load()
+    manager.start_web_service()
+    client = OpenAI(base_url=f"{manager.urls[0]}/v1", api_key="none")
+    return client, model.id, manager, model
+
+# After local use: client.close(); manager.stop_web_service(); model.unload(); manager.close()
 
 def create_azure_client():
     """Create Azure OpenAI client."""
     client = OpenAI(
-        base_url=f"{endpoint}/openai",
-        api_key=api_key,
-        default_query={"api-version": api_version}
+        base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+        api_key=api_key
     )
     return client, model
 ```
 
+### স্ট্রিমিং প্রতিক্রিয়া
 
-### স্ট্রিমিং রেসপন্স
-
-নমুনাটি রিয়েল-টাইম রেসপন্স জেনারেশনের জন্য স্ট্রিমিং প্রদর্শন করে:
+নমুনাটিতে রিয়েল-টাইমে প্রতিক্রিয়া তৈরির জন্য স্ট্রিমিং দেখানো হয়েছে:
 
 ```python
 stream = client.chat.completions.create(
@@ -113,64 +110,59 @@ for chunk in stream:
         print(chunk.choices[0].delta.content, end="", flush=True)
 ```
 
-
 ## পরিবেশ ভেরিয়েবল
 
 ### Foundry Local কনফিগারেশন
 
-| ভেরিয়েবল | বিবরণ | ডিফল্ট | প্রয়োজনীয় |
-|-----------|--------|--------|-------------|
-| `MODEL` | ব্যবহারের জন্য মডেল এলিয়াস | `phi-4-mini` | না |
-| `BASE_URL` | Foundry Local এন্ডপয়েন্ট | `http://localhost:8000` | না |
-| `API_KEY` | API কী (লোকালের জন্য ঐচ্ছিক) | `""` | না |
+| ভেরিয়েবল | বিবরণ | ডিফল্ট | আবশ্যক |
+|----------|-------------|---------|----------|
+| `MODEL` | Foundry Local অ্যালিয়াস অথবা Azure ডেপ্লয়মেন্টের নাম | `qwen3-0.6b` | না |
 
 ### Azure OpenAI কনফিগারেশন
 
-| ভেরিয়েবল | বিবরণ | ডিফল্ট | প্রয়োজনীয় |
-|-----------|--------|--------|-------------|
+| ভেরিয়েবল | বিবরণ | ডিফল্ট | আবশ্যক |
+|----------|-------------|---------|----------|
 | `AZURE_OPENAI_ENDPOINT` | Azure OpenAI রিসোর্স এন্ডপয়েন্ট | - | হ্যাঁ |
 | `AZURE_OPENAI_API_KEY` | Azure OpenAI API কী | - | হ্যাঁ |
-| `AZURE_OPENAI_API_VERSION` | API সংস্করণ | `2024-08-01-preview` | না |
-| `MODEL` | Azure ডিপ্লয়মেন্ট নাম | `your-deployment-name` | হ্যাঁ |
+| `MODEL` | Azure ডেপ্লয়মেন্টের নাম | `your-deployment-name` | হ্যাঁ |
 
 ## উন্নত বৈশিষ্ট্য
 
-### স্বয়ংক্রিয় সার্ভিস ডিসকভারি
+### স্বয়ংক্রিয় পরিষেবা শনাক্তকরণ
 
-নমুনাটি পরিবেশ ভেরিয়েবলের উপর ভিত্তি করে উপযুক্ত সার্ভিস স্বয়ংক্রিয়ভাবে সনাক্ত করে:
+নমুনাটি পরিবেশ ভেরিয়েবলের ভিত্তিতে উপযুক্ত পরিষেবা স্বয়ংক্রিয়ভাবে শনাক্ত করে:
 
 1. **Azure মোড**: যদি `AZURE_OPENAI_ENDPOINT` এবং `AZURE_OPENAI_API_KEY` সেট করা থাকে
-2. **Foundry SDK মোড**: যদি Foundry Local SDK উপলব্ধ থাকে
-3. **ম্যানুয়াল মোড**: ম্যানুয়াল কনফিগারেশনে ব্যাকআপ
+2. **Foundry Local**: Azure শংসাপত্র কনফিগার করা না থাকলে ডিফল্টভাবে এটি ব্যবহৃত হয়
 
-### ত্রুটি পরিচালনা
+### ত্রুটি ব্যবস্থাপনা
 
-- SDK থেকে ম্যানুয়াল কনফিগারেশনে গ্রেসফুল ব্যাকআপ
-- সমস্যার সমাধানের জন্য স্পষ্ট ত্রুটি বার্তা
-- নেটওয়ার্ক সমস্যার জন্য সঠিক এক্সসেপশন হ্যান্ডলিং
-- প্রয়োজনীয় পরিবেশ ভেরিয়েবলের বৈধতা যাচাই
+- সমস্যা সমাধানের জন্য স্পষ্ট ত্রুটি বার্তা
+- সমস্যা সমাধানের জন্য স্পষ্ট ত্রুটি বার্তা
+- নেটওয়ার্ক সমস্যার জন্য যথাযথ ব্যতিক্রম ব্যবস্থাপনা
+- আবশ্যক পরিবেশ ভেরিয়েবলের যাচাইকরণ
 
 ## কর্মক্ষমতা বিবেচনা
 
-### লোকাল বনাম ক্লাউড ট্রেড-অফ
+### স্থানীয় বনাম ক্লাউড: সুবিধা-অসুবিধা
 
-**Foundry Local সুবিধা:**
-- ✅ API খরচ নেই
-- ✅ ডেটা গোপনীয়তা (ডেটা ডিভাইস ছেড়ে যায় না)
-- ✅ সমর্থিত মডেলের জন্য কম লেটেন্সি
+**Foundry Local-এর সুবিধা:**
+- ✅ কোনো API খরচ নেই
+- ✅ ডেটার গোপনীয়তা (কোনো ডেটা ডিভাইসের বাইরে যায় না)
+- ✅ সমর্থিত মডেলগুলোর জন্য কম লেটেন্সি
 - ✅ অফলাইনে কাজ করে
 
-**Azure OpenAI সুবিধা:**
-- ✅ সর্বশেষ বড় মডেলগুলিতে অ্যাক্সেস
-- ✅ উচ্চ থ্রুপুট
-- ✅ লোকাল কম্পিউটের প্রয়োজন নেই
-- ✅ এন্টারপ্রাইজ-গ্রেড SLA
+**Azure OpenAI-এর সুবিধা:**
+- ✅ সর্বশেষ বৃহৎ মডেলগুলোতে অ্যাক্সেস
+- ✅ বেশি থ্রুপুট
+- ✅ স্থানীয় কম্পিউটিং সংস্থানের প্রয়োজন নেই
+- ✅ এন্টারপ্রাইজ-মানের SLA
 
 ## সমস্যা সমাধান
 
 ### সাধারণ সমস্যা
 
-1. **"Foundry SDK ব্যবহার করা যায়নি" সতর্কবার্তা:**
+1. **SDK ইমপোর্ট ত্রুটি:**
    ```cmd
    pip install foundry-local-sdk
    ```
@@ -182,42 +174,39 @@ for chunk in stream:
    # Should be: https://your-resource.openai.azure.com
    ```
 
-3. **মডেল উপলব্ধ নয়:**
+3. **মডেল উপলভ্য নয়:**
    ```cmd
-   # For Foundry Local
-   foundry model list
-   foundry model run your-model-name
-   
    # For Azure OpenAI
    # Check your deployment name in Azure Portal
    ```
 
-
-### স্বাস্থ্য পরীক্ষা
+### হেলথ চেক
 
 ```cmd
-# Foundry Local
-foundry service status
-curl http://localhost:8000/v1/models
+# Foundry Local starts its optional HTTP service through the Python SDK.
 
 # Azure OpenAI
-curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/deployments?api-version=2024-08-01-preview"
+curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/v1/models"
 ```
 
+## পরবর্তী ধাপ
 
-## পরবর্তী পদক্ষেপ
-
-- **নমুনা ০৩**: মডেল ডিসকভারি এবং বেঞ্চমার্কিং
-- **নমুনা ০৪**: একটি Chainlit RAG অ্যাপ্লিকেশন তৈরি করা
+- **নমুনা ০৩**: মডেল শনাক্তকরণ ও বেঞ্চমার্কিং
+- **নমুনা ০৪**: একটি Chainlit RAG অ্যাপ্লিকেশন তৈরি
 - **নমুনা ০৫**: মাল্টি-এজেন্ট অর্কেস্ট্রেশন
-- **নমুনা ০৬**: মডেল-এজ-টুল রাউটিং
+- **নমুনা ০৬**: টুল হিসেবে মডেল ব্যবহার করে রাউটিং
 
-## রেফারেন্স
+## তথ্যসূত্র
 
 - [Azure OpenAI ডকুমেন্টেশন](https://learn.microsoft.com/azure/ai-services/openai/)
+- [Microsoft Foundry Models v1 API-এর জীবনচক্র](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
 - [Foundry Local SDK রেফারেন্স](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
 - [OpenAI Python SDK ডকুমেন্টেশন](https://github.com/openai/openai-python)
-- [স্ট্রিমিং কমপ্লিশন গাইড](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/integrate-with-inference-sdks)
+- [স্ট্রিমিং কমপ্লিশন নির্দেশিকা](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/integrate-with-inference-sdks)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**অস্বীকৃতি**:
+এই নথিটি AI অনুবাদ পরিষেবা [Co-op Translator](https://github.com/Azure/co-op-translator) ব্যবহার করে অনূদিত হয়েছে। যদিও আমরা শুদ্ধতার জন্য চেষ্টা করি, অনুগ্রহ করে মনে রাখবেন যে স্বয়ংক্রিয় অনুবাদে ত্রুটি বা অসঙ্গতি থাকতে পারে। মূল নথিটি তার স্বভাষায় কর্তৃত্বপূর্ণ উৎস হিসেবে বিবেচিত হওয়া উচিত। গুরুত্বপূর্ণ তথ্যের জন্য পেশাদার মানব অনুবাদ সুপারিশ করা হয়। এই অনুবাদের ব্যবহারে প্রয়োজনীয় ভুল বোঝাবুঝি বা ভুল ব্যাখ্যার জন্য আমরা দায়বদ্ধ নই।
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

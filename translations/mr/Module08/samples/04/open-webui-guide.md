@@ -1,17 +1,17 @@
 # Open WebUI + Foundry Local एकत्रीकरण मार्गदर्शक
 
-ही मार्गदर्शिका Open WebUI ला Microsoft Foundry Local शी जोडण्याची प्रक्रिया स्पष्ट करते, ज्यामुळे तुमच्या स्थानिक AI मॉडेल्सद्वारे समर्थित व्यावसायिक ChatGPT-सदृश इंटरफेस तयार होतो.
+हा मार्गदर्शक Open WebUI ला Microsoft Foundry Local शी कसे जोडायचे हे दाखवतो, ज्यामुळे तुमच्या स्थानिक AI मॉडेल्सवर चालणारा ChatGPT-सारखा व्यावसायिक इंटरफेस मिळतो.
 
 ## आढावा
 
-Open WebUI एक आधुनिक, वापरकर्ता-अनुकूल चॅट इंटरफेस प्रदान करते जो कोणत्याही OpenAI-सुसंगत API शी कनेक्ट होऊ शकतो. Foundry Local शी जोडल्याने तुम्हाला मिळते:
+Open WebUI आधुनिक, वापरण्यास सोपा चॅट इंटरफेस देते, जो कोणत्याही OpenAI-सुसंगत API शी जोडला जाऊ शकतो. त्याला Foundry Local शी जोडल्यास तुम्हाला पुढील सुविधा मिळतात:
 
-- **व्यावसायिक UI**: आधुनिक डिझाइनसह ChatGPT-सदृश इंटरफेस
+- **व्यावसायिक UI**: आधुनिक डिझाइनसह ChatGPT-सारखा इंटरफेस
 - **स्थानिक गोपनीयता**: सर्व प्रक्रिया तुमच्या डिव्हाइसवर होते
-- **मॉडेल स्विचिंग**: वेगवेगळ्या स्थानिक मॉडेल्समध्ये सहज स्विचिंग
-- **संवाद इतिहास**: टिकाऊ चॅट इतिहास आणि संदर्भ
-- **फाइल अपलोड्स**: दस्तऐवज विश्लेषण आणि फाइल प्रक्रिया क्षमता
-- **कस्टम व्यक्तिमत्वे**: सिस्टम प्रॉम्प्ट्स आणि भूमिका सानुकूलन
+- **मॉडेल बदलणे**: वेगवेगळ्या स्थानिक मॉडेल्समध्ये सहजपणे बदल करता येतो
+- **संभाषण इतिहास**: चॅट इतिहास आणि संदर्भ कायमस्वरूपी जतन होतात
+- **फाइल अपलोड**: दस्तऐवज विश्लेषण आणि फाइल प्रक्रिया करण्याची क्षमता
+- **सानुकूल व्यक्तिमत्त्वे**: सिस्टम प्रॉम्प्ट आणि भूमिका सानुकूलित करणे
 
 ## पूर्वतयारी
 
@@ -25,25 +25,25 @@ foundry --version
 docker --version
 
 # Start Foundry Local service
-foundry service start
+foundry server start
 ```
 
 ### मॉडेल लोड करा
 
 ```cmd
 # List available models
-foundry model list
+foundry model ls
 
 # Load your preferred model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Verify model is running
-foundry service ps
+foundry model ls
 ```
 
-## जलद सेटअप (शिफारस केलेले)
+## झटपट सेटअप (शिफारस केलेले)
 
-### चरण 1: Docker सह Open WebUI चालवा
+### पहिली पायरी: Docker वापरून Open WebUI चालवा
 
 ```cmd
 # Pull the latest Open WebUI image
@@ -53,7 +53,7 @@ docker pull ghcr.io/open-webui/open-webui:main
 docker run -d \
   --name open-webui \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   -v open-webui-data:/app/backend/data \
   ghcr.io/open-webui/open-webui:main
@@ -64,49 +64,49 @@ docker run -d \
 docker run -d `
   --name open-webui `
   -p 3000:8080 `
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 `
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 `
   -e OPENAI_API_KEY=foundry-local-key `
   -v open-webui-data:/app/backend/data `
   ghcr.io/open-webui/open-webui:main
 ```
 
-### चरण 2: प्रारंभिक सेटअप
+### दुसरी पायरी: प्रारंभिक सेटअप
 
-1. **ब्राउझर उघडा**: `http://localhost:3000` वर जा
+1. **ब्राउझर उघडा**: येथे जा `http://localhost:3000`
 2. **खाते तयार करा**: प्रशासक वापरकर्ता सेट करा (पहिला वापरकर्ता प्रशासक बनतो)
-3. **कनेक्शन सत्यापित करा**: मॉडेल्स स्वयंचलितपणे ड्रॉपडाउनमध्ये दिसायला हवे
+3. **कनेक्शनची पडताळणी करा**: मॉडेल ड्रॉपडाउनमध्ये आपोआप दिसायला हवेत
 
-### चरण 3: कनेक्शन चाचणी करा
+### तिसरी पायरी: कनेक्शनची चाचणी करा
 
-1. ड्रॉपडाउनमधून तुमचे मॉडेल निवडा (उदा., "phi-4-mini")
-2. एक चाचणी संदेश टाइप करा: "हॅलो! तुम्ही स्वतःची ओळख करून देऊ शकता का?"
-3. तुम्हाला तुमच्या स्थानिक मॉडेलकडून प्रवाहित प्रतिसाद दिसायला हवा
+1. ड्रॉपडाउनमधून तुमचे मॉडेल निवडा (उदा., "qwen3-0.6b")
+2. चाचणी संदेश टाइप करा: "नमस्कार! तुम्ही तुमची ओळख करून देऊ शकता का?"
+3. तुमच्या स्थानिक मॉडेलकडून प्रवाहित प्रतिसाद दिसायला हवा
 
 ## प्रगत कॉन्फिगरेशन
 
 ### पर्यावरणीय व्हेरिएबल्स
 
 | व्हेरिएबल | उद्देश | डीफॉल्ट | उदाहरण |
-|-----------|--------|---------|---------|
-| `OPENAI_API_BASE_URL` | Foundry Local एंडपॉइंट | - | `http://host.docker.internal:51211/v1` |
-| `OPENAI_API_KEY` | API की (स्थानिकपणे आवश्यक नाही) | - | `foundry-local-key` |
-| `WEBUI_SECRET_KEY` | सत्र एन्क्रिप्शन की | स्वयंचलितपणे तयार केलेली | `your-secret-key` |
-| `ENABLE_SIGNUP` | नवीन वापरकर्ता नोंदणीला परवानगी द्या | `True` | `False` |
+|----------|---------|---------|----------|
+| `OPENAI_API_BASE_URL` | Foundry Local एंडपॉइंट | - | `http://host.docker.internal:<port>/v1` |
+| `OPENAI_API_KEY` | API की (आवश्यक, पण स्थानिक पातळीवर वापरली जात नाही) | - | `foundry-local-key` |
+| `WEBUI_SECRET_KEY` | सत्र एन्क्रिप्शन की | आपोआप तयार केली जाते | `your-secret-key` |
+| `ENABLE_SIGNUP` | नवीन वापरकर्त्यांची नोंदणी अनुमत करा | `True` | `False` |
 
-### मॅन्युअल कॉन्फिगरेशन (पर्याय)
+### मॅन्युअल कॉन्फिगरेशन (पर्यायी पद्धत)
 
-जर पर्यावरणीय व्हेरिएबल्स कार्य करत नसतील, तर मॅन्युअल कॉन्फिगरेशन करा:
+पर्यावरणीय व्हेरिएबल्स काम करत नसल्यास, मॅन्युअली कॉन्फिगर करा:
 
-1. **सेटिंग्स उघडा**: सेटिंग्स (गियर आयकॉन) वर क्लिक करा
-2. **कनेक्शन्सकडे जा**: सेटिंग्स → कनेक्शन्स → OpenAI
+1. **सेटिंग्ज उघडा**: सेटिंग्जवर क्लिक करा (गिअर चिन्ह)
+2. **Connections वर जा**: Settings → Connections → OpenAI
 3. **API तपशील सेट करा**:
-   - API बेस URL: `http://host.docker.internal:51211/v1`
-   - API की: `foundry-local-key` (कोणतीही किंमत चालेल)
-4. **सेव्ह करा आणि चाचणी करा**: "सेव्ह" वर क्लिक करा आणि मॉडेलसह चाचणी करा
+   - API Base URL: `http://host.docker.internal:<port>/v1`
+   - API Key: `foundry-local-key` (कोणतेही मूल्य चालेल)
+4. **जतन करा आणि चाचणी करा**: "Save" वर क्लिक करा, नंतर मॉडेल वापरून चाचणी करा
 
-### टिकाऊ डेटा स्टोरेज
+### कायमस्वरूपी डेटा संचयन
 
-संवाद आणि सेटिंग्ज टिकवण्यासाठी:
+संभाषणे आणि सेटिंग्ज कायमस्वरूपी जतन करण्यासाठी:
 
 ```cmd
 # Windows - Create data directory
@@ -117,25 +117,25 @@ docker run -d \
   --name open-webui \
   -p 3000:8080 \
   -v "%USERPROFILE%\openwebui-data:/app/backend/data" \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
-## समस्या निवारण
+## समस्यानिवारण
 
 ### कनेक्शन समस्या
 
-**समस्या**: "कनेक्शन नाकारले" किंवा मॉडेल्स लोड होत नाहीत
+**समस्या**: "कनेक्शन नाकारले" किंवा मॉडेल लोड होत नाहीत
 
 **उपाय**:
 ```cmd
 # 1. Verify Foundry Local is running
-foundry service status
-foundry service ps
+foundry server status
+foundry model ls
 
 # 2. Test API endpoint directly
-curl http://localhost:51211/v1/models
+curl http://localhost:<port>/v1/models
 
 # 3. Check Docker container logs
 docker logs open-webui
@@ -146,33 +146,33 @@ docker restart open-webui
 
 ### मॉडेल दिसत नाही
 
-**समस्या**: Open WebUI ड्रॉपडाउनमध्ये कोणतेही मॉडेल दाखवत नाही
+**समस्या**: Open WebUI च्या ड्रॉपडाउनमध्ये कोणतेही मॉडेल दिसत नाही
 
-**डिबगिंग चरण**:
+**डीबगिंगच्या पायऱ्या**:
 ```cmd
 # Check if model is loaded in Foundry Local
-foundry model list
+foundry model ls
 
 # Test API response
-curl -X GET http://localhost:51211/v1/models \
+curl -X GET http://localhost:<port>/v1/models \
   -H "Content-Type: application/json"
 
-# Verify correct port (should be 51211 for Foundry Local)
-netstat -ano | findstr :51211
+# Use the endpoint and port shown by `foundry server status`.
 ```
 
-**दुरुस्ती**: सुनिश्चित करा की मॉडेल योग्य प्रकारे लोड केले आहे:
+**निराकरण**: मॉडेल योग्य प्रकारे लोड झाले आहे याची खात्री करा:
 ```cmd
-# Stop and restart model
-foundry model stop phi-4-mini
-foundry model run phi-4-mini
+# Restart the local server and load the model again
+foundry server stop
+foundry server start
+foundry run qwen3-0.6b
 
 # Wait for model to fully load, then refresh Open WebUI
 ```
 
 ### Docker नेटवर्क समस्या
 
-**समस्या**: `host.docker.internal` रिझॉल्व होत नाही
+**समस्या**: `host.docker.internal` नाव शोधता येत नाही
 
 **Windows उपाय**:
 ```cmd
@@ -181,26 +181,26 @@ docker run -d \
   --name open-webui \
   -p 3000:8080 \
   --add-host=host.docker.internal:host-gateway \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-key \
   ghcr.io/open-webui/open-webui:main
 ```
 
-**पर्याय**: तुमच्या मशीनचा IP शोधा:
+**पर्यायी पद्धत**: तुमच्या मशीनचा IP शोधा:
 ```cmd
 ipconfig | findstr IPv4
 # Use your actual IP instead of host.docker.internal
-# Example: http://192.168.1.100:51211/v1
+# Example: http://<host>:<port>/v1; use the endpoint shown by `foundry server status`.
 ```
 
-### कार्यक्षमता समस्या
+### कार्यक्षमतेच्या समस्या
 
-**मंद प्रतिसाद**:
-1. तपासा की मॉडेल GPU प्रवेग वापरत आहे: `foundry service ps`
-2. पुरेसे सिस्टम संसाधने (RAM/GPU मेमरी) सत्यापित करा
+**प्रतिसाद धीमे**:
+1. मॉडेल GPU प्रवेग वापरत आहे याची खात्री करा: `foundry model ls`
+2. सिस्टम संसाधने पुरेशी आहेत याची पडताळणी करा (RAM/GPU मेमरी)
 3. चाचणीसाठी लहान मॉडेल वापरण्याचा विचार करा
 
-**मेमरी समस्या**:
+**मेमरीच्या समस्या**:
 ```cmd
 # Check Docker container memory usage
 docker stats open-webui
@@ -213,54 +213,54 @@ docker restart open-webui
 
 ### मूलभूत चॅट
 
-1. **मॉडेल निवडा**: ड्रॉपडाउनमधून निवडा (Foundry Local मॉडेल्स दर्शवते)
-2. **संदेश टाइप करा**: तळाशी टेक्स्ट इनपुट वापरा
+1. **मॉडेल निवडा**: ड्रॉपडाउनमधून निवडा (येथे Foundry Local मॉडेल्स दिसतात)
+2. **संदेश टाइप करा**: तळाशी असलेले मजकूर इनपुट वापरा
 3. **पाठवा**: Enter दाबा किंवा Send बटणावर क्लिक करा
-4. **प्रतिसाद पहा**: रिअल-टाइममध्ये प्रवाहित प्रतिसाद पहा
+4. **प्रतिसाद पहा**: प्रत्यक्ष वेळेत प्रवाहित प्रतिसाद पहा
 
-### प्रगत वैशिष्ट्ये
+### प्रगत सुविधा
 
 **फाइल अपलोड**:
-1. पेपरक्लिप आयकॉनवर क्लिक करा
-2. दस्तऐवज अपलोड करा (PDF, TXT, इ.)
-3. सामग्रीबद्दल प्रश्न विचारा
-4. मॉडेल दस्तऐवजाचे विश्लेषण करून प्रतिसाद देईल
+1. पेपरक्लिप चिन्हावर क्लिक करा
+2. दस्तऐवज अपलोड करा (PDF, TXT इत्यादी)
+3. मजकुराबद्दल प्रश्न विचारा
+4. मॉडेल दस्तऐवजाचे विश्लेषण करून त्यावर आधारित प्रतिसाद देईल
 
-**कस्टम सिस्टम प्रॉम्प्ट्स**:
-1. सेटिंग्स → वैयक्तिकरण
-2. कस्टम सिस्टम प्रॉम्प्ट सेट करा
-3. सुसंगत AI व्यक्तिमत्व/वर्तन तयार करते
+**सानुकूल सिस्टम प्रॉम्प्ट**:
+1. Settings → Personalization
+2. सानुकूल सिस्टम प्रॉम्प्ट सेट करा
+3. सातत्यपूर्ण AI व्यक्तिमत्त्व तयार करते/वर्तन
 
-**संवाद व्यवस्थापन**:
-- **नवीन चॅट**: नवीन संवाद सुरू करण्यासाठी "+" क्लिक करा
-- **चॅट इतिहास**: साइडबारमधून मागील संवादांमध्ये प्रवेश करा
-- **निर्यात करा**: चॅट इतिहास टेक्स्ट/JSON म्हणून डाउनलोड करा
+**संभाषण व्यवस्थापन**:
+- **नवीन चॅट**: नवीन संभाषण सुरू करण्यासाठी "+" वर क्लिक करा
+- **चॅट इतिहास**: साइडबारमधून मागील संभाषणांमध्ये प्रवेश करा
+- **निर्यात करा**: चॅट इतिहास मजकूर म्हणून डाउनलोड करा/JSON
 
 **मॉडेल तुलना**:
-1. Open WebUI च्या एकाच ब्राउझर टॅबमध्ये जा
-2. प्रत्येक टॅबमध्ये वेगवेगळे मॉडेल निवडा
-3. समान प्रॉम्प्ट्ससाठी प्रतिसादांची तुलना करा
+1. एकाच Open WebUI चे अनेक ब्राउझर टॅब उघडा
+2. प्रत्येक टॅबमध्ये वेगवेगळी मॉडेल्स निवडा
+3. एकाच प्रॉम्प्टवरील प्रतिसादांची तुलना करा
 
-### एकत्रीकरण नमुने
+### एकत्रीकरण पद्धती
 
-**विकसन कार्यप्रवाह**:
+**विकास कार्यप्रवाह**:
 ```cmd
 # Terminal 1: Start Foundry Local with development model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Terminal 2: Start Open WebUI for testing
 docker run --rm -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=dev-key \
   ghcr.io/open-webui/open-webui:main
 
 # Terminal 3: Test API directly for debugging
-curl -X POST http://localhost:51211/v1/chat/completions \
+curl -X POST http://localhost:<port>/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -d '{"model":"phi-4-mini","messages":[{"role":"user","content":"test"}]}'
+  -d '{"model":"qwen3-0.6b","messages":[{"role":"user","content":"test"}]}'
 ```
 
-## उत्पादन परिनियोजन
+## उत्पादन वातावरणातील उपयोजन
 
 ### सुरक्षित सेटअप
 
@@ -272,7 +272,7 @@ openssl rand -base64 32
 docker run -d \
   --name open-webui-prod \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-local-prod \
   -e WEBUI_SECRET_KEY=your-secure-key-here \
   -e ENABLE_SIGNUP=False \
@@ -281,14 +281,14 @@ docker run -d \
   ghcr.io/open-webui/open-webui:main
 ```
 
-### बहु-वापरकर्ता सेटअप
+### बहुवापरकर्ता सेटअप
 
 ```cmd
 # Allow controlled user registration
 docker run -d \
   --name open-webui-team \
   -p 3000:8080 \
-  -e OPENAI_API_BASE_URL=http://host.docker.internal:51211/v1 \
+  -e OPENAI_API_BASE_URL=http://host.docker.internal:<port>/v1 \
   -e OPENAI_API_KEY=foundry-team \
   -e ENABLE_SIGNUP=True \
   -e WEBUI_SECRET_KEY=team-secret-key \
@@ -296,7 +296,7 @@ docker run -d \
   ghcr.io/open-webui/open-webui:main
 ```
 
-### मॉनिटरिंग आणि लॉगिंग
+### निरीक्षण आणि लॉगिंग
 
 ```cmd
 # View real-time logs
@@ -325,28 +325,32 @@ docker volume rm open-webui-data
 docker rmi ghcr.io/open-webui/open-webui:main
 ```
 
-## पुढील चरण
+## पुढील पायऱ्या
 
 ### सुधारणा कल्पना
 
-1. **कस्टम मॉडेल्स**: Foundry Local मध्ये तुमची स्वतःची फाइन-ट्यून केलेली मॉडेल्स जोडा
-2. **API एकत्रीकरण**: Open WebUI फंक्शन्सद्वारे बाह्य API शी कनेक्ट करा
-3. **दस्तऐवज प्रक्रिया**: प्रगत RAG पाइपलाइन्स सेट करा
-4. **मल्टी-मोडल**: इमेज विश्लेषणासाठी व्हिजन मॉडेल्स कॉन्फिगर करा
+1. **सानुकूल मॉडेल्स**: तुमची स्वतःची फाइन-ट्यून केलेली मॉडेल्स Foundry Local मध्ये जोडा
+2. **API एकत्रीकरण**: Open WebUI फंक्शन्सद्वारे बाह्य API शी जोडा
+3. **दस्तऐवज प्रक्रिया**: प्रगत RAG पाइपलाइन सेट करा
+4. **बहुविध माध्यमे**: प्रतिमा विश्लेषणासाठी व्हिजन मॉडेल्स कॉन्फिगर करा
 
-### स्केलिंग विचार
+### विस्तारविषयक विचार
 
-- **लोड बॅलन्सिंग**: रिव्हर्स प्रॉक्सी मागे अनेक Foundry Local उदाहरणे
-- **मॉडेल रूटिंग**: वेगवेगळ्या वापर प्रकरणांसाठी वेगवेगळे मॉडेल्स
-- **संसाधन व्यवस्थापन**: एकत्रित वापरकर्त्यांसाठी GPU मेमरी ऑप्टिमायझेशन
-- **बॅकअप धोरण**: संवाद डेटा आणि कॉन्फिगरेशन्सचे नियमित बॅकअप
+- **लोड संतुलन**: रिव्हर्स प्रॉक्सीमागे अनेक Foundry Local इन्स्टन्सेस
+- **मॉडेल राउटिंग**: वेगवेगळ्या वापरांसाठी वेगवेगळी मॉडेल्स
+- **संसाधन व्यवस्थापन**: समांतर वापरकर्त्यांसाठी GPU मेमरीचे ऑप्टिमायझेशन
+- **बॅकअप धोरण**: संभाषण डेटा आणि कॉन्फिगरेशनचा नियमित बॅकअप
 
 ## संदर्भ
 
-- [Open WebUI दस्तऐवज](https://docs.openwebui.com/)
-- [Open WebUI GitHub रिपॉझिटरी](https://github.com/open-webui/open-webui)
-- [Foundry Local दस्तऐवज](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
+- [Open WebUI दस्तऐवजीकरण](https://docs.openwebui.com/)
+- [Open WebUI GitHub रेपॉझिटरी](https://github.com/open-webui/open-webui)
+- [Foundry Local दस्तऐवजीकरण](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
 - [Docker इंस्टॉलेशन मार्गदर्शक](https://docs.docker.com/get-docker/)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**अस्वीकरण**:
+हा दस्तऐवज AI भाषांतर सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) चा वापर करून अनुवादित केला आहे. जरी आम्ही अचूकतेसाठी प्रयत्न करतो, तरी कृपया लक्षात घ्या की स्वयंचलित भाषांतरांमध्ये त्रुटी किंवा अचूकतेची कमतरता असू शकते. मूळ दस्तऐवज त्याच्या मूळ भाषेत अधिकृत स्रोत मानला पाहिजे. महत्त्वाची माहिती असल्यास, व्यावसायिक मानवी भाषांतराची शिफारस केली जाते. या भाषांतराच्या वापरामुळे उद्भवणाऱ्या कोणत्याही गैरसमज किंवा चुकीच्या अर्थलावणीसाठी आम्ही जबाबदार नाही.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
