@@ -12,9 +12,9 @@
 
 ## ಪೂರ್ವಾಪೇಕ್ಷಿತಗಳು
 
-- **Foundry Local**: PATH ನಲ್ಲಿ ಸ್ಥಾಪಿತ ಮತ್ತು ಲಭ್ಯವಿದೆ
-- **Python**: 3.8 ಅಥವಾ ನಂತರದ ಆವೃತ್ತಿ
-- **ಮಾದರಿ**: Foundry Local ನಲ್ಲಿ ಲೋಡ್ ಮಾಡಲಾದ ಮಾದರಿ (ಉದಾ., `phi-4-mini`)
+- **Foundry Local**: ಸ್ಥಾಪಿಸಲಾಗಿದೆ ಮತ್ತು PATH ನಲ್ಲಿ ಲಭ್ಯವಿದೆ
+- **Python**: 3.11–3.13 (ಹಂಚಿಕೊಂಡ Module08 ಅವಶ್ಯಕತೆಗಳು)
+- **ಮಾದರಿ**: Foundry Local ನಲ್ಲಿ ಲಭ್ಯವಿರುವ ಮಾದರಿಯ ಅಲಿಯಾಸ್ (ಡೀಫಾಲ್ಟ್: `qwen3-0.6b`)
 
 ## ಸ್ಥಾಪನೆ
 
@@ -25,15 +25,12 @@
    .venv\Scripts\activate
    ```
 
-2. **ಆವಶ್ಯಕತೆಗಳನ್ನು ಸ್ಥಾಪಿಸಿ:**
+2. **ಅವಲಂಬನೆಗಳನ್ನು ಸ್ಥಾಪಿಸಿ:**
    ```cmd
    pip install -r requirements.txt
    ```
 
-3. **Foundry Local ಸೇವೆಯನ್ನು ಪ್ರಾರಂಭಿಸಿ ಮತ್ತು ಮಾದರಿಯನ್ನು ಲೋಡ್ ಮಾಡಿ:**
-   ```cmd
-   foundry model run phi-4-mini
-   ```
+3. **ಮಾದರಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ (ಐಚ್ಛಿಕ):** ಹೊಂದಿಸಿ `MODEL` ಅನ್ನು Foundry Local ಕ್ಯಾಟಲಾಗ್ ಅಲಿಯಾಸ್‌ಗೆ. SDK ಅದನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಲೋಡ್ ಮಾಡುತ್ತದೆ.
 
 ## ಬಳಕೆ
 
@@ -43,19 +40,19 @@
 # Using FoundryLocalManager (recommended)
 python samples\01\chat_quickstart.py "Explain what Foundry Local is"
 
-# Using manual configuration
-set BASE_URL=http://localhost:8000
-set MODEL=phi-4-mini
-set API_KEY=
+# Select another catalog alias
+set MODEL=qwen2.5-0.5b
 python samples\01\chat_quickstart.py "Write a welcome message"
 ```
 
 ### Azure OpenAI
 
+ಕ್ಲೌಡ್ ಮಾರ್ಗವು ಸಾಮಾನ್ಯವಾಗಿ ಲಭ್ಯವಿರುವ Microsoft Foundry Models v1 API ಅನ್ನು ಬಳಸುತ್ತದೆ ಇಲ್ಲಿ
+`<AZURE_OPENAI_ENDPOINT>/openai/v1/`; ದಿನಾಂಕಸಹಿತ API-ಆವೃತ್ತಿ ಸೆಟ್ಟಿಂಗ್ ಅಗತ್ಯವಿಲ್ಲ.
+
 ```cmd
 set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
 set MODEL=your-deployment-name
 python samples\01\chat_quickstart.py "Hello from Azure OpenAI"
 ```
@@ -67,65 +64,49 @@ python samples\01\chat_quickstart.py "Hello from Azure OpenAI"
 ಸರಿಯಾದ ಸೇವೆ ನಿರ್ವಹಣೆಗೆ ಅಧಿಕೃತ Foundry Local SDK ಅನ್ನು ಈ ಮಾದರಿ ಬಳಸುತ್ತದೆ:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
-# ಫೌಂಡ್ರಿ ಲೋಕಲ್ ಅನ್ನು ಪ್ರಾರಂಭಿಸಿ
-manager = FoundryLocalManager(alias)
-model_info = manager.get_model_info(alias)
-
-# OpenAI ಕ್ಲೈಂಟ್ ಅನ್ನು ಸಂರಚಿಸಿ
-client = OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
-)
+# Initialize Foundry Local
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-01"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+client = OpenAI(base_url=f"{manager.urls[0]}/v1", api_key="none")
+# After use: client.close(); manager.stop_web_service(); model.unload(); manager.close()
 ```
 
 ### ದೋಷ ನಿರ್ವಹಣೆ
 
-ಮ್ಯಾನುಯಲ್ ಸಂರಚನೆಗೆ ಬ್ಯಾಕ್ಅಪ್ ಜೊತೆಗೆ ಬಲವಾದ ದೋಷ ನಿರ್ವಹಣೆ:
-- ಸ್ವಯಂಚಾಲಿತ ಸೇವೆ ಪತ್ತೆಹಚ್ಚುವಿಕೆ
-- SDK ಲಭ್ಯವಿಲ್ಲದಿದ್ದರೆ ಸೌಮ್ಯ ಕುಸಿತ
-- ಸಮಸ್ಯೆ ಪರಿಹಾರಕ್ಕಾಗಿ ಸ್ಪಷ್ಟ ದೋಷ ಸಂದೇಶಗಳು
+ಈ ಮಾದರಿಯು ಮಾದರಿ ಲೋಡ್ ಮಾಡುವಿಕೆ ಮತ್ತು ವಿನಂತಿ ದೋಷಗಳನ್ನು ವರದಿ ಮಾಡುತ್ತದೆ. ಎಂಡ್‌ಪಾಯಿಂಟ್ ಮತ್ತು ಕೀ ಕಾನ್ಫಿಗರ್ ಮಾಡಿದಾಗ Azure OpenAI ಲಭ್ಯವಿರುತ್ತದೆ.
 
 ## ಪರಿಸರ ಚರಗಳು
 
 | ಚರ | ವಿವರಣೆ | ಡೀಫಾಲ್ಟ್ | ಅಗತ್ಯವಿದೆ |
 |----------|-------------|---------|----------|
-| `MODEL` | ಮಾದರಿ ಉಪನಾಮ ಅಥವಾ ಹೆಸರು | `phi-4-mini` | ಇಲ್ಲ |
-| `BASE_URL` | Foundry Local ಮೂಲ URL | `http://localhost:8000` | ಇಲ್ಲ |
-| `API_KEY` | API ಕೀ (ಸಾಮಾನ್ಯವಾಗಿ ಸ್ಥಳೀಯಕ್ಕೆ ಅಗತ್ಯವಿಲ್ಲ) | `""` | ಇಲ್ಲ |
-| `AZURE_OPENAI_ENDPOINT` | Azure OpenAI ಎಂಡ್ಪಾಯಿಂಟ್ | - | Azure ಗಾಗಿ |
-| `AZURE_OPENAI_API_KEY` | Azure OpenAI API ಕೀ | - | Azure ಗಾಗಿ |
-| `AZURE_OPENAI_API_VERSION` | Azure API ಆವೃತ್ತಿ | `2024-08-01-preview` | ಇಲ್ಲ |
+| `MODEL` | Foundry Local ಅಲಿಯಾಸ್ ಅಥವಾ Azure ನಿಯೋಜನೆಯ ಹೆಸರು | `qwen3-0.6b` | ಇಲ್ಲ |
+| `AZURE_OPENAI_ENDPOINT` | Azure OpenAI ಸಂಪನ್ಮೂಲ ಎಂಡ್‌ಪಾಯಿಂಟ್, ಇಲ್ಲದೆ `/openai/v1/` | - | Azure ಗಾಗಿ |
+| `AZURE_OPENAI_API_KEY` | Azure OpenAI API ಕೀಲಿ | - | Azure ಗಾಗಿ |
 
 ## ಸಮಸ್ಯೆ ಪರಿಹಾರ
 
 ### ಸಾಮಾನ್ಯ ಸಮಸ್ಯೆಗಳು
 
-1. **"Foundry SDK ಬಳಸಲಾಗಲಿಲ್ಲ" ಎಚ್ಚರಿಕೆ:**
-   - foundry-local-sdk ಅನ್ನು ಸ್ಥಾಪಿಸಿ: `pip install foundry-local-sdk`
-   - ಅಥವಾ ಮ್ಯಾನುಯಲ್ ಸಂರಚನೆಗಾಗಿ ಪರಿಸರ ಚರಗಳನ್ನು ಹೊಂದಿಸಿ
+1. **SDK ಆಮದು ದೋಷ:** ನಿರ್ದಿಷ್ಟ ಆವೃತ್ತಿಗೆ ಪಿನ್ ಮಾಡಲಾದ Module08 ಅವಶ್ಯಕತೆಗಳನ್ನು ಸ್ಥಾಪಿಸಿ.
 
 2. **ಸಂಪರ್ಕ ನಿರಾಕರಿಸಲಾಗಿದೆ:**
-   - Foundry Local ಚಾಲನೆಯಲ್ಲಿದೆಯೇ ಎಂದು ಖಚಿತಪಡಿಸಿ: `foundry service status`
-   - ಮಾದರಿ ಲೋಡ್ ಆಗಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ: `foundry service ps`
+   - ಆಯ್ಕೆಮಾಡಿದ ಕ್ಯಾಟಲಾಗ್ ಅಲಿಯಾಸ್ ಲಭ್ಯವಿದೆಯೇ ಮತ್ತು ಸ್ಥಳೀಯ ರನ್‌ಟೈಮ್ ಸ್ಥಾಪಿತವಾಗಿದೆಯೇ ಎಂದು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.
 
-3. **ಮಾದರಿ ಕಂಡುಬರಲಿಲ್ಲ:**
-   - ಲಭ್ಯವಿರುವ ಮಾದರಿಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡಿ: `foundry model list`
-   - ಮಾದರಿಯನ್ನು ಲೋಡ್ ಮಾಡಿ: `foundry model run phi-4-mini`
+3. **ಮಾದರಿ ಕಂಡುಬಂದಿಲ್ಲ:**
+   - ಲಭ್ಯವಿರುವ ಮಾದರಿಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡಿ: `foundry model ls`
+   - ಇದರೊಂದಿಗೆ ಅಲಿಯಾಸ್ ಪರಿಶೀಲಿಸಿ `manager.catalog.list_models()` ಮತ್ತು ಡೌನ್‌ಲೋಡ್ ಅನ್ನು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.
 
 ### ಪರಿಶೀಲನೆ
 
 ```cmd
-# Check Foundry Local status
-foundry service status
-
-# List loaded models
-foundry service ps
-
-# Test API endpoint
-curl http://localhost:8000/v1/models
+# The SDK starts the optional HTTP service and discovers its URL.
 ```
 
 ## ಉಲ್ಲೇಖಗಳು
@@ -138,6 +119,6 @@ curl http://localhost:8000/v1/models
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ಅಸ್ವೀಕರಣ**:  
-ಈ ದಸ್ತಾವೇಜು [Co-op Translator](https://github.com/Azure/co-op-translator) ಎಂಬ AI ಅನುವಾದ ಸೇವೆಯನ್ನು ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ಶುದ್ಧತೆಯತ್ತ ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ತಪ್ಪುಗಳು ಅಥವಾ ಅಸತ್ಯತೆಗಳು ಇರಬಹುದು ಎಂಬುದನ್ನು ದಯವಿಟ್ಟು ಗಮನಿಸಿ. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಸ್ತಾವೇಜನ್ನು ಅಧಿಕೃತ ಮೂಲವೆಂದು ಪರಿಗಣಿಸಬೇಕು. ಮಹತ್ವದ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದ ಬಳಕೆಯಿಂದ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವಿಕೆ ಅಥವಾ ತಪ್ಪು ವಿವರಣೆಗಳಿಗೆ ನಾವು ಹೊಣೆಗಾರರಾಗುವುದಿಲ್ಲ.
+**ಅಸ್ವೀಕಾರ**:
+ಈ ದಸ್ತಾವೇಜು AI ಅನುವಾದ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ನಿಖರತೆಯನ್ನು ಸಾಧಿಸಲು ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ದಯವಿಟ್ಟು ಗಮನಿಸಿ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ದೋಷಗಳು ಅಥವಾ ಅಸಡ್ಡೆಗಳು ಇರಬಹುದು. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಸ್ತಾವೇಜು ಪ್ರಾಮಾಣಿಕ ಮೂಲವೆಂದು ಪರಿಗಣಿಸಬೇಕು. ಪ್ರಮುಖ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದವನ್ನು ಬಳಸುವ ಮೂಲಕ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪು ಅರ್ಥಗಳ ಅಥವಾ ತಪ್ಪು ವ್ಯಾಖ್ಯಾನಗಳ ಬಗ್ಗೆ ನಾವು ಹೊಣೆಗಾರರಲ್ಲ.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

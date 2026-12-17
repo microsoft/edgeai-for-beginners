@@ -1,16 +1,19 @@
 # Foundry ಸ್ಥಳೀಯ SDK - ತ್ವರಿತ ಉಲ್ಲೇಖ
 
+ಉದಾಹರಣೆಗಳು Foundry Local Python SDK 2.5.0 ಅನ್ನು ಗುರಿಯಾಗಿರಿಸಿಕೊಂಡಿವೆ. ಉತ್ಪನ್ನವು GA ಹಂತದಲ್ಲಿದೆ, ಆದರೆ PyPI
+ಈ Python ಪ್ಯಾಕೇಜ್ ಅನ್ನು Alpha ಎಂದು ವರ್ಗೀಕರಿಸುತ್ತದೆ; Foundry Local CLI Preview ಹಂತದಲ್ಲಿದೆ.
+
 ## ಸ್ಥಾಪನೆ
 
 ```bash
-# SDK ಅನ್ನು ಸ್ಥಾಪಿಸಿ
-pip install foundry-local-sdk openai
+# Install the pinned Python SDK
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
-# Foundry Local ಸೇವೆಯನ್ನು ಸ್ಥಾಪಿಸಿ
-# ವಿಂಡೋಸ್
+# Install Foundry Local service
+# Windows
 winget install Microsoft.FoundryLocal
 
-# ಮ್ಯಾಕ್‌ಒಎಸ್
+# macOS
 brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
@@ -18,45 +21,52 @@ brew install foundrylocal
 ## ಸೇವೆ ನಿರ್ವಹಣೆ
 
 ```bash
-# ಸೇವೆಯನ್ನು ಪ್ರಾರಂಭಿಸಿ
-foundry service start
+# Start service
+foundry server start
 
-# ಸ್ಥಿತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ
-foundry service status
+# Check status
+foundry server status
 
-# ಸೇವೆಯನ್ನು ನಿಲ್ಲಿಸಿ
-foundry service stop
+# Stop service
+foundry server stop
 
-# ಮಾದರಿಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡಿ
-foundry model ls
+# List models
+foundry model list
 
-# ಮಾದರಿಯನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ
-foundry model download phi-4-mini
+# Download model
+foundry model download qwen3-0.6b
 
-# ಮಾದರಿ ಮಾಹಿತಿಯನ್ನು ಪಡೆಯಿರಿ
-foundry model info phi-4-mini
+# Get model info
+foundry model info qwen3-0.6b
 ```
 
 ## ಮೂಲ ಬಳಕೆ ಮಾದರಿ
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
-# ವ್ಯವಸ್ಥಾಪಕನನ್ನು ಪ್ರಾರಂಭಿಸಿ (ಅವಶ್ಯಕತೆ ಇದ್ದರೆ ಸೇವೆಯನ್ನು ಪ್ರಾರಂಭಿಸುತ್ತದೆ)
-alias = "phi-4-mini"
-manager = FoundryLocalManager(alias)
-
-# OpenAI-ಸಮ್ಮತ ಗ್ರಾಹಕವನ್ನು ರಚಿಸಿ
-client = OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+alias = "qwen3-0.6b"
+config = Configuration(
+    app_name="edgeai-for-beginners-workshop",
+    web=Configuration.WebService(urls="http://127.0.0.1:0"),
 )
+FoundryLocalManager.initialize(config)
+manager = FoundryLocalManager.instance
 
-# ಮಾದರಿ ID ಪಡೆಯಿರಿ
-model_id = manager.get_model_info(alias).id
+# Download and load the catalog model.
+model = manager.catalog.get_model(alias)
+if model is None:
+    raise ValueError(f"Model {alias!r} was not found in the catalog")
+model.download()
+model.load()
+model_id = model.id
 
-# ಚಾಟ್ ಪೂರ್ಣಗೊಳಿಸುವಿಕೆ
+# Start the optional service before reading its bound endpoint.
+manager.start_web_service()
+client = OpenAI(base_url=f"{manager.urls[0].rstrip('/')}/v1", api_key="none")
+
+# Chat completion
 response = client.chat.completions.create(
     model=model_id,
     messages=[{"role": "user", "content": "Hello!"}]
@@ -101,28 +111,32 @@ print(f"Tokens used: {usage.total_tokens}")
 ```python
 import os
 
-# ಟೋಕನ್ ಬಳಕೆಯನ್ನು ತೋರಿಸಿ
+# Show token usage
 os.environ['SHOW_USAGE'] = '1'
 
-# ಮರುಪ್ರಯತ್ನಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ
+# Enable retries
 os.environ['RETRY_ON_FAIL'] = '1'
 
-# ಮರುಪ್ರಯತ್ನ ವಿಳಂಬವನ್ನು ಹೊಂದಿಸಿ
+# Set retry delay
 os.environ['RETRY_BACKOFF'] = '2.0'
 
-# ಕಸ್ಟಮ್ ಎಂಡ್ಪಾಯಿಂಟ್
-os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:8000'
+# Connect to an existing local or remote service
+os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:<port>'
+
+# Optional: bind the SDK-managed local service to a custom address
+os.environ['FOUNDRY_LOCAL_BIND_URL'] = 'http://127.0.0.1:<port>'
 ```
 
 ## ಸಾಮಾನ್ಯ ಮಾದರಿ ಪರ್ಯಾಯ ಹೆಸರುಗಳು
 
-| ಪರ್ಯಾಯ ಹೆಸರು | ಗಾತ್ರ | ಉತ್ತಮವಾಗಿದೆ |
+| ಅಲಿಯಾಸ್ | ಗಾತ್ರ | ಇದಕ್ಕೆ ಸೂಕ್ತ |
 |-------|------|----------|
-| `phi-4-mini` | ~4B | ಸಾಮಾನ್ಯ, ಸಾರಾಂಶ |
-| `phi-3.5-mini` | ~3.5B | ಕೋಡ್, ಪುನರ್‌ರಚನೆ |
-| `qwen2.5-0.5b` | ~0.5B | ವೇಗದ ವರ್ಗೀಕರಣ |
+| `qwen3-0.6b` | 0.6B | ಕಡಿಮೆ ಸಾಮರ್ಥ್ಯದ CPUಯಲ್ಲಿಯೂ ಬಳಸಬಹುದಾದ ಚಾಟ್ |
+| `phi-4-mini` | ~4B | ಸಾಮಾನ್ಯ ಬಳಕೆ, ಸಾರಾಂಶ ರಚನೆ |
+| `phi-3.5-mini` | ~3.5B | ಕೋಡ್, ಮರುರಚನೆ |
+| `qwen2.5-0.5b` | ~0.5B | ತ್ವರಿತ ವರ್ಗೀಕರಣ |
 | `qwen2.5-coder-0.5b` | ~0.5B | ಕೋಡ್ ರಚನೆ |
-| `gemma-2b` | ~2B | ಸೃಜನಾತ್ಮಕ ಬರವಣಿಗೆ |
+| `qwen3-1.7b` | 1.7B | ಸೃಜನಾತ್ಮಕ ಬರವಣಿಗೆ |
 
 ## ದೋಷ ನಿರ್ವಹಣೆ
 
@@ -130,13 +144,13 @@ os.environ['FOUNDRY_LOCAL_ENDPOINT'] = 'http://localhost:8000'
 from openai import OpenAIError
 
 try:
-    text, usage = chat_once('phi-4-mini', messages=[...])
+    text, usage = chat_once('qwen3-0.6b', messages=[...])
 except RuntimeError as e:
     print(f"Manager initialization failed: {e}")
-    print("Check: foundry service status")
+    print("Check: foundry server status")
 except OpenAIError as e:
     print(f"API call failed: {e}")
-    print("Check: foundry model ls")
+    print("Check: foundry model list")
 except Exception as e:
     print(f"Unexpected error: {e}")
 ```
@@ -145,31 +159,31 @@ except Exception as e:
 
 ### ಸಂಪರ್ಕ ದೋಷ
 ```bash
-# ಸೇವೆಯನ್ನು ಪರಿಶೀಲಿಸಿ
-foundry service status
+# Check service
+foundry server status
 
-# ಮರುಪ್ರಾರಂಭಿಸಿ
-foundry service stop
-foundry service start
+# Restart
+foundry server stop
+foundry server start
 
-# ಎಂಡ್‌ಪಾಯಿಂಟ್ ಪರೀಕ್ಷಿಸಿ
-curl http://localhost:55769/health
+# Test endpoint
+curl http://localhost:<port>/v1/models
 ```
 
 ### ಮಾದರಿ ಕಂಡುಬಂದಿಲ್ಲ
 ```bash
-# ಲಭ್ಯವಿರುವ ಪಟ್ಟಿಯನ್ನು ತೋರಿಸಿ
-foundry model ls
+# List available
+foundry model list
 
-# ಅಗತ್ಯವಿದ್ದರೆ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ
-foundry model download phi-4-mini
+# Download if needed
+foundry model download qwen3-0.6b
 ```
 
 ### ಆಮದು ದೋಷ
 ```bash
-# SDK ಅನ್ನು ಮರುಸ್ಥಾಪಿಸಿ
+# Reinstall SDK
 pip uninstall foundry-local-sdk
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 ```
 
 ## ಉನ್ನತ: ಬಹು ಮಾದರಿಗಳು
@@ -214,20 +228,17 @@ for alias, (client, model_id) in clients.items():
 
 **ತ್ವರಿತ ಪ್ರಾರಂಭ:**
 ```bash
-# ಎಲ್ಲವನ್ನೂ ಸ್ಥಾಪಿಸಿ
+# Install everything
 winget install Microsoft.FoundryLocal
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
-# ಸೇವೆಯನ್ನು ಪ್ರಾರಂಭಿಸಿ
-foundry service start
-
-# ಪೈಥಾನ್‌ನಲ್ಲಿ ಪರೀಕ್ಷಿಸಿ
-python -c "from foundry_local import FoundryLocalManager; from openai import OpenAI; m = FoundryLocalManager('phi-4-mini'); c = OpenAI(base_url=m.endpoint, api_key=m.api_key); r = c.chat.completions.create(model=m.get_model_info('phi-4-mini').id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
+# Test in Python
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; from openai import OpenAI; web=Configuration.WebService(urls='http://127.0.0.1:0'); FoundryLocalManager.initialize(Configuration(app_name='workshop', web=web)); m=FoundryLocalManager.instance; model=m.catalog.get_model('qwen3-0.6b'); model.download(); model.load(); m.start_web_service(); c=OpenAI(base_url=m.urls[0]+'/v1', api_key='none'); r=c.chat.completions.create(model=model.id, messages=[{'role':'user','content':'Hi'}]); print(r.choices[0].message.content)"
 ```
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ಅಸ್ವೀಕರಣ**:  
-ಈ ದಸ್ತಾವೇಜು AI ಅನುವಾದ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ನಿಖರತೆಯಿಗಾಗಿ ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ದೋಷಗಳು ಅಥವಾ ಅಸತ್ಯತೆಗಳು ಇರಬಹುದು ಎಂದು ದಯವಿಟ್ಟು ಗಮನಿಸಿ. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಸ್ತಾವೇಜನ್ನು ಅಧಿಕೃತ ಮೂಲವಾಗಿ ಪರಿಗಣಿಸಬೇಕು. ಮಹತ್ವದ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದ ಬಳಕೆಯಿಂದ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವಿಕೆ ಅಥವಾ ತಪ್ಪು ವಿವರಣೆಗಳಿಗೆ ನಾವು ಹೊಣೆಗಾರರಾಗುವುದಿಲ್ಲ.
+**ಅಸ್ವೀಕಾರ**:
+ಈ ದಸ್ತಾವೇಜು AI ಅನುವಾದ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ನಿಖರತೆಯನ್ನು ಸಾಧಿಸಲು ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ದಯವಿಟ್ಟು ಗಮನಿಸಿ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ದೋಷಗಳು ಅಥವಾ ಅಸಡ್ಡೆಗಳು ಇರಬಹುದು. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಸ್ತಾವೇಜು ಪ್ರಾಮಾಣಿಕ ಮೂಲವೆಂದು ಪರಿಗಣಿಸಬೇಕು. ಪ್ರಮುಖ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದವನ್ನು ಬಳಸುವ ಮೂಲಕ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪು ಅರ್ಥಗಳ ಅಥವಾ ತಪ್ಪು ವ್ಯಾಖ್ಯಾನಗಳ ಬಗ್ಗೆ ನಾವು ಹೊಣೆಗಾರರಲ್ಲ.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -62,26 +62,23 @@
 ## മുൻകൂട്ടി ആവശ്യങ്ങൾ
 
 ### സിസ്റ്റം ആവശ്യങ്ങൾ
-- **Python**: 3.9+ asyncio പിന്തുണയോടെ
-- **മെമ്മറി**: മൾട്ടി ഏജന്റുകൾക്കായി 16GB+ ശുപാർശ ചെയ്യുന്നു
-- **സ്റ്റോറേജ്**: മൾട്ടി മോഡലുകൾക്കായി 15GB+
-- **CPU/GPU**: മൾട്ടി-കോർ പ്രോസസർ, GPU ശുപാർശ ചെയ്യുന്നു
+- **Python**: asyncio പിന്തുണയോടെ 3.11–3.13
+- **മെമ്മറി**: ഒന്നിലധികം ഏജന്റുകൾക്കായി 16GB+ ശുപാർശ ചെയ്യുന്നു
+- **സ്റ്റോറേജ്**: ഒന്നിലധികം മോഡലുകൾക്കായി 15GB+
+- **CPU/GPU**: മൾട്ടി-കോർ പ്രോസസർ; GPU ശുപാർശ ചെയ്യുന്നു
 
 ### ആശ്രിതങ്ങൾ
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
 ### ഫൗണ്ട്രി ലോക്കൽ സെറ്റപ്പ്
 ```powershell
-# ഫൗണ്ട്രി ലോക്കൽ ഇൻസ്റ്റാൾ ചെയ്ത് സ്ഥിരീകരിക്കുക
+# Install and verify Foundry Local
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# ഏജന്റുകൾക്കായി ശുപാർശ ചെയ്ത മോഡലുകൾ ഡൗൺലോഡ് ചെയ്യുക
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# The SDK resolves, downloads, and loads each selected catalog alias when the sample starts.
 ```
 
 ## ക്വിക്ക് സ്റ്റാർട്ട്
@@ -90,14 +87,14 @@ foundry model download phi-3.5-mini
 ```python
 from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 
-# ഓർക്കസ്ട്രേറ്റർ ആരംഭിക്കുക
+# Initialize the orchestrator
 orchestrator = AgentOrchestrator()
 
-# പ്രത്യേക ഏജന്റുകൾ ചേർക്കുക
-await orchestrator.add_agent(CodeAgent("phi-4-mini"))
-await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
+# Add specialized agents
+await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
+await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
 
-# ഒരു സങ്കീർണ്ണമായ ജോലി നിർവഹിക്കുക
+# Execute a complex task
 result = await orchestrator.execute_task(
     "Create a Python script that analyzes web traffic data and generates a report"
 )
@@ -322,7 +319,7 @@ result = await orchestrator.execute_with_agents(task, selected_agents)
 
 ### മൈക്രോസോഫ്റ്റ് ഫൗണ്ട്രി ലോക്കൽ മാതൃകകൾ
 ```python
-# മൈക്രോസോഫ്റ്റിന്റെ ഫംഗ്ഷൻ കോളിംഗ് സ്കീമ അനുസരിച്ച് ടൂളുകൾ നിർവചിക്കുക
+# Define tools following Microsoft's function calling schema
 def define_foundry_tools():
     return [
         {
@@ -354,25 +351,37 @@ def define_foundry_tools():
         }
     ]
 
-# ഫൗണ്ട്രി ലോക്കലുമായി സംയോജനം
+# Integration with Foundry Local
+from foundry_local_sdk import Configuration, FoundryLocalManager
+
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-09"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+
 async def setup_function_calling():
     tools = define_foundry_tools()
     
-    # ഫംഗ്ഷൻ കോളിംഗിനായി ഫൗണ്ട്രി ലോക്കൽ ക്രമീകരിക്കുക
-    client = openai.OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
+    # Use the resolved variant ID for OpenAI-compatible requests.
+    client = openai.AsyncOpenAI(
+        base_url=f"{manager.urls[0]}/v1",
+        api_key="none"
     )
     
-    # സംഭാഷണത്തിൽ ടൂളുകൾ ഉപയോഗിക്കുക
+    # Use tools in conversation
     response = await client.chat.completions.create(
-        model=manager.get_model_info("phi-4-mini").id,
+        model=model.id,
         messages=[
             {"role": "user", "content": "Analyze this Python code for quality issues"}
         ],
         tools=[{"type": "function", "function": tool} for tool in tools],
         tool_choice="auto"
     )
+    await client.close()
+
+# After all calls finish: manager.stop_web_service(); model.unload(); manager.close()
 ```
 
 ## പുരോഗമന കോഓർഡിനേഷൻ സവിശേഷതകൾ
@@ -426,12 +435,12 @@ class QualityController:
 
 ### 1. മോഡൽ ലോഡ് ബാലൻസിംഗ്
 ```python
-# മികച്ച വിഭവ ഉപയോഗത്തിനായി ഏജന്റുകളിലേക്ക് മോഡലുകൾ വിതരണം ചെയ്യുക
+# Distribute models across agents for optimal resource usage
 model_allocation = {
-    "code_tasks": "phi-4-mini",
-    "research_tasks": "qwen2.5-coder-0.5b", 
+    "code_tasks": "qwen3-0.6b",
+    "research_tasks": "qwen2.5-0.5b",
     "analysis_tasks": "phi-3.5-mini",
-    "general_tasks": "phi-4-mini"
+    "general_tasks": "qwen3-0.6b"
 }
 
 orchestrator.configure_model_allocation(model_allocation)
@@ -470,13 +479,13 @@ orchestrator.configure_concurrency(concurrency_config)
 async def software_development_workflow():
     """Complete software development using multiple agents."""
     
-    # പ്രത്യേക ഏജന്റുകളുമായി ഓർക്കസ്ട്രേറ്റർ ആരംഭിക്കുക
+    # Initialize orchestrator with specialized agents
     orchestrator = AgentOrchestrator()
-    await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
-    await orchestrator.add_agent(CodeAgent("phi-4-mini"))
+    await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
+    await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
     await orchestrator.add_agent(DataAgent("phi-3.5-mini"))
     
-    # വികസന പ്രവർത്തനം നിർവചിക്കുക
+    # Define the development task
     task = """
     Create a web application that:
     1. Analyzes user behavior data
@@ -485,7 +494,7 @@ async def software_development_workflow():
     4. Has comprehensive tests
     """
     
-    # ഏകോപിത വർക്ക്‌ഫ്ലോ നടപ്പാക്കുക
+    # Execute coordinated workflow
     result = await orchestrator.execute_workflow(
         task=task,
         workflow_type="software_development",
@@ -559,16 +568,16 @@ async def collaborative_problem_solving():
 
 ### ഏജന്റ് കോൺഫിഗറേഷൻ
 ```python
-# വ്യക്തിഗത ഏജന്റുകൾ ക്രമീകരിക്കുക
+# Configure individual agents
 agent_configs = {
     "CodeAgent": {
-        "model": "phi-4-mini",
+        "model": "qwen3-0.6b",
         "temperature": 0.3,
         "max_tokens": 2000,
         "specialization_level": "expert"
     },
     "ResearchAgent": {
-        "model": "qwen2.5-coder-0.5b",
+        "model": "qwen2.5-0.5b",
         "temperature": 0.7,
         "max_tokens": 1500,
         "research_depth": "comprehensive"
@@ -668,6 +677,6 @@ print(f"Completeness: {quality_report.completeness_score}")
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**അസൂയാ**:  
-ഈ രേഖ AI വിവർത്തന സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് വിവർത്തനം ചെയ്തതാണ്. നാം കൃത്യതയ്ക്ക് ശ്രമിച്ചിട്ടുണ്ടെങ്കിലും, സ്വയം പ്രവർത്തിക്കുന്ന വിവർത്തനങ്ങളിൽ പിശകുകൾ അല്ലെങ്കിൽ തെറ്റുകൾ ഉണ്ടാകാമെന്ന് ദയവായി ശ്രദ്ധിക്കുക. അതിന്റെ മാതൃഭാഷയിലുള്ള യഥാർത്ഥ രേഖയാണ് പ്രാമാണികമായ ഉറവിടം എന്ന് പരിഗണിക്കേണ്ടതാണ്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ വിവർത്തനം ശുപാർശ ചെയ്യപ്പെടുന്നു. ഈ വിവർത്തനം ഉപയോഗിക്കുന്നതിൽ നിന്നുണ്ടാകുന്ന ഏതെങ്കിലും തെറ്റിദ്ധാരണകൾക്കോ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കോ ഞങ്ങൾ ഉത്തരവാദികളല്ല.
+**അറിയിപ്പ്**:
+ഈ രേഖ AI പരിഭാഷാ സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് പരിഭാഷപ്പെടുത്തിയതാണ്. ഞങ്ങൾ കൃത്യതയ്ക്കായി ശ്രമിക്കുന്നുവെങ്കിലും, ഓട്ടോമേറ്റഡ് പരിഭാഷകളിൽ പിഴവുകൾ അല്ലെങ്കിൽ തെറ്റായ വിവരങ്ങൾ ഉണ്ടാകാൻ സാധ്യതയുണ്ട്. അതിന്റെ സ്വാഭാവിക ഭാഷയിലുള്ള അസൽ രേഖയാണ് പ്രാമാണികമായ ഉറവിടമായി പരിഗണിക്കേണ്ടത്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ പരിഭാഷ ശുപാർശ ചെയ്യുന്നു. ഈ പരിഭാഷ ഉപയോഗിച്ച് ഉണ്ടാകുന്ന തെറ്റിദ്ധാരണകൾ അല്ലെങ്കിൽ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കായി ഞങ്ങൾ ഉത്തരവാദികളല്ല.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

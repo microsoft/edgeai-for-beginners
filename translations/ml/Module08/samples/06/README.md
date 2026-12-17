@@ -9,26 +9,19 @@
 ```cmd
 cd Module08
 .\.venv\Scripts\activate
-REM Start whatever models you plan to route to
-foundry model run phi-4-mini
-foundry model run qwen2.5-7b
-foundry model run deepseek-r1-7b
-
 python samples\06\router.py "Explain how local-first AI improves privacy in two sentences."
 ```
 
 ## കുറിപ്പുകൾ
-- റൂട്ടർ ലളിതമായ കീവേഡ് ഹ്യൂറിസ്റ്റിക്സ് ഉപയോഗിച്ച് `general`, `reasoning`, `code` ടൂളുകൾക്കിടയിൽ തിരഞ്ഞെടുക്കുന്നു, ആരംഭത്തിൽ `/v1/models` പ്രിന്റ് ചെയ്യുന്നു.
-- പരിസ്ഥിതി വേരിയബിളുകൾ വഴി കോൺഫിഗർ ചെയ്യുക:
+- റൂട്ടർ ക്രമീകരിച്ച ഓരോ കാറ്റലോഗ് മോഡലും ലോഡ് ചെയ്യുകയും അതിന്റെ variant ID കണ്ടെത്തുകയും ഐച്ഛിക SDK വെബ് സേവനം ആരംഭിക്കുകയും ആ ID-കൾ ഉപയോഗിച്ച് അഭ്യർത്ഥനകൾ റൂട്ട് ചെയ്യുകയും ചെയ്യുന്നു.
+- പരിസ്ഥിതി വേരിയബിളുകൾ വഴി ക്രമീകരിക്കുക:
 ```cmd
-set BASE_URL=http://localhost:8000
-set API_KEY=
 REM Override models per tool
-set GENERAL_MODEL=phi-4-mini
-set REASONING_MODEL=deepseek-r1-7b
-set CODE_MODEL=qwen2.5-7b
+set GENERAL_MODEL=qwen3-0.6b
+set REASONING_MODEL=phi-3.5-mini
+set CODE_MODEL=qwen2.5-0.5b
 REM Or provide a full JSON registry
-set TOOL_REGISTRY={"general":{"model":"phi-4-mini"},"reasoning":{"model":"deepseek-r1-7b"},"code":{"model":"qwen2.5-7b"}}
+set TOOL_REGISTRY={"general":{"model":"qwen3-0.6b"},"reasoning":{"model":"phi-3.5-mini"},"code":{"model":"qwen2.5-0.5b"}}
 ```
 
 ## റഫറൻസുകൾ
@@ -38,6 +31,6 @@ set TOOL_REGISTRY={"general":{"model":"phi-4-mini"},"reasoning":{"model":"deepse
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**അസൂയാപത്രം**:  
-ഈ രേഖ AI വിവർത്തന സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് വിവർത്തനം ചെയ്തതാണ്. നാം കൃത്യതയ്ക്ക് ശ്രമിച്ചിട്ടുണ്ടെങ്കിലും, യന്ത്രം ചെയ്ത വിവർത്തനങ്ങളിൽ പിശകുകൾ അല്ലെങ്കിൽ തെറ്റുകൾ ഉണ്ടാകാമെന്ന് ദയവായി ശ്രദ്ധിക്കുക. അതിന്റെ മാതൃഭാഷയിലുള്ള യഥാർത്ഥ രേഖ അധികാരപരമായ ഉറവിടമായി കണക്കാക്കപ്പെടണം. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ വിവർത്തനം ശുപാർശ ചെയ്യപ്പെടുന്നു. ഈ വിവർത്തനം ഉപയോഗിക്കുന്നതിൽ നിന്നുണ്ടാകുന്ന ഏതെങ്കിലും തെറ്റിദ്ധാരണകൾക്കോ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കോ ഞങ്ങൾ ഉത്തരവാദികളല്ല.
+**അറിയിപ്പ്**:
+ഈ രേഖ AI പരിഭാഷാ സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് പരിഭാഷപ്പെടുത്തിയതാണ്. ഞങ്ങൾ കൃത്യതയ്ക്കായി ശ്രമിക്കുന്നുവെങ്കിലും, ഓട്ടോമേറ്റഡ് പരിഭാഷകളിൽ പിഴവുകൾ അല്ലെങ്കിൽ തെറ്റായ വിവരങ്ങൾ ഉണ്ടാകാൻ സാധ്യതയുണ്ട്. അതിന്റെ സ്വാഭാവിക ഭാഷയിലുള്ള അസൽ രേഖയാണ് പ്രാമാണികമായ ഉറവിടമായി പരിഗണിക്കേണ്ടത്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ പരിഭാഷ ശുപാർശ ചെയ്യുന്നു. ഈ പരിഭാഷ ഉപയോഗിച്ച് ഉണ്ടാകുന്ന തെറ്റിദ്ധാരണകൾ അല്ലെങ്കിൽ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കായി ഞങ്ങൾ ഉത്തരവാദികളല്ല.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

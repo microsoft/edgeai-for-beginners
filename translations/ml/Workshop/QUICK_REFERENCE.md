@@ -1,93 +1,96 @@
-# വർക്‌ഷോപ്പ് സാമ്പിളുകൾ - ക്വിക്ക് റഫറൻസ് കാർഡ്
+# വർക്ക്‌ഷോപ്പ് ഉദാഹരണങ്ങൾ - ദ്രുത റഫറൻസ് കാർഡ്
 
-**അവസാനമായി അപ്ഡേറ്റ് ചെയ്തത്**: ഒക്ടോബർ 8, 2025
+**അവസാനമായി പുതുക്കിയത്**: 2025 ഒക്ടോബർ 8
 
 ---
 
-## 🚀 ക്വിക്ക് സ്റ്റാർട്ട്
+## 🚀 ദ്രുതാരംഭം
 
 ```bash
-# 1. ഫൗണ്ട്രി ലോക്കൽ പ്രവർത്തിക്കുന്നുണ്ടെന്ന് ഉറപ്പാക്കുക
-foundry service status
-foundry model run phi-4-mini
+# 1. Ensure Foundry Local is running
+foundry server status
+foundry run qwen3-0.6b
 
-# 2. ആശ്രിതങ്ങൾ ഇൻസ്റ്റാൾ ചെയ്യുക
+# 2. Install dependencies
 pip install -r Workshop/requirements.txt
 
-# 3. ഒരു സാമ്പിൾ പ്രവർത്തിപ്പിക്കുക
+# 3. Run a sample
 cd Workshop/samples
 python -m session01.chat_bootstrap "What is edge AI?"
 ```
 
 ---
 
-## 📂 സാമ്പിൾ അവലോകനം
+## 📂 ഉദാഹരണങ്ങളുടെ അവലോകനം
 
-| സെഷൻ | സാമ്പിൾ | ഉദ്ദേശ്യം | സമയം |
+| സെഷൻ | ഉദാഹരണം | ഉദ്ദേശ്യം | സമയം |
 |---------|--------|---------|------|
-| 01 | `chat_bootstrap.py` | അടിസ്ഥാന ചാറ്റ് + സ്ട്രീമിംഗ് | ~30s |
-| 02 | `rag_pipeline.py` | എംബെഡ്ഡിംഗുകളോടുള്ള RAG | ~45s |
-| 02 | `rag_eval_ragas.py` | RAG മൂല്യനിർണ്ണയം | ~60s |
-| 03 | `benchmark_oss_models.py` | മോഡൽ ബെഞ്ച്മാർക്കിംഗ് | ~2m |
-| 04 | `model_compare.py` | SLM vs LLM | ~45s |
-| 05 | `agents_orchestrator.py` | മൾട്ടി-ഏജന്റ് സിസ്റ്റം | ~60s |
-| 06 | `models_router.py` | ഉദ്ദേശ്യ റൂട്ടിംഗ് | ~45s |
-| 06 | `models_pipeline.py` | മൾട്ടി-സ്റ്റെപ്പ് പൈപ്പ്‌ലൈൻ | ~60s |
+| 01 | `chat_bootstrap.py` | അടിസ്ഥാന ചാറ്റും സ്ട്രീമിംഗും | ~30സെ |
+| 02 | `rag_pipeline.py` | എംബെഡ്ഡിങ്ങുകളോടുകൂടിയ RAG | ~45സെ |
+| 02 | `rag_eval_ragas.py` | RAG മൂല്യനിർണയം | ~60സെ |
+| 03 | `benchmark_oss_models.py` | മോഡൽ ബെഞ്ച്മാർക്കിങ് | ~2മിനി |
+| 04 | `model_compare.py` | SLM-ഉം LLM-ഉം | ~45സെ |
+| 05 | `agents_orchestrator.py` | മൾട്ടി-ഏജന്റ് സിസ്റ്റം | ~60സെ |
+| 06 | `models_router.py` | ഇന്റന്റ് റൂട്ടിങ് | ~45സെ |
+| 06 | `models_pipeline.py` | മൾട്ടി-സ്റ്റെപ്പ് പൈപ്പ്‌ലൈൻ | ~60സെ |
 
 ---
 
 ## 🛠️ പരിസ്ഥിതി വേരിയബിളുകൾ
 
-### അനിവാര്യമായത്
+### അത്യാവശ്യമായവ
 ```bash
-# മോഡൽ തിരഞ്ഞെടുക്കുക
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+# Choose model
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
-# എന്റ്പോയിന്റ് മറികടക്കുക (ഐച്ഛികം)
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Connect to an existing service (optional)
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 
-# ടോക്കൺ ഉപയോഗം കാണിക്കുക
+# Or bind the local SDK service to a custom port
+set FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
+
+# Show token usage
 set SHOW_USAGE=1
 ```
 
-### സെഷൻ-സ്പെസിഫിക്
+### സെഷൻ-നിർദ്ദിഷ്ടം
 ```bash
-# സെഷൻ 02: RAG
+# Session 02: RAG
 set RAG_QUESTION="What is local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 
-# സെഷൻ 03: ബെഞ്ച്മാർക്കിംഗ്
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+# Session 03: Benchmarking
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 set BENCH_STREAM=1
 
-# സെഷൻ 04: താരതമ്യം
-set SLM_ALIAS=phi-4-mini
+# Session 04: Comparison
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 
-# സെഷൻ 05: ഏജന്റുകൾ
-set AGENT_MODEL_PRIMARY=phi-4-mini
+# Session 05: Agents
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_QUESTION="Why use edge AI?"
 
-# സെഷൻ 06: പൈപ്പ്‌ലൈൻ
+# Session 06: Pipeline
 set PIPELINE_TASK="Your task here"
 ```
 
 ---
 
-## ✅ സാധുതയും പരിശോധനയും
+## ✅ സാധൂകരണവും പരിശോധനയും
 
 ```bash
-# സിന്റാക്സ് மற்றும் ഇറക്കുമതികൾ സാധൂകരിക്കുക
+# Validate syntax and imports
 python scripts/validate_samples.py
 
-# പ്രത്യേക സെഷൻ സാധൂകരിക്കുക
+# Validate specific session
 python scripts/validate_samples.py --session 01
 
-# സ്മോക്ക് ടെസ്റ്റുകൾ നടത്തുക
+# Run smoke tests
 python scripts/test_samples.py --quick
 
-# വിശദമായ പരിശോധന
+# Verbose testing
 python scripts/test_samples.py --verbose
 ```
 
@@ -97,44 +100,44 @@ python scripts/test_samples.py --verbose
 
 ### കണക്ഷൻ പിശക്
 ```bash
-# ഫൗണ്ട്രി ലോക്കൽ പരിശോധിക്കുക
-foundry service status
+# Check Foundry Local
+foundry server status
 
-# ആവശ്യമെങ്കിൽ ആരംഭിക്കുക
-foundry service start
-foundry model run phi-4-mini
+# Start if needed
+foundry server start
+foundry run qwen3-0.6b
 ```
 
 ### ഇംപോർട്ട് പിശക്
 ```bash
-# നഷ്ടമായ ആശ്രിതങ്ങൾ ഇൻസ്റ്റാൾ ചെയ്യുക
-pip install sentence-transformers ragas datasets
+# Install missing dependencies
+pip install sentence-transformers ragas==0.4.4 datasets
 
-# അല്ലെങ്കിൽ എല്ലാം ഇൻസ്റ്റാൾ ചെയ്യുക
+# Or install all
 pip install -r Workshop/requirements.txt
 ```
 
 ### മോഡൽ കണ്ടെത്താനായില്ല
 ```bash
-# ലഭ്യമായ മോഡലുകൾ പട്ടികപ്പെടുത്തുക
-foundry model ls
+# List available models
+foundry model list
 
-# മോഡൽ ഡൗൺലോഡ് ചെയ്യുക
-foundry model download phi-4-mini
+# Download model
+foundry model download qwen3-0.6b
 ```
 
-### മന്ദഗതിയുള്ള പ്രകടനം
+### മന്ദഗതിയിലുള്ള പ്രകടനം
 ```bash
-# ചെറുതായ മോഡൽ ഉപയോഗിക്കുക
-set FOUNDRY_LOCAL_ALIAS=qwen2.5-0.5b
+# Use smaller model
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
-# ബെഞ്ച്മാർക്ക് റൗണ്ടുകൾ കുറയ്ക്കുക
+# Reduce benchmark rounds
 set BENCH_ROUNDS=1
 ```
 
 ---
 
-## 📖 സാധാരണ പാറ്റേണുകൾ
+## 📖 സാധാരണ മാതൃകകൾ
 
 ### അടിസ്ഥാന ചാറ്റ്
 ```python
@@ -154,7 +157,7 @@ from workshop_utils import get_client
 
 manager, client, model_id = get_client(
     alias='phi-4-mini',
-    endpoint=None  # സ്വയം കണ്ടെത്തുക
+    endpoint=None  # Auto-detect
 )
 ```
 
@@ -164,11 +167,11 @@ try:
     manager, client, model_id = get_client(alias)
 except Exception as e:
     print(f"[ERROR] Failed: {e}")
-    print("[INFO] Check: foundry service status")
+    print("[INFO] Check: foundry server status")
     sys.exit(1)
 ```
 
-### സ്ട്രീമിംഗ്
+### സ്ട്രീമിങ്
 ```python
 stream = client.chat.completions.create(
     model=model_id,
@@ -183,39 +186,40 @@ for chunk in stream:
 
 ---
 
-## 📊 മോഡൽ തിരഞ്ഞെടുപ്പ്
+## 📊 മോഡൽ തിരഞ്ഞെടുക്കൽ
 
-| മോഡൽ | വലുപ്പം | ഏറ്റവും അനുയോജ്യം | വേഗം |
+| മോഡൽ | വലുപ്പം | ഏറ്റവും അനുയോജ്യം | വേഗത |
 |-------|------|----------|-------|
 | `qwen2.5-0.5b` | 0.5B | വേഗത്തിലുള്ള വർഗ്ഗീകരണം | ⚡⚡⚡ |
 | `qwen2.5-coder-0.5b` | 0.5B | വേഗത്തിലുള്ള കോഡ് ജനറേഷൻ | ⚡⚡⚡ |
-| `gemma-2-2b` | 2B | സൃഷ്ടിപരമായ എഴുത്ത് | ⚡⚡ |
-| `phi-3.5-mini` | 3.5B | കോഡ്, റിഫാക്ടറിംഗ് | ⚡⚡ |
-| `phi-4-mini` | 4B | പൊതുവായ, സംഗ്രഹം | ⚡⚡ |
-| `qwen2.5-7b` | 7B | സങ്കീർണ്ണമായ തർക്കം | ⚡ |
+| `qwen3-1.7b` | 1.7B | സൃഷ്ടിപരമായ എഴുത്ത് | ⚡⚡ |
+| `phi-3.5-mini` | 3.5B | കോഡ്, റീഫാക്ടറിങ് | ⚡⚡ |
+| `qwen3-0.6b` | 0.6B | പൊതുവായ ഉപയോഗം, സംഗ്രഹം | ⚡⚡⚡ |
+| `phi-4-mini` | 4B | പൊതുവായ ഉപയോഗം, സംഗ്രഹം | ⚡⚡ |
+| `qwen2.5-7b` | 7B | സങ്കീർണ്ണമായ യുക്തിവിചാരം | ⚡ |
 
 ---
 
 ## 🔗 വിഭവങ്ങൾ
 
-- **SDK ഡോക്സ്**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
-- **ക്വിക്ക് റഫർ**: `Workshop/FOUNDRY_SDK_QUICKREF.md`
+- **SDK ഡോക്യുമെന്റേഷൻ**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **ദ്രുത റഫറൻസ്**: `Workshop/FOUNDRY_SDK_QUICKREF.md`
 
 ---
 
-## 💡 ടിപ്പുകൾ
+## 💡 നുറുങ്ങുകൾ
 
-1. **ക്ലയന്റുകൾ കാഷെ ചെയ്യുക**: `workshop_utils` നിങ്ങളുടെ വേണ്ടി കാഷെ ചെയ്യുന്നു
-2. **ചെറിയ മോഡലുകൾ ഉപയോഗിക്കുക**: ടെസ്റ്റിംഗിന് `qwen2.5-0.5b` ഉപയോഗിച്ച് തുടങ്ങുക
-3. **ഉപയോഗം സ്റ്റാറ്റ്സ് സജീവമാക്കുക**: ടോക്കണുകൾ ട്രാക്ക് ചെയ്യാൻ `SHOW_USAGE=1` സജ്ജമാക്കുക
-4. **ബാച്ച് പ്രോസസ്സിംഗ്**: ഒന്നിലധികം പ്രോംപ്റ്റുകൾ പരമ്പരാഗതമായി പ്രോസസ് ചെയ്യുക
-5. **max_tokens കുറയ്ക്കുക**: വേഗത്തിലുള്ള പ്രതികരണങ്ങൾക്ക് ലാറ്റൻസി കുറയ്ക്കുന്നു
+1. **ക്ലയന്റുകൾ കാഷെ ചെയ്യുക**: `workshop_utils` നിങ്ങൾക്കായി കാഷെ ചെയ്യും
+2. **ചെറിയ മോഡലുകൾ ഉപയോഗിക്കുക**: ഇതുപയോഗിച്ച് തുടങ്ങുക `qwen3-0.6b` പരിശോധനയ്ക്കായി
+3. **ഉപയോഗ സ്ഥിതിവിവരക്കണക്കുകൾ പ്രവർത്തനക്ഷമമാക്കുക**: സജ്ജമാക്കുക `SHOW_USAGE=1` ടോക്കണുകൾ നിരീക്ഷിക്കാൻ
+4. **ബാച്ച് പ്രോസസ്സിങ്**: ഒന്നിലധികം പ്രോംപ്റ്റുകൾ തുടർച്ചയായി പ്രോസസ്സ് ചെയ്യുക
+5. **കുറയ്ക്കുക max_tokens**: പെട്ടെന്നുള്ള പ്രതികരണങ്ങൾക്കായി ലേറ്റൻസി കുറയ്ക്കുന്നു
 
 ---
 
-## 🎯 സാമ്പിൾ വർക്ക്‌ഫ്ലോകൾ
+## 🎯 ഉദാഹരണ പ്രവർത്തനക്രമങ്ങൾ
 
-### എല്ലാം ടെസ്റ്റ് ചെയ്യുക
+### എല്ലാം പരിശോധിക്കുക
 ```bash
 python scripts/validate_samples.py
 python scripts/test_samples.py --quick
@@ -224,7 +228,7 @@ python scripts/test_samples.py --quick
 ### മോഡലുകൾ ബെഞ്ച്മാർക്ക് ചെയ്യുക
 ```bash
 cd samples
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 python -m session03.benchmark_oss_models
 ```
@@ -245,18 +249,18 @@ python -m session05.agents_orchestrator
 
 ---
 
-**ക്വിക്ക് സഹായം**: `samples` ഡയറക്ടറിയിൽ നിന്ന് ഏതെങ്കിലും സാമ്പിൾ `--help` ഓപ്ഷനോടെ റൺ ചെയ്യുക അല്ലെങ്കിൽ ഡോക്സ്ട്രിംഗ് പരിശോധിക്കുക:
+**ദ്രുത സഹായം**: ഏതെങ്കിലും ഉദാഹരണം പ്രവർത്തിപ്പിക്കുക `--help` എന്നതിൽ നിന്ന് `samples` ഡയറക്ടറിയിൽ നിന്ന്, അല്ലെങ്കിൽ ഡോക്‌സ്ട്രിങ് പരിശോധിക്കുക:
 ```bash
 python -c "import session01.chat_bootstrap; help(session01.chat_bootstrap)"
 ```
 
 ---
 
-**എല്ലാ സാമ്പിളുകളും ഒക്ടോബർ 2025-ൽ ഫൗണ്ട്രി ലോക്കൽ SDK മികച്ച പ്രാക്ടീസുകളോടെ അപ്ഡേറ്റ് ചെയ്തിരിക്കുന്നു** ✨
+**Foundry Local SDK-യുടെ മികച്ച രീതികൾ ഉൾപ്പെടുത്തി എല്ലാ ഉദാഹരണങ്ങളും 2025 ഒക്ടോബറിൽ പുതുക്കി** ✨
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**അസൂയാപത്രം**:  
-ഈ രേഖ AI വിവർത്തന സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് വിവർത്തനം ചെയ്തതാണ്. നാം കൃത്യതയ്ക്ക് ശ്രമിച്ചിട്ടുണ്ടെങ്കിലും, യന്ത്രം ചെയ്ത വിവർത്തനങ്ങളിൽ പിശകുകൾ അല്ലെങ്കിൽ തെറ്റുകൾ ഉണ്ടാകാമെന്ന് ദയവായി ശ്രദ്ധിക്കുക. അതിന്റെ മാതൃഭാഷയിലുള്ള യഥാർത്ഥ രേഖ അധികാരപരമായ ഉറവിടമായി കണക്കാക്കണം. നിർണായക വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ വിവർത്തനം ശുപാർശ ചെയ്യപ്പെടുന്നു. ഈ വിവർത്തനം ഉപയോഗിക്കുന്നതിൽ നിന്നുണ്ടാകുന്ന ഏതെങ്കിലും തെറ്റിദ്ധാരണകൾക്കോ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കോ ഞങ്ങൾ ഉത്തരവാദികളല്ല.
+**അറിയിപ്പ്**:
+ഈ രേഖ AI പരിഭാഷാ സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് പരിഭാഷപ്പെടുത്തിയതാണ്. ഞങ്ങൾ കൃത്യതയ്ക്കായി ശ്രമിക്കുന്നുവെങ്കിലും, ഓട്ടോമേറ്റഡ് പരിഭാഷകളിൽ പിഴവുകൾ അല്ലെങ്കിൽ തെറ്റായ വിവരങ്ങൾ ഉണ്ടാകാൻ സാധ്യതയുണ്ട്. അതിന്റെ സ്വാഭാവിക ഭാഷയിലുള്ള അസൽ രേഖയാണ് പ്രാമാണികമായ ഉറവിടമായി പരിഗണിക്കേണ്ടത്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ പരിഭാഷ ശുപാർശ ചെയ്യുന്നു. ഈ പരിഭാഷ ഉപയോഗിച്ച് ഉണ്ടാകുന്ന തെറ്റിദ്ധാരണകൾ അല്ലെങ്കിൽ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കായി ഞങ്ങൾ ഉത്തരവാദികളല്ല.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -14,18 +14,18 @@
 
 ## ಪೂರ್ವಾಪೇಕ್ಷಿತಗಳು
 
-- ಸೆಷನ್‌ಗಳು 1–3 ಪೂರ್ಣಗೊಂಡಿವೆ
-- `chainlit` ಸ್ಥಾಪಿಸಲಾಗಿದೆ (Module08 ಗಾಗಿ `requirements.txt` ನಲ್ಲಿ ಈಗಾಗಲೇ ಇದೆ)
-- WebGPU-ಸಮರ್ಥ ಬ್ರೌಸರ್ (Edge / Chrome ಇತ್ತೀಚಿನ ಆವೃತ್ತಿ Windows 11 ನಲ್ಲಿ)
-- Foundry Local ಚಾಲನೆಯಲ್ಲಿದೆ (`foundry service status`)
+- ಅಧಿವೇಶನಗಳು 1–3 ಪೂರ್ಣಗೊಂಡಿವೆ
+- `chainlit` ಸ್ಥಾಪಿಸಲಾಗಿದೆ (ಈಗಾಗಲೇ ಇದೆ `requirements.txt` Module08 ಗಾಗಿ)
+- WebGPU ಸಾಮರ್ಥ್ಯವಿರುವ ಬ್ರೌಸರ್ (Edge / Windows 11 ನಲ್ಲಿ ಇತ್ತೀಚಿನ Chrome)
+- Foundry Local ಚಾಲನೆಯಲ್ಲಿದೆ (`foundry server status`)
 
 ### ಕ್ರಾಸ್-ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಟಿಪ್ಪಣಿಗಳು
 
 Windows ಮುಖ್ಯ ಗುರಿ ಪರಿಸರವಾಗಿಯೇ ಉಳಿದಿದೆ. macOS ಡೆವಲಪರ್‌ಗಳಿಗೆ ಸ್ಥಳೀಯ ಬೈನರಿಗಳನ್ನು ಕಾಯುತ್ತಿರುವವರಿಗೆ:  
-1. Windows 11 VM (Parallels / UTM) ಅಥವಾ ದೂರಸ್ಥ Windows ವರ್ಕ್‌ಸ್ಟೇಷನ್‌ನಲ್ಲಿ Foundry Local ಅನ್ನು ಚಾಲನೆ ಮಾಡಿ.  
-2. ಸೇವೆಯನ್ನು (ಡೀಫಾಲ್ಟ್ ಪೋರ್ಟ್ 5273) ಬಹಿರಂಗಗೊಳಿಸಿ ಮತ್ತು macOS ನಲ್ಲಿ ಸೆಟ್ ಮಾಡಿ:  
+1. Windows 11 VM ನಲ್ಲಿ Foundry Local ಅನ್ನು ರನ್ ಮಾಡಿ (Parallels / UTM) ಅಥವಾ ದೂರಸ್ಥ Windows ಕಾರ್ಯಸ್ಥಳ.
+2. ಸೇವೆಯನ್ನು ವಿಶ್ವಾಸಾರ್ಹ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿ ಮಾತ್ರ ಬಹಿರಂಗಪಡಿಸಿ, ಇವರಿಂದ ತೋರಿಸಲಾದ URL ಅನ್ನು ಬಳಸಿ `foundry server status`, ಮತ್ತು macOS ನಲ್ಲಿ ಎಂಡ್‌ಪಾಯಿಂಟ್ ಹೊಂದಿಸಿ:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 3. ಹಿಂದಿನ ಸೆಷನ್‌ಗಳಂತೆ Python ವರ್ಚುವಲ್ ಪರಿಸರದ ಹಂತಗಳನ್ನು ಬಳಸಿ.
 
@@ -39,18 +39,18 @@ pip install chainlit
 ### 1. Phi (SLM) ಮತ್ತು GPT-OSS-20B (LLM) ಹೋಲಿಕೆ (6 ನಿಮಿಷ)
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run gpt-oss-20b
+foundry run phi-4-mini
+foundry run gpt-oss-20b
 
-# ವೇಗದ ಸಾಮರ್ಥ್ಯ ಪರೀಕ್ಷೆಗಳು (ಒಂದು ಬಾರಿ, ಅಸಂವಾದಾತ್ಮಕ)
-foundry model run phi-4-mini   --prompt "Summarize retrieval augmented generation in 2 sentences."
-foundry model run gpt-oss-20b --prompt "Summarize retrieval augmented generation in 2 sentences."
+# Quick capability probes (one-shot non-interactive)
+foundry complete phi-4-mini "Summarize retrieval augmented generation in 2 sentences."
+foundry complete gpt-oss-20b "Summarize retrieval augmented generation in 2 sentences."
 
-# ಮೂಲ ಟೋಕನ್ / ವಿಳಂಬ ಪರೀಕ್ಷೆ (ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಕೆಲವು ಬಾರಿ ಪುನರಾವರ್ತನೆ ಮಾಡಿ)
-foundry model run phi-4-mini   --prompt "List 5 creative IoT edge AI ideas."
-foundry model run gpt-oss-20b --prompt "List 5 creative IoT edge AI ideas."
+# Basic token / latency test (repeat a few times for intuition)
+foundry complete phi-4-mini "List 5 creative IoT edge AI ideas."
+foundry complete gpt-oss-20b "List 5 creative IoT edge AI ideas."
 ```
-  
+
 ಪ್ರತಿಕ್ರಿಯೆಯ ಆಳ, ವಾಸ್ತವಿಕತೆ, ಶೈಲಿಯ ವೈವಿಧ್ಯತೆ, ವಿಳಂಬವನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ.
 
 GPU ಸಕ್ರಿಯಗೊಳಿಸಿದ ನಂತರ ಮತ್ತು CPU-ಮಾತ್ರದ ನಂತರ throughput ಬದಲಾವಣೆಗಳನ್ನು ಗಮನಿಸಿ.
@@ -79,10 +79,10 @@ GPU ಸಕ್ರಿಯಗೊಳಿಸಿದ ನಂತರ ಮತ್ತು CPU-ಮ
       if(!p) return;
       document.getElementById('out').textContent = 'Running (simulated)...';
       // Placeholder: in a real implementation you'd call into a WASM/WebGPU pipeline or local gateway endpoint.
-      const resp = await fetch('http://localhost:5273/v1/chat/completions', {
+      const resp = await fetch('http://localhost:<port>/v1/chat/completions', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: 'phi-4-mini',
+          model: 'qwen3-0.6b-generic-cpu:4',
           messages: [ { role: 'user', content: p } ],
           max_tokens: 200, temperature: 0.5
         })
@@ -97,7 +97,7 @@ GPU ಸಕ್ರಿಯಗೊಳಿಸಿದ ನಂತರ ಮತ್ತು CPU-ಮ
 </body>
 </html>
 ```
-  
+
 ಫೈಲ್ ಅನ್ನು ಬ್ರೌಸರ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ; ಕಡಿಮೆ ವಿಳಂಬದ ಸ್ಥಳೀಯ ರೌಂಡ್‌ಟ್ರಿಪ್ ಅನ್ನು ಗಮನಿಸಿ.
 
 ### 4. Chainlit RAG ಚಾಟ್ ಅಪ್ಲಿಕೇಶನ್ (7 ನಿಮಿಷ)
@@ -108,6 +108,7 @@ GPU ಸಕ್ರಿಯಗೊಳಿಸಿದ ನಂತರ ಮತ್ತು CPU-ಮ
 #!/usr/bin/env python3
 """Chainlit RAG demo using Foundry Local SLM as backend."""
 import chainlit as cl
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
 DOCS = [
@@ -116,10 +117,26 @@ DOCS = [
   "SLMs provide efficiency advantages on constrained hardware."  
 ]
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+FoundryLocalManager.initialize(
+    Configuration(
+        app_name="edgeai-workshop-session04",
+        web=Configuration.WebService(urls="http://127.0.0.1:0"),
+    )
+)
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise ValueError("Model 'qwen3-0.6b' was not found in the Foundry Local catalog")
+model.download()
+model.load()
+manager.start_web_service()
+client = OpenAI(
+    base_url=f"{manager.urls[0].rstrip('/')}/v1",
+    api_key="none",
+)
 
 def build_context(query: str):
-    # ಸರಳ ಲೆಕ್ಸಿಕಲ್ ಅಂಕೆಮಾಪನ
+    # Naive lexical scoring
     scored = sorted(DOCS, key=lambda d: sum(w in d.lower() for w in query.lower().split()), reverse=True)
     return "\n".join(scored[:2])
 
@@ -127,7 +144,7 @@ def build_context(query: str):
 async def main(message: cl.Message):
     ctx = build_context(message.content)
     resp = client.chat.completions.create(
-        model="phi-4-mini",
+        model=model.id,
         messages=[
             {"role": "system", "content": "Answer using ONLY the provided context. If insufficient, say so."},
             {"role": "user", "content": f"Context:\n{ctx}\n\nQuestion: {message.content}"}
@@ -137,13 +154,13 @@ async def main(message: cl.Message):
     )
     await cl.Message(content=resp.choices[0].message.content).send()
 ```
-  
+
 ನಡೆಗೊಳಿಸಿ:
 
 ```powershell
 chainlit run samples/04-cutting-edge/chainlit_app.py -w
 ```
-  
+
 ### 5. ಸ್ಟಾರ್ಟರ್ ಪ್ರಾಜೆಕ್ಟ್: `04-webgpu-inference` ಅನ್ನು ಹೊಂದಿಸಿ (6 ನಿಮಿಷ)
 
 ವಿತರಣಾ ವಿಷಯಗಳು:  
@@ -173,7 +190,7 @@ foundry model list
 #   set BENCH_MODELS=phi-4-mini,gpt-oss-20b
 #   python -m session03.benchmark_oss_models
 ```
-  
+
 ## ಸಮಸ್ಯೆ ಪರಿಹಾರ
 
 | ಲಕ್ಷಣ | ಕಾರಣ | ಕ್ರಮ |
@@ -212,7 +229,7 @@ DOCS = [
   "SLMs provide efficiency advantages on constrained hardware."
 ]
 ```
-  
+
 ### ಸಂಯುಕ್ತ ಡ್ರಾಫ್ಟ್→ಸುಧಾರಣೆ ಪ್ರಕ್ರಿಯೆ (ಅರ್ಧಸತ್ಯ)  
 ```python
 draft, _ = chat_once('phi-4-mini', messages=[{"role":"user","content":prompt}], max_tokens=280)
@@ -221,7 +238,7 @@ if len(draft) < 600:  # heuristic: ದೀರ್ಘ ಬ್ರೀಫ್ಗಳು �
 else:
     final, _ = chat_once('gpt-oss-20b', messages=[{"role":"user","content":f"Refine and polish:\n{draft}"}], max_tokens=220)
 ```
-  
+
 ಮಿಶ್ರ ಸರಾಸರಿ ವೆಚ್ಚವನ್ನು ವರದಿ ಮಾಡಲು ಎರಡೂ ವಿಳಂಬ ಘಟಕಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ.
 
 ### ಐಚ್ಛಿಕ ಸುಧಾರಣೆಗಳು
@@ -245,7 +262,7 @@ else:
 draft, _ = chat_once('phi-4-mini', messages=[{"role":"user","content":task}], max_tokens=300, temperature=0.4)
 refine, _ = chat_once('gpt-oss-20b', messages=[{"role":"user","content":f"Improve clarity but keep facts:\n{draft}"}], max_tokens=220, temperature=0.3)
 ```
-  
+
 #### ವಿಳಂಬ ವಿಭಜನೆ ರೇಖಾಚಿತ್ರ
 
 ```python
@@ -256,12 +273,12 @@ t1 = time.time(); text,_ = chat_once(alias, messages=msgs, max_tokens=180)
 full_ms = (time.time()-t1)*1000
 print({"prep_ms": prep_ms, "full_gen_ms": full_ms})
 ```
-  
+
 ನ್ಯಾಯಸಮ್ಮತ ಹೋಲಿಕೆಗಾಗಿ ಮಾದರಿಗಳಾದ್ಯಂತ ಸತತ ಅಳತೆ ಸೌಲಭ್ಯವನ್ನು ಬಳಸಿ.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ಅಸ್ವೀಕರಣ**:  
-ಈ ದಸ್ತಾವೇಜು AI ಅನುವಾದ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ನಿಖರತೆಯಿಗಾಗಿ ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ದೋಷಗಳು ಅಥವಾ ತಪ್ಪುಗಳು ಇರಬಹುದು ಎಂದು ದಯವಿಟ್ಟು ಗಮನಿಸಿ. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಸ್ತಾವೇಜನ್ನು ಅಧಿಕೃತ ಮೂಲವಾಗಿ ಪರಿಗಣಿಸಬೇಕು. ಮಹತ್ವದ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದ ಬಳಕೆಯಿಂದ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವಿಕೆ ಅಥವಾ ತಪ್ಪು ವಿವರಣೆಗಳಿಗೆ ನಾವು ಹೊಣೆಗಾರರಾಗುವುದಿಲ್ಲ.
+**ಅಸ್ವೀಕಾರ**:
+ಈ ದಸ್ತಾವೇಜು AI ಅನುವಾದ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ನಿಖರತೆಯನ್ನು ಸಾಧಿಸಲು ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ದಯವಿಟ್ಟು ಗಮನಿಸಿ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ದೋಷಗಳು ಅಥವಾ ಅಸಡ್ಡೆಗಳು ಇರಬಹುದು. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಸ್ತಾವೇಜು ಪ್ರಾಮಾಣಿಕ ಮೂಲವೆಂದು ಪರಿಗಣಿಸಬೇಕು. ಪ್ರಮುಖ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದವನ್ನು ಬಳಸುವ ಮೂಲಕ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪು ಅರ್ಥಗಳ ಅಥವಾ ತಪ್ಪು ವ್ಯಾಖ್ಯಾನಗಳ ಬಗ್ಗೆ ನಾವು ಹೊಣೆಗಾರರಲ್ಲ.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

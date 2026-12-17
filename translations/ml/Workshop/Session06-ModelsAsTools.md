@@ -15,7 +15,7 @@
 ## മുൻകൂട്ടി ആവശ്യങ്ങൾ
 
 - സെഷനുകൾ 1–5 പൂർത്തിയായി
-- നിരവധി ലോക്കൽ മോഡലുകൾ കാഷ് ചെയ്തിട്ടുണ്ട് (ഉദാ., `phi-4-mini`, `deepseek-coder-1.3b`, `qwen2.5-0.5b`)
+- ഒന്നിലധികം പ്രാദേശിക മോഡലുകൾ കാഷെയിൽ സൂക്ഷിച്ചു (ഉദാഹരണത്തിന്, `phi-4-mini`, `qwen2.5-coder-0.5b`, `qwen2.5-0.5b`)
 
 ### ക്രോസ്-പ്ലാറ്റ്ഫോം പരിസ്ഥിതി സ്നിപ്പറ്റ്
 
@@ -24,22 +24,22 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
-  
+
 macOS / Linux:  
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
-  
+
 macOS-ൽ നിന്ന് റിമോട്ട്/VM സർവീസ് ആക്‌സസ്:  
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-  
+
 ## ഡെമോ ഫ്ലോ (30 മിനിറ്റ്)
 
 ### 1. ടൂൾ ശേഷി പ്രഖ്യാപനം (5 മിനിറ്റ്)
@@ -52,7 +52,7 @@ CATALOG = {
     "capabilities": ["general", "reasoning", "summarize"],
     "priority": 2
   },
-  "deepseek-coder-1.3b": {
+  "qwen2.5-coder-0.5b": {
     "capabilities": ["code", "refactor", "explain_code"],
     "priority": 1
   },
@@ -62,7 +62,7 @@ CATALOG = {
   }
 }
 ```
-  
+
 ### 2. ഉദ്ദേശ്യ കണ്ടെത്തൽ & റൂട്ടിംഗ് (8 മിനിറ്റ്)
 
 `samples/06-tools/router.py` സൃഷ്ടിക്കുക:  
@@ -74,7 +74,7 @@ from openai import OpenAI
 from models_catalog import CATALOG
 import re
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 INTENT_RULES = [
   (re.compile(r"code|function|refactor|bug|optimi", re.I), "code"),
@@ -89,26 +89,39 @@ def detect_intent(prompt: str) -> str:
     return "general"
 
 def select_model(intent: str) -> str:
-    # സ്കോർ കാറ്റലോഗ്: കഴിവ് പൊരുത്തം ആദ്യം, പിന്നീട് മുൻഗണന
+    # Score catalog: capability match first, then priority
     scored = []
     for name, meta in CATALOG.items():
         caps = meta["capabilities"]
         match = intent in caps
         scored.append((name, match, meta["priority"]))
-    # ക്രമീകരിക്കുക: പൊരുത്തം സത്യം ആദ്യം, പിന്നീട് ഏറ്റവും കുറഞ്ഞ മുൻഗണന മൂല്യം
+    # Sort: match True first, then lowest priority value
     scored.sort(key=lambda t: (not t[1], t[2]))
     return scored[0][0]
 
 def run(prompt: str):
     intent = detect_intent(prompt)
     model = select_model(intent)
+    messages = [{"role": "user", "content": prompt}]
+    max_tokens = 400
+    if "qwen3" in model.casefold():
+        # Ask Qwen3 for a direct answer and leave room for visible text.
+        messages[0]["content"] += "\n/no_think"
+        max_tokens = max(max_tokens, 512)
+
     resp = client.chat.completions.create(
         model=model,
-        messages=[{"role": "user", "content": prompt}],
-        max_tokens=400,
+        messages=messages,
+        max_tokens=max_tokens,
         temperature=0.5
     )
-    return {"intent": intent, "model": model, "output": resp.choices[0].message.content}
+    choice = resp.choices[0]
+    output = choice.message.content or ""
+    if choice.finish_reason == "length":
+        print("[WARN] The response may be incomplete because it reached its output limit.")
+    elif not output.strip():
+        print("[WARN] The model returned no visible answer.")
+    return {"intent": intent, "model": model, "output": output}
 
 if __name__ == "__main__":
     tests = [
@@ -120,7 +133,7 @@ if __name__ == "__main__":
         r = run(t)
         print(f"Prompt: {t}\nModel: {r['model']} (intent={r['intent']})\nOutput: {r['output'][:160]}...\n")
 ```
-  
+
 ### 3. മൾട്ടി-സ്റ്റെപ്പ് ടാസ്‌ക് ചെയിനിംഗ് (7 മിനിറ്റ്)
 
 `samples/06-tools/pipeline.py` സൃഷ്ടിക്കുക:  
@@ -131,7 +144,7 @@ if __name__ == "__main__":
 from openai import OpenAI
 from router import detect_intent, select_model
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def chat(model, content, temp=0.4):
     r = client.chat.completions.create(
@@ -162,7 +175,7 @@ if __name__ == '__main__':
     print("PLAN:\n", result['plan'])
     print("FINAL:\n", result['final'][:400])
 ```
-  
+
 ### 4. സ്റ്റാർട്ടർ പ്രോജക്ട്: `06-models-as-tools` അനുയോജിപ്പിക്കുക (5 മിനിറ്റ്)
 
 ഉന്നതീകരണങ്ങൾ:  
@@ -184,21 +197,21 @@ if __name__ == '__main__':
 ## സാധുത പരിശോധന പട്ടിക
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run deepseek-coder-1.3b
+foundry run phi-4-mini
+foundry run qwen2.5-coder-0.5b
 python samples/06-tools/router.py
 python samples/06-tools/pipeline.py
 ```
-  
+
 ഉദ്ദേശ്യ അടിസ്ഥാനമാക്കിയ മോഡൽ തിരഞ്ഞെടുപ്പും അന്തിമ മെച്ചപ്പെടുത്തിയ ഔട്ട്പുട്ടും പ്രതീക്ഷിക്കുക.
 
 ## പ്രശ്നപരിഹാരം
 
 | പ്രശ്നം | കാരണം | പരിഹാരം |
 |---------|-------|-----|
-| എല്ലാ ടാസ്കുകളും ഒരേ മോഡലിലേക്ക് റൂട്ടുചെയ്യുന്നു | ദുർബലമായ നിയമങ്ങൾ | INTENT_RULES regex സെറ്റ് സമ്പന്നമാക്കുക |
-| പൈപ്പ്‌ലൈൻ മധ്യത്തിൽ പരാജയപ്പെടുന്നു | മോഡൽ ലോഡ് ചെയ്തിട്ടില്ല | `foundry model run <model>` ഓടിക്കുക |
-| ഔട്ട്പുട്ട് ഏകോപനം കുറവ് | മെച്ചപ്പെടുത്തൽ ഘട്ടം ഇല്ല | സംഗ്രഹം/സാധുത പരിശോധന പാസ് ചേർക്കുക |
+| എല്ലാ ജോലികളും ഒരേ മോഡലിലേക്ക് അയയ്ക്കുന്നു | ദുർബലമായ നിയമങ്ങൾ | മെച്ചപ്പെടുത്തുക INTENT_RULES regex സെറ്റ് |
+| പൈപ്പ്‌ലൈൻ ഒരു ഘട്ടത്തിനിടയിൽ പരാജയപ്പെടുന്നു | മോഡൽ ലോഡ് ചെയ്തിട്ടില്ല | നടത്തുക `foundry run <model>` |
+| ഔട്ട്‌പുട്ടിന്റെ ഏകോപനം കുറവ് | പരിഷ്‌കരണ ഘട്ടമില്ല | സംഗ്രഹീകരണം ചേർക്കുക/സാധൂകരണ ഘട്ടം |
 
 ## റഫറൻസുകൾ
 
@@ -225,11 +238,11 @@ python samples/06-tools/pipeline.py
 ```python
 CATALOG = {
     "phi-4-mini": {"capabilities": ["general", "summarize"], "priority": 2},
-    "deepseek-coder-1.3b": {"capabilities": ["code", "refactor"], "priority": 1},
+    "qwen2.5-coder-0.5b": {"capabilities": ["code", "refactor"], "priority": 1},
     "qwen2.5-0.5b": {"capabilities": ["classification", "fast"], "priority": 3}
 }
 ```
-  
+
 ### ഉദാഹരണ ടെസ്റ്റ് പ്രോംപ്റ്റുകൾ  
 ```json
 [
@@ -239,7 +252,7 @@ CATALOG = {
     "Generate a refactored version of a slow Python loop and summarize performance gains."
 ]
 ```
-  
+
 ### ട്രേസ് വിപുലീകരണം (ഐച്ഛികം)  
 `models_pipeline.py`-ക്കായി ഓരോ ഘട്ടത്തിനും ട്രേസ് JSON ലൈനുകൾ ചേർക്കുക:  
 ```python
@@ -251,7 +264,7 @@ trace.append({
     "tokens": getattr(usage,'total_tokens',None)
 })
 ```
-  
+
 ### ഉയർത്തൽ ഹ്യൂറിസ്റ്റിക് (ആലോചന)  
 പ്ലാനിൽ "optimize", "security" പോലുള്ള കീവേഡുകൾ ഉണ്ടെങ്കിൽ അല്ലെങ്കിൽ ഘട്ടം 280 അക്ഷരങ്ങൾക്കു മുകളിൽ ആണെങ്കിൽ → ആ ഘട്ടത്തിന് മാത്രം വലിയ മോഡലിലേക്ക് (ഉദാ., `gpt-oss-20b`) ഉയർത്തുക.
 
@@ -281,7 +294,7 @@ trace.append({
   "tokens": getattr(usage,'total_tokens',None)
 })
 ```
-  
+
 #### അനുകൂല ഉയർത്തൽ സ്കെച്ച്
 
 ```python
@@ -289,7 +302,7 @@ if len(prompt) > 280 or 'compliance' in prompt.lower():
     # ലഭ്യമായെങ്കിൽ വലിയ കാരണമാറ്റ് മോഡലിലേക്ക് ഉയർത്തുക
     alias = 'gpt-oss-20b'
 ```
-  
+
 #### മോഡൽ കാറ്റലോഗ് ഹോട്ട് റീലോഡ്
 
 ```python
@@ -308,6 +321,6 @@ def get_catalog():
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**അസൂയാ**:  
-ഈ രേഖ AI വിവർത്തന സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് വിവർത്തനം ചെയ്തതാണ്. നാം കൃത്യതയ്ക്ക് ശ്രമിച്ചെങ്കിലും, സ്വയം പ്രവർത്തിക്കുന്ന വിവർത്തനങ്ങളിൽ പിശകുകൾ അല്ലെങ്കിൽ തെറ്റുകൾ ഉണ്ടാകാമെന്ന് ദയവായി ശ്രദ്ധിക്കുക. അതിന്റെ മാതൃഭാഷയിലുള്ള യഥാർത്ഥ രേഖ അധികാരപരമായ ഉറവിടമായി കണക്കാക്കണം. നിർണായക വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ വിവർത്തനം ശുപാർശ ചെയ്യപ്പെടുന്നു. ഈ വിവർത്തനം ഉപയോഗിക്കുന്നതിൽ നിന്നുണ്ടാകുന്ന ഏതെങ്കിലും തെറ്റിദ്ധാരണകൾക്കോ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കോ ഞങ്ങൾ ഉത്തരവാദികളല്ല.
+**അറിയിപ്പ്**:
+ഈ രേഖ AI പരിഭാഷാ സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് പരിഭാഷപ്പെടുത്തിയതാണ്. ഞങ്ങൾ കൃത്യതയ്ക്കായി ശ്രമിക്കുന്നുവെങ്കിലും, ഓട്ടോമേറ്റഡ് പരിഭാഷകളിൽ പിഴവുകൾ അല്ലെങ്കിൽ തെറ്റായ വിവരങ്ങൾ ഉണ്ടാകാൻ സാധ്യതയുണ്ട്. അതിന്റെ സ്വാഭാവിക ഭാഷയിലുള്ള അസൽ രേഖയാണ് പ്രാമാണികമായ ഉറവിടമായി പരിഗണിക്കേണ്ടത്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ പരിഭാഷ ശുപാർശ ചെയ്യുന്നു. ഈ പരിഭാഷ ഉപയോഗിച്ച് ഉണ്ടാകുന്ന തെറ്റിദ്ധാരണകൾ അല്ലെങ്കിൽ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കായി ഞങ്ങൾ ഉത്തരവാദികളല്ല.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -27,50 +27,49 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
-  
+
 macOS / Linux:  
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
-```
-  
-macOS-ൽ നിന്ന് Windows ഹോസ്റ്റ് സർവീസിനെതിരെ ബെഞ്ച്മാർക്ക് ചെയ്യുമ്പോൾ, സജ്ജമാക്കുക:  
-```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
+macOS-ൽ നിന്ന് Windows ഹോസ്റ്റ് സർവീസിനെതിരെ ബെഞ്ച്മാർക്ക് ചെയ്യുമ്പോൾ, സജ്ജമാക്കുക:  
+```bash
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
+```
 
 ## ഡെമോ ഫ്ലോ (30 മിനിറ്റ്)
 
 ### 1. CLI വഴി Hugging Face മോഡലുകൾ ലോഡ് ചെയ്യുക (8 മിനിറ്റ്)
 
 ```powershell
-# പട്ടിക കാറ്റലോഗ് എൻട്രികൾ (ആവശ്യമായാൽ കൈയോടെ ഫിൽട്ടർ ചെയ്യുക)
+# List catalog entries (filter manually if needed)
 foundry model list
 
-# താരതമ്യ ലക്ഷ്യങ്ങളുടെ ഒരു സെറ്റ് ഡൗൺലോഡ് ചെയ്യുക
-foundry model download mistral-7b
-foundry model download gemma-2-2b
+# Download a set of comparison targets
+foundry model download mistral-7b-v0.2
+foundry model download qwen3-1.7b
 foundry model download qwen2.5-0.5b
 
-# കാഷെ സ്ഥിരീകരിക്കുക
+# Verify cache
 foundry cache list
 ```
-  
+
 ### 2. ഓടിക്കുക & ക്വിക്ക് പ്രോബിംഗ് (5 മിനിറ്റ്)
 
 ```powershell
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-0.5b --prompt "List three benefits of local inference."
+foundry run qwen2.5-0.5b
+foundry complete qwen2.5-0.5b "List three benefits of local inference."
 
-foundry model run mistral-7b
-foundry model run mistral-7b --prompt "Explain retrieval augmented generation in one paragraph."
+foundry run mistral-7b-v0.2
+foundry complete mistral-7b-v0.2 "Explain retrieval augmented generation in one paragraph."
 ```
-  
+
 ### 3. ബെഞ്ച്മാർക്ക് സ്ക്രിപ്റ്റ് (8 മിനിറ്റ്)
 
 `samples/03-oss-models/benchmark_models.py` സൃഷ്ടിക്കുക:
@@ -87,14 +86,14 @@ from openai import OpenAI
 
 MODELS = [
     "qwen2.5-0.5b",
-    "gemma-2-2b",
-    "mistral-7b",
+    "qwen3-1.7b",
+    "mistral-7b-v0.2",
 ]
 
 PROMPT = "Explain the principle of retrieval augmented generation in 2 sentences."
 ROUNDS = 3
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def run_round(model: str):
     start = time.time()
@@ -136,13 +135,13 @@ def main():
 if __name__ == "__main__":
     main()
 ```
-  
+
 ഓടിക്കുക:
 
 ```powershell
 python samples/03-oss-models/benchmark_models.py
 ```
-  
+
 ### 4. പ്രകടനം താരതമ്യം ചെയ്യുക (5 മിനിറ്റ്)
 
 ട്രേഡ്-ഓഫുകൾ ചർച്ച ചെയ്യുക: ലോഡ് സമയം, മെമ്മറി ഫുട്പ്രിന്റ് (ടാസ്‌ക് മാനേജർ / `nvidia-smi` / OS റിസോഴ്‌സ് മോണിറ്റർ കാണുക), ഔട്ട്പുട്ട് ഗുണനിലവാരം vs വേഗം. പൈത്തൺ ബെഞ്ച്മാർക്ക് സ്ക്രിപ്റ്റ് (സെഷൻ 3) ലാറ്റൻസി & ത്രൂപുട്ടിനായി ഉപയോഗിക്കുക; GPU ആക്സിലറേഷൻ സജീവമാക്കിയ ശേഷം ആവർത്തിക്കുക.
@@ -163,10 +162,10 @@ python samples/03-oss-models/benchmark_models.py
 
 ```powershell
 foundry cache list
-foundry model run qwen2.5-0.5b
-curl http://localhost:5273/v1/models
+foundry run qwen2.5-0.5b
+curl http://localhost:<port>/v1/models
 ```
-  
+
 എല്ലാ ലക്ഷ്യ മോഡലുകളും പ്രോബ്ചാറ്റ് അഭ്യർത്ഥനയ്ക്ക് പ്രതികരിക്കണം.
 
 ## സാമ്പിൾ സീനാരിയോ & വർക്ക്‌ഷോപ്പ് മാപ്പിംഗ്
@@ -187,7 +186,7 @@ curl http://localhost:5273/v1/models
     "Provide two scenarios where an SLM is preferable to an LLM."
 ]
 ```
-  
+
 ഓരോ മോഡലിനും ഓരോ പ്രോംപ്റ്റും ലൂപ്പ് ചെയ്ത്, പ്രോംപ്റ്റ്-പ്രതി ലാറ്റൻസി പിടിച്ച് വിതരണ മെട്രിക്‌സ് കണ്ടെത്തുകയും ഔട്ട്‌ലൈയർമാർ കണ്ടെത്തുകയും ചെയ്യുക.
 
 ## മോഡൽ തിരഞ്ഞെടുപ്പ് ഫ്രെയിംവർക്ക്
@@ -213,17 +212,17 @@ class CustomModelAdapter:
 
 # പ്രാദേശിക റൂട്ടിംഗുമായി രജിസ്റ്റർ ചെയ്യുക (ഭാവി വിപുലീകരണ ബിന്ദു)
 ```
-  
+
 അഡാപ്റ്റർ ഇന്റർഫേസുകൾ വികസിപ്പിക്കുന്നതിനായി ഔദ്യോഗിക റിപോ പരിശോധിക്കുക:  
 https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
 ## പ്രശ്നപരിഹാരം
 
 | പ്രശ്നം | കാരണം | പരിഹാരം |
-|--------|---------|----------|
-| mistral-7b-ൽ OOM | RAM/GPU അപര്യാപ്തം | മറ്റ് മോഡലുകൾ നിർത്തുക; ചെറിയ വകഭേദം പരീക്ഷിക്കുക |
-| ആദ്യ പ്രതികരണം മന്ദം | കൊൾഡ് ലോഡ് | കാലാനുസൃതമായി ലളിതമായ പ്രോംപ്റ്റ് ഉപയോഗിച്ച് വാര്മ് നിലനിർത്തുക |
-| ഡൗൺലോഡ് തടസം | നെറ്റ്‌വർക്ക് അസ്ഥിരത | വീണ്ടും ശ്രമിക്കുക; ഓഫ്പീക്ക് സമയത്ത് പ്രിഫെച്ച് ചെയ്യുക |
+|-------|-------|-----|
+| mistral-7b-v0.2-ൽ OOM | മതിയായ RAM ഇല്ല/GPU | മറ്റ് മോഡലുകൾ നിർത്തുക; ചെറിയ വേരിയന്റ് പരീക്ഷിക്കുക |
+| ആദ്യ പ്രതികരണം മന്ദഗതിയിൽ | തണുത്ത ലോഡ് | ഇടയ്ക്കിടെ ലളിതമായൊരു പ്രോംപ്റ്റ് നൽകി സജീവമായി നിലനിർത്തുക |
+| ഡൗൺലോഡ് തടസ്സപ്പെടുന്നു | നെറ്റ്‌വർക്ക് അസ്ഥിരത | വീണ്ടും ശ്രമിക്കുക; തിരക്കില്ലാത്ത സമയത്ത് മുൻകൂട്ടി ഡൗൺലോഡ് ചെയ്യുക |
 
 ## റഫറൻസുകൾ
 
@@ -258,7 +257,7 @@ with open("benchmark_report.md", "w") as f:
         for row in summary:
                 f.write(f"|{row['alias']}|{row['latency_avg']:.2f}|{row['latency_p95']:.2f}|{(row.get('tokens_per_sec_avg') or 0):.1f}|\n")
 ```
-  
+
 #### ഡിറ്റർമിനിസ്റ്റിക് പ്രോംപ്റ്റ് സെറ്റ് ഉദാഹരണം
 
 ```json
@@ -268,12 +267,12 @@ with open("benchmark_report.md", "w") as f:
     "Explain when to choose an SLM over an LLM."
 ]
 ```
-  
+
 തുല്യമായ മെട്രിക്‌സിനായി റാൻഡം പ്രോംപ്റ്റുകൾക്ക് പകരം സ്റ്റാറ്റിക് ലിസ്റ്റ് ലൂപ്പ് ചെയ്യുക.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**അസൂയാപത്രം**:  
-ഈ രേഖ AI വിവർത്തന സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് വിവർത്തനം ചെയ്തതാണ്. നാം കൃത്യതയ്ക്ക് ശ്രമിച്ചിട്ടുണ്ടെങ്കിലും, യന്ത്രം ചെയ്ത വിവർത്തനങ്ങളിൽ പിശകുകൾ അല്ലെങ്കിൽ തെറ്റുകൾ ഉണ്ടാകാമെന്ന് ദയവായി ശ്രദ്ധിക്കുക. അതിന്റെ മാതൃഭാഷയിലുള്ള യഥാർത്ഥ രേഖ അധികാരപരമായ ഉറവിടമായി കണക്കാക്കപ്പെടണം. നിർണായക വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ വിവർത്തനം ശുപാർശ ചെയ്യപ്പെടുന്നു. ഈ വിവർത്തനം ഉപയോഗിക്കുന്നതിൽ നിന്നുണ്ടാകുന്ന ഏതെങ്കിലും തെറ്റിദ്ധാരണകൾക്കോ വ്യാഖ്യാനക്കേടുകൾക്കോ ഞങ്ങൾ ഉത്തരവാദികളല്ല.
+**അറിയിപ്പ്**:
+ഈ രേഖ AI പരിഭാഷാ സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് പരിഭാഷപ്പെടുത്തിയതാണ്. ഞങ്ങൾ കൃത്യതയ്ക്കായി ശ്രമിക്കുന്നുവെങ്കിലും, ഓട്ടോമേറ്റഡ് പരിഭാഷകളിൽ പിഴവുകൾ അല്ലെങ്കിൽ തെറ്റായ വിവരങ്ങൾ ഉണ്ടാകാൻ സാധ്യതയുണ്ട്. അതിന്റെ സ്വാഭാവിക ഭാഷയിലുള്ള അസൽ രേഖയാണ് പ്രാമാണികമായ ഉറവിടമായി പരിഗണിക്കേണ്ടത്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ പരിഭാഷ ശുപാർശ ചെയ്യുന്നു. ഈ പരിഭാഷ ഉപയോഗിച്ച് ഉണ്ടാകുന്ന തെറ്റിദ്ധാരണകൾ അല്ലെങ്കിൽ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കായി ഞങ്ങൾ ഉത്തരവാദികളല്ല.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

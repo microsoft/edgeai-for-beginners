@@ -11,30 +11,37 @@ OpenAI Python SDKతో అధునాతన ఇంటిగ్రేషన్�
 - బలమైన లోపాల నిర్వహణ మరియు ఫాల్బ్యాక్ యంత్రాంగాలు
 - ఉత్పత్తి-సిద్ధమైన కోడ్ నమూనాలు
 
+Azure క్లౌడ్ పాత్ GA Microsoft Foundry Models v1 APIని ఉపయోగిస్తుంది. సెట్ చేయాల్సిన
+పాత్ లేని రిసోర్స్ ఎండ్‌పాయింట్‌ను; నమూనా జతచేస్తుంది `/openai/v1/` మరియు అవసరం లేని
+ఒక `api-version` సెట్టింగ్.
+
 ## ముందస్తు అవసరాలు
 
-- **Foundry Local**: ఇన్‌స్టాల్ చేసి నడుస్తోంది (స్థానిక ఇన్ఫరెన్స్ కోసం)
-- **Python**: 3.8 లేదా తరువాత OpenAI SDKతో
-- **Azure OpenAI**: చెల్లుబాటు అయ్యే ఎండ్‌పాయింట్ మరియు API కీ (క్లౌడ్ ఇన్ఫరెన్స్ కోసం)
+- **Foundry Local**: ఇన్‌స్టాల్ చేయబడింది (SDK ఎంచుకున్న మోడల్‌ను లోడ్ చేస్తుంది మరియు ఐచ్ఛిక HTTP సేవను ప్రారంభించగలదు)
+- **Python**: షేర్డ్ Module08 అవసరాలు మరియు OpenAI SDKతో 3.11–3.13
+- **Azure OpenAI**: చెల్లుబాటు అయ్యే ఎండ్‌పాయింట్ మరియు API కీ (క్లౌడ్ ఇన్‌ఫరెన్స్ కోసం)
 
 ## ఇన్‌స్టాలేషన్
 
-1. **Python పరిసరాన్ని సెట్ చేయండి:**
+1. **Python వాతావరణాన్ని సెటప్ చేయండి:**
    ```cmd
    cd Module08
    py -m venv .venv
    .venv\Scripts\activate
    ```
 
-2. **ఆవశ్యకతలను ఇన్‌స్టాల్ చేయండి:**
+2. **డిపెండెన్సీలను ఇన్‌స్టాల్ చేయండి:**
    ```cmd
    pip install -r requirements.txt
    ```
 
-3. **Foundry Local ప్రారంభించండి (స్థానిక మోడ్ కోసం):**
-   ```cmd
-   foundry model run phi-4-mini
-   ```
+3. **స్థానిక మోడల్‌ను ఎంచుకోండి (ఐచ్ఛికం):** సెట్ `MODEL` ను కాటలాగ్ అలియాస్‌గా; డిఫాల్ట్ విలువ `qwen3-0.6b`.
+
+మోడల్ కనిపించే టెక్స్ట్‌ను ఇవ్వకపోయినా లేదా దాని
+అవుట్‌పుట్ పరిమితిని చేరుకున్నా స్ట్రీమింగ్ ఉదాహరణ హెచ్చరిస్తుంది. HTTP విజయవంతమైన ప్రతిస్పందన వచ్చినంత మాత్రాన సమాధానం పూర్తయిందని ఎల్లప్పుడూ అర్థం కాదు.
+డిఫాల్ట్ Foundry Local Qwen3 మోడల్‌తో, క్విక్‌స్టార్ట్ డాక్యుమెంట్ చేసిన
+`/no_think` స్విచ్‌ను జోడించి, చిన్న డెమోలో కనిపించే టెక్స్ట్‌కు తగినంత స్థలం ఉండేలా కనీసం 512 అవుట్‌పుట్ టోకెన్‌లను ఉపయోగిస్తుంది
+కనిపించే టెక్స్ట్ కోసం. ఇతర ప్రొవైడర్‌లు, మోడల్ అలియాస్‌లు తమ ప్రస్తుత సెట్టింగ్‌లనే కొనసాగిస్తాయి.
 
 ## ఉపయోగం సందర్భాలు
 
@@ -43,16 +50,7 @@ OpenAI Python SDKతో అధునాతన ఇంటిగ్రేషన్�
 **ఎంపిక 1: FoundryLocalManager ఉపయోగించడం (సిఫార్సు చేయబడింది)**
 ```cmd
 # Automatic service discovery and model management
-set MODEL=phi-4-mini
-python samples\02\sdk_quickstart.py
-```
-
-**ఎంపిక 2: మాన్యువల్ కాన్ఫిగరేషన్**
-```cmd
-# Manual endpoint configuration
-set BASE_URL=http://localhost:8000
-set MODEL=phi-4-mini
-set API_KEY=
+set MODEL=qwen3-0.6b
 python samples\02\sdk_quickstart.py
 ```
 
@@ -62,7 +60,6 @@ python samples\02\sdk_quickstart.py
 # Azure OpenAI configuration
 set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
 set MODEL=your-deployment-name
 python samples\02\sdk_quickstart.py
 ```
@@ -75,20 +72,24 @@ python samples\02\sdk_quickstart.py
 
 ```python
 def create_foundry_client():
-    """Create Foundry Local client with SDK management."""
-    manager = FoundryLocalManager(alias)
-    client = OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
-    )
-    return client, manager.get_model_info(alias).id
+    """Load a local model and create its OpenAI-compatible client."""
+    alias = os.environ.get("MODEL", "qwen3-0.6b")
+    FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-02"))
+    manager = FoundryLocalManager.instance
+    model = manager.catalog.get_model(alias)
+    model.download()
+    model.load()
+    manager.start_web_service()
+    client = OpenAI(base_url=f"{manager.urls[0]}/v1", api_key="none")
+    return client, model.id, manager, model
+
+# After local use: client.close(); manager.stop_web_service(); model.unload(); manager.close()
 
 def create_azure_client():
     """Create Azure OpenAI client."""
     client = OpenAI(
-        base_url=f"{endpoint}/openai",
-        api_key=api_key,
-        default_query={"api-version": api_version}
+        base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+        api_key=api_key
     )
     return client, model
 ```
@@ -113,19 +114,16 @@ for chunk in stream:
 
 ### Foundry Local కాన్ఫిగరేషన్
 
-| వేరియబుల్ | వివరణ | డిఫాల్ట్ | అవసరం |
+| వేరియబుల్ | వివరణ | డిఫాల్ట్ | తప్పనిసరి |
 |----------|-------------|---------|----------|
-| `MODEL` | ఉపయోగించాల్సిన మోడల్ అలియాస్ | `phi-4-mini` | కాదు |
-| `BASE_URL` | Foundry Local ఎండ్‌పాయింట్ | `http://localhost:8000` | కాదు |
-| `API_KEY` | API కీ (స్థానికానికి ఐచ్ఛికం) | `""` | కాదు |
+| `MODEL` | Foundry Local అలియాస్ లేదా Azure డిప్లాయ్‌మెంట్ పేరు | `qwen3-0.6b` | లేదు |
 
 ### Azure OpenAI కాన్ఫిగరేషన్
 
-| వేరియబుల్ | వివరణ | డిఫాల్ట్ | అవసరం |
+| వేరియబుల్ | వివరణ | డిఫాల్ట్ | తప్పనిసరి |
 |----------|-------------|---------|----------|
 | `AZURE_OPENAI_ENDPOINT` | Azure OpenAI వనరు ఎండ్‌పాయింట్ | - | అవును |
 | `AZURE_OPENAI_API_KEY` | Azure OpenAI API కీ | - | అవును |
-| `AZURE_OPENAI_API_VERSION` | API వెర్షన్ | `2024-08-01-preview` | కాదు |
 | `MODEL` | Azure డిప్లాయ్‌మెంట్ పేరు | `your-deployment-name` | అవును |
 
 ## అధునాతన ఫీచర్లు
@@ -134,16 +132,15 @@ for chunk in stream:
 
 పరిసర వేరియబుల్స్ ఆధారంగా సరైన సర్వీస్‌ను ఆటోమేటిక్‌గా గుర్తిస్తుంది:
 
-1. **Azure మోడ్**: `AZURE_OPENAI_ENDPOINT` మరియు `AZURE_OPENAI_API_KEY` సెట్ అయితే
-2. **Foundry SDK మోడ్**: Foundry Local SDK అందుబాటులో ఉంటే
-3. **మాన్యువల్ మోడ్**: మాన్యువల్ కాన్ఫిగరేషన్‌కు ఫాల్బ్యాక్
+1. **Azure Mode**: ఒకవేళ `AZURE_OPENAI_ENDPOINT` మరియు `AZURE_OPENAI_API_KEY` సెట్ చేయబడి ఉంటే
+2. **Foundry Local**: Azure ఆధారాలు కాన్ఫిగర్ చేయనప్పుడు డిఫాల్ట్‌గా ఉపయోగించబడుతుంది
 
 ### లోపాల నిర్వహణ
 
-- SDK నుండి మాన్యువల్ కాన్ఫిగరేషన్‌కు సున్నితమైన ఫాల్బ్యాక్
-- సమస్య పరిష్కారానికి స్పష్టమైన లోప సందేశాలు
-- నెట్‌వర్క్ సమస్యల కోసం సరైన ఎక్సెప్షన్ హ్యాండ్లింగ్
-- అవసరమైన పరిసర వేరియబుల్స్ ధృవీకరణ
+- సమస్యలను గుర్తించి పరిష్కరించడానికి స్పష్టమైన దోష సందేశాలు
+- సమస్యలను గుర్తించి పరిష్కరించడానికి స్పష్టమైన దోష సందేశాలు
+- నెట్‌వర్క్ సమస్యల కోసం సరైన మినహాయింపు నిర్వహణ
+- అవసరమైన పర్యావరణ వేరియబుల్స్ ధృవీకరణ
 
 ## పనితీరు పరిగణనలు
 
@@ -165,12 +162,12 @@ for chunk in stream:
 
 ### సాధారణ సమస్యలు
 
-1. **"Foundry SDK ఉపయోగించలేకపోయింది" హెచ్చరిక:**
+1. **SDK దిగుమతి లోపం:**
    ```cmd
    pip install foundry-local-sdk
    ```
 
-2. **Azure ధృవీకరణ లోపాలు:**
+2. **Azure ప్రామాణీకరణ లోపాలు:**
    ```cmd
    # Verify your endpoint format
    echo %AZURE_OPENAI_ENDPOINT%
@@ -179,10 +176,6 @@ for chunk in stream:
 
 3. **మోడల్ అందుబాటులో లేదు:**
    ```cmd
-   # For Foundry Local
-   foundry model list
-   foundry model run your-model-name
-   
    # For Azure OpenAI
    # Check your deployment name in Azure Portal
    ```
@@ -190,12 +183,10 @@ for chunk in stream:
 ### ఆరోగ్య తనిఖీలు
 
 ```cmd
-# Foundry Local
-foundry service status
-curl http://localhost:8000/v1/models
+# Foundry Local starts its optional HTTP service through the Python SDK.
 
 # Azure OpenAI
-curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/deployments?api-version=2024-08-01-preview"
+curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/v1/models"
 ```
 
 ## తదుపరి దశలు
@@ -208,13 +199,14 @@ curl -H "api-key: %AZURE_OPENAI_API_KEY%" "%AZURE_OPENAI_ENDPOINT%/openai/deploy
 ## సూచనలు
 
 - [Azure OpenAI డాక్యుమెంటేషన్](https://learn.microsoft.com/azure/ai-services/openai/)
-- [Foundry Local SDK రిఫరెన్స్](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
+- [Microsoft Foundry Models v1 API జీవితచక్రం](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
+- [Foundry Local SDK సూచిక](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
 - [OpenAI Python SDK డాక్యుమెంటేషన్](https://github.com/openai/openai-python)
-- [స్ట్రీమింగ్ కంప్లీషన్స్ గైడ్](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/integrate-with-inference-sdks)
+- [స్ట్రీమింగ్ కంప్లీషన్‌ల మార్గదర్శిని](https://learn.microsoft.com/azure/ai-foundry/foundry-local/how-to/integrate-with-inference-sdks)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**అస్పష్టత**:  
-ఈ పత్రాన్ని AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నించినప్పటికీ, ఆటోమేటెడ్ అనువాదాల్లో పొరపాట్లు లేదా తప్పిదాలు ఉండవచ్చు. మూల పత్రం దాని స్వదేశీ భాషలోనే అధికారిక మూలంగా పరిగణించాలి. ముఖ్యమైన సమాచారానికి, ప్రొఫెషనల్ మానవ అనువాదం సిఫార్సు చేయబడుతుంది. ఈ అనువాదం వాడకంలో ఏర్పడిన ఏవైనా అపార్థాలు లేదా తప్పుదారుల కోసం మేము బాధ్యత వహించము.
+**అస్వీకరణ**:
+ఈ పత్రం AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నిస్తున్నప్పటికీ, ఆటోమేటెడ్ అనువాదాలు తప్పులు లేదా అసమగ్రతలను కలిగి ఉండవచ్చు. దాని స్వదేశ భాషలో ఉన్న అసలు పత్రాన్ని అధికారం కలిగిన మూలంగా పరిగణించాలి. కీలకమైన సమాచారం కోసం, ప్రొఫెషనల్ మానవ అనువాదాన్ని సిఫారసు చేస్తాము. ఈ అనువాదం ఉపయోగం వల్ల కలిగే ఏవైనా అపార్థాలు లేదా తప్పుదారులు కోసం మేము బాధ్యత వహించము.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

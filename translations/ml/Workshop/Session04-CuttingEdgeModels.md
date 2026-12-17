@@ -15,43 +15,42 @@
 ## മുൻകൂട്ടി ആവശ്യങ്ങൾ
 
 - സെഷനുകൾ 1–3 പൂർത്തിയായി
-- `chainlit` ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ട് (Module08-ന്റെ `requirements.txt`-ൽ ഇതിനകം)
-- WebGPU-സാധ്യമായ ബ്രൗസർ (Windows 11-ൽ Edge / Chrome ഏറ്റവും പുതിയത്)
-- Foundry Local ഓണായി (`foundry service status`)
+- `chainlit` ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ട് (ഇതിനകം `requirements.txt` Module08-നായി)
+- WebGPU പിന്തുണയുള്ള ബ്രൗസർ (Edge / Windows 11-ലെ ഏറ്റവും പുതിയ Chrome)
+- Foundry Local പ്രവർത്തിച്ചുകൊണ്ടിരിക്കുന്നു (`foundry server status`)
 
 ### ക്രോസ്-പ്ലാറ്റ്ഫോം കുറിപ്പുകൾ
 
 Windows പ്രധാന ലക്ഷ്യ പരിസ്ഥിതിയാണ്. macOS ഡെവലപ്പർമാർക്ക് നേറ്റീവ് ബൈനറികൾ കാത്തിരിക്കുമ്പോൾ:  
-1. Windows 11 VM (Parallels / UTM) അല്ലെങ്കിൽ റിമോട്ട് Windows വർക്ക്‌സ്റ്റേഷൻ ഉപയോഗിച്ച് Foundry Local ഓടിക്കുക.  
-2. സർവീസ് (ഡിഫോൾട്ട് പോർട്ട് 5273) എക്സ്പോസ് ചെയ്ത് macOS-ൽ സജ്ജമാക്കുക:  
+1. Windows 11 VM-ൽ Foundry Local പ്രവർത്തിപ്പിക്കുക (Parallels / UTM) അല്ലെങ്കിൽ ഒരു റിമോട്ട് Windows വർക്ക്‌സ്റ്റേഷൻ.
+2. വിശ്വസനീയമായ നെറ്റ്‌വർക്കിൽ മാത്രം സേവനം ലഭ്യമാക്കുക, കാണിക്കുന്ന URL ഉപയോഗിക്കുക `foundry server status`, കൂടാതെ macOS-ൽ എൻഡ്‌പോയിന്റ് സജ്ജമാക്കുക:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-  
 3. മുൻ സെഷനുകളിലെ പോലെ Python വെർച്വൽ എൻവയോൺമെന്റ് ഘട്ടങ്ങൾ ഉപയോഗിക്കുക.
 
 Chainlit ഇൻസ്റ്റാൾ (രണ്ടു പ്ലാറ്റ്ഫോമുകൾക്കും):  
 ```bash
 pip install chainlit
 ```
-  
+
 ## ഡെമോ ഫ്ലോ (30 മിനിറ്റ്)
 
 ### 1. Phi (SLM) vs GPT-OSS-20B (LLM) താരതമ്യം (6 മിനിറ്റ്)
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run gpt-oss-20b
+foundry run phi-4-mini
+foundry run gpt-oss-20b
 
-# വേഗത്തിലുള്ള കഴിവ് പരിശോധനകൾ (ഒന്ന്-ഷോട്ട്, അന്യസംവേദനരഹിതം)
-foundry model run phi-4-mini   --prompt "Summarize retrieval augmented generation in 2 sentences."
-foundry model run gpt-oss-20b --prompt "Summarize retrieval augmented generation in 2 sentences."
+# Quick capability probes (one-shot non-interactive)
+foundry complete phi-4-mini "Summarize retrieval augmented generation in 2 sentences."
+foundry complete gpt-oss-20b "Summarize retrieval augmented generation in 2 sentences."
 
-# അടിസ്ഥാന ടോക്കൺ / വൈകിയ പരിശോധന (അനുഭവത്തിനായി കുറച്ച് തവണ ആവർത്തിക്കുക)
-foundry model run phi-4-mini   --prompt "List 5 creative IoT edge AI ideas."
-foundry model run gpt-oss-20b --prompt "List 5 creative IoT edge AI ideas."
+# Basic token / latency test (repeat a few times for intuition)
+foundry complete phi-4-mini "List 5 creative IoT edge AI ideas."
+foundry complete gpt-oss-20b "List 5 creative IoT edge AI ideas."
 ```
-  
+
 പ്രതികരണ ആഴം, വാസ്തവസമ്മതത്വം, ശൈലീ സമൃദ്ധി, ലാറ്റൻസി ട്രാക്ക് ചെയ്യുക.
 
 GPU സജീവമാക്കിയതിനു ശേഷം ത്രൂപുട്ട് മാറ്റങ്ങൾ നിരീക്ഷിക്കുക, CPU മാത്രം ഉപയോഗിച്ചപ്പോൾ താരതമ്യം ചെയ്യുക.
@@ -80,10 +79,10 @@ GPU സജീവമാക്കിയതിനു ശേഷം ത്രൂപ�
       if(!p) return;
       document.getElementById('out').textContent = 'Running (simulated)...';
       // Placeholder: in a real implementation you'd call into a WASM/WebGPU pipeline or local gateway endpoint.
-      const resp = await fetch('http://localhost:5273/v1/chat/completions', {
+      const resp = await fetch('http://localhost:<port>/v1/chat/completions', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: 'phi-4-mini',
+          model: 'qwen3-0.6b-generic-cpu:4',
           messages: [ { role: 'user', content: p } ],
           max_tokens: 200, temperature: 0.5
         })
@@ -98,7 +97,7 @@ GPU സജീവമാക്കിയതിനു ശേഷം ത്രൂപ�
 </body>
 </html>
 ```
-  
+
 ഫയൽ ബ്രൗസറിൽ തുറക്കുക; കുറഞ്ഞ ലാറ്റൻസി പ്രാദേശിക റൗണ്ട്‌ട്രിപ്പ് കാണുക.
 
 ### 4. Chainlit RAG ചാറ്റ് ആപ്പ് (7 മിനിറ്റ്)
@@ -109,6 +108,7 @@ GPU സജീവമാക്കിയതിനു ശേഷം ത്രൂപ�
 #!/usr/bin/env python3
 """Chainlit RAG demo using Foundry Local SLM as backend."""
 import chainlit as cl
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
 DOCS = [
@@ -117,10 +117,26 @@ DOCS = [
   "SLMs provide efficiency advantages on constrained hardware."  
 ]
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+FoundryLocalManager.initialize(
+    Configuration(
+        app_name="edgeai-workshop-session04",
+        web=Configuration.WebService(urls="http://127.0.0.1:0"),
+    )
+)
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise ValueError("Model 'qwen3-0.6b' was not found in the Foundry Local catalog")
+model.download()
+model.load()
+manager.start_web_service()
+client = OpenAI(
+    base_url=f"{manager.urls[0].rstrip('/')}/v1",
+    api_key="none",
+)
 
 def build_context(query: str):
-    # ലളിതമായ ലെക്സിക്കൽ സ്കോറിംഗ്
+    # Naive lexical scoring
     scored = sorted(DOCS, key=lambda d: sum(w in d.lower() for w in query.lower().split()), reverse=True)
     return "\n".join(scored[:2])
 
@@ -128,7 +144,7 @@ def build_context(query: str):
 async def main(message: cl.Message):
     ctx = build_context(message.content)
     resp = client.chat.completions.create(
-        model="phi-4-mini",
+        model=model.id,
         messages=[
             {"role": "system", "content": "Answer using ONLY the provided context. If insufficient, say so."},
             {"role": "user", "content": f"Context:\n{ctx}\n\nQuestion: {message.content}"}
@@ -138,13 +154,13 @@ async def main(message: cl.Message):
     )
     await cl.Message(content=resp.choices[0].message.content).send()
 ```
-  
+
 ഓടിക്കുക:
 
 ```powershell
 chainlit run samples/04-cutting-edge/chainlit_app.py -w
 ```
-  
+
 ### 5. സ്റ്റാർട്ടർ പ്രോജക്ട്: `04-webgpu-inference` അഡാപ്റ്റ് ചെയ്യുക (6 മിനിറ്റ്)
 
 ഡെലിവറബിളുകൾ:  
@@ -174,7 +190,7 @@ foundry model list
 #   set BENCH_MODELS=phi-4-mini,gpt-oss-20b
 #   python -m session03.benchmark_oss_models
 ```
-  
+
 ## പ്രശ്നപരിഹാരം
 
 | ലക്ഷണം | കാരണം | നടപടി |
@@ -213,7 +229,7 @@ DOCS = [
   "SLMs provide efficiency advantages on constrained hardware."
 ]
 ```
-  
+
 ### ഹൈബ്രിഡ് ഡ്രാഫ്റ്റ്→റിഫൈൻ ഫ്ലോ (സ്യൂഡോ)  
 ```python
 draft, _ = chat_once('phi-4-mini', messages=[{"role":"user","content":prompt}], max_tokens=280)
@@ -222,7 +238,7 @@ if len(draft) < 600:  # ഹ്യൂറിസ്റ്റിക്: ദൈർഘ
 else:
     final, _ = chat_once('gpt-oss-20b', messages=[{"role":"user","content":f"Refine and polish:\n{draft}"}], max_tokens=220)
 ```
-  
+
 രണ്ടു ലാറ്റൻസി ഘടകങ്ങളും ട്രാക്ക് ചെയ്ത് സംയോജിത ശരാശരി ചെലവ് റിപ്പോർട്ട് ചെയ്യുക.
 
 ### ഓപ്ഷണൽ മെച്ചപ്പെടുത്തലുകൾ
@@ -246,7 +262,7 @@ else:
 draft, _ = chat_once('phi-4-mini', messages=[{"role":"user","content":task}], max_tokens=300, temperature=0.4)
 refine, _ = chat_once('gpt-oss-20b', messages=[{"role":"user","content":f"Improve clarity but keep facts:\n{draft}"}], max_tokens=220, temperature=0.3)
 ```
-  
+
 #### ലാറ്റൻസി വിഭജനം സ്കെച്ച്
 
 ```python
@@ -257,12 +273,12 @@ t1 = time.time(); text,_ = chat_once(alias, messages=msgs, max_tokens=180)
 full_ms = (time.time()-t1)*1000
 print({"prep_ms": prep_ms, "full_gen_ms": full_ms})
 ```
-  
+
 നീതിപൂർവ്വം താരതമ്യത്തിനായി മോഡലുകൾക്കിടയിൽ സ്ഥിരമായ അളവുകൾ ഉപയോഗിക്കുക.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**അസൂയാപത്രം**:  
-ഈ രേഖ AI വിവർത്തന സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് വിവർത്തനം ചെയ്തതാണ്. നാം കൃത്യതയ്ക്ക് ശ്രമിച്ചിട്ടുണ്ടെങ്കിലും, സ്വയം പ്രവർത്തിക്കുന്ന വിവർത്തനങ്ങളിൽ പിശകുകൾ അല്ലെങ്കിൽ തെറ്റുകൾ ഉണ്ടാകാമെന്ന് ദയവായി ശ്രദ്ധിക്കുക. അതിന്റെ മാതൃഭാഷയിലുള്ള യഥാർത്ഥ രേഖ അധികാരപരമായ ഉറവിടമായി കണക്കാക്കപ്പെടണം. നിർണായക വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ വിവർത്തനം ശുപാർശ ചെയ്യപ്പെടുന്നു. ഈ വിവർത്തനത്തിന്റെ ഉപയോഗത്തിൽ നിന്നുണ്ടാകുന്ന ഏതെങ്കിലും തെറ്റിദ്ധാരണകൾക്കോ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കോ ഞങ്ങൾ ഉത്തരവാദികളല്ല.
+**അറിയിപ്പ്**:
+ഈ രേഖ AI പരിഭാഷാ സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് പരിഭാഷപ്പെടുത്തിയതാണ്. ഞങ്ങൾ കൃത്യതയ്ക്കായി ശ്രമിക്കുന്നുവെങ്കിലും, ഓട്ടോമേറ്റഡ് പരിഭാഷകളിൽ പിഴവുകൾ അല്ലെങ്കിൽ തെറ്റായ വിവരങ്ങൾ ഉണ്ടാകാൻ സാധ്യതയുണ്ട്. അതിന്റെ സ്വാഭാവിക ഭാഷയിലുള്ള അസൽ രേഖയാണ് പ്രാമാണികമായ ഉറവിടമായി പരിഗണിക്കേണ്ടത്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ പരിഭാഷ ശുപാർശ ചെയ്യുന്നു. ഈ പരിഭാഷ ഉപയോഗിച്ച് ഉണ്ടാകുന്ന തെറ്റിദ്ധാരണകൾ അല്ലെങ്കിൽ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കായി ഞങ്ങൾ ഉത്തരവാദികളല്ല.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

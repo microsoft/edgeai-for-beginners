@@ -14,8 +14,8 @@
 
 ## ముందస్తు అవసరాలు
 
-- సెషన్లు 1–5 పూర్తి చేయబడినవి
-- అనేక లోకల్ మోడల్స్ క్యాష్ చేయబడ్డాయి (ఉదా: `phi-4-mini`, `deepseek-coder-1.3b`, `qwen2.5-0.5b`)
+- సెషన్‌లు 1–5 పూర్తయ్యాయి
+- బహుళ స్థానిక మోడళ్లు కాష్ చేయబడ్డాయి (ఉదా. `phi-4-mini`, `qwen2.5-coder-0.5b`, `qwen2.5-0.5b`)
 
 ### క్రాస్-ప్లాట్‌ఫారమ్ ఎన్విరాన్‌మెంట్ స్నిపెట్
 
@@ -24,22 +24,22 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
-  
+
 macOS / Linux:  
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
-  
+
 macOS నుండి Remote/VM సర్వీస్ యాక్సెస్:  
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-  
+
 ## డెమో ఫ్లో (30 నిమిషాలు)
 
 ### 1. టూల్ సామర్థ్య ప్రకటన (5 నిమిషాలు)
@@ -52,7 +52,7 @@ CATALOG = {
     "capabilities": ["general", "reasoning", "summarize"],
     "priority": 2
   },
-  "deepseek-coder-1.3b": {
+  "qwen2.5-coder-0.5b": {
     "capabilities": ["code", "refactor", "explain_code"],
     "priority": 1
   },
@@ -62,7 +62,7 @@ CATALOG = {
   }
 }
 ```
-  
+
 ### 2. అభిప్రాయం గుర్తింపు & రూటింగ్ (8 నిమిషాలు)
 
 `samples/06-tools/router.py` సృష్టించండి:
@@ -74,7 +74,7 @@ from openai import OpenAI
 from models_catalog import CATALOG
 import re
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 INTENT_RULES = [
   (re.compile(r"code|function|refactor|bug|optimi", re.I), "code"),
@@ -89,26 +89,39 @@ def detect_intent(prompt: str) -> str:
     return "general"
 
 def select_model(intent: str) -> str:
-    # స్కోర్ క్యాటలాగ్: మొదట సామర్థ్య సరిపోలిక, ఆపై ప్రాధాన్యత
+    # Score catalog: capability match first, then priority
     scored = []
     for name, meta in CATALOG.items():
         caps = meta["capabilities"]
         match = intent in caps
         scored.append((name, match, meta["priority"]))
-    # సార్టు: మొదట True సరిపోలిక, ఆపై తక్కువ ప్రాధాన్యత విలువ
+    # Sort: match True first, then lowest priority value
     scored.sort(key=lambda t: (not t[1], t[2]))
     return scored[0][0]
 
 def run(prompt: str):
     intent = detect_intent(prompt)
     model = select_model(intent)
+    messages = [{"role": "user", "content": prompt}]
+    max_tokens = 400
+    if "qwen3" in model.casefold():
+        # Ask Qwen3 for a direct answer and leave room for visible text.
+        messages[0]["content"] += "\n/no_think"
+        max_tokens = max(max_tokens, 512)
+
     resp = client.chat.completions.create(
         model=model,
-        messages=[{"role": "user", "content": prompt}],
-        max_tokens=400,
+        messages=messages,
+        max_tokens=max_tokens,
         temperature=0.5
     )
-    return {"intent": intent, "model": model, "output": resp.choices[0].message.content}
+    choice = resp.choices[0]
+    output = choice.message.content or ""
+    if choice.finish_reason == "length":
+        print("[WARN] The response may be incomplete because it reached its output limit.")
+    elif not output.strip():
+        print("[WARN] The model returned no visible answer.")
+    return {"intent": intent, "model": model, "output": output}
 
 if __name__ == "__main__":
     tests = [
@@ -120,7 +133,7 @@ if __name__ == "__main__":
         r = run(t)
         print(f"Prompt: {t}\nModel: {r['model']} (intent={r['intent']})\nOutput: {r['output'][:160]}...\n")
 ```
-  
+
 ### 3. బహుళ దశల టాస్క్ చైనింగ్ (7 నిమిషాలు)
 
 `samples/06-tools/pipeline.py` సృష్టించండి:
@@ -131,7 +144,7 @@ if __name__ == "__main__":
 from openai import OpenAI
 from router import detect_intent, select_model
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def chat(model, content, temp=0.4):
     r = client.chat.completions.create(
@@ -162,7 +175,7 @@ if __name__ == '__main__':
     print("PLAN:\n", result['plan'])
     print("FINAL:\n", result['final'][:400])
 ```
-  
+
 ### 4. స్టార్టర్ ప్రాజెక్ట్: `06-models-as-tools` అనుకూలీకరణ (5 నిమిషాలు)
 
 పరిష్కారాలు:  
@@ -184,21 +197,21 @@ if __name__ == '__main__':
 ## ధృవీకరణ చెక్లిస్ట్
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run deepseek-coder-1.3b
+foundry run phi-4-mini
+foundry run qwen2.5-coder-0.5b
 python samples/06-tools/router.py
 python samples/06-tools/pipeline.py
 ```
-  
+
 అభిప్రాయం ఆధారిత మోడల్ ఎంపిక మరియు తుది మెరుగైన అవుట్పుట్ ఆశించండి.
 
 ## సమస్య పరిష్కారం
 
 | సమస్య | కారణం | పరిష్కారం |
 |---------|-------|-----|
-| అన్ని టాస్క్‌లు ఒకే మోడల్‌కు రూట్ అవుతున్నాయి | బలహీన నియమాలు | INTENT_RULES regex సెట్‌ను సమృద్ధి పరచండి |
-| పైప్‌లైన్ మధ్య దశలో విఫలమవుతుంది | మోడల్ లోడ్ కాలేదు | `foundry model run <model>` ను నడపండి |
-| తక్కువ అవుట్పుట్ సమగ్రత | మెరుగుదల దశ లేదు | సారాంశం/ధృవీకరణ దశ జోడించండి |
+| అన్ని పనులు ఒకే మోడల్‌కు పంపబడుతున్నాయి | బలహీనమైన నియమాలు | మెరుగుపరచండి INTENT_RULES regex సమితి |
+| పైప్‌లైన్ మధ్య దశలో విఫలమవుతుంది | మోడల్ లోడ్ కాలేదు | నడపండి `foundry run <model>` |
+| అవుట్‌పుట్‌లో తక్కువ సమన్వయం | మెరుగుదల దశ లేదు | సారాంశీకరణను జోడించండి/ధృవీకరణ దశ |
 
 ## సూచనలు
 
@@ -225,11 +238,11 @@ python samples/06-tools/pipeline.py
 ```python
 CATALOG = {
     "phi-4-mini": {"capabilities": ["general", "summarize"], "priority": 2},
-    "deepseek-coder-1.3b": {"capabilities": ["code", "refactor"], "priority": 1},
+    "qwen2.5-coder-0.5b": {"capabilities": ["code", "refactor"], "priority": 1},
     "qwen2.5-0.5b": {"capabilities": ["classification", "fast"], "priority": 3}
 }
 ```
-  
+
 ### ఉదాహరణ పరీక్ష ప్రాంప్ట్‌లు  
 ```json
 [
@@ -239,7 +252,7 @@ CATALOG = {
     "Generate a refactored version of a slow Python loop and summarize performance gains."
 ]
 ```
-  
+
 ### ట్రేస్ విస్తరణ (ఐచ్ఛికం)  
 `models_pipeline.py` కోసం ప్రతి దశ ట్రేస్ JSON లైన్లు జోడించండి:  
 ```python
@@ -251,7 +264,7 @@ trace.append({
     "tokens": getattr(usage,'total_tokens',None)
 })
 ```
-  
+
 ### ఎస్కలేషన్ హ్యూరిస్టిక్ (ఆలోచన)  
 ప్లాన్‌లో "optimize", "security" వంటి కీవర్డ్స్ లేదా దశ పొడవు 280 అక్షరాల కంటే ఎక్కువ ఉంటే → ఆ దశకు మాత్రమే పెద్ద మోడల్ (ఉదా: `gpt-oss-20b`)కి ఎస్కలేట్ చేయండి.
 
@@ -281,7 +294,7 @@ trace.append({
   "tokens": getattr(usage,'total_tokens',None)
 })
 ```
-  
+
 #### అనుకూల ఎస్కలేషన్ స్కెచ్
 
 ```python
@@ -289,7 +302,7 @@ if len(prompt) > 280 or 'compliance' in prompt.lower():
     # అందుబాటులో ఉంటే పెద్ద తర్క మోడల్‌కు పెంచండి
     alias = 'gpt-oss-20b'
 ```
-  
+
 #### మోడల్ క్యాటలాగ్ హాట్ రీలోడ్
 
 ```python
@@ -308,6 +321,6 @@ def get_catalog():
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**అస్పష్టత**:  
-ఈ పత్రాన్ని AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నించినప్పటికీ, ఆటోమేటెడ్ అనువాదాల్లో పొరపాట్లు లేదా తప్పిదాలు ఉండవచ్చు. మూల పత్రం దాని స్వదేశీ భాషలో అధికారిక మూలంగా పరిగణించాలి. ముఖ్యమైన సమాచారానికి, ప్రొఫెషనల్ మానవ అనువాదం సిఫార్సు చేయబడుతుంది. ఈ అనువాదం వాడకం వల్ల కలిగే ఏవైనా అపార్థాలు లేదా తప్పుదారితీసే అర్థాలు కోసం మేము బాధ్యత వహించము.
+**అస్వీకరణ**:
+ఈ పత్రం AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నిస్తున్నప్పటికీ, ఆటోమేటెడ్ అనువాదాలు తప్పులు లేదా అసమగ్రతలను కలిగి ఉండవచ్చు. దాని స్వదేశ భాషలో ఉన్న అసలు పత్రాన్ని అధికారం కలిగిన మూలంగా పరిగణించాలి. కీలకమైన సమాచారం కోసం, ప్రొఫెషనల్ మానవ అనువాదాన్ని సిఫారసు చేస్తాము. ఈ అనువాదం ఉపయోగం వల్ల కలిగే ఏవైనా అపార్థాలు లేదా తప్పుదారులు కోసం మేము బాధ్యత వహించము.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

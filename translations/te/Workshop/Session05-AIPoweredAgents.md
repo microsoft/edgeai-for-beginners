@@ -14,9 +14,9 @@ Foundry Local యొక్క తక్కువ-విలంబన, గోప�
 
 ## ముందస్తు అవసరాలు
 
-- సెషన్లు 1–4 పూర్తి చేయాలి  
-- Python తో `foundry-local-sdk`, `openai`, ఐచ్ఛికంగా `chainlit`  
-- స్థానిక మోడల్స్ నడుస్తున్నవి (కనీసం `phi-4-mini`)  
+- సెషన్‌లు 1–4 పూర్తయ్యాయి
+- Python తో `foundry-local-sdk`, `openai`, ఐచ్ఛికంగా `chainlit`
+- స్థానిక మోడళ్లు నడుస్తున్నవి (కనీసం `qwen3-0.6b`)
 
 ### క్రాస్-ప్లాట్‌ఫారమ్ వాతావరణ స్నిపెట్
 
@@ -25,22 +25,22 @@ Windows:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
-  
+
 macOS:  
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
-  
+
 macOS నుండి రిమోట్ Windows హోస్ట్ సర్వీస్ పై ఏజెంట్లను నడిపితే:  
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-  
+
 ## డెమో ఫ్లో (30 నిమిషాలు)
 
 ### 1. ఏజెంట్ పాత్రలు & మెమరీ నిర్వచించండి (7 నిమిషాలు)
@@ -55,7 +55,7 @@ from dataclasses import dataclass, field
 from typing import List, Dict, Any, Callable
 import time, json
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 @dataclass
 class AgentMessage:
@@ -79,7 +79,7 @@ class Agent:
         msgs += [ {"role": m.role, "content": m.content} for m in recent ]
         return msgs
 
-    def act(self, user_input: str, model: str = "phi-4-mini", temperature: float=0.4):
+    def act(self, user_input: str, model: str = "qwen3-0.6b", temperature: float=0.4):
         self.remember("user", user_input)
         resp = client.chat.completions.create(
             model=model,
@@ -110,13 +110,13 @@ def demo():
 if __name__ == "__main__":
     demo()
 ```
-  
+
 ### 2. CLI స్కాఫోల్డింగ్ నమూనా (3 నిమిషాలు)
 
 ```powershell
 python samples/05-agents/agents_core.py
 ```
-  
+
 ### 3. టూల్ పిలుపు జోడించండి (7 నిమిషాలు)
 
 `samples/05-agents/tools.py` తో విస్తరించండి:  
@@ -137,7 +137,7 @@ TOOLS = {
     "estimate_tokens": tool_estimate_tokens
 }
 ```
-  
+
 సాధారణ టూల్ సింటాక్స్ అనుమతించడానికి `agents_core.py` మార్చండి: యూజర్ `#tool:get_time` వ్రాస్తాడు, ఏజెంట్ టూల్ అవుట్‌పుట్‌ను జనరేషన్ ముందు కాంటెక్స్ట్‌లో విస్తరించును.
 
 ### 4. సమన్వయ వర్క్‌ఫ్లో (6 నిమిషాలు)
@@ -149,7 +149,7 @@ from agents_core import researcher, writer, Agent
 from tools import TOOLS
 from openai import OpenAI
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def inject_tools(agent: Agent, user_input: str) -> str:
     if user_input.startswith('#tool:'):
@@ -171,7 +171,7 @@ if __name__ == '__main__':
     for k,v in result.items():
         print(f"== {k.upper()} ==\n{v}\n")
 ```
-  
+
 ### 5. స్టార్టర్ ప్రాజెక్ట్: `05-agent-architecture` విస్తరించండి (7 నిమిషాలు)
 
 జోడించండి:  
@@ -183,10 +183,10 @@ if __name__ == '__main__':
 ## ధృవీకరణ చెక్లిస్ట్
 
 ```powershell
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 python samples/05-agents/orchestrator.py
 ```
-  
+
 టూల్ ఇంజెక్షన్ నోటుతో నిర్మిత పైప్‌లైన్ అవుట్‌పుట్ ఆశించండి.
 
 ## మెమరీ వ్యూహాల అవలోకనం
@@ -209,7 +209,7 @@ evaluation = {
   "model": model_used
 }
 ```
-  
+
 ## సమస్య పరిష్కారం
 
 | సమస్య | కారణం | పరిష్కారం |  
@@ -242,11 +242,11 @@ evaluation = {
 ### ఉదాహరణ బహుమోడల్ వాతావరణం  
 ```powershell
 cd Workshop/samples
-set AGENT_MODEL_PRIMARY=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_MODEL_EDITOR=gpt-oss-20b
 python -m session05.agents_orchestrator
 ```
-  
+
 ### ట్రేస్ నిర్మాణం (ఐచ్ఛికం)  
 ```json
 {
@@ -255,10 +255,10 @@ python -m session05.agents_orchestrator
     "latency_ms": 412.3,
     "tokens_in": 22,
     "tokens_out": 168,
-    "model": "phi-4-mini"
+    "model": "qwen3-0.6b"
 }
 ```
-  
+
 ప్రతి దశను JSONL ఫైల్‌గా నిల్వ చేసి తర్వాత రూబ్రిక్ స్కోరింగ్ కోసం ఉపయోగించండి.
 
 ### ఐచ్ఛిక అభివృద్ధులు
@@ -287,19 +287,19 @@ trace.append({
     "tools_used": list(tool_calls)
 })
 ```
-  
+
 #### సులభ మూల్యాంకన ప్రాంప్ట్
 
 ```python
 score_prompt = f"Rate clarity (1-5) ONLY as a number for this answer:\n{answer}"
 rating, _ = chat_once(PRIMARY_ALIAS, messages=[{"role":"user","content":score_prompt}], max_tokens=4, temperature=0)
 ```
-  
+
 ఇతరించిన (`answer`, `rating`) జంటలను నిల్వ చేసి చారిత్రక నాణ్యత గ్రాఫ్ నిర్మించండి.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**అస్పష్టత**:  
-ఈ పత్రాన్ని AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నించినప్పటికీ, ఆటోమేటెడ్ అనువాదాల్లో పొరపాట్లు లేదా తప్పిదాలు ఉండవచ్చు. మూల పత్రం దాని స్వదేశీ భాషలో అధికారిక మూలంగా పరిగణించాలి. ముఖ్యమైన సమాచారానికి, ప్రొఫెషనల్ మానవ అనువాదం సిఫార్సు చేయబడుతుంది. ఈ అనువాదం వాడకంలో ఏర్పడిన ఏవైనా అపార్థాలు లేదా తప్పుదారితీసే అర్థాలు కోసం మేము బాధ్యత వహించము.
+**అస్వీకరణ**:
+ఈ పత్రం AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నిస్తున్నప్పటికీ, ఆటోమేటెడ్ అనువాదాలు తప్పులు లేదా అసమగ్రతలను కలిగి ఉండవచ్చు. దాని స్వదేశ భాషలో ఉన్న అసలు పత్రాన్ని అధికారం కలిగిన మూలంగా పరిగణించాలి. కీలకమైన సమాచారం కోసం, ప్రొఫెషనల్ మానవ అనువాదాన్ని సిఫారసు చేస్తాము. ఈ అనువాదం ఉపయోగం వల్ల కలిగే ఏవైనా అపార్థాలు లేదా తప్పుదారులు కోసం మేము బాధ్యత వహించము.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

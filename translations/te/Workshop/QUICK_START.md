@@ -1,42 +1,42 @@
-# వర్క్‌షాప్ క్విక్ స్టార్ట్ గైడ్
+# వర్క్‌షాప్ త్వరిత ప్రారంభ మార్గదర్శిని
 
 ## ముందస్తు అవసరాలు
 
-### 1. Foundry Local ఇన్‌స్టాల్ చేయండి
+### 1. Foundry Local‌ను ఇన్‌స్టాల్ చేయండి
 
-అధికారిక ఇన్‌స్టాలేషన్ గైడ్‌ను అనుసరించండి:  
+అధికారిక ఇన్‌స్టాలేషన్ మార్గదర్శిని అనుసరించండి:
 https://github.com/microsoft/Foundry-Local
 
 ```bash
-# ఫౌండ్రీ లోకల్ సర్వీస్ ప్రారంభించండి
-foundry service start
+# Start Foundry Local service
+foundry server start
 
-# ఒక మోడల్ లోడ్ చేయండి (వర్క్‌షాప్ కోసం phi-4-mini సిఫార్సు చేయబడింది)
-foundry model run phi-4-mini
+# Load a small CPU-capable model
+foundry run qwen3-0.6b
 
-# సర్వీస్ నడుస్తున్నదని నిర్ధారించుకోండి
-foundry service status
+# Verify service is running
+foundry server status
 ```
 
-### 2. Python డిపెండెన్సీలు ఇన్‌స్టాల్ చేయండి
+### 2. Python డిపెండెన్సీలను ఇన్‌స్టాల్ చేయండి
 
-వర్క్‌షాప్ డైరెక్టరీ నుండి:
+Workshop డైరెక్టరీ నుండి:
 
 ```bash
-# వర్చువల్ ఎన్విరాన్‌మెంట్ సృష్టించండి (సిఫార్సు చేయబడింది)
+# Create virtual environment (recommended)
 python -m venv .venv
 
-# వర్చువల్ ఎన్విరాన్‌మెంట్‌ను యాక్టివేట్ చేయండి
-# విండోస్:
+# Activate virtual environment
+# Windows:
 .venv\Scripts\activate
-# మాక్‌ఓఎస్/లినక్స్:
+# macOS/Linux:
 source .venv/bin/activate
 
-# అవసరాలను ఇన్‌స్టాల్ చేయండి
+# Install requirements
 pip install -r requirements.txt
 ```
 
-## వర్క్‌షాప్ నమూనాలు నడపడం
+## వర్క్‌షాప్ నమూనాలను అమలు చేయడం
 
 ### సెషన్ 01: ప్రాథమిక చాట్
 
@@ -45,9 +45,9 @@ cd Workshop/samples
 python -m session01.chat_bootstrap "What are the benefits of local AI?"
 ```
 
-**పరిసర వేరియబుల్స్:**  
+**పర్యావరణ వేరియబుల్స్:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 ```
 
@@ -58,9 +58,9 @@ cd Workshop/samples
 python -m session02.rag_pipeline
 ```
 
-**పరిసర వేరియబుల్స్:**  
+**పర్యావరణ వేరియబుల్స్:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set RAG_QUESTION="Why use RAG with local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 ```
@@ -72,7 +72,7 @@ cd Workshop/samples
 python -m session02.rag_eval_ragas
 ```
 
-**గమనిక**: `requirements.txt` ద్వారా అదనపు డిపెండెన్సీలు అవసరం
+**గమనిక**: దీనితో ఇన్‌స్టాల్ చేసిన అదనపు డిపెండెన్సీలు అవసరం `requirements.txt`
 
 ### సెషన్ 03: బెంచ్‌మార్కింగ్
 
@@ -81,15 +81,15 @@ cd Workshop/samples
 python -m session03.benchmark_oss_models
 ```
 
-**పరిసర వేరియబుల్స్:**  
+**పర్యావరణ వేరియబుల్స్:**
 ```bash
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=5
 set BENCH_PROMPT="Explain RAG briefly"
 set BENCH_STREAM=1
 ```
 
-**ఫలితం**: లేటెన్సీ, థ్రూపుట్, మరియు మొదటి-టోకెన్ మెట్రిక్స్‌తో JSON
+**అవుట్‌పుట్**: లేటెన్సీ, నిర్గమ సామర్థ్యం, మొదటి టోకెన్ కొలమానాలతో కూడిన JSON
 
 ### సెషన్ 04: మోడల్ పోలిక
 
@@ -98,9 +98,9 @@ cd Workshop/samples
 python -m session04.model_compare
 ```
 
-**పరిసర వేరియబుల్స్:**  
+**పర్యావరణ వేరియబుల్స్:**
 ```bash
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 set COMPARE_PROMPT="List 5 benefits of local AI inference"
 ```
@@ -112,10 +112,10 @@ cd Workshop/samples
 python -m session05.agents_orchestrator
 ```
 
-**పరిసర వేరియబుల్స్:**  
+**పర్యావరణ వేరియబుల్స్:**
 ```bash
-set AGENT_MODEL_PRIMARY=phi-4-mini
-set AGENT_MODEL_EDITOR=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
+set AGENT_MODEL_EDITOR=qwen3-0.6b
 set AGENT_QUESTION="Explain why edge AI matters for compliance"
 ```
 
@@ -126,7 +126,7 @@ cd Workshop/samples
 python -m session06.models_router
 ```
 
-**పరీక్షలు రౌటింగ్ లాజిక్**ను బహుళ ఉద్దేశాలతో (కోడ్, సారాంశం, వర్గీకరణ)
+**రౌటింగ్ లాజిక్‌ను పరీక్షిస్తుంది** బహుళ ఉద్దేశాలతో (కోడ్, సారాంశం, వర్గీకరణ)
 
 ### సెషన్ 06: పైప్‌లైన్
 
@@ -134,153 +134,155 @@ python -m session06.models_router
 python -m session06.models_pipeline
 ```
 
-**సంక్లిష్టమైన బహుళ-దశ పైప్‌లైన్** ప్లానింగ్, అమలు, మరియు మెరుగుదలతో
+**సంక్లిష్టమైన బహుళ-దశల పైప్‌లైన్** ప్రణాళిక, అమలు, మెరుగుదలతో
 
-## స్క్రిప్టులు
+## స్క్రిప్ట్‌లు
 
-### బెంచ్‌మార్క్ రిపోర్ట్ ఎగుమతి
+### బెంచ్‌మార్క్ నివేదికను ఎగుమతి చేయండి
 
 ```bash
 cd Workshop/scripts
 python export_benchmark_markdown.py \
-    --models "phi-4-mini,qwen2.5-0.5b" \
+    --models "qwen3-0.6b,qwen2.5-0.5b" \
     --prompt "Explain RAG briefly" \
     --rounds 3 \
     --output benchmark_report.md
 ```
 
-**ఫలితం**: మార్క్‌డౌన్ పట్టిక + JSON మెట్రిక్స్
+**అవుట్‌పుట్**: Markdown పట్టిక + JSON కొలమానాలు
 
-### మార్క్‌డౌన్ CLI నమూనాలు లింట్ చేయడం
+### Markdown CLI నమూనాలను లింట్ చేయండి
 
 ```bash
 python lint_markdown_cli.py --verbose
 ```
 
-**ఉద్దేశ్యం**: డాక్యుమెంటేషన్‌లో పాత CLI నమూనాలను గుర్తించడం
+**ఉద్దేశ్యం**: డాక్యుమెంటేషన్‌లో పాతబడిన CLI నమూనాలను గుర్తించడం
 
-## పరీక్షలు
+## పరీక్షించడం
 
-### స్మోక్ టెస్టులు
+### స్మోక్ పరీక్షలు
 
 ```bash
 cd Workshop
 python -m tests.smoke
 ```
 
-**పరీక్షలు**: ముఖ్య నమూనాల ప్రాథమిక కార్యాచరణ
+**పరీక్షలు**: ప్రధాన నమూనాల ప్రాథమిక కార్యాచరణ
 
-## సమస్య పరిష్కారం
+## ట్రబుల్‌షూటింగ్
 
-### సర్వీస్ నడవడం లేదు
+### సేవ అమలులో లేదు
 
 ```bash
-# స్థితిని తనిఖీ చేయండి
-foundry service status
+# Check status
+foundry server status
 
-# నడుస్తున్నట్లయితే ప్రారంభించండి
-foundry service start
+# Start if not running
+foundry server start
 
-# ఒక మోడల్ లోడ్ చేయండి
-foundry model run phi-4-mini
+# Load a model
+foundry run phi-4-mini
 ```
 
 ### మాడ్యూల్ దిగుమతి లోపాలు
 
 ```bash
-# వర్చువల్ ఎన్విరాన్‌మెంట్ సక్రియమై ఉందని నిర్ధారించుకోండి
-.venv\Scripts\activate  # విండోస్
-source .venv/bin/activate  # మాక్OS/లినక్స్
+# Ensure virtual environment is activated
+.venv\Scripts\activate  # Windows
+source .venv/bin/activate  # macOS/Linux
 
-# ఆధారాలను మళ్లీ ఇన్‌స్టాల్ చేయండి
+# Reinstall dependencies
 pip install -r requirements.txt
 ```
 
 ### కనెక్షన్ లోపాలు
 
 ```bash
-# ఎండ్‌పాయింట్‌ను తనిఖీ చేయండి
-foundry service status
+# Check endpoint
+foundry server status
 
-# అవసరమైతే స్పష్టమైన ఎండ్‌పాయింట్‌ను సెట్ చేయండి
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Set explicit endpoint if needed
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ```
 
 ### మోడల్ కనుగొనబడలేదు
 
 ```bash
-# అందుబాటులో ఉన్న మోడల్స్ జాబితా
+# List available models
 foundry model list
 
-# ఒక మోడల్ డౌన్లోడ్ చేసి నడపండి
-foundry model run phi-4-mini
+# Download and run a model
+foundry run phi-4-mini
 ```
 
-## పరిసర వేరియబుల్స్ సూచిక
+## పర్యావరణ వేరియబుల్స్ సూచన
 
-### కోర్ కాన్ఫిగరేషన్
+### ప్రధాన కాన్ఫిగరేషన్
 | వేరియబుల్ | డిఫాల్ట్ | వివరణ |
 |----------|---------|-------------|
-| `FOUNDRY_LOCAL_ALIAS` | మారుతుంది | ఉపయోగించాల్సిన మోడల్ అలియాస్ |
-| `FOUNDRY_LOCAL_ENDPOINT` | ఆటో | సర్వీస్ ఎండ్‌పాయింట్‌ను ఓవర్‌రైడ్ చేయండి |
-| `SHOW_USAGE` | `0` | టోకెన్ వినియోగం గణాంకాలు చూపించు |
-| `RETRY_ON_FAIL` | `1` | రీట్రై లాజిక్ ఎనేబుల్ చేయండి |
+| `FOUNDRY_LOCAL_ALIAS` | మారుతూ ఉంటుంది | ఉపయోగించాల్సిన మోడల్ అలియాస్ |
+| `FOUNDRY_LOCAL_ENDPOINT` | (ఖాళీ) | ఇప్పటికే ఉన్న OpenAI-అనుకూల సేవకు కనెక్ట్ చేయండి |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | ఐచ్ఛిక స్థానిక SDK సేవ బైండ్ URL |
+| `SHOW_USAGE` | `0` | టోకెన్ వినియోగ గణాంకాలను చూపించండి |
+| `RETRY_ON_FAIL` | `1` | రీట్రై లాజిక్‌ను ప్రారంభించండి |
 | `RETRY_BACKOFF` | `1.0` | ప్రారంభ రీట్రై ఆలస్యం (సెకన్లు) |
 
-### సెషన్-స్పెసిఫిక్
+### సెషన్-నిర్దిష్ట
 | వేరియబుల్ | డిఫాల్ట్ | వివరణ |
 |----------|---------|-------------|
 | `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | ఎంబెడ్డింగ్ మోడల్ |
-| `RAG_QUESTION` | నమూనా చూడండి | RAG పరీక్ష ప్రశ్న |
-| `BENCH_MODELS` | మారుతుంది | కామాతో విడదీసిన మోడల్స్ |
-| `BENCH_ROUNDS` | `3` | బెంచ్‌మార్క్ పునరావృతులు |
-| `BENCH_PROMPT` | నమూనా చూడండి | బెంచ్‌మార్క్ ప్రాంప్ట్ |
-| `BENCH_STREAM` | `0` | మొదటి-టోకెన్ లేటెన్సీ కొలవడం |
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | ప్రాథమిక ఏజెంట్ మోడల్ |
-| `AGENT_MODEL_EDITOR` | ప్రాథమిక | ఎడిటర్ ఏజెంట్ మోడల్ |
-| `SLM_ALIAS` | `phi-4-mini` | చిన్న భాషా మోడల్ |
+| `RAG_QUESTION` | నమూనాను చూడండి | RAG పరీక్ష ప్రశ్న |
+| `BENCH_MODELS` | మారుతూ ఉంటుంది | కామాలతో వేరు చేసిన మోడళ్లు |
+| `BENCH_ROUNDS` | `3` | బెంచ్‌మార్క్ పునరావృతాలు |
+| `BENCH_PROMPT` | నమూనాను చూడండి | బెంచ్‌మార్క్ ప్రాంప్ట్ |
+| `BENCH_STREAM` | `0` | మొదటి టోకెన్ లేటెన్సీని కొలవండి |
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | ప్రధాన ఏజెంట్ మోడల్ |
+| `AGENT_MODEL_EDITOR` | ప్రధాన | ఎడిటర్ ఏజెంట్ మోడల్ |
+| `SLM_ALIAS` | `qwen3-0.6b` | చిన్న భాషా మోడల్ |
 | `LLM_ALIAS` | `qwen2.5-7b` | పెద్ద భాషా మోడల్ |
-| `COMPARE_PROMPT` | నమూనా చూడండి | పోలిక ప్రాంప్ట్ |
+| `COMPARE_PROMPT` | నమూనాను చూడండి | పోలిక ప్రాంప్ట్ |
 
-## సిఫార్సు చేసిన మోడల్స్
+## సిఫార్సు చేసిన మోడళ్లు
 
 ### అభివృద్ధి & పరీక్షలు
-- **phi-4-mini** - సమతుల్యమైన నాణ్యత మరియు వేగం  
-- **qwen2.5-0.5b** - వర్గీకరణకు చాలా వేగంగా  
-- **gemma-2-2b** - మంచి నాణ్యత, మోస్తరు వేగం  
+- **qwen3-0.6b** - CPUపై అమలు చేయగల చిన్న ప్రారంభ ఎంపిక
+- **phi-4-mini** - నాణ్యత మరియు వేగం మధ్య సమతుల్యత
+- **qwen2.5-0.5b** - వర్గీకరణకు చాలా వేగవంతమైనది
+- **qwen3-1.7b** - పెద్ద Qwen 3 ఎంపిక
 
-### ఉత్పత్తి సందర్భాలు
-- **phi-4-mini** - సాధారణ ప్రయోజనం  
-- **deepseek-coder-1.3b** - కోడ్ ఉత్పత్తి  
-- **qwen2.5-7b** - ఉన్నత నాణ్యత ప్రతిస్పందనలు  
+### ప్రొడక్షన్ సందర్భాలు
+- **phi-4-mini** - సాధారణ వినియోగం కోసం
+- **qwen2.5-coder-0.5b** - కోడ్ రూపొందించడం
+- **qwen2.5-7b** - అధిక నాణ్యత గల ప్రతిస్పందనలు
 
 ## SDK డాక్యుమెంటేషన్
 
-- **Foundry Local**: https://github.com/microsoft/Foundry-Local  
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local  
+- **Foundry Local**: https://github.com/microsoft/Foundry-Local
+- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
 ## సహాయం పొందడం
 
-1. సర్వీస్ స్థితి తనిఖీ చేయండి: `foundry service status`  
-2. లాగ్‌లు చూడండి: Foundry Local సర్వీస్ లాగ్‌లు తనిఖీ చేయండి  
-3. SDK డాక్యుమెంటేషన్ చూడండి: https://github.com/microsoft/Foundry-Local  
-4. నమూనా కోడ్ సమీక్షించండి: అన్ని నమూనాలకు వివరమైన డాక్స్ట్రింగ్స్ ఉన్నాయి  
+1. సేవ స్థితిని తనిఖీ చేయండి: `foundry server status`
+2. లాగ్‌లను చూడండి: Foundry Local సేవ లాగ్‌లను తనిఖీ చేయండి
+3. SDK డాక్యుమెంటేషన్‌ను తనిఖీ చేయండి: https://github.com/microsoft/Foundry-Local
+4. నమూనా కోడ్‌ను పరిశీలించండి: అన్ని నమూనాల్లో వివరణాత్మక డాక్‌స్ట్రింగ్‌లు ఉన్నాయి
 
 ## తదుపరి దశలు
 
-1. అన్ని వర్క్‌షాప్ సెషన్లను క్రమంగా పూర్తి చేయండి  
-2. వివిధ మోడల్స్‌తో ప్రయోగాలు చేయండి  
-3. మీ ఉపయోగాల కోసం నమూనాలను సవరించండి  
+1. అన్ని వర్క్‌షాప్ సెషన్‌లను క్రమంగా పూర్తి చేయండి
+2. విభిన్న మోడళ్లతో ప్రయోగాలు చేయండి
+3. మీ వినియోగ సందర్భాల కోసం నమూనాలను సవరించండి
 
 ---
 
-**చివరిసారిగా నవీకరించబడింది**: 2025-01-08  
+**చివరిగా నవీకరించిన తేదీ**: 2025-01-08  
 **వర్క్‌షాప్ వెర్షన్**: తాజా  
-**SDK**: Foundry Local Python SDK
+**SDK**: Foundry Local Python SDK 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**అస్పష్టత**:  
-ఈ పత్రాన్ని AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నించినప్పటికీ, ఆటోమేటెడ్ అనువాదాల్లో పొరపాట్లు లేదా తప్పిదాలు ఉండవచ్చు. మూల పత్రం దాని స్వదేశీ భాషలోనే అధికారిక మూలంగా పరిగణించాలి. ముఖ్యమైన సమాచారానికి, ప్రొఫెషనల్ మానవ అనువాదం సిఫార్సు చేయబడుతుంది. ఈ అనువాదం వాడకంలో ఏర్పడిన ఏవైనా అపార్థాలు లేదా తప్పుదారులు కోసం మేము బాధ్యత వహించము.
+**అస్వీకరణ**:
+ఈ పత్రం AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నిస్తున్నప్పటికీ, ఆటోమేటెడ్ అనువాదాలు తప్పులు లేదా అసమగ్రతలను కలిగి ఉండవచ్చు. దాని స్వదేశ భాషలో ఉన్న అసలు పత్రాన్ని అధికారం కలిగిన మూలంగా పరిగణించాలి. కీలకమైన సమాచారం కోసం, ప్రొఫెషనల్ మానవ అనువాదాన్ని సిఫారసు చేస్తాము. ఈ అనువాదం ఉపయోగం వల్ల కలిగే ఏవైనా అపార్థాలు లేదా తప్పుదారులు కోసం మేము బాధ్యత వహించము.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,49 +1,49 @@
 # AGENTS.md
 
-> **ആരംഭക്കാർക്കായി EdgeAI-യിൽ സംഭാവന നൽകുന്നതിനുള്ള ഡെവലപ്പർ ഗൈഡ്**
+> **EdgeAI for Beginners-ലേക്ക് സംഭാവന ചെയ്യുന്നതിനുള്ള ഡെവലപ്പർ ഗൈഡ്**
 > 
-> ഈ ഡോക്യുമെന്റ് ഈ റിപോസിറ്ററിയുമായി പ്രവർത്തിക്കുന്ന ഡെവലപ്പർമാർക്ക്, AI ഏജന്റുകൾക്കും, സംഭാവനക്കാർക്കും സമഗ്രമായ വിവരങ്ങൾ നൽകുന്നു. ഇത് സെറ്റപ്പ്, ഡെവലപ്പ്മെന്റ് വർക്ക്‌ഫ്ലോകൾ, ടെസ്റ്റിംഗ്, മികച്ച പ്രാക്ടീസുകൾ എന്നിവ ഉൾക്കൊള്ളുന്നു.
+> ഈ രേഖയിൽ ഈ ശേഖരവുമായി പ്രവർത്തിക്കുന്ന ഡെവലപ്പർമാർക്കും AI ഏജന്റുമാർക്കും സംഭാവനക്കാർക്കുമുള്ള സമഗ്ര വിവരങ്ങൾ നൽകിയിരിക്കുന്നു. സജ്ജീകരണം, വികസന പ്രവാഹങ്ങൾ, പരിശോധന, മികച്ച രീതികൾ എന്നിവ ഇതിൽ ഉൾപ്പെടുന്നു.
 > 
-> **അവസാനമായി അപ്ഡേറ്റ് ചെയ്തത്**: ഒക്ടോബർ 30, 2025 | **ഡോക്യുമെന്റ് പതിപ്പ്**: 3.0
+> **അവസാനം പുതുക്കിയത്**: ഡിസംബർ 12, 2026 | **രേഖയുടെ പതിപ്പ്**: 3.1
 
-## ഉള്ളടക്ക പട്ടിക
+## ഉള്ളടക്കപ്പട്ടിക
 
-- [പ്രോജക്ട് അവലോകനം](../..)
-- [റിപോസിറ്ററി ഘടന](../..)
-- [ആവശ്യമായ മുൻ‌പരിചയങ്ങൾ](../..)
-- [സെറ്റപ്പ് കമാൻഡുകൾ](../..)
-- [ഡെവലപ്പ്മെന്റ് വർക്ക്‌ഫ്ലോ](../..)
-- [ടെസ്റ്റിംഗ് നിർദ്ദേശങ്ങൾ](../..)
-- [കോഡ് സ്റ്റൈൽ മാർഗ്ഗനിർദ്ദേശങ്ങൾ](../..)
-- [പുൾ റിക്വസ്റ്റ് മാർഗ്ഗനിർദ്ദേശങ്ങൾ](../..)
-- [ഭാഷാന്തര സംവിധാനം](../..)
-- [Foundry Local ഇന്റഗ്രേഷൻ](../..)
-- [ബിൽഡ് ആൻഡ് ഡിപ്ലോയ്മെന്റ്](../..)
-- [സാധാരണ പ്രശ്നങ്ങളും പരിഹാരങ്ങളും](../..)
-- [അധിക വിഭവങ്ങൾ](../..)
-- [പ്രോജക്ട്-നിർദ്ദിഷ്ട കുറിപ്പുകൾ](../..)
-- [സഹായം നേടുക](../..)
+- [പ്രോജക്റ്റിന്റെ അവലോകനം](#project-overview)
+- [ശേഖരത്തിന്റെ ഘടന](#repository-structure)
+- [മുൻവ്യവസ്ഥകൾ](#prerequisites)
+- [സജ്ജീകരണ കമാൻഡുകൾ](#setup-commands)
+- [വികസന പ്രവാഹം](#development-workflow)
+- [പരിശോധനാ നിർദ്ദേശങ്ങൾ](#testing-instructions)
+- [കോഡ് ശൈലി മാർഗ്ഗനിർദ്ദേശങ്ങൾ](#code-style-guidelines)
+- [Pull Request മാർഗ്ഗനിർദ്ദേശങ്ങൾ](#pull-request-guidelines)
+- [വിവർത്തന സംവിധാനം](#translation-system)
+- [Foundry Local സംയോജനം](#foundry-local-integration)
+- [ബിൽഡും വിന്യാസവും](#build-and-deployment)
+- [സാധാരണ പ്രശ്നങ്ങളും പരിഹാരങ്ങളും](#common-issues-and-troubleshooting)
+- [കൂടുതൽ വിഭവങ്ങൾ](#additional-resources)
+- [പ്രോജക്റ്റ്-നിർദ്ദിഷ്ട കുറിപ്പുകൾ](#project-specific-notes)
+- [സഹായം നേടുക](#getting-help)
 
-## Project Overview
+## പ്രോജക്റ്റിന്റെ അവലോകനം
 
-EdgeAI for Beginners എന്നത് Edge AI വികസനം Small Language Models (SLMs) ഉപയോഗിച്ച് പഠിപ്പിക്കുന്ന സമഗ്രമായ വിദ്യാഭ്യാസ റിപോസിറ്ററിയാണ്. കോഴ്സ് EdgeAI അടിസ്ഥാനങ്ങൾ, മോഡൽ ഡിപ്ലോയ്മെന്റ്, ഒപ്റ്റിമൈസേഷൻ സാങ്കേതികവിദ്യകൾ, Microsoft Foundry Local, വിവിധ AI ഫ്രെയിംവർക്ക് എന്നിവ ഉപയോഗിച്ച് പ്രൊഡക്ഷൻ-റെഡി നടപ്പാക്കലുകൾ ഉൾക്കൊള്ളുന്നു.
+Small Language Models ഉപയോഗിച്ചുള്ള Edge AI വികസനം പഠിപ്പിക്കുന്ന സമഗ്ര വിദ്യാഭ്യാസ ശേഖരമാണ് EdgeAI for Beginners (SLMs). Microsoft Foundry Local-ഉം വിവിധ AI ഫ്രെയിംവർക്കുകളും ഉപയോഗിച്ച് EdgeAI അടിസ്ഥാനകാര്യങ്ങൾ, മോഡൽ വിന്യാസം, ഒപ്റ്റിമൈസേഷൻ സാങ്കേതികവിദ്യകൾ, ഉൽപ്പാദനത്തിന് തയ്യാറായ നടപ്പാക്കലുകൾ എന്നിവ കോഴ്സിൽ ഉൾക്കൊള്ളുന്നു.
 
 **പ്രധാന സാങ്കേതികവിദ്യകൾ:**
-- Python 3.8+ (AI/ML സാമ്പിളുകൾക്കുള്ള പ്രാഥമിക ഭാഷ)
-- .NET C# (AI/ML സാമ്പിളുകൾ)
-- JavaScript/Node.js with Electron (ഡെസ്ക്ടോപ്പ് ആപ്ലിക്കേഷനുകൾക്കായി)
+- പൊതുവായ ഉദാഹരണങ്ങൾക്ക് Python 3.8+; Foundry Local SDK ഉദാഹരണങ്ങൾക്ക് Python 3.11+
+- .NET C# (AI/ML ഉദാഹരണങ്ങൾ)
+- JavaScript/Electron സഹിതമുള്ള Node.js (ഡെസ്ക്ടോപ്പ് ആപ്ലിക്കേഷനുകൾക്കായി)
 - Microsoft Foundry Local SDK
-- Microsoft Windows ML
+- Microsoft Windows ML 
 - VSCode AI Toolkit
 - OpenAI SDK
-- AI ഫ്രെയിംവർക്ക്: LangChain, Semantic Kernel, Chainlit
+- AI ഫ്രെയിംവർക്കുകൾ: LangChain, Semantic Kernel, Chainlit
 - മോഡൽ ഒപ്റ്റിമൈസേഷൻ: Llama.cpp, Microsoft Olive, OpenVINO, Apple MLX
 
-**റിപോസിറ്ററി തരം:** 8 മോഡ്യൂളുകളും 10 സമഗ്ര സാമ്പിൾ ആപ്ലിക്കേഷനുകളും ഉള്ള വിദ്യാഭ്യാസ ഉള്ളടക്ക റിപോസിറ്ററി
+**ശേഖരത്തിന്റെ തരം:** 8 മൊഡ്യൂളുകളും 10 സമഗ്ര മാതൃകാ ആപ്ലിക്കേഷനുകളും അടങ്ങിയ വിദ്യാഭ്യാസ ഉള്ളടക്ക ശേഖരം
 
-**ആർക്കിടെക്ചർ:** എഡ്ജ് AI ഡിപ്ലോയ്മെന്റ് പാറ്റേണുകൾ പ്രദർശിപ്പിക്കുന്ന പ്രായോഗിക സാമ്പിളുകളുള്ള മൾട്ടി-മോഡ്യൂൾ പഠന പാത
+**ആർക്കിടെക്ചർ:** Edge AI വിന്യാസ മാതൃകകൾ പ്രദർശിപ്പിക്കുന്ന പ്രായോഗിക ഉദാഹരണങ്ങളുള്ള ബഹു-മൊഡ്യൂൾ പഠനപാത
 
-## Repository Structure
+## ശേഖരത്തിന്റെ ഘടന
 
 ```
 edgeai-for-beginners/
@@ -66,265 +66,280 @@ edgeai-for-beginners/
 └── imgs/                  # Course images and assets
 ```
 
-## Prerequisites
+## മുൻവ്യവസ്ഥകൾ
 
-### ആവശ്യമായ ടൂളുകൾ
+### ആവശ്യമായ ഉപകരണങ്ങൾ
 
-- **Python 3.8+** - AI/ML സാമ്പിളുകൾക്കും നോട്ട്‌ബുക്കുകൾക്കും
-- **Node.js 16+** - Electron സാമ്പിൾ ആപ്ലിക്കേഷനിനായി
-- **Git** - വേർഷൻ കൺട്രോളിനായി
-- **Microsoft Foundry Local** - AI മോഡലുകൾ ലോക്കലായി ഓടിക്കാൻ
+- **Python 3.11+** - Foundry Local SDK 2.5.0 ഉദാഹരണങ്ങൾക്ക്; മറ്റ് ഉദാഹരണങ്ങൾക്ക് അവരുടേതായ ആവശ്യകതകൾ ഉണ്ടായേക്കാം
+- **Node.js 16+** - Electron മാതൃകാ ആപ്ലിക്കേഷനായി
+- **Git** - പതിപ്പ് നിയന്ത്രണത്തിനായി
+- **Microsoft Foundry Local** - AI മോഡലുകൾ പ്രാദേശികമായി പ്രവർത്തിപ്പിക്കാൻ
 
-### ശുപാർശ ചെയ്ത ടൂളുകൾ
+### ശുപാർശ ചെയ്യുന്ന ഉപകരണങ്ങൾ
 
-- **Visual Studio Code** - Python, Jupyter, Pylance എക്സ്റ്റൻഷനുകളോടുകൂടി
+- **Visual Studio Code** - Python, Jupyter, Pylance വിപുലീകരണങ്ങളോടെ
 - **Windows Terminal** - മെച്ചപ്പെട്ട കമാൻഡ്-ലൈൻ അനുഭവത്തിനായി (Windows ഉപയോക്താക്കൾക്ക്)
-- **Docker** - കണ്ടെയ്‌നറൈസ്ഡ് ഡെവലപ്പ്മെന്റിനായി (ഐച്ഛികം)
+- **Docker** - കണ്ടെയ്‌നർ അടിസ്ഥാനമാക്കിയുള്ള വികസനത്തിനായി (ഐച്ഛികം)
 
 ### സിസ്റ്റം ആവശ്യകതകൾ
 
-- **RAM**: കുറഞ്ഞത് 8GB, മൾട്ടി-മോഡൽ സീനാരിയോകൾക്കായി 16GB+ ശുപാർശ
-- **സ്റ്റോറേജ്**: മോഡലുകൾക്കും ഡിപ്പെൻഡൻസികൾക്കും 10GB+ ഫ്രീ സ്പേസ്
-- **ഓപ്പറേറ്റിംഗ് സിസ്റ്റം**: Windows 10/11, macOS 11+, അല്ലെങ്കിൽ Linux (Ubuntu 20.04+)
-- **ഹാർഡ്‌വെയർ**: AVX2 പിന്തുണയുള്ള CPU; GPU (CUDA, Qualcomm NPU) ഐച്ഛികം എന്നാൽ ശുപാർശ ചെയ്യുന്നു
+- **RAM**: കുറഞ്ഞത് 8GB; ഒന്നിലധികം മോഡൽ സാഹചര്യങ്ങൾക്ക് 16GB+ ശുപാർശ ചെയ്യുന്നു
+- **സംഭരണശേഷി**: മോഡലുകൾക്കും ആശ്രിത ഘടകങ്ങൾക്കുമായി 10GB+ ഒഴിവുള്ള ഇടം
+- **OS**: Windows 10/11, macOS 11+, അല്ലെങ്കിൽ Linux (Ubuntu 20.04+)
+- **ഹാർഡ്‌വെയർ**: AVX2 പിന്തുണയുള്ള CPU; GPU (CUDA, Qualcomm NPU) ഐച്ഛികമാണെങ്കിലും ശുപാർശ ചെയ്യുന്നു
 
-### അറിവ് മുൻ‌പരിചയങ്ങൾ
+### മുൻകൂർ അറിവ്
 
-- Python പ്രോഗ്രാമിംഗിന്റെ അടിസ്ഥാന അറിവ്
-- കമാൻഡ്-ലൈൻ ഇന്റർഫേസുകളുമായി പരിചയം
-- AI/ML ആശയങ്ങളുടെ ബോധം (സാമ്പിൾ ഡെവലപ്പ്മെന്റിനായി)
-- Git വർക്ക്‌ഫ്ലോകളും പുൾ റിക്വസ്റ്റ് പ്രക്രിയകളും
+- Python പ്രോഗ്രാമിങ്ങിനെക്കുറിച്ചുള്ള അടിസ്ഥാന ധാരണ
+- കമാൻഡ്-ലൈൻ ഇന്റർഫേസുകളിലുള്ള പരിചയം
+- AI/ML ആശയങ്ങളെക്കുറിച്ചുള്ള ധാരണ (മാതൃകാ വികസനത്തിനായി)
+- Git പ്രവാഹങ്ങളും pull request പ്രക്രിയകളും
 
-## Setup Commands
+## സജ്ജീകരണ കമാൻഡുകൾ
 
-### Repository Setup
+### ശേഖരം സജ്ജീകരിക്കൽ
 
 ```bash
-# റിപ്പോസിറ്ററി ക്ലോൺ ചെയ്യുക
+# Clone the repository
 git clone https://github.com/microsoft/edgeai-for-beginners.git
 cd edgeai-for-beginners
 
-# ബിൽഡ് ഘട്ടം ആവശ്യമില്ല - ഇത് പ്രധാനമായും വിദ്യാഭ്യാസ ഉള്ളടക്ക റിപ്പോസിറ്ററിയാണ്
+# No build step required - this is primarily an educational content repository
 ```
 
-### Python സാമ്പിൾ സെറ്റപ്പ് (Module08 and Workshop സാമ്പിളുകൾ)
+### Python മാതൃക സജ്ജീകരിക്കൽ (Module08, Workshop മാതൃകകൾ)
 
 ```bash
-# വെർച്വൽ എൻവയോൺമെന്റ് സൃഷ്ടിച്ച് സജീവമാക്കുക
+# Create and activate virtual environment
 python -m venv .venv
-# വിൻഡോസ്-ൽ
+# On Windows
 .venv\Scripts\activate
-# മാക്‌ഓഎസ്/ലിനക്സ്-ൽ
+# On macOS/Linux
 source .venv/bin/activate
 
-# ഫൗണ്ട്രി ലോക്കൽ SDKയും ആശ്രിതങ്ങളും ഇൻസ്റ്റാൾ ചെയ്യുക
-pip install foundry-local-sdk openai
+# Install Foundry Local SDK and dependencies
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
-# Module08 സാമ്പിളുകൾക്കായി അധിക ആശ്രിതങ്ങൾ ഇൻസ്റ്റാൾ ചെയ്യുക
+# Install additional dependencies for Module08 samples
 cd Module08
 pip install -r requirements.txt
 
-# വർക്‌ഷോപ്പ് ആശ്രിതങ്ങൾ ഇൻസ്റ്റാൾ ചെയ്യുക
+# Install Workshop dependencies
 cd ../Workshop
 pip install -r requirements.txt
 ```
 
-### Node.js സാമ്പിൾ സെറ്റപ്പ് (Sample 08 - Windows Chat App)
+### Node.js മാതൃക സജ്ജീകരിക്കൽ (മാതൃക 08 - Windows ചാറ്റ് ആപ്പ്)
 
 ```bash
 cd Module08/samples/08
 npm install
 
-# വികസന മോഡിൽ ആരംഭിക്കുക
+# Start in development mode
 npm run dev
 
-# ഉത്പാദനത്തിനായി നിർമ്മിക്കുക
+# Build for production
 npm run build
 
-# ഇൻസ്റ്റാളർ സൃഷ്ടിക്കുക
+# Create installer
 npm run dist
 ```
 
-### Foundry Local സെറ്റപ്പ്
+### Foundry Local സജ്ജീകരണം
 
-സാമ്പിളുകൾ ഓടിക്കാൻ Foundry Local ആവശ്യമാണ്. ഔദ്യോഗിക റിപോസിറ്ററിയിൽ നിന്ന് ഡൗൺലോഡ് ചെയ്ത് ഇൻസ്റ്റാൾ ചെയ്യുക:
+മാതൃകകൾ പ്രവർത്തിപ്പിക്കാൻ Foundry Local ആവശ്യമാണ്. ഔദ്യോഗിക ശേഖരത്തിൽ നിന്ന് ഡൗൺലോഡ് ചെയ്ത് ഇൻസ്റ്റാൾ ചെയ്യുക:
 
-**ഇൻസ്റ്റലേഷൻ:**
+**ഇൻസ്റ്റാളേഷൻ:**
 - **Windows**: `winget install Microsoft.FoundryLocal`
 - **macOS**: `brew tap microsoft/foundrylocal && brew install foundrylocal`
-- **മാനുവൽ**: [releases page](https://github.com/microsoft/Foundry-Local/releases) ൽ നിന്ന് ഡൗൺലോഡ് ചെയ്യുക
+- **മാനുവൽ**: ഇതിൽ നിന്ന് ഡൗൺലോഡ് ചെയ്യുക [റിലീസുകളുടെ പേജ്](https://github.com/microsoft/Foundry-Local/releases)
 
-**ക്വിക്ക് സ്റ്റാർട്ട്:**
+**ദ്രുതാരംഭം:**
 ```bash
-# നിങ്ങളുടെ ആദ്യ മോഡൽ പ്രവർത്തിപ്പിക്കുക (ആവശ്യമായാൽ സ്വയം ഡൗൺലോഡ് ചെയ്യും)
-foundry model run phi-4-mini
+# Run a small model in the current Foundry Local catalog
+foundry run qwen3-0.6b
 
-# ലഭ്യമായ മോഡലുകൾ പട്ടികപ്പെടുത്തുക
-foundry model ls
+# List available models
+foundry model list
 
-# സേവന നില പരിശോധിക്കുക
-foundry service status
+# Check service status
+foundry server status
 ```
 
-**കുറിപ്പ്**: Foundry Local നിങ്ങളുടെ ഹാർഡ്‌വെയറിനായി (CUDA GPU, Qualcomm NPU, അല്ലെങ്കിൽ CPU) ഏറ്റവും മികച്ച മോഡൽ വേരിയന്റ് സ്വയം തിരഞ്ഞെടുക്കും.
+**കുറിപ്പ്**: നിങ്ങളുടെ ഹാർഡ്‌വെയറിന് ഏറ്റവും അനുയോജ്യമായ മോഡൽ വകഭേദം Foundry Local സ്വയമേവ തിരഞ്ഞെടുക്കുന്നു (CUDA GPU, Qualcomm NPU, അല്ലെങ്കിൽ CPU).
 
-## Development Workflow
+### GA നിലയും API മാർഗ്ഗനിർദ്ദേശവും
+
+- Foundry Local പൊതുവായി ലഭ്യമായതായി Microsoft പ്രഖ്യാപിച്ചെങ്കിലും, ഓരോ SDK-ക്കും ഉപകരണത്തിനും ഒരേ ജീവിതചക്രമാണെന്ന് കരുതരുത്. 2026-12-13-നുള്ള നിലയിൽ, ഏറ്റവും പുതിയ Python പാക്കേജ് `foundry-local-sdk` 2.5.0, PyPI-യിൽ Alpha ആയി വർഗ്ഗീകരിച്ചിരിക്കുന്നു; അതിന് മുമ്പുള്ള 1.2.4 പാക്കേജും Alpha ആയി വർഗ്ഗീകരിച്ചിരിക്കുന്നു. ഈ മാതൃകകൾക്കായി പിൻ ചെയ്ത 2.5.0 പാക്കേജ് ഉപയോഗിക്കുക; ഔദ്യോഗിക പാക്കേജ് മെറ്റാഡാറ്റ GA റിലീസ് സൂചിപ്പിക്കുന്നതുവരെ അതിന്റെ Python API-യെ Alpha എന്ന് വിശേഷിപ്പിക്കുക.
+- Foundry Local CLI Microsoft Learn-ൽ Preview ആണ്. ഏറ്റവും പുതിയ CLI റിലീസ് `cli-preview-0.14.0`ആണ്; CLI നിർദ്ദേശങ്ങളെ GA എന്നല്ല, Preview എന്നാണു വിശേഷിപ്പിക്കേണ്ടത്.
+- കോഴ്സിലെ Azure ക്ലൗഡ് ഉദാഹരണങ്ങൾ പൊതുവായി ലഭ്യമായ Microsoft Foundry Models v1 OpenAI-അനുയോജ്യ API ഉപയോഗിക്കുന്നു. അടിസ്ഥാന URL ഇങ്ങനെ സജ്ജമാക്കുക `<resource-endpoint>/openai/v1/`; തീയതി ചേർത്ത `api-version` പാരാമീറ്റർ ചേർക്കരുത്. കോഴ്സ് നിലവിൽ ഇത് ഉപയോഗിക്കുന്നില്ല `azure-ai-projects`, അതിനാൽ ഉപയോഗിക്കാത്ത ആശ്രിത ഘടകമായി ഇത് ചേർക്കരുത്.
+- കോഴ്സ് പരിതസ്ഥിതികളിലെ OpenAI Python ക്ലയന്റിന്റെ ഏറ്റവും കുറഞ്ഞ പതിപ്പ് `3.68.0`ആണ്. requirements ഫയലുകളിലും notebook ഇൻസ്റ്റാൾ സെല്ലുകളിലും ഈ കുറഞ്ഞ പതിപ്പ് ഒരേപോലെ നിലനിർത്തുക.
+
+ഔദ്യോഗിക നിലാ പരാമർശങ്ങൾ:
+
+- [Foundry Local GA പ്രഖ്യാപനം](https://devblogs.microsoft.com/foundry/foundry-local-ga/)
+- [PyPI-യിലെ Foundry Local Python SDK](https://pypi.org/project/foundry-local-sdk/)
+- [Foundry Local CLI റഫറൻസ്](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+- [Microsoft Foundry Models v1 API ജീവിതചക്രം](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
+- [PyPI-യിലെ OpenAI Python SDK](https://pypi.org/project/openai/)
+
+## വികസന പ്രവാഹം
 
 ### ഉള്ളടക്ക വികസനം
 
-ഈ റിപോസിറ്ററി പ്രധാനമായും **Markdown വിദ്യാഭ്യാസ ഉള്ളടക്കം** അടങ്ങിയതാണ്. മാറ്റങ്ങൾ വരുത്തുമ്പോൾ:
+ഈ ശേഖരത്തിൽ പ്രധാനമായും **Markdown വിദ്യാഭ്യാസ ഉള്ളടക്കമാണ്**. മാറ്റങ്ങൾ വരുത്തുമ്പോൾ:
 
-1. അനുയോജ്യമായ മോഡ്യൂൾ ഡയറക്ടറികളിൽ `.md` ഫയലുകൾ എഡിറ്റ് ചെയ്യുക
-2. നിലവിലുള്ള ഫോർമാറ്റിംഗ് മാതൃകകൾ പാലിക്കുക
-3. കോഡ് ഉദാഹരണങ്ങൾ ശരിയായതും ടെസ്റ്റ് ചെയ്തതുമായിരിക്കണം
-4. ആവശ്യമായെങ്കിൽ അനുബന്ധമായ വിവർത്തന ഉള്ളടക്കം അപ്ഡേറ്റ് ചെയ്യുക (അല്ലെങ്കിൽ ഓട്ടോമേഷൻ കൈകാര്യം ചെയ്യട്ടെ)
+1. തിരുത്തുക `.md` ഉചിതമായ മൊഡ്യൂൾ ഡയറക്ടറികളിലുള്ള ഫയലുകൾ
+2. നിലവിലുള്ള ഫോർമാറ്റിംഗ് മാതൃകകൾ പിന്തുടരുക
+3. കോഡ് ഉദാഹരണങ്ങൾ കൃത്യവും പരീക്ഷിച്ചതുമാണെന്ന് ഉറപ്പാക്കുക
+4. ആവശ്യമെങ്കിൽ അനുബന്ധ വിവർത്തനം ചെയ്ത ഉള്ളടക്കം പുതുക്കുക (അല്ലെങ്കിൽ ഓട്ടോമേഷൻ അത് കൈകാര്യം ചെയ്യട്ടെ)
 
-### സാമ്പിൾ ആപ്ലിക്കേഷൻ വികസനം
+### മാതൃകാ ആപ്ലിക്കേഷൻ വികസനം
 
-Module08 Python സാമ്പിളുകൾക്കായി (സാമ്പിളുകൾ 01-07, 09-10):
+Module08 Python മാതൃകകൾക്കായി (മാതൃകകൾ 01-07, 09-10):
 ```bash
 cd Module08
 python samples/01/chat_quickstart.py "Test message"
 ```
 
-Workshop Python സാമ്പിളുകൾക്കായി:
+Workshop Python മാതൃകകൾക്കായി:
 ```bash
 cd Workshop/samples/session01
 python chat_bootstrap.py "Test message"
 ```
 
-Electron സാമ്പിൾ (സാമ്പിൾ 08)ക്കായി:
+Electron മാതൃകയ്ക്കായി (മാതൃക 08):
 ```bash
 cd Module08/samples/08
-npm run dev  # ഹോട്ട് റീലോഡുമായി വികസനം
+npm run dev  # Development with hot reload
 ```
 
-### സാമ്പിൾ ആപ്ലിക്കേഷനുകളുടെ ടെസ്റ്റിംഗ്
+### മാതൃകാ ആപ്ലിക്കേഷനുകൾ പരിശോധിക്കൽ
 
-Python സാമ്പിളുകൾക്ക് ഓട്ടോമേറ്റഡ് ടെസ്റ്റുകൾ ഇല്ല, എന്നാൽ ഓടിച്ച് സാധുത പരിശോധിക്കാം:
+Python മാതൃകകൾക്ക് സ്വയമേവയുള്ള പരിശോധനകളില്ല; അവ പ്രവർത്തിപ്പിച്ച് സാധുത പരിശോധിക്കാം:
 ```bash
-# അടിസ്ഥാന ചാറ്റ് പ്രവർത്തനം പരിശോധിക്കുക
+# Test basic chat functionality
 python samples/01/chat_quickstart.py "Hello"
 
-# പ്രത്യേക മോഡലുമായി പരിശോധന നടത്തുക
+# Test with specific model
 set MODEL=phi-4-mini
 python samples/02/openai_sdk_client.py
 ```
 
-Electron സാമ്പിളിന് ടെസ്റ്റ് ഇൻഫ്രാസ്ട്രക്ചർ ഉണ്ട്:
+Electron മാതൃകയ്ക്ക് പരിശോധനാ സൗകര്യമുണ്ട്:
 ```bash
 cd Module08/samples/08
-npm test           # യൂണിറ്റ് ടെസ്റ്റുകൾ നടത്തുക
-npm run test:e2e   # എന്റ്-ടു-എന്റ് ടെസ്റ്റുകൾ നടത്തുക
-npm run lint       # കോഡ് സ്റ്റൈൽ പരിശോധിക്കുക
+npm test           # Run unit tests
+npm run test:e2e   # Run end-to-end tests
+npm run lint       # Check code style
 ```
 
-## Testing Instructions
+## പരിശോധനാ നിർദ്ദേശങ്ങൾ
 
-### ഉള്ളടക്കം സാധുത പരിശോധന
+### ഉള്ളടക്ക സാധൂകരണം
 
-റിപോസിറ്ററി ഓട്ടോമേറ്റഡ് വിവർത്തന വർക്ക്‌ഫ്ലോകൾ ഉപയോഗിക്കുന്നു. വിവർത്തനങ്ങൾക്ക് മാനുവൽ ടെസ്റ്റിംഗ് ആവശ്യമില്ല.
+ഈ ശേഖരം സ്വയമേവയുള്ള വിവർത്തന പ്രവാഹങ്ങൾ ഉപയോഗിക്കുന്നു. വിവർത്തനങ്ങൾക്ക് മാനുവൽ പരിശോധന ആവശ്യമില്ല.
 
-**ഉള്ളടക്ക മാറ്റങ്ങൾക്ക് മാനുവൽ പരിശോധന:**
-1. `.md` ഫയലുകൾ പ്രിവ്യൂ ചെയ്ത് Markdown റെൻഡറിംഗ് പരിശോധിക്കുക
-2. എല്ലാ ലിങ്കുകളും സാധുവായ ലക്ഷ്യങ്ങളിലേക്കാണെന്ന് ഉറപ്പാക്കുക
-3. ഡോക്യുമെന്റേഷനിൽ ഉൾപ്പെടുത്തിയ കോഡ് സ്നിപ്പറ്റുകൾ പരീക്ഷിക്കുക
-4. ചിത്രങ്ങൾ ശരിയായി ലോഡ് ആകുന്നുണ്ടോ എന്ന് പരിശോധിക്കുക
+**ഉള്ളടക്ക മാറ്റങ്ങൾക്കുള്ള മാനുവൽ പരിശോധന:**
+1. പ്രിവ്യൂ ചെയ്ത് Markdown റെൻഡറിംഗ് പരിശോധിക്കുക `.md` ഫയലുകൾ
+2. എല്ലാ ലിങ്കുകളും ശരിയായ ലക്ഷ്യങ്ങളിലേക്കാണ് പോകുന്നതെന്ന് ഉറപ്പാക്കുക
+3. രേഖകളിൽ ഉൾപ്പെടുത്തിയിരിക്കുന്ന കോഡ് സ്നിപ്പെറ്റുകൾ പരിശോധിക്കുക
+4. ചിത്രങ്ങൾ ശരിയായി ലോഡ് ചെയ്യുന്നുണ്ടെന്ന് ഉറപ്പാക്കുക
 
-### സാമ്പിൾ ആപ്ലിക്കേഷൻ ടെസ്റ്റിംഗ്
+### മാതൃകാ ആപ്ലിക്കേഷൻ പരിശോധന
 
-**Module08/samples/08 (Electron ആപ്പ്) സമഗ്രമായ ടെസ്റ്റിംഗ് ഉണ്ട്:**
+**Module08/മാതൃകകൾ/08 (Electron ആപ്പ്) സമഗ്രമായ പരിശോധനയുണ്ട്:**
 ```bash
 cd Module08/samples/08
 
-# എല്ലാ ടെസ്റ്റുകളും നടത്തുക
+# Run all tests
 npm test
 
-# യൂണിറ്റ് ടെസ്റ്റുകൾ മാത്രം നടത്തുക
+# Run unit tests only
 npm test -- --testPathPattern=unit
 
-# ഇന്റഗ്രേഷൻ ടെസ്റ്റുകൾ നടത്തുക
+# Run integration tests
 npm run test:integration
 
-# E2E ടെസ്റ്റുകൾ നടത്തുക
+# Run E2E tests
 npm run test:e2e
 
-# ടെസ്റ്റ് കവറേജ് പരിശോധിക്കുക
+# Check test coverage
 npm test -- --coverage
 ```
 
-**Python സാമ്പിളുകൾ മാനുവലായി ടെസ്റ്റ് ചെയ്യണം:**
+**Python മാതൃകകൾ മാനുവലായി പരിശോധിക്കണം:**
 ```bash
-# മോഡ്യൂൾ08 സാമ്പിളുകൾ
+# Module08 samples
 python samples/01/chat_quickstart.py "Test prompt"
 python samples/04/chainlit_rag.py
 python samples/09/multi_agent_system.py
 
-# വർക്‌ഷോപ്പ് സാമ്പിളുകൾ
+# Workshop samples
 cd Workshop/samples/session01
 python chat_bootstrap.py "Test prompt"
 
-# വർക്‌ഷോപ്പ് സാധുത പരിശോധന ഉപകരണങ്ങൾ ഉപയോഗിക്കുക
+# Use Workshop validation tools
 cd Workshop/scripts
-python validate_samples.py  # സിന്റാക്സ്, ഇറക്കുമതികൾ സാധുത പരിശോധിക്കുക
-python test_samples.py      # സ്മോക്ക് ടെസ്റ്റുകൾ നടത്തുക
+python validate_samples.py  # Validate syntax and imports
+python test_samples.py      # Run smoke tests
 ```
 
-## Code Style Guidelines
+## കോഡ് ശൈലി മാർഗ്ഗനിർദ്ദേശങ്ങൾ
 
 ### Markdown ഉള്ളടക്കം
 
-- തലക്കെട്ടുകൾക്കായി ഏകീകൃത തലമുറ ക്രമം ഉപയോഗിക്കുക (# തലക്കെട്ടിനായി, ## പ്രധാന വിഭാഗങ്ങൾക്കായി, ### ഉപവിഭാഗങ്ങൾക്കായി)
-- ഭാഷാ നിർദ്ദേശകങ്ങളോടുകൂടിയ കോഡ് ബ്ലോക്കുകൾ ഉൾപ്പെടുത്തുക: ```python, ```bash, ```javascript
-- പട്ടികകൾ, ലിസ്റ്റുകൾ, ഊന്നൽ എന്നിവയ്ക്ക് നിലവിലുള്ള ഫോർമാറ്റിംഗ് പാലിക്കുക
-- വരികൾ വായിക്കാൻ എളുപ്പമുള്ളവയാക്കുക (~80-100 അക്ഷരങ്ങൾ ലക്ഷ്യം വയ്ക്കുക, കർശനമല്ല)
-- ആന്തരിക റഫറൻസുകൾക്കായി സാപേക്ഷ ലിങ്കുകൾ ഉപയോഗിക്കുക
+- തലക്കെട്ടുകളുടെ ഏകീകൃത ശ്രേണി ഉപയോഗിക്കുക (# തലക്കെട്ടിന് ## പ്രധാന വിഭാഗങ്ങൾക്ക് ### ഉപവിഭാഗങ്ങൾക്ക്)
+- ഭാഷാ സൂചകങ്ങളുള്ള കോഡ് ബ്ലോക്കുകൾ ഉൾപ്പെടുത്തുക: ```python, ```bash, ```javascript
+- പട്ടികകൾ, ലിസ്റ്റുകൾ, ഊന്നൽ എന്നിവയ്ക്ക് നിലവിലുള്ള ഫോർമാറ്റിംഗ് പിന്തുടരുക
+- വരികൾ വായിക്കാൻ എളുപ്പമുള്ളതാക്കുക (ഏകദേശം ~80-100 അക്ഷരങ്ങൾ ലക്ഷ്യമിടുക, എന്നാൽ കർശനമായ പരിധിയല്ല)
+- дотоод ишлэлд харьцангуй холбоос ашиглах
 
-### Python കോഡ് സ്റ്റൈൽ
+### Python кодын хэв маяг
 
-- PEP 8 മാനദണ്ഡങ്ങൾ പാലിക്കുക
-- ആവശ്യമായിടത്ത് ടൈപ്പ് ഹിന്റുകൾ ഉപയോഗിക്കുക
-- ഫംഗ്ഷനുകൾക്കും ക്ലാസുകൾക്കും ഡോക്സ്ട്രിംഗുകൾ ഉൾപ്പെടുത്തുക
-- അർത്ഥമുള്ള വേരിയബിൾ നാമങ്ങൾ ഉപയോഗിക്കുക
-- ഫംഗ്ഷനുകൾ കേന്ദ്രീകരിച്ചും സംക്ഷിപ്തവുമാകണം
+- PEP 8 дүрмийг мөрдөх
+- Тохиромжтой үед төрлийн тайлбар ашиглах
+- Функц болон класст docstring оруулах
+- Утга илэрхийлэх хувьсагчийн нэр ашиглах
+- Функцийг тодорхой зорилготой, товч байлгах
 
-### JavaScript/Node.js കോഡ് സ്റ്റൈൽ
+### JavaScript/Node.js кодын хэв маяг
 
 ```bash
-# ഇലക്ട്രോൺ സാമ്പിൾ ESLint കോൺഫിഗറേഷൻ പിന്തുടരുന്നു
+# Electron sample follows ESLint configuration
 cd Module08/samples/08
-npm run lint        # സ്റ്റൈൽ പ്രശ്നങ്ങൾ പരിശോധിക്കുക
-npm run lint:fix    # സ്റ്റൈൽ പ്രശ്നങ്ങൾ സ്വയം പരിഹരിക്കുക
-npm run format      # പ്രിറ്റിയർ ഉപയോഗിച്ച് ഫോർമാറ്റ് ചെയ്യുക
+npm run lint        # Check for style issues
+npm run lint:fix    # Auto-fix style issues
+npm run format      # Format with Prettier
 ```
 
-**പ്രധാന മാനദണ്ഡങ്ങൾ:**
-- സാമ്പിൾ 08-ൽ ESLint കോൺഫിഗറേഷൻ നൽകിയിട്ടുണ്ട്
-- കോഡ് ഫോർമാറ്റിംഗിനായി Prettier ഉപയോഗിക്കുക
-- ആധുനിക ES6+ സിന്റാക്സ് ഉപയോഗിക്കുക
-- കോഡ്‌ബേസിലെ നിലവിലുള്ള മാതൃകകൾ പാലിക്കുക
+**Үндсэн дүрмүүд:**
+- ESLint тохиргоог жишээ 08-д өгсөн
+- Код форматлахад Prettier ашиглах
+- Орчин үеийн ES6+ синтакс ашиглах
+- Кодын санд байгаа хэв маягийг дагах
 
-## Pull Request Guidelines
+## Pull Request-ийн заавар
 
-### സംഭാവന വർക്ക്‌ഫ്ലോ
+### Хувь нэмэр оруулах ажлын урсгал
 
-1. **റിപോസിറ്ററി ഫോർക്ക് ചെയ്യുക** പിന്നെ `main` ബ്രാഞ്ചിൽ നിന്ന് പുതിയ ബ്രാഞ്ച് സൃഷ്ടിക്കുക
-2. **കോഡ് സ്റ്റൈൽ മാർഗ്ഗനിർദ്ദേശങ്ങൾ പാലിച്ച് മാറ്റങ്ങൾ വരുത്തുക**
-3. **മുകളിൽ നൽകിയ ടെസ്റ്റിംഗ് നിർദ്ദേശങ്ങൾ അനുസരിച്ച് പൂർണ്ണമായും ടെസ്റ്റ് ചെയ്യുക**
-4. **ക്ലിയർ മെസ്സേജുകളോടെ കമ്മിറ്റ് ചെയ്യുക** (conventional commits ഫോർമാറ്റ് പാലിച്ച്)
-5. **ഫോർക്കിലേക്ക് പുഷ് ചെയ്ത് പുൾ റിക്വസ്റ്റ് സൃഷ്ടിക്കുക**
-6. **റിവ്യൂ സമയത്ത് മെയിന്റെയ്‌നർമാരുടെ ഫീഡ്ബാക്കിന് പ്രതികരിക്കുക**
+1. **Репозиторыг fork хийх** мөн үүнээс шинэ branch үүсгэх `main`
+2. **Өөрчлөлтөө хийх** кодын хэв маягийн удирдамжийг дагаж
+3. **Сайтар шалгах** дээрх шалгалтын зааврыг ашиглан
+4. **Тодорхой мессежээр commit хийх** conventional commits форматыг дагаж
+5. **Өөрийн fork руу push хийх** мөн pull request үүсгэх
+6. **Санал хүсэлтэд хариулах** хяналтын үеэр хариуцагчдаас ирсэн
 
-### ബ്രാഞ്ച് നാമകരണം
+### Branch нэрлэх дүрэм
 
-- `feature/<module>-<description>` - പുതിയ ഫീച്ചറുകൾക്കോ ഉള്ളടക്കത്തിനോ
-- `fix/<module>-<description>` - ബഗ് ഫിക്സുകൾക്കായി
-- `docs/<description>` - ഡോക്യുമെന്റേഷൻ മെച്ചപ്പെടുത്തലുകൾക്കായി
-- `refactor/<description>` - കോഡ് റിഫാക്ടറിംഗിനായി
+- `feature/<module>-<description>` - Шинэ боломж эсвэл агуулгад зориулсан
+- `fix/<module>-<description>` - Алдаа засварт зориулсан
+- `docs/<description>` - Баримт бичгийн сайжруулалтад зориулсан
+- `refactor/<description>` - Кодыг дахин бүтцэлэхэд зориулсан
 
-### കമ്മിറ്റ് മെസ്സേജ് ഫോർമാറ്റ്
+### Commit мессежийн формат
 
-[Conventional Commits](https://www.conventionalcommits.org/) പാലിക്കുക:
+Дагах [Conventional Commits](https://www.conventionalcommits.org/):
 
 ```
 <type>(<scope>): <description>
@@ -334,368 +349,372 @@ npm run format      # പ്രിറ്റിയർ ഉപയോഗിച്ച
 [optional footer]
 ```
 
-**ഉദാഹരണങ്ങൾ:**
+**Жишээнүүд:**
 ```
 feat(Module08): add intent-based routing notebook
 docs(AGENTS): update Foundry Local setup instructions
 fix(samples/08): resolve Electron build issue
 ```
 
-### തലക്കെട്ട് ഫോർമാറ്റ്
+### Гарчгийн формат
 ```
 [ModuleXX] Brief description of change
 ```
- അല്ലെങ്കിൽ
+эсвэл
 ```
 [Module08/samples/XX] Description for sample changes
 ```
 
-### പെരുമാറ്റ നയം
+### Үйл ажиллагааны дүрэм
 
-എല്ലാ സംഭാവനക്കാർക്കും [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/) പാലിക്കണം. സംഭാവന നൽകുന്നതിന് മുമ്പ് [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) പരിശോധിക്കുക.
+Бүх хувь нэмэр оруулагч дараах дүрмийг дагах ёстой [Microsoft Нээлттэй эхийн үйл ажиллагааны дүрэм](https://opensource.microsoft.com/codeofconduct/). Хувь нэмэр оруулахаасаа өмнө [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) баримтыг уншина уу.
 
-### സമർപ്പിക്കുന്നതിന് മുമ്പ്
+### Илгээхээс өмнө
 
-**ഉള്ളടക്ക മാറ്റങ്ങൾക്കായി:**
-- മാറ്റിയ എല്ലാ Markdown ഫയലുകളും പ്രിവ്യൂ ചെയ്യുക
-- ലിങ്കുകളും ചിത്രങ്ങളും ശരിയായി പ്രവർത്തിക്കുന്നുണ്ടോ എന്ന് ഉറപ്പാക്കുക
-- ടൈപ്പോയും വ്യാകരണ പിശകുകളും പരിശോധിക്കുക
+**Агуулгын өөрчлөлтөд:**
+- Өөрчилсөн бүх Markdown файлыг урьдчилан харах
+- Холбоос болон зураг ажиллаж байгааг шалгах
+- Үг үсэг болон дүрмийн алдаа байгаа эсэхийг шалгах
 
-**സാമ്പിൾ കോഡ് മാറ്റങ്ങൾക്കായി (Module08/samples/08):**
+**Жишээ кодын өөрчлөлтөд (Module08/жишээнүүд/08):**
 ```bash
 npm run lint
 npm test
 ```
 
-**Python സാമ്പിൾ മാറ്റങ്ങൾക്കായി:**
-- സാമ്പിൾ വിജയകരമായി ഓടുന്നുണ്ടോ എന്ന് ടെസ്റ്റ് ചെയ്യുക
-- പിശക് കൈകാര്യം ശരിയായി നടക്കുന്നതായി ഉറപ്പാക്കുക
-- Foundry Local-നൊപ്പം പൊരുത്തപ്പെടുന്നുണ്ടോ എന്ന് പരിശോധിക്കുക
+**Python жишээний өөрчлөлтөд:**
+- Жишээ амжилттай ажиллаж байгааг шалгах
+- Алдааны боловсруулалт ажиллаж байгааг шалгах
+- Foundry Local-тэй нийцтэй эсэхийг шалгах
 
-### റിവ്യൂ പ്രക്രിയ
+### Хяналтын үйл явц
 
-- വിദ്യാഭ്യാസ ഉള്ളടക്ക മാറ്റങ്ങൾ കൃത്യതക്കും വ്യക്തതക്കും റിവ്യൂ ചെയ്യപ്പെടുന്നു
-- കോഡ് സാമ്പിളുകൾ പ്രവർത്തനക്ഷമതക്കായി ടെസ്റ്റ് ചെയ്യപ്പെടുന്നു
-- വിവർത്തന അപ്ഡേറ്റുകൾ GitHub Actions ഓട്ടോമാറ്റിക്കായി കൈകാര്യം ചെയ്യുന്നു
+- Боловсролын агуулгыг үнэн зөв, ойлгомжтой эсэхээр хянана
+- Кодын жишээг ажиллагааны хувьд шалгана
+- Орчуулгын шинэчлэлтийг GitHub Actions автоматаар хариуцна
 
-## Translation System
+## Орчуулгын систем
 
-**മഹത്ത്വം:** ഈ റിപോസിറ്ററി GitHub Actions വഴി ഓട്ടോമേറ്റഡ് വിവർത്തനം ഉപയോഗിക്കുന്നു.
+**ЧУХАЛ:** Энэ репозитори нь GitHub Actions ашиглан орчуулгыг автоматаар хийдэг.
 
-- വിവർത്തനങ്ങൾ `/translations/` ഡയറക്ടറിയിൽ (50+ ഭാഷകൾ)
-- `co-op-translator.yml` വർക്ക്‌ഫ്ലോ വഴി ഓട്ടോമേറ്റഡ്
-- **വിവർത്തന ഫയലുകൾ മാനുവലായി എഡിറ്റ് ചെയ്യരുത്** - അവ മായ്ക്കപ്പെടും
-- റൂട്ട്, മോഡ്യൂൾ ഡയറക്ടറികളിലെ ഇംഗ്ലീഷ് സോഴ്‌സ് ഫയലുകൾ മാത്രം എഡിറ്റ് ചെയ്യുക
-- `main` ബ്രാഞ്ചിലേക്ക് പുഷ് ചെയ്യുമ്പോൾ വിവർത്തനങ്ങൾ സ്വയം സൃഷ്ടിക്കപ്പെടും
+- Орчуулгууд `/translations/` лавлахад байна (50 гаруй хэл)
+- Автоматаар, дараах `co-op-translator.yml` ажлын урсгалаар
+- **Орчуулгын файлуудыг ГАРААР засварлаж БОЛОХГҮЙ** - тэдгээрийг дарж бичих болно
+- Зөвхөн үндсэн болон модулийн лавлах дахь англи эх файлуудыг засварла
+- Push хийхэд орчуулгууд автоматаар үүснэ `main` салбар
 
-## Foundry Local Integration
+## Foundry Local интеграц
 
-മിക്ക Module08 സാമ്പിളുകൾക്കും Microsoft Foundry Local ഓടിക്കേണ്ടതാണ്.
+Module08-ийн ихэнх жишээг ажиллуулахын тулд Microsoft Foundry Local ажиллаж байх шаардлагатай.
 
-### ഇൻസ്റ്റലേഷൻ & സെറ്റപ്പ്
+### Суулгалт ба тохиргоо
 
-**Foundry Local ഇൻസ്റ്റാൾ ചെയ്യുക:**
+**Foundry Local-ийг суулгах:**
 ```bash
-# വിൻഡോസ്
+# Windows
 winget install Microsoft.FoundryLocal
 
-# മാക്‌ഓഎസ്
+# macOS
 brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**Python SDK ഇൻസ്റ്റാൾ ചെയ്യുക:**
+**Python SDK суулгах:**
 ```bash
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-### Foundry Local ആരംഭിക്കൽ
+### Foundry Local-ийг эхлүүлэх
 ```bash
-# സേവനം ആരംഭിച്ച് ഒരു മോഡൽ പ്രവർത്തിപ്പിക്കുക (ആവശ്യമായാൽ സ്വയം ഡൗൺലോഡ് ചെയ്യും)
-foundry model run phi-3.5-mini
+# Start the runtime and run a small model from the current catalog
+foundry run qwen3-0.6b
 
-# അല്ലെങ്കിൽ സ്വയം ഹാർഡ്‌വെയർ ഓപ്റ്റിമൈസേഷനായി മോഡൽ അലിയാസുകൾ ഉപയോഗിക്കുക
-foundry model run phi-4-mini
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-coder-0.5b
+# Check service status
+foundry server status
 
-# സേവനത്തിന്റെ നില പരിശോധിക്കുക
-foundry service status
-
-# ലഭ്യമായ മോഡലുകൾ പട്ടികപ്പെടുത്തുക
-foundry model ls
+# List available models
+foundry model list
 ```
 
-### SDK ഉപയോഗം (Python)
+### SDK ашиглалт (Python)
 ```python
-from foundry_local import FoundryLocalManager
-import openai
-
-# സ്വയം ഹാർഡ്‌വെയർ ഓപ്റ്റിമൈസേഷനായി മോഡൽ അലിയാസ് ഉപയോഗിക്കുക
-alias = "phi-4-mini"
-
-# മാനേജർ സൃഷ്ടിക്കുക (സേവനം സ്വയം ആരംഭിക്കുകയും മോഡൽ ലോഡ് ചെയ്യുകയും ചെയ്യുന്നു)
-manager = FoundryLocalManager(alias)
-
-# ലോക്കൽ ഫൗണ്ട്രി സേവനത്തിനായി OpenAI ക്ലയന്റ് കോൺഫിഗർ ചെയ്യുക
-client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+from foundry_local_sdk import (
+    ChatSession,
+    Configuration,
+    FoundryLocalManager,
+    MessageItem,
+    Request,
+    TextItem,
 )
 
-# മോഡൽ ഉപയോഗിക്കുക
-response = client.chat.completions.create(
-    model=manager.get_model_info(alias).id,
-    messages=[{"role": "user", "content": "Hello!"}]
-)
+FoundryLocalManager.initialize(Configuration(app_name="EdgeAIForBeginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise RuntimeError("The qwen3-0.6b alias is not available in this catalog.")
+model.download()
+model.load()
+
+with ChatSession(model) as session:
+    with Request().add_item(MessageItem.user("Hello!")) as request:
+        with session.process_request(request) as response:
+            for item in response:
+                if isinstance(item, TextItem):
+                    print(item.text)
+
+model.unload()
+manager.close()
 ```
 
-### Foundry Local സ്ഥിരീകരിക്കൽ
+### Foundry Local-ийг шалгах
 ```bash
-# സേവന നിലയും എന്റ്പോയിന്റും
-foundry service status
+# Service status and endpoint
+foundry server status
 
-# ലോഡ് ചെയ്ത മോഡലുകളുടെ പട്ടിക (REST API)
-curl http://localhost:<port>/v1/models
+# List loaded models (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 
-# കുറിപ്പ്: 'foundry service status' പ്രവർത്തിപ്പിക്കുമ്പോൾ പോർട്ട് പ്രദർശിപ്പിക്കും
+# Note: Port is displayed when running 'foundry server status'
 ```
 
-### സാമ്പിളുകൾക്കുള്ള പരിസ്ഥിതി വേരിയബിളുകൾ
+### Жишээнүүдийн орчны хувьсагчид
 
-മിക്ക സാമ്പിളുകളും ഈ പരിസ്ഥിതി വേരിയബിളുകൾ ഉപയോഗിക്കുന്നു:
+Ихэнх жишээнд эдгээр орчны хувьсагчийг ашигладаг:
 ```bash
-# ഫൗണ്ട്രി ലോക്കൽ കോൺഫിഗറേഷൻ
-# കുറിപ്പ്: SDK (FoundryLocalManager) സ്വയം എൻഡ്‌പോയിന്റ് കണ്ടെത്തുന്നു
-set MODEL=phi-4-mini  # അല്ലെങ്കിൽ phi-3.5-mini, qwen2.5-0.5b, qwen2.5-coder-0.5b
-set API_KEY=            # ലോക്കൽ ഉപയോഗത്തിന് ആവശ്യമായില്ല
+# Foundry Local configuration
+# Model alias used by the local samples
+set MODEL=qwen3-0.6b
+# The in-process SDK does not require an API key. HTTP samples may use a
+# placeholder key when they explicitly start the optional local web service.
+set API_KEY=none
 
-# മാനുവൽ എൻഡ്‌പോയിന്റ് (SDK ഉപയോഗിക്കാത്ത പക്ഷം)
-# പോർട്ട് 'foundry service status' വഴി കാണിക്കുന്നു
-set BASE_URL=http://localhost:<port>
+# Optional HTTP endpoint (only for samples using the web service).
+# Replace PORT with the port reported by the running service.
+set BASE_URL=http://localhost:PORT
 
-# Azure OpenAI ഫാൾബാക്ക് (ഐച്ഛികം)
-set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
-set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
+# Microsoft Foundry project clients use this endpoint with Microsoft Entra ID.
+set FOUNDRY_PROJECT_ENDPOINT=https://your-resource.services.ai.azure.com/api/projects/your-project
+
+# OpenAI-compatible Microsoft Foundry endpoints accept a key or bearer token.
+set AZURE_INFERENCE_CREDENTIAL=your-key-or-token
 ```
 
-**കുറിപ്പ്**: `FoundryLocalManager` ഉപയോഗിക്കുമ്പോൾ SDK സേവന കണ്ടെത്തലും മോഡൽ ലോഡിംഗും സ്വയം കൈകാര്യം ചെയ്യും. മോഡൽ അലിയാസുകൾ (ഉദാ: `phi-3.5-mini`) നിങ്ങളുടെ ഹാർഡ്‌വെയറിനായി ഏറ്റവും മികച്ച വേരിയന്റ് തിരഞ്ഞെടുക്കാൻ സഹായിക്കുന്നു.
+**Тэмдэглэл**: Foundry Local SDK 2.5.0 нь өгөгдмөл байдлаар inference-ийг процесс дотор ажиллуулдаг. OpenAI-тэй нийцтэй HTTP ашигладаг жишээнүүд нэмэлт web үйлчилгээг ил тод эхлүүлж, түүний мэдээлсэн URL-ийг ашиглах ёстой. Каталогийн alias болон боломжтой хувилбарууд нь техник хангамжаас хамаарах бөгөөд цаг хугацааны явцад өөрчлөгдөж болно. Python багцыг Alpha гэж ангилсан; CLI нь Preview төлөвтэй.
 
-## Build and Deployment
+## Бүтээх ба байршуулалт
 
-### ഉള്ളടക്കം ഡിപ്ലോയ്മെന്റ്
+### Агуулгыг байрлуулах
 
-ഈ റിപോസിറ്ററി പ്രധാനമായും ഡോക്യുമെന്റേഷൻ ആണ് - ഉള്ളടക്കത്തിന് ബിൽഡ് പ്രക്രിയ ആവശ്യമില്ല.
+Энэ репозитори нь голчлон баримт бичиг тул агуулгад зориулсан build процесс шаардлагагүй.
 
-### സാമ്പിൾ ആപ്ലിക്കേഷൻ ബിൽഡിംഗ്
+### Жишээ аппликейшн бүтээх
 
-**Electron ആപ്ലിക്കേഷൻ (Module08/samples/08):**
+**Electron аппликейшн (Module08/жишээнүүд/08):**
 ```bash
 cd Module08/samples/08
 
-# വികസന ബിൽഡ്
+# Development build
 npm run dev
 
-# ഉത്പാദന ബിൽഡ്
+# Production build
 npm run build
 
-# വിൻഡോസ് ഇൻസ്റ്റാളർ സൃഷ്ടിക്കുക
+# Create Windows installer
 npm run dist
 
-# പോർട്ടബിൾ എക്സിക്യൂട്ടബിൾ സൃഷ്ടിക്കുക
+# Create portable executable
 npm run pack
 ```
 
-**Python സാമ്പിളുകൾ:**
-ബിൽഡ് പ്രക്രിയ ഇല്ല - Python ഇന്റർപ്രിറ്റർ ഉപയോഗിച്ച് നേരിട്ട് ഓടിക്കുന്നു.
+**Python жишээнүүд:**
+Build процесс байхгүй - жишээнүүдийг Python интерпретатороор шууд ажиллуулна.
 
-## Common Issues and Troubleshooting
+## Нийтлэг асуудал ба алдааг олж засварлах
 
-> **ടിപ്പ്**: അറിയപ്പെട്ട പ്രശ്നങ്ങളും പരിഹാരങ്ങളും അറിയാൻ [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues) പരിശോധിക്കുക.
+> **Зөвлөмж**: Шалгах [GitHub Issues](https://github.com/microsoft/edgeai-for-beginners/issues) мэдэгдэж буй асуудал, шийдлүүдийг үзнэ үү.
 
-### ഗുരുതര പ്രശ്നങ്ങൾ (അടിയന്തര തടസ്സങ്ങൾ)
+### Ноцтой асуудлууд (Блоклох)
 
-#### Foundry Local ഓടുന്നില്ല
-**പ്രശ്നം:** സാമ്പിളുകൾ കണക്ഷൻ പിശകുകളോടെ പരാജയപ്പെടുന്നു
+#### Foundry Local ажиллахгүй байна
+**Асуудал:** Жишээнүүд холболтын алдаатайгаар бүтэлгүйтдэг
 
-**പരിഹാരം:**
+**Шийдэл:**
 ```bash
-# സേവനം പ്രവർത്തിക്കുന്നുണ്ടോ എന്ന് പരിശോധിക്കുക
-foundry service status
+# Check if service is running
+foundry server status
 
-# ഒരു മോഡലുമായി സേവനം ആരംഭിക്കുക
-foundry model run phi-4-mini
+# Start service with a model
+foundry run qwen3-0.6b
 
-# അല്ലെങ്കിൽ വ്യക്തമായി സേവനം ആരംഭിക്കുക
-foundry service start
+# Or explicitly start service
+foundry server start
 
-# ലോഡ് ചെയ്ത മോഡലുകൾ പട്ടികപ്പെടുത്തുക
-foundry model ls
+# List loaded models
+foundry model list
 
-# REST API വഴി സ്ഥിരീകരിക്കുക ('foundry service status' ൽ കാണിച്ച പോർട്ട്)
-curl http://localhost:<port>/v1/models
+# Verify via REST API (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 ```
 
-### സാധാരണ പ്രശ്നങ്ങൾ (മധ്യസ്ഥരം)
+### Нийтлэг асуудлууд (Дунд зэрэг)
 
-#### Python വെർച്വൽ എൻവയോൺമെന്റ് പ്രശ്നങ്ങൾ
-**പ്രശ്നം:** മോഡ്യൂൾ ഇമ്പോർട്ട് പിശകുകൾ
+#### Python виртуал орчны асуудал
+**Асуудал:** Модулийг импортлох алдаа
 
-**പരിഹാരം:**
+**Шийдэл:**
 ```bash
-# വെർച്വൽ എൻവയോൺമെന്റ് സജീവമാക്കിയിട്ടുണ്ടെന്ന് ഉറപ്പാക്കുക
-# വിൻഡോസ്
+# Ensure virtual environment is activated
+# Windows
 .venv\Scripts\activate
-# മാക്‌ഒഎസ്/ലിനക്സ്
+# macOS/Linux
 source .venv/bin/activate
 
-# ആശ്രിതങ്ങൾ പുനഃസ്ഥാപിക്കുക
+# Reinstall dependencies
 pip install -r requirements.txt
 ```
 
-#### Electron ബിൽഡ് പ്രശ്നങ്ങൾ
-**പ്രശ്നം:** npm ഇൻസ്റ്റാൾ അല്ലെങ്കിൽ ബിൽഡ് പരാജയങ്ങൾ
+#### Electron бүтээхтэй холбоотой асуудал
+**Асуудал:** npm install эсвэл build бүтэлгүйтэх
 
-**പരിഹാരം:**
+**Шийдэл:**
 ```bash
 cd Module08/samples/08
-# ശുദ്ധമായ ഇൻസ്റ്റാൾ
+# Clean install
 npm run clean
 rm -rf node_modules package-lock.json
 npm install
 ```
 
-### വർക്ക്‌ഫ്ലോ പ്രശ്നങ്ങൾ (ചെറിയത്)
+### Ажлын урсгалын асуудлууд (Бага)
 
-#### വിവർത്തന വർക്ക്‌ഫ്ലോ സംഘർഷങ്ങൾ
-**പ്രശ്നം:** വിവർത്തന പുൾ റിക്വസ്റ്റ് നിങ്ങളുടെ മാറ്റങ്ങളുമായി സംഘർഷിക്കുന്നു
+#### Орчуулгын ажлын урсгалын зөрчил
+**Асуудал:** Орчуулгын PR таны өөрчлөлттэй зөрчилдөх
 
-**പരിഹാരം:**
-- ഇംഗ്ലീഷ് സോഴ്‌സ് ഫയലുകൾ മാത്രം എഡിറ്റ് ചെയ്യുക
-- ഓട്ടോമേറ്റഡ് വിവർത്തന വർക്ക്‌ഫ്ലോ വിവർത്തനങ്ങൾ കൈകാര്യം ചെയ്യട്ടെ
-- സംഘർഷങ്ങൾ ഉണ്ടെങ്കിൽ, വിവർത്തനങ്ങൾ മർജ് ചെയ്ത ശേഷം `main` ബ്രാഞ്ച് നിങ്ങളുടെ ബ്രാഞ്ചിലേക്ക് മർജ് ചെയ്യുക
+**Шийдэл:**
+- Зөвхөн англи эх файлуудыг засварла
+- Орчуулгыг автоматаар боловсруулах ажлын урсгалд даатга
+- Зөрчил гарвал `main` орчуулгууд нэгтгэгдсэний дараа салбартаа нэгтгэ
 
-#### മോഡൽ ഡൗൺലോഡ് പരാജയങ്ങൾ
-**പ്രശ്നം:** Foundry Local മോഡലുകൾ ഡൗൺലോഡ് ചെയ്യാൻ പരാജയപ്പെടുന്നു
+#### Загвар татаж авахад гарсан алдаа
+**Асуудал:** Foundry Local загварыг татаж авч чадахгүй
 
-**പരിഹാരം:**
+**Шийдэл:**
 ```bash
-# ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കുക
-# മോഡൽ കാഷെ ക്ലിയർ ചെയ്ത് വീണ്ടും ശ്രമിക്കുക
-foundry model remove <model-alias>
-foundry model run <model-alias>
+# Check internet connectivity
+# Clear model cache and retry
+foundry cache remove <model-alias>
+foundry run <model-alias>
 
-# ലഭ്യമായ ഡിസ്ക് സ്പേസ് പരിശോധിക്കുക (മോഡലുകൾ 2-16GB വരെ ആകാം)
-# ഡൗൺലോഡുകൾ അനുവദിക്കുന്നതായി ഫയർവാൾ ക്രമീകരണങ്ങൾ സ്ഥിരീകരിക്കുക
+# Check available disk space (models can be 2-16GB)
+# Verify firewall settings allow downloads
 ```
 
-## Additional Resources
+## Нэмэлт нөөцүүд
 
-### പഠന പാതകൾ
-- **ആരംഭക പാത:** മോഡ്യൂളുകൾ 01-02 (7-9 മണിക്കൂർ)
-- **മധ്യസ്ഥ പാത:** മോഡ്യൂളുകൾ 03-04 (9-11 മണിക്കൂർ)
-- **ഉന്നത പാത:** മോഡ്യൂളുകൾ 05-07 (12-15 മണിക്കൂർ)
-- **വിദഗ്ധ പാത:** മോഡ്യൂൾ 08 (8-10 മണിക്കൂർ)
-- **ഹാൻഡ്‌സ്-ഓൺ വർക്ക്‌ഷോപ്പ്:** വർക്ക്‌ഷോപ്പ് മെറ്റീരിയലുകൾ (6-8 മണിക്കൂർ)
+### Суралцах замууд
+- **Анхан шатны зам:** Модулиуд 01-02 (7-9 цаг)
+- **Дунд шатны зам:** Модулиуд 03-04 (9-11 цаг)
+- **Ахисан түвшний зам:** Модулиуд 05-07 (12-15 цаг)
+- **Мэргэжилтний зам:** Модуль 08 (8-10 цаг)
+- **Практик семинар:** Семинарын материал (6-8 цаг)
 
-### പ്രധാന മോഡ്യൂൾ ഉള്ളടക്കം
-- **Module01:** EdgeAI അടിസ്ഥാനങ്ങൾ, യാഥാർത്ഥ്യ കേസുകൾ
-- **Module02:** Small Language Model (SLM) കുടുംബങ്ങളും ആർക്കിടെക്ചറുകളും
-- **Module03:** ലോക്കൽ, ക്ലൗഡ് ഡിപ്ലോയ്മെന്റ് തന്ത്രങ്ങൾ
-- **Module04:** മോഡൽ ഒപ്റ്റിമൈസേഷൻ വിവിധ ഫ്രെയിംവർക്കുകളുമായി (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
-- **Module05:** SLMOps - പ്രൊഡക്ഷൻ ഓപ്പറേഷനുകൾ
+### Модулийн үндсэн агуулга
+- **Module01:** EdgeAI-ийн үндсэн ойлголтууд болон бодит хэрэглээний жишээнүүд
+- **Module02:** Жижиг хэлний загвар (SLM) бүлгүүд ба архитектурууд
+- **Module03:** Локал ба үүлэн байршуулалтын стратеги
+- **Module04:** ഒന്നിലധികം ഫ്രെയിംവർക്കുകൾ ഉപയോഗിച്ചുള്ള മോഡൽ ഒപ്റ്റിമൈസേഷൻ (Llama.cpp, Microsoft Olive, OpenVINO, Qualcomm QNN, Apple MLX)
+- **Module05:** SLMOps - പ്രൊഡക്ഷൻ പ്രവർത്തനങ്ങൾ
 - **Module06:** AI ഏജന്റുകളും ഫംഗ്ഷൻ കോളിംഗും
-- **Module07:** പ്ലാറ്റ്ഫോം-നിർദ്ദിഷ്ട നടപ്പാക്കലുകൾ
-- **Module08:** Foundry Local ടൂൾകിറ്റ് 10 സമഗ്ര സാമ്പിളുകളോടെ
+- **Module07:** പ്ലാറ്റ്‌ഫോം-നിർദ്ദിഷ്ട ഇംപ്ലിമെന്റേഷനുകൾ
+- **Module08:** 10 സമഗ്ര സാമ്പിളുകളുള്ള Foundry Local ടൂൾകിറ്റ്
 
-### ബാഹ്യ ആശ്രിതങ്ങൾ
-- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - OpenAI-സമാനമായ API ഉള്ള ലോക്കൽ AI മോഡൽ റൺടൈം
+### ബാഹ്യ ആശ്രിത ഘടകങ്ങൾ
+- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - OpenAI-യുമായി പൊരുത്തപ്പെടുന്ന API ഉള്ള ലോക്കൽ AI മോഡൽ റൺടൈം
   - [ഡോക്യുമെന്റേഷൻ](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-  - [Python SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/python)
+  - [Python SDK 2.5.0](https://github.com/microsoft/Foundry-Local/blob/releases/rel-2.5.0/sdk_v2/python/README.md)
   - [JavaScript SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/javascript)
 - [Llama.cpp](https://github.com/ggml-org/llama.cpp) - ഒപ്റ്റിമൈസേഷൻ ഫ്രെയിംവർക്ക്
 - [Microsoft Olive](https://microsoft.github.io/Olive/) - മോഡൽ ഒപ്റ്റിമൈസേഷൻ ടൂൾകിറ്റ്
 - [OpenVINO](https://docs.openvino.ai/) - Intel-ന്റെ ഒപ്റ്റിമൈസേഷൻ ടൂൾകിറ്റ്
 
-## Project-Specific Notes
+## പ്രോജക്റ്റ്-നിർദ്ദിഷ്ട കുറിപ്പുകൾ
 
 ### Module08 സാമ്പിൾ ആപ്ലിക്കേഷനുകൾ
 
-റിപോസിറ്ററിയിൽ 10 സമഗ്ര സാമ്പിൾ ആപ്ലിക്കേഷനുകൾ ഉൾക്കൊള്ളുന്നു:
+റിപ്പോസിറ്ററിയിൽ 10 സമഗ്ര സാമ്പിൾ ആപ്ലിക്കേഷനുകൾ ഉൾപ്പെടുന്നു:
 
 1. **01-REST Chat Quickstart** - അടിസ്ഥാന OpenAI SDK ഇന്റഗ്രേഷൻ
-2. **02-OpenAI SDK Integration** - പുരോഗമിച്ച SDK ഫീച്ചറുകൾ
+2. **02-OpenAI SDK Integration** - വിപുലമായ SDK സവിശേഷതകൾ
 3. **03-Model Discovery & Benchmarking** - മോഡൽ താരതമ്യ ഉപകരണങ്ങൾ
 4. **04-Chainlit RAG Application** - റിട്രീവൽ-ഓഗ്മെന്റഡ് ജനറേഷൻ
-5. **05-Multi-Agent Orchestration** - അടിസ്ഥാന ഏജന്റ് കോർഡിനേഷൻ
-6. **06-Models-as-Tools Router** - ബുദ്ധിമുട്ടുള്ള മോഡൽ റൂട്ടിംഗ്
+5. **05-Multi-Agent Orchestration** - അടിസ്ഥാന ഏജന്റ് ഏകോപനം
+6. **06-Models-as-Tools Router** - ബുദ്ധിപരമായ മോഡൽ റൂട്ടിംഗ്
 7. **07-Direct API Client** - ലോ-ലെവൽ API ഇന്റഗ്രേഷൻ
-8. **08-Windows 11 Chat App** - നേറ്റീവ് Electron ഡെസ്ക്ടോപ്പ് ആപ്ലിക്കേഷൻ
-9. **09-Advanced Multi-Agent System** - സങ്കീർണ്ണ ഏജന്റ് ഓർക്കസ്ട്രേഷൻ
-10. **10-Foundry Tools Framework** - LangChain/Semantic Kernel സംയോജനം
+8. **08-Windows 11 Chat App** - നേറ്റീവ് Electron ഡെസ്‌ക്‌ടോപ്പ് ആപ്ലിക്കേഷൻ
+9. **09-Advanced Multi-Agent System** - സങ്കീർണ്ണമായ ഏജന്റ് ഓർക്കസ്ട്രേഷൻ
+10. **10-Foundry Tools Framework** - LangChain/Semantic Kernel ഇന്റഗ്രേഷൻ
 
-### വർക്‌ഷോപ്പ് സാമ്പിൾ അപ്ലിക്കേഷനുകൾ
+### വർക്ക്‌ഷോപ്പ് സാമ്പിൾ ആപ്ലിക്കേഷനുകൾ
 
-വർക്‌ഷോപ്പിൽ പ്രായോഗിക നടപ്പിലാക്കലുകളുള്ള 6 പുരോഗമന സെഷനുകൾ ഉൾപ്പെടുന്നു:
+പ്രായോഗിക ഇംപ്ലിമെന്റേഷനുകളുള്ള 6 ഘട്ടംഘട്ടമായ സെഷനുകൾ വർക്ക്‌ഷോപ്പിൽ ഉൾപ്പെടുന്നു:
 
-1. **സെഷൻ 01** - Foundry Local സംയോജനത്തോടെ ചാറ്റ് ബൂട്ട്‌സ്റ്റ്രാപ്പ്
-2. **സെഷൻ 02** - RAG പൈപ്പ്‌ലൈൻയും RAGAS ഉപയോഗിച്ചുള്ള മൂല്യനിർണയവും
+1. **സെഷൻ 01** - Foundry Local ഇന്റഗ്രേഷനോടുകൂടിയ ചാറ്റ് ബൂട്ട്സ്ട്രാപ്പ്
+2. **സെഷൻ 02** - RAGAS ഉപയോഗിച്ചുള്ള RAG പൈപ്പ്‌ലൈനും മൂല്യനിർണയവും
 3. **സെഷൻ 03** - ഓപ്പൺ-സോഴ്‌സ് മോഡലുകളുടെ ബെഞ്ച്മാർക്കിംഗ്
-4. **സെഷൻ 04** - മോഡൽ താരതമ്യം ചെയ്യലും തിരഞ്ഞെടുപ്പും
+4. **സെഷൻ 04** - മോഡൽ താരതമ്യവും തിരഞ്ഞെടുപ്പും
 5. **സെഷൻ 05** - മൾട്ടി-ഏജന്റ് ഓർക്കസ്ട്രേഷൻ സിസ്റ്റങ്ങൾ
-6. **സെഷൻ 06** - മോഡൽ റൂട്ടിംഗ്‌വും പൈപ്പ്‌ലൈൻ മാനേജ്മെന്റും
+6. **സെഷൻ 06** - മോഡൽ റൂട്ടിംഗും പൈപ്പ്‌ലൈൻ മാനേജ്മെന്റും
 
-Foundry Local ഉപയോഗിച്ച് എഡ്ജ് AI വികസനത്തിന്റെ വ്യത്യസ്ത വശങ്ങൾ ഓരോ സാമ്പിളും പ്രദർശിപ്പിക്കുന്നു.
+Foundry Local ഉപയോഗിച്ചുള്ള എഡ്ജ് AI വികസനത്തിന്റെ വ്യത്യസ്ത വശങ്ങൾ ഓരോ സാമ്പിളും പ്രദർശിപ്പിക്കുന്നു.
 
 ### പ്രകടന പരിഗണനകൾ
 
-- SLMകൾ എഡ്ജ് ഡിപ്ലോയ്മെന്റിനായി (2-16GB RAM) ഒപ്റ്റിമൈസ് ചെയ്തിരിക്കുന്നു
+- എഡ്ജ് വിന്യാസത്തിനായി SLM-കൾ ഒപ്റ്റിമൈസ് ചെയ്തിരിക്കുന്നു (2-16GB RAM)
 - ലോക്കൽ ഇൻഫറൻസ് 50-500ms പ്രതികരണ സമയം നൽകുന്നു
-- ക്വാണ്ടൈസേഷൻ സാങ്കേതികവിദ്യകൾ 75% വലിപ്പം കുറയ്ക്കുകയും 85% പ്രകടനം നിലനിർത്തുകയും ചെയ്യുന്നു
-- ലോക്കൽ മോഡലുകളുമായി റിയൽ-ടൈം സംഭാഷണ ശേഷി
+- ക്വാണ്ടൈസേഷൻ സാങ്കേതികവിദ്യകൾ 85% പ്രകടനം നിലനിർത്തിക്കൊണ്ട് വലുപ്പം 75% കുറയ്ക്കുന്നു
+- ലോക്കൽ മോഡലുകളുപയോഗിച്ചുള്ള തത്സമയ സംഭാഷണ ശേഷികൾ
 
 ### സുരക്ഷയും സ്വകാര്യതയും
 
-- എല്ലാ പ്രോസസ്സിംഗും ലോക്കലായി നടക്കുന്നു - ക്ലൗഡിലേക്ക് ഡാറ്റ അയയ്ക്കുന്നില്ല
-- സ്വകാര്യതാ-സെൻസിറ്റീവ് അപ്ലിക്കേഷനുകൾക്ക് അനുയോജ്യം (ആരോഗ്യം, ധനകാര്യ)
-- ഡാറ്റ സോവർൻറിറ്റി ആവശ്യകതകൾ പാലിക്കുന്നു
+- എല്ലാ പ്രോസസ്സിംഗും ലോക്കലായി നടക്കുന്നു - ക്ലൗഡിലേക്ക് ഡാറ്റയൊന്നും അയയ്ക്കുന്നില്ല
+- സ്വകാര്യതയ്ക്ക് പ്രാധാന്യമുള്ള ആപ്ലിക്കേഷനുകൾക്ക് അനുയോജ്യം (ആരോഗ്യപരിചരണം, ധനകാര്യം)
+- ഡാറ്റാ പരമാധികാര ആവശ്യകതകൾ പാലിക്കുന്നു
 - Foundry Local പൂർണ്ണമായും ലോക്കൽ ഹാർഡ്‌വെയറിൽ പ്രവർത്തിക്കുന്നു
 
 ## സഹായം നേടുക
 
 ### ഡോക്യുമെന്റേഷൻ
 
-- **പ്രധാന README**: [README.md](README.md) - റിപോസിറ്ററി അവലോകനവും പഠന പാതകളും
-- **സ്റ്റഡി ഗൈഡ്**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - പഠന വിഭവങ്ങളും സമയരേഖയും
-- **സപ്പോർട്ട്**: [SUPPORT.md](SUPPORT.md) - സഹായം എങ്ങനെ നേടാം
-- **സുരക്ഷ**: [SECURITY.md](SECURITY.md) - സുരക്ഷാ പ്രശ്നങ്ങൾ റിപ്പോർട്ട് ചെയ്യുക
+- **പ്രധാന README**: [README.md](README.md) - റിപ്പോസിറ്ററിയുടെ അവലോകനവും പഠനപാതകളും
+- **പഠന മാർഗ്ഗദർശിക**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - പഠന വിഭവങ്ങളും സമയക്രമവും
+- **പിന്തുണ**: [SUPPORT.md](SUPPORT.md) - സഹായം എങ്ങനെ നേടാം
+- **സുരക്ഷ**: [SECURITY.md](SECURITY.md) - സുരക്ഷാ പ്രശ്നങ്ങൾ റിപ്പോർട്ട് ചെയ്യൽ
 
-### കമ്മ്യൂണിറ്റി സപ്പോർട്ട്
+### കമ്മ്യൂണിറ്റി പിന്തുണ
 
-- **GitHub Issues**: [ബഗുകൾ റിപ്പോർട്ട് ചെയ്യുക അല്ലെങ്കിൽ ഫീച്ചറുകൾ അഭ്യർത്ഥിക്കുക](https://github.com/microsoft/edgeai-for-beginners/issues)
-- **GitHub Discussions**: [ചോദ്യങ്ങൾ ചോദിക്കുക, ആശയങ്ങൾ പങ്കുവെക്കുക](https://github.com/microsoft/edgeai-for-beginners/discussions)
-- **Foundry Local Issues**: [Foundry Local-ന്റെ സാങ്കേതിക പ്രശ്നങ്ങൾ](https://github.com/microsoft/Foundry-Local/issues)
+- **GitHub Issues**: [ബഗുകൾ റിപ്പോർട്ട് ചെയ്യുക അല്ലെങ്കിൽ സവിശേഷതകൾ അഭ്യർത്ഥിക്കുക](https://github.com/microsoft/edgeai-for-beginners/issues)
+- **GitHub Discussions**: [ചോദ്യങ്ങൾ ചോദിക്കുകയും ആശയങ്ങൾ പങ്കിടുകയും ചെയ്യുക](https://github.com/microsoft/edgeai-for-beginners/discussions)
+- **Foundry Local Issues**: [Foundry Local-ലെ സാങ്കേതിക പ്രശ്നങ്ങൾ](https://github.com/microsoft/Foundry-Local/issues)
 
 ### ബന്ധപ്പെടുക
 
-- **മെന്റെയ്‌നർമാർ**: [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS) കാണുക
-- **സുരക്ഷാ പ്രശ്നങ്ങൾ**: [SECURITY.md](SECURITY.md) ൽ ഉത്തരവാദിത്വമുള്ള വെളിപ്പെടുത്തൽ പാലിക്കുക
-- **Microsoft Support**: എന്റർപ്രൈസ് സപ്പോർട്ടിനായി Microsoft കസ്റ്റമർ സർവീസ് ബന്ധപ്പെടുക
+- **പരിപാലകർ**: കാണുക [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
+- **സുരക്ഷാ പ്രശ്നങ്ങൾ**: ഇതിലെ ഉത്തരവാദിത്തപരമായ വെളിപ്പെടുത്തൽ നടപടിക്രമം പിന്തുടരുക [SECURITY.md](SECURITY.md)
+- **Microsoft പിന്തുണ**: എന്റർപ്രൈസ് പിന്തുണയ്ക്കായി Microsoft ഉപഭോക്തൃ സേവനവുമായി ബന്ധപ്പെടുക
 
 ### അധിക വിഭവങ്ങൾ
 
-- **Microsoft Learn**: [AI and Machine Learning Learning Paths](https://learn.microsoft.com/training/browse/?products=ai-services)
-- **Foundry Local ഡോക്യുമെന്റേഷൻ**: [അധികൃത ഡോക്സ്](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-- **കമ്മ്യൂണിറ്റി സാമ്പിളുകൾ**: കമ്മ്യൂണിറ്റി സംഭാവനകൾക്കായി [GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions) പരിശോധിക്കുക
+- **Microsoft Learn**: [AI, മെഷീൻ ലേണിംഗ് പഠനപാതകൾ](https://learn.microsoft.com/training/browse/?products=ai-services)
+- **Foundry Local ഡോക്യുമെന്റേഷൻ**: [ഔദ്യോഗിക ഡോക്സ്](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
+- **കമ്മ്യൂണിറ്റി സാമ്പിളുകൾ**: പരിശോധിക്കുക [GitHub Discussions](https://github.com/microsoft/edgeai-for-beginners/discussions) കമ്മ്യൂണിറ്റി സംഭാവനകൾക്കായി
 
 ---
 
-**ഇത് എഡ്ജ് AI വികസനം പഠിപ്പിക്കുന്നതിനുള്ള ഒരു വിദ്യാഭ്യാസ റിപോസിറ്ററിയാണ്. പ്രധാന സംഭാവനാ മാതൃക വിദ്യാഭ്യാസ ഉള്ളടക്കം മെച്ചപ്പെടുത്തലും എഡ്ജ് AI ആശയങ്ങൾ പ്രദർശിപ്പിക്കുന്ന സാമ്പിൾ അപ്ലിക്കേഷനുകൾ ചേർക്കലും മെച്ചപ്പെടുത്തലും ആണ്.**
+**എഡ്ജ് AI വികസനം പഠിപ്പിക്കുന്നതിൽ ശ്രദ്ധ കേന്ദ്രീകരിക്കുന്ന ഒരു വിദ്യാഭ്യാസ റിപ്പോസിറ്ററിയാണിത്. വിദ്യാഭ്യാസ ഉള്ളടക്കം മെച്ചപ്പെടുത്തുന്നതും ചേർക്കുന്നതുമാണ് പ്രധാന സംഭാവനാ രീതി/എഡ്ജ് AI ആശയങ്ങൾ പ്രദർശിപ്പിക്കുന്ന സാമ്പിൾ ആപ്ലിക്കേഷനുകൾ മെച്ചപ്പെടുത്തുക.**
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**അസൂയാ**:  
-ഈ രേഖ AI വിവർത്തന സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് വിവർത്തനം ചെയ്തതാണ്. നാം കൃത്യതയ്ക്ക് ശ്രമിച്ചെങ്കിലും, സ്വയം പ്രവർത്തിക്കുന്ന വിവർത്തനങ്ങളിൽ പിശകുകൾ അല്ലെങ്കിൽ തെറ്റുകൾ ഉണ്ടാകാമെന്ന് ദയവായി ശ്രദ്ധിക്കുക. അതിന്റെ മാതൃഭാഷയിലുള്ള യഥാർത്ഥ രേഖയാണ് പ്രാമാണികമായ ഉറവിടം എന്ന് പരിഗണിക്കേണ്ടതാണ്. നിർണായക വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ വിവർത്തനം ശുപാർശ ചെയ്യപ്പെടുന്നു. ഈ വിവർത്തനം ഉപയോഗിക്കുന്നതിൽ നിന്നുണ്ടാകുന്ന ഏതെങ്കിലും തെറ്റിദ്ധാരണകൾക്കോ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കോ ഞങ്ങൾ ഉത്തരവാദികളല്ല.
+**അറിയിപ്പ്**:
+ഈ രേഖ AI പരിഭാഷാ സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് പരിഭാഷപ്പെടുത്തിയതാണ്. ഞങ്ങൾ കൃത്യതയ്ക്കായി ശ്രമിക്കുന്നുവെങ്കിലും, ഓട്ടോമേറ്റഡ് പരിഭാഷകളിൽ പിഴവുകൾ അല്ലെങ്കിൽ തെറ്റായ വിവരങ്ങൾ ഉണ്ടാകാൻ സാധ്യതയുണ്ട്. അതിന്റെ സ്വാഭാവിക ഭാഷയിലുള്ള അസൽ രേഖയാണ് പ്രാമാണികമായ ഉറവിടമായി പരിഗണിക്കേണ്ടത്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ പരിഭാഷ ശുപാർശ ചെയ്യുന്നു. ഈ പരിഭാഷ ഉപയോഗിച്ച് ഉണ്ടാകുന്ന തെറ്റിദ്ധാരണകൾ അല്ലെങ്കിൽ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കായി ഞങ്ങൾ ഉത്തരവാദികളല്ല.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -12,28 +12,25 @@
 
 ## ముందస్తు అవసరాలు
 
-- **Foundry Local**: PATH లో ఇన్‌స్టాల్ చేసి అందుబాటులో ఉండాలి
-- **Python**: 3.8 లేదా తరువాతి సంస్కరణ
-- **మోడల్**: Foundry Local లో లోడ్ చేసిన మోడల్ (ఉదా: `phi-4-mini`)
+- **Foundry Local**: ఇన్‌స్టాల్ చేయబడి, PATHలో అందుబాటులో ఉంది
+- **Python**: 3.11–3.13 (భాగస్వామ్య Module08 అవసరాలు)
+- **మోడల్**: Foundry Localలో అందుబాటులో ఉన్న మోడల్ అలియాస్ (default: `qwen3-0.6b`)
 
 ## ఇన్‌స్టాలేషన్
 
-1. **Python వాతావరణాన్ని సెట్ చేయండి:**
+1. **Python వాతావరణాన్ని సెటప్ చేయండి:**
    ```cmd
    cd Module08
    py -m venv .venv
    .venv\Scripts\activate
    ```
 
-2. **ఆవశ్యక డిపెండెన్సీలను ఇన్‌స్టాల్ చేయండి:**
+2. **డిపెండెన్సీలను ఇన్‌స్టాల్ చేయండి:**
    ```cmd
    pip install -r requirements.txt
    ```
 
-3. **Foundry Local సర్వీస్ ప్రారంభించి మోడల్ లోడ్ చేయండి:**
-   ```cmd
-   foundry model run phi-4-mini
-   ```
+3. **మోడల్‌ను ఎంచుకోండి (ఐచ్ఛికం):** సెట్ చేయండి `MODEL` ను Foundry Local కేటలాగ్ అలియాస్‌కు. SDK దాన్ని డౌన్‌లోడ్ చేసి లోడ్ చేస్తుంది.
 
 ## ఉపయోగం
 
@@ -43,19 +40,19 @@
 # Using FoundryLocalManager (recommended)
 python samples\01\chat_quickstart.py "Explain what Foundry Local is"
 
-# Using manual configuration
-set BASE_URL=http://localhost:8000
-set MODEL=phi-4-mini
-set API_KEY=
+# Select another catalog alias
+set MODEL=qwen2.5-0.5b
 python samples\01\chat_quickstart.py "Write a welcome message"
 ```
 
 ### Azure OpenAI
 
+క్లౌడ్ మార్గం సాధారణంగా అందుబాటులో ఉన్న Microsoft Foundry Models v1 APIని
+`<AZURE_OPENAI_ENDPOINT>/openai/v1/`; తేదీతో కూడిన API-వెర్షన్ సెట్టింగ్ అవసరం లేదు.
+
 ```cmd
 set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
 set MODEL=your-deployment-name
 python samples\01\chat_quickstart.py "Hello from Azure OpenAI"
 ```
@@ -67,65 +64,49 @@ python samples\01\chat_quickstart.py "Hello from Azure OpenAI"
 సరైన సర్వీస్ నిర్వహణ కోసం అధికారిక Foundry Local SDK ఉపయోగిస్తుంది:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
-# ఫౌండ్రీ లోకల్‌ను ప్రారంభించండి
-manager = FoundryLocalManager(alias)
-model_info = manager.get_model_info(alias)
-
-# OpenAI క్లయింట్‌ను కాన్ఫిగర్ చేయండి
-client = OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
-)
+# Initialize Foundry Local
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-01"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+client = OpenAI(base_url=f"{manager.urls[0]}/v1", api_key="none")
+# After use: client.close(); manager.stop_web_service(); model.unload(); manager.close()
 ```
 
 ### లోప నిర్వహణ
 
-మాన్యువల్ కాన్ఫిగరేషన్ కు fallback తో బలమైన లోప నిర్వహణ:
-- ఆటోమేటిక్ సర్వీస్ కనుగొనడం
-- SDK అందుబాటులో లేకపోతే సున్నితమైన తగ్గింపు
-- సమస్య పరిష్కారానికి స్పష్టమైన లోప సందేశాలు
+నమూనా మోడల్ లోడింగ్ మరియు అభ్యర్థన లోపాలను నివేదిస్తుంది. దాని ఎండ్‌పాయింట్ మరియు కీ కాన్ఫిగర్ చేసినప్పుడు Azure OpenAI అందుబాటులో ఉంటుంది.
 
 ## వాతావరణ వేరియబుల్స్
 
-| వేరియబుల్ | వివరణ | డిఫాల్ట్ | అవసరం |
+| వేరియబుల్ | వివరణ | డిఫాల్ట్ | తప్పనిసరి |
 |----------|-------------|---------|----------|
-| `MODEL` | మోడల్ అలియాస్ లేదా పేరు | `phi-4-mini` | కాదు |
-| `BASE_URL` | Foundry Local బేస్ URL | `http://localhost:8000` | కాదు |
-| `API_KEY` | API కీ (సాధారణంగా స్థానికానికి అవసరం లేదు) | `""` | కాదు |
-| `AZURE_OPENAI_ENDPOINT` | Azure OpenAI ఎండ్‌పాయింట్ | - | Azure కోసం |
+| `MODEL` | Foundry Local అలియాస్ లేదా Azure డిప్లాయ్‌మెంట్ పేరు | `qwen3-0.6b` | కాదు |
+| `AZURE_OPENAI_ENDPOINT` | Azure OpenAI వనరు ఎండ్‌పాయింట్, లేకుండా `/openai/v1/` | - | Azure కోసం |
 | `AZURE_OPENAI_API_KEY` | Azure OpenAI API కీ | - | Azure కోసం |
-| `AZURE_OPENAI_API_VERSION` | Azure API సంస్కరణ | `2024-08-01-preview` | కాదు |
 
 ## సమస్య పరిష్కారం
 
 ### సాధారణ సమస్యలు
 
-1. **"Foundry SDK ఉపయోగించలేకపోయాం" హెచ్చరిక:**
-   - foundry-local-sdk ఇన్‌స్టాల్ చేయండి: `pip install foundry-local-sdk`
-   - లేదా మాన్యువల్ కాన్ఫిగరేషన్ కోసం వాతావరణ వేరియబుల్స్ సెట్ చేయండి
+1. **SDK దిగుమతి లోపం:** పిన్ చేసిన Module08 అవసరాలను ఇన్‌స్టాల్ చేయండి.
 
 2. **కనెక్షన్ తిరస్కరించబడింది:**
-   - Foundry Local నడుస్తుందో లేదో నిర్ధారించుకోండి: `foundry service status`
-   - మోడల్ లోడ్ అయిందో లేదో తనిఖీ చేయండి: `foundry service ps`
+   - ఎంచుకున్న కేటలాగ్ అలియాస్ అందుబాటులో ఉందో, స్థానిక రన్‌టైమ్ ఇన్‌స్టాల్ చేయబడిందో నిర్ధారించండి.
 
 3. **మోడల్ కనుగొనబడలేదు:**
-   - అందుబాటులో ఉన్న మోడల్స్ జాబితా చేయండి: `foundry model list`
-   - మోడల్ లోడ్ చేయండి: `foundry model run phi-4-mini`
+   - అందుబాటులో ఉన్న మోడళ్లను జాబితా చేయండి: `foundry model ls`
+   - దీనితో అలియాస్‌ను తనిఖీ చేసి `manager.catalog.list_models()` డౌన్‌లోడ్‌ను మళ్లీ ప్రయత్నించండి.
 
 ### ధృవీకరణ
 
 ```cmd
-# Check Foundry Local status
-foundry service status
-
-# List loaded models
-foundry service ps
-
-# Test API endpoint
-curl http://localhost:8000/v1/models
+# The SDK starts the optional HTTP service and discovers its URL.
 ```
 
 ## సూచనలు
@@ -138,6 +119,6 @@ curl http://localhost:8000/v1/models
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**అస్పష్టత**:  
-ఈ పత్రాన్ని AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నించినప్పటికీ, ఆటోమేటెడ్ అనువాదాల్లో పొరపాట్లు లేదా తప్పిదాలు ఉండవచ్చు. మూల పత్రం దాని స్వదేశీ భాషలో అధికారిక మూలంగా పరిగణించాలి. ముఖ్యమైన సమాచారానికి, ప్రొఫెషనల్ మానవ అనువాదం సిఫార్సు చేయబడుతుంది. ఈ అనువాదం వాడకంలో ఏర్పడిన ఏవైనా అపార్థాలు లేదా తప్పుదారితీసే అర్థాలు కోసం మేము బాధ్యత వహించము.
+**అస్వీకరణ**:
+ఈ పత్రం AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నిస్తున్నప్పటికీ, ఆటోమేటెడ్ అనువాదాలు తప్పులు లేదా అసమగ్రతలను కలిగి ఉండవచ్చు. దాని స్వదేశ భాషలో ఉన్న అసలు పత్రాన్ని అధికారం కలిగిన మూలంగా పరిగణించాలి. కీలకమైన సమాచారం కోసం, ప్రొఫెషనల్ మానవ అనువాదాన్ని సిఫారసు చేస్తాము. ఈ అనువాదం ఉపయోగం వల్ల కలిగే ఏవైనా అపార్థాలు లేదా తప్పుదారులు కోసం మేము బాధ్యత వహించము.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

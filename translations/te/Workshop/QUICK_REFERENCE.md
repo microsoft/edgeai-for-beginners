@@ -1,75 +1,78 @@
-# వర్క్‌షాప్ నమూనాలు - త్వరిత సూచిక కార్డు
+# వర్క్‌షాప్ నమూనాలు - త్వరిత సూచిక
 
-**చివరిసారిగా నవీకరించబడింది**: అక్టోబర్ 8, 2025
+**చివరిగా నవీకరించిన తేదీ**: అక్టోబర్ 8, 2025
 
 ---
 
 ## 🚀 త్వరిత ప్రారంభం
 
 ```bash
-# 1. ఫౌండ్రీ లోకల్ నడుస్తున్నదని నిర్ధారించుకోండి
-foundry service status
-foundry model run phi-4-mini
+# 1. Ensure Foundry Local is running
+foundry server status
+foundry run qwen3-0.6b
 
-# 2. ఆధారాలను ఇన్‌స్టాల్ చేయండి
+# 2. Install dependencies
 pip install -r Workshop/requirements.txt
 
-# 3. ఒక నమూనాను నడపండి
+# 3. Run a sample
 cd Workshop/samples
 python -m session01.chat_bootstrap "What is edge AI?"
 ```
 
 ---
 
-## 📂 నమూనా అవలోకనం
+## 📂 నమూనాల సమీక్ష
 
 | సెషన్ | నమూనా | ఉద్దేశ్యం | సమయం |
 |---------|--------|---------|------|
-| 01 | `chat_bootstrap.py` | ప్రాథమిక చాట్ + స్ట్రీమింగ్ | ~30సెకన్లు |
-| 02 | `rag_pipeline.py` | ఎంబెడ్డింగ్స్‌తో RAG | ~45సెకన్లు |
-| 02 | `rag_eval_ragas.py` | RAG మూల్యాంకనం | ~60సెకన్లు |
-| 03 | `benchmark_oss_models.py` | మోడల్ బెంచ్‌మార్కింగ్ | ~2నిమిషాలు |
-| 04 | `model_compare.py` | SLM vs LLM | ~45సెకన్లు |
-| 05 | `agents_orchestrator.py` | బహుళ ఏజెంట్ సిస్టమ్ | ~60సెకన్లు |
-| 06 | `models_router.py` | ఉద్దేశ్య రూటింగ్ | ~45సెకన్లు |
-| 06 | `models_pipeline.py` | బహుళ దశల పైప్‌లైన్ | ~60సెకన్లు |
+| 01 | `chat_bootstrap.py` | ప్రాథమిక చాట్ + స్ట్రీమింగ్ | ~30 సెకన్లు |
+| 02 | `rag_pipeline.py` | ఎంబెడ్డింగ్‌లతో RAG | ~45 సెకన్లు |
+| 02 | `rag_eval_ragas.py` | RAG మూల్యాంకనం | ~60 సెకన్లు |
+| 03 | `benchmark_oss_models.py` | మోడల్ బెంచ్‌మార్కింగ్ | ~2 నిమిషాలు |
+| 04 | `model_compare.py` | SLM vs LLM | ~45 సెకన్లు |
+| 05 | `agents_orchestrator.py` | బహుళ-ఏజెంట్ వ్యవస్థ | ~60 సెకన్లు |
+| 06 | `models_router.py` | ఉద్దేశ్య రూటింగ్ | ~45 సెకన్లు |
+| 06 | `models_pipeline.py` | బహుళ-దశల పైప్‌లైన్ | ~60 సెకన్లు |
 
 ---
 
-## 🛠️ పరిసర వేరియబుల్స్
+## 🛠️ పర్యావరణ వేరియబుల్స్
 
 ### అవసరమైనవి
 ```bash
-# మోడల్ ఎంచుకోండి
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+# Choose model
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
-# ఎండ్పాయింట్‌ను ఓవర్‌రైడ్ చేయండి (ఐచ్ఛికం)
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Connect to an existing service (optional)
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 
-# టోకెన్ వినియోగాన్ని చూపించండి
+# Or bind the local SDK service to a custom port
+set FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
+
+# Show token usage
 set SHOW_USAGE=1
 ```
 
-### సెషన్-స్పెసిఫిక్
+### సెషన్-నిర్దిష్టమైనవి
 ```bash
-# సెషన్ 02: RAG
+# Session 02: RAG
 set RAG_QUESTION="What is local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 
-# సెషన్ 03: బెంచ్‌మార్కింగ్
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+# Session 03: Benchmarking
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 set BENCH_STREAM=1
 
-# సెషన్ 04: పోలిక
-set SLM_ALIAS=phi-4-mini
+# Session 04: Comparison
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 
-# సెషన్ 05: ఏజెంట్లు
-set AGENT_MODEL_PRIMARY=phi-4-mini
+# Session 05: Agents
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
 set AGENT_QUESTION="Why use edge AI?"
 
-# సెషన్ 06: పైప్‌లైన్
+# Session 06: Pipeline
 set PIPELINE_TASK="Your task here"
 ```
 
@@ -78,16 +81,16 @@ set PIPELINE_TASK="Your task here"
 ## ✅ ధృవీకరణ & పరీక్ష
 
 ```bash
-# సింటాక్స్ మరియు దిగుమతులను ధృవీకరించండి
+# Validate syntax and imports
 python scripts/validate_samples.py
 
-# నిర్దిష్ట సెషన్‌ను ధృవీకరించండి
+# Validate specific session
 python scripts/validate_samples.py --session 01
 
-# స్మోక్ టెస్టులను నడపండి
+# Run smoke tests
 python scripts/test_samples.py --quick
 
-# విస్తృత పరీక్షలు
+# Verbose testing
 python scripts/test_samples.py --verbose
 ```
 
@@ -97,38 +100,38 @@ python scripts/test_samples.py --verbose
 
 ### కనెక్షన్ లోపం
 ```bash
-# ఫౌండ్రీ లోకల్‌ను తనిఖీ చేయండి
-foundry service status
+# Check Foundry Local
+foundry server status
 
-# అవసరమైతే ప్రారంభించండి
-foundry service start
-foundry model run phi-4-mini
+# Start if needed
+foundry server start
+foundry run qwen3-0.6b
 ```
 
-### దిగుమతి లోపం
+### ఇంపోర్ట్ లోపం
 ```bash
-# లేని ఆధారాలను ఇన్‌స్టాల్ చేయండి
-pip install sentence-transformers ragas datasets
+# Install missing dependencies
+pip install sentence-transformers ragas==0.4.4 datasets
 
-# లేదా అన్నింటినీ ఇన్‌స్టాల్ చేయండి
+# Or install all
 pip install -r Workshop/requirements.txt
 ```
 
 ### మోడల్ కనుగొనబడలేదు
 ```bash
-# అందుబాటులో ఉన్న మోడల్స్ జాబితా
-foundry model ls
+# List available models
+foundry model list
 
-# మోడల్ డౌన్లోడ్ చేయండి
-foundry model download phi-4-mini
+# Download model
+foundry model download qwen3-0.6b
 ```
 
-### మందగమన పనితీరు
+### నెమ్మదైన పనితీరు
 ```bash
-# చిన్న మోడల్ ఉపయోగించండి
-set FOUNDRY_LOCAL_ALIAS=qwen2.5-0.5b
+# Use smaller model
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 
-# బెంచ్‌మార్క్ రౌండ్లను తగ్గించండి
+# Reduce benchmark rounds
 set BENCH_ROUNDS=1
 ```
 
@@ -148,23 +151,23 @@ text, usage = chat_once(
 )
 ```
 
-### క్లయింట్ పొందండి
+### క్లయింట్ పొందడం
 ```python
 from workshop_utils import get_client
 
 manager, client, model_id = get_client(
     alias='phi-4-mini',
-    endpoint=None  # ఆటో-డిటెక్ట్
+    endpoint=None  # Auto-detect
 )
 ```
 
-### లోప నిర్వహణ
+### లోపాల నిర్వహణ
 ```python
 try:
     manager, client, model_id = get_client(alias)
 except Exception as e:
     print(f"[ERROR] Failed: {e}")
-    print("[INFO] Check: foundry service status")
+    print("[INFO] Check: foundry server status")
     sys.exit(1)
 ```
 
@@ -185,31 +188,32 @@ for chunk in stream:
 
 ## 📊 మోడల్ ఎంపిక
 
-| మోడల్ | పరిమాణం | ఉత్తమం | వేగం |
+| మోడల్ | పరిమాణం | అనుకూలమైనది | వేగం |
 |-------|------|----------|-------|
 | `qwen2.5-0.5b` | 0.5B | వేగవంతమైన వర్గీకరణ | ⚡⚡⚡ |
-| `qwen2.5-coder-0.5b` | 0.5B | త్వరిత కోడ్ ఉత్పత్తి | ⚡⚡⚡ |
-| `gemma-2-2b` | 2B | సృజనాత్మక రచన | ⚡⚡ |
-| `phi-3.5-mini` | 3.5B | కోడ్, పునఃరూపకల్పన | ⚡⚡ |
-| `phi-4-mini` | 4B | సాధారణ, సారాంశం | ⚡⚡ |
+| `qwen2.5-coder-0.5b` | 0.5B | త్వరిత కోడ్ జనరేషన్ | ⚡⚡⚡ |
+| `qwen3-1.7b` | 1.7B | సృజనాత్మక రచన | ⚡⚡ |
+| `phi-3.5-mini` | 3.5B | కోడ్, రీఫ్యాక్టరింగ్ | ⚡⚡ |
+| `qwen3-0.6b` | 0.6B | సాధారణ వినియోగం, సారాంశం | ⚡⚡⚡ |
+| `phi-4-mini` | 4B | సాధారణ వినియోగం, సారాంశం | ⚡⚡ |
 | `qwen2.5-7b` | 7B | సంక్లిష్ట తర్కం | ⚡ |
 
 ---
 
 ## 🔗 వనరులు
 
-- **SDK డాక్స్**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **SDK డాక్యుమెంటేషన్**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 - **త్వరిత సూచిక**: `Workshop/FOUNDRY_SDK_QUICKREF.md`
 
 ---
 
-## 💡 సూచనలు
+## 💡 చిట్కాలు
 
-1. **క్లయింట్లను క్యాష్ చేయండి**: `workshop_utils` మీ కోసం క్యాష్ చేస్తుంది
-2. **చిన్న మోడల్స్ ఉపయోగించండి**: పరీక్ష కోసం `qwen2.5-0.5b` తో ప్రారంభించండి
-3. **వినియోగ గణాంకాలు ప్రారంభించండి**: టోకెన్లను ట్రాక్ చేయడానికి `SHOW_USAGE=1` సెట్ చేయండి
-4. **బ్యాచ్ ప్రాసెసింగ్**: అనేక ప్రాంప్ట్‌లను వరుసగా ప్రాసెస్ చేయండి
-5. **గరిష్ట టోకెన్లను తగ్గించండి**: త్వరిత స్పందనలకు ఆలస్యం తగ్గుతుంది
+1. **క్లయింట్‌లను కాష్ చేయండి**: `workshop_utils` మీ కోసం కాష్ చేస్తుంది
+2. **చిన్న మోడళ్లను ఉపయోగించండి**: దీనితో ప్రారంభించండి `qwen3-0.6b` పరీక్ష కోసం
+3. **వినియోగ గణాంకాలను ప్రారంభించండి**: సెట్ చేయండి `SHOW_USAGE=1` టోకెన్‌లను ట్రాక్ చేయడానికి
+4. **బ్యాచ్ ప్రాసెసింగ్**: బహుళ ప్రాంప్ట్‌లను వరుసగా ప్రాసెస్ చేయండి
+5. **తగ్గించండి max_tokens**: త్వరిత ప్రతిస్పందనల కోసం జాప్యాన్ని తగ్గిస్తుంది
 
 ---
 
@@ -221,10 +225,10 @@ python scripts/validate_samples.py
 python scripts/test_samples.py --quick
 ```
 
-### మోడల్స్ బెంచ్‌మార్క్ చేయండి
+### మోడళ్లను బెంచ్‌మార్క్ చేయండి
 ```bash
 cd samples
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=3
 python -m session03.benchmark_oss_models
 ```
@@ -236,7 +240,7 @@ set RAG_QUESTION="What is RAG?"
 python -m session02.rag_pipeline
 ```
 
-### బహుళ ఏజెంట్ సిస్టమ్
+### బహుళ-ఏజెంట్ వ్యవస్థ
 ```bash
 cd samples
 set AGENT_QUESTION="Why edge AI for healthcare?"
@@ -245,18 +249,18 @@ python -m session05.agents_orchestrator
 
 ---
 
-**త్వరిత సహాయం**: `samples` డైరెక్టరీలోని ఏ నమూనా అయినా `--help` తో నడపండి లేదా డాక్స్ట్రింగ్ చూడండి:
+**త్వరిత సహాయం**: ఏ నమూనానైనా దీనితో అమలు చేయండి `--help` డైరెక్టరీ నుండి `samples` లేదా డాక్‌స్ట్రింగ్‌ను చూడండి:
 ```bash
 python -c "import session01.chat_bootstrap; help(session01.chat_bootstrap)"
 ```
 
 ---
 
-**అన్ని నమూనాలు అక్టోబర్ 2025 లో Foundry Local SDK ఉత్తమ పద్ధతులతో నవీకరించబడ్డాయి** ✨
+**అన్ని నమూనాలు అక్టోబర్ 2025లో Foundry Local SDK ఉత్తమ పద్ధతులతో నవీకరించబడ్డాయి ✨** ✨
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**అస్పష్టత**:  
-ఈ పత్రాన్ని AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నించినప్పటికీ, ఆటోమేటెడ్ అనువాదాల్లో పొరపాట్లు లేదా తప్పిదాలు ఉండవచ్చు. మూల పత్రం దాని స్వదేశీ భాషలో అధికారిక మూలంగా పరిగణించాలి. ముఖ్యమైన సమాచారానికి, ప్రొఫెషనల్ మానవ అనువాదం సిఫార్సు చేయబడుతుంది. ఈ అనువాదం వాడకంలో ఏర్పడిన ఏవైనా అపార్థాలు లేదా తప్పుదారితీసే అర్థాలు కోసం మేము బాధ్యత వహించము.
+**అస్వీకరణ**:
+ఈ పత్రం AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నిస్తున్నప్పటికీ, ఆటోమేటెడ్ అనువాదాలు తప్పులు లేదా అసమగ్రతలను కలిగి ఉండవచ్చు. దాని స్వదేశ భాషలో ఉన్న అసలు పత్రాన్ని అధికారం కలిగిన మూలంగా పరిగణించాలి. కీలకమైన సమాచారం కోసం, ప్రొఫెషనల్ మానవ అనువాదాన్ని సిఫారసు చేస్తాము. ఈ అనువాదం ఉపయోగం వల్ల కలిగే ఏవైనా అపార్థాలు లేదా తప్పుదారులు కోసం మేము బాధ్యత వహించము.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

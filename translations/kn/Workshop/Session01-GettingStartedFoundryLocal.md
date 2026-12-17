@@ -1,217 +1,232 @@
-# ಸೆಷನ್ 1: ಫೌಂಡ್ರಿ ಲೋಕಲ್‌ನೊಂದಿಗೆ ಪ್ರಾರಂಭಿಸುವುದು
+# ಅಧಿವೇಶನ 1: Foundry Local ಪ್ರಾರಂಭಿಸುವುದು
 
 ## ಸಾರಾಂಶ
 
-Microsoft Foundry Local ಬಳಸಿ ನಿಮ್ಮ ಮೊದಲ AI ಮಾದರಿಗಳನ್ನು ಸ್ಥಾಪಿಸುವುದು, ಸಂರಚಿಸುವುದು ಮತ್ತು ಚಾಲನೆ ಮಾಡುವುದನ್ನು ಕಲಿಯಿರಿ. ಈ ಕೈಯಲ್ಲಿ-ಕೈ ಸೆಷನ್ ಸ್ಥಳೀಯ ನಿರ್ಣಯಕ್ಕೆ ಹಂತ ಹಂತ ಪರಿಚಯವನ್ನು ಒದಗಿಸುತ್ತದೆ, ಸ್ಥಾಪನೆಯಿಂದ ಪ್ರಾರಂಭಿಸಿ Phi-4, Qwen ಮತ್ತು DeepSeek ಮಾದರಿಗಳನ್ನು ಬಳಸಿ ನಿಮ್ಮ ಮೊದಲ ಚಾಟ್ ಅಪ್ಲಿಕೇಶನ್ ನಿರ್ಮಿಸುವವರೆಗೆ.
+Microsoft Foundry Local ಬಳಸಿ ನಿಮ್ಮ ಮೊದಲ AI ಮಾದರಿಗಳನ್ನು ಸ್ಥಾಪಿಸುವುದು, ಕಾನ್ಫಿಗರ್ ಮಾಡುವುದು ಮತ್ತು ರನ್ ಮಾಡುವುದನ್ನು ಕಲಿಯಿರಿ. ಈ ಪ್ರಾಯೋಗಿಕ ಅಧಿವೇಶನವು ಸ್ಥಳೀಯ ಇನ್‌ಫರೆನ್ಸ್‌ನ ಹಂತ-ಹಂತದ ಪರಿಚಯವನ್ನು ಒದಗಿಸುತ್ತದೆ. ಸ್ಥಾಪನೆಯಿಂದ ಹಿಡಿದು Phi-4, Qwen ಮತ್ತು DeepSeek ಮಾದರಿಗಳನ್ನು ಬಳಸಿಕೊಂಡು ನಿಮ್ಮ ಮೊದಲ ಚಾಟ್ ಅಪ್ಲಿಕೇಶನ್ ನಿರ್ಮಿಸುವವರೆಗೆ ಇದು ಒಳಗೊಂಡಿದೆ.
+
+**ಬಿಡುಗಡೆ ಸ್ಥಿತಿ:** Foundry Local GA ಉತ್ಪನ್ನವಾಗಿದೆ, ಆದರೆ ಪ್ರಸ್ತುತ Python SDK
+ಪ್ಯಾಕೇಜ್ PyPIಯಲ್ಲಿ Alpha ಎಂದು ವರ್ಗೀಕರಿಸಲಾಗಿದೆ ಮತ್ತು CLI Preview ಹಂತದಲ್ಲಿದೆ. ಈ ಕಾರ್ಯಾಗಾರವು ತನ್ನ ಉದಾಹರಣೆಗಳಿಗಾಗಿ ಪ್ರಸ್ತುತ SDK ಪ್ಯಾಕೇಜ್
+ಅನ್ನು ಬಳಸುತ್ತದೆ; ಉತ್ಪಾದನೆಯಲ್ಲಿ ಈ ಇಂಟರ್‌ಫೇಸ್‌ಗಳನ್ನು ಬಳಸುವ ಮೊದಲು [ಪ್ಯಾಕೇಜ್ ಸ್ಥಿತಿ](https://pypi.org/project/foundry-local-sdk/)
+ಮತ್ತು [CLI ಜೀವನಚಕ್ರ](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+ವನ್ನು ಪರಿಶೀಲಿಸಿ.
 
 ## ಕಲಿಕೆಯ ಉದ್ದೇಶಗಳು
 
-ಈ ಸೆಷನ್ ಕೊನೆಯಲ್ಲಿ, ನೀವು:
+ಈ ಅಧಿವೇಶನದ ಅಂತ್ಯದ ವೇಳೆಗೆ, ನೀವು:
 
-- **ಸ್ಥಾಪನೆ ಮತ್ತು ಸಂರಚನೆ**: Foundry Local ಅನ್ನು ಸರಿಯಾದ ಸ್ಥಾಪನೆ ಪರಿಶೀಲನೆಯೊಂದಿಗೆ ಸೆಟ್ ಅಪ್ ಮಾಡುವುದು
-- **CLI ಕಾರ್ಯಾಚರಣೆಗಳಲ್ಲಿ ಪರಿಣತಿ**: ಮಾದರಿ ನಿರ್ವಹಣೆ ಮತ್ತು ನಿಯೋಜನೆಗಾಗಿ Foundry Local CLI ಬಳಸಿ
-- **ನಿಮ್ಮ ಮೊದಲ ಮಾದರಿಯನ್ನು ಚಾಲನೆ ಮಾಡುವುದು**: ಸ್ಥಳೀಯ AI ಮಾದರಿಯನ್ನು ಯಶಸ್ವಿಯಾಗಿ ನಿಯೋಜಿಸಿ ಮತ್ತು ಸಂವಹನ ಮಾಡುವುದು
-- **ಚಾಟ್ ಅಪ್ಲಿಕೇಶನ್ ನಿರ್ಮಿಸುವುದು**: Foundry Local Python SDK ಬಳಸಿ ಮೂಲ ಚಾಟ್ ಅಪ್ಲಿಕೇಶನ್ ರಚಿಸುವುದು
-- **ಸ್ಥಳೀಯ AI ಅನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವುದು**: ಸ್ಥಳೀಯ ನಿರ್ಣಯ ಮತ್ತು ಮಾದರಿ ನಿರ್ವಹಣೆಯ ಮೂಲಭೂತಗಳನ್ನು ಗ್ರಹಿಸುವುದು
+- **ಸ್ಥಾಪಿಸಿ ಮತ್ತು ಕಾನ್ಫಿಗರ್ ಮಾಡಿ**: ಸರಿಯಾದ ಸ್ಥಾಪನಾ ಪರಿಶೀಲನೆಯೊಂದಿಗೆ Foundry Local ಅನ್ನು ಸಿದ್ಧಪಡಿಸಿ
+- **CLI ಕಾರ್ಯಾಚರಣೆಗಳಲ್ಲಿ ಪರಿಣತಿ ಗಳಿಸಿ**: ಮಾದರಿ ನಿರ್ವಹಣೆ ಮತ್ತು ನಿಯೋಜನೆಗಾಗಿ Foundry Local CLI ಬಳಸಿ
+- **ನಿಮ್ಮ ಮೊದಲ ಮಾದರಿಯನ್ನು ರನ್ ಮಾಡಿ**: ಸ್ಥಳೀಯ AI ಮಾದರಿಯನ್ನು ಯಶಸ್ವಿಯಾಗಿ ನಿಯೋಜಿಸಿ ಅದರೊಂದಿಗೆ ಸಂವಹನ ನಡೆಸಿ
+- **ಚಾಟ್ ಅಪ್ಲಿಕೇಶನ್ ನಿರ್ಮಿಸಿ**: Foundry Local Python SDK ಬಳಸಿ ಮೂಲಭೂತ ಚಾಟ್ ಅಪ್ಲಿಕೇಶನ್ ರಚಿಸಿ
+- **ಸ್ಥಳೀಯ AIಯನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ**: ಸ್ಥಳೀಯ ಇನ್‌ಫರೆನ್ಸ್ ಮತ್ತು ಮಾದರಿ ನಿರ್ವಹಣೆಯ ಮೂಲತತ್ವಗಳನ್ನು ಗ್ರಹಿಸಿ
 
 ## ಪೂರ್ವಾಪೇಕ್ಷಿತಗಳು
 
-### ವ್ಯವಸ್ಥೆ ಅಗತ್ಯಗಳು
+### ಸಿಸ್ಟಮ್ ಅವಶ್ಯಕತೆಗಳು
 
-- **ವಿಂಡೋಸ್**: ವಿಂಡೋಸ್ 11 (22H2 ಅಥವಾ ನಂತರ) ಅಥವಾ **macOS**: macOS 11+ (ಮಿತಿತ ಬೆಂಬಲ)
-- **ರ್ಯಾಮ್**: ಕನಿಷ್ಠ 8GB, ಶಿಫಾರಸು 16GB+
-- **ಸಂಗ್ರಹಣೆ**: ಮಾದರಿಗಳಿಗೆ 10GB+ ಖಾಲಿ ಜಾಗ
-- **ಪೈಥಾನ್**: 3.10 ಅಥವಾ ನಂತರ ಸ್ಥಾಪಿತ
-- **ನಿರ್ವಾಹಕ ಪ್ರವೇಶ**: ಸ್ಥಾಪನೆಗಾಗಿ ನಿರ್ವಾಹಕ ಹಕ್ಕುಗಳು
+- **Windows**: Windows 11 (22H2 ಅಥವಾ ನಂತರದ ಆವೃತ್ತಿ) ಅಥವಾ **macOS**: macOS 11+ (ಸೀಮಿತ ಬೆಂಬಲ)
+- **RAM**: ಕನಿಷ್ಠ 8GB, 16GB+ ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ
+- **ಸಂಗ್ರಹಣೆ**: ಮಾದರಿಗಳಿಗಾಗಿ 10GB+ ಖಾಲಿ ಸ್ಥಳ
+- **Python**: 3.11 ಅಥವಾ ನಂತರದ ಆವೃತ್ತಿ ಸ್ಥಾಪಿತವಾಗಿರಬೇಕು
+- **ನಿರ್ವಾಹಕ ಪ್ರವೇಶ**: ಸ್ಥಾಪನೆಗಾಗಿ ನಿರ್ವಾಹಕರ ಸವಲತ್ತುಗಳು
 
 ### ಅಭಿವೃದ್ಧಿ ಪರಿಸರ
 
-- ಪೈಥಾನ್ ವಿಸ್ತರಣೆ ಹೊಂದಿರುವ Visual Studio Code (ಶಿಫಾರಸು)
-- ಕಮಾಂಡ್ ಲೈನ್ ಪ್ರವೇಶ (ವಿಂಡೋಸ್‌ನಲ್ಲಿ PowerShell, macOS ನಲ್ಲಿ ಟರ್ಮಿನಲ್)
-- ರೆಪೊಗಳನ್ನು ಕ್ಲೋನ್ ಮಾಡಲು Git (ಐಚ್ಛಿಕ)
+- Python ವಿಸ್ತರಣೆಯೊಂದಿಗೆ Visual Studio Code (ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ)
+- ಆಜ್ಞಾ ಸಾಲಿನ ಪ್ರವೇಶ (Windowsನಲ್ಲಿ PowerShell, macOSನಲ್ಲಿ Terminal)
+- ರೆಪೊಸಿಟರಿಗಳನ್ನು ಕ್ಲೋನ್ ಮಾಡಲು Git (ಐಚ್ಛಿಕ)
 
-## ಕಾರ್ಯಾಗಾರ ಪ್ರಕ್ರಿಯೆ (30 ನಿಮಿಷಗಳು)
+## ಕಾರ್ಯಾಗಾರದ ಹಂತಗಳು (30 ನಿಮಿಷಗಳು)
 
-### ಹಂತ 1: Foundry Local ಸ್ಥಾಪನೆ (5 ನಿಮಿಷಗಳು)
+### ಹಂತ 1: Foundry Local ಸ್ಥಾಪಿಸಿ (5 ನಿಮಿಷಗಳು)
 
-#### ವಿಂಡೋಸ್ ಸ್ಥಾಪನೆ
+#### Windows ಸ್ಥಾಪನೆ
 
-ವಿಂಡೋಸ್ ಪ್ಯಾಕೇಜ್ ಮ್ಯಾನೇಜರ್ ಬಳಸಿ Foundry Local ಅನ್ನು ಸ್ಥಾಪಿಸಿ:
+Windows ಪ್ಯಾಕೇಜ್ ಮ್ಯಾನೇಜರ್ ಬಳಸಿ Foundry Local ಸ್ಥಾಪಿಸಿ:
 
 ```powershell
-# winget ಮೂಲಕ ಸ್ಥಾಪಿಸಿ (ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ)
+# Install via winget (recommended)
 winget install Microsoft.FoundryLocal
 ```
 
-ವೈಕಲ್ಪಿಕ: ನೇರವಾಗಿ [Microsoft Learn](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install) ನಿಂದ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ
+ಪರ್ಯಾಯ: ಇದರಿಂದ ನೇರವಾಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ [Microsoft Learn](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
 
-#### macOS ಸ್ಥಾಪನೆ (ಮಿತಿತ ಬೆಂಬಲ)
+#### macOS ಸ್ಥಾಪನೆ (ಸೀಮಿತ ಬೆಂಬಲ)
 
-> [!NOTE]  
-> macOS ಬೆಂಬಲವು ಪ್ರಸ್ತುತ ಪೂರ್ವವೀಕ್ಷಣೆಯಲ್ಲಿ ಇದೆ. ಇತ್ತೀಚಿನ ಲಭ್ಯತೆಗಾಗಿ ಅಧಿಕೃತ ಡಾಕ್ಯುಮೆಂಟೇಶನ್ ಪರಿಶೀಲಿಸಿ.
+> [!NOTE]
+> macOS ಬೆಂಬಲವು ಪ್ರಸ್ತುತ ಪೂರ್ವವೀಕ್ಷಣೆಯಲ್ಲಿದೆ. ಇತ್ತೀಚಿನ ಲಭ್ಯತೆಗಾಗಿ ಅಧಿಕೃತ ದಸ್ತಾವೇಜನ್ನು ಪರಿಶೀಲಿಸಿ.
 
 ಲಭ್ಯವಿದ್ದರೆ, Homebrew ಬಳಸಿ ಸ್ಥಾಪಿಸಿ:
 
 ```bash
-# ಹೋಮ್‌ಬ್ರೂ ಫಾರ್ಮುಲಾ ಲಭ್ಯವಿದ್ದರೆ
+# If Homebrew formula is available
 brew update
 brew install foundry-local
 
-# ಅಥವಾ ಕೈಯಿಂದ ಡೌನ್‌ಲೋಡ್ (ಇತ್ತೀಚಿನ ಮಾಹಿತಿಗಾಗಿ ಅಧಿಕೃತ ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ)
+# Or manual download (check official docs for latest)
 curl -L -o foundry-local.tar.gz "https://download.microsoft.com/foundry-local/latest/macos/foundry-local.tar.gz"
 tar -xzf foundry-local.tar.gz
 sudo ./install.sh
 ```
 
-**macOS ಬಳಕೆದಾರರಿಗಾಗಿ ವೈಕಲ್ಪಿಕ:**
-- ವಿಂಡೋಸ್ 11 VM (Parallels/UTM) ಬಳಸಿ ಮತ್ತು ವಿಂಡೋಸ್ ಹಂತಗಳನ್ನು ಅನುಸರಿಸಿ
-- ಲಭ್ಯವಿದ್ದರೆ ಕಂಟೈನರ್ ಮೂಲಕ ಚಾಲನೆ ಮಾಡಿ ಮತ್ತು `FOUNDRY_LOCAL_ENDPOINT` ಅನ್ನು ಸಂರಚಿಸಿ
+**macOS ಬಳಕೆದಾರರಿಗೆ ಪರ್ಯಾಯ:**
+- Windows 11 VM ಬಳಸಿ (Parallels/UTM) ಮತ್ತು Windows ಹಂತಗಳನ್ನು ಅನುಸರಿಸಿ
+- ಲಭ್ಯವಿದ್ದರೆ ಕಂಟೇನರ್ ಮೂಲಕ ರನ್ ಮಾಡಿ ಮತ್ತು ಕಾನ್ಫಿಗರ್ ಮಾಡಿ `FOUNDRY_LOCAL_ENDPOINT`
 
-### ಹಂತ 2: ಸ್ಥಾಪನೆ ಪರಿಶೀಲನೆ (3 ನಿಮಿಷಗಳು)
+### ಹಂತ 2: ಸ್ಥಾಪನೆಯನ್ನು ಪರಿಶೀಲಿಸಿ (3 ನಿಮಿಷಗಳು)
 
-ಸ್ಥಾಪನೆಯ ನಂತರ, ನಿಮ್ಮ ಟರ್ಮಿನಲ್ ಅನ್ನು ಮರುಪ್ರಾರಂಭಿಸಿ ಮತ್ತು Foundry Local ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ:
+ಸ್ಥಾಪನೆಯ ನಂತರ, ನಿಮ್ಮ ಟರ್ಮಿನಲ್ ಅನ್ನು ಮರುಪ್ರಾರಂಭಿಸಿ ಮತ್ತು Foundry Local ಸರಿಯಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ:
 
 ```powershell
-# ಫೌಂಡ್ರಿ ಲೋಕಲ್ ಸರಿಯಾಗಿ ಸ್ಥಾಪಿತವಾಗಿದೆ ಎಂದು ಪರಿಶೀಲಿಸಿ
+# Check if Foundry Local is installed correctly
 foundry --version
 
-# ಲಭ್ಯವಿರುವ ಆಜ್ಞೆಗಳನ್ನು ವೀಕ್ಷಿಸಿ
+# View available commands
 foundry --help
 ```
 
-ನಿರೀಕ್ಷಿತ ಔಟ್‌ಪುಟ್ ಆವೃತ್ತಿ ಮಾಹಿತಿ ಮತ್ತು ಲಭ್ಯವಿರುವ ಕಮಾಂಡ್‌ಗಳನ್ನು ತೋರಿಸಬೇಕು.
+ನಿರೀಕ್ಷಿತ ಔಟ್‌ಪುಟ್‌ನಲ್ಲಿ ಆವೃತ್ತಿಯ ಮಾಹಿತಿ ಮತ್ತು ಲಭ್ಯವಿರುವ ಆಜ್ಞೆಗಳು ಕಾಣಬೇಕು.
 
-### ಹಂತ 3: ಪೈಥಾನ್ ಪರಿಸರವನ್ನು ಸೆಟ್ ಅಪ್ ಮಾಡುವುದು (5 ನಿಮಿಷಗಳು)
+### ಹಂತ 3: Python ಪರಿಸರವನ್ನು ಸಿದ್ಧಪಡಿಸಿ (5 ನಿಮಿಷಗಳು)
 
-ಈ ಕಾರ್ಯಾಗಾರಕ್ಕಾಗಿ ಸಮರ್ಪಿತ ಪೈಥಾನ್ ಪರಿಸರವನ್ನು ರಚಿಸಿ:
+ಈ ಕಾರ್ಯಾಗಾರಕ್ಕಾಗಿ ಮೀಸಲಾದ Python ಪರಿಸರವನ್ನು ರಚಿಸಿ:
 
-**ವಿಂಡೋಸ್:**
+**Windows:**
 ```powershell
-# ವರ್ಚುವಲ್ ಪರಿಸರವನ್ನು ರಚಿಸಿ
+# Create virtual environment
 py -m venv .venv
 
-# ಪರಿಸರವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ
+# Activate environment
 .\.venv\Scripts\Activate.ps1
 
-# ಪಿಪ್ ಅನ್ನು ನವೀಕರಿಸಿ ಮತ್ತು ಅವಲಂಬನೆಗಳನ್ನು ಸ್ಥಾಪಿಸಿ
+# Upgrade pip and install dependencies
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 **macOS/Linux:**
 ```bash
-# ವರ್ಚುವಲ್ ಪರಿಸರವನ್ನು ರಚಿಸಿ
+# Create virtual environment
 python3 -m venv .venv
 
-# ಪರಿಸರವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ
+# Activate environment
 source .venv/bin/activate
 
-# ಪಿಪ್ ಅನ್ನು ನವೀಕರಿಸಿ ಮತ್ತು ಅವಲಂಬನೆಗಳನ್ನು ಸ್ಥಾಪಿಸಿ
+# Upgrade pip and install dependencies
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-### ಹಂತ 4: ನಿಮ್ಮ ಮೊದಲ ಮಾದರಿಯನ್ನು ಚಾಲನೆ ಮಾಡುವುದು (7 ನಿಮಿಷಗಳು)
+### ಹಂತ 4: ನಿಮ್ಮ ಮೊದಲ ಮಾದರಿಯನ್ನು ರನ್ ಮಾಡಿ (7 ನಿಮಿಷಗಳು)
 
-ಈಗ ನಮ್ಮ ಮೊದಲ AI ಮಾದರಿಯನ್ನು ಸ್ಥಳೀಯವಾಗಿ ಚಾಲನೆ ಮಾಡೋಣ!
+ಈಗ ನಮ್ಮ ಮೊದಲ AI ಮಾದರಿಯನ್ನು ಸ್ಥಳೀಯವಾಗಿ ರನ್ ಮಾಡೋಣ!
 
-#### Phi-4 Mini (ಶಿಫಾರಸು ಮಾಡಿದ ಮೊದಲ ಮಾದರಿ) ನಿಂದ ಪ್ರಾರಂಭಿಸಿ
+#### Phi-4 Miniಯಿಂದ ಪ್ರಾರಂಭಿಸಿ (ಮೊದಲ ಮಾದರಿಯಾಗಿ ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ)
 
 ```powershell
-# ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಮತ್ತು phi-4-mini (ತೂಕದಲ್ಲಿ ಸಣ್ಣದು, ವೇಗವಾಗಿ) ಪ್ರಾರಂಭಿಸಿ
-foundry model run phi-4-mini
+# Download and start qwen3-0.6b (small CPU model)
+foundry run qwen3-0.6b
 
-# ಸರಳ ಪ್ರಾಂಪ್ಟ್‌ನೊಂದಿಗೆ ಮಾದರಿಯನ್ನು ಪರೀಕ್ಷಿಸಿ
-foundry model run phi-4-mini --prompt "Hello, introduce yourself in one sentence"
+# Test the model with a simple prompt
+foundry complete qwen3-0.6b "Hello, introduce yourself in one sentence"
 ```
 
-> [!TIP]  
-> ಈ ಕಮಾಂಡ್ ಮಾದರಿಯನ್ನು (ಮೊದಲ ಬಾರಿ) ಡೌನ್‌ಲೋಡ್ ಮಾಡುತ್ತದೆ ಮತ್ತು Foundry Local ಸೇವೆಯನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಪ್ರಾರಂಭಿಸುತ್ತದೆ.
+> [!TIP]
+> ಈ ಆಜ್ಞೆಯು ಮಾದರಿಯನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡುತ್ತದೆ (ಮೊದಲ ಬಾರಿ) ಮತ್ತು Foundry Local ಸೇವೆಯನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಪ್ರಾರಂಭಿಸುತ್ತದೆ.
 
-#### ಏನು ಚಾಲನೆ ಆಗುತ್ತಿದೆ ಎಂದು ಪರಿಶೀಲಿಸಿ
+#### ಏನು ಚಾಲನೆಯಲ್ಲಿದೆ ಎಂದು ಪರಿಶೀಲಿಸಿ
 
 ```powershell
-# ಲಭ್ಯವಿರುವ ಮಾದರಿಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡಿ (ಡೌನ್‌ಲೋಡ್ ಮಾಡಲಾದ ಮಾದರಿಗಳನ್ನು ತೋರಿಸುತ್ತದೆ)
+# List available models (shows downloaded models)
 foundry model list
 
-# ಸೇವೆಯ ಸ್ಥಿತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ
-foundry service status
+# Check service status
+foundry server status
 
-# ಸ್ಥಳೀಯವಾಗಿ ಕ್ಯಾಶ್ ಮಾಡಲಾದ ಮಾದರಿಗಳನ್ನು ನೋಡಿ
+# See what models are cached locally
 foundry cache list
 ```
 
-#### ವಿಭಿನ್ನ ಮಾದರಿಗಳನ್ನು ಪ್ರಯತ್ನಿಸಿ
+#### ಬೇರೆ ಮಾದರಿಗಳನ್ನು ಪ್ರಯತ್ನಿಸಿ
 
-phi-4-mini ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತಿದ್ದರೆ, ಇತರ ಮಾದರಿಗಳೊಂದಿಗೆ ಪ್ರಯೋಗ ಮಾಡಿ:
+phi-4-mini ಕಾರ್ಯನಿರ್ವಹಿಸಿದ ನಂತರ, ಇತರ ಮಾದರಿಗಳೊಂದಿಗೆ ಪ್ರಯೋಗಿಸಿ:
 
 ```powershell
-# ಉತ್ತಮ ಸಾಮರ್ಥ್ಯಗಳೊಂದಿಗೆ ದೊಡ್ಡ ಮಾದರಿ
-foundry model run gpt-oss-20b --prompt "Explain edge AI in simple terms"
+# Larger model with better capabilities
+foundry complete gpt-oss-20b "Explain edge AI in simple terms"
 
-# ವೇಗವಾದ, ಪರಿಣಾಮಕಾರಿ ಮಾದರಿ
-foundry model run qwen2.5-0.5b --prompt "What are the benefits of local AI inference?"
+# Fast, efficient model
+foundry complete qwen2.5-0.5b "What are the benefits of local AI inference?"
 ```
 
-### ಹಂತ 5: ನಿಮ್ಮ ಮೊದಲ ಚಾಟ್ ಅಪ್ಲಿಕೇಶನ್ ನಿರ್ಮಿಸುವುದು (10 ನಿಮಿಷಗಳು)
+### ಹಂತ 5: ನಿಮ್ಮ ಮೊದಲ ಚಾಟ್ ಅಪ್ಲಿಕೇಶನ್ ನಿರ್ಮಿಸಿ (10 ನಿಮಿಷಗಳು)
 
-ಈಗ ನಾವು刚刚 ಪ್ರಾರಂಭಿಸಿದ ಮಾದರಿಗಳನ್ನು ಬಳಸುವ ಪೈಥಾನ್ ಅಪ್ಲಿಕೇಶನ್ ರಚಿಸೋಣ.
+ನಾವು ಈಗಷ್ಟೇ ಪ್ರಾರಂಭಿಸಿದ ಮಾದರಿಗಳನ್ನು ಬಳಸುವ Python ಅಪ್ಲಿಕೇಶನ್ ಅನ್ನು ರಚಿಸೋಣ.
 
 #### ಚಾಟ್ ಸ್ಕ್ರಿಪ್ಟ್ ರಚಿಸಿ
 
-`my_first_chat.py` ಎಂಬ ಹೊಸ ಫೈಲ್ ರಚಿಸಿ (ಅಥವಾ ನೀಡಲಾದ ಮಾದರಿ ಬಳಸಿ):
+ಎಂಬ ಹೆಸರಿನ ಹೊಸ ಫೈಲ್ ರಚಿಸಿ `my_first_chat.py` (ಅಥವಾ ಒದಗಿಸಿರುವ ಮಾದರಿಯನ್ನು ಬಳಸಿ):
 
 ```python
 #!/usr/bin/env python3
 """
 My First Foundry Local Chat Application
-Using FoundryLocalManager for automatic service management
+Using the Foundry Local SDK 2.5.0 Python API
 """
 
 import os
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
 def main():
-    # ಪರಿಸರದಿಂದ ಮಾದರಿ ಉಪನಾಮವನ್ನು ಪಡೆಯಿರಿ ಅಥವಾ ಡೀಫಾಲ್ಟ್ ಅನ್ನು ಬಳಸಿ
-    alias = os.getenv("FOUNDRY_LOCAL_ALIAS", "phi-4-mini")
-    
+    # Get model alias from environment or use default
+    alias = os.getenv("FOUNDRY_LOCAL_ALIAS", "qwen3-0.6b")
+
     try:
-        # ಫೌಂಡ್ರಿ ಲೋಕಲ್ ಮ್ಯಾನೇಜರ್ ಅನ್ನು ಪ್ರಾರಂಭಿಸಿ (ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸೇವೆಯನ್ನು ಪ್ರಾರಂಭಿಸುತ್ತದೆ, ಮಾದರಿಯನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡುತ್ತದೆ)
-        manager = FoundryLocalManager(alias)
-        
-        # ಸ್ಥಳೀಯ ಎಂಡ್‌ಪಾಯಿಂಟ್‌ಗೆ ಸೂಚಿಸುವ OpenAI ಕ್ಲೈಂಟ್ ಅನ್ನು ರಚಿಸಿ
-        client = OpenAI(
-            base_url=manager.endpoint,
-            api_key=manager.api_key or "not-needed"
+        # Configure and initialize the SDK singleton with its optional web service.
+        config = Configuration(
+            app_name="edgeai-for-beginners-workshop",
+            web=Configuration.WebService(urls="http://127.0.0.1:0"),
         )
-        
-        # ಈ ಉಪನಾಮಕ್ಕೆ ನಿಜವಾದ ಮಾದರಿ ID ಅನ್ನು ಪಡೆಯಿರಿ
-        model_id = manager.get_model_info(alias).id
-        
+        FoundryLocalManager.initialize(config)
+        manager = FoundryLocalManager.instance
+
+        # Resolve, download, and load the requested catalog model.
+        model = manager.catalog.get_model(alias)
+        if model is None:
+            raise ValueError(f"Model {alias!r} was not found in the catalog")
+        model.download()
+        model.load()
+        model_id = model.id
+
+        # Start the optional service before reading its bound endpoint.
+        manager.start_web_service()
+        endpoint = f"{manager.urls[0].rstrip('/')}/v1"
+        client = OpenAI(base_url=endpoint, api_key="none")
+
         print("🤖 Welcome to your first local AI chat!")
-        print(f"� Using model: {alias} -> {model_id}")
-        print(f"🌐 Endpoint: {manager.endpoint}")
+        print(f"🤖 Using model: {alias} -> {model_id}")
+        print(f"🌐 Endpoint: {endpoint}")
         print("�💡 Type 'quit' to exit\n")
-        
+
     except Exception as e:
         print(f"❌ Failed to initialize Foundry Local: {e}")
         print("💡 Make sure Foundry Local is installed: foundry --version")
         return
-    
+
     while True:
-        # ಬಳಕೆದಾರನ ಇನ್‌ಪುಟ್ ಪಡೆಯಿರಿ
+        # Get user input
         user_message = input("You: ").strip()
-        
+
         if user_message.lower() in ['quit', 'exit', 'bye']:
             print("👋 Goodbye!")
             break
-            
+
         if not user_message:
             continue
-            
+
         try:
-            # ಸಂದೇಶವನ್ನು ಸ್ಥಳೀಯ AI ಮಾದರಿಗೆ ಕಳುಹಿಸಿ
+            # Send message to local AI model
             response = client.chat.completions.create(
                 model=model_id,
                 messages=[
@@ -221,199 +236,201 @@ def main():
                 max_tokens=200,
                 temperature=0.7
             )
-            
-            # ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಪ್ರದರ್ಶಿಸಿ
+
+            # Display the response
             ai_response = response.choices[0].message.content
             print(f"🤖 AI: {ai_response}\n")
-            
+
         except Exception as e:
             print(f"❌ Error: {e}")
-            print("💡 Check service status: foundry service status\n")
+            print("💡 Check service status: foundry server status\n")
 
 if __name__ == "__main__":
     main()
 ```
 
-> [!TIP]  
-> **ಸಂಬಂಧಿತ ಉದಾಹರಣೆಗಳು**: ಹೆಚ್ಚಿನ ಪ್ರಗತಿಶೀಲ ಬಳಕೆಗೆ, ನೋಡಿ:  
->  
-> - **Python ಮಾದರಿ**: `Workshop/samples/session01/chat_bootstrap.py` - ಸ್ಟ್ರೀಮಿಂಗ್ ಪ್ರತಿಕ್ರಿಯೆಗಳು ಮತ್ತು ದೋಷ ನಿರ್ವಹಣೆ ಒಳಗೊಂಡಿದೆ  
-> - **Jupyter ನೋಟ್ಬುಕ್**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - ವಿವರವಾದ ವಿವರಣೆಗಳೊಂದಿಗೆ ಇಂಟರಾಕ್ಟಿವ್ ಆವೃತ್ತಿ
+> [!TIP]
+> **ಸಂಬಂಧಿತ ಉದಾಹರಣೆಗಳು**: ಹೆಚ್ಚು ಸುಧಾರಿತ ಬಳಕೆಗೆ, ಇವುಗಳನ್ನು ನೋಡಿ:
+>
+> - **Python ಮಾದರಿ**: `Workshop/samples/session01/chat_bootstrap.py` - ಸ್ಟ್ರೀಮಿಂಗ್ ಪ್ರತಿಕ್ರಿಯೆಗಳು ಮತ್ತು ದೋಷ ನಿರ್ವಹಣೆ ಒಳಗೊಂಡಿದೆ
+> - **Jupyter Notebook**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - ವಿವರವಾದ ವಿವರಣೆಗಳಿರುವ ಸಂವಾದಾತ್ಮಕ ಆವೃತ್ತಿ
 
 #### ನಿಮ್ಮ ಚಾಟ್ ಅಪ್ಲಿಕೇಶನ್ ಪರೀಕ್ಷಿಸಿ
 
 ```powershell
-# ಮಾದರಿಗಳನ್ನು ಕೈಯಿಂದ ಪ್ರಾರಂಭಿಸುವ ಅಗತ್ಯವಿಲ್ಲ - FoundryLocalManager ಇದನ್ನು ನಿರ್ವಹಿಸುತ್ತದೆ!
-# ನಿಮ್ಮ ಚಾಟ್ ಅಪ್ಲಿಕೇಶನ್ ಅನ್ನು ಓಡಿಸಿ
+# The SDK initializes Foundry Local and loads the catalog model.
+# Just run your chat application
 python my_first_chat.py
 ```
 
-ವೈಕಲ್ಪಿಕ: ನೀಡಲಾದ ಮಾದರಿಗಳನ್ನು ನೇರವಾಗಿ ಬಳಸಿ
+ಪರ್ಯಾಯ: ಒದಗಿಸಿರುವ ಮಾದರಿಗಳನ್ನು ನೇರವಾಗಿ ಬಳಸಿ
 
 ```powershell
-# ಸ್ಟ್ರೀಮಿಂಗ್ ಬೆಂಬಲದೊಂದಿಗೆ ಸಂಪೂರ್ಣ ಮಾದರಿಯನ್ನು ಪ್ರಯತ್ನಿಸಿ
+# Try the complete sample with streaming support
 cd Workshop/samples
 python -m session01.chat_bootstrap "Your question here"
 ```
 
-ಅಥವಾ ಇಂಟರಾಕ್ಟಿವ್ ನೋಟ್ಬುಕ್ ಅನ್ವೇಷಿಸಿ  
-VS Code ನಲ್ಲಿ Workshop/notebooks/session01_chat_bootstrap.ipynb ತೆರೆಯಿರಿ
+ಅಥವಾ ಸಂವಾದಾತ್ಮಕ ನೋಟ್‌ಬುಕ್ ಅನ್ನು ಅನ್ವೇಷಿಸಿ
+ಕಾರ್ಯಾಗಾರದ/ನೋಟ್‌ಬುಕ್‌ಗಳನ್ನು/session01_chat_bootstrap.ipynb ಅನ್ನು VS Codeನಲ್ಲಿ ತೆರೆಯಿರಿ
 
-ಈ ಉದಾಹರಣಾ ಸಂಭಾಷಣೆಗಳನ್ನು ಪ್ರಯತ್ನಿಸಿ:
+ಈ ಉದಾಹರಣೆಯ ಸಂಭಾಷಣೆಗಳನ್ನು ಪ್ರಯತ್ನಿಸಿ:
 
-- "Microsoft Foundry Local ಎಂದರೆ ಏನು?"
-- "ಸ್ಥಳೀಯವಾಗಿ AI ಮಾದರಿಗಳನ್ನು ಚಾಲನೆ ಮಾಡುವ 3 ಲಾಭಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡಿ"
-- "ಎಡ್ಜ್ AI ಅನ್ನು ನನಗೆ ಅರ್ಥಮಾಡಿಸಿ"
+- "Microsoft Foundry Local ಎಂದರೇನು?"
+- "AI ಮಾದರಿಗಳನ್ನು ಸ್ಥಳೀಯವಾಗಿ ರನ್ ಮಾಡುವ 3 ಪ್ರಯೋಜನಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡಿ"
+- "ಎಡ್ಜ್ AIಯನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ನನಗೆ ಸಹಾಯ ಮಾಡಿ"
 
-## ನೀವು ಸಾಧಿಸಿದವು
+## ನೀವು ಸಾಧಿಸಿರುವುದು
 
 ಅಭಿನಂದನೆಗಳು! ನೀವು ಯಶಸ್ವಿಯಾಗಿ:
 
-1. ✅ **Foundry Local ಅನ್ನು ಸ್ಥಾಪಿಸಿ** ಮತ್ತು ಅದು ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತಿದೆ ಎಂದು ಪರಿಶೀಲಿಸಿದ್ದು
-2. ✅ **ನಿಮ್ಮ ಮೊದಲ AI ಮಾದರಿಯನ್ನು** (phi-4-mini) ಸ್ಥಳೀಯವಾಗಿ ಪ್ರಾರಂಭಿಸಿದ್ದು
-3. ✅ **ವಿಭಿನ್ನ ಮಾದರಿಗಳನ್ನು** ಕಮಾಂಡ್ ಲೈನ್ ಮೂಲಕ ಪರೀಕ್ಷಿಸಿದ್ದು
-4. ✅ **ನಿಮ್ಮ ಸ್ಥಳೀಯ AI ಗೆ ಸಂಪರ್ಕ ಹೊಂದಿರುವ** ಚಾಟ್ ಅಪ್ಲಿಕೇಶನ್ ನಿರ್ಮಿಸಿದ್ದು
-5. ✅ **ಮೇಘ ಅವಲಂಬನೆ ಇಲ್ಲದೆ ಸ್ಥಳೀಯ AI ನಿರ್ಣಯವನ್ನು** ಅನುಭವಿಸಿದ್ದು
+1. ✅ **Foundry Local ಸ್ಥಾಪಿಸಿದ್ದೀರಿ** ಮತ್ತು ಅದು ಸರಿಯಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತಿದೆಯೆಂದು ಪರಿಶೀಲಿಸಿದ್ದೀರಿ
+2. ✅ **ನಿಮ್ಮ ಮೊದಲ AI ಮಾದರಿಯನ್ನು ಪ್ರಾರಂಭಿಸಿದ್ದೀರಿ** (qwen3-0.6b) ಸ್ಥಳೀಯವಾಗಿ
+3. ✅ **ವಿವಿಧ ಮಾದರಿಗಳನ್ನು ಪರೀಕ್ಷಿಸಿದ್ದೀರಿ** ಆಜ್ಞಾ ಸಾಲಿನ ಮೂಲಕ
+4. ✅ **ಚಾಟ್ ಅಪ್ಲಿಕೇಶನ್ ನಿರ್ಮಿಸಿದ್ದೀರಿ** ಅದು ನಿಮ್ಮ ಸ್ಥಳೀಯ AIಗೆ ಸಂಪರ್ಕಿಸುತ್ತದೆ
+5. ✅ **ಸ್ಥಳೀಯ AI ಇನ್‌ಫರೆನ್ಸ್ ಅನುಭವಿಸಿದ್ದೀರಿ** ಕ್ಲೌಡ್ ಅವಲಂಬನೆಗಳಿಲ್ಲದೆ
 
-## ಏನು ಸಂಭವಿಸಿತು ಎಂಬುದನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವುದು
+## ಏನಾಯಿತು ಎಂಬುದನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವುದು
 
-### ಸ್ಥಳೀಯ AI ನಿರ್ಣಯ
+### ಸ್ಥಳೀಯ AI ಇನ್‌ಫರೆನ್ಸ್
 
-- ನಿಮ್ಮ AI ಮಾದರಿಗಳು ಸಂಪೂರ್ಣವಾಗಿ ನಿಮ್ಮ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತವೆ
-- ಯಾವುದೇ ಡೇಟಾ ಮೇಘಕ್ಕೆ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ
-- ಪ್ರತಿಕ್ರಿಯೆಗಳು ನಿಮ್ಮ CPU/GPU ಬಳಸಿ ಸ್ಥಳೀಯವಾಗಿ ಉತ್ಪಾದಿಸಲಾಗುತ್ತವೆ
-- ಗೌಪ್ಯತೆ ಮತ್ತು ಭದ್ರತೆ ಕಾಪಾಡಲ್ಪಡುತ್ತದೆ
+- ನಿಮ್ಮ AI ಮಾದರಿಗಳು ಸಂಪೂರ್ಣವಾಗಿ ನಿಮ್ಮ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲೇ ರನ್ ಆಗುತ್ತವೆ
+- ಯಾವುದೇ ಡೇಟಾವನ್ನು ಕ್ಲೌಡ್‌ಗೆ ಕಳುಹಿಸುವುದಿಲ್ಲ
+- ನಿಮ್ಮ CPU ಬಳಸಿ ಪ್ರತಿಕ್ರಿಯೆಗಳನ್ನು ಸ್ಥಳೀಯವಾಗಿಯೇ ರಚಿಸಲಾಗುತ್ತದೆ/GPU
+- ಗೌಪ್ಯತೆ ಮತ್ತು ಭದ್ರತೆಯನ್ನು ಕಾಪಾಡಲಾಗುತ್ತದೆ
 
 ### ಮಾದರಿ ನಿರ್ವಹಣೆ
 
-- `foundry model run` ಮಾದರಿಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಪ್ರಾರಂಭಿಸುತ್ತದೆ
-- **FoundryLocalManager SDK** ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸೇವೆ ಪ್ರಾರಂಭ ಮತ್ತು ಮಾದರಿ ಲೋಡ್ ನಿರ್ವಹಣೆ ಮಾಡುತ್ತದೆ
-- ಮಾದರಿಗಳು ಭವಿಷ್ಯ ಬಳಕೆಗೆ ಸ್ಥಳೀಯವಾಗಿ ಕ್ಯಾಶ್ ಮಾಡಲ್ಪಡುತ್ತವೆ
-- ಬಹುಮಟ್ಟದ ಮಾದರಿಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಬಹುದು ಆದರೆ ಸಾಮಾನ್ಯವಾಗಿ ಒಂದೇ ಸಮಯದಲ್ಲಿ ಒಂದು ಮಾದರಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ
-- ಸೇವೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಮಾದರಿ ಜೀವನಚಕ್ರವನ್ನು ನಿರ್ವಹಿಸುತ್ತದೆ
+- `foundry run` ಮಾದರಿಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಪ್ರಾರಂಭಿಸುತ್ತದೆ
+- **Foundry Local SDK 2.5.0** ಮ್ಯಾನೇಜರ್, ಐಚ್ಛಿಕ ವೆಬ್ ಸೇವೆ ಮತ್ತು ಕ್ಯಾಟಲಾಗ್ ಮಾದರಿಯನ್ನು ಪ್ರಾರಂಭಿಸುತ್ತದೆ
+- ಭವಿಷ್ಯದ ಬಳಕೆಗಾಗಿ ಮಾದರಿಗಳನ್ನು ಸ್ಥಳೀಯವಾಗಿ ಕ್ಯಾಶ್ ಮಾಡಲಾಗುತ್ತದೆ
+- ಹಲವು ಮಾದರಿಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಬಹುದು, ಆದರೆ ಸಾಮಾನ್ಯವಾಗಿ ಒಂದೇ ಸಮಯದಲ್ಲಿ ಒಂದನ್ನು ಮಾತ್ರ ರನ್ ಮಾಡಲಾಗುತ್ತದೆ
+- ಸೇವೆಯು ಮಾದರಿಯ ಜೀವನಚಕ್ರವನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನಿರ್ವಹಿಸುತ್ತದೆ
 
 ### SDK ಮತ್ತು CLI ವಿಧಾನಗಳು
 
-- **CLI ವಿಧಾನ**: `foundry model run <model>` ಮೂಲಕ ಕೈಯಿಂದ ಮಾದರಿ ನಿರ್ವಹಣೆ
-- **SDK ವಿಧಾನ**: `FoundryLocalManager(alias)` ಮೂಲಕ ಸ್ವಯಂಚಾಲಿತ ಸೇವೆ + ಮಾದರಿ ನಿರ್ವಹಣೆ
-- **ಶಿಫಾರಸು**: ಅಪ್ಲಿಕೇಶನ್‌ಗಳಿಗೆ SDK ಬಳಸಿ, ಪರೀಕ್ಷೆ ಮತ್ತು ಅನ್ವೇಷಣೆಗೆ CLI ಬಳಸಿ
+- **CLI ವಿಧಾನ**: ಇದರೊಂದಿಗೆ ಕೈಯಾರೆ ಮಾದರಿ ನಿರ್ವಹಣೆ `foundry run <model>`
+- **SDK ವಿಧಾನ**: ಇದನ್ನು ಪ್ರಾರಂಭಿಸಿ `FoundryLocalManager` ಇದರೊಂದಿಗೆ `Configuration`, ನಂತರ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ/ಕ್ಯಾಟಲಾಗ್ ಮಾದರಿಯನ್ನು ಲೋಡ್ ಮಾಡಿ
+- **ಶಿಫಾರಸು**: ಅಪ್ಲಿಕೇಶನ್‌ಗಳಿಗಾಗಿ SDK ಬಳಸಿ, ಪರೀಕ್ಷೆ ಮತ್ತು ಅನ್ವೇಷಣೆಗಾಗಿ CLI ಬಳಸಿ
 
-## ಸಾಮಾನ್ಯ ಕಮಾಂಡ್‌ಗಳ ಸೂಚನೆ
+## ಸಾಮಾನ್ಯ ಆಜ್ಞೆಗಳ ಉಲ್ಲೇಖ
 
-### ಅಗತ್ಯ CLI ಕಮಾಂಡ್‌ಗಳು
+### ಅತ್ಯಗತ್ಯ CLI ಆಜ್ಞೆಗಳು
 
 ```powershell
-# ಸ್ಥಾಪನೆ ಮತ್ತು ಸೆಟ್‌ಅಪ್
-foundry --version              # ಸ್ಥಾಪನೆಯನ್ನು ಪರಿಶೀಲಿಸಿ
-foundry --help                 # ಎಲ್ಲಾ ಆಜ್ಞೆಗಳನ್ನು ವೀಕ್ಷಿಸಿ
+# Installation & Setup
+foundry --version              # Check installation
+foundry --help                 # View all commands
 
-# ಮಾದರಿ ನಿರ್ವಹಣೆ
-foundry model list             # ಲಭ್ಯವಿರುವ ಮಾದರಿಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡಿ
-foundry model run <model>      # ಮಾದರಿಯನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಮತ್ತು ಪ್ರಾರಂಭಿಸಿ
-foundry model run <model> --prompt "text"  # ಒನ್-ಶಾಟ್ ಪ್ರಾಂಪ್ಟ್
-foundry cache list             # ಡೌನ್‌ಲೋಡ್ ಮಾಡಿದ ಮಾದರಿಗಳನ್ನು ತೋರಿಸಿ
+# Model Management
+foundry model list             # List available models
+foundry run <model>      # Download and start a model
+foundry complete <model> "text"  # One-shot prompt
+foundry cache list             # Show downloaded models
 
-# ಸೇವೆ ನಿರ್ವಹಣೆ
-foundry service status         # ಸೇವೆ ಚಾಲನೆಯಲ್ಲಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ
-foundry service start          # ಸೇವೆಯನ್ನು ಕೈಯಿಂದ ಪ್ರಾರಂಭಿಸಿ
-foundry service stop           # ಸೇವೆಯನ್ನು ನಿಲ್ಲಿಸಿ
+# Service Management
+foundry server status         # Check if service is running
+foundry server start          # Start the service manually
+foundry server stop           # Stop the service
 ```
 
 ### ಮಾದರಿ ಶಿಫಾರಸುಗಳು
 
-- **phi-4-mini**: ಉತ್ತಮ ಪ್ರಾರಂಭಿಕ ಮಾದರಿ - ವೇಗವಾಗಿ, ಲಘು, ಉತ್ತಮ ಗುಣಮಟ್ಟ
-- **qwen2.5-0.5b**: ಅತ್ಯಂತ ವೇಗದ ನಿರ್ಣಯ, ಕನಿಷ್ಠ ಮೆಮೊರಿ ಬಳಕೆ
-- **gpt-oss-20b**: ಹೆಚ್ಚಿನ ಗುಣಮಟ್ಟದ ಪ್ರತಿಕ್ರಿಯೆಗಳು, ಹೆಚ್ಚಿನ ಸಂಪನ್ಮೂಲ ಅಗತ್ಯ
-- **deepseek-coder-1.3b**: ಪ್ರೋಗ್ರಾಮಿಂಗ್ ಮತ್ತು ಕೋಡ್ ಕಾರ್ಯಗಳಿಗೆ ಆಪ್ಟಿಮೈಸ್ ಮಾಡಲಾಗಿದೆ
+- **qwen3-0.6b**: CPUಯಲ್ಲಿ ರನ್ ಮಾಡಬಹುದಾದ, ಆರಂಭಿಕರಿಗಾಗಿ ಸೂಕ್ತವಾದ ಸಣ್ಣ ಮಾದರಿ
+- **phi-4-mini**: ಹೆಚ್ಚು ದೊಡ್ಡದಾದ ಸಾಮಾನ್ಯ ಉದ್ದೇಶದ ಮಾದರಿ
+- **qwen2.5-0.5b**: ಅತಿ ವೇಗದ ಇನ್‌ಫರೆನ್ಸ್, ಕನಿಷ್ಠ ಮೆಮೊರಿ ಬಳಕೆ
+- **gpt-oss-20b**: ಉತ್ತಮ ಗುಣಮಟ್ಟದ ಪ್ರತಿಕ್ರಿಯೆಗಳು, ಹೆಚ್ಚಿನ ಸಂಪನ್ಮೂಲಗಳ ಅಗತ್ಯವಿದೆ
+- **qwen2.5-coder-0.5b**: ಪ್ರೋಗ್ರಾಮಿಂಗ್ ಮತ್ತು ಕೋಡ್ ಕಾರ್ಯಗಳಿಗಾಗಿ ಆಪ್ಟಿಮೈಸ್ ಮಾಡಲಾಗಿದೆ
 
-## ಸಮಸ್ಯೆ ಪರಿಹಾರ
+## ದೋಷನಿವಾರಣೆ
 
-### "Foundry command not found"
+### "Foundry ಆಜ್ಞೆ ಕಂಡುಬಂದಿಲ್ಲ"
 
 **ಪರಿಹಾರ:**
 
 ```powershell
-# ಸ್ಥಾಪನೆಯ ನಂತರ ನಿಮ್ಮ ಟರ್ಮಿನಲ್ ಅನ್ನು ಮರುಪ್ರಾರಂಭಿಸಿ
-# ಅಥವಾ PATH ಗೆ ಕೈಯಿಂದ ಸೇರಿಸಿ (ವಿಂಡೋಸ್)
+# Restart your terminal after installation
+# Or manually add to PATH (Windows)
 $env:PATH += ";C:\Program Files\Microsoft\FoundryLocal"
 ```
 
-### "Model failed to load"
+### "ಮಾದರಿಯನ್ನು ಲೋಡ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ"
 
 **ಪರಿಹಾರ:**
 
 ```powershell
-# ಲಭ್ಯವಿರುವ ಸಿಸ್ಟಮ್ ಮೆಮೊರಿಯನ್ನು ಪರಿಶೀಲಿಸಿ
-foundry service status
+# Check available system memory
+foundry server status
 
-# ಮೊದಲು ಚಿಕ್ಕ ಮಾದರಿಯನ್ನು ಪ್ರಯತ್ನಿಸಿ
-foundry model run phi-4-mini
+# Try a smaller model first
+foundry run qwen3-0.6b
 
-# ಮಾದರಿ ಡೌನ್‌ಲೋಡ್‌ಗಳಿಗೆ ಡಿಸ್ಕ್ ಸ್ಥಳವನ್ನು ಪರಿಶೀಲಿಸಿ
-# ಮಾದರಿಗಳು ಈ ಸ್ಥಳದಲ್ಲಿ ಸಂಗ್ರಹಿಸಲಾಗಿವೆ: %USERPROFILE%\.foundry\models (ವಿಂಡೋಸ್)
+# Check disk space for model downloads
+# Models are stored in: %USERPROFILE%\.foundry\models (Windows)
 ```
 
-### "Connection refused on localhost"
+### "localhostನಲ್ಲಿ ಸಂಪರ್ಕ ನಿರಾಕರಿಸಲಾಗಿದೆ"
 
 **ಪರಿಹಾರ:**
 
 ```powershell
-# ಸೇವೆ ಚಾಲನೆಯಲ್ಲಿ ಇದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ
-foundry service status
+# Check if service is running
+foundry server status
 
-# ಅಗತ್ಯವಿದ್ದರೆ ಸೇವೆಯನ್ನು ಪ್ರಾರಂಭಿಸಿ
-foundry service start
+# Start service if needed
+foundry server start
 
-# ಪೋರ್ಟ್ ಪರಿಶೀಲಿಸಿ (ಡೀಫಾಲ್ಟ್ 5273 ಆಗಿದೆ)
-# ಪೋರ್ಟ್ ಸಂಘರ್ಷಗಳಿಗಾಗಿ ಪರಿಶೀಲಿಸಿ: netstat -an | findstr 5273
+# Use the URL and port shown by `foundry server status`.
 ```
 
 ## ಮುಂದಿನ ಹಂತಗಳು
 
 ### ತಕ್ಷಣದ ಮುಂದಿನ ಕ್ರಮಗಳು
 
-1. **ವಿಭಿನ್ನ ಮಾದರಿಗಳು ಮತ್ತು ಪ್ರಾಂಪ್ಟ್‌ಗಳೊಂದಿಗೆ ಪ್ರಯೋಗ ಮಾಡಿ**
-2. **ನಿಮ್ಮ ಚಾಟ್ ಅಪ್ಲಿಕೇಶನ್ ಅನ್ನು ಬದಲಾಯಿಸಿ ಮತ್ತು ವಿಭಿನ್ನ ಮಾದರಿಗಳನ್ನು ಪ್ರಯತ್ನಿಸಿ**
-3. **ನಿಮ್ಮದೇ ಪ್ರಾಂಪ್ಟ್‌ಗಳನ್ನು ರಚಿಸಿ ಮತ್ತು ಪ್ರತಿಕ್ರಿಯೆಗಳನ್ನು ಪರೀಕ್ಷಿಸಿ**
-4. **ಸೆಷನ್ 2: RAG ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ನಿರ್ಮಿಸುವುದನ್ನು ಅನ್ವೇಷಿಸಿ**
+1. **ಪ್ರಯೋಗಿಸಿ** ವಿಭಿನ್ನ ಮಾದರಿಗಳು ಮತ್ತು ಪ್ರಾಂಪ್ಟ್‌ಗಳೊಂದಿಗೆ
+2. **ಮಾರ್ಪಡಿಸಿ** ವಿಭಿನ್ನ ಮಾದರಿಗಳನ್ನು ಪ್ರಯತ್ನಿಸಲು ನಿಮ್ಮ ಚಾಟ್ ಅಪ್ಲಿಕೇಶನ್ ಅನ್ನು
+3. **ರಚಿಸಿ** ನಿಮ್ಮದೇ ಆದ ಪ್ರಾಂಪ್ಟ್‌ಗಳನ್ನು ಮತ್ತು ಪ್ರತಿಕ್ರಿಯೆಗಳನ್ನು ಪರೀಕ್ಷಿಸಿ
+4. **ಅನ್ವೇಷಿಸಿ** ಅಧಿವೇಶನ 2: RAG ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ನಿರ್ಮಿಸುವುದು
 
-### ಪ್ರಗತಿಶೀಲ ಕಲಿಕೆಯ ಮಾರ್ಗ
+### ಸುಧಾರಿತ ಕಲಿಕೆಯ ಮಾರ್ಗ
 
-1. **ಸೆಷನ್ 2**: RAG (Retrieval-Augmented Generation) ಬಳಸಿ AI ಪರಿಹಾರಗಳನ್ನು ನಿರ್ಮಿಸಿ
-2. **ಸೆಷನ್ 3**: ವಿಭಿನ್ನ ಓಪನ್-ಸೋರ್ಸ್ ಮಾದರಿಗಳನ್ನು ಹೋಲಿಸಿ
-3. **ಸೆಷನ್ 4**: ಅತ್ಯಾಧುನಿಕ ಮಾದರಿಗಳೊಂದಿಗೆ ಕೆಲಸ ಮಾಡಿ
-4. **ಸೆಷನ್ 5**: ಬಹು-ಏಜೆಂಟ್ AI ವ್ಯವಸ್ಥೆಗಳನ್ನು ನಿರ್ಮಿಸಿ
+1. **ಅಧಿವೇಶನ 2**: RAG ಬಳಸಿ AI ಪರಿಹಾರಗಳನ್ನು ನಿರ್ಮಿಸಿ (ಪುನಃಪಡೆಯುವಿಕೆ-ವರ್ಧಿತ ಉತ್ಪಾದನೆ)
+2. **ಅಧಿವೇಶನ 3**: ವಿಭಿನ್ನ ಮುಕ್ತ-ಮೂಲ ಮಾದರಿಗಳನ್ನು ಹೋಲಿಸಿ
+3. **ಅಧಿವೇಶನ 4**: ಅತ್ಯಾಧುನಿಕ ಮಾದರಿಗಳೊಂದಿಗೆ ಕೆಲಸ ಮಾಡಿ
+4. **ಅಧಿವೇಶನ 5**: ಬಹು-ಏಜೆಂಟ್ AI ವ್ಯವಸ್ಥೆಗಳನ್ನು ನಿರ್ಮಿಸಿ
 
 ## ಪರಿಸರ ಚರಗಳು (ಐಚ್ಛಿಕ)
 
-ಹೆಚ್ಚಿನ ಪ್ರಗತಿಶೀಲ ಬಳಕೆಗೆ, ನೀವು ಈ ಪರಿಸರ ಚರಗಳನ್ನು ಸೆಟ್ ಮಾಡಬಹುದು:
+ಹೆಚ್ಚು ಸುಧಾರಿತ ಬಳಕೆಗಾಗಿ, ನೀವು ಈ ಪರಿಸರ ಚರಗಳನ್ನು ಹೊಂದಿಸಬಹುದು:
 
 | ಚರ | ಉದ್ದೇಶ | ಉದಾಹರಣೆ |
 |----------|---------|---------|
-| `FOUNDRY_LOCAL_ALIAS` | ಬಳಸುವ ಡೀಫಾಲ್ಟ್ ಮಾದರಿ | `phi-4-mini` |
-| `FOUNDRY_LOCAL_ENDPOINT` | ಎಂಡ್ಪಾಯಿಂಟ್ URL ಅನ್ನು ಮೀರಿಸುವುದು | `http://localhost:5273/v1` |
+| `FOUNDRY_LOCAL_ALIAS` | ಬಳಸಬೇಕಾದ ಡೀಫಾಲ್ಟ್ ಮಾದರಿ | `qwen3-0.6b` |
+| `FOUNDRY_LOCAL_ENDPOINT` | ಎಂಡ್‌ಪಾಯಿಂಟ್ URL ಅನ್ನು ಅತಿಕ್ರಮಿಸಿ | `http://localhost:<port>/v1` |
 
-ನಿಮ್ಮ ಪ್ರಾಜೆಕ್ಟ್ ಡೈರೆಕ್ಟರಿಯಲ್ಲಿ `.env` ಫೈಲ್ ರಚಿಸಿ:  
+ರಚಿಸಿ `.env` ನಿಮ್ಮ ಪ್ರಾಜೆಕ್ಟ್ ಡೈರೆಕ್ಟರಿಯಲ್ಲಿ ಫೈಲ್:
 ```
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-FOUNDRY_LOCAL_ENDPOINT=auto
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
 ```
+
+ಬದಲಾಯಿಸಿ `<port>` ಇದರ ಮೂಲಕ ತೋರಿಸಿರುವ ಪೋರ್ಟ್‌ನೊಂದಿಗೆ `foundry server status`.
 
 ## ಹೆಚ್ಚುವರಿ ಸಂಪನ್ಮೂಲಗಳು
 
-### ಡಾಕ್ಯುಮೆಂಟೇಶನ್
+### ದಸ್ತಾವೇಜು
 
-- [Foundry Local Python SDK ರೆಫರೆನ್ಸ್](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-sdk?pivots=programming-language-python)
-- [Foundry Local ಸ್ಥಾಪನೆ ಮಾರ್ಗದರ್ಶಿ](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
+- [Foundry Local Python SDK ಉಲ್ಲೇಖ](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/reference/reference-sdk?pivots=programming-language-python)
+- [Foundry Local ಸ್ಥಾಪನಾ ಮಾರ್ಗದರ್ಶಿ](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/install)
 - [ಮಾದರಿ ಕ್ಯಾಟಲಾಗ್](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/models)
 
 ### ಮಾದರಿ ಕೋಡ್
 
-- **ಸೆಷನ್01 ಪೈಥಾನ್ ಮಾದರಿ**: `Workshop/samples/session01/chat_bootstrap.py` - ಸ್ಟ್ರೀಮಿಂಗ್ ಸಹಿತ ಪೂರ್ಣ ಚಾಟ್ ಅಪ್ಲಿಕೇಶನ್  
-- **ಸೆಷನ್01 ನೋಟ್ಬುಕ್**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - ಇಂಟರಾಕ್ಟಿವ್ ಟ್ಯುಟೋರಿಯಲ್  
-- [Module08 ಮಾದರಿ 01](../Module08/samples/01/README.md) - REST ಚಾಟ್ ಕ್ವಿಕ್‌ಸ್ಟಾರ್ಟ್  
-- [Module08 ಮಾದರಿ 02](../Module08/samples/02/README.md) - OpenAI SDK ಏಕೀಕರಣ  
-- [Module08 ಮಾದರಿ 03](../Module08/samples/03/README.md) - ಮಾದರಿ ಅನ್ವೇಷಣೆ ಮತ್ತು ಬೆಂಚ್ಮಾರ್ಕಿಂಗ್
+- **Session01 Python ಮಾದರಿ**: `Workshop/samples/session01/chat_bootstrap.py` - ಸ್ಟ್ರೀಮಿಂಗ್ ಹೊಂದಿರುವ ಸಂಪೂರ್ಣ ಚಾಟ್ ಅಪ್ಲಿಕೇಶನ್
+- **Session01 Notebook**: `Workshop/notebooks/session01_chat_bootstrap.ipynb` - ಸಂವಾದಾತ್ಮಕ ಟ್ಯುಟೋರಿಯಲ್
+- [Module08 ಮಾದರಿ 01](../Module08/samples/01/README.md) - REST ಚಾಟ್ ತ್ವರಿತ ಪ್ರಾರಂಭ
+- [Module08 ಮಾದರಿ 02](../Module08/samples/02/README.md) - OpenAI SDK ಏಕೀಕರಣ
+- [Module08 ಮಾದರಿ 03](../Module08/samples/03/README.md) - ಮಾದರಿ ಅನ್ವೇಷಣೆ ಮತ್ತು ಬೆಂಚ್‌ಮಾರ್ಕಿಂಗ್
 
 ### ಸಮುದಾಯ
 
@@ -422,21 +439,21 @@ FOUNDRY_LOCAL_ENDPOINT=auto
 
 ---
 
-**ಸೆಷನ್ ಅವಧಿ**: 30 ನಿಮಿಷಗಳ ಕೈಯಲ್ಲಿ + 15 ನಿಮಿಷಗಳ ಪ್ರಶ್ನೋತ್ತರ  
-**ಕಷ್ಟ ಮಟ್ಟ**: ಪ್ರಾರಂಭಿಕ  
-**ಪೂರ್ವಾಪೇಕ್ಷಿತಗಳು**: ವಿಂಡೋಸ್ 11/macOS 11+, ಪೈಥಾನ್ 3.10+, ನಿರ್ವಾಹಕ ಪ್ರವೇಶ
+**ಅಧಿವೇಶನದ ಅವಧಿ**: 30 ನಿಮಿಷಗಳ ಪ್ರಾಯೋಗಿಕ ಅಭ್ಯಾಸ + 15 ನಿಮಿಷಗಳ ಪ್ರಶ್ನೋತ್ತರ
+**ಕಷ್ಟದ ಮಟ್ಟ**: ಆರಂಭಿಕ
+**ಪೂರ್ವಾಪೇಕ್ಷಿತಗಳು**: Windows 11/macOS 11+, Python 3.11+, ನಿರ್ವಾಹಕ ಪ್ರವೇಶ
 
-## ಕಾರ್ಯಾಗಾರ ಉದಾಹರಣೆ ದೃಶ್ಯ
+## ಕಾರ್ಯಾಗಾರದ ಉದಾಹರಣೆ ಸನ್ನಿವೇಶ
 
-### ವಾಸ್ತವಿಕ ಪ್ರಪಂಚದ ಸನ್ನಿವೇಶ
+### ನೈಜ ಜಗತ್ತಿನ ಸಂದರ್ಭ
 
-**ಸನ್ನಿವೇಶ**: ಒಂದು ಎಂಟರ್‌ಪ್ರೈಸ್ IT ತಂಡವು ಸಂವೇದನಾಶೀಲ ಉದ್ಯೋಗಿ ಪ್ರತಿಕ್ರಿಯೆಗಳನ್ನು ಹೊರಗಿನ ಸೇವೆಗಳಿಗೆ ಕಳುಹಿಸದೆ ಪ್ರಕ್ರಿಯೆಗೊಳಿಸಲು on-device AI ನಿರ್ಣಯವನ್ನು ಮೌಲ್ಯಮಾಪನ ಮಾಡಬೇಕಾಗಿದೆ.
+**ಸನ್ನಿವೇಶ**: ಸೂಕ್ಷ್ಮ ಉದ್ಯೋಗಿ ಪ್ರತಿಕ್ರಿಯೆಗಳನ್ನು ಬಾಹ್ಯ ಸೇವೆಗಳಿಗೆ ಡೇಟಾ ಕಳುಹಿಸದೆ ಸಂಸ್ಕರಿಸಲು, ಸಾಧನದಲ್ಲಿಯೇ AI ಇನ್‌ಫರೆನ್ಸ್ ಅನ್ನು ಮೌಲ್ಯಮಾಪನ ಮಾಡಬೇಕಾದ ಅಗತ್ಯ ಒಂದು ಎಂಟರ್‌ಪ್ರೈಸ್ IT ತಂಡಕ್ಕಿದೆ.
 
-**ನಿಮ್ಮ ಗುರಿ**: ಸ್ಥಳೀಯ AI ಮಾದರಿಗಳು ಸಬ್ಸೆಕೆಂಡ್ ವಿಳಂಬದೊಂದಿಗೆ ಗುಣಮಟ್ಟದ ಪ್ರತಿಕ್ರಿಯೆಗಳನ್ನು ಒದಗಿಸಬಹುದು ಮತ್ತು ಸಂಪೂರ್ಣ ಡೇಟಾ ಗೌಪ್ಯತೆಯನ್ನು ಕಾಪಾಡಬಹುದು ಎಂದು ಪ್ರದರ್ಶಿಸುವುದು.
+**ನಿಮ್ಮ ಗುರಿ**: ಸಂಪೂರ್ಣ ಡೇಟಾ ಗೌಪ್ಯತೆಯನ್ನು ಕಾಯ್ದುಕೊಳ್ಳುತ್ತಾ, ಸ್ಥಳೀಯ AI ಮಾದರಿಗಳು ಒಂದು ಸೆಕೆಂಡಿಗಿಂತ ಕಡಿಮೆ ವಿಳಂಬದಲ್ಲಿ ಗುಣಮಟ್ಟದ ಪ್ರತಿಕ್ರಿಯೆಗಳನ್ನು ಒದಗಿಸಬಲ್ಲವು ಎಂದು ಪ್ರದರ್ಶಿಸಿ.
 
 ### ಪರೀಕ್ಷಾ ಪ್ರಾಂಪ್ಟ್‌ಗಳು
 
-ನಿಮ್ಮ ಸೆಟ್ ಅಪ್ ಅನ್ನು ಪರಿಶೀಲಿಸಲು ಈ ಪ್ರಾಂಪ್ಟ್‌ಗಳನ್ನು ಬಳಸಿ:
+ನಿಮ್ಮ ಸೆಟಪ್ ಅನ್ನು ದೃಢೀಕರಿಸಲು ಈ ಪ್ರಾಂಪ್ಟ್‌ಗಳನ್ನು ಬಳಸಿ:
 
 ```json
 [
@@ -448,16 +465,16 @@ FOUNDRY_LOCAL_ENDPOINT=auto
 
 ### ಯಶಸ್ಸಿನ ಮಾನದಂಡಗಳು
 
-- ✅ ಎಲ್ಲಾ ಪ್ರಾಂಪ್ಟ್‌ಗಳಿಗೆ 2 ಸೆಕೆಂಡುಗಳೊಳಗೆ ಪ್ರತಿಕ್ರಿಯೆಗಳು ಸಿಗಬೇಕು
-- ✅ ಯಾವುದೇ ಡೇಟಾ ನಿಮ್ಮ ಸ್ಥಳೀಯ ಯಂತ್ರದಿಂದ ಹೊರಗೆ ಹೋಗಬಾರದು
-- ✅ ಪ್ರತಿಕ್ರಿಯೆಗಳು ಸಂಬಂಧಿತ ಮತ್ತು ಸಹಾಯಕವಾಗಿರಬೇಕು
-- ✅ ನಿಮ್ಮ ಚಾಟ್ ಅಪ್ಲಿಕೇಶನ್ ಸುಗಮವಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸಬೇಕು
+- ✅ ಎಲ್ಲಾ ಪ್ರಾಂಪ್ಟ್‌ಗಳಿಗೆ 2 ಸೆಕೆಂಡುಗಳೊಳಗೆ ಪ್ರತಿಕ್ರಿಯೆ ದೊರೆಯುತ್ತದೆ
+- ✅ ಯಾವುದೇ ಡೇಟಾ ನಿಮ್ಮ ಸ್ಥಳೀಯ ಯಂತ್ರದಿಂದ ಹೊರಹೋಗುವುದಿಲ್ಲ
+- ✅ ಪ್ರತಿಕ್ರಿಯೆಗಳು ಸಂಬಂಧಿತವೂ ಸಹಾಯಕವೂ ಆಗಿವೆ
+- ✅ ನಿಮ್ಮ ಚಾಟ್ ಅಪ್ಲಿಕೇಶನ್ ಸರಾಗವಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ
 
-ಈ ಪರಿಶೀಲನೆ ನಿಮ್ಮ Foundry Local ಸೆಟ್ ಅಪ್ ಅನ್ನು ಸೆಷನ್‌ಗಳು 2-6 ರ ಪ್ರಗತಿಶೀಲ ಕಾರ್ಯಾಗಾರಗಳಿಗೆ ಸಿದ್ಧವಾಗಿರುವುದಾಗಿ ಖಚಿತಪಡಿಸುತ್ತದೆ.
+ಈ ದೃಢೀಕರಣವು ಅಧಿವೇಶನಗಳು 2–6ರ ಮುಂದುವರಿದ ಕಾರ್ಯಾಗಾರಗಳಿಗೆ ನಿಮ್ಮ Foundry Local ಸೆಟಪ್ ಸಿದ್ಧವಾಗಿದೆ ಎಂಬುದನ್ನು ಖಚಿತಪಡಿಸುತ್ತದೆ.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ಅಸ್ವೀಕರಣ**:  
-ಈ ದಸ್ತಾವೇಜು AI ಅನುವಾದ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ನಿಖರತೆಯಿಗಾಗಿ ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ದೋಷಗಳು ಅಥವಾ ಅಸತ್ಯತೆಗಳು ಇರಬಹುದು ಎಂದು ದಯವಿಟ್ಟು ಗಮನಿಸಿ. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಸ್ತಾವೇಜನ್ನು ಅಧಿಕೃತ ಮೂಲವಾಗಿ ಪರಿಗಣಿಸಬೇಕು. ಮಹತ್ವದ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದ ಬಳಕೆಯಿಂದ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವಿಕೆ ಅಥವಾ ತಪ್ಪು ವಿವರಣೆಗಳಿಗೆ ನಾವು ಹೊಣೆಗಾರರಾಗುವುದಿಲ್ಲ.
+**ಅಸ್ವೀಕಾರ**:
+ಈ ದಸ್ತಾವೇಜು AI ಅನುವಾದ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ನಿಖರತೆಯನ್ನು ಸಾಧಿಸಲು ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ದಯವಿಟ್ಟು ಗಮನಿಸಿ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ದೋಷಗಳು ಅಥವಾ ಅಸಡ್ಡೆಗಳು ಇರಬಹುದು. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಸ್ತಾವೇಜು ಪ್ರಾಮಾಣಿಕ ಮೂಲವೆಂದು ಪರಿಗಣಿಸಬೇಕು. ಪ್ರಮುಖ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದವನ್ನು ಬಳಸುವ ಮೂಲಕ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪು ಅರ್ಥಗಳ ಅಥವಾ ತಪ್ಪು ವ್ಯಾಖ್ಯಾನಗಳ ಬಗ್ಗೆ ನಾವು ಹೊಣೆಗಾರರಲ್ಲ.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

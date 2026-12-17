@@ -62,26 +62,23 @@
 ## ముందస్తు అవసరాలు
 
 ### సిస్టమ్ అవసరాలు
-- **Python**: 3.9+ asyncio మద్దతుతో
-- **మెమరీ**: బహుళ ఏజెంట్ల కోసం 16GB+ సిఫార్సు
-- **స్టోరేజ్**: బహుళ మోడల్స్ కోసం 15GB+
-- **CPU/GPU**: మల్టీ-కోర్ ప్రాసెసర్, GPU సిఫార్సు
+- **Python**: asyncio మద్దతుతో 3.11–3.13
+- **మెమరీ**: బహుళ ఏజెంట్ల కోసం 16GB+ సిఫార్సు చేయబడింది
+- **నిల్వ**: బహుళ మోడళ్ల కోసం 15GB+
+- **CPU/GPU**: మల్టీ-కోర్ ప్రాసెసర్, GPU సిఫార్సు చేయబడింది
 
 ### ఆధారాలు
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
 ### ఫౌండ్రీ లోకల్ సెటప్
 ```powershell
-# ఫౌండ్రీ లోకల్‌ను ఇన్‌స్టాల్ చేసి ధృవీకరించండి
+# Install and verify Foundry Local
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# ఏజెంట్ల కోసం సిఫార్సు చేసిన మోడల్స్‌ను డౌన్‌లోడ్ చేయండి
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# The SDK resolves, downloads, and loads each selected catalog alias when the sample starts.
 ```
 
 ## త్వరిత ప్రారంభం
@@ -90,14 +87,14 @@ foundry model download phi-3.5-mini
 ```python
 from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 
-# ఆర్కెస్ట్రేటర్‌ను ప్రారంభించండి
+# Initialize the orchestrator
 orchestrator = AgentOrchestrator()
 
-# ప్రత్యేక ఏజెంట్లను జోడించండి
-await orchestrator.add_agent(CodeAgent("phi-4-mini"))
-await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
+# Add specialized agents
+await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
+await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
 
-# ఒక సంక్లిష్ట పనిని అమలు చేయండి
+# Execute a complex task
 result = await orchestrator.execute_task(
     "Create a Python script that analyzes web traffic data and generates a report"
 )
@@ -322,7 +319,7 @@ result = await orchestrator.execute_with_agents(task, selected_agents)
 
 ### మైక్రోసాఫ్ట్ ఫౌండ్రీ లోకల్ నమూనాలు
 ```python
-# మైక్రోసాఫ్ట్ యొక్క ఫంక్షన్ కాలింగ్ స్కీమాను అనుసరించి టూల్స్ నిర్వచించండి
+# Define tools following Microsoft's function calling schema
 def define_foundry_tools():
     return [
         {
@@ -354,25 +351,37 @@ def define_foundry_tools():
         }
     ]
 
-# ఫౌండ్రీ లోకల్‌తో సమగ్రత
+# Integration with Foundry Local
+from foundry_local_sdk import Configuration, FoundryLocalManager
+
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-09"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+
 async def setup_function_calling():
     tools = define_foundry_tools()
     
-    # ఫంక్షన్ కాలింగ్ కోసం ఫౌండ్రీ లోకల్‌ను కాన్ఫిగర్ చేయండి
-    client = openai.OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
+    # Use the resolved variant ID for OpenAI-compatible requests.
+    client = openai.AsyncOpenAI(
+        base_url=f"{manager.urls[0]}/v1",
+        api_key="none"
     )
     
-    # సంభాషణలో టూల్స్ ఉపయోగించండి
+    # Use tools in conversation
     response = await client.chat.completions.create(
-        model=manager.get_model_info("phi-4-mini").id,
+        model=model.id,
         messages=[
             {"role": "user", "content": "Analyze this Python code for quality issues"}
         ],
         tools=[{"type": "function", "function": tool} for tool in tools],
         tool_choice="auto"
     )
+    await client.close()
+
+# After all calls finish: manager.stop_web_service(); model.unload(); manager.close()
 ```
 
 ## అధునాతన సమన్వయ లక్షణాలు
@@ -426,12 +435,12 @@ class QualityController:
 
 ### 1. మోడల్ లోడ్ బ్యాలెన్సింగ్
 ```python
-# ఆప్టిమల్ వనరుల వినియోగం కోసం ఏజెంట్ల మధ్య మోడల్స్ పంపిణీ చేయండి
+# Distribute models across agents for optimal resource usage
 model_allocation = {
-    "code_tasks": "phi-4-mini",
-    "research_tasks": "qwen2.5-coder-0.5b", 
+    "code_tasks": "qwen3-0.6b",
+    "research_tasks": "qwen2.5-0.5b",
     "analysis_tasks": "phi-3.5-mini",
-    "general_tasks": "phi-4-mini"
+    "general_tasks": "qwen3-0.6b"
 }
 
 orchestrator.configure_model_allocation(model_allocation)
@@ -470,13 +479,13 @@ orchestrator.configure_concurrency(concurrency_config)
 async def software_development_workflow():
     """Complete software development using multiple agents."""
     
-    # ప్రత్యేక ఏజెంట్లతో ఆర్కెస్ట్రేటర్‌ను ప్రారంభించండి
+    # Initialize orchestrator with specialized agents
     orchestrator = AgentOrchestrator()
-    await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
-    await orchestrator.add_agent(CodeAgent("phi-4-mini"))
+    await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
+    await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
     await orchestrator.add_agent(DataAgent("phi-3.5-mini"))
     
-    # అభివృద్ధి పనిని నిర్వచించండి
+    # Define the development task
     task = """
     Create a web application that:
     1. Analyzes user behavior data
@@ -485,7 +494,7 @@ async def software_development_workflow():
     4. Has comprehensive tests
     """
     
-    # సమన్వయిత వర్క్‌ఫ్లోను అమలు చేయండి
+    # Execute coordinated workflow
     result = await orchestrator.execute_workflow(
         task=task,
         workflow_type="software_development",
@@ -559,16 +568,16 @@ async def collaborative_problem_solving():
 
 ### ఏజెంట్ కాన్ఫిగరేషన్
 ```python
-# వ్యక్తిగత ఏజెంట్లను కాన్ఫిగర్ చేయండి
+# Configure individual agents
 agent_configs = {
     "CodeAgent": {
-        "model": "phi-4-mini",
+        "model": "qwen3-0.6b",
         "temperature": 0.3,
         "max_tokens": 2000,
         "specialization_level": "expert"
     },
     "ResearchAgent": {
-        "model": "qwen2.5-coder-0.5b",
+        "model": "qwen2.5-0.5b",
         "temperature": 0.7,
         "max_tokens": 1500,
         "research_depth": "comprehensive"
@@ -668,6 +677,6 @@ print(f"Completeness: {quality_report.completeness_score}")
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**అస్పష్టత**:  
-ఈ పత్రాన్ని AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నించినప్పటికీ, ఆటోమేటెడ్ అనువాదాల్లో పొరపాట్లు లేదా తప్పిదాలు ఉండవచ్చు. అసలు పత్రం దాని స్వదేశీ భాషలోనే అధికారిక మూలంగా పరిగణించాలి. ముఖ్యమైన సమాచారానికి, ప్రొఫెషనల్ మానవ అనువాదం సిఫార్సు చేయబడుతుంది. ఈ అనువాదం వాడకంలో ఏర్పడిన ఏవైనా అపార్థాలు లేదా తప్పుదారితీసే అర్థాలు కోసం మేము బాధ్యత వహించము.
+**అస్వీకరణ**:
+ఈ పత్రం AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నిస్తున్నప్పటికీ, ఆటోమేటెడ్ అనువాదాలు తప్పులు లేదా అసమగ్రతలను కలిగి ఉండవచ్చు. దాని స్వదేశ భాషలో ఉన్న అసలు పత్రాన్ని అధికారం కలిగిన మూలంగా పరిగణించాలి. కీలకమైన సమాచారం కోసం, ప్రొఫెషనల్ మానవ అనువాదాన్ని సిఫారసు చేస్తాము. ఈ అనువాదం ఉపయోగం వల్ల కలిగే ఏవైనా అపార్థాలు లేదా తప్పుదారులు కోసం మేము బాధ్యత వహించము.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

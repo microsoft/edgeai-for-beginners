@@ -1,6 +1,6 @@
 # ಫೌಂಡ್ರಿ ಲೋಕಲ್ ಅನ್ನು API ಮಾದರಿಯಾಗಿ ಬಳಸುವುದು
 
-ಈ ಮಾದರಿ Microsoft ಫೌಂಡ್ರಿ ಲೋಕಲ್ ಅನ್ನು OpenAI SDK ಮೇಲೆ ಅವಲಂಬಿಸದೆ REST API ಸೇವೆಯಾಗಿ ಹೇಗೆ ಬಳಸುವುದು ಎಂಬುದನ್ನು ತೋರಿಸುತ್ತದೆ. ಇದು ಗರಿಷ್ಠ ನಿಯಂತ್ರಣ ಮತ್ತು ಕಸ್ಟಮೈಜೇಶನ್‌ಗಾಗಿ ನೇರ HTTP ಸಂಯೋಜನೆ ಮಾದರಿಗಳನ್ನು ತೋರಿಸುತ್ತದೆ.
+ಈ ಮಾದರಿಯು ಕ್ಯಾಟಲಾಗ್ ಮಾದರಿಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಮತ್ತು ಅದರ ಐಚ್ಛಿಕ HTTP ಸೇವೆಯನ್ನು ಪ್ರಾರಂಭಿಸಲು Foundry Local v2 Python SDK ಅನ್ನು ಬಳಸುತ್ತದೆ, ನಂತರ ನೇರ HTTP ಏಕೀಕರಣದ ಮಾದರಿಗಳನ್ನು ಪ್ರದರ್ಶಿಸುತ್ತದೆ.
 
 ## ಅವಲೋಕನ
 
@@ -13,16 +13,17 @@ Microsoft ನ ಅಧಿಕೃತ ಫೌಂಡ್ರಿ ಲೋಕಲ್ ಮಾದ
 
 ## ಪೂರ್ವಾಪೇಕ್ಷಿತಗಳು
 
-1. **ಫೌಂಡ್ರಿ ಲೋಕಲ್ ಸ್ಥಾಪನೆ**
+1. **Foundry Local ಸ್ಥಾಪನೆ**
    ```powershell
-   # GitHub ಬಿಡುಗಡೆಗಳಿಂದ ಸ್ಥಾಪಿಸಿ
+   # Install from GitHub releases
    winget install Microsoft.FoundryLocal
    ```
 
-2. **ಪೈಥಾನ್ ಅವಲಂಬನೆಗಳು**
+2. **Python ಅವಲಂಬನೆಗಳು**
    ```bash
-   pip install foundry-local-sdk requests asyncio aiohttp
+   pip install foundry-local-sdk==2.5.0 requests aiohttp
    ```
+   ಹಂಚಿಕೊಂಡಿರುವ Module08 ಅವಶ್ಯಕತೆಗಳೊಂದಿಗೆ Python 3.11–3.13 ಅನ್ನು ಬಳಸಿ.
 
 ## ವಾಸ್ತುಶಿಲ್ಪ
 
@@ -62,28 +63,27 @@ Microsoft ನ ಅಧಿಕೃತ ಫೌಂಡ್ರಿ ಲೋಕಲ್ ಮಾದ
 
 ### ಮೂಲ API ಸಂಯೋಜನೆ
 ```python
-from api_client import FoundryAPIClient
+from api_client import CompletionRequest, FoundryAPIClient, ResponseStatus
 
-# API ಕ್ಲೈಂಟ್ ಅನ್ನು ಪ್ರಾರಂಭಿಸಿ
-client = FoundryAPIClient()
-
-# ಸರಳ ಪೂರ್ಣಗೊಳಿಸುವಿಕೆ
-response = await client.complete(
-    prompt="Explain quantum computing",
-    model="phi-4-mini",
-    max_tokens=500
-)
-print(response.content)
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    response = await client.complete(
+        CompletionRequest(prompt="Explain quantum computing", max_tokens=500)
+    )
+    if response.status != ResponseStatus.SUCCESS:
+        raise RuntimeError(response.error_message)
+    print(response.content)
 ```
 
 ### ಸ್ಟ್ರೀಮಿಂಗ್ ಸಂಯೋಜನೆ
 ```python
-# ನೈಜ-ಸಮಯ ಅನ್ವಯಿಕೆಗಳಿಗೆ ಸ್ಟ್ರೀಮ್ ಪ್ರತಿಕ್ರಿಯೆಗಳು
-async for chunk in client.stream_complete(
-    prompt="Write a story about AI",
-    model="phi-4-mini"
-):
-    print(chunk.content, end="", flush=True)
+# Stream responses for real-time applications
+async with FoundryAPIClient(model_alias="qwen3-0.6b") as client:
+    async for chunk in client.stream_complete(
+        CompletionRequest(prompt="Write a story about AI", stream=True)
+    ):
+        if chunk.status != ResponseStatus.SUCCESS:
+            raise RuntimeError(chunk.error_message)
+        print(chunk.content, end="", flush=True)
 ```
 
 ### ಆರೋಗ್ಯ ಮೇಲ್ವಿಚಾರಣೆ
@@ -115,12 +115,12 @@ print(f"Memory Usage: {health.memory_usage}")
 
 ## Microsoft ಫೌಂಡ್ರಿ ಲೋಕಲ್ ಸಂಯೋಜನೆ
 
-ಈ ಮಾದರಿ Microsoft ನ ಅಧಿಕೃತ ಮಾದರಿಗಳನ್ನು ಅನುಸರಿಸುತ್ತದೆ:
+ಈ ಉದಾಹರಣೆಯು Foundry Local v2.5.0 Python SDK ಮಾದರಿಯನ್ನು ಅನುಸರಿಸುತ್ತದೆ:
 
-1. **SDK ಸಂಯೋಜನೆ**: ಸೇವೆ ನಿರ್ವಹಣೆಗೆ `FoundryLocalManager` ಬಳಕೆ
-2. **REST ಎಂಡ್‌ಪಾಯಿಂಟ್‌ಗಳು**: `/v1/chat/completions` ಮತ್ತು ಇತರ ಎಂಡ್‌ಪಾಯಿಂಟ್‌ಗಳಿಗೆ ನೇರ ಕರೆಗಳು
-3. **ಪ್ರಮಾಣೀಕರಣ**: ಸ್ಥಳೀಯ ಸೇವೆಗಳಿಗಾಗಿ ಸರಿಯಾದ API ಕೀ ನಿರ್ವಹಣೆ
-4. **ಮಾದರಿ ನಿರ್ವಹಣೆ**: ಕ್ಯಾಟಲಾಗ್ ಪಟ್ಟಿ, ಡೌನ್‌ಲೋಡ್ ಮತ್ತು ಲೋಡಿಂಗ್ ಮಾದರಿಗಳು
+1. **SDK ಏಕೀಕರಣ**: ಪ್ರಾರಂಭಿಸುತ್ತದೆ `Configuration` ಮತ್ತು ಬಳಸುತ್ತದೆ `FoundryLocalManager` ಸಿಂಗಲ್‌ಟನ್
+2. **REST ಎಂಡ್‌ಪಾಯಿಂಟ್‌ಗಳು**: ಇವುಗಳಿಗೆ ನೇರ ಕರೆಗಳು `/v1/chat/completions` ಮತ್ತು ಇತರ ಎಂಡ್‌ಪಾಯಿಂಟ್‌ಗಳು
+3. **ದೃಢೀಕರಣ**: ಸ್ಥಳೀಯ ಸೇವೆಯ API ಕೀ ಮೌಲ್ಯವನ್ನು ಬಳಸುತ್ತದೆ `none`
+4. **ಮಾದರಿ ನಿರ್ವಹಣೆ**: ಮಾದರಿ ಹ್ಯಾಂಡಲ್‌ಗಳ ಮೂಲಕ ಕ್ಯಾಟಲಾಗ್ ಹುಡುಕಾಟ, ಡೌನ್‌ಲೋಡ್, ಲೋಡ್ ಮತ್ತು ಅನ್‌ಲೋಡ್
 5. **ದೋಷ ನಿರ್ವಹಣೆ**: Microsoft ಶಿಫಾರಸು ಮಾಡಿದ ದೋಷ ಕೋಡ್‌ಗಳು ಮತ್ತು ಪ್ರತಿಕ್ರಿಯೆಗಳು
 
 ## ಪ್ರಾರಂಭಿಸುವುದು
@@ -148,10 +148,10 @@ print(f"Memory Usage: {health.memory_usage}")
 ## ಸಂರಚನೆ
 
 ಕಸ್ಟಮೈಜೇಶನ್‌ಗಾಗಿ ಪರಿಸರ ಚರಗಳು:
-- `FOUNDRY_MODEL`: ಬಳಸಲು ಡೀಫಾಲ್ಟ್ ಮಾದರಿ (ಡೀಫಾಲ್ಟ್: "phi-4-mini")
-- `FOUNDRY_TIMEOUT`: ವಿನಂತಿ ಟೈಮೌಟ್ ಸೆಕೆಂಡುಗಳಲ್ಲಿ (ಡೀಫಾಲ್ಟ್: 30)
-- `FOUNDRY_RETRIES`: ಮರುಪ್ರಯತ್ನಗಳ ಸಂಖ್ಯೆ (ಡೀಫಾಲ್ಟ್: 3)
-- `FOUNDRY_LOG_LEVEL`: ಲಾಗಿಂಗ್ ಮಟ್ಟ (ಡೀಫಾಲ್ಟ್: "INFO")
+- `FOUNDRY_MODEL`: ಬಳಸಬೇಕಾದ ಡೀಫಾಲ್ಟ್ ಮಾದರಿ (default: "qwen3-0.6b")
+- `FOUNDRY_TIMEOUT`: ವಿನಂತಿಯ ಕಾಲಮಿತಿ (ಸೆಕೆಂಡುಗಳಲ್ಲಿ) (default: 30)
+- `FOUNDRY_RETRIES`: ಮರುಪ್ರಯತ್ನಗಳ ಸಂಖ್ಯೆ (default: 3)
+- `FOUNDRY_LOG_LEVEL`: ಲಾಗಿಂಗ್ ಮಟ್ಟ (default: "INFO")
 
 ## ಉತ್ತಮ ಅಭ್ಯಾಸಗಳು
 
@@ -165,28 +165,20 @@ print(f"Memory Usage: {health.memory_usage}")
 
 ### ಸಾಮಾನ್ಯ ಸಮಸ್ಯೆಗಳು
 
-**ಸೇವೆ ಚಾಲನೆಯಲ್ಲಿಲ್ಲ**
+**ಸೇವೆಯು ಪ್ರತಿಕ್ರಿಯಿಸುತ್ತಿಲ್ಲ**
 ```bash
-# ಫೌಂಡ್ರಿ ಲೋಕಲ್ ಸ್ಥಿತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ
-foundry status
-
-# ಅಗತ್ಯವಿದ್ದರೆ ಪ್ರಾರಂಭಿಸಿ
-foundry start
+# The sample starts the optional service and reads its URL from manager.urls.
 ```
 
 **ಮಾದರಿ ಲೋಡಿಂಗ್ ಸಮಸ್ಯೆಗಳು**
 ```bash
-# ಲಭ್ಯವಿರುವ ಮಾದರಿಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡಿ
-foundry model list
-
-# ನಿರ್ದಿಷ್ಟ ಮಾದರಿಯನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ
-foundry model download phi-4-mini
+# Inspect aliases with manager.catalog.list_models(); the sample downloads the selected alias.
 ```
 
 **ಕನೆಕ್ಷನ್ ದೋಷಗಳು**
-- ಫೌಂಡ್ರಿ ಲೋಕಲ್ ಸರಿಯಾದ ಪೋರ್ಟ್‌ನಲ್ಲಿ ಚಾಲನೆಯಲ್ಲಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ
+- ಆಯ್ಕೆಮಾಡಿದ ಮಾದರಿ ಅಲಿಯಾಸ್ SDK ಕ್ಯಾಟಲಾಗ್‌ನಲ್ಲಿ ಇದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ
 - ಫೈರ್‌ವಾಲ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ
-- ಸರಿಯಾದ ಪ್ರಮಾಣೀಕರಣ ಹೆಡರ್‌ಗಳನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ
+- ಸರಿಯಾದ ದೃಢೀಕರಣ ಹೆಡರ್‌ಗಳಿರುವುದನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ
 
 ## ಕಾರ್ಯಕ್ಷಮತೆ ಸುಧಾರಣೆ
 
@@ -213,6 +205,6 @@ foundry model download phi-4-mini
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ಅಸ್ವೀಕರಣ**:  
-ಈ ದಸ್ತಾವೇಜು AI ಅನುವಾದ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ನಿಖರತೆಯಿಗಾಗಿ ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ದೋಷಗಳು ಅಥವಾ ಅಸತ್ಯತೆಗಳು ಇರಬಹುದು ಎಂದು ದಯವಿಟ್ಟು ಗಮನಿಸಿ. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಸ್ತಾವೇಜನ್ನು ಅಧಿಕೃತ ಮೂಲವೆಂದು ಪರಿಗಣಿಸಬೇಕು. ಮಹತ್ವದ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದ ಬಳಕೆಯಿಂದ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವಿಕೆ ಅಥವಾ ತಪ್ಪು ವಿವರಣೆಗಳಿಗೆ ನಾವು ಹೊಣೆಗಾರರಾಗುವುದಿಲ್ಲ.
+**ಅಸ್ವೀಕಾರ**:
+ಈ ದಸ್ತಾವೇಜು AI ಅನುವಾದ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ನಿಖರತೆಯನ್ನು ಸಾಧಿಸಲು ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ದಯವಿಟ್ಟು ಗಮನಿಸಿ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ದೋಷಗಳು ಅಥವಾ ಅಸಡ್ಡೆಗಳು ಇರಬಹುದು. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಸ್ತಾವೇಜು ಪ್ರಾಮಾಣಿಕ ಮೂಲವೆಂದು ಪರಿಗಣಿಸಬೇಕು. ಪ್ರಮುಖ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದವನ್ನು ಬಳಸುವ ಮೂಲಕ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪು ಅರ್ಥಗಳ ಅಥವಾ ತಪ್ಪು ವ್ಯಾಖ್ಯಾನಗಳ ಬಗ್ಗೆ ನಾವು ಹೊಣೆಗಾರರಲ್ಲ.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
