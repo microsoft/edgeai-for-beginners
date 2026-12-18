@@ -2,17 +2,17 @@
 
 ## جدول المحتويات
 
-- [المشاكل الشائعة والحلول](../../../../Workshop/notebooks)
-- [مشاكل محددة في الجلسة 04](../../../../Workshop/notebooks)
-- [مشاكل محددة في الجلسة 05](../../../../Workshop/notebooks)
-- [مشاكل محددة في الجلسة 06](../../../../Workshop/notebooks)
-- [مشاكل متعلقة بالأجهزة](../../../../Workshop/notebooks)
-- [أوامر التشخيص](../../../../Workshop/notebooks)
-- [الحصول على المساعدة](../../../../Workshop/notebooks)
+- [المشكلات الشائعة وحلولها](#common-issues-and-solutions)
+- [مشكلات خاصة بالجلسة 04](#session-04-specific-issues)
+- [مشكلات خاصة بالجلسة 05](#session-05-specific-issues)
+- [مشكلات خاصة بالجلسة 06](#session-06-specific-issues)
+- [مشكلات خاصة بالأجهزة](#hardware-specific-issues)
+- [أوامر التشخيص](#diagnostic-commands)
+- [الحصول على المساعدة](#getting-help)
 
 ---
 
-## المشاكل الشائعة والحلول
+## المشكلات الشائعة وحلولها
 
 ### 🔴 نفاد ذاكرة CUDA
 
@@ -21,7 +21,7 @@
 CUDA failure 2: out of memory
 ```
 
-**السبب الجذري:** لا تحتوي وحدة معالجة الرسومات (GPU) على ذاكرة كافية لتحميل النموذج.
+**السبب الجذري:** لا تحتوي وحدة معالجة الرسومات على ذاكرة VRAM كافية لتحميل النموذج.
 
 **الحلول:**
 
@@ -29,9 +29,9 @@ CUDA failure 2: out of memory
 ```python
 # In your notebook, update the CATALOG to use CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
@@ -43,21 +43,21 @@ CATALOG = {
 }
 ```
 
-#### الخيار 3: مسح ذاكرة GPU
+#### الخيار 3: إخلاء ذاكرة GPU
 ```bash
 # Close other GPU-intensive applications
 # Check GPU memory usage
 nvidia-smi
 
 # Restart Foundry Local service
-foundry service stop
-foundry service start
+foundry server stop
+foundry server start
 ```
 
-#### الخيار 4: زيادة ذاكرة GPU (إذا كان ذلك ممكنًا)
-- إغلاق علامات التبويب في المتصفح، برامج تحرير الفيديو، أو التطبيقات الأخرى التي تستخدم GPU
-- تقليل تأثيرات العرض في Windows
-- استخدام وحدة معالجة رسومات مخصصة إذا كنت تمتلك واحدة مدمجة وأخرى مخصصة
+#### الخيار 4: زيادة ذاكرة GPU (إن أمكن)
+- أغلق علامات تبويب المتصفح ومحررات الفيديو أو تطبيقات GPU الأخرى
+- قلّل التأثيرات المرئية في Windows
+- استخدم GPU مخصصًا إذا كان لديك GPU مدمج وآخر مخصص
 
 ---
 
@@ -69,72 +69,72 @@ APIConnectionError: Connection error
 [Retry 1/2] Setup failed for 'phi-4-mini': APIConnectionError: Connection error.
 ```
 
-**السبب الجذري:** خدمة Foundry Local غير قيد التشغيل أو غير متاحة.
+**السبب الجذري:** خدمة Foundry Local لا تعمل أو يتعذّر الوصول إليها.
 
 **الحلول:**
 
 #### الخطوة 1: التحقق من حالة الخدمة
 ```bash
-foundry service status
+foundry server status
 ```
 
-#### الخطوة 2: تشغيل الخدمة إذا كانت متوقفة
+#### الخطوة 2: بدء الخدمة إذا كانت متوقفة
 ```bash
-foundry service start
+foundry server start
 ```
 
 #### الخطوة 3: التحقق من نقطة النهاية
 ```bash
 # Check what port the service is using
-foundry service status
+foundry server status
 
 # Test with curl (adjust port if different)
-curl http://localhost:59959/health
-curl http://localhost:55769/health
+curl http://localhost:<port>/health
+curl http://localhost:<port>/health
 ```
 
 #### الخطوة 4: تحميل النماذج المطلوبة
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-#### الخطوة 5: إعادة تشغيل نواة الدفتر
-بعد تشغيل الخدمة وتحميل النماذج، أعد تشغيل نواة الدفتر وأعد تشغيل جميع الخلايا.
+#### الخطوة 5: إعادة تشغيل نواة دفتر الملاحظات
+بعد بدء الخدمة وتحميل النماذج، أعد تشغيل نواة دفتر الملاحظات وأعِد تشغيل جميع الخلايا.
 
 ---
 
-### 🔴 النموذج غير موجود في الكتالوج
+### 🔴 النموذج غير موجود في الفهرس
 
 **رسالة الخطأ:**
 ```
-ValueError: Model phi-3.5-mini-cpu not found in the catalog.
+ValueError: Model phi-3.5-mini not found in the catalog.
 [ERROR] Model 'phi-4-mini' not found in the catalog
 ```
 
-**السبب الجذري:** لم يتم تنزيل النموذج أو تحميله في Foundry Local.
+**السبب الجذري:** لم يُنزّل النموذج أو لم يُحمّل في Foundry Local.
 
 **الحلول:**
 
-#### الخيار 1: تنزيل وتحميل النماذج
+#### الخيار 1: تنزيل النماذج وتحميلها
 ```bash
 # List available models
-foundry model ls
+foundry model list
 
 # Download the model if not present
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
 # Load the model into memory
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
-foundry model run phi-3.5-mini
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
+foundry run phi-3.5-mini
 ```
 
-#### الخيار 2: استخدام وضع التحديد التلقائي
-قم بتحديث CATALOG لاستخدام أسماء النماذج الأساسية (بدون اللاحقة `-cpu`):
+#### الخيار 2: استخدام وضع الاختيار التلقائي
+حدّث CATALOG لاستخدام أسماء النماذج الأساسية (من دون `-cpu` لاحقة):
 
 ```python
 CATALOG = {
@@ -144,7 +144,7 @@ CATALOG = {
 }
 ```
 
-سيقوم Foundry Local SDK تلقائيًا باختيار أفضل إصدار (CPU، GPU، أو NPU) لجهازك.
+ستختار Foundry Local SDK تلقائيًا أفضل إصدار متاح (CPU أو GPU أو NPU) لأجهزتك.
 
 ---
 
@@ -159,221 +159,222 @@ HttpResponseError: 500 - Failed loading model
 
 **الحلول:**
 
-#### إعادة تنزيل النموذج
+#### أعِد تنزيل النموذج
 ```bash
 # Remove corrupted model
-foundry model remove phi-3.5-mini
+foundry cache remove phi-3.5-mini
 
 # Download fresh copy
 foundry model download phi-3.5-mini
 ```
 
-#### استخدام إصدار مختلف
+#### استخدم إصدارًا مختلفًا
 ```bash
 # Try CPU variant instead
-foundry model download phi-3.5-mini-cpu
+foundry run phi-3.5-mini
 ```
 
 ---
 
-### 🔴 ImportError: لم يتم العثور على الوحدة
+### 🔴 ImportError: لا توجد وحدة
 
 **رسالة الخطأ:**
 ```
-ModuleNotFoundError: No module named 'foundry_local'
+ModuleNotFoundError: No module named 'foundry_local_sdk'
 ```
 
-**السبب الجذري:** حزمة foundry-local-sdk غير مثبتة.
+**السبب الجذري:** حزمة foundry-local-sdk غير مثبّتة.
 
 **الحلول:**
 
 ```bash
 # Install SDK
-pip install foundry-local-sdk
+pip install foundry-local-sdk==2.5.0
 
 # Verify installation
 pip show foundry-local-sdk
-python -c "from foundry_local import FoundryLocalManager; print('SDK OK')"
+python -c "from foundry_local_sdk import Configuration, FoundryLocalManager; print('SDK OK')"
 ```
 
 ---
 
-### � الطلب الأول بطيء
+### 🔴 بطء الطلب الأول
 
-**الأعراض:** يستغرق الإكمال الأول أكثر من 30 ثانية، بينما الطلبات اللاحقة تكون سريعة.
+**العَرَض:** يستغرق الإكمال الأول أكثر من 30 ثانية، بينما تكون الطلبات اللاحقة سريعة.
 
-**السبب الجذري:** هذا سلوك طبيعي - تقوم الخدمة بتحميل النموذج في الذاكرة عند الطلب الأول.
+**السبب الجذري:** هذا سلوك طبيعي؛ إذ تحمّل الخدمة النموذج إلى الذاكرة عند الطلب الأول.
 
 **الحلول:**
 
-#### تحميل النماذج مسبقًا
+#### حمّل النماذج مسبقًا
 ```bash
-# Download and load all models you'll use before running notebooks
+# Download models you'll use before running notebooks
 foundry model download phi-4-mini
-foundry model download qwen2.5-3b
+foundry model download qwen2.5-1.5b
 foundry model download phi-3.5-mini
 
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+# Load the models you need
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
-#### إبقاء الخدمة قيد التشغيل
+#### أبقِ الخدمة قيد التشغيل
 ```bash
 # Start service manually and leave it running
-foundry service start
+foundry server start
 ```
 
 ---
 
-## مشاكل محددة في الجلسة 04
+## مشكلات خاصة بالجلسة 04
 
-### تكوين منفذ خاطئ
+### إعداد المنفذ غير صحيح
 
-**المشكلة:** الدفتر يتصل بمنفذ خاطئ (55769 مقابل 59959 مقابل 57127)
+**المشكلة:** يستخدم دفتر الملاحظات نقطة نهاية قديمة أو غير صحيحة.
 
 **الحل:**
 
-1. تحقق من المنفذ الذي يستخدمه Foundry Local:
+1. تحقّق من نقطة النهاية التي يستخدمها Foundry Local:
 ```bash
-foundry service status
-# Note the port number displayed
+foundry server status
+# Use the URL shown in the status output.
 ```
 
-2. قم بتحديث الخلية 10 في الدفتر:
+2. حدّث الخلية 10 في دفتر الملاحظات:
 ```python
-ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:59959/v1')
-# Replace 59959 with your actual port
+ENDPOINT = os.getenv('FOUNDRY_LOCAL_ENDPOINT', 'http://localhost:<port>/v1')
+# Replace <port> with your actual port
 ```
 
-3. أعد تشغيل النواة وأعد تشغيل الخلايا 6، 8، 10، 12، 16، 20، 22
+3. أعد تشغيل النواة وأعِد تشغيل الخلايا 6 و8 و10 و12 و16 و20 و22
 
 ---
 
-### اختيار نموذج خاطئ
+### اختيار نموذج غير صحيح
 
-**المشكلة:** الدفتر يعرض gpt-oss-20b أو qwen2.5-7b بدلاً من qwen2.5-3b
+**المشكلة:** يعرض دفتر الملاحظات gpt-oss-20b أو qwen2.5-7b بدلًا من qwen2.5-1.5b
 
 **الحل:**
 
-1. أعد تشغيل نواة الدفتر (لتنظيف حالة المتغيرات القديمة)
-2. أعد تشغيل الخلية 10 (تعيين أسماء النماذج)
-3. أعد تشغيل الخلية 12 (عرض التكوين)
-4. **تحقق:** يجب أن تعرض الخلية 12 `LLM Model: qwen2.5-3b`
+1. أعِد تشغيل نواة دفتر الملاحظات (يمحو حالة المتغيرات القديمة)
+2. أعِد تشغيل الخلية 10 (اضبط أسماء النموذج المستعارة)
+3. أعِد تشغيل الخلية 12 (اعرض الإعدادات)
+4. **تحقّق من أن:** الخلية 12 تعرض `LLM Model: qwen2.5-1.5b`
 
 ---
 
 ### فشل خلية التشخيص
 
-**المشكلة:** تعرض الخلية 16 "❌ لم يتم العثور على خدمة Foundry Local!"
+**المشكلة:** تعرض الخلية 16 «❌ لم يتم العثور على خدمة Foundry Local!"
 
 **الحل:**
 
-1. تحقق من أن الخدمة قيد التشغيل:
+1. تحقّق من أن الخدمة قيد التشغيل:
 ```bash
-foundry service status
+foundry server status
 ```
 
 2. اختبر نقطة النهاية يدويًا:
 ```bash
-curl http://localhost:59959/v1/models
+curl http://localhost:<port>/v1/models
 ```
 
-3. إذا عمل curl ولكن الدفتر لم يعمل:
-   - أعد تشغيل نواة الدفتر
-   - أعد تشغيل الخلايا بالترتيب: 6، 8، 10، 12، 14، 16
+3. إذا نجح curl لكن لم ينجح دفتر الملاحظات:
+   - أعِد تشغيل نواة دفتر الملاحظات
+   - أعِد تشغيل الخلايا بالترتيب: 6 و8 و10 و12 و14 و16
 
 4. إذا فشل curl:
-   - قم بتشغيل الخدمة: `foundry service start`
-   - قم بتحميل النماذج: `foundry model run phi-4-mini` و `foundry model run qwen2.5-3b`
+   - ابدأ الخدمة: `foundry server start`
+   - حمّل النماذج: `foundry run phi-4-mini` و `foundry run qwen2.5-1.5b`
 
 ---
 
-### فشل التحقق المسبق
+### فشل فحص ما قبل التشغيل
 
-**المشكلة:** تعرض الخلية 20 أخطاء اتصال على الرغم من نجاح التشخيص
+**المشكلة:** تعرض الخلية 20 أخطاء اتصال رغم اجتياز التشخيص
 
 **الحل:**
 
-1. تحقق من تحميل النماذج:
+1. تحقّق من تحميل النماذج:
 ```bash
-foundry model ls
-# Should show phi-4-mini and qwen2.5-3b
+foundry model list
+# Should show phi-4-mini and qwen2.5-1.5b
 ```
 
 2. إذا كانت النماذج مفقودة:
 ```bash
-foundry model run phi-4-mini
-foundry model run qwen2.5-3b
+foundry run phi-4-mini
+foundry run qwen2.5-1.5b
 ```
 
-3. أعد تشغيل الخلية 20 بعد تحميل النماذج
+3. أعِد تشغيل الخلية 20 بعد تحميل النماذج
 
 ---
 
-### فشل المقارنة مع قيم None
+### فشلت المقارنة مع قيم None
 
-**المشكلة:** تكمل الخلية 22 ولكن تعرض زمن الاستجابة كـ None
+**المشكلة:** تكتمل الخلية 22 لكنها تعرض زمن الاستجابة على أنه None
 
 **الحل:**
 
-1. تحقق من نجاح التحقق المسبق أولاً (الخلية 20)
-2. أعد تشغيل الخلية 22 - قد تحتاج النماذج إلى الإحماء عند الطلب الأول
-3. تحقق من تحميل كلا النموذجين: `foundry model ls`
+1. تحقّق أولًا من اجتياز فحص ما قبل التشغيل (الخلية 20)
+2. أعِد تشغيل الخلية 22؛ فقد تحتاج النماذج إلى الإحماء عند الطلب الأول
+3. تحقّق من تحميل كلا النموذجين: `foundry model list`
 
 ---
 
-## مشاكل محددة في الجلسة 05
+## مشكلات خاصة بالجلسة 05
 
-### الوكيل يستخدم نموذجًا خاطئًا
+### الوكيل يستخدم نموذجًا غير صحيح
 
 **المشكلة:** الوكيل لا يستخدم النموذج المتوقع
 
 **الحل:**
 
-تحقق من التكوين:
+تحقّق من الإعدادات:
 ```python
 # Check which models are assigned
 print(f"Researcher: {researcher.model_id}")
 print(f"Editor: {editor.model_id}")
 ```
 
-أعد تشغيل النواة إذا كانت النماذج غير صحيحة.
+أعِد تشغيل النواة إذا كانت النماذج غير صحيحة.
 
 ---
 
-### تجاوز ذاكرة السياق
+### تجاوز سعة سياق الذاكرة
 
-**المشكلة:** تدهور استجابات الوكيل مع مرور الوقت
+**المشكلة:** تتدهور استجابات الوكيل بمرور الوقت
 
-**الحل:** يتم التعامل مع هذه المشكلة تلقائيًا - يحتفظ الوكلاء بآخر 6 رسائل فقط في الذاكرة.
+**الحل:** تتم معالجة ذلك تلقائيًا؛ إذ يحتفظ الوكلاء بآخر 6 رسائل فقط في الذاكرة.
 
 ---
 
-## مشاكل محددة في الجلسة 06
+## مشكلات خاصة بالجلسة 06
 
-### ارتباك بين نماذج CPU و GPU
+### الالتباس بين نماذج CPU وGPU
 
-**المشكلة:** ظهور أخطاء CUDA عند استخدام التكوين الافتراضي
+**المشكلة:** ظهور أخطاء CUDA عند استخدام الإعداد الافتراضي
 
-**الحل:** التكوين الافتراضي الآن يستخدم نماذج CPU. إذا رأيت أخطاء CUDA:
+**الحل:** يستخدم الإعداد الافتراضي الآن نماذج CPU. إذا ظهرت أخطاء CUDA:
 
-1. تحقق من أنك تستخدم كتالوج CPU الافتراضي:
+1. تحقّق من استخدام فهرس CPU الافتراضي:
 ```python
 # Cell should show CPU variants
 CATALOG = {
-    'phi-4-mini-cpu': {'capabilities':['general','summarize'],'priority':2},
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','refactor'],'priority':3},
+    'qwen3-0.6b': {'capabilities':['general','summarize'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','refactor'],'priority':3},
 }
 ```
 
-2. أعد تشغيل النواة وأعد تشغيل جميع الخلايا
+2. أعِد تشغيل النواة وأعِد تشغيل جميع الخلايا
 
 ---
 
-### عدم عمل اكتشاف النوايا
+### اكتشاف النوايا لا يعمل
 
-**المشكلة:** يتم توجيه المطالبات إلى نماذج خاطئة
+**المشكلة:** توجيه المطالبات إلى نماذج غير صحيحة
 
 **الحل:**
 
@@ -385,62 +386,62 @@ for prompt in test_prompts:
     print(f"{prompt[:50]}... → {intent}")
 ```
 
-قم بتحديث RULES إذا كانت الأنماط بحاجة إلى تعديل.
+حدّث RULES إذا احتاجت الأنماط إلى تعديل.
 
 ---
 
-## مشاكل متعلقة بالأجهزة
+## مشكلات خاصة بالأجهزة
 
-### وحدة معالجة الرسومات NVIDIA
+### وحدة معالجة رسومات NVIDIA
 
-**تحقق من حالة GPU:**
+**التحقق من حالة GPU:**
 ```bash
 nvidia-smi
 ```
 
-**المشاكل الشائعة:**
-- **تعريف قديم:** قم بتحديث تعريفات NVIDIA
-- **عدم توافق إصدار CUDA:** أعد تثبيت Foundry Local
-- **تجزئة ذاكرة GPU:** أعد تشغيل النظام
+**المشكلات الشائعة:**
+- **برنامج التشغيل قديم**: حدّث برامج تشغيل NVIDIA
+- **عدم تطابق إصدار CUDA**: أعِد تثبيت Foundry Local
+- **ذاكرة GPU مجزأة**: أعِد تشغيل النظام
 
-### وحدة معالجة الشبكة العصبية Qualcomm NPU
+### وحدة NPU من Qualcomm
 
-**تحقق من حالة NPU:**
+**التحقق من حالة NPU:**
 ```bash
 foundry device info
 ```
 
-**المشاكل الشائعة:**
-- **تعريفات NPU غير مثبتة:** قم بتثبيت تعريفات Qualcomm NPU
-- **إصدار NPU غير متوفر:** استخدم إصدار CPU
-- **إصدار Windows قديم جدًا:** قم بالتحديث إلى أحدث إصدار من Windows 11
+**المشكلات الشائعة:**
+- **برامج تشغيل NPU غير مثبّتة**: ثبّت برامج تشغيل NPU من Qualcomm
+- **إصدار NPU غير متاح**: استخدم إصدار CPU
+- **إصدار Windows قديم جدًا**: حدّث إلى أحدث إصدار من Windows 11
 
-### الأنظمة التي تعتمد فقط على CPU
+### أنظمة CPU فقط
 
 **النماذج الموصى بها:**
 ```python
 CATALOG = {
-    'qwen2.5-0.5b-cpu': {'capabilities':['classification','fast'],'priority':1},
-    'phi-3.5-mini-cpu': {'capabilities':['code','general'],'priority':2},
+    'qwen2.5-0.5b': {'capabilities':['classification','fast'],'priority':1},
+    'phi-3.5-mini': {'capabilities':['code','general'],'priority':2},
 }
 ```
 
 **نصائح لتحسين الأداء:**
 - استخدم أصغر النماذج
-- قلل max_tokens
-- كن صبورًا مع الطلب الأول
+- قلّل max_tokens
+- تحلَّ بمزيد من الصبر عند الطلب الأول
 
 ---
 
 ## أوامر التشخيص
 
-### تحقق من كل شيء
+### التحقق من كل شيء
 ```bash
 # Service status
-foundry service status
+foundry server status
 
 # List models
-foundry model ls
+foundry model list
 
 # Device info
 foundry device info
@@ -449,14 +450,14 @@ foundry device info
 foundry --version
 
 # Health check
-curl http://localhost:55769/health
+curl http://localhost:<port>/health
 ```
 
 ### في Python
 ```python
 # Check SDK import
 try:
-    from foundry_local import FoundryLocalManager
+    from foundry_local_sdk import Configuration, FoundryLocalManager
     print('✓ SDK imported')
 except ImportError as e:
     print(f'✗ SDK import failed: {e}')
@@ -465,7 +466,7 @@ except ImportError as e:
 from openai import OpenAI
 
 try:
-    client = OpenAI(base_url='http://localhost:59959/v1', api_key='test')
+    client = OpenAI(base_url='http://localhost:<port>/v1', api_key='test')
     models = client.models.list()
     print(f'✓ Service reachable, {len(list(models.data))} models available')
 except Exception as e:
@@ -476,27 +477,27 @@ except Exception as e:
 
 ## الحصول على المساعدة
 
-### 1. تحقق من السجلات
+### 1. التحقق من السجلات
 ```bash
 # Windows
-foundry service logs
+foundry server logs
 
 # Or check Windows Event Viewer
 # Application Logs -> Microsoft-FoundryLocal
 ```
 
-### 2. قضايا GitHub
-- ابحث عن القضايا الموجودة: https://github.com/microsoft/Foundry-Local/issues
-- أنشئ قضية جديدة مع:
+### 2. مشكلات GitHub
+- ابحث في المشكلات الحالية: https://github.com/microsoft/Foundry-Local/issues
+- أنشئ مشكلة جديدة تتضمن:
   - رسالة الخطأ (النص الكامل)
-  - مخرجات `foundry service status`
+  - مخرجات `foundry server status`
   - مخرجات `foundry --version`
-  - معلومات GPU/NPU (nvidia-smi، إلخ.)
-  - خطوات إعادة الإنتاج
+  - GPU/معلومات NPU (nvidia-smi وما إلى ذلك.)
+  - خطوات إعادة إظهار المشكلة
 
 ### 3. الوثائق
 - **المستودع الرئيسي**: https://github.com/microsoft/Foundry-Local
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **حزمة Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 - **مرجع CLI**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-cli.md
 - **استكشاف الأخطاء وإصلاحها**: https://github.com/microsoft/Foundry-Local/blob/main/docs/reference/reference-troubleshooting.md
 
@@ -504,57 +505,57 @@ foundry service logs
 
 ## قائمة التحقق للإصلاحات السريعة
 
-عندما تسوء الأمور، جرب هذه الخطوات بالترتيب:
+عند حدوث مشكلة، جرّب الخطوات التالية بالترتيب:
 
-- [ ] تحقق من أن الخدمة قيد التشغيل: `foundry service status`
-- [ ] أعد تشغيل الخدمة: `foundry service stop && foundry service start`
-- [ ] تحقق من وجود النموذج: `foundry model ls | grep phi-4-mini`
-- [ ] قم بتحميل النماذج المطلوبة: `foundry model run phi-4-mini`
-- [ ] تحقق من ذاكرة GPU: `nvidia-smi` (إذا كنت تستخدم NVIDIA)
-- [ ] جرب إصدار CPU: استخدم `phi-4-mini-cpu` بدلاً من `phi-4-mini`
-- [ ] أعد تشغيل نواة الدفتر
-- [ ] امسح مخرجات الدفتر وأعد تشغيل جميع الخلايا
-- [ ] أعد تثبيت SDK: `pip install --upgrade --force-reinstall foundry-local-sdk`
-- [ ] أعد تشغيل النظام (كملاذ أخير)
+- [ ] تحقّق من أن الخدمة قيد التشغيل: `foundry server status`
+- [ ] أعِد تشغيل الخدمة: `foundry server stop && foundry server start`
+- [ ] تحقّق من وجود النموذج: `foundry model list | grep phi-4-mini`
+- [ ] حمّل النماذج المطلوبة: `foundry run phi-4-mini`
+- [ ] تحقّق من ذاكرة GPU: `nvidia-smi` (إذا كنت تستخدم NVIDIA)
+- [ ] استخدم اسمًا مستعارًا أساسيًا يدعم CPU مثل `qwen3-0.6b`؛ ودع الفهرس يختار الإصدار المناسب
+- [ ] أعِد تشغيل نواة دفتر الملاحظات
+- [ ] امسح مخرجات دفتر الملاحظات وأعِد تشغيل جميع الخلايا
+- [ ] أعِد تثبيت SDK: `pip install --upgrade --force-reinstall foundry-local-sdk==2.5.0`
+- [ ] أعِد تشغيل النظام (كحل أخير)
 
 ---
 
-## نصائح الوقاية
+## نصائح للوقاية
 
 ### أفضل الممارسات
 
-1. **تحقق دائمًا من الخدمة أولاً:**
+1. **تحقّق دائمًا من الخدمة أولًا:**
    ```bash
-   foundry service status
+   foundry server status
    ```
 
-2. **استخدم إصدارات CPU بشكل افتراضي:**
+2. **استخدم إصدارات CPU افتراضيًا:**
    ```python
    CATALOG = {
-       'phi-4-mini-cpu': {...},
-       'qwen2.5-0.5b-cpu': {...},
+       'qwen3-0.6b': {...},
+       'qwen2.5-0.5b': {...},
    }
    ```
 
-3. **قم بتحميل النماذج مسبقًا قبل تشغيل الدفاتر:**
+3. **حمّل النماذج مسبقًا قبل تشغيل دفاتر الملاحظات:**
    ```bash
-   foundry model run phi-4-mini
-   foundry model run qwen2.5-3b
+   foundry run phi-4-mini
+   foundry run qwen2.5-1.5b
    ```
 
-4. **ابقِ الخدمة قيد التشغيل:**
-   - لا توقف/تشغل الخدمة دون داعٍ
-   - دعها تعمل في الخلفية بين الجلسات
+4. **أبقِ الخدمة قيد التشغيل:**
+   - لا توقف/الخدمة أو تبدأ تشغيلها دون داعٍ
+   - اتركها تعمل في الخلفية بين الجلسات
 
 5. **راقب الموارد:**
-   - تحقق من ذاكرة GPU قبل التشغيل
-   - أغلق التطبيقات غير الضرورية التي تستخدم GPU
-   - استخدم مدير المهام / nvidia-smi
+   - تحقّق من ذاكرة GPU قبل التشغيل
+   - أغلق تطبيقات GPU غير الضرورية
+   - استخدم إدارة المهام / nvidia-smi
 
-6. **قم بالتحديث بانتظام:**
+6. **حدّث بانتظام:**
    ```bash
    winget upgrade Microsoft.FoundryLocal
-   pip install --upgrade foundry-local-sdk
+   pip install --upgrade foundry-local-sdk==2.5.0
    ```
 
 ---
@@ -563,5 +564,7 @@ foundry service logs
 
 ---
 
-**إخلاء المسؤولية**:  
-تم ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى لتحقيق الدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي. للحصول على معلومات حاسمة، يُوصى بالاستعانة بترجمة بشرية احترافية. نحن غير مسؤولين عن أي سوء فهم أو تفسيرات خاطئة ناتجة عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**تنويه**:
+تمت ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى للدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي والمعتمد. للمعلومات الهامة، يُنصح بالاستعانة بترجمة بشرية محترفة. نحن غير مسؤولين عن أي سوء فهم أو تفسير ناتج عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

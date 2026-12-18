@@ -1,57 +1,57 @@
-# Kapitel 06: SLM-Agentensysteme: Ein umfassender Überblick
+# Kapitel 06: Agentensysteme mit kleinen Sprachmodellen: Ein umfassender Überblick
 
-Die Landschaft der künstlichen Intelligenz erlebt eine grundlegende Transformation, da wir uns von einfachen Chatbots hin zu fortschrittlichen KI-Agenten bewegen, die von Small Language Models (SLMs) angetrieben werden. Dieser umfassende Leitfaden beleuchtet drei entscheidende Aspekte moderner SLM-Agentensysteme: grundlegende Konzepte und Einsatzstrategien, Funktionalitäten zur Funktionsaufruf und die revolutionäre Integration des Model Context Protocol (MCP).
+Dieses Kapitel führt KI-Agenten und kleine Sprachmodelle ein (SLMs) anhand von drei Lektionen: Agentenkonzepte und eine dokumentierte lokale Integration, Funktionsaufrufe und das Model Context Protocol (MCP). Die Beispiele unterscheiden ausführbares Python von konzeptionellen Vergleichen, damit Sie jede API anhand ihrer aktuellen Dokumentation überprüfen können.
 
-## [Abschnitt 1: Grundlagen von KI-Agenten und Small Language Models](./01.IntroduceAgent.md)
+## [Abschnitt 1: Grundlagen zu KI-Agenten und kleinen Sprachmodellen](./01.IntroduceAgent.md)
 
-Der erste Abschnitt schafft ein grundlegendes Verständnis von KI-Agenten und Small Language Models und positioniert das Jahr 2025 als das Jahr der KI-Agenten, nach der Chatbot-Ära von 2023 und dem Copilot-Boom von 2024. Dieser Abschnitt führt **agentische KI-Systeme** ein, die denken, argumentieren, planen, Werkzeuge nutzen und Aufgaben mit minimalem menschlichem Eingriff ausführen.
+Der erste Abschnitt führt in Agentenkonzepte, kleine Modelle und die Abwägungen bei der Edge-Bereitstellung ein. Er enthält ein dokumentiertes Python-Beispiel, das das Microsoft Agent Framework mit Foundry Local verbindet. Vergleiche mit anderen Laufzeitumgebungen sind konzeptioneller Natur und keine Installationsanleitungen oder verifizierten API-Beispiele.
 
-### Wichtige behandelte Konzepte:
-- **Agentenklassifikationsrahmen**: Von einfachen Reflexagenten bis hin zu lernenden Agenten, mit einer umfassenden Taxonomie für verschiedene Anwendungsszenarien
-- **SLM-Grundlagen**: Definition von Small Language Models als Modelle mit weniger als 10 Milliarden Parametern, die praktische Inferenz auf Verbrauchergeräten ermöglichen
-- **Fortgeschrittene Optimierungsstrategien**: Abdeckung des GGUF-Format-Einsatzes, Quantisierungstechniken (Q4_K_M, Q5_K_S, Q8_0) und edge-optimierte Frameworks wie Llama.cpp und Apple MLX
-- **SLM vs. LLM Abwägungen**: Darstellung von 10- bis 30-fachen Kosteneinsparungen mit SLMs bei gleichzeitiger Effektivität für 70-80 % typischer Agentenaufgaben
+### Behandelte Schlüsselkonzepte:
+- **Agentenkonzepte**: Wie Modelle, Tools und Anwendungen zusammenarbeiten
+- **Grundlagen kleiner Sprachmodelle**: Wie sich Größe und Leistungsfähigkeit lokaler Modelle auf die Geräteanforderungen auswirken
+- **Abwägungen bei der Edge-Bereitstellung**: Überlegungen zu Modellformaten, Hardware und lokaler Inferenz
+- **Dokumentierte Integration**: Ein Python-Beispiel zum Verbinden eines Agenten mit Foundry Local
 
-Der Abschnitt schließt mit praktischen Einsatzstrategien unter Verwendung von Ollama, VLLM und Microsofts Edge-Lösungen ab und etabliert SLMs als die Zukunft der kosteneffizienten, datenschutzfreundlichen agentischen KI-Einsätze.
+Die Lektion beschreibt andere Ansätze für Laufzeitumgebungen auf konzeptioneller Ebene. Sie behauptet nicht, dass lokale Verarbeitung allein Datenschutz, Sicherheit oder Offlinebetrieb gewährleistet.
 
-## [Abschnitt 2: Funktionsaufruf in Small Language Models](./02.FunctionCalling.md)
+## [Abschnitt 2: Funktionsaufrufe in kleinen Sprachmodellen](./02.FunctionCalling.md)
 
-Der zweite Abschnitt taucht tief in die **Fähigkeiten des Funktionsaufrufs** ein, den Mechanismus, der statische Sprachmodelle in dynamische KI-Agenten verwandelt, die mit der realen Welt interagieren können. Diese technische Analyse deckt den gesamten Workflow von der Absichtserkennung bis zur Antwortintegration ab.
+Der zweite Abschnitt befasst sich ausführlich mit **den Möglichkeiten von Funktionsaufrufen**, dem Mechanismus, der statische Sprachmodelle in dynamische KI-Agenten verwandelt, die zu Interaktionen in der realen Welt fähig sind. Diese technische Vertiefung behandelt den vollständigen Ablauf von der Absichtserkennung bis zur Integration der Antwort.
 
-### Kernbereiche der Implementierung:
-- **Systematischer Workflow**: Detaillierte Untersuchung der Werkzeugintegration, Funktionsdefinition, Absichtserkennung, JSON-Ausgabegenerierung und externer Ausführung
-- **Plattform-spezifische Implementierungen**: Umfassende Anleitungen für Phi-4-mini mit Ollama, Qwen3-Funktionsaufruf und Microsoft Foundry Local-Integration
-- **Fortgeschrittene Beispiele**: Systeme zur Zusammenarbeit von mehreren Agenten, dynamische Werkzeugauswahl und Unternehmensintegrationsmuster mit umfassender Fehlerbehandlung
-- **Produktionsüberlegungen**: Ratenbegrenzung, Protokollierung, Sicherheitsmaßnahmen und Strategien zur Leistungsoptimierung
+### Zentrale Implementierungsbereiche:
+- **Systematischer Ablauf**: Detaillierte Erläuterung der Tool-Integration, Funktionsdefinition, Absichtserkennung, JSON-Ausgabeerzeugung und externen Ausführung
+- **Integration mit Foundry Local**: Ein Python-Beispiel mit dem aktuellen SDK und dem OpenAI-kompatiblen Format für Tool-Aufruf-Anfragen
+- **Konzeptionelle Muster**: Beispiele für benutzerdefinierte Tools, mehrstufige Abläufe und anwendungsseitige Validierung
+- **Überlegungen für den Produktionseinsatz**: Strategien zur Ratenbegrenzung, Audit-Protokollierung, Sicherheitsmaßnahmen und Leistungsoptimierung
 
-Dieser Abschnitt bietet sowohl theoretisches Verständnis als auch praktische Implementierungsmuster, die Entwicklern ermöglichen, robuste Funktionsaufrufsysteme zu erstellen, die alles von einfachen API-Aufrufen bis hin zu komplexen mehrstufigen Unternehmens-Workflows bewältigen können.
+Die Lektion unterscheidet zwischen dem ausführbaren Foundry-Local-Beispiel und konzeptionellen oder extern gehosteten Integrationen, für die eine eigene aktuelle Paket- und Diensteinrichtung erforderlich ist.
 
 ## [Abschnitt 3: Model Context Protocol (MCP) Integration](./03.IntroduceMCP.md)
 
-Der letzte Abschnitt führt das **Model Context Protocol (MCP)** ein, ein revolutionäres Framework, das standardisiert, wie Sprachmodelle mit externen Werkzeugen und Systemen interagieren. Dieser Abschnitt zeigt, wie MCP eine Brücke zwischen KI-Modellen und der realen Welt durch klar definierte Protokolle schafft.
+Der letzte Abschnitt stellt das **Model Context Protocol (MCP)**, vor, einen offenen Standard zum Verbinden von KI-Anwendungen mit Tools und Daten. Die Beispiele verwenden das offizielle Python-SDK `mcp` 2.3.0 und behandeln stdio sowie den aktuellen Streamable-HTTP-Transport.
 
-### Integrations-Highlights:
-- **Protokollarchitektur**: Geschichtetes Systemdesign, das Anwendung, LLM-Client, MCP-Client und Werkzeugverarbeitungsschichten abdeckt
-- **Multi-Backend-Unterstützung**: Flexible Implementierung, die sowohl Ollama (lokale Entwicklung) als auch vLLM (Produktion) Backends unterstützt
-- **Verbindungsprotokolle**: STDIO-Modus für direkte Prozesskommunikation und SSE-Modus für HTTP-basiertes Streaming
-- **Anwendungen in der Praxis**: Beispiele für Webautomatisierung, Datenverarbeitung und API-Integration mit umfassender Fehlerbehandlung
+### Schwerpunkte der Integration:
+- **Protokollarchitektur**: Hosts, Clients, Server und die von ihnen bereitgestellten Tools, Ressourcen und Prompts
+- **Aktueller Protokollablauf**: Discovery-Metadaten, zustandslose HTTP-POST-Anfragen und anfragebezogene Antworten
+- **Transporte**: stdio für lokale Unterprozesse und Streamable HTTP für den Netzwerkzugriff; der frühere GET-Stream ist veraltet
+- **Sicherheit**: Origin-Validierung, lokale Bindung, Authentifizierung, nicht vertrauenswürdige Tool-Ausgaben und Sandboxing
 
-Die MCP-Integration zeigt, wie SLMs durch externe Fähigkeiten erweitert werden können, um ihre kleinere Parameteranzahl zu kompensieren, während die Vorteile lokaler Einsätze und Ressourceneffizienz erhalten bleiben.
+MCP ist unabhängig von Modellgröße und Anbieter. Die Verbindung zu einem Server macht dessen Tools nicht automatisch sicher; die Host-Anwendung muss Ausgaben validieren und Berechtigungen kontrollieren.
 
-## Strategische Implikationen
+## Strategische Auswirkungen
 
-Zusammen präsentieren diese drei Abschnitte ein umfassendes Framework für das Verständnis und die Implementierung von SLM-Agentensystemen. Die Entwicklung von grundlegenden Konzepten über Funktionsaufrufe bis hin zur MCP-Integration zeigt einen klaren Weg zu einer demokratisierten KI-Einführung, bei der:
+Zusammen führen diese drei Abschnitte von den Grundlagen zu Agenten über Funktionsaufrufe bis hin zur MCP-Interoperabilität:
 
-- **Effizienz auf Leistungsfähigkeit trifft** durch optimierte kleine Modelle
-- **Kosteneffizienz** eine breite Einführung ermöglicht
-- **Standardisierte Protokolle** Interoperabilität sicherstellen
-- **Lokale Einsätze** Datenschutz wahren und Latenz reduzieren
+- **Modellauswahl** wägt Aufgabenqualität und Gerätebeschränkungen gegeneinander ab
+- **Anwendungsgesteuerte Tools** können die Fähigkeiten eines Modells erweitern
+- **MCP** stellt ein gemeinsames Protokoll zum Verbinden von Clients und Servern bereit
+- **Sicherheitskontrollen** bleiben in der Verantwortung der Anwendung und des Servers
 
-Diese Entwicklung stellt nicht nur einen technologischen Fortschritt dar, sondern auch einen Paradigmenwechsel hin zu zugänglicheren, effizienteren und praktischeren KI-Systemen, die effektiv in ressourcenbeschränkten Umgebungen arbeiten können und gleichzeitig fortschrittliche agentische Fähigkeiten bieten.
-
-Die Kombination von SLMs mit fortschrittlichen Einsatzstrategien, robusten Funktionsaufrufen und standardisierten Werkzeugintegrationsprotokollen positioniert diese Systeme als Grundlage für die nächste Generation von KI-Agenten, die unsere Interaktion mit und den Nutzen von künstlicher Intelligenz in verschiedenen Branchen und Anwendungen transformieren werden.
+Die Lektionen verwenden, sofern verfügbar, eine dokumentierte lokale Integration und kennzeichnen nicht verifizierte Code-Muster klar als konzeptionell. Prüfen Sie Paketversionen, Modellfähigkeiten und Sicherheitsverhalten, bevor Sie Beispiele für eine Anwendung anpassen.
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

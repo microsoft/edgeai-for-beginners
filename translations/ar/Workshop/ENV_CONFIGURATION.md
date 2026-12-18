@@ -1,8 +1,8 @@
-# دليل إعداد البيئة
+# دليل تكوين البيئة
 
 ## نظرة عامة
 
-تستخدم عينات الورشة متغيرات البيئة للتكوين، ويتم تجميعها في ملف `.env` الموجود في جذر المستودع. يتيح ذلك تخصيصًا سهلاً دون الحاجة لتعديل الكود.
+تستخدم عينات Workshop متغيرات البيئة للتكوين، وتُجمع إعداداتها في `.env` الملف الموجود في جذر المستودع. وهذا يتيح تخصيصها بسهولة دون تعديل الشيفرة.
 
 ## البدء السريع
 
@@ -13,26 +13,26 @@
 foundry --version
 
 # Check service is running
-foundry service status
+foundry server status
 
 # Load a model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 ```
 
-### 2. إعداد البيئة
+### 2. تكوين البيئة
 
-تم إعداد ملف `.env` مسبقًا بقيم افتراضية مناسبة. معظم المستخدمين لن يحتاجوا إلى تغيير أي شيء.
+إن ملف `.env` مُعدّ مسبقًا بقيم افتراضية مناسبة. لن يحتاج معظم المستخدمين إلى تغيير أي شيء.
 
-**اختياري**: مراجعة وتخصيص الإعدادات:
+**اختياري**: راجع الإعدادات وخصّصها:
 ```bash
 # Edit .env file
 notepad .env  # Windows
 nano .env     # macOS/Linux
 ```
 
-### 3. تطبيق الإعدادات
+### 3. تطبيق التكوين
 
-**لبرامج Python:**
+**لبرامج Python النصية:**
 ```bash
 cd Workshop/samples
 python -m session01.chat_bootstrap "Your question here"
@@ -49,80 +49,80 @@ python -m session01.chat_bootstrap "Your question here"
 
 ### التكوين الأساسي
 
-| المتغير | الافتراضي | الوصف |
-|---------|-----------|-------|
-| `FOUNDRY_LOCAL_ALIAS` | `phi-4-mini` | النموذج الافتراضي للعينات |
-| `FOUNDRY_LOCAL_ENDPOINT` | (فارغ) | تجاوز نقطة خدمة |
-| `PYTHONPATH` | مسارات الورشة | مسار البحث عن وحدات Python |
+| المتغير | القيمة الافتراضية | الوصف |
+|----------|---------|-------------|
+| `FOUNDRY_LOCAL_ALIAS` | `qwen3-0.6b` | النموذج الافتراضي للعينات |
+| `FOUNDRY_LOCAL_ENDPOINT` | (فارغ) | الاتصال بخدمة متوافقة مع OpenAI موجودة |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | عنوان URL اختياري لربط خدمة الويب الخاصة بـ SDK المحلي |
+| `PYTHONPATH` | مسارات Workshop | مسار البحث عن وحدات Python |
 
-**متى يتم تعيين FOUNDRY_LOCAL_ENDPOINT:**
-- مثيل Foundry Local عن بُعد
-- تكوين منفذ مخصص
-- فصل التطوير والإنتاج
+**متى يجب تعيينه FOUNDRY_LOCAL_ENDPOINT:**
+- مثيل Foundry Local بعيد
+- استخدم HTTPS للمضيفين غير المحليين؛ ولا يُقبل HTTP إلا مع localhost أو عنوان IP للاتصال الحلقي.
 
 **مثال:**
 ```bash
-# Local custom port
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Local custom bind port
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Remote instance
-FOUNDRY_LOCAL_ENDPOINT=http://192.168.1.50:5273/v1
+FOUNDRY_LOCAL_ENDPOINT=https://192.168.1.50:<port>/v1
 ```
 
-### متغيرات خاصة بالجلسة
+### متغيرات خاصة بالجلسات
 
-#### الجلسة 02: خط أنابيب RAG
-| المتغير | الافتراضي | الهدف |
-|---------|-----------|-------|
+#### الجلسة 02: مسار RAG
+| المتغير | القيمة الافتراضية | الغرض |
+|----------|---------|---------|
 | `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | نموذج التضمين |
-| `RAG_QUESTION` | مُعد مسبقًا | سؤال الاختبار |
+| `RAG_QUESTION` | مُعدّ مسبقًا | سؤال الاختبار |
 
 #### الجلسة 03: قياس الأداء
-| المتغير | الافتراضي | الهدف |
-|---------|-----------|-------|
-| `BENCH_MODELS` | `phi-4-mini,qwen2.5-0.5b` | النماذج المراد قياس أدائها |
+| المتغير | القيمة الافتراضية | الغرض |
+|----------|---------|---------|
+| `BENCH_MODELS` | `qwen3-0.6b,qwen2.5-0.5b` | النماذج المطلوب قياس أدائها |
 | `BENCH_ROUNDS` | `3` | عدد التكرارات لكل نموذج |
-| `BENCH_PROMPT` | مُعد مسبقًا | موجه الاختبار |
-| `BENCH_STREAM` | `0` | قياس زمن استجابة أول رمز |
+| `BENCH_PROMPT` | مُعدّ مسبقًا | مطالبة الاختبار |
+| `BENCH_STREAM` | `0` | قياس زمن الاستجابة حتى الرمز الأول |
 
 #### الجلسة 04: مقارنة النماذج
-| المتغير | الافتراضي | الهدف |
-|---------|-----------|-------|
-| `SLM_ALIAS` | `phi-4-mini` | نموذج لغة صغير |
-| `LLM_ALIAS` | `qwen2.5-7b` | نموذج لغة كبير |
-| `COMPARE_PROMPT` | مُعد مسبقًا | موجه المقارنة |
+| المتغير | القيمة الافتراضية | الغرض |
+|----------|---------|---------|
+| `SLM_ALIAS` | `qwen3-0.6b` | نموذج لغوي صغير |
+| `LLM_ALIAS` | `qwen2.5-7b` | نموذج لغوي كبير |
+| `COMPARE_PROMPT` | مُعدّ مسبقًا | مطالبة المقارنة |
 | `COMPARE_RETRIES` | `2` | محاولات إعادة المحاولة |
 
-#### الجلسة 05: تنسيق متعدد الوكلاء
-| المتغير | الافتراضي | الهدف |
-|---------|-----------|-------|
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | نموذج وكيل الباحث |
-| `AGENT_MODEL_EDITOR` | `phi-4-mini` | نموذج وكيل المحرر |
-| `AGENT_QUESTION` | مُعد مسبقًا | سؤال الاختبار |
+#### الجلسة 05: تنسيق الوكلاء المتعددين
+| المتغير | القيمة الافتراضية | الغرض |
+|----------|---------|---------|
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | نموذج وكيل البحث |
+| `AGENT_MODEL_EDITOR` | `qwen3-0.6b` | نموذج وكيل التحرير |
+| `AGENT_QUESTION` | مُعدّ مسبقًا | سؤال الاختبار |
 
-### إعدادات الموثوقية
+### تكوين الموثوقية
 
-| المتغير | الافتراضي | الهدف |
-|---------|-----------|-------|
+| المتغير | القيمة الافتراضية | الغرض |
+|----------|---------|---------|
 | `SHOW_USAGE` | `1` | طباعة استخدام الرموز |
 | `RETRY_ON_FAIL` | `1` | تمكين منطق إعادة المحاولة |
-| `RETRY_BACKOFF` | `1.0` | تأخير إعادة المحاولة (بالثواني) |
+| `RETRY_BACKOFF` | `1.0` | التأخير بين المحاولات (ثوانٍ) |
 
-## الإعدادات الشائعة
+## التكوينات الشائعة
 
 ### إعداد التطوير (تكرار سريع)
 ```bash
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-SLM_ALIAS=phi-4-mini
-LLM_ALIAS=phi-4-mini
-BENCH_MODELS=phi-4-mini
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+SLM_ALIAS=qwen3-0.6b
+LLM_ALIAS=qwen3-0.6b
+BENCH_MODELS=qwen3-0.6b
 SHOW_USAGE=1
 ```
 
-### إعداد الإنتاج (تركيز على الجودة)
+### إعداد الإنتاج (التركيز على الجودة)
 ```bash
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-SLM_ALIAS=phi-4-mini
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+SLM_ALIAS=qwen3-0.6b
 LLM_ALIAS=qwen2.5-7b
 AGENT_MODEL_PRIMARY=phi-4-mini
 AGENT_MODEL_EDITOR=qwen2.5-7b
@@ -131,81 +131,84 @@ SHOW_USAGE=0
 
 ### إعداد قياس الأداء
 ```bash
-BENCH_MODELS=phi-4-mini,qwen2.5-0.5b,qwen2.5-7b
+BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b,qwen2.5-7b
 BENCH_ROUNDS=5
 BENCH_STREAM=1
 ```
 
-### تخصص متعدد الوكلاء
+### تخصيص أدوار الوكلاء المتعددين
 ```bash
-AGENT_MODEL_PRIMARY=phi-4-mini        # Fast for research
+AGENT_MODEL_PRIMARY=qwen3-0.6b        # Small default model
 AGENT_MODEL_EDITOR=qwen2.5-7b         # Quality for editing
 ```
 
 ### التطوير عن بُعد
 ```bash
-FOUNDRY_LOCAL_ENDPOINT=http://dev-server.local:5273/v1
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
+FOUNDRY_LOCAL_ENDPOINT=https://dev-server.local:<port>/v1
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 ```
 
 ## النماذج الموصى بها
 
-### حسب الاستخدام
+### حسب حالة الاستخدام
 
-**الاستخدام العام:**
+**متعدد الأغراض:**
 - `phi-4-mini` - توازن بين الجودة والسرعة
 
-**الاستجابات السريعة:**
-- `qwen2.5-0.5b` - سريع جدًا، جيد للتصنيف
+**استجابات سريعة:**
+- `qwen2.5-0.5b` - سريع جدًا، ومناسب للتصنيف
 - `phi-4-mini` - سريع بجودة جيدة
 
-**الجودة العالية:**
-- `qwen2.5-7b` - أفضل جودة، استخدام موارد أعلى
-- `phi-4-mini` - جودة جيدة، موارد أقل
+**جودة عالية:**
+- `qwen2.5-7b` - أفضل جودة، مع استهلاك أكبر للموارد
+- `phi-4-mini` - جودة جيدة، مع موارد أقل
 
-**توليد الأكواد:**
-- `deepseek-coder-1.3b` - متخصص في الأكواد
-- `phi-4-mini` - متعدد الاستخدامات للأكواد
+**توليد الشيفرة:**
+- `qwen2.5-coder-0.5b` - متخصص في الشيفرة
+- `phi-4-mini` - برمجة متعددة الأغراض
 
-### حسب توفر الموارد
+### حسب الموارد المتاحة
 
-**موارد منخفضة (< 8GB RAM):**
+**موارد محدودة (< ذاكرة RAM بسعة 8GB):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=qwen2.5-0.5b
 SLM_ALIAS=qwen2.5-0.5b
 LLM_ALIAS=phi-4-mini
 ```
 
-**موارد متوسطة (8-16GB RAM):**
+**موارد متوسطة (ذاكرة RAM بسعة 8-16GB):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=phi-4-mini
 SLM_ALIAS=phi-4-mini
 LLM_ALIAS=qwen2.5-7b
 ```
 
-**موارد عالية (16GB+ RAM):**
+**موارد وفيرة (ذاكرة RAM بسعة 16GB أو أكثر):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=qwen2.5-7b
 SLM_ALIAS=phi-4-mini
 LLM_ALIAS=qwen2.5-14b
 ```
 
-## إعدادات متقدمة
+## التكوين المتقدم
 
-### نقاط النهاية المخصصة
+### نقاط نهاية مخصصة
 
 ```bash
-# Development environment
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Connect to an existing service
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 
-# Staging environment
-FOUNDRY_LOCAL_ENDPOINT=http://staging.internal:5273/v1
+# Remote staging service
+FOUNDRY_LOCAL_ENDPOINT=https://staging.internal:<port>/v1
 
-# Production environment
-FOUNDRY_LOCAL_ENDPOINT=http://prod.internal:5273/v1
+# Remote production service
+FOUNDRY_LOCAL_ENDPOINT=https://prod.internal:<port>/v1
+
+# To change the local SDK service's listening address instead:
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 ```
 
-### درجة الحرارة وأخذ العينات (تجاوز في الكود)
+### درجة الحرارة وأخذ العينات (تجاوز الإعدادات في الشيفرة)
 
 ```python
 # In your scripts/notebooks
@@ -222,17 +225,20 @@ FOUNDRY_LOCAL_ALIAS=phi-4-mini
 # Configure Azure for production fallback
 AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 AZURE_OPENAI_API_KEY=your-key-here
-AZURE_OPENAI_API_VERSION=2024-08-01-preview
 ```
+
+تستخدم عينات سحابة Azure واجهة Foundry Models v1 API المتاحة عمومًا عبر
+`<AZURE_OPENAI_ENDPOINT>/openai/v1/`؛ ولا يلزم تعيين `api-version` كإعداد ذي تاريخ محدد.
+اطّلع على [دورة حياة v1 API](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle).
 
 ## استكشاف الأخطاء وإصلاحها
 
-### متغيرات البيئة غير محملة
+### لم تُحمّل متغيرات البيئة
 
 **الأعراض:**
-- استخدام نماذج خاطئة في البرامج
+- تستخدم البرامج النصية نماذج غير صحيحة
 - أخطاء الاتصال
-- عدم التعرف على المتغيرات
+- لم يتم التعرف على المتغيرات
 
 **الحلول:**
 ```bash
@@ -250,24 +256,24 @@ dir .env     # Windows
 pwd  # Should be in Workshop or repository root
 ```
 
-### مشاكل الاتصال بالخدمة
+### مشكلات الاتصال بالخدمة
 
 **الأعراض:**
-- أخطاء "رفض الاتصال"
-- "الخدمة غير متوفرة"
+- أخطاء «رفض الاتصال»
+- «الخدمة غير متاحة»
 - أخطاء انتهاء المهلة
 
 **الحلول:**
 ```bash
 # 1. Check service status
-foundry service status
+foundry server status
 
 # 2. Start if not running
-foundry service start
+foundry server start
 
 # 3. Verify endpoint
 # Check port in status output
-foundry service status | grep "Port"
+foundry server status | grep "Port"
 
 # 4. Update .env if needed
 FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
@@ -276,8 +282,8 @@ FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ### النموذج غير موجود
 
 **الأعراض:**
-- أخطاء "النموذج غير موجود"
-- "الاسم المستعار غير معترف به"
+- أخطاء «النموذج غير موجود»
+- «لم يتم التعرف على الاسم المستعار»
 
 **الحلول:**
 ```bash
@@ -285,7 +291,7 @@ FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 foundry model list
 
 # 2. Load required model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # 3. Update .env with available model
 FOUNDRY_LOCAL_ALIAS=<available-model>
@@ -294,7 +300,7 @@ FOUNDRY_LOCAL_ALIAS=<available-model>
 ### أخطاء الاستيراد
 
 **الأعراض:**
-- أخطاء "الوحدة غير موجودة"
+- أخطاء «الوحدة غير موجودة»
 
 **الحلول:**
 
@@ -307,7 +313,7 @@ source .venv/bin/activate  # macOS/Linux
 pip install -r requirements.txt
 ```
 
-## اختبار الإعدادات
+## اختبار التكوين
 
 ### التحقق من تحميل البيئة
 
@@ -331,32 +337,40 @@ print(f"  AGENT_MODEL_PRIMARY: {os.getenv('AGENT_MODEL_PRIMARY')}")
 print(f"  AGENT_MODEL_EDITOR: {os.getenv('AGENT_MODEL_EDITOR')}")
 ```
 
-### اختبار اتصال Foundry Local
+### اختبار الاتصال بـ Foundry Local
 
 ```python
 # test_connection.py
 import os
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 
-alias = os.getenv('FOUNDRY_LOCAL_ALIAS', 'phi-4-mini')
-endpoint = os.getenv('FOUNDRY_LOCAL_ENDPOINT')
+alias = os.getenv('FOUNDRY_LOCAL_ALIAS', 'qwen3-0.6b')
+endpoint = os.getenv('FOUNDRY_LOCAL_BIND_URL', 'http://127.0.0.1:0').rstrip('/')
+if endpoint.endswith('/v1'):
+    endpoint = endpoint[:-3]
 
 try:
-    if endpoint:
-        manager = FoundryLocalManager(alias, endpoint=endpoint)
-    else:
-        manager = FoundryLocalManager(alias)
-    
-    print(f"✓ Connected to {manager.endpoint}")
-    print(f"✓ Model: {manager.get_model_info(alias).id}")
-    print(f"✓ Available models: {len(manager.list_models())}")
+    config = Configuration(
+        app_name="edgeai-for-beginners-workshop",
+        web=Configuration.WebService(urls=endpoint),
+    )
+    FoundryLocalManager.initialize(config)
+    manager = FoundryLocalManager.instance
+    model = manager.catalog.get_model(alias)
+    if model is None:
+        raise ValueError(f"Model {alias!r} was not found in the catalog")
+    model.download()
+    model.load()
+    manager.start_web_service()
+    print(f"✓ Connected to {manager.urls[0]}/v1")
+    print(f"✓ Model: {model.id}")
 except Exception as e:
     print(f"✗ Connection failed: {e}")
 ```
 
 ## أفضل ممارسات الأمان
 
-### 1. لا تقم أبدًا بتضمين الأسرار
+### 1. لا تُضمّن الأسرار أبدًا في المستودع
 
 ```bash
 # .gitignore should include:
@@ -373,18 +387,21 @@ except Exception as e:
 .env.production   # Production config (secure storage)
 ```
 
-### 3. قم بتدوير مفاتيح API
+### 3. أَعد تدوير مفاتيح API
 
 ```bash
 # For Azure OpenAI or other cloud services
 # Regularly rotate keys and update .env
 ```
 
-### 4. استخدم إعدادات خاصة بالبيئة
+### 4. استخدم تكوينًا خاصًا بكل بيئة
 
 ```bash
-# Development
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:5273/v1
+# Connect to an existing development service
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
+
+# Or bind the local SDK web service to a custom port
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Production (use secrets management)
 FOUNDRY_LOCAL_ENDPOINT=${PROD_FOUNDRY_ENDPOINT}
@@ -393,23 +410,23 @@ FOUNDRY_LOCAL_ENDPOINT=${PROD_FOUNDRY_ENDPOINT}
 ## وثائق SDK
 
 - **المستودع الرئيسي**: https://github.com/microsoft/Foundry-Local
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
-- **وثائق API**: تحقق من مستودع SDK للحصول على أحدث المعلومات
+- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **وثائق API**: راجع مستودع SDK للاطلاع على أحدث المعلومات
 
 ## موارد إضافية
 
-- `QUICK_START.md` - دليل البدء السريع
+- `QUICK_START.md` - دليل البدء
 - `Workshop/samples/*/README.md` - أدلة خاصة بالعينات
 
 ---
 
 **آخر تحديث**: 2025-01-08  
 **الإصدار**: 2.0  
-**SDK**: Foundry Local Python SDK (الأحدث)
+**SDK**: Foundry Local Python SDK 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**إخلاء المسؤولية**:  
-تم ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى لتحقيق الدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي. للحصول على معلومات حاسمة، يُوصى بالترجمة البشرية الاحترافية. نحن غير مسؤولين عن أي سوء فهم أو تفسيرات خاطئة تنشأ عن استخدام هذه الترجمة.
+**تنويه**:
+تمت ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى للدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي والمعتمد. للمعلومات الهامة، يُنصح بالاستعانة بترجمة بشرية محترفة. نحن غير مسؤولين عن أي سوء فهم أو تفسير ناتج عن استخدام هذه الترجمة.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

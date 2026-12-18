@@ -27,7 +27,7 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 macOS / Linux:
@@ -35,14 +35,13 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai numpy
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" numpy
 ```
 
 Beim Benchmarking von macOS gegen einen Windows-Host-Service einstellen:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
-
 
 ## Demo-Ablauf (30 Minuten)
 
@@ -53,25 +52,23 @@ export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
 foundry model list
 
 # Download a set of comparison targets
-foundry model download mistral-7b
-foundry model download gemma-2-2b
+foundry model download mistral-7b-v0.2
+foundry model download qwen3-1.7b
 foundry model download qwen2.5-0.5b
 
 # Verify cache
 foundry cache list
 ```
 
-
 ### 2. Ausführen & Schnelle Überprüfung (5 Minuten)
 
 ```powershell
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-0.5b --prompt "List three benefits of local inference."
+foundry run qwen2.5-0.5b
+foundry complete qwen2.5-0.5b "List three benefits of local inference."
 
-foundry model run mistral-7b
-foundry model run mistral-7b --prompt "Explain retrieval augmented generation in one paragraph."
+foundry run mistral-7b-v0.2
+foundry complete mistral-7b-v0.2 "Explain retrieval augmented generation in one paragraph."
 ```
-
 
 ### 3. Benchmark-Skript (8 Minuten)
 
@@ -89,14 +86,14 @@ from openai import OpenAI
 
 MODELS = [
     "qwen2.5-0.5b",
-    "gemma-2-2b",
-    "mistral-7b",
+    "qwen3-1.7b",
+    "mistral-7b-v0.2",
 ]
 
 PROMPT = "Explain the principle of retrieval augmented generation in 2 sentences."
 ROUNDS = 3
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def run_round(model: str):
     start = time.time()
@@ -145,7 +142,6 @@ Ausführen:
 python samples/03-oss-models/benchmark_models.py
 ```
 
-
 ### 4. Leistung vergleichen (5 Minuten)
 
 Diskutieren Sie Kompromisse: Ladezeit, Speicherbedarf (beobachten Sie Task-Manager / `nvidia-smi` / OS-Ressourcenmonitor), Ausgabequalität vs. Geschwindigkeit. Verwenden Sie das Python-Benchmark-Skript (Sitzung 3) für Latenz und Durchsatz; wiederholen Sie dies nach Aktivierung der GPU-Beschleunigung.
@@ -166,8 +162,8 @@ Verbessern Sie das bestehende Beispiel durch:
 
 ```powershell
 foundry cache list
-foundry model run qwen2.5-0.5b
-curl http://localhost:5273/v1/models
+foundry run qwen2.5-0.5b
+curl http://localhost:<port>/v1/models
 ```
 
 Alle Zielmodelle sollten erscheinen und auf eine Probe-Chat-Anfrage reagieren.
@@ -179,11 +175,9 @@ Alle Zielmodelle sollten erscheinen und auf eine Probe-Chat-Anfrage reagieren.
 | `samples/session03/benchmark_oss_models.py` / `notebooks/session03_benchmark_oss_models.ipynb` | Edge-Plattform-Team wählt Standard-SLM für eingebetteten Summarizer | Latenz + p95 + Token/Sekunden-Vergleich zwischen Kandidatenmodellen erstellen | Inline-Variable `PROMPT` + Umgebungsvariable `BENCH_MODELS` Liste |
 
 ### Szenario-Erzählung
-
 Das Produktentwicklungsteam muss ein Standard-Leichtgewicht-Summarizer-Modell für eine Offline-Meeting-Notiz-Funktion auswählen. Sie führen kontrollierte deterministische Benchmarks (temperature=0) über ein festes Prompt-Set (siehe Beispiel unten) durch und sammeln Latenz- und Durchsatzmetriken mit und ohne GPU-Beschleunigung.
 
 ### Beispiel-Prompt-Set JSON (erweiterbar)
-
 ```json
 [
     "Explain the principle of retrieval augmented generation in 2 sentences.",
@@ -225,10 +219,10 @@ https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 ## Fehlerbehebung
 
 | Problem | Ursache | Lösung |
-|---------|---------|--------|
-| OOM bei mistral-7b | Unzureichender RAM/GPU | Andere Modelle stoppen; kleinere Variante ausprobieren |
-| Langsame erste Antwort | Kalter Start | Mit einem periodischen leichten Prompt warmhalten |
-| Download bleibt hängen | Netzwerkinstabilität | Wiederholen; während Nebenzeiten vorab abrufen |
+|-------|-------|-----|
+| OOM bei mistral-7b-v0.2 | Unzureichender Arbeitsspeicher/GPU-Speicher | Andere Modelle stoppen; kleinere Variante ausprobieren |
+| Erste Antwort langsam | Kaltstart | Mit einer regelmäßigen, ressourcenschonenden Abfrage warmhalten |
+| Download stockt | Netzwerkinstabilität | Erneut versuchen; außerhalb der Stoßzeiten vorab herunterladen |
 
 ## Referenzen
 
@@ -264,7 +258,6 @@ with open("benchmark_report.md", "w") as f:
                 f.write(f"|{row['alias']}|{row['latency_avg']:.2f}|{row['latency_p95']:.2f}|{(row.get('tokens_per_sec_avg') or 0):.1f}|\n")
 ```
 
-
 #### Beispiel für deterministisches Prompt-Set
 
 ```json
@@ -280,6 +273,6 @@ Schleifen Sie die statische Liste anstelle von zufälligen Prompts für vergleic
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

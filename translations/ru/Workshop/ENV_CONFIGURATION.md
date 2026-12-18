@@ -1,29 +1,29 @@
-# Руководство по настройке окружения
+# Руководство по настройке среды
 
 ## Обзор
 
-Примеры из Workshop используют переменные окружения для настройки, которые централизованно хранятся в файле `.env` в корневой директории репозитория. Это позволяет легко настраивать параметры без изменения кода.
+В примерах Workshop для настройки используются переменные среды, собранные в `.env` файле в корне репозитория. Это позволяет легко настраивать параметры без изменения кода.
 
 ## Быстрый старт
 
-### 1. Проверьте требования
+### 1. Проверьте предварительные условия
 
 ```bash
 # Check Foundry Local is installed
 foundry --version
 
 # Check service is running
-foundry service status
+foundry server status
 
 # Load a model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 ```
 
-### 2. Настройте окружение
+### 2. Настройте среду
 
-Файл `.env` уже настроен с разумными значениями по умолчанию. Большинству пользователей не потребуется ничего менять.
+Файл `.env` уже настроен с подходящими значениями по умолчанию. Большинству пользователей не потребуется ничего менять.
 
-**Опционально**: Ознакомьтесь с настройками и при необходимости измените их:
+**Необязательно**: Просмотрите и настройте параметры:
 ```bash
 # Edit .env file
 notepad .env  # Windows
@@ -32,7 +32,7 @@ nano .env     # macOS/Linux
 
 ### 3. Примените настройки
 
-**Для Python-скриптов:**
+**Для скриптов Python:**
 ```bash
 cd Workshop/samples
 python -m session01.chat_bootstrap "Your question here"
@@ -45,167 +45,170 @@ python -m session01.chat_bootstrap "Your question here"
 # Variables are loaded when cells execute
 ```
 
-## Справочник переменных окружения
+## Справочник по переменным среды
 
-### Основные настройки
+### Основная конфигурация
 
-| Переменная | Значение по умолчанию | Описание |
-|------------|------------------------|----------|
-| `FOUNDRY_LOCAL_ALIAS` | `phi-4-mini` | Модель по умолчанию для примеров |
-| `FOUNDRY_LOCAL_ENDPOINT` | (пусто) | Переопределение конечной точки сервиса |
+| Переменная | По умолчанию | Описание |
+|----------|---------|-------------|
+| `FOUNDRY_LOCAL_ALIAS` | `qwen3-0.6b` | Модель по умолчанию для примеров |
+| `FOUNDRY_LOCAL_ENDPOINT` | (пусто) | Подключение к существующей службе, совместимой с OpenAI |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | Необязательный URL привязки веб-службы локального SDK |
 | `PYTHONPATH` | Пути Workshop | Путь поиска модулей Python |
 
-**Когда нужно установить FOUNDRY_LOCAL_ENDPOINT:**
+**Когда задавать FOUNDRY_LOCAL_ENDPOINT:**
 - Удалённый экземпляр Foundry Local
-- Настройка пользовательского порта
-- Разделение разработки и производства
+- Используйте HTTPS для узлов, не являющихся адресами обратной связи; HTTP допускается только для localhost или IP-адреса обратной связи.
 
 **Пример:**
 ```bash
-# Local custom port
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Local custom bind port
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Remote instance
-FOUNDRY_LOCAL_ENDPOINT=http://192.168.1.50:5273/v1
+FOUNDRY_LOCAL_ENDPOINT=https://192.168.1.50:<port>/v1
 ```
 
-### Переменные для конкретных сессий
+### Переменные для отдельных сеансов
 
-#### Сессия 02: RAG Pipeline
-| Переменная | Значение по умолчанию | Назначение |
-|------------|------------------------|------------|
-| `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Модель для создания эмбеддингов |
-| `RAG_QUESTION` | Преднастроено | Тестовый вопрос |
+#### Сеанс 02: конвейер RAG
+| Переменная | По умолчанию | Назначение |
+|----------|---------|---------|
+| `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Модель эмбеддингов |
+| `RAG_QUESTION` | Предварительно настроено | Тестовый вопрос |
 
-#### Сессия 03: Бенчмаркинг
-| Переменная | Значение по умолчанию | Назначение |
-|------------|------------------------|------------|
-| `BENCH_MODELS` | `phi-4-mini,qwen2.5-0.5b` | Модели для бенчмаркинга |
-| `BENCH_ROUNDS` | `3` | Количество итераций на модель |
-| `BENCH_PROMPT` | Преднастроено | Тестовый запрос |
-| `BENCH_STREAM` | `0` | Измерение задержки первого токена |
+#### Сеанс 03: сравнительный анализ
+| Переменная | По умолчанию | Назначение |
+|----------|---------|---------|
+| `BENCH_MODELS` | `qwen3-0.6b,qwen2.5-0.5b` | Модели для сравнения |
+| `BENCH_ROUNDS` | `3` | Количество итераций для каждой модели |
+| `BENCH_PROMPT` | Предварительно настроено | Тестовый запрос |
+| `BENCH_STREAM` | `0` | Измерение задержки до первого токена |
 
-#### Сессия 04: Сравнение моделей
-| Переменная | Значение по умолчанию | Назначение |
-|------------|------------------------|------------|
-| `SLM_ALIAS` | `phi-4-mini` | Малая языковая модель |
+#### Сеанс 04: сравнение моделей
+| Переменная | По умолчанию | Назначение |
+|----------|---------|---------|
+| `SLM_ALIAS` | `qwen3-0.6b` | Малая языковая модель |
 | `LLM_ALIAS` | `qwen2.5-7b` | Большая языковая модель |
-| `COMPARE_PROMPT` | Преднастроено | Запрос для сравнения |
-| `COMPARE_RETRIES` | `2` | Количество попыток повторного выполнения |
+| `COMPARE_PROMPT` | Предварительно настроено | Запрос для сравнения |
+| `COMPARE_RETRIES` | `2` | Количество повторных попыток |
 
-#### Сессия 05: Оркестрация мультиагентов
-| Переменная | Значение по умолчанию | Назначение |
-|------------|------------------------|------------|
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | Модель агента-исследователя |
-| `AGENT_MODEL_EDITOR` | `phi-4-mini` | Модель агента-редактора |
-| `AGENT_QUESTION` | Преднастроено | Тестовый вопрос |
+#### Сеанс 05: оркестрация нескольких агентов
+| Переменная | По умолчанию | Назначение |
+|----------|---------|---------|
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | Модель агента-исследователя |
+| `AGENT_MODEL_EDITOR` | `qwen3-0.6b` | Модель агента-редактора |
+| `AGENT_QUESTION` | Предварительно настроено | Тестовый вопрос |
 
-### Настройки надёжности
+### Настройка надёжности
 
-| Переменная | Значение по умолчанию | Назначение |
-|------------|------------------------|------------|
-| `SHOW_USAGE` | `1` | Печать использования токенов |
+| Переменная | По умолчанию | Назначение |
+|----------|---------|---------|
+| `SHOW_USAGE` | `1` | Выводить сведения об использовании токенов |
 | `RETRY_ON_FAIL` | `1` | Включить логику повторных попыток |
-| `RETRY_BACKOFF` | `1.0` | Задержка перед повторной попыткой (в секундах) |
+| `RETRY_BACKOFF` | `1.0` | Задержка перед повторной попыткой (секунд) |
 
-## Общие настройки
+## Распространённые конфигурации
 
-### Настройка для разработки (быстрая итерация)
+### Настройка для разработки (Быстрые итерации)
 ```bash
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-SLM_ALIAS=phi-4-mini
-LLM_ALIAS=phi-4-mini
-BENCH_MODELS=phi-4-mini
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+SLM_ALIAS=qwen3-0.6b
+LLM_ALIAS=qwen3-0.6b
+BENCH_MODELS=qwen3-0.6b
 SHOW_USAGE=1
 ```
 
-### Настройка для производства (ориентация на качество)
+### Настройка для production (Приоритет качества)
 ```bash
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
-SLM_ALIAS=phi-4-mini
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
+SLM_ALIAS=qwen3-0.6b
 LLM_ALIAS=qwen2.5-7b
 AGENT_MODEL_PRIMARY=phi-4-mini
 AGENT_MODEL_EDITOR=qwen2.5-7b
 SHOW_USAGE=0
 ```
 
-### Настройка для бенчмаркинга
+### Настройка для сравнительного анализа
 ```bash
-BENCH_MODELS=phi-4-mini,qwen2.5-0.5b,qwen2.5-7b
+BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b,qwen2.5-7b
 BENCH_ROUNDS=5
 BENCH_STREAM=1
 ```
 
-### Специализация мультиагентов
+### Специализация нескольких агентов
 ```bash
-AGENT_MODEL_PRIMARY=phi-4-mini        # Fast for research
+AGENT_MODEL_PRIMARY=qwen3-0.6b        # Small default model
 AGENT_MODEL_EDITOR=qwen2.5-7b         # Quality for editing
 ```
 
 ### Удалённая разработка
 ```bash
-FOUNDRY_LOCAL_ENDPOINT=http://dev-server.local:5273/v1
-FOUNDRY_LOCAL_ALIAS=phi-4-mini
+FOUNDRY_LOCAL_ENDPOINT=https://dev-server.local:<port>/v1
+FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 ```
 
 ## Рекомендуемые модели
 
-### По назначению
+### По вариантам использования
 
-**Общее назначение:**
-- `phi-4-mini` - Сбалансированное качество и скорость
+**Универсальные:**
+- `phi-4-mini` - Сочетание качества и скорости
 
 **Быстрые ответы:**
-- `qwen2.5-0.5b` - Очень быстро, подходит для классификации
-- `phi-4-mini` - Быстрое выполнение с хорошим качеством
+- `qwen2.5-0.5b` - Очень быстрая, подходит для классификации
+- `phi-4-mini` - Быстрая и качественная
 
 **Высокое качество:**
-- `qwen2.5-7b` - Лучшее качество, больше ресурсов
-- `phi-4-mini` - Хорошее качество, меньше ресурсов
+- `qwen2.5-7b` - Лучшее качество, но требует больше ресурсов
+- `phi-4-mini` - Хорошее качество при меньшем расходе ресурсов
 
 **Генерация кода:**
-- `deepseek-coder-1.3b` - Специализированная для кода
-- `phi-4-mini` - Универсальная для кодирования
+- `qwen2.5-coder-0.5b` - Специализирована для работы с кодом
+- `phi-4-mini` - Универсальная модель для программирования
 
 ### По доступным ресурсам
 
-**Малые ресурсы (< 8GB RAM):**
+**Мало ресурсов (< 8 ГБ ОЗУ):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=qwen2.5-0.5b
 SLM_ALIAS=qwen2.5-0.5b
 LLM_ALIAS=phi-4-mini
 ```
 
-**Средние ресурсы (8-16GB RAM):**
+**Средний объём ресурсов (8–16 ГБ ОЗУ):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=phi-4-mini
 SLM_ALIAS=phi-4-mini
 LLM_ALIAS=qwen2.5-7b
 ```
 
-**Большие ресурсы (16GB+ RAM):**
+**Много ресурсов (16 ГБ ОЗУ и более):**
 ```bash
 FOUNDRY_LOCAL_ALIAS=qwen2.5-7b
 SLM_ALIAS=phi-4-mini
 LLM_ALIAS=qwen2.5-14b
 ```
 
-## Расширенные настройки
+## Расширенная конфигурация
 
 ### Пользовательские конечные точки
 
 ```bash
-# Development environment
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+# Connect to an existing service
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 
-# Staging environment
-FOUNDRY_LOCAL_ENDPOINT=http://staging.internal:5273/v1
+# Remote staging service
+FOUNDRY_LOCAL_ENDPOINT=https://staging.internal:<port>/v1
 
-# Production environment
-FOUNDRY_LOCAL_ENDPOINT=http://prod.internal:5273/v1
+# Remote production service
+FOUNDRY_LOCAL_ENDPOINT=https://prod.internal:<port>/v1
+
+# To change the local SDK service's listening address instead:
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 ```
 
-### Температура и выборка (переопределение в коде)
+### Температура и выборка (Переопределение в коде)
 
 ```python
 # In your scripts/notebooks
@@ -222,12 +225,15 @@ FOUNDRY_LOCAL_ALIAS=phi-4-mini
 # Configure Azure for production fallback
 AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
 AZURE_OPENAI_API_KEY=your-key-here
-AZURE_OPENAI_API_VERSION=2024-08-01-preview
 ```
+
+В примерах для облака Azure используется общедоступный API Foundry Models v1 по адресу
+`<AZURE_OPENAI_ENDPOINT>/openai/v1/`; настройка с указанием даты `api-version` не требуется.
+См. [жизненный цикл API v1](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle).
 
 ## Устранение неполадок
 
-### Переменные окружения не загружаются
+### Переменные среды не загружены
 
 **Симптомы:**
 - Скрипты используют неправильные модели
@@ -250,24 +256,24 @@ dir .env     # Windows
 pwd  # Should be in Workshop or repository root
 ```
 
-### Проблемы с подключением к сервису
+### Проблемы с подключением к службе
 
 **Симптомы:**
-- Ошибки "Connection refused"
-- "Сервис недоступен"
-- Ошибки тайм-аута
+- Ошибки «Соединение отклонено»
+- «Служба недоступна»
+- Ошибки времени ожидания
 
 **Решения:**
 ```bash
 # 1. Check service status
-foundry service status
+foundry server status
 
 # 2. Start if not running
-foundry service start
+foundry server start
 
 # 3. Verify endpoint
 # Check port in status output
-foundry service status | grep "Port"
+foundry server status | grep "Port"
 
 # 4. Update .env if needed
 FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
@@ -276,8 +282,8 @@ FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ### Модель не найдена
 
 **Симптомы:**
-- Ошибки "Model not found"
-- "Alias не распознан"
+- Ошибки «Модель не найдена»
+- «Псевдоним не распознан»
 
 **Решения:**
 ```bash
@@ -285,7 +291,7 @@ FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 foundry model list
 
 # 2. Load required model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 
 # 3. Update .env with available model
 FOUNDRY_LOCAL_ALIAS=<available-model>
@@ -294,7 +300,7 @@ FOUNDRY_LOCAL_ALIAS=<available-model>
 ### Ошибки импорта
 
 **Симптомы:**
-- Ошибки "Module not found"
+- Ошибки «Модуль не найден»
 
 **Решения:**
 
@@ -309,7 +315,7 @@ pip install -r requirements.txt
 
 ## Тестирование конфигурации
 
-### Проверка загрузки окружения
+### Проверьте загрузку переменных среды
 
 ```python
 # test_env.py
@@ -331,32 +337,40 @@ print(f"  AGENT_MODEL_PRIMARY: {os.getenv('AGENT_MODEL_PRIMARY')}")
 print(f"  AGENT_MODEL_EDITOR: {os.getenv('AGENT_MODEL_EDITOR')}")
 ```
 
-### Тестирование подключения к Foundry Local
+### Проверьте подключение к Foundry Local
 
 ```python
 # test_connection.py
 import os
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 
-alias = os.getenv('FOUNDRY_LOCAL_ALIAS', 'phi-4-mini')
-endpoint = os.getenv('FOUNDRY_LOCAL_ENDPOINT')
+alias = os.getenv('FOUNDRY_LOCAL_ALIAS', 'qwen3-0.6b')
+endpoint = os.getenv('FOUNDRY_LOCAL_BIND_URL', 'http://127.0.0.1:0').rstrip('/')
+if endpoint.endswith('/v1'):
+    endpoint = endpoint[:-3]
 
 try:
-    if endpoint:
-        manager = FoundryLocalManager(alias, endpoint=endpoint)
-    else:
-        manager = FoundryLocalManager(alias)
-    
-    print(f"✓ Connected to {manager.endpoint}")
-    print(f"✓ Model: {manager.get_model_info(alias).id}")
-    print(f"✓ Available models: {len(manager.list_models())}")
+    config = Configuration(
+        app_name="edgeai-for-beginners-workshop",
+        web=Configuration.WebService(urls=endpoint),
+    )
+    FoundryLocalManager.initialize(config)
+    manager = FoundryLocalManager.instance
+    model = manager.catalog.get_model(alias)
+    if model is None:
+        raise ValueError(f"Model {alias!r} was not found in the catalog")
+    model.download()
+    model.load()
+    manager.start_web_service()
+    print(f"✓ Connected to {manager.urls[0]}/v1")
+    print(f"✓ Model: {model.id}")
 except Exception as e:
     print(f"✗ Connection failed: {e}")
 ```
 
 ## Рекомендации по безопасности
 
-### 1. Никогда не коммитите секреты
+### 1. Никогда не добавляйте секреты в систему контроля версий
 
 ```bash
 # .gitignore should include:
@@ -380,11 +394,14 @@ except Exception as e:
 # Regularly rotate keys and update .env
 ```
 
-### 4. Используйте конфигурацию для конкретного окружения
+### 4. Используйте конфигурацию для конкретной среды
 
 ```bash
-# Development
-FOUNDRY_LOCAL_ENDPOINT=http://localhost:5273/v1
+# Connect to an existing development service
+FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>/v1
+
+# Or bind the local SDK web service to a custom port
+FOUNDRY_LOCAL_BIND_URL=http://127.0.0.1:<port>
 
 # Production (use secrets management)
 FOUNDRY_LOCAL_ENDPOINT=${PROD_FOUNDRY_ENDPOINT}
@@ -393,23 +410,23 @@ FOUNDRY_LOCAL_ENDPOINT=${PROD_FOUNDRY_ENDPOINT}
 ## Документация SDK
 
 - **Основной репозиторий**: https://github.com/microsoft/Foundry-Local
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
-- **Документация API**: Проверьте репозиторий SDK для актуальной информации
+- **SDK для Python**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
+- **Документация API**: Проверьте репозиторий SDK, чтобы узнать о последних изменениях
 
-## Дополнительные ресурсы
+## Дополнительные материалы
 
-- `QUICK_START.md` - Руководство по началу работы
-- `Workshop/samples/*/README.md` - Руководства для конкретных примеров
+- `QUICK_START.md` - Руководство для начала работы
+- `Workshop/samples/*/README.md` - Руководства для отдельных примеров
 
 ---
 
-**Последнее обновление**: 2025-01-08  
+**Дата последнего обновления**: 2025-01-08  
 **Версия**: 2.0  
-**SDK**: Foundry Local Python SDK (последняя версия)
+**SDK**: Foundry Local Python SDK 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Отказ от ответственности**:  
-Этот документ был переведен с использованием сервиса автоматического перевода [Co-op Translator](https://github.com/Azure/co-op-translator). Несмотря на наши усилия обеспечить точность, автоматические переводы могут содержать ошибки или неточности. Оригинальный документ на его родном языке следует считать авторитетным источником. Для получения критически важной информации рекомендуется профессиональный перевод человеком. Мы не несем ответственности за любые недоразумения или неправильные интерпретации, возникающие в результате использования данного перевода.
+**Отказ от ответственности**:
+Этот документ был переведен с использованием сервиса машинного перевода [Co-op Translator](https://github.com/Azure/co-op-translator). Несмотря на наши усилия по обеспечению точности, имейте в виду, что автоматический перевод может содержать ошибки или неточности. Оригинальный документ на его исходном языке следует считать авторитетным источником. Для получения критически важной информации рекомендуется обратиться к профессиональному человеческому переводу. Мы не несем ответственности за любые недоразумения или неправильные толкования, возникшие в результате использования этого перевода.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

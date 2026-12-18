@@ -1,4 +1,4 @@
-# Краткое руководство по началу работы с мастерской
+# Краткое руководство по началу работы с Workshop
 
 ## Предварительные требования
 
@@ -9,18 +9,18 @@ https://github.com/microsoft/Foundry-Local
 
 ```bash
 # Start Foundry Local service
-foundry service start
+foundry server start
 
-# Load a model (phi-4-mini recommended for workshop)
-foundry model run phi-4-mini
+# Load a small CPU-capable model
+foundry run qwen3-0.6b
 
 # Verify service is running
-foundry service status
+foundry server status
 ```
 
 ### 2. Установите зависимости Python
 
-Из директории мастерской:
+Из каталога Workshop:
 
 ```bash
 # Create virtual environment (recommended)
@@ -36,153 +36,153 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Запуск примеров мастерской
+## Запуск примеров Workshop
 
-### Сессия 01: Основной чат
+### Сеанс 01: базовый чат
 
 ```bash
 cd Workshop/samples
 python -m session01.chat_bootstrap "What are the benefits of local AI?"
 ```
 
-**Переменные окружения:**
+**Переменные среды:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set SHOW_USAGE=1
 ```
 
-### Сессия 02: Конвейер RAG
+### Сеанс 02: конвейер RAG
 
 ```bash
 cd Workshop/samples
 python -m session02.rag_pipeline
 ```
 
-**Переменные окружения:**
+**Переменные среды:**
 ```bash
-set FOUNDRY_LOCAL_ALIAS=phi-4-mini
+set FOUNDRY_LOCAL_ALIAS=qwen3-0.6b
 set RAG_QUESTION="Why use RAG with local inference?"
 set EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
 ```
 
-### Сессия 02: Оценка RAG (Ragas)
+### Сеанс 02: оценка RAG (Ragas)
 
 ```bash
 cd Workshop/samples
 python -m session02.rag_eval_ragas
 ```
 
-**Примечание**: Требуются дополнительные зависимости, установленные через `requirements.txt`
+**Примечание**: Требуется установить дополнительные зависимости с помощью `requirements.txt`
 
-### Сессия 03: Бенчмаркинг
+### Сеанс 03: тестирование производительности
 
 ```bash
 cd Workshop/samples
 python -m session03.benchmark_oss_models
 ```
 
-**Переменные окружения:**
+**Переменные среды:**
 ```bash
-set BENCH_MODELS=phi-4-mini,qwen2.5-0.5b
+set BENCH_MODELS=qwen3-0.6b,qwen2.5-0.5b
 set BENCH_ROUNDS=5
 set BENCH_PROMPT="Explain RAG briefly"
 set BENCH_STREAM=1
 ```
 
-**Вывод**: JSON с метриками задержки, пропускной способности и времени первого токена
+**Вывод**: JSON с показателями задержки, пропускной способности и времени до первого токена
 
-### Сессия 04: Сравнение моделей
+### Сеанс 04: сравнение моделей
 
 ```bash
 cd Workshop/samples
 python -m session04.model_compare
 ```
 
-**Переменные окружения:**
+**Переменные среды:**
 ```bash
-set SLM_ALIAS=phi-4-mini
+set SLM_ALIAS=qwen3-0.6b
 set LLM_ALIAS=qwen2.5-7b
 set COMPARE_PROMPT="List 5 benefits of local AI inference"
 ```
 
-### Сессия 05: Оркестрация нескольких агентов
+### Сеанс 05: оркестрация нескольких агентов
 
 ```bash
 cd Workshop/samples
 python -m session05.agents_orchestrator
 ```
 
-**Переменные окружения:**
+**Переменные среды:**
 ```bash
-set AGENT_MODEL_PRIMARY=phi-4-mini
-set AGENT_MODEL_EDITOR=phi-4-mini
+set AGENT_MODEL_PRIMARY=qwen3-0.6b
+set AGENT_MODEL_EDITOR=qwen3-0.6b
 set AGENT_QUESTION="Explain why edge AI matters for compliance"
 ```
 
-### Сессия 06: Маршрутизатор моделей
+### Сеанс 06: маршрутизатор моделей
 
 ```bash
 cd Workshop/samples
 python -m session06.models_router
 ```
 
-**Тестирует логику маршрутизации** для нескольких намерений (код, резюмирование, классификация)
+**Проверяет логику маршрутизации** для нескольких намерений (код, суммаризация, классификация)
 
-### Сессия 06: Конвейер
+### Сеанс 06: конвейер
 
 ```bash
 python -m session06.models_pipeline
 ```
 
-**Сложный многоэтапный конвейер** с планированием, выполнением и уточнением
+**Сложный многоэтапный конвейер** с планированием, выполнением и доработкой
 
 ## Скрипты
 
-### Экспорт отчета о бенчмаркинге
+### Экспорт отчёта о тестировании производительности
 
 ```bash
 cd Workshop/scripts
 python export_benchmark_markdown.py \
-    --models "phi-4-mini,qwen2.5-0.5b" \
+    --models "qwen3-0.6b,qwen2.5-0.5b" \
     --prompt "Explain RAG briefly" \
     --rounds 3 \
     --output benchmark_report.md
 ```
 
-**Вывод**: Таблица в формате Markdown + метрики JSON
+**Вывод**: Таблица Markdown и метрики JSON
 
-### Проверка CLI шаблонов в Markdown
+### Проверка шаблонов командной строки Markdown
 
 ```bash
 python lint_markdown_cli.py --verbose
 ```
 
-**Цель**: Обнаружение устаревших CLI шаблонов в документации
+**Назначение**: Обнаружение устаревших шаблонов CLI в документации
 
 ## Тестирование
 
-### Тесты на дым
+### Дымовые тесты
 
 ```bash
 cd Workshop
 python -m tests.smoke
 ```
 
-**Тесты**: Основная функциональность ключевых примеров
+**Тестирует**: базовую функциональность ключевых примеров
 
 ## Устранение неполадок
 
-### Сервис не запущен
+### Служба не запущена
 
 ```bash
 # Check status
-foundry service status
+foundry server status
 
 # Start if not running
-foundry service start
+foundry server start
 
 # Load a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
 ### Ошибки импорта модулей
@@ -200,10 +200,10 @@ pip install -r requirements.txt
 
 ```bash
 # Check endpoint
-foundry service status
+foundry server status
 
 # Set explicit endpoint if needed
-set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
+set FOUNDRY_LOCAL_ENDPOINT=http://localhost:<port>
 ```
 
 ### Модель не найдена
@@ -213,74 +213,76 @@ set FOUNDRY_LOCAL_ENDPOINT=http://localhost:8000
 foundry model list
 
 # Download and run a model
-foundry model run phi-4-mini
+foundry run phi-4-mini
 ```
 
-## Справочник по переменным окружения
+## Справочник переменных среды
 
 ### Основная конфигурация
 | Переменная | Значение по умолчанию | Описание |
-|------------|-----------------------|----------|
-| `FOUNDRY_LOCAL_ALIAS` | Различается | Используемый псевдоним модели |
-| `FOUNDRY_LOCAL_ENDPOINT` | Авто | Переопределение конечной точки сервиса |
-| `SHOW_USAGE` | `0` | Показать статистику использования токенов |
+|----------|---------|-------------|
+| `FOUNDRY_LOCAL_ALIAS` | Зависит от конфигурации | Псевдоним используемой модели |
+| `FOUNDRY_LOCAL_ENDPOINT` | (пусто) | Подключение к существующей службе, совместимой с OpenAI |
+| `FOUNDRY_LOCAL_BIND_URL` | `http://127.0.0.1:0` | Необязательный URL привязки службы локального SDK |
+| `SHOW_USAGE` | `0` | Показывать статистику использования токенов |
 | `RETRY_ON_FAIL` | `1` | Включить логику повторных попыток |
-| `RETRY_BACKOFF` | `1.0` | Начальная задержка повторной попытки (в секундах) |
+| `RETRY_BACKOFF` | `1.0` | Начальная задержка перед повторной попыткой (секунд) |
 
-### Специфичные для сессии
+### Для отдельных сеансов
 | Переменная | Значение по умолчанию | Описание |
-|------------|-----------------------|----------|
-| `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Модель для создания эмбеддингов |
+|----------|---------|-------------|
+| `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Модель эмбеддингов |
 | `RAG_QUESTION` | См. пример | Тестовый вопрос для RAG |
-| `BENCH_MODELS` | Различается | Модели через запятую |
-| `BENCH_ROUNDS` | `3` | Итерации бенчмаркинга |
-| `BENCH_PROMPT` | См. пример | Запрос для бенчмаркинга |
-| `BENCH_STREAM` | `0` | Измерение задержки первого токена |
-| `AGENT_MODEL_PRIMARY` | `phi-4-mini` | Основная модель агента |
-| `AGENT_MODEL_EDITOR` | Основная | Модель редактора агента |
-| `SLM_ALIAS` | `phi-4-mini` | Малая языковая модель |
+| `BENCH_MODELS` | Зависит от конфигурации | Модели, перечисленные через запятую |
+| `BENCH_ROUNDS` | `3` | Число итераций тестирования производительности |
+| `BENCH_PROMPT` | См. пример | Запрос для тестирования производительности |
+| `BENCH_STREAM` | `0` | Измерение задержки до первого токена |
+| `AGENT_MODEL_PRIMARY` | `qwen3-0.6b` | Модель основного агента |
+| `AGENT_MODEL_EDITOR` | Основная | Модель агента-редактора |
+| `SLM_ALIAS` | `qwen3-0.6b` | Малая языковая модель |
 | `LLM_ALIAS` | `qwen2.5-7b` | Большая языковая модель |
 | `COMPARE_PROMPT` | См. пример | Запрос для сравнения |
 
 ## Рекомендуемые модели
 
 ### Разработка и тестирование
-- **phi-4-mini** - Сбалансированное качество и скорость
-- **qwen2.5-0.5b** - Очень быстро для классификации
-- **gemma-2-2b** - Хорошее качество, умеренная скорость
+- **qwen3-0.6b** — Начальный вариант, работающий на небольшом процессоре
+- **phi-4-mini** — Сбалансированное качество и скорость
+- **qwen2.5-0.5b** — Очень быстрая классификация
+- **qwen3-1.7b** — Более крупный вариант Qwen 3
 
 ### Производственные сценарии
-- **phi-4-mini** - Универсальное назначение
-- **deepseek-coder-1.3b** - Генерация кода
-- **qwen2.5-7b** - Высокое качество ответов
+- **phi-4-mini** — Универсальная модель
+- **qwen2.5-coder-0.5b** — Генерация кода
+- **qwen2.5-7b** — Высокое качество ответов
 
 ## Документация SDK
 
 - **Foundry Local**: https://github.com/microsoft/Foundry-Local
-- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python/foundry_local
+- **Python SDK**: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 
 ## Получение помощи
 
-1. Проверьте статус сервиса: `foundry service status`
-2. Просмотрите логи: Проверьте логи сервиса Foundry Local
-3. Ознакомьтесь с документацией SDK: https://github.com/microsoft/Foundry-Local
-4. Изучите примеры кода: Все примеры содержат подробные комментарии
+1. Проверьте состояние службы: `foundry server status`
+2. Просмотрите журналы: проверьте журналы службы Foundry Local
+3. Проверьте документацию SDK: https://github.com/microsoft/Foundry-Local
+4. Просмотрите примеры кода: все примеры снабжены подробными строками документации
 
-## Следующие шаги
+## Дальнейшие шаги
 
-1. Пройдите все сессии мастерской по порядку
-2. Экспериментируйте с различными моделями
-3. Модифицируйте примеры под свои задачи
+1. Пройдите все сеансы Workshop по порядку
+2. Поэкспериментируйте с разными моделями
+3. Измените примеры кода с учётом своих задач
 
 ---
 
-**Последнее обновление**: 2025-01-08  
-**Версия мастерской**: Последняя  
-**SDK**: Foundry Local Python SDK
+**Дата последнего обновления**: 2025-01-08  
+**Версия Workshop**: Последняя  
+**SDK**: Foundry Local Python SDK 2.5.0
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Отказ от ответственности**:  
-Этот документ был переведен с использованием сервиса автоматического перевода [Co-op Translator](https://github.com/Azure/co-op-translator). Несмотря на наши усилия обеспечить точность, автоматические переводы могут содержать ошибки или неточности. Оригинальный документ на его родном языке следует считать авторитетным источником. Для получения критически важной информации рекомендуется профессиональный перевод человеком. Мы не несем ответственности за любые недоразумения или неправильные интерпретации, возникающие в результате использования данного перевода.
+**Отказ от ответственности**:
+Этот документ был переведен с использованием сервиса машинного перевода [Co-op Translator](https://github.com/Azure/co-op-translator). Несмотря на наши усилия по обеспечению точности, имейте в виду, что автоматический перевод может содержать ошибки или неточности. Оригинальный документ на его исходном языке следует считать авторитетным источником. Для получения критически важной информации рекомендуется обратиться к профессиональному человеческому переводу. Мы не несем ответственности за любые недоразумения или неправильные толкования, возникшие в результате использования этого перевода.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

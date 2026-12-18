@@ -1,49 +1,49 @@
 # AGENTS.md
 
-> **دليل المطورين للمساهمة في EdgeAI للمبتدئين**
-
-> يوفر هذا المستند معلومات شاملة للمطورين، وكلاء الذكاء الاصطناعي، والمساهمين الذين يعملون مع هذا المستودع. يغطي الإعداد، سير العمل التطويري، الاختبار، وأفضل الممارسات.
-
-> **آخر تحديث**: 30 أكتوبر 2025 | **إصدار المستند**: 3.0
+> **دليل المطورين للمساهمة في EdgeAI for Beginners**
+> 
+> يقدم هذا المستند معلومات شاملة للمطورين ووكلاء الذكاء الاصطناعي والمساهمين الذين يعملون على هذا المستودع. ويغطي الإعداد وسير عمل التطوير والاختبار وأفضل الممارسات.
+> 
+> **آخر تحديث**: 12 ديسمبر 2026 | **إصدار المستند**: 3.1
 
 ## جدول المحتويات
 
-- [نظرة عامة على المشروع](../..)
-- [هيكل المستودع](../..)
-- [المتطلبات الأساسية](../..)
-- [أوامر الإعداد](../..)
-- [سير العمل التطويري](../..)
-- [تعليمات الاختبار](../..)
-- [إرشادات نمط الكود](../..)
-- [إرشادات طلب السحب](../..)
-- [نظام الترجمة](../..)
-- [تكامل Foundry Local](../..)
-- [البناء والنشر](../..)
-- [المشاكل الشائعة واستكشاف الأخطاء وإصلاحها](../..)
-- [الموارد الإضافية](../..)
-- [ملاحظات خاصة بالمشروع](../..)
-- [الحصول على المساعدة](../..)
+- [نظرة عامة على المشروع](#project-overview)
+- [بنية المستودع](#repository-structure)
+- [المتطلبات الأساسية](#prerequisites)
+- [أوامر الإعداد](#setup-commands)
+- [سير عمل التطوير](#development-workflow)
+- [تعليمات الاختبار](#testing-instructions)
+- [إرشادات أسلوب كتابة التعليمات البرمجية](#code-style-guidelines)
+- [إرشادات طلبات السحب](#pull-request-guidelines)
+- [نظام الترجمة](#translation-system)
+- [تكامل Foundry Local](#foundry-local-integration)
+- [الإنشاء والنشر](#build-and-deployment)
+- [المشكلات الشائعة واستكشاف الأخطاء وإصلاحها](#common-issues-and-troubleshooting)
+- [مصادر إضافية](#additional-resources)
+- [ملاحظات خاصة بالمشروع](#project-specific-notes)
+- [الحصول على المساعدة](#getting-help)
 
 ## نظرة عامة على المشروع
 
-EdgeAI للمبتدئين هو مستودع تعليمي شامل يهدف إلى تعليم تطوير الذكاء الاصطناعي الطرفي باستخدام نماذج اللغة الصغيرة (SLMs). يغطي الدورة أساسيات EdgeAI، نشر النماذج، تقنيات التحسين، وتنفيذات جاهزة للإنتاج باستخدام Microsoft Foundry Local ومجموعة من أطر الذكاء الاصطناعي.
+EdgeAI for Beginners مستودع تعليمي شامل يعلّم تطوير الذكاء الاصطناعي الطرفي باستخدام نماذج اللغة الصغيرة (SLMs). تغطي الدورة أساسيات الذكاء الاصطناعي الطرفي، ونشر النماذج، وتقنيات التحسين، والتطبيقات الجاهزة للإنتاج باستخدام Microsoft Foundry Local وأطر عمل مختلفة للذكاء الاصطناعي.
 
-**التقنيات الرئيسية:**
-- Python 3.8+ (اللغة الأساسية لعينات الذكاء الاصطناعي/التعلم الآلي)
-- .NET C# (عينات الذكاء الاصطناعي/التعلم الآلي)
+**التقنيات الأساسية:**
+- Python 3.8+ للعينات العامة؛ وPython 3.11+ لعينات Foundry Local SDK
+- .NET C# (AI/عينات ML)
 - JavaScript/Node.js مع Electron (لتطبيقات سطح المكتب)
 - Microsoft Foundry Local SDK
 - Microsoft Windows ML 
 - VSCode AI Toolkit
 - OpenAI SDK
-- أطر الذكاء الاصطناعي: LangChain، Semantic Kernel، Chainlit
-- تحسين النماذج: Llama.cpp، Microsoft Olive، OpenVINO، Apple MLX
+- أطر عمل الذكاء الاصطناعي: LangChain وSemantic Kernel وChainlit
+- تحسين النماذج: Llama.cpp وMicrosoft Olive وOpenVINO وApple MLX
 
-**نوع المستودع:** مستودع محتوى تعليمي يحتوي على 8 وحدات و10 تطبيقات عينة شاملة
+**نوع المستودع:** مستودع محتوى تعليمي يضم 8 وحدات و10 تطبيقات نموذجية شاملة
 
-**الهيكلية:** مسار تعلم متعدد الوحدات مع عينات عملية توضح أنماط نشر الذكاء الاصطناعي الطرفي
+**البنية:** مسار تعلّم متعدد الوحدات يتضمن عينات عملية توضح أنماط نشر الذكاء الاصطناعي الطرفي
 
-## هيكل المستودع
+## بنية المستودع
 
 ```
 edgeai-for-beginners/
@@ -70,30 +70,30 @@ edgeai-for-beginners/
 
 ### الأدوات المطلوبة
 
-- **Python 3.8+** - لعينات الذكاء الاصطناعي/التعلم الآلي والمفكرات
-- **Node.js 16+** - لتطبيق العينة Electron
+- **Python 3.11+** - لعينات Foundry Local SDK 2.5.0؛ قد تكون للأمثلة الأخرى متطلباتها الخاصة
+- **Node.js 16+** - لتطبيق Electron النموذجي
 - **Git** - للتحكم في الإصدارات
 - **Microsoft Foundry Local** - لتشغيل نماذج الذكاء الاصطناعي محليًا
 
 ### الأدوات الموصى بها
 
-- **Visual Studio Code** - مع إضافات Python، Jupyter، وPylance
-- **Windows Terminal** - لتجربة أفضل مع سطر الأوامر (لمستخدمي Windows)
-- **Docker** - للتطوير داخل الحاويات (اختياري)
+- **Visual Studio Code** - مع إضافات Python وJupyter وPylance
+- **Windows Terminal** - لتجربة أفضل في سطر الأوامر (لمستخدمي Windows)
+- **Docker** - للتطوير باستخدام الحاويات (اختياري)
 
 ### متطلبات النظام
 
-- **RAM**: 8GB كحد أدنى، يوصى بـ 16GB+ للسيناريوهات متعددة النماذج
-- **التخزين**: مساحة خالية 10GB+ للنماذج والاعتماديات
-- **نظام التشغيل**: Windows 10/11، macOS 11+، أو Linux (Ubuntu 20.04+)
-- **المعدات**: وحدة معالجة مركزية تدعم AVX2؛ وحدة معالجة رسومات (CUDA، Qualcomm NPU) اختيارية ولكن يوصى بها
+- **ذاكرة الوصول العشوائي**: 8GB كحد أدنى، ويوصى بـ 16GB أو أكثر في سيناريوهات استخدام نماذج متعددة
+- **مساحة التخزين**: 10GB أو أكثر من المساحة الحرة للنماذج والتبعيات
+- **نظام التشغيل**: Windows 10/11 أو macOS 11+ أو Linux (Ubuntu 20.04+)
+- **الأجهزة**: وحدة معالجة مركزية تدعم AVX2؛ ووحدة معالجة رسومات (CUDA أو Qualcomm NPU) اختياري لكنه موصى به
 
-### المتطلبات المعرفية
+### المعرفة المطلوبة مسبقًا
 
 - فهم أساسي لبرمجة Python
 - الإلمام بواجهات سطر الأوامر
-- فهم مفاهيم الذكاء الاصطناعي/التعلم الآلي (لتطوير العينات)
-- سير عمل Git وعمليات طلب السحب
+- فهم مفاهيم الذكاء الاصطناعي/والتعلم الآلي (لتطوير العينات)
+- سير عمل Git وإجراءات طلبات السحب
 
 ## أوامر الإعداد
 
@@ -107,7 +107,7 @@ cd edgeai-for-beginners
 # No build step required - this is primarily an educational content repository
 ```
 
-### إعداد عينات Python (الوحدة 08 وعينات ورشة العمل)
+### إعداد عينات Python (عينات Module08 وWorkshop)
 
 ```bash
 # Create and activate virtual environment
@@ -118,7 +118,7 @@ python -m venv .venv
 source .venv/bin/activate
 
 # Install Foundry Local SDK and dependencies
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 
 # Install additional dependencies for Module08 samples
 cd Module08
@@ -129,7 +129,7 @@ cd ../Workshop
 pip install -r requirements.txt
 ```
 
-### إعداد عينات Node.js (العينة 08 - تطبيق دردشة Windows)
+### إعداد عينات Node.js (العينة 08 - تطبيق الدردشة لـ Windows)
 
 ```bash
 cd Module08/samples/08
@@ -147,61 +147,76 @@ npm run dist
 
 ### إعداد Foundry Local
 
-Foundry Local مطلوب لتشغيل العينات. قم بتنزيله وتثبيته من المستودع الرسمي:
+يلزم Foundry Local لتشغيل العينات. نزّله وثبّته من المستودع الرسمي:
 
 **التثبيت:**
 - **Windows**: `winget install Microsoft.FoundryLocal`
 - **macOS**: `brew tap microsoft/foundrylocal && brew install foundrylocal`
-- **يدويًا**: قم بالتنزيل من [صفحة الإصدارات](https://github.com/microsoft/Foundry-Local/releases)
+- **يدوي**: نزّل من [صفحة الإصدارات](https://github.com/microsoft/Foundry-Local/releases)
 
 **البدء السريع:**
 ```bash
-# Run your first model (auto-downloads if needed)
-foundry model run phi-4-mini
+# Run a small model in the current Foundry Local catalog
+foundry run qwen3-0.6b
 
 # List available models
-foundry model ls
+foundry model list
 
 # Check service status
-foundry service status
+foundry server status
 ```
 
-**ملاحظة**: يقوم Foundry Local تلقائيًا باختيار أفضل نموذج مناسب لمعداتك (CUDA GPU، Qualcomm NPU، أو CPU).
+**ملاحظة**: يحدد Foundry Local تلقائيًا أفضل إصدار للنموذج بما يناسب أجهزتك (وحدة معالجة رسومات CUDA أو Qualcomm NPU أو وحدة المعالجة المركزية).
 
-## سير العمل التطويري
+### حالة التوفر العام وإرشادات واجهة API
+
+- أعلنت Microsoft عن إتاحة Foundry Local بشكل عام، لكن لا تفترض أن دورة حياة كل SDK أو أداة متماثلة. اعتبارًا من 2026-12-13، أحدث حزمة Python `foundry-local-sdk` 2.5.0 مصنّفة على أنها Alpha في PyPI؛ كما أن الحزمة الأقدم 1.2.4 مصنّفة أيضًا على أنها Alpha. استخدم الحزمة المثبّتة بالإصدار 2.5.0 لهذه العينات، لكن صف واجهة Python API بأنها Alpha إلى أن تشير بيانات الحزمة الرسمية إلى إصدار متاح بشكل عام.
+- واجهة سطر الأوامر Foundry Local في مرحلة المعاينة وفقًا لـ Microsoft Learn. أحدث إصدار من CLI هو `cli-preview-0.14.0`؛ لذا صف تعليمات CLI بأنها في مرحلة المعاينة، لا بأنها متاحة بشكل عام.
+- تستخدم أمثلة Azure السحابية في الدورة واجهة Microsoft Foundry Models v1 المتوافقة مع OpenAI والمتاحة بشكل عام. عيّن عنوان URL الأساسي إلى `<resource-endpoint>/openai/v1/`؛ ولا تضف معلمة مؤرخة `api-version` إذ لا تستخدم الدورة حاليًا `azure-ai-projects`، لذا لا تضفه كتبعية غير مستخدمة.
+- الحد الأدنى لإصدار عميل OpenAI لـ Python في بيئات الدورة هو `3.68.0`. حافظ على اتساق هذا الحد الأدنى في جميع ملفات المتطلبات وخلايا تثبيت دفاتر الملاحظات.
+
+مراجع الحالة الرسمية:
+
+- [إعلان الإتاحة العامة لـ Foundry Local](https://devblogs.microsoft.com/foundry/foundry-local-ga/)
+- [Foundry Local Python SDK على PyPI](https://pypi.org/project/foundry-local-sdk/)
+- [مرجع Foundry Local CLI](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)
+- [دورة حياة واجهة Microsoft Foundry Models v1 API](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)
+- [OpenAI Python SDK على PyPI](https://pypi.org/project/openai/)
+
+## سير عمل التطوير
 
 ### تطوير المحتوى
 
-يحتوي هذا المستودع بشكل أساسي على **محتوى تعليمي Markdown**. عند إجراء تغييرات:
+يحتوي هذا المستودع أساسًا على **محتوى تعليمي بتنسيق Markdown**. عند إجراء تغييرات:
 
-1. قم بتحرير ملفات `.md` في أدلة الوحدات المناسبة
+1. حرّر ملفات `.md` في أدلة الوحدات المناسبة
 2. اتبع أنماط التنسيق الحالية
-3. تأكد من أن أمثلة الكود دقيقة ومختبرة
-4. قم بتحديث المحتوى المترجم المقابل إذا لزم الأمر (أو دع الأتمتة تتولى ذلك)
+3. تأكد من دقة أمثلة التعليمات البرمجية واختبارها
+4. حدّث المحتوى المترجم المقابل عند الحاجة (أو اترك الأمر للأتمتة)
 
-### تطوير تطبيقات العينة
+### تطوير التطبيقات النموذجية
 
-لعينات Python في الوحدة 08 (العينات 01-07، 09-10):
+لعينات Python في Module08 (العينات 01-07 و09-10):
 ```bash
 cd Module08
 python samples/01/chat_quickstart.py "Test message"
 ```
 
-لعينات ورشة العمل Python:
+لعينات Python في Workshop:
 ```bash
 cd Workshop/samples/session01
 python chat_bootstrap.py "Test message"
 ```
 
-للعينة Electron (العينة 08):
+لعينة Electron (العينة 08):
 ```bash
 cd Module08/samples/08
 npm run dev  # Development with hot reload
 ```
 
-### اختبار تطبيقات العينة
+### اختبار التطبيقات النموذجية
 
-عينات Python لا تحتوي على اختبارات آلية ولكن يمكن التحقق منها عن طريق تشغيلها:
+لا تتضمن عينات Python اختبارات آلية، لكن يمكن التحقق منها بتشغيلها:
 ```bash
 # Test basic chat functionality
 python samples/01/chat_quickstart.py "Hello"
@@ -211,7 +226,7 @@ set MODEL=phi-4-mini
 python samples/02/openai_sdk_client.py
 ```
 
-العينة Electron تحتوي على بنية اختبار:
+تتضمن عينة Electron بنية تحتية للاختبار:
 ```bash
 cd Module08/samples/08
 npm test           # Run unit tests
@@ -221,19 +236,19 @@ npm run lint       # Check code style
 
 ## تعليمات الاختبار
 
-### التحقق من المحتوى
+### التحقق من صحة المحتوى
 
-يستخدم المستودع سير عمل ترجمة آلي. لا يتطلب اختبار يدوي للترجمات.
+يستخدم المستودع مسارات عمل آلية للترجمة. لا يلزم إجراء اختبار يدوي للترجمات.
 
-**التحقق اليدوي لتغييرات المحتوى:**
-1. معاينة عرض Markdown لملفات `.md`
-2. التحقق من أن جميع الروابط تشير إلى أهداف صحيحة
-3. اختبار أي مقتطفات كود مضمنة في الوثائق
-4. التأكد من تحميل الصور بشكل صحيح
+**التحقق اليدوي من تغييرات المحتوى:**
+1. راجع عرض Markdown بمعاينة `.md` الملفات
+2. تحقق من أن جميع الروابط تشير إلى أهداف صالحة
+3. اختبر أي مقتطفات تعليمات برمجية مضمنة في الوثائق
+4. تحقق من تحميل الصور على نحو صحيح
 
-### اختبار تطبيقات العينة
+### اختبار التطبيقات النموذجية
 
-**العينة Module08/samples/08 (تطبيق Electron) تحتوي على اختبارات شاملة:**
+**عينات/Module08/08 (تطبيق Electron) يتضمن اختبارات شاملة:**
 ```bash
 cd Module08/samples/08
 
@@ -253,7 +268,7 @@ npm run test:e2e
 npm test -- --coverage
 ```
 
-**يجب اختبار عينات Python يدويًا:**
+**ينبغي اختبار عينات Python يدويًا:**
 ```bash
 # Module08 samples
 python samples/01/chat_quickstart.py "Test prompt"
@@ -270,25 +285,25 @@ python validate_samples.py  # Validate syntax and imports
 python test_samples.py      # Run smoke tests
 ```
 
-## إرشادات نمط الكود
+## إرشادات أسلوب كتابة التعليمات البرمجية
 
 ### محتوى Markdown
 
-- استخدم تسلسل هرمي متسق للعناوين (# للعنوان، ## للأقسام الرئيسية، ### للأقسام الفرعية)
-- قم بتضمين كتل الكود مع محددات اللغة: ```python، ```bash، ```javascript
-- اتبع التنسيق الحالي للجداول، القوائم، والتأكيد
-- اجعل السطور قابلة للقراءة (استهدف ~80-100 حرفًا، ولكن ليس بشكل صارم)
-- استخدم الروابط النسبية للإشارات الداخلية
+- استخدم تسلسلاً هرميًا متسقًا للعناوين (# للعنوان، ## للأقسام الرئيسية، ### للأقسام الفرعية)
+- أدرج كتل التعليمات البرمجية مع محددات اللغة: ```python, ```bash و ```javascript
+- اتبع التنسيق الحالي للجداول والقوائم والتأكيد
+- اجعل الأسطر سهلة القراءة (استهدف ~80-100 حرف، لكن دون التقيد الصارم بذلك)
+- استخدم روابط نسبية للإشارات الداخلية
 
-### نمط كود Python
+### أسلوب كتابة تعليمات Python البرمجية
 
-- اتبع اتفاقيات PEP 8
-- استخدم تلميحات النوع حيثما كان ذلك مناسبًا
-- قم بتضمين docstrings للوظائف والفئات
-- استخدم أسماء متغيرات ذات معنى
-- اجعل الوظائف مركزة ومختصرة
+- اتبع اصطلاحات PEP 8
+- استخدم تلميحات الأنواع حيثما كان ذلك مناسبًا
+- أدرج سلاسل توثيق للدوال والفئات
+- استخدم أسماء متغيرات معبّرة
+- اجعل الدوال محددة الغرض وموجزة
 
-### نمط كود JavaScript/Node.js
+### JavaScript/أسلوب كتابة تعليمات Node.js البرمجية
 
 ```bash
 # Electron sample follows ESLint configuration
@@ -298,33 +313,33 @@ npm run lint:fix    # Auto-fix style issues
 npm run format      # Format with Prettier
 ```
 
-**الاتفاقيات الرئيسية:**
-- تم توفير تكوين ESLint في العينة 08
-- Prettier لتنسيق الكود
-- استخدم بناء الجملة الحديث ES6+
-- اتبع الأنماط الحالية في قاعدة الكود
+**الاصطلاحات الأساسية:**
+- تكوين ESLint متوفر في العينة 08
+- استخدم Prettier لتنسيق التعليمات البرمجية
+- استخدم صياغة ES6+ الحديثة
+- اتبع الأنماط الحالية في قاعدة التعليمات البرمجية
 
-## إرشادات طلب السحب
+## إرشادات طلبات السحب
 
 ### سير عمل المساهمة
 
-1. **قم بتفريع المستودع** وأنشئ فرعًا جديدًا من `main`
-2. **قم بإجراء تغييراتك** باتباع إرشادات نمط الكود
-3. **اختبر بدقة** باستخدام تعليمات الاختبار أعلاه
-4. **قم بالالتزام برسائل واضحة** باتباع تنسيق الالتزامات التقليدية
-5. **ادفع إلى تفريعك** وأنشئ طلب سحب
-6. **استجب للتعليقات** من المشرفين أثناء المراجعة
+1. **أنشئ تفرعًا للمستودع** وأنشئ فرعًا جديدًا انطلاقًا من `main`
+2. **أجرِ تغييراتك** باتباع إرشادات أسلوب كتابة التعليمات البرمجية
+3. **اختبرها بدقة** وفقًا لتعليمات الاختبار أعلاه
+4. **أرسل التغييرات برسائل واضحة** باتباع تنسيق Conventional Commits
+5. **ادفع التغييرات إلى تفرعك** وأنشئ طلب سحب
+6. **استجب للملاحظات** الواردة من القائمين على الصيانة أثناء المراجعة
 
-### اتفاقية تسمية الفروع
+### اصطلاح تسمية الفروع
 
-- `feature/<module>-<description>` - للميزات الجديدة أو المحتوى
+- `feature/<module>-<description>` - للميزات أو المحتوى الجديد
 - `fix/<module>-<description>` - لإصلاح الأخطاء
-- `docs/<description>` - لتحسين الوثائق
-- `refactor/<description>` - لإعادة هيكلة الكود
+- `docs/<description>` - لتحسينات الوثائق
+- `refactor/<description>` - لإعادة هيكلة التعليمات البرمجية
 
-### تنسيق رسالة الالتزام
+### تنسيق رسائل الإيداع
 
-اتبع [الالتزامات التقليدية](https://www.conventionalcommits.org/):
+اتبع [Conventional Commits](https://www.conventionalcommits.org/):
 
 ```
 <type>(<scope>): <description>
@@ -345,56 +360,56 @@ fix(samples/08): resolve Electron build issue
 ```
 [ModuleXX] Brief description of change
 ```
-or
+أو
 ```
 [Module08/samples/XX] Description for sample changes
 ```
 
-### قواعد السلوك
+### مدونة قواعد السلوك
 
-يجب على جميع المساهمين اتباع [قواعد السلوك مفتوحة المصدر من Microsoft](https://opensource.microsoft.com/codeofconduct/). يرجى مراجعة [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) قبل المساهمة.
+يجب على جميع المساهمين الالتزام بـ [مدونة قواعد السلوك للمصدر المفتوح من Microsoft](https://opensource.microsoft.com/codeofconduct/). يُرجى مراجعة [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) قبل المساهمة.
 
-### قبل التقديم
+### قبل الإرسال
 
 **لتغييرات المحتوى:**
-- معاينة جميع ملفات Markdown المعدلة
-- التحقق من الروابط والصور
-- التحقق من الأخطاء الإملائية والنحوية
+- عاين جميع ملفات Markdown المعدّلة
+- تحقق من عمل الروابط والصور
+- تحقق من الأخطاء الإملائية والنحوية
 
-**لتغييرات كود العينة (Module08/samples/08):**
+**لتغييرات التعليمات البرمجية للعينات (عينات/Module08/08):**
 ```bash
 npm run lint
 npm test
 ```
 
 **لتغييرات عينات Python:**
-- اختبار تشغيل العينة بنجاح
-- التحقق من عمل معالجة الأخطاء
-- التحقق من التوافق مع Foundry Local
+- اختبر تشغيل العينة بنجاح
+- تحقق من عمل معالجة الأخطاء
+- تحقق من التوافق مع Foundry Local
 
 ### عملية المراجعة
 
-- يتم مراجعة تغييرات المحتوى التعليمي من حيث الدقة والوضوح
-- يتم اختبار عينات الكود من حيث الوظائف
-- يتم التعامل مع تحديثات الترجمة تلقائيًا بواسطة GitHub Actions
+- تُراجع تغييرات المحتوى التعليمي للتحقق من دقتها ووضوحها
+- تُختبر العينات البرمجية للتحقق من وظائفها
+- تُعالج تحديثات الترجمة تلقائيًا بواسطة GitHub Actions
 
 ## نظام الترجمة
 
-**هام:** يستخدم هذا المستودع ترجمة آلية عبر GitHub Actions.
+**مهم:** يستخدم هذا المستودع الترجمة الآلية عبر GitHub Actions.
 
-- توجد الترجمات في دليل `/translations/` (50+ لغة)
-- يتم تشغيلها تلقائيًا عبر سير العمل `co-op-translator.yml`
-- **لا تقم بتحرير ملفات الترجمة يدويًا** - سيتم الكتابة فوقها
-- قم بتحرير ملفات المصدر الإنجليزية فقط في الدليل الجذر وأدلة الوحدات
-- يتم إنشاء الترجمات تلقائيًا عند الدفع إلى الفرع `main`
+- توجد الترجمات في دليل `/translations/` الترجمات (أكثر من 50 لغة)
+- تتم آليًا عبر مسار العمل `co-op-translator.yml` سير العمل
+- **لا تحرّر ملفات الترجمة يدويًا** - فستُستبدل
+- حرّر فقط ملفات المصدر الإنجليزية في الدليل الجذر وأدلة الوحدات
+- تُنشأ الترجمات تلقائيًا عند الدفع إلى الفرع `main` الفرع
 
 ## تكامل Foundry Local
 
-تتطلب معظم عينات الوحدة 08 تشغيل Microsoft Foundry Local.
+تتطلب معظم عينات Module08 تشغيل Microsoft Foundry Local.
 
 ### التثبيت والإعداد
 
-**تثبيت Foundry Local:**
+**ثبّت Foundry Local:**
 ```bash
 # Windows
 winget install Microsoft.FoundryLocal
@@ -404,93 +419,97 @@ brew tap microsoft/foundrylocal
 brew install foundrylocal
 ```
 
-**تثبيت Python SDK:**
+**ثبّت Python SDK:**
 ```bash
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 ### بدء تشغيل Foundry Local
 ```bash
-# Start service and run a model (auto-downloads if needed)
-foundry model run phi-3.5-mini
-
-# Or use model aliases for automatic hardware optimization
-foundry model run phi-4-mini
-foundry model run qwen2.5-0.5b
-foundry model run qwen2.5-coder-0.5b
+# Start the runtime and run a small model from the current catalog
+foundry run qwen3-0.6b
 
 # Check service status
-foundry service status
+foundry server status
 
 # List available models
-foundry model ls
+foundry model list
 ```
 
 ### استخدام SDK (Python)
 ```python
-from foundry_local import FoundryLocalManager
-import openai
-
-# Use model alias for automatic hardware optimization
-alias = "phi-4-mini"
-
-# Create manager (auto-starts service and loads model)
-manager = FoundryLocalManager(alias)
-
-# Configure OpenAI client for local Foundry service
-client = openai.OpenAI(
-    base_url=manager.endpoint,
-    api_key=manager.api_key
+from foundry_local_sdk import (
+    ChatSession,
+    Configuration,
+    FoundryLocalManager,
+    MessageItem,
+    Request,
+    TextItem,
 )
 
-# Use the model
-response = client.chat.completions.create(
-    model=manager.get_model_info(alias).id,
-    messages=[{"role": "user", "content": "Hello!"}]
-)
+FoundryLocalManager.initialize(Configuration(app_name="EdgeAIForBeginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+if model is None:
+    raise RuntimeError("The qwen3-0.6b alias is not available in this catalog.")
+model.download()
+model.load()
+
+with ChatSession(model) as session:
+    with Request().add_item(MessageItem.user("Hello!")) as request:
+        with session.process_request(request) as response:
+            for item in response:
+                if isinstance(item, TextItem):
+                    print(item.text)
+
+model.unload()
+manager.close()
 ```
 
 ### التحقق من Foundry Local
 ```bash
 # Service status and endpoint
-foundry service status
+foundry server status
 
-# List loaded models (REST API)
-curl http://localhost:<port>/v1/models
+# List loaded models (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 
-# Note: Port is displayed when running 'foundry service status'
+# Note: Port is displayed when running 'foundry server status'
 ```
 
 ### متغيرات البيئة للعينات
 
-تستخدم معظم العينات هذه المتغيرات البيئية:
+تستخدم معظم العينات متغيرات البيئة التالية:
 ```bash
 # Foundry Local configuration
-# Note: The SDK (FoundryLocalManager) automatically detects endpoint
-set MODEL=phi-4-mini  # or phi-3.5-mini, qwen2.5-0.5b, qwen2.5-coder-0.5b
-set API_KEY=            # Not required for local usage
+# Model alias used by the local samples
+set MODEL=qwen3-0.6b
+# The in-process SDK does not require an API key. HTTP samples may use a
+# placeholder key when they explicitly start the optional local web service.
+set API_KEY=none
 
-# Manual endpoint (if not using SDK)
-# Port is shown via 'foundry service status'
-set BASE_URL=http://localhost:<port>
+# Optional HTTP endpoint (only for samples using the web service).
+# Replace PORT with the port reported by the running service.
+set BASE_URL=http://localhost:PORT
 
-# For Azure OpenAI fallback (optional)
-set AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
-set AZURE_OPENAI_API_KEY=your-api-key
-set AZURE_OPENAI_API_VERSION=2024-08-01-preview
+# Microsoft Foundry project clients use this endpoint with Microsoft Entra ID.
+set FOUNDRY_PROJECT_ENDPOINT=https://your-resource.services.ai.azure.com/api/projects/your-project
+
+# OpenAI-compatible Microsoft Foundry endpoints accept a key or bearer token.
+set AZURE_INFERENCE_CREDENTIAL=your-key-or-token
 ```
 
-**ملاحظة**: عند استخدام `FoundryLocalManager`، يقوم SDK تلقائيًا بمعالجة اكتشاف الخدمة وتحميل النموذج. تضمن أسماء النماذج المستعارة (مثل `phi-3.5-mini`) اختيار أفضل نموذج مناسب لمعداتك.
+**ملاحظة**: يشغّل Foundry Local SDK 2.5.0 الاستدلال ضمن العملية افتراضيًا. يجب على العينات التي تستخدم HTTP المتوافق مع OpenAI بدء خدمة الويب الاختيارية صراحةً واستخدام عنوان URL الذي تعرضه. تعتمد الأسماء البديلة في الكتالوج والإصدارات المتاحة على الأجهزة وقد تتغير بمرور الوقت. حزمة Python مصنّفة Alpha؛ أما CLI ففي مرحلة المعاينة.
 
-## البناء والنشر
+## الإنشاء والنشر
 
 ### نشر المحتوى
 
-هذا المستودع هو في الأساس وثائق - لا توجد عملية بناء مطلوبة للمحتوى.
+هذا المستودع عبارة أساسًا عن وثائق، لذا لا يلزم إجراء عملية إنشاء للمحتوى.
 
-### بناء تطبيقات العينة
+### إنشاء التطبيقات النموذجية
 
-**تطبيق Electron (Module08/samples/08):**
+**تطبيق Electron (عينات/Module08/08):**
 ```bash
 cd Module08/samples/08
 
@@ -508,38 +527,38 @@ npm run pack
 ```
 
 **عينات Python:**
-لا توجد عملية بناء - يتم تشغيل العينات مباشرة باستخدام مترجم Python.
+لا توجد عملية إنشاء؛ تُشغّل العينات مباشرةً باستخدام مفسر Python.
 
-## المشاكل الشائعة واستكشاف الأخطاء وإصلاحها
+## المشكلات الشائعة واستكشاف الأخطاء وإصلاحها
 
-> **نصيحة**: تحقق من [مشاكل GitHub](https://github.com/microsoft/edgeai-for-beginners/issues) للحصول على المشاكل والحلول المعروفة.
+> **تلميح**: راجع [مشكلات GitHub](https://github.com/microsoft/edgeai-for-beginners/issues) للاطلاع على المشكلات والحلول المعروفة.
 
-### المشاكل الحرجة (المعوقة)
+### المشكلات الحرجة (مانعة)
 
-#### Foundry Local لا يعمل
-**المشكلة:** تفشل العينات مع أخطاء الاتصال
+#### Foundry Local غير قيد التشغيل
+**المشكلة:** تفشل العينات بسبب أخطاء في الاتصال
 
 **الحل:**
 ```bash
 # Check if service is running
-foundry service status
+foundry server status
 
 # Start service with a model
-foundry model run phi-4-mini
+foundry run qwen3-0.6b
 
 # Or explicitly start service
-foundry service start
+foundry server start
 
 # List loaded models
-foundry model ls
+foundry model list
 
-# Verify via REST API (port shown in 'foundry service status')
-curl http://localhost:<port>/v1/models
+# Verify via REST API (replace PORT with the value shown by server status)
+curl http://localhost:PORT/v1/models
 ```
 
-### المشاكل الشائعة (المتوسطة)
+### المشكلات الشائعة (متوسطة)
 
-#### مشاكل بيئة Python الافتراضية
+#### مشكلات البيئة الافتراضية لـ Python
 **المشكلة:** أخطاء استيراد الوحدات
 
 **الحل:**
@@ -554,8 +573,8 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-#### مشاكل بناء Electron
-**المشكلة:** فشل npm install أو البناء
+#### مشكلات إنشاء Electron
+**المشكلة:** إخفاقات npm install أو الإنشاء
 
 **الحل:**
 ```bash
@@ -566,134 +585,136 @@ rm -rf node_modules package-lock.json
 npm install
 ```
 
-### مشاكل سير العمل (البسيطة)
+### مشكلات سير العمل (طفيفة)
 
-#### تعارضات سير عمل الترجمة
-**المشكلة:** تعارض طلبات الترجمة مع تغييراتك
+#### تعارضات مسار عمل الترجمة
+**المشكلة:** يتعارض طلب سحب الترجمة مع تغييراتك
 
 **الحل:**
-- قم بتحرير ملفات المصدر الإنجليزية فقط
-- دع سير عمل الترجمة الآلي يتولى الترجمة
-- إذا حدثت تعارضات، قم بدمج `main` في فرعك بعد دمج الترجمات
+- حرّر ملفات المصدر الإنجليزية فقط
+- اترك لمسار عمل الترجمة الآلي مهمة معالجة الترجمات
+- إذا حدثت تعارضات، فادمج `main` في فرعك بعد دمج الترجمات
 
-#### فشل تنزيل النموذج
-**المشكلة:** يفشل Foundry Local في تنزيل النماذج
+#### إخفاقات تنزيل النماذج
+**المشكلة:** يتعذر على Foundry Local تنزيل النماذج
 
 **الحل:**
 ```bash
 # Check internet connectivity
 # Clear model cache and retry
-foundry model remove <model-alias>
-foundry model run <model-alias>
+foundry cache remove <model-alias>
+foundry run <model-alias>
 
 # Check available disk space (models can be 2-16GB)
 # Verify firewall settings allow downloads
 ```
 
-## الموارد الإضافية
+## مصادر إضافية
 
-### مسارات التعلم
-- **مسار المبتدئين:** الوحدات 01-02 (7-9 ساعات)
-- **مسار المتوسطين:** الوحدات 03-04 (9-11 ساعات)
-- **مسار المتقدمين:** الوحدات 05-07 (12-15 ساعات)
+### مسارات التعلّم
+- **مسار المبتدئين:** الوحدتان 01-02 (7-9 ساعات)
+- **مسار المستوى المتوسط:** الوحدتان 03-04 (9-11 ساعة)
+- **مسار المتقدمين:** الوحدات 05-07 (12-15 ساعة)
 - **مسار الخبراء:** الوحدة 08 (8-10 ساعات)
-- **ورشة العمل العملية:** مواد الورشة (6-8 ساعات)
+- **ورشة تطبيقية:** مواد ورشة العمل (6-8 ساعات)
 
-### محتوى الوحدات الرئيسية
-- **Module01:** أساسيات EdgeAI ودراسات الحالة الواقعية
-- **Module02:** عائلات نماذج اللغة الصغيرة (SLM) والهياكل
+### محتوى الوحدات الأساسية
+- **Module01:** أساسيات الذكاء الاصطناعي الطرفي ودراسات حالة واقعية
+- **Module02:** نماذج اللغة الصغيرة (SLM) والعائلات والبنى
 - **Module03:** استراتيجيات النشر المحلي والسحابي
-- **Module04:** تحسين النماذج باستخدام أطر متعددة (Llama.cpp، Microsoft Olive، OpenVINO، Qualcomm QNN، Apple MLX)
-- **Module05:** SLMOps - عمليات الإنتاج
-- **Module06:** وكلاء الذكاء الاصطناعي واستدعاء الوظائف
-- **Module07:** تنفيذات خاصة بالمنصات
-- **Module08:** أدوات Foundry Local مع 10 عينات شاملة
+- **Module04:** تحسين النماذج باستخدام أطر عمل متعددة (Llama.cpp، Microsoft Olive، OpenVINO، Qualcomm QNN، Apple MLX)
+- **Module05:** عمليات SLMOps - التشغيل في بيئة الإنتاج
+- **Module06:** وكلاء الذكاء الاصطناعي واستدعاء الدوال
+- **Module07:** التنفيذات الخاصة بالمنصات
+- **Module08:** مجموعة أدوات Foundry Local مع 10 نماذج شاملة
 
-### الاعتماديات الخارجية
-- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - تشغيل نماذج الذكاء الاصطناعي محليًا مع واجهة API متوافقة مع OpenAI
-  - [الوثائق](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-  - [Python SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/python)
-  - [JavaScript SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/javascript)
-- [Llama.cpp](https://github.com/ggml-org/llama.cpp) - إطار تحسين
-- [Microsoft Olive](https://microsoft.github.io/Olive/) - مجموعة أدوات تحسين النماذج
-- [OpenVINO](https://docs.openvino.ai/) - مجموعة أدوات تحسين Intel
+### التبعيات الخارجية
+- [Microsoft Foundry Local](https://github.com/microsoft/Foundry-Local) - بيئة تشغيل نماذج ذكاء اصطناعي محلية بواجهة برمجة تطبيقات متوافقة مع OpenAI
+  - [التوثيق](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
+  - [حزمة Python SDK 2.5.0](https://github.com/microsoft/Foundry-Local/blob/releases/rel-2.5.0/sdk_v2/python/README.md)
+  - [حزمة JavaScript SDK](https://github.com/microsoft/Foundry-Local/tree/main/sdk/javascript)
+- [Llama.cpp](https://github.com/ggml-org/llama.cpp) - إطار عمل للتحسين
+- [Microsoft Olive](https://microsoft.github.io/Olive/) - مجموعة أدوات لتحسين النماذج
+- [OpenVINO](https://docs.openvino.ai/) - مجموعة أدوات التحسين من Intel
 
 ## ملاحظات خاصة بالمشروع
 
-### تطبيقات العينة للوحدة 08
+### تطبيقات النماذج في Module08
 
-يتضمن المستودع 10 تطبيقات عينة شاملة:
+يتضمن المستودع 10 تطبيقات نموذجية شاملة:
 
 1. **01-REST Chat Quickstart** - تكامل أساسي مع OpenAI SDK
-2. **02-OpenAI SDK Integration** - ميزات متقدمة لـ SDK
+2. **02-OpenAI SDK Integration** - ميزات متقدمة لحزمة SDK
 3. **03-Model Discovery & Benchmarking** - أدوات مقارنة النماذج
-4. **04-Chainlit RAG Application** - توليد معزز بالاسترجاع
-5. **05-Multi-Agent Orchestration** - تنسيق الوكلاء الأساسي
-6. **06-Models-as-Tools Router** - توجيه النماذج الذكي
-7. **07-Direct API Client** - تكامل API منخفض المستوى
-8. **08-Windows 11 Chat App** - تطبيق سطح مكتب Electron أصلي
-9. **09-Advanced Multi-Agent System** - تنسيق وكلاء معقد
-10. **إطار أدوات Foundry** - تكامل LangChain/Semantic Kernel
+4. **04-Chainlit RAG Application** - التوليد المعزز بالاسترجاع
+5. **05-Multi-Agent Orchestration** - تنسيق أساسي للوكلاء
+6. **06-Models-as-Tools Router** - توجيه ذكي للنماذج
+7. **07-Direct API Client** - تكامل منخفض المستوى مع واجهة برمجة التطبيقات
+8. **08-Windows 11 Chat App** - تطبيق سطح مكتب أصلي باستخدام Electron
+9. **09-Advanced Multi-Agent System** - تنسيق معقد للوكلاء
+10. **10-Foundry Tools Framework** - LangChain/التكامل مع Semantic Kernel
 
-### تطبيقات ورش العمل النموذجية
+### تطبيقات نماذج ورشة العمل
 
 تتضمن ورشة العمل 6 جلسات متدرجة مع تطبيقات عملية:
 
-1. **الجلسة 01** - إعداد الدردشة مع تكامل Foundry Local
-2. **الجلسة 02** - خط أنابيب RAG والتقييم باستخدام RAGAS
+1. **الجلسة 01** - إعداد الدردشة الأولي مع تكامل Foundry Local
+2. **الجلسة 02** - مسار RAG وتقييمه باستخدام RAGAS
 3. **الجلسة 03** - قياس أداء النماذج مفتوحة المصدر
-4. **الجلسة 04** - مقارنة النماذج واختيار الأنسب
-5. **الجلسة 05** - أنظمة تنسيق متعددة الوكلاء
-6. **الجلسة 06** - توجيه النماذج وإدارة خطوط الأنابيب
+4. **الجلسة 04** - مقارنة النماذج واختيارها
+5. **الجلسة 05** - أنظمة تنسيق الوكلاء المتعددين
+6. **الجلسة 06** - توجيه النماذج وإدارة مسارات المعالجة
 
-كل نموذج يوضح جوانب مختلفة من تطوير الذكاء الاصطناعي الطرفي باستخدام Foundry Local.
+يوضح كل نموذج جوانب مختلفة من تطوير الذكاء الاصطناعي الطرفي باستخدام Foundry Local.
 
 ### اعتبارات الأداء
 
-- تم تحسين SLMs للنشر الطرفي (2-16 جيجابايت من ذاكرة الوصول العشوائي)
-- يوفر الاستدلال المحلي أوقات استجابة تتراوح بين 50-500 مللي ثانية
-- تقنيات التكميم تحقق تقليل الحجم بنسبة 75% مع الاحتفاظ بنسبة 85% من الأداء
-- قدرات المحادثة في الوقت الفعلي باستخدام النماذج المحلية
+- تُحسَّن نماذج SLM للنشر على الأجهزة الطرفية (ذاكرة وصول عشوائي بسعة 2–16 غيغابايت)
+- يوفر الاستدلال المحلي أوقات استجابة تتراوح بين 50 و500 مللي ثانية
+- تُحقق تقنيات التكميم خفضًا في الحجم بنسبة 75% مع الاحتفاظ بنسبة 85% من الأداء
+- إمكانات محادثة فورية باستخدام النماذج المحلية
 
-### الأمن والخصوصية
+### الأمان والخصوصية
 
-- تتم جميع المعالجة محليًا - لا يتم إرسال البيانات إلى السحابة
-- مناسب للتطبيقات الحساسة للخصوصية (الرعاية الصحية، المالية)
+- تتم جميع عمليات المعالجة محليًا - ولا تُرسل أي بيانات إلى السحابة
+- مناسب للتطبيقات الحساسة للخصوصية (الرعاية الصحية، والتمويل)
 - يلبي متطلبات سيادة البيانات
 - يعمل Foundry Local بالكامل على الأجهزة المحلية
 
 ## الحصول على المساعدة
 
-### الوثائق
+### التوثيق
 
-- **الملف الرئيسي README**: [README.md](README.md) - نظرة عامة على المستودع ومسارات التعلم
+- **ملف README الرئيسي**: [README.md](README.md) - نظرة عامة على المستودع ومسارات التعلم
 - **دليل الدراسة**: [STUDY_GUIDE.md](STUDY_GUIDE.md) - موارد التعلم والجدول الزمني
 - **الدعم**: [SUPPORT.md](SUPPORT.md) - كيفية الحصول على المساعدة
 - **الأمان**: [SECURITY.md](SECURITY.md) - الإبلاغ عن مشكلات الأمان
 
 ### دعم المجتمع
 
-- **مشكلات GitHub**: [الإبلاغ عن الأخطاء أو طلب الميزات](https://github.com/microsoft/edgeai-for-beginners/issues)
+- **مشكلات GitHub**: [الإبلاغ عن الأخطاء أو طلب ميزات](https://github.com/microsoft/edgeai-for-beginners/issues)
 - **مناقشات GitHub**: [طرح الأسئلة ومشاركة الأفكار](https://github.com/microsoft/edgeai-for-beginners/discussions)
-- **مشكلات Foundry Local**: [مشكلات تقنية مع Foundry Local](https://github.com/microsoft/Foundry-Local/issues)
+- **مشكلات Foundry Local**: [المشكلات التقنية المتعلقة بـ Foundry Local](https://github.com/microsoft/Foundry-Local/issues)
 
-### الاتصال
+### جهات الاتصال
 
-- **المشرفون**: انظر [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
-- **مشكلات الأمان**: اتبع الإبلاغ المسؤول في [SECURITY.md](SECURITY.md)
+- **المشرفون**: راجع [CODEOWNERS](https://github.com/microsoft/edgeai-for-beginners/blob/main/.github/CODEOWNERS)
+- **مشكلات الأمان**: اتبع إجراءات الإفصاح المسؤول الواردة في [SECURITY.md](SECURITY.md)
 - **دعم Microsoft**: للحصول على دعم المؤسسات، تواصل مع خدمة عملاء Microsoft
 
 ### موارد إضافية
 
 - **Microsoft Learn**: [مسارات تعلم الذكاء الاصطناعي وتعلم الآلة](https://learn.microsoft.com/training/browse/?products=ai-services)
 - **وثائق Foundry Local**: [الوثائق الرسمية](https://github.com/microsoft/Foundry-Local/blob/main/docs/README.md)
-- **نماذج المجتمع**: تحقق من [مناقشات GitHub](https://github.com/microsoft/edgeai-for-beginners/discussions) للحصول على مساهمات المجتمع
+- **نماذج المجتمع**: راجع [مناقشات GitHub](https://github.com/microsoft/edgeai-for-beginners/discussions) للاطلاع على مساهمات المجتمع
 
 ---
 
-**هذا مستودع تعليمي يركز على تعليم تطوير الذكاء الاصطناعي الطرفي. النمط الأساسي للمساهمة هو تحسين المحتوى التعليمي وإضافة/تعزيز التطبيقات النموذجية التي توضح مفاهيم الذكاء الاصطناعي الطرفي.**
+**هذا مستودع تعليمي يركز على تدريس تطوير الذكاء الاصطناعي الطرفي. ويتمثل نمط المساهمة الأساسي في تحسين المحتوى التعليمي وإضافة/وتعزيز تطبيقات النماذج التي تعرض مفاهيم الذكاء الاصطناعي الطرفي.**
 
 ---
 
-**إخلاء المسؤولية**:  
-تم ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى لتحقيق الدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي. للحصول على معلومات حاسمة، يُوصى بالترجمة البشرية الاحترافية. نحن غير مسؤولين عن أي سوء فهم أو تفسير خاطئ ينشأ عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**تنويه**:
+تمت ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى للدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي والمعتمد. للمعلومات الهامة، يُنصح بالاستعانة بترجمة بشرية محترفة. نحن غير مسؤولين عن أي سوء فهم أو تفسير ناتج عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

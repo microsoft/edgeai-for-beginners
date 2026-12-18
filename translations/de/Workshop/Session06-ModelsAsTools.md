@@ -1,21 +1,21 @@
-# Sitzung 6: Foundry Local – Modelle als Werkzeuge
+# Sitzung 6: Foundry Local – Modelle als Tools
 
 ## Zusammenfassung
 
-Behandeln Sie Modelle als zusammensetzbare Werkzeuge innerhalb einer lokalen KI-Betriebsschicht. Diese Sitzung zeigt, wie man mehrere spezialisierte SLM/LLM-Aufrufe verknüpft, Aufgaben gezielt weiterleitet und eine einheitliche SDK-Oberfläche für Anwendungen bereitstellt. Sie werden einen leichtgewichtigen Modell-Router + Aufgabenplaner erstellen, ihn in ein App-Skript integrieren und den Skalierungspfad zu Azure AI Foundry für Produktionslasten skizzieren.
+Betrachten Sie Modelle als kombinierbare Tools innerhalb einer lokalen KI-Betriebsschicht. In dieser Sitzung erfahren Sie, wie Sie mehrere spezialisierte SLM-/und LLM-Aufrufe verketten, Aufgaben gezielt weiterleiten und Anwendungen eine einheitliche SDK-Schnittstelle bereitstellen. Sie erstellen einen schlanken Modell-Router mit Aufgabenplaner, integrieren ihn in ein App-Skript und skizzieren den Skalierungspfad zu Azure AI Foundry für Produktions-Workloads.
 
 ## Lernziele
 
-- **Konzeptualisieren** von Modellen als atomare Werkzeuge mit definierten Fähigkeiten
-- **Weiterleiten** von Anfragen basierend auf Absicht / heuristischer Bewertung
-- **Verknüpfen** von Ausgaben über mehrstufige Aufgaben (zerlegen → lösen → verfeinern)
+- **Konzeptualisieren** Modelle als atomare Tools mit deklarierten Fähigkeiten
+- **Weiterleiten** von Anfragen anhand der Absicht / und heuristischer Bewertung
+- **Verketten** von Ausgaben über mehrstufige Aufgaben hinweg (zerlegen → lösen → verfeinern)
 - **Integrieren** einer einheitlichen Client-API für nachgelagerte Anwendungen
-- **Skalieren** des Designs in die Cloud (gleicher OpenAI-kompatibler Vertrag)
+- **Skalierungs-** design für die Cloud (derselbe OpenAI-kompatible Vertrag)
 
 ## Voraussetzungen
 
 - Sitzungen 1–5 abgeschlossen
-- Mehrere lokale Modelle zwischengespeichert (z. B. `phi-4-mini`, `deepseek-coder-1.3b`, `qwen2.5-0.5b`)
+- Mehrere lokale Modelle im Cache (z. B. `phi-4-mini`, `qwen2.5-coder-0.5b`, `qwen2.5-0.5b`)
 
 ### Plattformübergreifender Umgebungs-Schnipsel
 
@@ -24,7 +24,7 @@ Windows PowerShell:
 py -m venv .venv
  .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
 macOS / Linux:
@@ -32,20 +32,19 @@ macOS / Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install foundry-local-sdk openai
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0"
 ```
 
-Remote-/VM-Dienstzugriff von macOS:
+Remote-/Zugriff auf den VM-Dienst von macOS aus:
 ```bash
-export FOUNDRY_LOCAL_ENDPOINT=http://<windows-host>:5273/v1
+export FOUNDRY_LOCAL_ENDPOINT=https://<windows-host>:<port>/v1
 ```
 
+## Demo-Ablauf (30 Min.)
 
-## Demo-Ablauf (30 Minuten)
+### 1. Deklaration der Tool-Fähigkeiten (5 Min.)
 
-### 1. Erklärung der Werkzeugfähigkeiten (5 Minuten)
-
-Erstellen Sie `samples/06-tools/models_catalog.py`:
+Erstellen `samples/06-tools/models_catalog.py`:
 
 ```python
 CATALOG = {
@@ -53,7 +52,7 @@ CATALOG = {
     "capabilities": ["general", "reasoning", "summarize"],
     "priority": 2
   },
-  "deepseek-coder-1.3b": {
+  "qwen2.5-coder-0.5b": {
     "capabilities": ["code", "refactor", "explain_code"],
     "priority": 1
   },
@@ -64,10 +63,9 @@ CATALOG = {
 }
 ```
 
+### 2. Erkennung und Weiterleitung nach Absicht (8 Min.)
 
-### 2. Absichtserkennung & Weiterleitung (8 Minuten)
-
-Erstellen Sie `samples/06-tools/router.py`:
+Erstellen `samples/06-tools/router.py`:
 
 ```python
 #!/usr/bin/env python3
@@ -76,7 +74,7 @@ from openai import OpenAI
 from models_catalog import CATALOG
 import re
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 INTENT_RULES = [
   (re.compile(r"code|function|refactor|bug|optimi", re.I), "code"),
@@ -104,13 +102,26 @@ def select_model(intent: str) -> str:
 def run(prompt: str):
     intent = detect_intent(prompt)
     model = select_model(intent)
+    messages = [{"role": "user", "content": prompt}]
+    max_tokens = 400
+    if "qwen3" in model.casefold():
+        # Ask Qwen3 for a direct answer and leave room for visible text.
+        messages[0]["content"] += "\n/no_think"
+        max_tokens = max(max_tokens, 512)
+
     resp = client.chat.completions.create(
         model=model,
-        messages=[{"role": "user", "content": prompt}],
-        max_tokens=400,
+        messages=messages,
+        max_tokens=max_tokens,
         temperature=0.5
     )
-    return {"intent": intent, "model": model, "output": resp.choices[0].message.content}
+    choice = resp.choices[0]
+    output = choice.message.content or ""
+    if choice.finish_reason == "length":
+        print("[WARN] The response may be incomplete because it reached its output limit.")
+    elif not output.strip():
+        print("[WARN] The model returned no visible answer.")
+    return {"intent": intent, "model": model, "output": output}
 
 if __name__ == "__main__":
     tests = [
@@ -123,10 +134,9 @@ if __name__ == "__main__":
         print(f"Prompt: {t}\nModel: {r['model']} (intent={r['intent']})\nOutput: {r['output'][:160]}...\n")
 ```
 
+### 3. Verkettung mehrstufiger Aufgaben (7 Min.)
 
-### 3. Mehrstufige Aufgabenverknüpfung (7 Minuten)
-
-Erstellen Sie `samples/06-tools/pipeline.py`:
+Erstellen `samples/06-tools/pipeline.py`:
 
 ```python
 #!/usr/bin/env python3
@@ -134,7 +144,7 @@ Erstellen Sie `samples/06-tools/pipeline.py`:
 from openai import OpenAI
 from router import detect_intent, select_model
 
-client = OpenAI(base_url="http://localhost:5273/v1", api_key="not-needed")
+client = OpenAI(base_url="http://localhost:<port>/v1", api_key="not-needed")
 
 def chat(model, content, temp=0.4):
     r = client.chat.completions.create(
@@ -166,76 +176,74 @@ if __name__ == '__main__':
     print("FINAL:\n", result['final'][:400])
 ```
 
-
-### 4. Starter-Projekt: Anpassung von `06-models-as-tools` (5 Minuten)
+### 4. Starterprojekt: Anpassen `06-models-as-tools` (5 Min.)
 
 Verbesserungen:
-- Unterstützung für Streaming-Token hinzufügen (progressive UI-Aktualisierung)
-- Vertrauensbewertung hinzufügen: lexikalische Übereinstimmung oder Prompt-Richtlinie
-- Trace-JSON exportieren (Absicht → Modell → Latenz → Token-Nutzung)
-- Cache-Wiederverwendung für wiederholte Teilaufgaben implementieren
+- Streaming von Tokens hinzufügen (schrittweise UI-Aktualisierung)
+- Konfidenzbewertung hinzufügen: lexikalische Überschneidung oder Prompt-Rubrik
+- Trace als JSON exportieren (Absicht → Modell → Latenz → Tokenverbrauch)
+- Cache-Wiederverwendung für wiederholte Teilschritte implementieren
 
-### 5. Skalierungspfad zu Azure (5 Minuten)
+### 5. Skalierungspfad zu Azure (5 Min.)
 
 | Ebene | Lokal (Foundry) | Cloud (Azure AI Foundry) | Übergangsstrategie |
 |-------|-----------------|--------------------------|---------------------|
-| Weiterleitung | Heuristische Python | Dauerhafter Microservice | API containerisieren & bereitstellen |
-| Modelle | SLMs zwischengespeichert | Verwaltete Bereitstellungen | Lokale Namen auf Bereitstellungs-IDs abbilden |
-| Beobachtbarkeit | CLI-Statistiken/manuell | Zentrales Logging & Metriken | Strukturierte Trace-Ereignisse hinzufügen |
+| Weiterleitung | Heuristik in Python | Dauerhafter Microservice | Als Container bereitstellen und API deployen |
+| Modelle | SLMs im Cache | Verwaltete Bereitstellungen | Lokale Namen Bereitstellungs-IDs zuordnen |
+| Beobachtbarkeit | CLI-Statistiken/manuell | Zentrale Protokollierung und Metriken | Strukturierte Trace-Ereignisse hinzufügen |
 | Sicherheit | Nur lokaler Host | Azure-Authentifizierung / Netzwerk | Key Vault für Geheimnisse einführen |
-| Kosten | Geräte-Ressourcen | Verbrauchsabrechnung | Budget-Schutzmaßnahmen hinzufügen |
+| Kosten | Geräteressourcen | Nutzungsabhängige Abrechnung | Budgetgrenzen hinzufügen |
 
-## Validierungs-Checkliste
+## Validierungscheckliste
 
 ```powershell
-foundry model run phi-4-mini
-foundry model run deepseek-coder-1.3b
+foundry run phi-4-mini
+foundry run qwen2.5-coder-0.5b
 python samples/06-tools/router.py
 python samples/06-tools/pipeline.py
 ```
 
-Erwarten Sie eine absichtsbasierte Modellauswahl und eine abschließend verfeinerte Ausgabe.
+Erwarten Sie eine Modellauswahl anhand der Absicht und eine abschließend verfeinerte Ausgabe.
 
 ## Fehlerbehebung
 
 | Problem | Ursache | Lösung |
-|---------|---------|--------|
-| Alle Aufgaben werden an dasselbe Modell weitergeleitet | Schwache Regeln | INTENT_RULES-Regelsatz erweitern |
-| Pipeline scheitert mitten im Schritt | Fehlendes Modell geladen | Führen Sie `foundry model run <model>` aus |
-| Niedrige Kohäsion der Ausgabe | Keine Verfeinerungsphase | Zusammenfassungs-/Validierungsschritt hinzufügen |
+|---------|-------|-----|
+| Alle Aufgaben werden an dasselbe Modell weitergeleitet | Zu schwache Regeln | Regex-Satz INTENT_RULES erweitern |
+| Pipeline schlägt mitten in einem Schritt fehl | Modell nicht geladen | Ausführen `foundry run <model>` |
+| Geringer Zusammenhalt der Ausgabe | Keine Verfeinerungsphase | Zusammenfassung/und Validierungsschritt hinzufügen |
 
 ## Referenzen
 
 - Foundry Local SDK: https://github.com/microsoft/Foundry-Local/tree/main/sdk/python
 - Azure AI Foundry-Dokumentation: https://learn.microsoft.com/azure/ai-foundry
-- Prompt-Qualitätsmuster: Siehe Sitzung 2
+- Muster für Prompt-Qualität: siehe Sitzung 2
 
 ---
 
-**Sitzungsdauer**: 30 Minuten  
-**Schwierigkeitsgrad**: Experte
+**Sitzungsdauer**: 30 Min.  
+**Schwierigkeitsgrad**: Fortgeschritten
 
-## Beispiel-Szenario & Workshop-Zuordnung
+## Zuordnung von Beispielszenario und Workshop
 
 | Workshop-Skripte / Notebooks | Szenario | Ziel | Datensatz / Katalogquelle |
-|------------------------------|----------|------|---------------------------|
-| `samples/session06/models_router.py` / `notebooks/session06_models_router.ipynb` | Entwicklerassistent, der gemischte Absichtsprompts bearbeitet (refaktorieren, zusammenfassen, klassifizieren) | Heuristische Absicht → Modell-Alias-Weiterleitung mit Token-Nutzung | Inline `CATALOG` + Regex `RULES` |
-| `samples/session06/models_pipeline.py` / `notebooks/session06_models_pipeline.ipynb` | Mehrstufige Planung & Verfeinerung für komplexe Aufgaben der Codeunterstützung | Zerlegen → spezialisierte Ausführung → Zusammenfassungs-Verfeinerungsschritt | Gleicher `CATALOG`; Schritte abgeleitet aus Plan-Ausgabe |
+|------------------------------|----------|-----------|---------------------------|
+| `samples/session06/models_router.py` / `notebooks/session06_models_router.ipynb` | Entwicklerassistent für Prompts mit gemischter Absicht (Refactoring, Zusammenfassen, Klassifizieren) | Heuristische Weiterleitung von Absicht zu Modellalias mit Tokenverbrauch | Inline `CATALOG` + Regex `RULES` |
+| `samples/session06/models_pipeline.py` / `notebooks/session06_models_pipeline.ipynb` | Mehrstufige Planung und Verfeinerung für eine komplexe Programmierhilfe-Aufgabe | Zerlegung → spezialisierte Ausführung → Verfeinerungsschritt durch Zusammenfassung | Gleich `CATALOG`; Schritte aus der Planausgabe abgeleitet |
 
-### Szenario-Erzählung
-Ein Tool zur Produktivitätssteigerung für Ingenieure erhält heterogene Aufgaben: Code refaktorieren, architektonische Notizen zusammenfassen, Feedback klassifizieren. Um Latenz und Ressourcenverbrauch zu minimieren, plant und fasst ein kleines allgemeines Modell zusammen, ein auf Code spezialisiertes Modell übernimmt die Refaktorisierung, und ein leichtgewichtiges Modell mit Klassifikationsfähigkeiten etikettiert Feedback. Das Pipeline-Skript demonstriert Verknüpfung + Verfeinerung; das Router-Skript isoliert adaptive Einzel-Prompt-Weiterleitung.
+### Szenarioerzählung
+Ein Tool zur Steigerung der Entwicklungsproduktivität erhält unterschiedliche Aufgaben: Code refaktorisieren, Architekturhinweise zusammenfassen und Feedback klassifizieren. Um Latenz und Ressourcenverbrauch zu minimieren, plant ein kleines allgemeines Modell und erstellt Zusammenfassungen, ein auf Code spezialisiertes Modell übernimmt das Refactoring und ein leichtgewichtiges, für Klassifizierung geeignetes Modell kennzeichnet das Feedback. Das Pipeline-Skript veranschaulicht Verkettung und Verfeinerung; das Router-Skript kapselt die adaptive Weiterleitung einzelner Prompts.
 
-### Katalog-Snapshot
+### Katalogübersicht
 ```python
 CATALOG = {
     "phi-4-mini": {"capabilities": ["general", "summarize"], "priority": 2},
-    "deepseek-coder-1.3b": {"capabilities": ["code", "refactor"], "priority": 1},
+    "qwen2.5-coder-0.5b": {"capabilities": ["code", "refactor"], "priority": 1},
     "qwen2.5-0.5b": {"capabilities": ["classification", "fast"], "priority": 3}
 }
 ```
 
-
-### Beispiel-Test-Prompts
+### Beispiel-Testprompts
 ```json
 [
     "Refactor this Python function for readability",
@@ -245,9 +253,8 @@ CATALOG = {
 ]
 ```
 
-
 ### Trace-Erweiterung (Optional)
-Fügen Sie pro Schritt Trace-JSON-Zeilen für `models_pipeline.py` hinzu:
+JSON-Zeilen mit Trace-Daten pro Schritt hinzufügen für `models_pipeline.py`:
 ```python
 trace.append({
     "step": step_idx,
@@ -258,24 +265,23 @@ trace.append({
 })
 ```
 
-
-### Eskalationsheuristik (Idee)
-Wenn der Plan Schlüsselwörter wie "optimieren", "Sicherheit" enthält oder die Schrittlänge > 280 Zeichen beträgt → eskalieren Sie für diesen Schritt nur zu einem größeren Modell (z. B. `gpt-oss-20b`).
+### Eskalierungsheuristik (Idee)
+Wenn der Plan Schlüsselwörter wie „optimieren“, „Sicherheit“ oder eine Schrittlänge von > 280 Zeichen enthält → auf ein größeres Modell eskalieren (z. B. `gpt-oss-20b`) nur für diesen Schritt.
 
 ### Optionale Verbesserungen
 
-| Bereich | Verbesserung | Wert | Hinweis |
-|---------|--------------|------|---------|
-| Caching | Wiederverwendung von Manager- + Client-Objekten | Niedrigere Latenz, weniger Overhead | Verwenden Sie `workshop_utils.get_client` |
-| Nutzungsmetriken | Erfassen von Tokens & Latenz pro Schritt | Profilierung & Optimierung | Zeit für jeden weitergeleiteten Aufruf messen; in Trace-Liste speichern |
-| Adaptive Weiterleitung | Vertrauens-/kostenbewusst | Bessere Qualitäts-Kosten-Abwägung | Bewertung hinzufügen: Wenn Prompt > N Zeichen oder Regex passt zur Domäne → eskalieren zu größerem Modell |
-| Dynamisches Fähigkeitsregister | Katalog im laufenden Betrieb neu laden | Kein Neustart erforderlich | `catalog.json` zur Laufzeit laden; Dateizeitstempel überwachen |
-| Fallback-Strategie | Robustheit bei Ausfällen | Höhere Verfügbarkeit | Primär versuchen → bei Ausnahme Fallback-Alias verwenden |
-| Streaming-Pipeline | Frühzeitiges Feedback | UX-Verbesserung | Jeden Schritt streamen und endgültige Verfeinerungseingabe puffern |
-| Vektor-Absichts-Einbettungen | Nuanciertere Weiterleitung | Höhere Absichtsgenauigkeit | Prompt einbetten, clustern & Schwerpunkt → Fähigkeit zuordnen |
-| Trace-Export | Auditierbare Kette | Compliance/Reporting | JSON-Zeilen ausgeben: Schritt, Absicht, Modell, Latenz_ms, Tokens |
-| Kosten-Simulation | Vorabschätzung für die Cloud | Budgetplanung | Fiktive Kosten/Token pro Modell zuweisen & pro Aufgabe aggregieren |
-| Deterministischer Modus | Reproduzierbarkeit | Stabiles Benchmarking | Env: `temperature=0`, feste Schrittanzahl |
+| Bereich | Verbesserung | Nutzen | Hinweis |
+|------|-------------|-------|------|
+| Caching | Manager- und Client-Objekte wiederverwenden | Geringere Latenz, weniger Overhead | Verwenden `workshop_utils.get_client` |
+| Nutzungsmetriken | Tokens und Latenz pro Schritt erfassen | Profiling und Optimierung | Dauer jedes weitergeleiteten Aufrufs messen; in der Trace-Liste speichern |
+| Adaptive Weiterleitung | Konfidenz / kostenbewusst | Besserer Kompromiss zwischen Qualität und Kosten | Bewertung hinzufügen: Wenn der Prompt > N Zeichen umfasst oder eine Regex auf die Domäne zutrifft → auf ein größeres Modell eskalieren |
+| Dynamische Fähigkeitsregistrierung | Katalog im laufenden Betrieb neu laden | Kein Neustart und erneutes Deployment | Laden `catalog.json` zur Laufzeit; Zeitstempel der Datei überwachen |
+| Fallback-Strategie | Robustheit bei Ausfällen | Höhere Verfügbarkeit | Primärmodell versuchen → bei Ausnahme auf Alias zurückgreifen |
+| Streaming-Pipeline | Frühes Feedback | Verbesserte UX | Jeden Schritt streamen und die Eingabe für die abschließende Verfeinerung puffern |
+| Vektor-Embeddings für Absichten | Nuanciertere Weiterleitung | Höhere Genauigkeit bei der Absichtserkennung | Prompt einbetten, clustern und Zentroid einer Fähigkeit zuordnen |
+| Trace-Export | Nachvollziehbare Kette | Compliance-/Berichterstattung | JSON-Zeilen ausgeben: Schritt, Absicht, Modell, latency_ms, Tokens |
+| Kostensimulation | Schätzung vor der Cloud | Budgetplanung | Fiktive Kosten zuweisen/Token pro Modell und aggregiert pro Aufgabe |
+| Deterministischer Modus | Reproduzierbarkeit | Stabiles Benchmarking | Umgebungsvariable: `temperature=0`, feste Anzahl von Schritten |
 
 #### Beispiel für Trace-Struktur
 
@@ -289,8 +295,7 @@ trace.append({
 })
 ```
 
-
-#### Adaptive Eskalations-Skizze
+#### Skizze zur adaptiven Eskalation
 
 ```python
 if len(prompt) > 280 or 'compliance' in prompt.lower():
@@ -298,8 +303,7 @@ if len(prompt) > 280 or 'compliance' in prompt.lower():
     alias = 'gpt-oss-20b'
 ```
 
-
-#### Hot Reload des Modellkatalogs
+#### Katalog für Modelle im laufenden Betrieb neu laden
 
 ```python
 import json, time, os
@@ -316,5 +320,7 @@ def get_catalog():
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

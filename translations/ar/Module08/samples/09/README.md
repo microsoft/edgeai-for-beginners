@@ -1,12 +1,12 @@
 # نظام تنسيق متعدد الوكلاء - Foundry Local
 
-نظام متقدم متعدد الوكلاء مدعوم من Microsoft Foundry Local، يوضح تنسيق الوكلاء الذكي، تفويض المهام المتخصصة، وأنماط حل المشكلات التعاونية.
+نظام متقدم متعدد الوكلاء يعمل باستخدام Microsoft Foundry Local، ويعرض تنسيق الوكلاء بذكاء، وتفويض المهام المتخصصة، وأنماط حل المشكلات التعاوني.
 
 ## نظرة عامة
 
-يعرض هذا النموذج كيفية بناء أنظمة وكلاء ذكاء اصطناعي متطورة باستخدام Foundry Local، مع تطبيق الأنماط الرسمية من Microsoft لاستدعاء الوظائف، تنسيق الوكلاء، وتدفقات العمل التعاونية للذكاء الاصطناعي.
+يعرض هذا المثال كيفية إنشاء أنظمة وكلاء ذكاء اصطناعي متطورة باستخدام Foundry Local، مع تطبيق الأنماط الرسمية من Microsoft لاستدعاء الدوال وتنسيق الوكلاء وسير عمل الذكاء الاصطناعي التعاوني.
 
-## الهيكلية
+## البنية
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -33,43 +33,43 @@
 
 ## الميزات الرئيسية
 
-### 🤖 **تنسيق الوكلاء الذكي**
-- تحليل المهام الديناميكي واختيار الوكلاء
-- توزيع العمل تلقائيًا
+### 🤖 **تنسيق الوكلاء بذكاء**
+- تحليل المهام واختيار الوكلاء ديناميكيًا
+- التوزيع التلقائي لأعباء العمل
 - تجميع النتائج وتركيبها
 - بروتوكولات الاتصال بين الوكلاء
 
 ### 🔧 **أنواع الوكلاء المتخصصين**
-- **خبير البرمجة**: البرمجة، تصحيح الأخطاء، مراجعة الأكواد
-- **محلل البيانات**: معالجة البيانات، التصور، استخراج الأفكار
-- **مساعد البحث**: جمع المعلومات، التلخيص
-- **متخصص الكتابة**: إنشاء المحتوى، التحرير، التوثيق
-- **محلل المشكلات**: التفكير المعقد، اتخاذ القرارات
+- **خبير البرمجة**: البرمجة وتصحيح الأخطاء ومراجعة التعليمات البرمجية
+- **محلل البيانات**: معالجة البيانات وتصورها واستخلاص الرؤى
+- **مساعد البحث**: جمع المعلومات وتلخيصها
+- **متخصص الكتابة**: إنشاء المحتوى وتحريره وتوثيقه
+- **حلال المشكلات**: الاستدلال المعقد واتخاذ القرارات
 
-### ⚡ **استدعاء الوظائف المتقدم**
-- أنماط استدعاء الوظائف من Microsoft Foundry Local
-- تعريف الأدوات بشكل آمن
+### ⚡ **استدعاء الدوال المتقدم**
+- أنماط استدعاء الدوال في Microsoft Foundry Local
+- تعريفات أدوات آمنة من حيث الأنواع
 - التحقق التلقائي من المعلمات
-- معالجة الأخطاء واستردادها
-- تسلسل الأدوات وتركيبها
+- معالجة الأخطاء والتعافي منها
+- ربط الأدوات وتركيبها
 
-### 🎯 **توجيه المهام الذكي**
+### 🎯 **التوجيه الذكي للمهام**
 - تصنيف النوايا وتحليلها
-- مطابقة قدرات الوكلاء
-- تحقيق التوازن في الحمل وتحسينه
-- معالجة التكرار والاحتياطي
+- مطابقة إمكانات الوكلاء
+- موازنة الأحمال وتحسينها
+- التعامل مع حالات الرجوع والازدواجية
 
 ## المتطلبات الأساسية
 
 ### متطلبات النظام
-- **Python**: إصدار 3.9+ مع دعم asyncio
-- **الذاكرة**: يوصى بـ 16GB+ لتشغيل عدة وكلاء
-- **التخزين**: 15GB+ لتشغيل عدة نماذج
-- **المعالج/وحدة معالجة الرسومات**: معالج متعدد النواة، يوصى بوحدة معالجة الرسومات
+- **Python**: الإصدارات 3.11–3.13 مع دعم asyncio
+- **الذاكرة**: يوصى بذاكرة لا تقل عن 16GB لاستخدام عدة وكلاء
+- **التخزين**: 15GB+ لعدة نماذج
+- **وحدة المعالجة المركزية/وحدة معالجة الرسومات**: معالج متعدد الأنوية، ويوصى باستخدام وحدة معالجة رسومات
 
 ### التبعيات
 ```bash
-pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
+pip install foundry-local-sdk==2.5.0 "openai>=3.68.0" aiohttp pydantic rich typer
 ```
 
 ### إعداد Foundry Local
@@ -78,15 +78,12 @@ pip install foundry-local-sdk openai aiohttp asyncio pydantic rich typer
 winget install Microsoft.FoundryLocal
 foundry --version
 
-# Download recommended models for agents
-foundry model download phi-4-mini
-foundry model download qwen2.5-coder-0.5b
-foundry model download phi-3.5-mini
+# The SDK resolves, downloads, and loads each selected catalog alias when the sample starts.
 ```
 
-## البدء السريع
+## بدء سريع
 
-### 1. سير عمل متعدد الوكلاء الأساسي
+### 1. سير عمل أساسي متعدد الوكلاء
 ```python
 from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 
@@ -94,8 +91,8 @@ from agentic_system import AgentOrchestrator, CodeAgent, ResearchAgent
 orchestrator = AgentOrchestrator()
 
 # Add specialized agents
-await orchestrator.add_agent(CodeAgent("phi-4-mini"))
-await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
+await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
+await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
 
 # Execute a complex task
 result = await orchestrator.execute_task(
@@ -129,7 +126,7 @@ agent = DataAnalystAgent("qwen2.5-0.5b")
 result = await agent.analyze_dataset("sales_data.csv", "trend_analysis")
 ```
 
-### 3. دمج استدعاء الوظائف
+### 3. دمج استدعاء الدوال
 ```python
 # Define tools following Microsoft patterns
 tools = [
@@ -155,7 +152,7 @@ tools = [
 orchestrator.register_tools(tools)
 ```
 
-## هيكل المشروع
+## بنية المشروع
 
 ```
 09/
@@ -306,7 +303,7 @@ results = await orchestrator.execute_parallel(parallel_tasks)
 synthesized = await orchestrator.synthesize_results(results)
 ```
 
-### 3. اختيار الوكيل الديناميكي
+### 3. الاختيار الديناميكي للوكلاء
 ```python
 # Automatic agent selection based on task analysis
 task = "Create a machine learning model to predict customer churn"
@@ -318,7 +315,7 @@ selected_agents = await orchestrator.analyze_task_requirements(task)
 result = await orchestrator.execute_with_agents(task, selected_agents)
 ```
 
-## دمج استدعاء الوظائف
+## دمج استدعاء الدوال
 
 ### أنماط Microsoft Foundry Local
 ```python
@@ -355,24 +352,36 @@ def define_foundry_tools():
     ]
 
 # Integration with Foundry Local
+from foundry_local_sdk import Configuration, FoundryLocalManager
+
+FoundryLocalManager.initialize(Configuration(app_name="edgeai-sample-09"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen3-0.6b")
+model.download()
+model.load()
+manager.start_web_service()
+
 async def setup_function_calling():
     tools = define_foundry_tools()
     
-    # Configure Foundry Local for function calling
-    client = openai.OpenAI(
-        base_url=manager.endpoint,
-        api_key=manager.api_key
+    # Use the resolved variant ID for OpenAI-compatible requests.
+    client = openai.AsyncOpenAI(
+        base_url=f"{manager.urls[0]}/v1",
+        api_key="none"
     )
     
     # Use tools in conversation
     response = await client.chat.completions.create(
-        model=manager.get_model_info("phi-4-mini").id,
+        model=model.id,
         messages=[
             {"role": "user", "content": "Analyze this Python code for quality issues"}
         ],
         tools=[{"type": "function", "function": tool} for tool in tools],
         tool_choice="auto"
     )
+    await client.close()
+
+# After all calls finish: manager.stop_web_service(); model.unload(); manager.close()
 ```
 
 ## ميزات التنسيق المتقدمة
@@ -424,14 +433,14 @@ class QualityController:
 
 ## تحسين الأداء
 
-### 1. تحقيق التوازن في تحميل النماذج
+### 1. موازنة تحميل النماذج
 ```python
 # Distribute models across agents for optimal resource usage
 model_allocation = {
-    "code_tasks": "phi-4-mini",
-    "research_tasks": "qwen2.5-coder-0.5b", 
+    "code_tasks": "qwen3-0.6b",
+    "research_tasks": "qwen2.5-0.5b",
     "analysis_tasks": "phi-3.5-mini",
-    "general_tasks": "phi-4-mini"
+    "general_tasks": "qwen3-0.6b"
 }
 
 orchestrator.configure_model_allocation(model_allocation)
@@ -463,7 +472,7 @@ concurrency_config = {
 orchestrator.configure_concurrency(concurrency_config)
 ```
 
-## أمثلة الاستخدام
+## أمثلة على الاستخدام
 
 ### المثال 1: سير عمل تطوير البرمجيات
 ```python
@@ -472,8 +481,8 @@ async def software_development_workflow():
     
     # Initialize orchestrator with specialized agents
     orchestrator = AgentOrchestrator()
-    await orchestrator.add_agent(ResearchAgent("qwen2.5-coder-0.5b"))
-    await orchestrator.add_agent(CodeAgent("phi-4-mini"))
+    await orchestrator.add_agent(ResearchAgent("qwen2.5-0.5b"))
+    await orchestrator.add_agent(CodeAgent("qwen3-0.6b"))
     await orchestrator.add_agent(DataAgent("phi-3.5-mini"))
     
     # Define the development task
@@ -522,7 +531,7 @@ async def comprehensive_research():
     return final_report
 ```
 
-### المثال 3: جلسة حل المشكلات
+### المثال 3: جلسة لحل المشكلات
 ```python
 async def collaborative_problem_solving():
     """Multi-agent collaborative problem solving."""
@@ -555,20 +564,20 @@ async def collaborative_problem_solving():
     return action_plan
 ```
 
-## التهيئة والتخصيص
+## التكوين والتخصيص
 
-### تهيئة الوكلاء
+### تكوين الوكلاء
 ```python
 # Configure individual agents
 agent_configs = {
     "CodeAgent": {
-        "model": "phi-4-mini",
+        "model": "qwen3-0.6b",
         "temperature": 0.3,
         "max_tokens": 2000,
         "specialization_level": "expert"
     },
     "ResearchAgent": {
-        "model": "qwen2.5-coder-0.5b",
+        "model": "qwen2.5-0.5b",
         "temperature": 0.7,
         "max_tokens": 1500,
         "research_depth": "comprehensive"
@@ -622,48 +631,52 @@ print(f"Factual Accuracy: {quality_report.accuracy_score}")
 print(f"Completeness: {quality_report.completeness_score}")
 ```
 
-## النتائج التعليمية
+## نواتج التعلم
 
-بعد إكمال هذا النموذج، ستتمكن من فهم:
+بعد إكمال هذا المثال، ستفهم ما يلي:
 
-1. **هيكلية نظام متعدد الوكلاء**
+1. **بنية الأنظمة متعددة الوكلاء**
    - أنماط تنسيق الوكلاء
    - استراتيجيات توزيع المهام
    - تقنيات تركيب النتائج
    - إدارة السياق بين الوكلاء
 
-2. **دمج Microsoft Foundry Local**
-   - تنفيذ استدعاء الوظائف
+2. **التكامل مع Microsoft Foundry Local**
+   - تنفيذ استدعاء الدوال
    - أنماط دمج الأدوات
    - تنسيق النماذج المتعددة
    - تحسين الأداء
 
 3. **تنسيق الذكاء الاصطناعي المتقدم**
-   - تصميم وتنفيذ سير العمل
+   - تصميم سير العمل وتنفيذه
    - آليات ضمان الجودة
-   - معالجة الأخطاء واستردادها
-   - اعتبارات التوسع
+   - معالجة الأخطاء والتعافي منها
+   - اعتبارات قابلية التوسع
 
-4. **تصميم النظام الإنتاجي**
+4. **تصميم أنظمة الإنتاج**
    - المراقبة والتحليلات
-   - إدارة التهيئة
-   - أفضل الممارسات الأمنية
+   - إدارة التكوين
+   - أفضل ممارسات الأمان
    - ضبط الأداء
 
 ## الخطوات التالية
 
-- **النموذج 10**: Foundry Local كدمج الأدوات
-- **المواضيع المتقدمة**: تطوير الوكلاء المخصصين
+- **العينة 10**: تكامل Foundry Local بوصفه مجموعة أدوات
+- **موضوعات متقدمة**: تطوير وكلاء مخصصين
 - **التوسع**: أنظمة الوكلاء الموزعة
-- **الدمج**: دمج سير العمل المؤسسي
+- **التكامل**: تكامل سير العمل المؤسسي
 
 ## المساهمة
 
-راجع إرشادات المستودع الرئيسي للحصول على تعليمات المساهمة.
+راجع إرشادات المستودع الرئيسي للاطلاع على تعليمات المساهمة.
 
 ## الترخيص
 
-يتبع هذا النموذج نفس الترخيص الخاص بمشروع Microsoft Foundry Local.
+يتبع هذا المثال الترخيص نفسه لمشروع Microsoft Foundry Local.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**تنويه**:
+تمت ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى للدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي والمعتمد. للمعلومات الهامة، يُنصح بالاستعانة بترجمة بشرية محترفة. نحن غير مسؤولين عن أي سوء فهم أو تفسير ناتج عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
